@@ -196,5 +196,24 @@
     }
   },
   "switchToSimple": "Simple view",
-  "switchToFull": "Full view"
+  "switchToFull": "Full view",
+  "verseRange": "{start} to {end}",
+  "groupNote": "Read together: {range}",
+  "@verseRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "@groupNote": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  }
 }

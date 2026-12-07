@@ -55,6 +55,8 @@ class Verse {
     this.extra = false,
     this.kind,
     this.wisdom,
+    this.groupStart,
+    this.groupEnd,
     this.speaker,
     this.speakerLine,
     this.devanagari,
@@ -84,6 +86,12 @@ class Verse {
   /// True when the verse is on the Wisdom reading path. Null when the data
   /// does not say.
   final bool? wisdom;
+
+  /// Verses read together as one card, e.g. 1.4 to 1.6. Null when alone.
+  final String? groupStart;
+  final String? groupEnd;
+
+  bool get isGrouped => groupStart != null && groupEnd != null;
   final String? speaker;
   final String? speakerLine;
   final String? devanagari;
@@ -129,6 +137,8 @@ class Verse {
       extra: j['extra'] == true,
       kind: j['kind'] as String?,
       wisdom: j['wisdom'] as bool?,
+      groupStart: j['group'] is Map ? j['group']['start'] as String? : null,
+      groupEnd: j['group'] is Map ? j['group']['end'] as String? : null,
       speaker: j['speaker'] as String?,
       speakerLine: _nonEmpty(j['speaker_line']),
       devanagari: _nonEmpty(j['devanagari']),

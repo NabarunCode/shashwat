@@ -180,6 +180,18 @@ class _VersePage extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
         ),
         const SizedBox(height: 14),
+        if (verse.isGrouped) ...[
+          Text(
+            l10n.groupNote(
+              l10n.verseRange(
+                context.digits(verse.groupStart!),
+                context.digits(verse.groupEnd!),
+              ),
+            ),
+            style: const TextStyle(fontSize: 13, color: Palette.teal),
+          ),
+          const SizedBox(height: 6),
+        ],
         if (speaker != null && verse.speakerLine != null) ...[
           Text(
             speaker,

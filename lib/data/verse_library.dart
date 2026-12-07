@@ -97,6 +97,27 @@ class VerseLibrary {
   List<Verse> inChapter(int number) =>
       verses.where((v) => v.chapter == number).toList();
 
+  /// [v] and the verses read with it, in order ([v] alone if ungrouped).
+  List<Verse> groupOf(Verse v) {
+    if (!v.isGrouped) return [v];
+    final lo = _parseOrder(v.groupStart), hi = _parseOrder(v.groupEnd);
+    if (lo == null || hi == null) return [v];
+    final g = verses.where((x) => x.order >= lo && x.order <= hi).toList();
+    return g.isEmpty ? [v] : g;
+  }
+
+  /// The group (or single verse) before [v]'s group.
+  List<Verse>? previousGroup(Verse v) {
+    final p = previous(groupOf(v).first);
+    return p == null ? null : groupOf(p);
+  }
+
+  /// The group (or single verse) after [v]'s group.
+  List<Verse>? nextGroup(Verse v) {
+    final n = next(groupOf(v).last);
+    return n == null ? null : groupOf(n);
+  }
+
   /// The verses of [v]'s passage that are in the library.
   List<Verse> passageOf(Verse v) {
     final s = v.passageStart == null ? null : byId(v.passageStart!);
@@ -116,7 +137,10 @@ class VerseLibrary {
           DateTime(firstLaunch.year, firstLaunch.month, firstLaunch.day),
         )
         .inDays;
-    final standard = verses.where((v) => !v.extra).toList();
+    // Never start in the middle of a group.
+    final standard = verses
+        .where((v) => !v.extra && (!v.isGrouped || v.groupStart == v.id))
+        .toList();
     // Prefer verses on the Wisdom path when the data marks them.
     final wisdom = standard.where((v) => v.wisdom == true).toList();
     final list = wisdom.isNotEmpty

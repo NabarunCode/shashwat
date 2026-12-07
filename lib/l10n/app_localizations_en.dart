@@ -268,4 +268,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get switchToFull => 'Full view';
+
+  @override
+  String verseRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String groupNote(String range) {
+    return 'Read together: $range';
+  }
 }

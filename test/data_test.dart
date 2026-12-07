@@ -121,6 +121,33 @@ void main() {
     }
   });
 
+  test('groups are read together and never split', () {
+    final lib = VerseLibrary.parse('''
+{"schema_version": 1, "verses": [
+  {"id": "1.3", "chapter": 1, "verse": 3, "translations": {"en": {"plain": "A."}}},
+  {"id": "1.4", "chapter": 1, "verse": 4, "group": {"start": "1.4", "end": "1.6"}, "translations": {"en": {"plain": "B."}}},
+  {"id": "1.5", "chapter": 1, "verse": 5, "group": {"start": "1.4", "end": "1.6"}, "translations": {"en": {"plain": "C."}}},
+  {"id": "1.6", "chapter": 1, "verse": 6, "group": {"start": "1.4", "end": "1.6"}, "translations": {"en": {"plain": "D."}}},
+  {"id": "1.7", "chapter": 1, "verse": 7, "group": null}]}''');
+    final mid = lib.byId('1.5')!;
+    expect(lib.groupOf(mid).map((v) => v.id), ['1.4', '1.5', '1.6']);
+    expect(lib.nextGroup(mid)!.single.id, '1.7');
+    expect(lib.previousGroup(lib.byId('1.7')!)!.first.id, '1.4');
+    expect(
+      textForGroup(
+        lib.groupOf(mid),
+        TranslationMode.plain,
+        ContentLanguage.en,
+      ).text,
+      'B. C. D.',
+    );
+    final days = {
+      for (var d = 0; d < 6; d++)
+        lib.today(DateTime(2027, 1, 1 + d), DateTime(2027)).id,
+    };
+    expect(days, {'1.3', '1.4', '1.7'});
+  });
+
   test('rejects an unknown schema version', () {
     expect(
       () => VerseLibrary.parse('{"schema_version": 2, "verses": []}'),

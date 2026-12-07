@@ -266,4 +266,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get switchToFull => 'পুরো ভিউ';
+
+  @override
+  String verseRange(String start, String end) {
+    return '$start থেকে $end';
+  }
+
+  @override
+  String groupNote(String range) {
+    return 'একসঙ্গে পড়ুন: $range';
+  }
 }

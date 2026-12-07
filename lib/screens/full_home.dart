@@ -304,8 +304,16 @@ class TodayVerseCard extends StatelessWidget {
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
     final mode = state.translationMode;
-    final shown = textFor(verse, mode, lang);
-    final id = context.digits(verse.id);
+    final group = AppScope.library(context).groupOf(verse);
+    final shown = textForGroup(group, mode, lang);
+    final id = context.verseLabel(group);
+    String? joined(String? Function(Verse) f) {
+      final parts = group.map(f).whereType<String>().toList();
+      return parts.isEmpty ? null : parts.join('\n');
+    }
+
+    final devanagari = joined((v) => v.devanagari);
+    final bengali = joined((v) => v.bengali);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -351,14 +359,13 @@ class TodayVerseCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (verse.devanagari != null || verse.bengali != null)
+                if (devanagari != null || bengali != null)
                   Text(
                     (lang == ContentLanguage.bn
-                        ? verse.bengali ?? verse.devanagari
-                        : verse.devanagari ?? verse.bengali)!,
+                        ? bengali ?? devanagari
+                        : devanagari ?? bengali)!,
                     style: TextStyle(
-                      fontFamily:
-                          lang == ContentLanguage.bn && verse.bengali != null
+                      fontFamily: lang == ContentLanguage.bn && bengali != null
                           ? bodyFontFor(lang)
                           : titleFont,
                       fontSize: 15,
@@ -416,7 +423,7 @@ class TodayVerseCard extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        onPressed: () => openVerse(context, verse),
+                        onPressed: () => openVerse(context, group.first),
                         child: Text(
                           l10n.readTheVerse,
                           textAlign: TextAlign.center,

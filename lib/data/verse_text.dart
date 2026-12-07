@@ -74,3 +74,29 @@ VerseText textFor(Verse v, TranslationMode mode, ContentLanguage lang) {
       return const VerseText(null);
   }
 }
+
+/// Text for a group of verses read as one card: each verse's text in order.
+VerseText textForGroup(
+  List<Verse> group,
+  TranslationMode mode,
+  ContentLanguage lang,
+) {
+  if (group.length == 1) return textFor(group.first, mode, lang);
+  final parts = [for (final v in group) textFor(v, mode, lang)];
+  final present = parts.where((p) => !p.isEmpty).toList();
+  if (present.isEmpty) return parts.first;
+  final sep = switch (mode) {
+    TranslationMode.sanskrit => '\n',
+    TranslationMode.word => ' · ',
+    _ => ' ',
+  };
+  return VerseText(
+    present.map((p) => p.text).join(sep),
+    isRoman: present.first.isRoman,
+    isWords: present.first.isWords,
+    fallbackFrom: present
+        .map((p) => p.fallbackFrom)
+        .firstWhere((f) => f != null, orElse: () => null),
+    sourceId: present.first.sourceId,
+  );
+}

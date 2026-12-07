@@ -516,6 +516,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Full view'**
   String get switchToFull;
+
+  /// No description provided for @verseRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String verseRange(String start, String end);
+
+  /// No description provided for @groupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Read together: {range}'**
+  String groupNote(String range);
 }
 
 class _AppLocalizationsDelegate

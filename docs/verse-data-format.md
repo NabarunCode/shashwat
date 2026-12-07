@@ -71,6 +71,7 @@ are read and there are at least `verse_count` of them.
 | `extra` | no | `true` for verses outside the standard 700 (e.g. `13.0`). Readable in the chapter list, never picked as today's verse. |
 | `kind` | no | `teaching`, `question` or `narration`. |
 | `wisdom` | no | `true` for verses on the Wisdom reading path. When any verse has it, today's verse is drawn only from those. |
+| `group` | no | `{"start": "1.4", "end": "1.6"}` for verses read together as one card, else `null`. Today and Simple mode show the whole group ("1.4 to 1.6", texts joined in order) and never start mid-group; the verse screen still pages verse by verse with a "Read together" note. |
 | `speaker` | no | `dhritarashtra`, `sanjaya`, `arjuna` or `krishna`. |
 | `speaker_line` | no | The printed "X उवाच" heading, only where the book prints one. When present, the verse screen shows "Arjuna said" (in the UI language) above the verse. |
 | `devanagari`, `bengali`, `iast` | no | Lines joined by `\n`, no verse number at the end. Bengali readers see `bengali`; others see `devanagari`. `iast` is the Sanskrit translation mode. Use standard IAST (`ṃ`, not `ṁ`); the bundled fonts cover it. |

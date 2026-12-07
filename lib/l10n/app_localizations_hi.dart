@@ -265,4 +265,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get switchToFull => 'पूरा रूप';
+
+  @override
+  String verseRange(String start, String end) {
+    return '$start से $end';
+  }
+
+  @override
+  String groupNote(String range) {
+    return 'साथ में पढ़ें: $range';
+  }
 }

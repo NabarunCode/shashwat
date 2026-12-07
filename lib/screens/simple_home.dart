@@ -33,14 +33,16 @@ class _SimpleHomeState extends State<SimpleHome> {
     final lang = AppScope.language(context);
     final today = library.today(state.now, state.firstLaunch);
     final verse = (_verseId == null ? null : library.byId(_verseId!)) ?? today;
-    final prev = library.previous(verse);
-    final next = library.next(verse);
+    final group = library.groupOf(verse);
+    final prev = library.previousGroup(verse);
+    final next = library.nextGroup(verse);
     final size = state.simpleTextSize;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat('EEEE, d MMMM', locale).format(state.now);
-    final id = context.digits(verse.id);
-    final sanskrit = verse.sanskritFor(lang);
-    final meaning = textFor(verse, TranslationMode.plain, lang);
+    final id = context.verseLabel(group);
+    final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
+    final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
+    final meaning = textForGroup(group, TranslationMode.plain, lang);
 
     return Scaffold(
       body: SafeArea(
@@ -159,7 +161,9 @@ class _SimpleHomeState extends State<SimpleHome> {
                       ),
                     ),
                     onPressed: () {
-                      state.markRead(verse.id);
+                      for (final v in group) {
+                        state.markRead(v.id);
+                      }
                       showAudioSoon(context);
                     },
                     icon: const Icon(Icons.play_arrow, size: 30),
@@ -174,7 +178,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                           border: Palette.line,
                           onTap: prev == null
                               ? null
-                              : () => setState(() => _verseId = prev.id),
+                              : () => setState(() => _verseId = prev.first.id),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -185,8 +189,10 @@ class _SimpleHomeState extends State<SimpleHome> {
                           onTap: next == null
                               ? null
                               : () {
-                                  state.markRead(verse.id);
-                                  setState(() => _verseId = next.id);
+                                  for (final v in group) {
+                                    state.markRead(v.id);
+                                  }
+                                  setState(() => _verseId = next.first.id);
                                 },
                         ),
                       ),
