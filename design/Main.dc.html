@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nitya home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gotu&amp;family=Hind:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#071c1f}
+a{color:#f5a83a}a:hover{color:#ffc56e}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #f5a83a;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #071c1f; color: #e7f0ee; font-family: Hind, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 6px">
+<div style="display: flex; flex-direction: column">
+<span style="font-family: Gotu, Georgia, serif; font-size: 24px; line-height: 1; color: #f5a83a">Nitya</span>
+<span style="font-size: 13px; color: #9db5b5; margin-top: 4px">Monday, 7 December</span>
+</div>
+<button aria-label="Settings" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #1e4247; background: #0c2a2e; color: #e7f0ee; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+</button>
+</div>
+
+<div style="padding: 8px 16px 0">
+<div style="background: #0c2a2e; border: 1px solid #1e4247; border-radius: 20px; overflow: hidden">
+<div style="height: 118px; background: #0f4a52; position: relative; display: flex; align-items: center; justify-content: center">
+<svg width="358" height="118" viewBox="0 16 390 128" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture card: a tortoise drawing its limbs into its shell beside still water" style="position: absolute; inset: 0">
+<rect width="390" height="150" fill="#0f4a52"></rect>
+<circle cx="318" cy="38" r="20" fill="#f5a83a" opacity="0.9"></circle>
+<path d="M0 112 C60 104 120 118 195 110 S330 102 390 110 V150 H0 Z" fill="#0b3a40"></path>
+<path d="M0 124 C70 118 150 130 230 122 S350 118 390 124" stroke="#63c6cb" stroke-width="1.5" fill="none" opacity="0.5"></path>
+<ellipse cx="190" cy="108" rx="72" ry="10" fill="#071c1f" opacity="0.35"></ellipse>
+<path d="M128 104 C128 66 160 48 192 48 C224 48 256 66 256 104 Z" fill="#63c6cb"></path>
+<path d="M150 104 C152 78 170 62 192 62 C214 62 232 78 234 104" stroke="#0f4a52" stroke-width="3" fill="none"></path>
+<path d="M192 50 V104 M160 70 L224 98 M224 70 L160 98" stroke="#0f4a52" stroke-width="2.5"></path>
+<circle cx="262" cy="98" r="7" fill="#f5a83a"></circle>
+<path d="M120 106 H262" stroke="#0b3a40" stroke-width="3"></path>
+</svg>
+<span style="position: absolute; left: 14px; top: 12px; font-size: 12px; font-weight: 700; color: #071c1f; background: #f5a83a; border-radius: 99px; padding: 2px 10px">Today · 2.58</span>
+</div>
+<div style="padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: Gotu, serif; font-size: 15px; line-height: 1.4; color: #c9dcdb" lang="sa">यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः । इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span id="dial-label" style="font-size: 13px; font-weight: 700; color: #f5a83a; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>Translation mode</span>
+<span style="font-size: 12px; color: #9db5b5">Tap to switch</span>
+</div>
+<div role="radiogroup" aria-labelledby="dial-label" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #071c1f; border: 1px solid #1e4247; border-radius: 12px; padding: 3px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="5">
+<button role="radio" aria-checked="{{ m.checked }}" onClick="{{ m.pick }}" style="min-height: 38px; padding: 0 2px; border: 0; border-radius: 9px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 12px; font-weight: {{ m.weight }}">{{ m.label }}</button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; height: 90px; overflow-y: auto; font-size: {{ textSize }}; line-height: 1.4; color: #ffffff; font-style: {{ textStyle }}">{{ text }}</p>
+<div style="display: flex; gap: 10px">
+<button style="flex: 1; min-height: 46px; border-radius: 14px; border: 0; background: #f5a83a; color: #071c1f; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>Listen · 1 min</button>
+<button style="flex: 1; min-height: 46px; border-radius: 14px; border: 1px solid #63c6cb; background: transparent; color: #63c6cb; font-weight: 700; font-size: 16px">Read the verse</button>
+</div>
+<a href="#reading" style="font-size: 14px; color: #f5a83a; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 24px">Continue the reading: 2.54 to 2.72<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</div>
+</div>
+</div>
+
+<div style="padding: 12px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #0c2a2e; border: 1px solid #1e4247; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="80" height="80" viewBox="0 0 100 100" role="img" aria-label="Chapter wheel: 5 of 18 chapters finished">
+<circle cx="50" cy="50" r="46" fill="none" stroke="#f5a83a" stroke-width="4"></circle>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#63c6cb" stroke-width="1.5"></circle>
+<g stroke-width="5" stroke-linecap="round">
+<line x1="50" y1="38" x2="50" y2="12" stroke="#f5a83a"></line>
+<line x1="54.1" y1="38.7" x2="63" y2="14.3" stroke="#f5a83a"></line>
+<line x1="57.7" y1="40.8" x2="74.4" y2="20.9" stroke="#f5a83a"></line>
+<line x1="60.4" y1="44" x2="82.9" y2="31" stroke="#f5a83a"></line>
+<line x1="61.8" y1="47.9" x2="87.4" y2="43.4" stroke="#f5a83a"></line>
+<line x1="61.8" y1="52.1" x2="87.4" y2="56.6" stroke="#63c6cb"></line>
+<line x1="60.4" y1="56" x2="82.9" y2="69" stroke="#1e4247"></line>
+<line x1="57.7" y1="59.2" x2="74.4" y2="79.1" stroke="#1e4247"></line>
+<line x1="54.1" y1="61.3" x2="63" y2="85.7" stroke="#1e4247"></line>
+<line x1="50" y1="62" x2="50" y2="88" stroke="#1e4247"></line>
+<line x1="45.9" y1="61.3" x2="37" y2="85.7" stroke="#1e4247"></line>
+<line x1="42.3" y1="59.2" x2="25.6" y2="79.1" stroke="#1e4247"></line>
+<line x1="39.6" y1="56" x2="17.1" y2="69" stroke="#1e4247"></line>
+<line x1="38.2" y1="52.1" x2="12.6" y2="56.6" stroke="#1e4247"></line>
+<line x1="38.2" y1="47.9" x2="12.6" y2="43.4" stroke="#1e4247"></line>
+<line x1="39.6" y1="44" x2="17.1" y2="31" stroke="#1e4247"></line>
+<line x1="42.3" y1="40.8" x2="25.6" y2="20.9" stroke="#1e4247"></line>
+<line x1="45.9" y1="38.7" x2="37" y2="14.3" stroke="#1e4247"></line>
+</g>
+<circle cx="50" cy="50" r="11" fill="#071c1f" stroke="#63c6cb" stroke-width="3"></circle>
+</svg>
+<span style="font-size: 14px; color: #e7f0ee; text-align: center; line-height: 1.3"><b>5 of 18</b> chapters<br><span style="color: #9db5b5; font-size: 13px">Now: Dhyana Yoga</span></span>
+</div>
+<div style="background: #0c2a2e; border: 1px solid #1e4247; border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #9db5b5">This week</span>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 11px; color: #9db5b5">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+<span style="height: 18px; border-radius: 9px; background: #63c6cb"></span>
+<span style="height: 18px; border-radius: 9px; background: #63c6cb"></span>
+<span style="height: 18px; border-radius: 9px; background: #1e4247"></span>
+<span style="height: 18px; border-radius: 9px; background: #63c6cb"></span>
+<span style="height: 18px; border-radius: 9px; background: #63c6cb"></span>
+<span style="height: 18px; border-radius: 9px; border: 1.5px dashed #63c6cb; box-sizing: border-box"></span>
+<span style="height: 18px; border-radius: 9px; border: 1.5px dashed #1e4247; box-sizing: border-box"></span>
+</div>
+<span style="font-size: 15px; line-height: 1.3"><b style="color: #f5a83a">4 of 5</b> days. One more keeps the week.</span>
+</div>
+</div>
+
+<div style="padding: 10px 16px 0">
+<a href="#cards" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #0c2a2e; border: 1px solid #1e4247; border-radius: 18px; padding: 10px 14px; color: #e7f0ee">
+<div style="display: flex">
+<span style="width: 30px; height: 40px; border-radius: 6px; background: #63c6cb; border: 2px solid #0c2a2e"></span>
+<span style="width: 30px; height: 40px; border-radius: 6px; background: #f5a83a; border: 2px solid #0c2a2e; margin-left: -10px"></span>
+<span style="width: 30px; height: 40px; border-radius: 6px; background: #f08aa6; border: 2px solid #0c2a2e; margin-left: -10px"></span>
+</div>
+<span style="flex: 1; font-size: 15px; line-height: 1.3"><b>38 of 700</b> picture cards<br><span style="font-size: 13px; color: #9db5b5">Recall game: 6 cards due today</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9db5b5" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</div>
+
+<div style="flex: 1"></div>
+
+<nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #1e4247; background: #0a2326; padding: 6px 4px 14px">
+<a href="#today" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; text-decoration: none; color: #f5a83a; font-size: 12px; font-weight: 700">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>Today</a>
+<a href="#read" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; text-decoration: none; color: #9db5b5; font-size: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"></path></svg>Read</a>
+<a href="#listen" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; text-decoration: none; color: #9db5b5; font-size: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1"></rect><rect x="17" y="14" width="4" height="6" rx="1"></rect></svg>Listen</a>
+<a href="#cards" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; text-decoration: none; color: #9db5b5; font-size: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"></rect><path d="M8 3h10a2 2 0 0 1 2 2v13"></path></svg>Cards</a>
+<a href="#feelings" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; text-decoration: none; color: #9db5b5; font-size: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Feelings</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'plain' };
+  }
+  renderVals() {
+    const texts = {
+      sanskrit: 'yadā saṁharate cāyaṁ kūrmo \'ṅgānīva sarvaśaḥ, indriyāṇīndriyārthebhyas tasya prajñā pratiṣṭhitā',
+      word: 'yadā when · saṁharate draws in · kūrmaḥ a tortoise · aṅgāni limbs · iva like · sarvaśaḥ fully · indriyāṇi the senses · indriya-arthebhyaḥ from their objects · tasya his · prajñā wisdom · pratiṣṭhitā stands firm',
+      faithful: 'When one fully withdraws the senses from their objects, as a tortoise draws in its limbs, that person\'s wisdom is firmly established.',
+      plain: 'Like a tortoise drawing in its limbs, whoever can pull the senses back from what tugs at them stands steady in wisdom.',
+      everyday: 'When everything is pulling at you, pull in like a tortoise. That calm, steady you is wisdom.'
+    };
+    const list = [['sanskrit','Sanskrit'],['word','Word'],['faithful','Faithful'],['plain','Plain'],['everyday','Everyday']];
+    const mode = this.state.mode;
+    const modes = list.map(([id, label]) => ({
+      label,
+      checked: mode === id ? 'true' : 'false',
+      bg: mode === id ? '#63c6cb' : 'transparent',
+      fg: mode === id ? '#071c1f' : '#9db5b5',
+      weight: mode === id ? '700' : '400',
+      pick: () => this.setState({ mode: id })
+    }));
+    return {
+      modes,
+      text: texts[mode],
+      textSize: mode === 'word' ? '14px' : '16px',
+      textStyle: mode === 'sanskrit' ? 'italic' : 'normal'
+    };
+  }
+}
+</script>
+</body>
+</html>

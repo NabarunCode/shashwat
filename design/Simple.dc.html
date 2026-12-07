@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Nitya simple mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#071c1f}
+a{color:#f5a83a}a:hover{color:#ffc56e}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #f5a83a;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #071c1f; color: #e7f0ee; font-family: 'Hind Siliguri', system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 22px; overflow: hidden">
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 28px; font-weight: 700; line-height: 1.1; color: #f5a83a">নিত্য</span>
+<span style="font-size: 16px; color: #b7cccb">সোমবার, ৭ ডিসেম্বর</span>
+</div>
+<button aria-label="লেখা বড় করুন" style="min-width: 56px; height: 56px; border-radius: 16px; border: 2px solid #1e4247; background: #0c2a2e; color: #e7f0ee; font-size: 22px; font-weight: 700; padding: 0 10px">অ+</button>
+</div>
+
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; color: #ffffff">আজকের শ্লোক · ২.৫৮</h1>
+
+<div style="height: 170px; border-radius: 20px; overflow: hidden; background: #0f4a52; flex: none">
+<svg width="350" height="170" viewBox="40 20 310 130" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ছবি: কচ্ছপ নিজের হাত-পা খোলের ভেতর গুটিয়ে নিচ্ছে">
+<rect x="0" y="0" width="390" height="160" fill="#0f4a52"></rect>
+<circle cx="318" cy="42" r="20" fill="#f5a83a" opacity="0.9"></circle>
+<path d="M0 112 C60 104 120 118 195 110 S330 102 390 110 V160 H0 Z" fill="#0b3a40"></path>
+<path d="M0 124 C70 118 150 130 230 122 S350 118 390 124" stroke="#63c6cb" stroke-width="1.5" fill="none" opacity="0.5"></path>
+<ellipse cx="190" cy="108" rx="72" ry="10" fill="#071c1f" opacity="0.35"></ellipse>
+<path d="M128 104 C128 66 160 48 192 48 C224 48 256 66 256 104 Z" fill="#63c6cb"></path>
+<path d="M150 104 C152 78 170 62 192 62 C214 62 232 78 234 104" stroke="#0f4a52" stroke-width="3" fill="none"></path>
+<path d="M192 50 V104 M160 70 L224 98 M224 70 L160 98" stroke="#0f4a52" stroke-width="2.5"></path>
+<circle cx="262" cy="98" r="7" fill="#f5a83a"></circle>
+<path d="M120 106 H262" stroke="#0b3a40" stroke-width="3"></path>
+</svg>
+</div>
+
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #c9dcdb">যদা সংহরতে চায়ং কূর্মোঽঙ্গানীব সর্বশঃ। ইন্দ্রিয়াণীন্দ্রিয়ার্থেভ্যস্তস্য প্রজ্ঞা প্রতিষ্ঠিতা॥</p>
+
+<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #ffffff">কচ্ছপ যেমন নিজের হাত-পা গুটিয়ে নেয়, তেমনি যে মানুষ চারপাশের টান থেকে ইন্দ্রিয়কে ফিরিয়ে আনতে পারে, তার জ্ঞান স্থির হয়।</p>
+
+<div style="flex: 1"></div>
+
+<button style="min-height: 68px; border-radius: 20px; border: 0; background: #f5a83a; color: #071c1f; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>শুনুন · ১ মিনিট</button>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button style="min-height: 58px; border-radius: 16px; border: 2px solid #1e4247; background: #0c2a2e; color: #e7f0ee; font-size: 19px; font-weight: 600">আগের শ্লোক</button>
+<button style="min-height: 58px; border-radius: 16px; border: 2px solid #63c6cb; background: #0c2a2e; color: #e7f0ee; font-size: 19px; font-weight: 600">পরের শ্লোক</button>
+</div>
+
+<a href="#reading" style="font-size: 17px; color: #f5a83a; text-decoration: none; text-align: center; min-height: 32px">পুরো পাঠটা পড়ুন (২.৫৪ থেকে ২.৭২)</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

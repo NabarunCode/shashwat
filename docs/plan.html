@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Gita App Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gotu&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, devotional but practical; a builder's plan, not a sermon.
+   IDEA: the chariot wheel. 18 spokes = 18 chapters; the app is the charioteer for a daily ride.
+   PICTURE: a large interactive wheel whose spokes fill as chapters are read; tap a spoke to see it.
+   COLOUR and TYPE: peacock teal ground at night, white by day; saffron accent, lotus pink only for warnings. Gotu titles, Hind body.
+   LAYOUT: wheel beside the ask, then section bands that alternate dense tables and airy cards. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c1f);--ink:light-dark(#13262a,#e7f0ee);--mut:light-dark(#536a6d,#9db5b5);--pea:light-dark(#0f5f6b,#63c6cb);--saf:light-dark(#c46f00,#f5a83a);--lot:light-dark(#b8325a,#f08aa6);--card:light-dark(#eef6f5,#0c2a2e);--line:light-dark(#d3e3e1,#1e4247);--band:light-dark(#0f5f6b,#0a2a2e);--bandInk:#eef7f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gotu,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px;line-height:1.25}
+a{color:var(--pea)}b{color:var(--ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--pea)}.chk{color:var(--saf)}.no{color:var(--lot)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;font-size:14px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
+.hl{font-size:14px;color:var(--mut);margin-bottom:14px}
+.ask{border-left:4px solid var(--saf);padding:6px 0 6px 14px;margin:18px 0}
+.why{display:grid;gap:10px;margin:0;padding:0;list-style:none}.why li{padding-left:22px;position:relative}.why li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--saf)}
+.wheelbox{position:relative}.wheelbox svg{width:100%;height:auto;display:block}
+.spoke{cursor:pointer;transition:opacity .2s}.spoke:hover,.spoke.sel{opacity:1!important}
+.chip{min-height:64px;margin-top:8px;text-align:center}
+@keyframes turn{from{transform:rotate(-30deg);opacity:0}to{transform:rotate(0);opacity:1}}#wheel{transform-origin:50% 50%;animation:turn 1.1s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.wheelbox{max-width:420px;margin:0 auto;order:2}}
+</style>
+<header class="band"><div class="wrap hero">
+ <div>
+  <div class="hl">Research and plan · updated 7 Dec 2026 · For Nabarun · 4 decisions before any code</div>
+  <h1>A free Gita app can beat the paid one by being kinder, not bigger</h1>
+  <p class="ask"><b>Your call:</b> pick the build stack, the translation source, the launch languages and the app name (bottom of this page). Then the build can start, with no code written before that.</p>
+  <ul class="why">
+   <li><b>Free forever, no exceptions.</b> No paywall, trial or ads. The only money is an optional tip, added after launch.</li>
+   <li><b>A picture for every verse.</b> People remember pictures better than words, and the Gita supplies many of its own images.</li>
+   <li><b>Licensing is the real risk, not code.</b> Many "free" Gita datasets bundle modern, copyrighted translations.</li>
+  </ul>
+ </div>
+ <div class="wheelbox">
+  <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Chariot wheel with 18 spokes, one per chapter of the Gita"></svg>
+  <div class="chip" id="chip" aria-live="polite"><b>Tap a spoke.</b> <span class="mut">Each spoke is a chapter. Filled spokes show sample progress, the way the app's home screen would.</span></div>
+ </div>
+</div></header>
+
+<style>.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}.nav a{flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;color:var(--ink);background:var(--card)}.nav a:hover{color:var(--pea)}@media(max-width:900px){.nav{position:static}}</style>
+<nav class="nav"><div class="scroll">
+ <a href="#rival">The paid app</a><a href="#field">All the apps</a><a href="#needs">What people want</a><a href="#people">Who it's for</a><a href="#game">Gamification</a><a href="#remind">Reminders</a><a href="#features">Features</a><a href="#pictures">Picture cards</a><a href="#money">Money and stores</a><a href="#library">Name and library</a><a href="#content">Content and rights</a><a href="#tech">Tech and cost</a><a href="#road">Roadmap</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
+</div></nav>
+
+<style>.rival{background:var(--band);color:var(--bandInk)}.rival .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--bandInk)}.rival b{color:#fff}.rival .mut{color:#b9d3d2}.rival a{color:#ffc56e}.q{font-family:Gotu,serif;font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin:0}</style>
+<section class="band rival" id="rival"><div class="wrap">
+ <h2>"Bhagavad Gita For All" is a video course behind a paywall</h2>
+ <p class="mut" style="max-width:70ch">Two apps share the name. The one charging money is <b>BGFA</b> by Faith Tech Labs, Thane. A separate, free iPhone app called "Bhagavad Gita for All" offers audio in 11 Indian languages.</p>
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><h3>What it sells</h3><p style="margin:0">A <b>cinematic video</b> per shloka in Hindi and English, browse by life topic (anxiety, grief, leadership), six layers per verse, a "My Krishna" AI chat, and a gold-gilded hardcover book that unlocks lifetime access.</p></div>
+  <div class="card"><h3>How it charges</h3><p style="margin:0">A <b>7-day free trial</b>, then a subscription. The store page lists no plan prices. Reviewers report yearly charges of about <b>₹694 to ₹697</b>, plus a small ₹5 mandate the developer says is refunded.</p></div>
+  <div class="card"><h3>How big it is</h3><p style="margin:0"><b>1M+</b> Android downloads, <b>4.6</b> stars from about 11.5K reviews. The listing itself claims 4.8, which the store rating does not show. iPhone: 4.7 from 3.3K ratings.</p></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card"><p class="q">"Auto-charged ₹697 after my free trial ended, with zero reminder"</p><p class="mut small" style="margin:8px 0 0">A Play Store reviewer. Others call the trial misleading; one says the app is decent but not worth a recurring price.</p></div>
+  <div class="card"><h3>Gaps users name</h3><p style="margin:0">The <b>free version is very limited</b>. The Hindi narration is <b>hard to follow without subtitles</b>; one user asked for simpler Hindi or English audio.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="field"><div class="wrap">
+ <h2>Eleven Gita apps, and the gap none of them fills on Android</h2>
+ <p class="mut" style="max-width:72ch">Free and polished on Android today means JKYog's app, which follows one teacher's commentary. A <b>neutral, multi-commentary, regional-language, ad-free</b> daily app for Android is the open space.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>App</th><th>Where</th><th>Price</th><th>Does well</th><th>Missing</th></tr></thead>
+  <tbody id="apps"></tbody>
+ </table></div>
+ <p class="mut small">Platforms are what I found on the stores. "iPhone only" means I found no Android listing, not proof that none exists.</p>
+</div></section>
+
+<style>.need .ev{font-size:14px;color:var(--mut);margin:8px 0 0}</style>
+<section class="band" id="needs" style="background:var(--card)"><div class="wrap">
+ <h2>Eight things people ask for, in their own reviews and posts</h2>
+ <div class="grid" id="needgrid"></div>
+</div></section>
+
+<style>.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;min-height:44px}.tabs button[aria-selected=true]{background:var(--pea);color:var(--bg);border-color:var(--pea)}
+.flow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:s}.flow div{border-top:3px solid var(--saf);padding-top:10px}.flow b{display:block}</style>
+<section class="band" id="people"><div class="wrap">
+ <h2>Four people the app must serve on day one</h2>
+ <p class="mut small">Illustrative personas built from the review evidence above, not real users.</p>
+ <div class="tabs" role="tablist" id="ptabs"></div>
+ <div class="card"><h3 id="pname"></h3><p id="pneed" style="margin-top:0"></p><div class="flow" id="pflow"></div></div>
+</div></section>
+
+<style>.sim{display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:13px;min-height:36px}.cal button.on{background:var(--pea);color:var(--bg);border-color:var(--pea)}
+.dow{font-size:12px;color:var(--mut);text-align:center}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--saf);transition:width .4s}
+.big{font-family:Gotu,serif;font-size:clamp(32px,4vw,44px);line-height:1}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="game" style="background:var(--card)"><div class="wrap">
+ <h2>Use a weekly rhythm, not a streak that punishes one missed day</h2>
+ <p style="max-width:72ch">In habit research (Lally and colleagues), habits took <b>66 days</b> on average to feel automatic, with a range of 18 to 254, and <b>one missed day did not change the outcome</b>. Other work found broken long streaks push engagement <b>below where it started</b>, and that people start to care more about the streak than the activity itself. The Gita's own idea of acting without clinging to results (2.47) points the same way.</p>
+ <div class="sim">
+  <div class="card"><h3>Try it: tap days to mark them missed or read</h3>
+   <div class="cal" id="dows"></div><div class="cal" id="cal" style="margin-top:6px"></div>
+   <button id="reset" style="margin-top:12px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px">Reset sample month</button>
+  </div>
+  <div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   <div class="card"><div class="mut small">Classic streak (what most apps show)</div><div class="big" id="streak"></div><div id="smsg" class="small"></div></div>
+   <div class="card"><div class="mut small">Weekly rhythm (proposed: 5 of 7 days)</div><div class="big" id="rhythm"></div><div class="meter" style="margin:10px 0"><i id="rbar"></i></div><div id="rmsg" class="small"></div></div>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">The full game layer</h3>
+ <div class="grid" id="gamegrid"></div>
+ <p class="mut small" style="margin-top:12px">Left out on purpose: public leaderboards, paid streak repairs, points for speed-reading, and any guilt wording in notifications.</p>
+</div></section>
+
+<section class="band" id="remind"><div class="wrap">
+ <h2>One reminder a day, at the user's time, that backs off when ignored</h2>
+ <div class="grid" id="remgrid"></div>
+</div></section>
+
+<style>.cols{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:6px}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="features" style="background:var(--card)"><div class="wrap">
+ <h2>Ship a small, complete app first, then grow it in two waves</h2>
+ <div class="cols" id="fcols"></div>
+</div></section>
+
+<style>.sim2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.sim2 .card{display:flex;gap:12px;align-items:flex-start}.sim2 svg{flex:none;width:52px;height:52px}.ref{font-weight:700;color:var(--saf);white-space:nowrap}</style>
+<section class="band" id="pictures"><div class="wrap">
+ <h2>Every verse gets its own picture card, starting with the Gita's own images</h2>
+ <p style="max-width:72ch">In memory research, <b>pictures are remembered better than words</b>, but only when they look different from each other. 700 near-identical chariot scenes would fail. The Gita already paints many of its own pictures, so the cards draw exactly those.</p>
+ <div class="sim2" id="similes"></div>
+ <div class="grid" style="margin-top:18px" id="picplan"></div>
+</div></section>
+
+<section class="band" id="money" style="background:var(--card)"><div class="wrap">
+ <h2>Free forever; tips come later and only through Google Play</h2>
+ <div class="grid" id="moneygrid"></div>
+ <h3 style="margin-top:26px">Where the app is shared</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Channel</th><th>When</th><th>Cost</th><th>Watch out for</th></tr></thead>
+  <tbody id="stores"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="library"><div class="wrap">
+ <h2>Name it for a library, launch it with one book</h2>
+ <p style="max-width:72ch">The brand should not say "Gita", so it can grow. The store title carries the book: <b>"Nitya: Bhagavad Gita Daily"</b> now, <b>"Nitya: Gita, Upanishads and more"</b> later. Nitya means both daily and eternal. Check the name on Play before committing.</p>
+ <div class="grid" id="libgrid"></div>
+ <p class="mut small" style="margin-top:12px">Parked for now: mixing scriptures from different religions (several apps already do it, and it blurs the focus), and family voice recordings (you want a read-only app).</p>
+</div></section>
+
+<section class="band" id="content" style="background:var(--card)"><div class="wrap">
+ <h2>The Sanskrit is free to use; most modern translations are not</h2>
+ <p style="max-width:72ch">India protects a literary work for the <b>author's life plus 60 years</b>. The popular open datasets mix public-domain text with translations by living or recently deceased teachers, and even their maintainers have been asked whether those rights were cleared. Plan: <b>bundle only what is clearly free</b>, and write the app's own plain-language translation with a Sanskrit scholar reviewing it.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Source</th><th>Status</th><th>Use it for</th></tr></thead>
+  <tbody id="lic"></tbody>
+ </table></div>
+</div></section>
+
+<style>.arch{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}.arch .card{display:flex;flex-direction:column}.arch .card p{flex:1;margin:6px 0 0;font-size:15px}
+.cost{display:grid;gap:10px}.cost div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}.cost span:last-child{text-align:right;white-space:nowrap}.bar{height:14px;border-radius:4px;background:var(--pea)}
+@media(max-width:860px){.arch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.arch{grid-template-columns:minmax(0,1fr)}.cost div{grid-template-columns:minmax(0,1fr) 6em}.cost .bw{display:none}}</style>
+<section class="band" id="tech"><div class="wrap">
+ <h2>Offline-first, no login, and about $25 to put on the Play Store</h2>
+ <div class="arch" id="arch"></div>
+ <h3 style="margin-top:28px">Year-one running cost (estimate)</h3>
+ <div class="cost card" id="cost"></div>
+ <p class="mut small">Audio sizing: one verse of about 40 seconds at 64 kbps is about 320 KB, so 700 verses is about 224 MB per voice. Six voices is about 1.3 GB, inside R2's free 10 GB with free downloads.</p>
+</div></section>
+
+<style>.tl{position:relative;display:grid;gap:14px;padding-left:28px}.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line)}.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--saf);border:3px solid var(--bg)}.tl .d{font-weight:700;color:var(--pea);white-space:nowrap}</style>
+<section class="band" id="road" style="background:var(--card)"><div class="wrap">
+ <h2>Use Gita Jayanti on 20 Dec to find testers, launch by March 2027</h2>
+ <p class="mut small">Dates after December are estimates for a part-time solo build.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="risks"><div class="wrap">
+ <h2>Five ways this could go wrong, and the guard for each</h2>
+ <div class="grid" id="riskgrid"></div>
+</div></section>
+
+<style>.dec .card{border-top:4px solid var(--saf)}.rec{display:inline-block;margin-top:8px;font-weight:700;color:var(--pea)}</style>
+<section class="band dec" id="decide" style="background:var(--card)"><div class="wrap">
+ <h2>Four choices only you can make</h2>
+ <div class="grid" id="decgrid"></div>
+ <h3 style="margin-top:32px">Sources</h3>
+ <ul class="small" id="src" style="columns:2 280px;padding-left:18px"></ul>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Wheel: 18 chapters */
+const ch=[["Arjuna Vishada Yoga","Arjuna's despair",47],["Sankhya Yoga","The eternal self",72],["Karma Yoga","Action without clinging",43],["Jnana Karma Sanyasa Yoga","Knowledge and action",42],["Karma Sanyasa Yoga","Renouncing the fruits",29],["Dhyana Yoga","Meditation",47],["Jnana Vijnana Yoga","Knowing and realising",30],["Akshara Brahma Yoga","The imperishable",28],["Raja Vidya Raja Guhya Yoga","The royal secret",34],["Vibhuti Yoga","Divine glories",42],["Vishvarupa Darshana Yoga","The universal form",55],["Bhakti Yoga","Devotion",20],["Kshetra Kshetrajna Vibhaga Yoga","Field and knower",34],["Gunatraya Vibhaga Yoga","The three gunas",27],["Purushottama Yoga","The supreme person",20],["Daivasura Sampad Vibhaga Yoga","Divine and demonic traits",24],["Shraddhatraya Vibhaga Yoga","Three kinds of faith",28],["Moksha Sanyasa Yoga","Freedom by letting go",78]];
+const done=5,cx=200,cy=200,R=172,r=40;let svg=`<circle cx="200" cy="200" r="186" fill="none" stroke="var(--saf)" stroke-width="10"/><circle cx="200" cy="200" r="186" fill="none" stroke="var(--bg)" stroke-width="2" stroke-dasharray="2 6"/><circle cx="200" cy="200" r="172" fill="none" stroke="var(--pea)" stroke-width="3"/>`;
+ch.forEach((c,i)=>{const a=(i/18)*Math.PI*2-Math.PI/2,w=0.13,p=(ang,rad)=>`${(cx+Math.cos(ang)*rad).toFixed(1)},${(cy+Math.sin(ang)*rad).toFixed(1)}`;
+ const fill=i<done?'var(--saf)':i===done?'var(--pea)':'var(--line)';
+ svg+=`<path class="spoke" data-i="${i}" tabindex="0" role="button" aria-label="Chapter ${i+1}, ${c[0]}" d="M${p(a-w/2.4,r)} L${p(a-w/3.2,R-8)} L${p(a+w/3.2,R-8)} L${p(a+w/2.4,r)} Z" fill="${fill}" opacity="${i<=done?1:.75}"/>`;
+ svg+=`<text x="${(cx+Math.cos(a)*(R-26)).toFixed(1)}" y="${(cy+Math.sin(a)*(R-26)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-family="Hind" fill="${i<done?'#3a2100':'var(--ink)'}" pointer-events="none">${i+1}</text>`});
+svg+=`<circle cx="200" cy="200" r="44" fill="var(--pea)"/><circle cx="200" cy="200" r="34" fill="var(--bg)"/><text x="200" y="196" text-anchor="middle" font-family="Gotu" font-size="15" fill="var(--ink)">5 of 18</text><text x="200" y="214" text-anchor="middle" font-family="Hind" font-size="11" fill="var(--mut)">chapters</text>`;
+$('wheel').innerHTML=svg;
+const pick=i=>{document.querySelectorAll('.spoke').forEach(s=>s.classList.toggle('sel',+s.dataset.i===i));const c=ch[i];$('chip').innerHTML=`<b>Chapter ${i+1}: ${esc(c[0])}</b><br><span class="mut">${esc(c[1])} · ${c[2]} verses${i===12?' (34 or 35 by edition)':''}${i<done?' · read':i===done?' · reading now':''}</span>`};
+$('wheel').addEventListener('click',e=>{const s=e.target.closest('.spoke');if(s)pick(+s.dataset.i)});
+$('wheel').addEventListener('keydown',e=>{const s=e.target.closest('.spoke');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+s.dataset.i)}});
+
+/* Apps */
+const apps=[
+["Bhagavad Gita For All (BGFA)","Android, iPhone","7-day trial, then paid","Video per shloka, life-topic browsing, AI chat","Early paywall; surprise-charge complaints"],
+["Bhagavad Gita for All (audio)","iPhone","Free","Audio in 11 Indian languages incl. Bengali","Different maker; no Android listing found"],
+["Bhagavad Gita, Krishna Bhakti (JKYog)","Android, iPhone","Free, no ads","Commentary in several languages, badges, treasure hunts, leaderboards","One teacher's commentary; large app (179 MB on iPhone)"],
+["Bhagavad-gita As It Is (BBT)","iPhone","$4.99","Prabhupada's full purports, several languages","Paid; one tradition's reading"],
+["10 Minute Gita","iPhone","Free, no ads","239 daily readings, audio with word highlighting, offline","English only; a reviewer says readings take 20 to 30 min"],
+["Updesh Daily","iPhone","Free forever","22 scholars' commentaries, home-screen verse, reading paths","No Android listing found"],
+["GitaVani","iPhone","Free, no tracking","Sanskrit chant for every verse, 17 scholars","No Android listing found"],
+["Arutra: Gita and Naam Jap","Android (100K+)","Free; some books paid","Digital mala, streaks, sadhana tracking","Gita is one feature of many; shares activity data per its listing"],
+["BhagavadGita.io","Web, open-source Flutter app","Free, nonprofit","Clean reader, open API and dataset","A Reddit user found its English commentary weak"],
+["Dharmik, WirelessAlien Gita","F-Droid","Free, GPL","No ads, offline, audio, several commentaries","Plain interface; Hindi and English only"],
+["Small ad-supported readers","Android, iPhone","Ads; pay to remove","Basic text and audio","Ads inside scripture; little guidance"]];
+$('apps').innerHTML=apps.map(a=>`<tr><td><b>${esc(a[0])}</b></td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td><td>${esc(a[4])}</td></tr>`).join('');
+
+/* Needs */
+const needs=[
+["No tricks with money","Free means free: no trial, no card, no auto-renew.","BGFA reviewers on surprise ₹697 charges."],
+["Know where to start","Guided paths for beginners instead of starting at chapter 1, which reads as a list of warriors.","r/hinduism: \"hard to understand\", ready to give up. Updesh built reading paths for this."],
+["Verses for a hard day","Find verses by feeling: anxiety, grief, anger, fear, duty.","BGFA's topic browsing; YouVersion says anxiety and comfort lead its searches."],
+["Small daily pieces","A reading that fits a commute, with audio.","10 Minute Gita split the Gita into 239 readings."],
+["Clear narration in my language","Simple Hindi, English, and regional audio with on-screen text.","BGFA user asking for simpler Hindi or English audio."],
+["Large, readable text","Font size control for older eyes; Bengali and other scripts.","An Aurobindo Gita app review: the type is too small to use."],
+["Depth when I want it","Sanskrit, word meanings, several commentaries side by side, chanting.","Updesh and GitaVani lead with many commentaries and Sanskrit audio."],
+["Read together","A small circle of family or friends on the same plan.","YouVersion: people stay consistent when friends read along."]];
+$('needgrid').innerHTML=needs.map(n=>`<div class="card need"><h3>${esc(n[0])}</h3><p style="margin:0">${esc(n[1])}</p><p class="ev">${esc(n[2])}</p></div>`).join('');
+
+/* Personas */
+const ppl=[
+["Casual listener","Rohan, 29, Bengaluru commute","Wants 5 minutes of calm with no homework.",[["8:10 am","Reminder shows one line of today's verse"],["Tap","Audio plays: Sanskrit, then plain Hindi or English"],["5 min","Done. The day counts toward the week's rhythm"],["Weekend","One-screen recap of the week's verses"]]],
+["Serious student","Meera, 52, learning chapter 12 by heart","Wants Sanskrit, word meanings and more than one commentary.",[["Study","Verse with word-by-word meanings and two commentaries side by side"],["Chant","Line-by-line repeat at slow speed"],["Memorise","Spaced review cards for the verses she marks"],["Notes","Private notes and highlights, exported as text"]]],
+["Seeker on a hard day","Arjun, 34, just lost his job","Opens the app once, in a bad moment.",[["Feeling","Picks \"worry about the future\""],["Verses","Five short verses with plain explanations"],["Save","Keeps two of them on his home screen"],["Next day","Optional, gentle follow-up verse; nothing if he declined"]]],
+["Elder devotee","Dida, 71, Kolkata, reads Bengali","Wants large Bengali text and audio, and no accounts.",[["Open","No sign-up; Bengali chosen on first screen"],["Read","Sanskrit in Bengali script, extra-large font"],["Listen","Full chapter plays with the screen off"],["Share","Sends a verse card to the family WhatsApp group"]]]];
+let pi=0;const drawP=()=>{$('ptabs').innerHTML=ppl.map((p,i)=>`<button role="tab" aria-selected="${i===pi}" data-i="${i}">${esc(p[0])}</button>`).join('');const p=ppl[pi];$('pname').textContent=p[1];$('pneed').textContent=p[2];$('pflow').innerHTML=p[3].map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('')};
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.i;drawP()}});drawP();
+
+/* Streak vs rhythm */
+const base=[1,1,1,1,1,0,1, 1,1,1,1,1,1,1, 1,1,0,1,1,1,1, 1,1,1,1,1,0,1];let days=base.slice();
+$('dows').innerHTML=['M','T','W','T','F','S','S'].map(d=>`<div class="dow">${d}</div>`).join('');
+const drawS=()=>{$('cal').innerHTML=days.map((d,i)=>`<button class="${d?'on':''}" data-i="${i}" aria-pressed="${!!d}" aria-label="Day ${i+1}, ${d?'read':'missed'}">${i+1}</button>`).join('');
+ let s=0;for(let i=days.length-1;i>=0&&days[i];i--)s++;
+ const wk=[0,1,2,3].map(w=>days.slice(w*7,w*7+7).reduce((a,b)=>a+b,0)),kept=wk.filter(x=>x>=5).length,tot=days.reduce((a,b)=>a+b,0);
+ $('streak').textContent=s+' day'+(s===1?'':'s');$('smsg').innerHTML=s<7?'<span class="no">Streak broke. Most apps show a reset to zero here.</span>':'<span class="mut">One missed day will reset this.</span>';
+ $('rhythm').textContent=kept+' of 4 weeks';$('rbar').style.width=(kept/4*100)+'%';$('rmsg').innerHTML=`<span class="mut">${tot} days read this month. A missed day only matters if a week falls below 5.</span>`};
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){days[+b.dataset.i]^=1;drawS()}});$('reset').addEventListener('click',()=>{days=base.slice();drawS()});drawS();
+
+const game=[["Weekly rhythm","5 of 7 days keeps the week. Two rest days built in, never sold."],["The chariot wheel","18 spokes fill as chapters finish. The home screen is the wheel."],["Milestones of meaning","Marks like \"Finished chapter 2\" or \"Learned 2.47 by heart\", not points."],["Verse memory","Spaced review for verses a user marks; chant-along checks recall."],["Sangha circles","Private groups of up to about 12 on the same plan; see who read today, no ranks."],["Seasonal challenges","18 days, one chapter a day, around Gita Jayanti; certificate card to share."]];
+$('gamegrid').innerHTML=game.map(g=>`<div class="card"><h3>${esc(g[0])}</h3><p style="margin:0">${esc(g[1])}</p></div>`).join('');
+
+/* Reminders */
+const rem=[["User picks the time","Suggested slots: dawn, commute, bedtime. Asked after the first verse, not at install, since Android 13+ needs notification permission."],["Carry the verse, not guilt","The notification shows a line of today's verse. Never \"You'll lose your streak\"."],["Back off when ignored","After 3 ignored days, offer to move the time or pause. After 7, stop and wait."],["No exact-alarm permission","Android 14 denies exact alarms to new installs by default, and Play limits the alternative to alarm and calendar apps. A 10-minute window is fine for a daily verse."],["Festival nudges, opt-in","Gita Jayanti, Ekadashi, Janmashtami: off by default, one tap to turn on."],["Quiet by design","At most one reminder a day. Home-screen widget as the silent option."]];
+$('remgrid').innerHTML=rem.map(r=>`<div class="card"><h3>${esc(r[0])}</h3><p style="margin:0">${esc(r[1])}</p></div>`).join('');
+
+/* Features */
+const feat=[["Launch (MVP)","All 700 verses: Sanskrit in Devanagari, Bengali script and roman letters, word meanings|Translation dial per verse: Sanskrit, word by word, faithful, plain, everyday English or Bengali, with a note on what the simple version leaves out|Picture cards for the 108 best-known verses|Today: one short reading with audio, 3 to 7 minutes|Listen mode: background play, speed, sleep timer, chapter downloads|Paths: 21-day Essence, full Gita in about 240 readings, Gita for hard days|Wheel, weekly rhythm, card collection, one daily reminder|Font size, dark mode, offline, no account, no ads, no purchases"],["Wave 2 (about 3 months after launch)","Picture cards for all 700 verses|Recall game: see the picture, remember the verse, flip to check|Optional tips (₹100, ₹500, ₹1,000) through Google Play|Chant along and memorise mode with spaced review|Public-domain commentaries side by side|Home-screen widget; more audio languages"],["Wave 3 (later)","Library grows: Upanishads, Ashtavakra Gita, Yoga Sutras, Hanuman Chalisa|A separate wisdom shelf: Chanakya's sayings|Ask the Gita: answers only from verses, always cites them|Gita Jayanti 18-day community challenge|iPhone version from the same code"]];
+$('fcols').innerHTML=feat.map(f=>`<div class="card"><h3>${esc(f[0])}</h3><ul>${f[1].split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* Similes */
+const ico={
+clothes:'<path d="M14 14l8-6h8l8 6-5 6-3-2v24H22V18l-3 2z" fill="none" stroke="var(--saf)" stroke-width="2.4" stroke-linejoin="round"/>',
+tortoise:'<ellipse cx="26" cy="30" rx="15" ry="10" fill="var(--pea)"/><path d="M14 30h24M26 20v20M18 24l16 12M34 24L18 36" stroke="var(--bg)" stroke-width="1.6"/><circle cx="43" cy="30" r="4" fill="var(--saf)"/>',
+ocean:'<path d="M6 34c6-4 10 4 16 0s10 4 16 0 10 4 12 2v12H6z" fill="var(--pea)"/><path d="M14 8c2 8-2 14 2 24M40 8c-2 8 2 14-2 24" stroke="var(--saf)" stroke-width="2.4" fill="none"/>',
+fire:'<path d="M26 44c-9 0-12-8-8-15 2 4 5 4 5 0 0-6 4-11 9-14-2 6 8 10 8 19 0 6-5 10-14 10z" fill="var(--saf)"/><path d="M10 16c6-4 10 0 16-3s10 1 16-2" stroke="var(--mut)" stroke-width="3" fill="none" opacity=".7"/>',
+lotus:'<ellipse cx="26" cy="32" rx="18" ry="8" fill="var(--pea)"/><circle cx="20" cy="30" r="2.4" fill="var(--bg)"/><circle cx="31" cy="33" r="1.8" fill="var(--bg)"/><path d="M26 32V22" stroke="var(--pea)" stroke-width="2"/><path d="M26 22c-6-2-6-10 0-14 6 4 6 12 0 14z" fill="var(--lot)"/>',
+lamp:'<path d="M14 38h24l-3 6H17z" fill="var(--saf)"/><path d="M26 34c-4 0-5-5-3-9 1-3 3-6 3-10 0 4 2 7 3 10 2 4 1 9-3 9z" fill="var(--saf)"/><path d="M26 34V30" stroke="var(--bg)" stroke-width="1.5"/>',
+tree:'<path d="M26 10v26" stroke="var(--pea)" stroke-width="3"/><path d="M26 10C18 8 12 4 8 4M26 10c8-2 14-6 18-6M26 10c-4-4-6-6-6-8" stroke="var(--saf)" stroke-width="2.4" fill="none"/><circle cx="18" cy="30" r="7" fill="var(--pea)"/><circle cx="34" cy="28" r="8" fill="var(--pea)"/><circle cx="26" cy="40" r="7" fill="var(--pea)"/>'};
+const sim=[["2.22","clothes","Changing worn clothes for new ones, as the self takes a new body"],["2.58","tortoise","A tortoise drawing in its limbs, as the wise draw in their senses"],["2.70","ocean","Rivers pouring into a full, still ocean that does not overflow"],["3.38","fire","Fire hidden by smoke, a mirror by dust: desire covers wisdom"],["5.10","lotus","A lotus leaf that water cannot wet"],["6.19","lamp","A lamp in a windless place: the steady, meditating mind"],["15.1","tree","A tree with its roots above and branches below"]];
+$('similes').innerHTML=sim.map(x=>`<div class="card"><svg viewBox="0 0 52 52" aria-hidden="true">${ico[x[1]]}</svg><div><span class="ref">${esc(x[0])}</span><br><span style="font-size:15px">${esc(x[2])}</span></div></div>`).join('');
+const pic=[["Three kinds of card","The Gita's own image where it has one; a small set of symbols for recurring ideas (action, the self, devotion); a battlefield map for chapter 1."],["Krishna shown symbolically","A flute, chariot, peacock feather or silhouette, never a generated face, since AI often gets sacred details wrong."],["Made in your home lab","ComfyUI with FLUX.1 [schnell], which allows commercial use (FLUX.1 [dev] does not). One style LoRA so all 700 match. Every card checked by hand."],["Sized for phones","About 150 KB each as WebP: 700 cards is about 105 MB, downloaded a chapter at a time."]];
+$('picplan').innerHTML=pic.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><p style="margin:0">${esc(p[1])}</p></div>`).join('');
+
+/* Money and stores */
+const money=[["Never asks for money","No paywall, trial, subscription or ads. No feature is ever locked."],["Tips, not donations","Three one-time Google Play products: ₹100, ₹500, ₹1,000. Repeatable, unlock nothing. Called tips because this is not a registered charity."],["Where it appears","In Settings, and once after finishing all 18 chapters. Never on launch, never mid-reading."],["Why not at launch","Zero purchases makes \"free\" impossible to doubt. Tips need a Play merchant account and BillDesk KYC, and Google keeps about 15%."]];
+$('moneygrid').innerHTML=money.map(m=>`<div class="card"><h3>${esc(m[0])}</h3><p style="margin:0">${esc(m[1])}</p></div>`).join('');
+const stores=[["APK on GitHub","Now, for testers","Free","Each phone allows installs from that source once; APKs don't auto-update; looks like a scam to many elders"],["F-Droid","At launch","Free","Must be open source with no tracking; uses a plain coffee link, not Play billing"],["Indus Appstore","At launch, if fee is small","Was free for year one; check today's fee","Smaller audience; 12 Indian languages"],["Google Play","Main launch","$25 once","12 testers for 14 days first; 'In-app purchases' label once tips arrive"],["Verification","Global in 2027","Covered by the same $25","Sideloaded apps on certified phones will need a verified developer"]];
+$('stores').innerHTML=stores.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* Library */
+const lib=[["Now: Bhagavad Gita","All 700 verses, picture cards, translation dial."],["Next: close cousins","Upanishads (the Katha shares lines with the Gita), Ashtavakra Gita, Yoga Sutras, Hanuman Chalisa. Label each commentary by its tradition."],["Wisdom shelf","Chanakya's sayings as daily cards, labelled \"traditionally attributed\", kept apart from scripture."],["Manusmriti: your call","The most disputed Hindu text in India today, over caste and women's rights; others read it as a record of its time. If added, present it as history with context, not as daily advice."]];
+$('libgrid').innerHTML=lib.map(l=>`<div class="card"><h3>${esc(l[0])}</h3><p style="margin:0">${esc(l[1])}</p></div>`).join('');
+
+/* Licensing */
+const lic=[["Sanskrit verses","ok","Free (ancient text)","Core text, every verse"],["gita/gita dataset (Unlicense)","chk","Check each translator","Verse structure, transliteration, word meanings"],["Edwin Arnold (1885), K. T. Telang (1882)","ok","Public domain","Classic English verse; Arnold's LibriVox audio is public domain"],["Swami Sivananda (d. 1963)","chk","Likely free in India since 2024","Commentary; confirm the edition's date"],["Prabhupada (BBT), Mukundananda (JKYog), Chinmayananda, Gita Press","no","Copyrighted","Only with written permission"],["Vedic Scriptures API","chk","Free for non-monetised apps","Bundles modern translations; same checks apply"],["Own plain translation","ok","Yours","Main reading text, scholar-reviewed"],["Chanting audio","chk","Record with a signed release","Volunteer chanters; IIT Kanpur's Gita Supersite got a swami's permission the same way"],["Indic Parler-TTS (AI4Bharat)","chk","Open model; read its licence","Narration of explanations in Sanskrit, Bengali, Hindi and more; human review"]];
+const cls={ok:'ok',chk:'chk',no:'no'},lab={ok:'Safe',chk:'Check',no:'Avoid'};
+$('lic').innerHTML=lic.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td><span class="pill ${cls[l[1]]}">${lab[l[1]]}</span> ${esc(l[2])}</td><td>${esc(l[3])}</td></tr>`).join('');
+
+/* Architecture */
+const arch=[["App","Flutter (recommended) or Kotlin with Jetpack Compose. Android first."],["Content","All text in a bundled SQLite file of a few MB, so reading works offline from day one."],["Audio","MP3s on Cloudflare R2: free egress, 10 GB free storage. Streamed or downloaded per chapter."],["Progress","Stored on the phone. Optional sign-in later only for circles and sync."]];
+$('arch').innerHTML=arch.map(a=>`<div class="card"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div>`).join('');
+const cost=[["Play developer account",25,"$25 once"],["Audio hosting (R2)",0,"$0"],["Privacy page (GitHub Pages)",0,"$0"],["Picture cards (home lab, FLUX schnell)",0,"$0 plus your time"],["Ask the Gita (Wave 3)",null,"Per use"]];
+$('cost').innerHTML=cost.map(c=>`<div><span>${esc(c[0])}</span><span class="bw"><span class="bar" style="display:block;width:${c[1]===null?0:Math.max(2,c[1]/25*100)}%;${c[1]===null?'':''}"></span></span><span>${esc(c[2])}</span></div>`).join('')+`<p class="small mut" style="margin:4px 0 0">Ask the Gita is the only feature with a bill that grows with users: every question costs model tokens. It waits for Wave 3 with a daily cap, or a small on-device model.</p>`;
+
+/* Timeline */
+const tl=[["7 to 20 Dec 2026","Lock content sources, app name and design prototype. Announce on Gita Jayanti (Sun 20 Dec) and sign up 15+ testers."],["Jan 2027","Build the MVP. Write and review the plain translation for chapters 1 to 6 first, and make the first 108 picture cards."],["Feb 2027","Closed test: at least 12 testers opted in for 14 straight days, which Google requires of new personal accounts."],["Mar 2027","Apply for production access and launch on Google Play."],["Apr to Jun 2027","Wave 2: all 700 picture cards, recall game, optional tips, chant along, more languages."],["Thu 9 Dec 2027","Gita Jayanti: first 18-day community challenge."]];
+$('tl').innerHTML=tl.map(t=>`<div><span class="d">${esc(t[0])}</span><br>${esc(t[1])}</div>`).join('');
+
+/* Risks */
+const risks=[["Copyright claim on a translation","Bundle only public-domain text and your own translation. Keep a source and licence note for every text."],["Errors in your own translation","A named Sanskrit reviewer signs off each chapter. Show the reviewer's name in the app."],["Sectarian pushback","Present the text neutrally; label each commentary by its tradition; no single guru as \"the\" meaning."],["AI says something wrong about scripture","No AI in the MVP. Later, answers only quote verses and show the reference."],["Name clash","Avoid anything close to \"Bhagavad Gita For All\", Sutra, Updesh or Arutra. Search Play and the trademark registry for Nitya first."],["A picture offends","Symbolic style for Krishna, no generated faces; a reviewer checks every card before release."]];
+$('riskgrid').innerHTML=risks.map(r=>`<div class="card"><h3>${esc(r[0])}</h3><p style="margin:0">${esc(r[1])}</p></div>`).join('');
+
+/* Decisions */
+const dec=[["Build stack","Flutter reaches iPhone later from the same code, and the open-source BhagavadGita.io app is Flutter to learn from. Kotlin with Compose feels slightly more native on Android only.","Recommend: Flutter"],["Translation source","Write your own plain translation, scholar-reviewed, plus Arnold and other public-domain texts. Or seek permission from one publisher.","Recommend: own translation plus public domain"],["Launch languages","Each language needs translation, review and audio. Three done well beats eleven done thin.","Recommend: English, Hindi, Bengali"],["App name","A library name that can outgrow the Gita, with the book in the store title.","Recommend: Nitya, if it is free on Play"]];
+$('decgrid').innerHTML=dec.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p style="margin:0">${esc(d[1])}</p><span class="rec">${esc(d[2])}</span></div>`).join('');
+
+const src=[["BGFA on Google Play","https://play.google.com/store/apps/details?id=com.bgfa"],["BGFA on the App Store (India)","https://apps.apple.com/in/app/id6504813763"],["Bhagavad Gita for All, audio app","https://apps.apple.com/us/app/-/id6738123426"],["JKYog Krishna Bhakti, Android stats","https://appgoblin.info/apps/org.jkyog.radhakrishnabhakti"],["JKYog app, App Store","https://apps.apple.com/app/id6463116386"],["Bhagavad-gita As It Is, App Store","https://apps.apple.com/us/app/bhagavad-gita-as-it-is/id1080562426"],["10 Minute Gita","https://apps.apple.com/us/app/6758332047"],["Updesh Daily","https://apps.apple.com/app/id6760954797"],["GitaVani","https://apps.apple.com/us/app/gitavani/id6759077934"],["Arutra on Google Play","https://play.google.com/store/apps/details?id=com.arutra.app"],["Dharmik on F-Droid","https://f-droid.org/packages/com.shub39.dharmik.online/"],["Ved Vyas Foundation on GitHub","https://www.github.com/gita"],["gita/gita dataset licence","https://awesome.ecosyste.ms/projects/github.com%2Fgita%2Fgita"],["Vedic Scriptures dataset","https://www.github.com/vedicscriptures/bhagavad-gita-data"],["Copyright question on that dataset","https://www.github.com/orgs/vedicscriptures/discussions/5"],["India copyright terms","https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/India.html"],["Gita Supersite chanting permission","https://gitasupersite.iitk.ac.in/node/46622"],["Indic Parler-TTS","https://huggingface.co/ai4bharat/indic-parler-tts"],["Streak design and burnout","https://yukaichou.com/?p=38981"],["Streak creep (The Decision Lab)","https://thedecisionlab.com/insights/consumer-insights/streak-creep-the-perils-of-too-much-gamification"],["Habit research summary","https://dev.to/22gstudios/streak-apps-taught-me-one-missed-day-undoes-six-weeks-the-science-says-it-doesnt-so-i-rebuilt-my-53ol"],["YouVersion reading with friends","https://churchleaders.com/news/503794-youversion-bible-app-breaks-download-record.html"],["Android 14 exact alarms","https://developer.android.com/about/versions/14/changes/schedule-exact-alarms"],["Play 12-tester rule","https://support.google.com/googleplay/android-developer/answer/14151465"],["Play $25 fee","https://dev.to/tizoc_araujo_3cd9fb67191f/google-play-personal-account-vs-organization-account-does-the-12-tester-rule-apply-to-you-242n"],["Cloudflare R2 pricing","https://developers.cloudflare.com/r2/pricing"],["Gita Jayanti 2026","https://hindutone.com/festivals/gita-jayanti-2026-date-mokshada-ekadashi/"],["Gita Jayanti 2027","https://ishvaram.com/calendar/festival/mokshada_ekadashi/"],["Picture superiority effect","https://en.wikipedia.org/wiki/Picture_superiority_effect"],["Pictures and similarity","https://www.wikiwand.com/en/articles/Picture_superiority_effect"],["FLUX.1 schnell licence","https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/55"],["Play payments policy","https://support.google.com/googleplay/android-developer/answer/10281818?hl=en"],["Play service fee","https://support.google.com/paymentscenter/answer/112622"],["BillDesk KYC for India","https://support.google.com/paymentscenter/answer/7421525?hl=en"],["Android developer verification","https://developer.android.com/developer-verification"],["F-Droid inclusion policy","https://www.f-droid.org/en/docs/Inclusion_Policy/"],["Indus Appstore developer platform","https://www.phonepe.com/press/phonepe-announces-the-launch-of-the-indus-appstore-developer-platform/"],["Manusmriti debate explained","https://www.outlookindia.com/national/manusmriti-explained-why-an-ancient-text-still-shapes-modern-political-debates"],["Interfaith app example: Coexist","https://apps.apple.com/us/app/id6770147141"],["Plain-English Gita example","https://apps.apple.com/app/id6793108174"],["r/hinduism beginner thread","https://libreddit.winscloud.net/r/hinduism/comments/1crtsdy/is_it_necessary_to_read_gita/"]];
+$('src').innerHTML=src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

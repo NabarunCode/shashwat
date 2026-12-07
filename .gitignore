@@ -1,0 +1,43 @@
+# Secrets and signing keys (never commit)
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+local.properties
+google-services.json
+*.pem
+*.p12
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.iml
+
+# Flutter / Dart build output
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.pub-cache/
+.pub/
+
+# Android / Gradle build output
+.gradle/
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Large generated media (kept on Cloudflare R2, not in git)
+*.mp3
+*.m4a
+*.wav
+*.ogg
+assets_raw/
+comfyui_output/
