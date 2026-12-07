@@ -169,6 +169,7 @@ def build_verses():
     parsed["1.20"] = (sp20, [l20[0], l20[1].replace("॥", "।"), MOVED_LINE.replace("।", "॥")])
 
     besant = {ch: parse_besant(ch) for ch in range(1, 19)}
+    own = json.loads((OUT / "translations" / "en_shashwat.json").read_text("utf-8"))["verses"]
     # Besant follows the source's 1.20/1.21 split; move the same clause in English.
     clause = "And spake this word to Hrishîkesha, O Lord of Earth: "
     sa21, en21 = besant[1][21]
@@ -190,7 +191,13 @@ def build_verses():
         vid = f"{ch}.{v}"
         # Besant, like the source, counts Arjuna's question as 13.1
         b = besant[ch].get(v + 1 if ch == 13 else v)
-        en_faithful = b[1] if b else None
+        en_classic = b[1] if b else None
+        mine = own.get(vid, {})
+        en = {"faithful": mine.get("faithful"), "plain": mine.get("plain"), "everyday": None,
+              "classic": en_classic}
+        en_src = {k: "en-shashwat" for k in ("faithful", "plain") if en[k]}
+        if en_classic:
+            en_src["classic"] = "en-besant"
         verses.append({
             "id": vid,
             "chapter": ch,
@@ -203,12 +210,12 @@ def build_verses():
             "iast": iast(lines),
             "words": [],
             "translations": {
-                "en": {"faithful": en_faithful, "plain": None, "everyday": None},
+                "en": en,
                 "hi": {"faithful": None, "plain": None, "everyday": None},
                 "bn": {"faithful": None, "plain": None, "everyday": None},
             },
             # which source each filled translation comes from (ids in "sources")
-            "translation_sources": {"en": {"faithful": "en-besant"}} if en_faithful else {},
+            "translation_sources": {"en": en_src},
             "passage": None,
             "sources": ["sa-gitasupersite"] + (["corrected"] if sid in CORRECTIONS or sid in ("1.20", "1.21") else []),
         })
@@ -254,6 +261,8 @@ SOURCES = [
      "licence": "Ancient text, public domain. Bengali script and IAST generated from it by this project (CC0)."},
     {"id": "corrected", "title": "Sanskrit corrected by this project after a cross-check with vedicscriptures/bhagavad-gita-data; see tools/dataset/build_dataset.py CORRECTIONS",
      "licence": "CC0"},
+    {"id": "en-shashwat", "credit": "Shashwat translation (draft)", "title": "Shashwat's own English, written from the Sanskrit; draft pending scholar review. Source file: data/translations/en_shashwat.json",
+     "licence": "Ours, CC0"},
     {"id": "en-besant", "credit": "Annie Besant, 1922", "title": "Annie Besant, The Bhagavad-Gita, 4th edition (G. A. Natesan, Madras, 1922), transcribed on Wikisource",
      "licence": "Public domain (published 1922; Besant died 1933). Footnotes left out."},
     {"id": "en-arnold", "credit": "Edwin Arnold, 1885", "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg eBook #2388", "licence": "Public domain (Arnold died 1904)"},

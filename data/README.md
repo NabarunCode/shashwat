@@ -44,11 +44,12 @@ python3 tools/dataset/check_dataset.py        # add --no-network to skip the cro
     "iast": "...",                     // roman letters, no dandas
     "words": [],                       // later: [{ "sa": "karmaṇi", "meaning": { "en": "...", "hi": "...", "bn": "..." } }]
     "translations": {
-      "en": { "faithful": "Thy business is with the action only...", "plain": null, "everyday": null },
+      "en": { "faithful": "You have a right to the work alone...", "plain": "Do your work...",
+              "everyday": null, "classic": "Thy business is with the action only..." },
       "hi": { "faithful": null, "plain": null, "everyday": null },
       "bn": { "faithful": null, "plain": null, "everyday": null }
     },
-    "translation_sources": { "en": { "faithful": "en-besant" } },  // who wrote each filled translation
+    "translation_sources": { "en": { "faithful": "en-shashwat", "plain": "en-shashwat", "classic": "en-besant" } },
     "passage": null,                   // later: { "start": "2.54", "end": "2.72" }
     "sources": ["sa-gitasupersite"]    // ids into the top-level "sources" list
   }]
@@ -63,12 +64,14 @@ Rules the app can rely on:
   puruṣaṃ caiva..."). It is included as id `13.0`, `verse: 0`, `extra: true`, and
   is not counted in `verse_count`. Verses are in reading order, so 13.0 comes
   before 13.1.
-- Every translation and word-meaning field may be `null` or empty. Today only
-  `en.faithful` is filled, for all 701 entries, with Annie Besant's public-domain
-  translation (1922 edition). Show the credit from `translation_sources` (for
-  example "Translation: Annie Besant, 1922"). The app's own English, Hindi and
-  Bengali, reviewed by a Sanskrit scholar, will fill the other slots and may
-  later replace Besant; `translation_sources` will say so.
+- Every translation and word-meaning field may be `null` or empty.
+- English modes: `faithful` and `plain` are Shashwat's own translation, written
+  from the Sanskrit (draft until the scholar reviews it; source file
+  `translations/en_shashwat.json`). `classic` is Annie Besant's 1922
+  translation, filled for all 701 entries, shown as a credited "1922
+  translation" option and used as the fallback while our own text is being
+  written. `everyday` is not started. Show the credit from `translation_sources`
+  via each source's short `credit`.
 - Besant's archaic spelling (thee, spake, Pârtha) is kept as printed. Her
   footnotes are left out.
 - New fields may be added; existing fields keep their meaning within a

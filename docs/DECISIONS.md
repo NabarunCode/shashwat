@@ -32,8 +32,7 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Claude writes original plain-English renderings from the Sanskrit (other
   translations read only for understanding, never copied) and simplified
   modern versions of Besant.
-- Status: a pilot of about 15 verses is under review. Which style becomes the
-  default is still pending (see Pending below).
+- Status: pilot reviewed; English style decided in D8.
 
 ### D6. Google Play developer account (7 Dec 2026)
 - Created on shashwatgitaapp@gmail.com (separate from the personal Gmail).
@@ -45,9 +44,19 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   code. The old folder on the PC is not kept in sync.
 - Every locked decision is recorded in this file.
 
+### D8. English translation style (7 Dec 2026)
+- Faithful English: Shashwat's own translation, written by Claude directly from
+  the Sanskrit. Other translations may be read to understand a verse, never
+  copied or reworded.
+- Plain English: a simpler version of our own text (short sentences, everyday
+  words), still true to the Sanskrit.
+- Annie Besant's 1922 translation is kept unchanged as a credited
+  "1922 translation" option, and is the fallback until our text covers a verse.
+- Simplified Besant was tried and dropped: it adds little once our own text exists.
+- All of it is a draft until the Sanskrit scholar reviews it chapter by chapter.
+- Data: `translations.en.faithful` / `plain` / `classic` in data/gita.json.
+
 ## Pending (not locked)
 - App id `in.shashwat.gita`: needs Nabarun's confirmation. It cannot be
   changed after the first Play upload.
-- English translation default: waiting on the pilot review (D5).
-- Placeholder English text in the app until the translation is chosen.
 - On-device build route (how test APKs are built on the PC).
