@@ -58,11 +58,19 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 
 ### D9. Two reading paths (7 Dec 2026)
 - Full reading: every verse in order (default).
-- Wisdom path: 653 of 700 verses. All of Krishna's teaching, Arjuna's questions
+- Wisdom path: 655 of 700 verses. All of Krishna's teaching, Arjuna's questions
   and his crisis, and a few key narrated verses (1.1, 1.47, 11.12, 11.13,
   18.74, 18.76 to 18.78). Skips battle scenes, lists of warriors and 1.33 to 1.44.
 - Data: `kind` and `wisdom` on every verse, `wisdom_count` per chapter.
 - The daily verse can also draw from the Wisdom path.
+
+### D10. Reading groups (7 Dec 2026)
+- Verses that only make sense together (one sentence, a list of names, a
+  quoted speech) are shown as one card, for example 1.2 to 1.3 (Duryodhana goes
+  to Drona and speaks). Aim: easy to skim, not a textbook.
+- Standard verse numbers are kept, for citing, sharing and audio.
+- Data: `group` {start, end} on each verse. Chapters 1 to 6 done (21 groups);
+  the rest are grouped as their English is written.
 
 ## Pending (not locked)
 - App id `in.shashwat.gita`: needs Nabarun's confirmation. It cannot be

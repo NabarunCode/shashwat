@@ -85,6 +85,32 @@ WISDOM_SKIP = {"1.21", "1.22", "1.23", "1.33", "1.34", "1.36", "1.37", "1.38", "
 WISDOM_ADD = {"1.1", "1.47", "11.12", "11.13", "18.74", "18.76", "18.77", "18.78"}
 
 
+# Reading groups (decision D10): runs of verses that form one sentence or one
+# moment, shown together as one card. Verse numbers stay the same. Chapters 7 to
+# 18 are grouped when their English is written.
+GROUPS = [
+    ("1.2", "1.3"), ("1.4", "1.6"), ("1.7", "1.9"), ("1.15", "1.18"), ("1.20", "1.23"),
+    ("1.24", "1.25"), ("1.26", "1.30"), ("1.33", "1.34"), ("1.38", "1.39"),
+    ("2.42", "2.44"), ("2.62", "2.63"),
+    ("3.10", "3.12"), ("3.17", "3.18"), ("3.22", "3.24"),
+    ("4.25", "4.30"),
+    ("5.8", "5.9"), ("5.27", "5.28"),
+    ("6.11", "6.14"), ("6.20", "6.23"), ("6.24", "6.25"), ("6.37", "6.38"),
+]
+
+
+def group_index():
+    idx = {}
+    for start, end in GROUPS:
+        ch, a = map(int, start.split("."))
+        ch2, b = map(int, end.split("."))
+        assert ch == ch2 and a < b, (start, end)
+        for n in range(a, b + 1):
+            assert f"{ch}.{n}" not in idx, f"{ch}.{n} in two groups"
+            idx[f"{ch}.{n}"] = {"start": start, "end": end}
+    return idx
+
+
 def kind_of(speaker):
     return {"krishna": "teaching", "arjuna": "question"}.get(speaker, "narration")
 
@@ -199,6 +225,7 @@ def build_verses():
     besant[1][20] = (sa20, en20.rstrip(",") + ", and spake this word to Hrishîkesha, O Lord of Earth:")
     besant[1][21] = (sa21, en21[len(clause):])
 
+    groups = group_index()
     verses, current = [], None
     for sid in raw:
         ch, v = map(int, sid.split("."))
@@ -228,6 +255,7 @@ def build_verses():
             "speaker_line": SPEAKER_LINE[speaker] if speaker else None,
             "kind": kind_of(current),            # teaching | question | narration
             "wisdom": in_wisdom(vid, current, extra),  # on the Wisdom path
+            "group": groups.get(vid),            # read together with neighbours (D10)
             "devanagari": "\n".join(lines),
             "bengali": bengali(lines),
             "iast": iast(lines),
@@ -242,6 +270,12 @@ def build_verses():
             "passage": None,
             "sources": ["sa-gitasupersite"] + (["corrected"] if sid in CORRECTIONS or sid in ("1.20", "1.21") else []),
         })
+    # a group is never split by the Wisdom path: if any verse in it is on the path, all are
+    for g in {tuple(v["group"].values()) for v in verses if v["group"]}:
+        members = [v for v in verses if v["group"] and tuple(v["group"].values()) == g]
+        if any(v["wisdom"] for v in members):
+            for v in members:
+                v["wisdom"] = True
     return verses
 
 

@@ -48,7 +48,8 @@ no Manusmriti in v1; own and public-domain translations only; Play developer
 account created ("Shashwat App", personal); this private repo is the source
 of truth.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
-Reading paths: full text (default) and a Wisdom path of 653 verses (D9).
+Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
+Reading groups: linked verses shown as one card, numbers kept (D10).
 Pending: app id `in.shashwat.gita`; on-device build route.
 
 ## How to work with Nabarun

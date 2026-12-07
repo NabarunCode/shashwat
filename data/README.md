@@ -42,6 +42,7 @@ python3 tools/dataset/check_dataset.py        # add --no-network to skip the cro
     "speaker_line": null,              // "श्रीभगवानुवाच" etc. only where the book prints it
     "kind": "teaching",                // teaching (Krishna) | question (Arjuna) | narration
     "wisdom": true,                    // on the Wisdom path (D9)
+    "group": { "start": "1.4", "end": "1.6" },  // or null: read with neighbours (D10)
     "devanagari": "line 1।\nline 2॥", // half-verses joined by \n, no verse number
     "bengali": "...",                  // same Sanskrit in Bengali script
     "iast": "...",                     // roman letters, no dandas
@@ -78,9 +79,15 @@ Rules the app can rely on:
 - Besant's archaic spelling (thee, spake, Pârtha) is kept as printed. Her
   footnotes are left out.
 - Two reading paths (D9): the full text reads every verse in order; the
-  Wisdom path reads only verses with `wisdom: true` (653 of 700), skipping
+  Wisdom path reads only verses with `wisdom: true` (655 of 700), skipping
   battle scenes, lists of warriors and Arjuna's family-and-caste argument
   (1.33 to 1.44) but keeping his crisis. Rules are in `build_dataset.py`.
+- Reading groups (D10): verses that form one sentence or moment share a
+  `group`. Show a group as one card labelled "1.4 to 1.6", with each verse's
+  text in order (the Plain English is written to flow when joined). Never start
+  Today, a share card or audio in the middle of a group. Verse numbers never
+  change. A group is never split by the Wisdom path. Chapters 1 to 6 are
+  grouped; 7 to 18 get groups when their English is written.
 - New fields may be added; existing fields keep their meaning within a
   `schema_version`.
 
