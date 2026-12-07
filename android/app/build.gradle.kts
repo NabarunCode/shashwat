@@ -19,7 +19,7 @@ if (keystorePropertiesFile.exists()) {
 val hasUploadKey = keystorePropertiesFile.exists()
 
 android {
-    namespace = "`in`.shashwat.gita"
+    namespace = "in.shashwat.gita"
     // Google Play needs target API 36 (Android 16) or higher for new apps.
     compileSdk = maxOf(flutter.compileSdkVersion, 36)
     ndkVersion = flutter.ndkVersion
@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         // Permanent once the app is on Google Play. See README.md ("App id").
-        applicationId = "`in`.shashwat.gita"
+        applicationId = "in.shashwat.gita"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
