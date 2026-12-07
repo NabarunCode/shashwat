@@ -55,6 +55,7 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Simplified Besant was tried and dropped: it adds little once our own text exists.
 - All of it is a draft until the Sanskrit scholar reviews it chapter by chapter.
 - Data: `translations.en.faithful` / `plain` / `classic` in data/gita.json.
+- Status (7 Dec 2026): Faithful and Plain written for all 701 entries (700 + 13.0).
 
 ### D9. Two reading paths (7 Dec 2026)
 - Full reading: every verse in order (default).
@@ -69,8 +70,8 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   quoted speech) are shown as one card, for example 1.2 to 1.3 (Duryodhana goes
   to Drona and speaks). Aim: easy to skim, not a textbook.
 - Standard verse numbers are kept, for citing, sharing and audio.
-- Data: `group` {start, end} on each verse. Chapters 1 to 6 done (21 groups);
-  the rest are grouped as their English is written.
+- Data: `group` {start, end} on each verse. All 18 chapters done (43 groups,
+  7 Dec 2026).
 
 ## Pending (not locked)
 - App id `in.shashwat.gita`: needs Nabarun's confirmation. It cannot be

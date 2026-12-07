@@ -86,8 +86,8 @@ Rules the app can rely on:
   `group`. Show a group as one card labelled "1.4 to 1.6", with each verse's
   text in order (the Plain English is written to flow when joined). Never start
   Today, a share card or audio in the middle of a group. Verse numbers never
-  change. A group is never split by the Wisdom path. Chapters 1 to 6 are
-  grouped; 7 to 18 get groups when their English is written.
+  change. A group is never split by the Wisdom path. All 18 chapters
+  are grouped (43 groups).
 - New fields may be added; existing fields keep their meaning within a
   `schema_version`.
 
