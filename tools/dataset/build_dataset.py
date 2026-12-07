@@ -254,9 +254,9 @@ SOURCES = [
      "licence": "Ancient text, public domain. Bengali script and IAST generated from it by this project (CC0)."},
     {"id": "corrected", "title": "Sanskrit corrected by this project after a cross-check with vedicscriptures/bhagavad-gita-data; see tools/dataset/build_dataset.py CORRECTIONS",
      "licence": "CC0"},
-    {"id": "en-besant", "title": "Annie Besant, The Bhagavad-Gita, 4th edition (G. A. Natesan, Madras, 1922), transcribed on Wikisource",
+    {"id": "en-besant", "credit": "Annie Besant, 1922", "title": "Annie Besant, The Bhagavad-Gita, 4th edition (G. A. Natesan, Madras, 1922), transcribed on Wikisource",
      "licence": "Public domain (published 1922; Besant died 1933). Footnotes left out."},
-    {"id": "en-arnold", "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg eBook #2388", "licence": "Public domain (Arnold died 1904)"},
+    {"id": "en-arnold", "credit": "Edwin Arnold, 1885", "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg eBook #2388", "licence": "Public domain (Arnold died 1904)"},
     {"id": "app-names", "title": "English chapter names written for this app", "licence": "CC0"},
 ]
 

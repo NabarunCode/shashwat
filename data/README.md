@@ -23,7 +23,7 @@ python3 tools/dataset/check_dataset.py        # add --no-network to skip the cro
 ```jsonc
 {
   "schema_version": 1,
-  "sources": [{ "id": "sa-gitasupersite", "title": "...", "licence": "..." }],
+  "sources": [{ "id": "en-besant", "credit": "Annie Besant, 1922", "title": "...", "licence": "..." }],  // "credit" (short, for the UI) only on translations
   "chapters": [{
     "number": 2,
     "name_sa": "साङ्ख्ययोग",          // Devanagari
