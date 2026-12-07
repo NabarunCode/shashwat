@@ -29,6 +29,8 @@ flutter:
 
   assets:
     - assets/data/
+    # The real verse dataset, used straight from data/ so there is one copy.
+    - data/gita.json
 
   # Fonts are bundled (SIL Open Font Licence, see assets/fonts/OFL-*.txt) so the
   # app never downloads anything at runtime.

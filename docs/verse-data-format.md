@@ -2,12 +2,11 @@
 
 The app reads one bundled JSON file at start-up, entirely offline:
 
-1. `assets/data/gita.json` if it exists (the real dataset, copied from
-   `data/gita.json`, which the dataset work produces; its own notes are in
-   `data/README.md`).
+1. `data/gita.json`, the real dataset, bundled straight from the repo's
+   `data/` folder (its notes are in `data/README.md`).
 2. Otherwise `assets/data/verses.sample.json`, a small placeholder sample of
    nine verses (2.22, 2.47, 2.54 to 2.58, 2.70, 6.19). The app then shows a
-   "Test build" notice on the home screen and in Settings.
+   "Test build" notice on the home screen and in Settings. Tests use it.
 
 The parser is `lib/data/models.dart` and `lib/data/verse_library.dart`. The
 format was agreed with the dataset work on 7 Dec 2026.

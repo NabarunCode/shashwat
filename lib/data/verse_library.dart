@@ -19,8 +19,8 @@ class VerseLibrary {
     }
   }
 
-  /// The real dataset, once it is copied in from data/gita.json.
-  static const datasetAsset = 'assets/data/gita.json';
+  /// The real dataset (data/gita.json, see data/README.md).
+  static const datasetAsset = 'data/gita.json';
 
   /// A small sample, used until the real dataset is bundled.
   static const sampleAsset = 'assets/data/verses.sample.json';
