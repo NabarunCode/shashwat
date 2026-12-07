@@ -69,6 +69,8 @@ are read and there are at least `verse_count` of them.
 | `chapter`, `verse` | yes | Integers. Sort order is chapter, then verse. |
 | `verse_end` | no | Last verse of a merged range. |
 | `extra` | no | `true` for verses outside the standard 700 (e.g. `13.0`). Readable in the chapter list, never picked as today's verse. |
+| `kind` | no | `teaching`, `question` or `narration`. |
+| `wisdom` | no | `true` for verses on the Wisdom reading path. When any verse has it, today's verse is drawn only from those. |
 | `speaker` | no | `dhritarashtra`, `sanjaya`, `arjuna` or `krishna`. |
 | `speaker_line` | no | The printed "X उवाच" heading, only where the book prints one. When present, the verse screen shows "Arjuna said" (in the UI language) above the verse. |
 | `devanagari`, `bengali`, `iast` | no | Lines joined by `\n`, no verse number at the end. Bengali readers see `bengali`; others see `devanagari`. `iast` is the Sanskrit translation mode. Use standard IAST (`ṃ`, not `ṁ`); the bundled fonts cover it. |
@@ -88,5 +90,5 @@ are read and there are at least `verse_count` of them.
 - No translation at all: "The translation of this verse is being prepared",
   and the Sanskrit stays on screen. Simple mode shows the same line.
 - No word meanings: the Word mode says they are being prepared.
-- Today's verse (placeholder rule until reading paths exist): one verse a
-  day in reading order, counted from the day the app was first opened.
+- Today's verse (placeholder rule until reading paths exist): one Wisdom-path
+  verse a day in reading order, counted from the day the app was first opened.

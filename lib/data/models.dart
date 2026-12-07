@@ -53,6 +53,8 @@ class Verse {
     required this.verse,
     this.verseEnd,
     this.extra = false,
+    this.kind,
+    this.wisdom,
     this.speaker,
     this.speakerLine,
     this.devanagari,
@@ -75,6 +77,13 @@ class Verse {
 
   /// True for verses outside the standard 700 (for example 13.0).
   final bool extra;
+
+  /// "teaching", "question" or "narration".
+  final String? kind;
+
+  /// True when the verse is on the Wisdom reading path. Null when the data
+  /// does not say.
+  final bool? wisdom;
   final String? speaker;
   final String? speakerLine;
   final String? devanagari;
@@ -118,6 +127,8 @@ class Verse {
       verse: j['verse'] as int,
       verseEnd: j['verse_end'] as int?,
       extra: j['extra'] == true,
+      kind: j['kind'] as String?,
+      wisdom: j['wisdom'] as bool?,
       speaker: j['speaker'] as String?,
       speakerLine: _nonEmpty(j['speaker_line']),
       devanagari: _nonEmpty(j['devanagari']),

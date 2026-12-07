@@ -108,7 +108,8 @@ class VerseLibrary {
   }
 
   /// Today's verse. Placeholder rule until reading paths exist: walk through
-  /// the library one verse per day, counted from the first launch.
+  /// the Wisdom-path verses (else all standard verses) one a day, counted
+  /// from the first launch.
   Verse today(DateTime now, DateTime firstLaunch) {
     final days = DateTime(now.year, now.month, now.day)
         .difference(
@@ -116,7 +117,11 @@ class VerseLibrary {
         )
         .inDays;
     final standard = verses.where((v) => !v.extra).toList();
-    final list = standard.isEmpty ? verses : standard;
+    // Prefer verses on the Wisdom path when the data marks them.
+    final wisdom = standard.where((v) => v.wisdom == true).toList();
+    final list = wisdom.isNotEmpty
+        ? wisdom
+        : (standard.isEmpty ? verses : standard);
     return list[days.abs() % list.length];
   }
 

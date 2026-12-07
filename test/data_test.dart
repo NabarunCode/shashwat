@@ -108,6 +108,19 @@ void main() {
     expect(t.sourceId, 'en-besant');
   });
 
+  test('today picks from wisdom verses when marked', () {
+    final lib = VerseLibrary.parse(
+      '''
+{"schema_version": 1, "verses": [
+  {"id": "1.1", "chapter": 1, "verse": 1, "kind": "question", "wisdom": false},
+  {"id": "2.47", "chapter": 2, "verse": 47, "kind": "teaching", "wisdom": true}]}''',
+    );
+    expect(lib.byId('2.47')!.kind, 'teaching');
+    for (var d = 0; d < 3; d++) {
+      expect(lib.today(DateTime(2027, 1, 1 + d), DateTime(2027)).id, '2.47');
+    }
+  });
+
   test('rejects an unknown schema version', () {
     expect(
       () => VerseLibrary.parse('{"schema_version": 2, "verses": []}'),
