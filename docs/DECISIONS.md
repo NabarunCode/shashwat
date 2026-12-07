@@ -77,6 +77,20 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Android application id and package name `in.shashwat.gita`, used by the
   Flutter app (PR #2). It is permanent once the first build is uploaded to
   Google Play.
+- Update 8 Dec 2026: now permanent. Play Console asked for the package name
+  when the app was created, so `in.shashwat.gita` is reserved to our account.
+
+### D12. App created in Play Console (8 Dec 2026)
+- App "Shashwat: Bhagavad Gita Daily" created in the "Shashwat Gita App"
+  developer account, package `in.shashwat.gita`.
+- Default language English (United Kingdom), type App, price Free (Play
+  allows a change until first publish, never after; we stay Free).
+- Automatic protection left on (installer check in the Play build only;
+  F-Droid and GitHub builds are signed separately and unaffected).
+- Nabarun accepted the Developer Programme Policies, Play app signing Terms
+  and US export laws himself.
+- Next: internal testing, then a closed test (12+ testers for 14 days) before
+  applying for production access. Store listing and content forms not started.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
