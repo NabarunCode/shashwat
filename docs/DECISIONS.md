@@ -56,6 +56,14 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - All of it is a draft until the Sanskrit scholar reviews it chapter by chapter.
 - Data: `translations.en.faithful` / `plain` / `classic` in data/gita.json.
 
+### D9. Two reading paths (7 Dec 2026)
+- Full reading: every verse in order (default).
+- Wisdom path: 653 of 700 verses. All of Krishna's teaching, Arjuna's questions
+  and his crisis, and a few key narrated verses (1.1, 1.47, 11.12, 11.13,
+  18.74, 18.76 to 18.78). Skips battle scenes, lists of warriors and 1.33 to 1.44.
+- Data: `kind` and `wisdom` on every verse, `wisdom_count` per chapter.
+- The daily verse can also draw from the Wisdom path.
+
 ## Pending (not locked)
 - App id `in.shashwat.gita`: needs Nabarun's confirmation. It cannot be
   changed after the first Play upload.

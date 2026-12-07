@@ -77,6 +77,26 @@ CORRECTIONS = {
 # speaking) under Arjuna in 1.21. Standard editions end 1.20 with it.
 MOVED_LINE = "हृषीकेशं तदा वाक्यमिदमाह महीपते।"
 
+# Wisdom path (decision D9): every verse Krishna speaks, plus Arjuna's questions and
+# crisis, plus a few key narrated verses. Left out: battle scenes, lists of warriors,
+# and Arjuna's long argument about family and caste in 1.33-1.44.
+WISDOM_SKIP = {"1.21", "1.22", "1.23", "1.33", "1.34", "1.36", "1.37", "1.38", "1.39",
+               "1.40", "1.41", "1.42", "1.43", "1.44"}
+WISDOM_ADD = {"1.1", "1.47", "11.12", "11.13", "18.74", "18.76", "18.77", "18.78"}
+
+
+def kind_of(speaker):
+    return {"krishna": "teaching", "arjuna": "question"}.get(speaker, "narration")
+
+
+def in_wisdom(vid, speaker, extra):
+    if extra:
+        return False
+    if vid in WISDOM_ADD:
+        return True
+    return speaker in ("krishna", "arjuna") and vid not in WISDOM_SKIP
+
+
 CONS = "[क-हक़-य़]"
 
 
@@ -206,6 +226,8 @@ def build_verses():
             "extra": extra,
             "speaker": current,
             "speaker_line": SPEAKER_LINE[speaker] if speaker else None,
+            "kind": kind_of(current),            # teaching | question | narration
+            "wisdom": in_wisdom(vid, current, extra),  # on the Wisdom path
             "devanagari": "\n".join(lines),
             "bengali": bengali(lines),
             "iast": iast(lines),
@@ -284,6 +306,7 @@ def main():
                 "name_bengali": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.BENGALI),
                 "name": {"en": en, "hi": None, "bn": None},
                 "verse_count": VERSE_COUNTS[i],
+                "wisdom_count": sum(1 for v in verses if v["chapter"] == i + 1 and v["wisdom"]),
             }
             for i, (sa, en) in enumerate(CHAPTERS)
         ],

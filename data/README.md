@@ -30,7 +30,8 @@ python3 tools/dataset/check_dataset.py        # add --no-network to skip the cro
     "name_iast": "sāṅkhyayoga",
     "name_bengali": "সাঙ্খ্যযোগ",      // Sanskrit name in Bengali script
     "name": { "en": "The Path of Knowledge", "hi": null, "bn": null },
-    "verse_count": 72                  // standard count, excludes "extra" verses
+    "verse_count": 72,                 // standard count, excludes "extra" verses
+    "wisdom_count": 69                 // verses on the Wisdom path
   }],
   "verses": [{
     "id": "2.47",                      // "chapter.verse", stable key
@@ -39,6 +40,8 @@ python3 tools/dataset/check_dataset.py        # add --no-network to skip the cro
     "extra": false,                    // true only for 13.0, see below
     "speaker": "krishna",              // dhritarashtra | sanjaya | arjuna | krishna
     "speaker_line": null,              // "श्रीभगवानुवाच" etc. only where the book prints it
+    "kind": "teaching",                // teaching (Krishna) | question (Arjuna) | narration
+    "wisdom": true,                    // on the Wisdom path (D9)
     "devanagari": "line 1।\nline 2॥", // half-verses joined by \n, no verse number
     "bengali": "...",                  // same Sanskrit in Bengali script
     "iast": "...",                     // roman letters, no dandas
@@ -74,6 +77,10 @@ Rules the app can rely on:
   via each source's short `credit`.
 - Besant's archaic spelling (thee, spake, Pârtha) is kept as printed. Her
   footnotes are left out.
+- Two reading paths (D9): the full text reads every verse in order; the
+  Wisdom path reads only verses with `wisdom: true` (653 of 700), skipping
+  battle scenes, lists of warriors and Arjuna's family-and-caste argument
+  (1.33 to 1.44) but keeping his crisis. Rules are in `build_dataset.py`.
 - New fields may be added; existing fields keep their meaning within a
   `schema_version`.
 
