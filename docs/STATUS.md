@@ -12,6 +12,7 @@ Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
   screens, verse screen, Settings, UI text in English, Hindi and Bengali.
   The app bundles `data/gita.json` directly.
 - Language button redrawn as three fanned script cards (PR #3).
+- App screenshots in `docs/screenshots/`, shown at the end of this file.
 - Google Play developer account verified and active (8 Dec 2026).
 - App created in Play Console, package `in.shashwat.gita` (D12, PR #5).
 
@@ -29,3 +30,25 @@ Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 
 ## Pending decisions
 - On-device build route (how test APKs are built on the PC).
+
+## Screenshots (8 Dec 2026)
+From the app on main, rendered by `flutter test test/screenshots_test.dart`.
+They use the small test sample, hence the "Test build" notice. All files are
+in `docs/screenshots/`.
+
+| Welcome | Full home (dark) | Full home (light) |
+|---|---|---|
+| <img src="screenshots/1-welcome.png" width="240"> | <img src="screenshots/2-full-home.png" width="240"> | <img src="screenshots/6-full-home-light.png" width="240"> |
+
+| Verse (dark) | Verse (light) | Read: Wisdom path |
+|---|---|---|
+| <img src="screenshots/3-verse.png" width="240"> | <img src="screenshots/8-verse-light.png" width="240"> | <img src="screenshots/9-read-wisdom-path.png" width="240"> |
+
+| Simple, Bengali (dark) | Simple, Bengali (light) | Simple, English |
+|---|---|---|
+| <img src="screenshots/4-simple-bengali.png" width="240"> | <img src="screenshots/7-simple-bengali-light.png" width="240"> | <img src="screenshots/5-simple-english.png" width="240"> |
+
+Language button (three fanned script cards):
+<img src="screenshots/language-button-cards-dark.png" width="200">
+<img src="screenshots/language-button-cards-light.png" width="200">
+<img src="screenshots/language-button-cards-simple.png" width="200">
