@@ -236,14 +236,16 @@ someone on a hard day; elder Bengali reader in Kolkata (large text, no accounts)
 - Apr to Jun 2027: wave 2. Gita Jayanti 2027: Thu 9 Dec, first 18-day challenge.
 
 ## 9. Open decisions
-1. Flutter vs Kotlin. 2. Translation source (recommend own + public domain).
-3. Launch languages (recommend English, Hindi, Bengali). 4. ~~App name~~ (decided: Shashwat).
-5. Manusmriti in the library or not.
+All five were decided on 7 Dec 2026. See `docs/DECISIONS.md` for the log.
+1. ~~Flutter vs Kotlin~~ (decided: Flutter). 2. ~~Translation source~~ (decided:
+own + public domain, Besant 1922 as English base; default style pending pilot).
+3. ~~Launch languages~~ (decided: English, Hindi, Bengali). 4. ~~App name~~ (decided: Shashwat).
+5. ~~Manusmriti~~ (decided: not in v1).
 
 ## 10. Suggested next steps
-1. Confirm the four decisions above.
-2. Search Play and the trademark registry for the name.
-3. Create the Play developer account (personal; ID ready).
+1. ~~Confirm the decisions above~~ (done 7 Dec 2026).
+2. ~~Search Play and the trademark registry for the name~~ (done).
+3. ~~Create the Play developer account~~ (done 7 Dec 2026).
 4. Line up a Sanskrit reviewer and a Bengali reader.
 5. Mock up the verse screen (translation mode and card flip in detail).
 6. Then start the Flutter project skeleton.

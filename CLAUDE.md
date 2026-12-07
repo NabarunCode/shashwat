@@ -5,6 +5,10 @@ Store title: "Shashwat: Bhagavad Gita Daily". Repo: NabarunCode/shashwat.
 Read `docs/HANDOFF.md` first: it holds the full research, every decision and its
 reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual plan.
 `design/` holds the home screen mockups (Full mode and Simple mode).
+`docs/DECISIONS.md` is the log of every locked decision. When a decision is
+locked, add a dated entry there and update this file to match.
+`docs/HANDOFF-CHATGPT.md` briefs ChatGPT, which also works on this repo: code goes
+through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 
 ## The promise (never break)
 - Free forever: no paywall, trial, subscription, ads or locked feature.
@@ -28,17 +32,21 @@ reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual pl
 ## Content rules
 - Sanskrit text, own scholar-reviewed translation, and public-domain texts only.
   Keep a source and licence note for every text (India: author's life + 60 years).
-- No modern copyrighted commentary without written permission.
+- Never use, or seek permission for, modern copyrighted translations or
+  commentary. English base: Annie Besant (1922 Madras edition, public domain).
 
-## Tech (pending confirmation)
-- Flutter recommended. Bundled SQLite for text. Audio and pictures on Cloudflare
+## Tech
+- Flutter (decided 7 Dec 2026). Bundled SQLite for text. Audio and pictures on Cloudflare
   R2, downloaded per chapter. Progress on device. No AI chat in the MVP.
 - F-Droid build must avoid Google and Firebase libraries.
 
-## Open decisions
-1. Flutter vs Kotlin  2. Translation source  3. Launch languages (EN, HI, BN?)
-4. ~~App name~~ DECIDED 7 Dec 2026: Shashwat (eternal). Clear on Play and in
-   WIPO's global trademark database.  5. Manusmriti in the library?
+## Decisions (details in docs/DECISIONS.md)
+Locked 7 Dec 2026: name Shashwat; Flutter; launch in English, Hindi, Bengali;
+no Manusmriti in v1; own and public-domain translations only; Play developer
+account created ("Shashwat App", personal); this private repo is the source
+of truth.
+Pending: app id `in.shashwat.gita`; default English translation style (pilot
+under review); on-device build route.
 
 ## How to work with Nabarun
 - Verify facts (Play policy, prices, licences, dates) with a web search before
