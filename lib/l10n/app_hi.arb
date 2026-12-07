@@ -67,5 +67,7 @@
   "meaningHeading": "अर्थ",
   "pictureLabel": "श्लोक {id} का चित्र-कार्ड",
   "promiseLine": "हमेशा मुफ़्त। न विज्ञापन, न खाता, न ट्रैकिंग। बिना इंटरनेट चलता है।",
-  "translationCredit": "अनुवाद: {name}"
+  "translationCredit": "अनुवाद: {name}",
+  "switchToSimple": "सरल रूप",
+  "switchToFull": "पूरा रूप"
 }

@@ -504,6 +504,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Translation: {name}'**
   String translationCredit(String name);
+
+  /// No description provided for @switchToSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple view'**
+  String get switchToSimple;
+
+  /// No description provided for @switchToFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full view'**
+  String get switchToFull;
 }
 
 class _AppLocalizationsDelegate

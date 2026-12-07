@@ -260,4 +260,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String translationCredit(String name) {
     return 'অনুবাদ: $name';
   }
+
+  @override
+  String get switchToSimple => 'সহজ ভিউ';
+
+  @override
+  String get switchToFull => 'পুরো ভিউ';
 }

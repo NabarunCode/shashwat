@@ -262,4 +262,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String translationCredit(String name) {
     return 'Translation: $name';
   }
+
+  @override
+  String get switchToSimple => 'Simple view';
+
+  @override
+  String get switchToFull => 'Full view';
 }

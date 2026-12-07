@@ -259,4 +259,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String translationCredit(String name) {
     return 'अनुवाद: $name';
   }
+
+  @override
+  String get switchToSimple => 'सरल रूप';
+
+  @override
+  String get switchToFull => 'पूरा रूप';
 }

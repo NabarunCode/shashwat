@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../data/verse_text.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/l10n_ext.dart';
@@ -211,6 +212,20 @@ class _SimpleHomeState extends State<SimpleHome> {
                         textAlign: TextAlign.center,
                       ),
                     ),
+                  // Full view is one tap away, never hidden in Settings.
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Palette.muted,
+                      minimumSize: const Size.fromHeight(44),
+                      textStyle: TextStyle(
+                        fontFamily: bodyFontOf(context),
+                        fontSize: 16,
+                      ),
+                    ),
+                    onPressed: () => state.mode = AppMode.full,
+                    icon: const Icon(Icons.auto_stories_outlined, size: 20),
+                    label: Text(l10n.switchToFull),
+                  ),
                 ],
               ),
             ),

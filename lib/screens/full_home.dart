@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../data/verse_text.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/chapter_wheel.dart';
@@ -127,6 +128,21 @@ class TodayTab extends StatelessWidget {
                 ],
               ),
             ),
+            // One tap to the big-text view, right on the home screen.
+            OutlinedButton.icon(
+              onPressed: () => state.mode = AppMode.simple,
+              icon: const Icon(Icons.text_fields, size: 18),
+              label: Text(l10n.switchToSimple),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                backgroundColor: Palette.surface,
+                foregroundColor: Palette.saffron,
+                side: const BorderSide(color: Palette.line),
+                shape: const StadiumBorder(),
+              ),
+            ),
+            const SizedBox(width: 8),
             IconButton.outlined(
               tooltip: l10n.settings,
               onPressed: () => Navigator.of(
@@ -378,7 +394,10 @@ class TodayVerseCard extends StatelessWidget {
                         ),
                         onPressed: () => showAudioSoon(context),
                         icon: const Icon(Icons.play_arrow),
-                        label: Text(l10n.listenOneMin),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(l10n.listenOneMin, maxLines: 1),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),

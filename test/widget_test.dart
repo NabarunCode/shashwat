@@ -58,6 +58,17 @@ void main() {
     expect(find.text('This week'), findsNothing);
   });
 
+  testWidgets('home screens switch view in one tap, both ways', (tester) async {
+    final state = await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('Simple view'));
+    await tester.pumpAndSettle();
+    expect(state.mode, AppMode.simple);
+    await tester.ensureVisible(find.text('Full view'));
+    await tester.tap(find.text('Full view'));
+    await tester.pumpAndSettle();
+    expect(state.mode, AppMode.full);
+  });
+
   testWidgets('switching translation mode changes the text', (tester) async {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
     final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
