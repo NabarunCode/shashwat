@@ -132,7 +132,6 @@ class TodayTab extends StatelessWidget {
             // One tap to the big-text view, right on the home screen.
             OutlinedButton(
               onPressed: () => state.mode = AppMode.simple,
-              child: Text(l10n.switchToSimple),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -141,6 +140,7 @@ class TodayTab extends StatelessWidget {
                 side: const BorderSide(color: Palette.line),
                 shape: const StadiumBorder(),
               ),
+              child: Text(l10n.switchToSimple),
             ),
             const SizedBox(width: 8),
             const LanguageButton(),
