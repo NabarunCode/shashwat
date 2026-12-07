@@ -41,3 +41,7 @@ captures/
 *.ogg
 assets_raw/
 comfyui_output/
+
+# Python
+__pycache__/
+*.pyc
