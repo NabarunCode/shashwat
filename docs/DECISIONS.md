@@ -38,6 +38,7 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Created on shashwatgitaapp@gmail.com (separate from the personal Gmail).
 - Personal account, developer name "Shashwat App", $25 one-time fee paid.
 - Declared as a non-trader for the EU. No website listed for now.
+- Identity verified; account active (8 Dec 2026).
 
 ### D7. Source of truth: this repo (7 Dec 2026)
 - This private GitHub repo (NabarunCode/shashwat) holds the current docs and

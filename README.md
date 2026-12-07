@@ -4,6 +4,7 @@ A free Bhagavad Gita app for Android. Free forever, no account, works offline,
 no tracking.
 
 - `CLAUDE.md`: the rules every change must follow.
+- `docs/STATUS.md`: what is done, in progress and next.
 - `docs/DECISIONS.md`: every locked decision, dated.
 - `docs/HANDOFF-CHATGPT.md`: self-contained brief for ChatGPT.
 - `docs/HANDOFF.md`: full research and every decision with its reasons.
@@ -41,6 +42,6 @@ flutter build apk     # needs the Android SDK
 
 ### App id
 
-`in.shashwat.gita`. It cannot change once the app is on Google Play, so
-confirm it before the first Play upload. Release signing is not set up yet;
+`in.shashwat.gita` (locked, D11). It cannot change once the app is on
+Google Play. Release signing is not set up yet;
 release builds currently use the debug key.

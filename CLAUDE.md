@@ -7,6 +7,7 @@ reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual pl
 `design/` holds the home screen mockups (Full mode and Simple mode).
 `docs/DECISIONS.md` is the log of every locked decision. When a decision is
 locked, add a dated entry there and update this file to match.
+`docs/STATUS.md` shows progress: update it whenever work lands or starts.
 `docs/HANDOFF-CHATGPT.md` briefs ChatGPT, which also works on this repo: code goes
 through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 
