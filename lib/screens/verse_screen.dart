@@ -320,6 +320,7 @@ class VerseTextView extends StatelessWidget {
             style: const TextStyle(fontSize: 12, color: Palette.muted),
           ),
         ],
+        TranslationCredit(text: text),
       ],
     );
   }
