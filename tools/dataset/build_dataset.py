@@ -118,6 +118,41 @@ def bengali(lines):
     return "\n".join(out)
 
 
+DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+BESANT_FILE = "besant/Bhagavad-Gita_(Besant_4th)_Discourse_{}.txt"
+
+
+def parse_besant(ch):
+    """Return {verse_number: (sanskrit_block, english)} for one Besant chapter.
+
+    The Wikisource text prints each verse as Sanskrit ending in "॥ n ॥",
+    then the English ending in "(n)". We key on the Sanskrit number, so the
+    English is tied to the verse the book itself prints it under.
+    """
+    t = (RAW / BESANT_FILE.format(ch)).read_text("utf-8")
+    marks = list(re.finditer(r"॥\s*([०-९]+)\s*॥", t))
+    out, prev = {}, 0
+    for i, m in enumerate(marks):
+        n = int(m.group(1).translate(DEV_DIGITS))
+        nxt = marks[i + 1].start() if i + 1 < len(marks) else len(t)
+        eng = []
+        for line in t[m.end():nxt].split("\n"):
+            if re.search(r"[\u0900-\u097F]", line) or line.strip() == "* * *":
+                break
+            line = line.strip()
+            if not line or re.fullmatch(r"[A-Za-zâîûÂÎÛ\s]+said:", line):
+                continue  # blank, or speaker label ("Arjuna said:"); speaker is its own field
+            eng.append(line)
+        text = " ".join(eng)
+        text = re.sub(r"\[\d+\]", "", text)              # footnote marks
+        text = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", text).strip()  # invisible joiners
+        text = re.sub(r"\s*\(\d+\)?\s*$", "", text).strip()  # trailing "(n)"
+        if text and n not in out:
+            out[n] = (t[prev:m.end()], text)
+        prev = m.end()
+    return out
+
+
 def build_verses():
     raw = json.loads((RAW / "gitasupersite_devanagari.json").read_text("utf-8"))
     for sid, fixes in CORRECTIONS.items():
@@ -133,6 +168,15 @@ def build_verses():
     sp20, l20 = parsed["1.20"]
     parsed["1.20"] = (sp20, [l20[0], l20[1].replace("॥", "।"), MOVED_LINE.replace("।", "॥")])
 
+    besant = {ch: parse_besant(ch) for ch in range(1, 19)}
+    # Besant follows the source's 1.20/1.21 split; move the same clause in English.
+    clause = "And spake this word to Hrishîkesha, O Lord of Earth: "
+    sa21, en21 = besant[1][21]
+    assert en21.startswith(clause), en21
+    sa20, en20 = besant[1][20]
+    besant[1][20] = (sa20, en20.rstrip(",") + ", and spake this word to Hrishîkesha, O Lord of Earth:")
+    besant[1][21] = (sa21, en21[len(clause):])
+
     verses, current = [], None
     for sid in raw:
         ch, v = map(int, sid.split("."))
@@ -144,6 +188,9 @@ def build_verses():
         if speaker:
             current = speaker
         vid = f"{ch}.{v}"
+        # Besant, like the source, counts Arjuna's question as 13.1
+        b = besant[ch].get(v + 1 if ch == 13 else v)
+        en_faithful = b[1] if b else None
         verses.append({
             "id": vid,
             "chapter": ch,
@@ -156,9 +203,12 @@ def build_verses():
             "iast": iast(lines),
             "words": [],
             "translations": {
-                lang: {"faithful": None, "plain": None, "everyday": None}
-                for lang in ("en", "hi", "bn")
+                "en": {"faithful": en_faithful, "plain": None, "everyday": None},
+                "hi": {"faithful": None, "plain": None, "everyday": None},
+                "bn": {"faithful": None, "plain": None, "everyday": None},
             },
+            # which source each filled translation comes from (ids in "sources")
+            "translation_sources": {"en": {"faithful": "en-besant"}} if en_faithful else {},
             "passage": None,
             "sources": ["sa-gitasupersite"] + (["corrected"] if sid in CORRECTIONS or sid in ("1.20", "1.21") else []),
         })
@@ -204,6 +254,8 @@ SOURCES = [
      "licence": "Ancient text, public domain. Bengali script and IAST generated from it by this project (CC0)."},
     {"id": "corrected", "title": "Sanskrit corrected by this project after a cross-check with vedicscriptures/bhagavad-gita-data; see tools/dataset/build_dataset.py CORRECTIONS",
      "licence": "CC0"},
+    {"id": "en-besant", "title": "Annie Besant, The Bhagavad-Gita, 4th edition (G. A. Natesan, Madras, 1922), transcribed on Wikisource",
+     "licence": "Public domain (published 1922; Besant died 1933). Footnotes left out."},
     {"id": "en-arnold", "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg eBook #2388", "licence": "Public domain (Arnold died 1904)"},
     {"id": "app-names", "title": "English chapter names written for this app", "licence": "CC0"},
 ]

@@ -51,6 +51,13 @@ def norm(t):
     return t.replace("ॄ", "ृ")
 
 
+def besant_sanskrit(block):
+    """Keep only the Devanagari lines after the last line of English."""
+    lines = block.split("\n")
+    last_latin = max((i for i, l in enumerate(lines) if re.search(r"[A-Za-z]", l)), default=-1)
+    return "\n".join(lines[last_latin + 1:])
+
+
 def fetch(ch, v):
     url = ("https://raw.githubusercontent.com/vedicscriptures/bhagavad-gita-data/main/"
            f"slok/bhagavadgita_chapter_{ch}_slok_{v}.json")
@@ -84,6 +91,21 @@ def main():
         back = sanscript.transliterate(v["iast"], sanscript.IAST, sanscript.DEVANAGARI)
         if norm(back) != norm(v["devanagari"]):
             errors.append(f"{v['id']}: IAST round-trip differs")
+
+    # Besant's English must sit under the same Sanskrit verse as ours
+    sys.path.insert(0, str(Path(__file__).parent))
+    from build_dataset import parse_besant
+    weak = []
+    for ch in range(1, 19):
+        b = parse_besant(ch)
+        for v in (x for x in verses if x["chapter"] == ch):
+            n = v["verse"] + 1 if ch == 13 else v["verse"]
+            ratio = difflib.SequenceMatcher(None, norm(v["devanagari"]), norm(besant_sanskrit(b[n][0])), autojunk=False).ratio()
+            if ratio < 0.6:
+                weak.append((v["id"], round(ratio, 2)))
+    print(f"Besant alignment: {len(verses)} verses, {len(weak)} weak matches {weak[:10]}")
+    if weak:
+        errors.append("Besant English may be under the wrong verse")
 
     if "--no-network" not in sys.argv:
         src_ids = []

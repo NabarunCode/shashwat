@@ -11,6 +11,7 @@ work is protected for the author's life plus 60 years.
 | `sa-gitasupersite` | Bhagavad Gita, Sanskrit, Devanagari, 701 verses (700 + 13.0) | Gita Supersite, IIT Kanpur, through the Hugging Face dump [yashnbx/gita_supersite_dump](https://huggingface.co/datasets/yashnbx/gita_supersite_dump) (column `script-dv`). Snapshot: `raw/gitasupersite_devanagari.json`, taken 7 Dec 2026. | The text is ancient and in the public domain. We took only the Sanskrit column, none of the commentaries or translations in that dump. |
 | (generated) | Bengali script and IAST | Produced by this project from the Devanagari with [indic_transliteration](https://pypi.org/project/indic-transliteration/) (MIT), plus Bengali rules: khanda-ta (ৎ) and য় between vowels. | Ours, CC0. |
 | `corrected` | 10 typo fixes and one line moved (1.20/1.21) | Found by a full cross-check against [vedicscriptures/bhagavad-gita-data](https://github.com/vedicscriptures/bhagavad-gita-data) and checked against the standard reading. Listed with reasons in `tools/dataset/build_dataset.py` (`CORRECTIONS`). | Ours, CC0. |
+| `en-besant` | Annie Besant, *The Bhagavad-Gita*, 4th edition (G. A. Natesan & Co., Madras, November 1922), English, verse by verse | [Wikisource transcription](https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)), via the export files in [iddev5/bhagavad-gita-besant](https://github.com/iddev5/bhagavad-gita-besant) (0BSD). Snapshot: `raw/besant/`. We parse it ourselves by the verse numbers printed in the Sanskrit, because that repo's own `gita.json` numbers verses by position and drifts in chapters 10, 11 and 18. | Public domain: published in 1922 (before 1929, so public domain in the US) and Besant died in 1933 (public domain in India since 1994). Wikisource's transcription adds no new copyright. Footnotes left out. |
 | `en-arnold` | Sir Edwin Arnold, *The Song Celestial* (1885), English verse | Project Gutenberg eBook #2388, from the [GITenberg mirror](https://github.com/GITenberg/The-Song-Celestial--Or-Bhagavad-G-t---from-the-Mah-bh-rata---13-Being-a-discourse-between-Arju__2388). Snapshot: `raw/gutenberg_2388_arnold.txt`. | Public domain everywhere (Arnold died 1904). The Gutenberg header and licence are kept in the raw file; the app shows only the poem, so no Gutenberg trademark is used. |
 | `app-names` | English chapter names | Written for this app. | Ours, CC0. |
 
@@ -23,6 +24,12 @@ avagraha, punctuation). Result on 7 Dec 2026: 700 + 1 verses compared, speakers
 agree, 17 verses still differ; each is listed in `ACCEPTED_DIFFERENCES` with
 the reason (typos in the second source, or known edition variants). Two need
 the scholar: 14.23 (इत्येव or इत्येवं) and 18.68 (य इमं or य इदं).
+
+Besant check: `check_dataset.py` compares the Sanskrit that Besant prints above
+each English verse with our Sanskrit. All 701 match (697 at 95% or better; the
+rest differ only in spelling), so each English verse sits under the right
+Sanskrit. Besant splits 1.20/1.21 like the Gita Supersite; we moved the same
+clause in her English to keep the Gita Press split.
 
 ## Wanted but not included yet
 
