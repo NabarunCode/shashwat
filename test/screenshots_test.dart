@@ -1,0 +1,122 @@
+// Renders the main screens with the real fonts into build/screenshots/.
+// Run with: flutter test test/screenshots_test.dart
+// Also a smoke test that every screen renders with the real fonts.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shashwat/app.dart';
+import 'package:shashwat/data/verse_library.dart';
+import 'package:shashwat/state/app_state.dart';
+
+Future<void> _font(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final f in files) {
+    loader.addFont(
+      Future.value(ByteData.sublistView(File(f).readAsBytesSync())),
+    );
+  }
+  await loader.load();
+}
+
+void main() {
+  setUpAll(() async {
+    final sdk = File(Platform.resolvedExecutable)
+        .parent
+        .parent
+        .parent
+        .parent
+        .parent
+        .parent
+        .path;
+    await _font('MaterialIcons', [
+      '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ]);
+    await _font('Gotu', ['assets/fonts/Gotu-Regular.ttf']);
+    await _font('Hind', [
+      'assets/fonts/Hind-Regular.ttf',
+      'assets/fonts/Hind-SemiBold.ttf',
+      'assets/fonts/Hind-Bold.ttf',
+    ]);
+    await _font('HindSiliguri', [
+      'assets/fonts/HindSiliguri-Regular.ttf',
+      'assets/fonts/HindSiliguri-SemiBold.ttf',
+      'assets/fonts/HindSiliguri-Bold.ttf',
+    ]);
+  });
+
+  final library = VerseLibrary.parse(
+    File('assets/data/verses.sample.json').readAsStringSync(),
+    isSample: true,
+  );
+
+  Future<void> shot(
+    WidgetTester tester,
+    String name,
+    Map<String, Object> prefs, {
+    Future<void> Function()? then,
+  }) async {
+    tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(prefs);
+    // 2026-12-13 is 6 days after first launch: today's verse is 2.58.
+    final state = AppState(
+      await SharedPreferences.getInstance(),
+      clock: () => DateTime(2026, 12, 13, 9),
+    );
+    await tester.pumpWidget(ShashwatApp(state: state, library: library));
+    await tester.pumpAndSettle();
+    if (then != null) await then();
+    await tester.pumpAndSettle();
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byType(RepaintBoundary).first,
+    );
+    await tester.runAsync(() async {
+      final image = await boundary.toImage(pixelRatio: 2);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      Directory('build/screenshots').createSync(recursive: true);
+      File('build/screenshots/$name.png')
+          .writeAsBytesSync(bytes!.buffer.asUint8List());
+    });
+  }
+
+  const base = {'first_launch': '2026-12-07'};
+  testWidgets('welcome', (t) => shot(t, '1-welcome', {...base}));
+  testWidgets(
+    'full',
+    (t) => shot(t, '2-full-home', {
+      ...base,
+      'mode': 'full',
+      'reveal_all': true,
+      'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
+    }),
+  );
+  testWidgets(
+    'verse',
+    (t) => shot(
+      t,
+      '3-verse',
+      {...base, 'mode': 'full'},
+      then: () async {
+        await t.tap(find.text('Read the verse'));
+      },
+    ),
+  );
+  testWidgets(
+    'simple-bn',
+    (t) => shot(t, '4-simple-bengali', {
+      ...base,
+      'mode': 'simple',
+      'language': 'bn',
+    }),
+  );
+  testWidgets(
+    'simple-en',
+    (t) => shot(t, '5-simple-english', {...base, 'mode': 'simple'}),
+  );
+}
