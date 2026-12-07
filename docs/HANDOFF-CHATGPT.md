@@ -1,7 +1,7 @@
 # Shashwat: handoff brief for a second AI assistant
 
-Written 7 Dec 2026. Paste this whole file into a new chat. You (the assistant
-reading this) will work on the app alongside another AI assistant (Claude).
+Written 7 Dec 2026, updated 8 Dec 2026. Paste this whole file into a new
+chat. You (the assistant reading this) will work on the app alongside another AI assistant (Claude).
 Both of you commit to the same private GitHub repo, so follow the working
 rules at the end exactly.
 
@@ -42,7 +42,7 @@ in Kolkata, India.
   permission), backs off after 3 ignored days, stops after 7.
 - No AI chat in the MVP.
 
-## 4. Locked decisions (all 7 Dec 2026; log in docs/DECISIONS.md)
+## 4. Locked decisions (7 and 8 Dec 2026; log in docs/DECISIONS.md)
 - D1 Name: Shashwat, store title "Shashwat: Bhagavad Gita Daily".
 - D2 Framework: Flutter.
 - D3 Launch languages: English, Hindi, Bengali (Kolkata-style Bengali).
@@ -64,12 +64,14 @@ in Kolkata, India.
 - D10 Reading groups: verses that only make sense together are shown as
   one card; standard verse numbers are kept.
 - D11 App id: `in.shashwat.gita` (permanent once uploaded to Play).
+- D12 App created in Play Console (free, default language English UK);
+  Play developer account verified and active.
 - D13 Play builds: signed `.aab` from GitHub Actions (`build-aab.yml`, run
   by hand), upload key only in repo secrets, never in the repo. Version
   code = workflow run number.
 
-Pending, not locked: how test APKs get built (cloud containers cannot download the Android SDK, so builds run
-on the owner's PC or GitHub Actions).
+Pending, not locked: how test builds run on the owner's PC (cloud containers
+cannot download the Android SDK; GitHub Actions builds the APKs and the AAB).
 
 ## 5. Content and licensing rules (the biggest risk)
 - Every text needs a source and licence note (see data/SOURCES.md).
@@ -81,27 +83,25 @@ on the owner's PC or GitHub Actions).
 - Present traditions neutrally; label any commentary by its tradition.
 - No em dashes in app copy.
 
-## 6. Repo layout
-On `main` now:
+## 6. Repo layout and status
+Current progress is in `docs/STATUS.md`: read it first. On `main`:
 - `CLAUDE.md`: the rules (read first; they apply to you too).
-- `README.md`, `docs/DECISIONS.md` (decisions log), `docs/HANDOFF.md`
-  (full research), `docs/plan.html` (visual plan), this file.
+- `README.md`, `docs/DECISIONS.md` (decisions log), `docs/STATUS.md`,
+  `docs/HANDOFF.md` (full research), `docs/plan.html`, this file.
+- `docs/verse-data-format.md`: the data format the app reads.
 - `design/`: home screen mockups (Full and Simple mode, HTML).
+- `data/gita.json` (700 verses + 13.0), `data/arnold.json`,
+  `data/SOURCES.md`, `data/raw/`, `data/translations/`;
+  `tools/dataset/` builds and checks the dataset (merged in PR #1).
+- `lib/` the Flutter app (merged in PR #2 and #3): screens welcome,
+  full_home, simple_home, verse, read, settings; widgets chapter_wheel,
+  picture_card, weekly_rhythm, mode_switch, language_picker; `l10n/` ARB
+  files for en, hi, bn. Also `assets/fonts`, `android/`, `test/`.
+  Package `in.shashwat.gita` (D11). The app bundles `data/gita.json`.
 
-In open pull requests (not on main yet):
-- PR #1, branch `claude/project-thread-8ajxsc`: offline verse dataset.
-  `data/gita.json` (700 verses + Arjuna's extra question 13.0),
-  `data/arnold.json`, `data/SOURCES.md`, `data/raw/` (source texts),
-  `tools/dataset/build_dataset.py` and `check_dataset.py`. Also has our own
-  Faithful and Plain English for all verses, Wisdom tags and reading groups.
-- PR #2, branch `claude/project-thread-3z5xsw`: Flutter app skeleton.
-  `lib/` (screens: welcome, full_home, simple_home, verse, read, settings;
-  widgets: chapter_wheel, picture_card, weekly_rhythm, mode_switch,
-  language_picker; `l10n/` ARB files for en, hi, bn; `state/app_state.dart`;
-  `data/models.dart`, `verse_library.dart`), `assets/fonts`, `assets/data`,
-  `android/`, `test/`. Package `in.shashwat.gita` (locked, D11).
-  The app loads `assets/data/gita.json`, else a sample file. After PR #1
-  merges, `data/gita.json` must be copied into `assets/data/`.
+Open: PR #4 (GitHub Actions CI and test APK, waiting for Actions to be
+enabled). In progress: a signed Play-ready .aab for internal testing.
+The app exists in Play Console (D12); store listing not started.
 
 ## 7. Data schema (data/gita.json, schema_version 1)
 ```
