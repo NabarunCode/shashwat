@@ -57,8 +57,8 @@ jobs:
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
           {
             echo "storeFile=upload-keystore.jks"
-            echo "keyAlias=$ANDROID_KEY_ALIAS"
-            echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            echo "keyAlias=${ANDROID_KEY_ALIAS:-upload}"
+            echo "keyPassword=${ANDROID_KEY_PASSWORD:-$ANDROID_STORE_PASSWORD}"
             echo "storePassword=$ANDROID_STORE_PASSWORD"
           } > android/key.properties
 

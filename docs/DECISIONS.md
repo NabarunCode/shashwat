@@ -99,7 +99,7 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   re-signs with the app signing key it holds (Play App Signing).
 - Upload key: RSA 4096, alias `upload`, made 7 Dec 2026 on Nabarun's PC, kept
   in a private folder outside the repo plus a second private copy. It reaches
-  CI only through four repository secrets. Never committed. Certificate
+  CI only through two repository secrets. Never committed. Certificate
   SHA-256 begins `9D:5F:27:BE`.
 - If lost or leaked: ask for an upload key reset in Play Console; the app is
   not lost.

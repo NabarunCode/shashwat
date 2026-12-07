@@ -48,9 +48,9 @@ in Play Console. The version name comes from `pubspec.yaml`; the version code
 is the workflow run number, so it always goes up.
 
 Signing (D13): our upload key lives only on Nabarun's PC (a private folder
-outside this repo) and in four GitHub repository secrets:
-`ANDROID_KEYSTORE_BASE64`, `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_PASSWORD`,
-`ANDROID_KEY_ALIAS`. To sign on a PC instead, copy the keystore to
+outside this repo) and in two GitHub repository secrets:
+`ANDROID_KEYSTORE_BASE64` and `ANDROID_STORE_PASSWORD` (alias `upload`; the
+key password is the same). To sign on a PC instead, copy the keystore to
 `android/app/upload-keystore.jks` and write `android/key.properties`
 (`storeFile`, `keyAlias`, `keyPassword`, `storePassword`); both are
 git-ignored. Never commit either.

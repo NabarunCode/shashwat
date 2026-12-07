@@ -4,9 +4,10 @@
 # it, and upload the .aab in Play Console (Test and release > Testing >
 # Internal testing > Create new release).
 #
-# Signing (D13): the bundle is signed with our upload key, read from four
-# repository secrets (ANDROID_KEYSTORE_BASE64, ANDROID_STORE_PASSWORD,
-# ANDROID_KEY_PASSWORD, ANDROID_KEY_ALIAS). The key is never in the repo.
+# Signing (D13): the bundle is signed with our upload key, read from two
+# repository secrets, ANDROID_KEYSTORE_BASE64 and ANDROID_STORE_PASSWORD
+# (optional: ANDROID_KEY_ALIAS, default "upload"; ANDROID_KEY_PASSWORD,
+# default the store password). The key is never in the repo.
 # Google re-signs the app with the app signing key it holds (Play App Signing).
 #
 # Version: the name comes from pubspec.yaml (1.0.0); the version code is this
@@ -47,7 +48,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          for v in ANDROID_KEYSTORE_BASE64 ANDROID_STORE_PASSWORD ANDROID_KEY_PASSWORD ANDROID_KEY_ALIAS; do
+          for v in ANDROID_KEYSTORE_BASE64 ANDROID_STORE_PASSWORD; do
             if [ -z "${!v}" ]; then
               echo "::error::Repository secret $v is missing. Add it under Settings > Secrets and variables > Actions."
               exit 1
@@ -56,8 +57,8 @@ jobs:
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
           {
             echo "storeFile=upload-keystore.jks"
-            echo "keyAlias=$ANDROID_KEY_ALIAS"
-            echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            echo "keyAlias=${ANDROID_KEY_ALIAS:-upload}"
+            echo "keyPassword=${ANDROID_KEY_PASSWORD:-$ANDROID_STORE_PASSWORD}"
             echo "storePassword=$ANDROID_STORE_PASSWORD"
           } > android/key.properties
 
