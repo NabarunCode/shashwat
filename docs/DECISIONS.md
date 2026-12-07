@@ -1,0 +1,82 @@
+# Decisions log
+
+Every locked decision, newest at the bottom, with its date and reason.
+Change a locked decision only by adding a new entry that replaces it.
+Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
+
+## Locked
+
+### D1. App name: Shashwat (7 Dec 2026)
+- Name "Shashwat" (eternal). Store title "Shashwat: Bhagavad Gita Daily".
+- Clear on Google Play (only unrelated school apps) and in WIPO's global
+  trademark database (only an Indian class 9 mark for switchgear).
+- Rejected: Nitya (Play already has "Nitya Gita - Daily Shloka"), Svadhyaya
+  (hard to say), Sarathi (crowded), Forever, Ananta, Akshara, Sada (taken),
+  Gita Path, Gita Daily, Gita Today, Shloka (generic or taken).
+
+### D2. Framework: Flutter (7 Dec 2026)
+- Flutter, not Kotlin. One codebase leaves the door open for iPhone later.
+
+### D3. Launch languages: English, Hindi, Bengali (7 Dec 2026)
+- Bengali copy in Kolkata-style Bengali.
+
+### D4. Manusmriti: not in v1 (7 Dec 2026)
+- Left out of the first release. Any later inclusion only as history with
+  context, never as daily advice.
+
+### D5. Translations: own work and public domain only (7 Dec 2026)
+- Never use, and never ask permission for, modern copyrighted translations
+  or commentaries.
+- English base text: Annie Besant's translation, 1922 Madras edition
+  (public domain).
+- Claude writes original plain-English renderings from the Sanskrit (other
+  translations read only for understanding, never copied) and simplified
+  modern versions of Besant.
+- Status: pilot reviewed; English style decided in D8.
+
+### D6. Google Play developer account (7 Dec 2026)
+- Created on shashwatgitaapp@gmail.com (separate from the personal Gmail).
+- Personal account, developer name "Shashwat App", $25 one-time fee paid.
+- Declared as a non-trader for the EU. No website listed for now.
+
+### D7. Source of truth: this repo (7 Dec 2026)
+- This private GitHub repo (NabarunCode/shashwat) holds the current docs and
+  code. The old folder on the PC is not kept in sync.
+- Every locked decision is recorded in this file.
+
+### D8. English translation style (7 Dec 2026)
+- Faithful English: Shashwat's own translation, written by Claude directly from
+  the Sanskrit. Other translations may be read to understand a verse, never
+  copied or reworded.
+- Plain English: a simpler version of our own text (short sentences, everyday
+  words), still true to the Sanskrit.
+- Annie Besant's 1922 translation is kept unchanged as a credited
+  "1922 translation" option, and is the fallback until our text covers a verse.
+- Simplified Besant was tried and dropped: it adds little once our own text exists.
+- All of it is a draft until the Sanskrit scholar reviews it chapter by chapter.
+- Data: `translations.en.faithful` / `plain` / `classic` in data/gita.json.
+- Status (7 Dec 2026): Faithful and Plain written for all 701 entries (700 + 13.0).
+
+### D9. Two reading paths (7 Dec 2026)
+- Full reading: every verse in order (default).
+- Wisdom path: 655 of 700 verses. All of Krishna's teaching, Arjuna's questions
+  and his crisis, and a few key narrated verses (1.1, 1.47, 11.12, 11.13,
+  18.74, 18.76 to 18.78). Skips battle scenes, lists of warriors and 1.33 to 1.44.
+- Data: `kind` and `wisdom` on every verse, `wisdom_count` per chapter.
+- The daily verse can also draw from the Wisdom path.
+
+### D10. Reading groups (7 Dec 2026)
+- Verses that only make sense together (one sentence, a list of names, a
+  quoted speech) are shown as one card, for example 1.2 to 1.3 (Duryodhana goes
+  to Drona and speaks). Aim: easy to skim, not a textbook.
+- Standard verse numbers are kept, for citing, sharing and audio.
+- Data: `group` {start, end} on each verse. All 18 chapters done (43 groups,
+  7 Dec 2026).
+
+### D11. App id: in.shashwat.gita (7 Dec 2026)
+- Android application id and package name `in.shashwat.gita`, used by the
+  Flutter app (PR #2). It is permanent once the first build is uploaded to
+  Google Play.
+
+## Pending (not locked)
+- On-device build route (how test APKs are built on the PC).

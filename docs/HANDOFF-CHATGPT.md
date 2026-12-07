@@ -1,0 +1,168 @@
+# Shashwat: handoff brief for a second AI assistant
+
+Written 7 Dec 2026. Paste this whole file into a new chat. You (the assistant
+reading this) will work on the app alongside another AI assistant (Claude).
+Both of you commit to the same private GitHub repo, so follow the working
+rules at the end exactly.
+
+## 1. What we are building
+Shashwat: Bhagavad Gita Daily. A free Bhagavad Gita app for Android, built
+in Flutter (iPhone later from the same code). The owner is a solo developer
+in Kolkata, India.
+
+## 2. The promise (never break)
+- Free forever: no paywall, trial, subscription, ads or locked feature.
+- No account. Works offline. No tracking, no analytics SDKs.
+- Optional tips only after launch, never in the first release: Google Play
+  Billing, one-time consumable ₹100 / ₹500 / ₹1,000, unlock nothing, called
+  "tips" (not donations). Shown only in Settings and once after finishing
+  all 18 chapters. A "Buy me a coffee" link only on the website, GitHub and
+  the F-Droid build, never in the Play build.
+- The F-Droid build must contain no Google or Firebase libraries.
+
+## 3. Product rules
+- All ages. Two modes chosen at first launch, changeable in Settings:
+  Simple (big text 19 to 24 px, one language, Listen, Previous, Next, nothing
+  else) and Full (features revealed gradually: weekly rhythm after day 3,
+  picture cards after week 1).
+- Read-only: users read and listen. No recording, no typing.
+- Today = one verse (about 1 min of audio) plus "Continue the reading" for
+  the full passage (3 to 7 min).
+- Translation mode per verse: Sanskrit / Word / Faithful / Plain / Everyday.
+- Sanskrit shown in Devanagari, Bengali script and roman (IAST).
+- Picture card per verse (108 best-known verses at launch): the Gita's own
+  images first (2.22 clothes, 2.58 tortoise, 2.70 ocean, 6.19 lamp, 15.1
+  inverted tree), each card visually distinct, Krishna only symbolically
+  (flute, chariot, feather, silhouette), never a generated face. Made with
+  FLUX.1 [schnell] only (Apache 2.0), checked by hand.
+- Gamification: weekly rhythm (5 of 7 days keeps the week), 18-spoke chapter
+  wheel, card collection, recall game. Never: streaks that reset to 0,
+  leaderboards, paid streak repair, guilt wording.
+- One reminder a day at the user's time, inexact alarm (no exact-alarm
+  permission), backs off after 3 ignored days, stops after 7.
+- No AI chat in the MVP.
+
+## 4. Locked decisions (all 7 Dec 2026; log in docs/DECISIONS.md)
+- D1 Name: Shashwat, store title "Shashwat: Bhagavad Gita Daily".
+- D2 Framework: Flutter.
+- D3 Launch languages: English, Hindi, Bengali (Kolkata-style Bengali).
+- D4 Manusmriti: not in v1.
+- D5 Translations: own work and public domain only. Never use, and never
+  ask permission for, modern copyrighted translations or commentaries.
+  New English is written fresh from the Sanskrit, reading other
+  translations only for understanding, never copying.
+- D6 Google Play developer account created (personal account, developer
+  name "Shashwat App", EU non-trader, no website yet).
+- D7 Source of truth: the private repo NabarunCode/shashwat.
+- D8 English style: our own Faithful and Plain English (written from the
+  Sanskrit, draft until the scholar reviews it); Annie Besant 1922
+  (public domain) kept unchanged as a credited "1922 translation" and
+  fallback.
+- D9 Two reading paths: Full (every verse, default) and Wisdom (655
+  verses: Krishna's teaching, Arjuna's questions, a few key narrated
+  verses; skips battle scenes and warrior lists).
+- D10 Reading groups: verses that only make sense together are shown as
+  one card; standard verse numbers are kept.
+- D11 App id: `in.shashwat.gita` (permanent once uploaded to Play).
+
+Pending, not locked: how test APKs get built (cloud containers cannot download the Android SDK, so builds run
+on the owner's PC or GitHub Actions).
+
+## 5. Content and licensing rules (the biggest risk)
+- Every text needs a source and licence note (see data/SOURCES.md).
+- Indian copyright: author's life + 60 years. Public domain only.
+- Never bundle BBT (Prabhupada), JKYog, Chinmaya, Gita Press or any other
+  modern commentary or translation. Not even "for reference" in the repo.
+- Excluded on purpose: Sivananda (copyright status unconfirmed), the
+  word-meanings in the `gita/gita` GitHub dataset (derived from JKYog).
+- Present traditions neutrally; label any commentary by its tradition.
+- No em dashes in app copy.
+
+## 6. Repo layout
+On `main` now:
+- `CLAUDE.md`: the rules (read first; they apply to you too).
+- `README.md`, `docs/DECISIONS.md` (decisions log), `docs/HANDOFF.md`
+  (full research), `docs/plan.html` (visual plan), this file.
+- `design/`: home screen mockups (Full and Simple mode, HTML).
+
+In open pull requests (not on main yet):
+- PR #1, branch `claude/project-thread-8ajxsc`: offline verse dataset.
+  `data/gita.json` (700 verses + Arjuna's extra question 13.0),
+  `data/arnold.json`, `data/SOURCES.md`, `data/raw/` (source texts),
+  `tools/dataset/build_dataset.py` and `check_dataset.py`. Also has our own
+  Faithful and Plain English for all verses, Wisdom tags and reading groups.
+- PR #2, branch `claude/project-thread-3z5xsw`: Flutter app skeleton.
+  `lib/` (screens: welcome, full_home, simple_home, verse, read, settings;
+  widgets: chapter_wheel, picture_card, weekly_rhythm, mode_switch,
+  language_picker; `l10n/` ARB files for en, hi, bn; `state/app_state.dart`;
+  `data/models.dart`, `verse_library.dart`), `assets/fonts`, `assets/data`,
+  `android/`, `test/`. Package `in.shashwat.gita` (locked, D11).
+  The app loads `assets/data/gita.json`, else a sample file. After PR #1
+  merges, `data/gita.json` must be copied into `assets/data/`.
+
+## 7. Data schema (data/gita.json, schema_version 1)
+```
+{
+  "schema_version": 1,
+  "sources":  [ { "id", "title", "licence", ... } ],
+  "chapters": [ { "number", "name_sa", "name_iast", "name_bengali",
+                  "name": { "en", "hi", "bn" }, "verse_count",
+                  "wisdom_count" } ],
+  "verses": [ {
+    "id": "2.47", "chapter": 2, "verse": 47, "extra": false,
+    "speaker": "krishna", "speaker_line": "श्रीभगवानुवाच",
+    "kind": "teaching",                   // e.g. narration, teaching
+    "wisdom": true,                       // on the Wisdom path (D9)
+    "group": { "start": "2.47", "end": "2.47" },  // reading card (D10), or null
+    "devanagari": "...", "bengali": "...", "iast": "...",
+    "words": [],                          // word meanings: still empty
+    "translations": {
+      "en": { "faithful": "our own", "plain": "our own",
+              "everyday": null, "classic": "Besant 1922" },
+      "hi": { "faithful": null, "plain": null, "everyday": null },
+      "bn": { "faithful": null, "plain": null, "everyday": null }
+    },
+    "translation_sources": { "en": { "faithful": "en-shashwat",
+                             "plain": "en-shashwat", "classic": "en-besant" } },
+    "passage": ..., "sources": ...
+  } ]
+}
+```
+- Numbering: standard 700 verses. Chapter 13 has 34; Arjuna's extra opening
+  question is kept as id "13.0" with "extra": true.
+- Sanskrit from Gita Supersite (IIT Kanpur). Bengali script and IAST are
+  generated by script (khanda-ta; য় between vowels, to be confirmed by a
+  Bengali reader).
+- Every translation field must name its source id in `translation_sources`.
+- Fonts: Gotu, Hind, Hind Siliguri bundled (OFL). Never use the
+  `google_fonts` package (it downloads at runtime). Use ṃ, not ṁ.
+
+## 8. Open work (good places to help)
+- Word meanings (`words`) for all verses: must be original or public domain.
+- Everyday English, then Hindi and Bengali (Faithful and Plain English are
+  drafted in PR #1). Any Sanskrit wording question goes to the scholar reviewer.
+- Verse screen detail: translation mode switch and card flip.
+- Picture card prompts for the 108 launch verses (owner generates them).
+- Audio pipeline: audio and pictures on Cloudflare R2, downloaded per chapter.
+- Reminder (inexact alarm with back-off) and weekly rhythm logic.
+- F-Droid build flavour without Google libraries.
+- GitHub Actions workflow to build a test APK.
+
+## 9. Working rules for two AIs on one repo
+1. Never commit to `main` directly with code. Make a branch named
+   `chatgpt/<short-topic>` from the latest `main`, and open a pull request.
+   Claude uses `claude/...` branches. Doc-only decision updates may go to
+   `main`.
+2. Before starting, pull `main` and check open PRs so you do not redo or
+   overwrite work in progress. Do not push to someone else's branch.
+3. Keep each PR small and about one thing. Say in the description which
+   files it touches.
+4. When the owner locks a decision, add a dated entry to `docs/DECISIONS.md`
+   (next number after the last one) and update the Decisions section of
+   `CLAUDE.md`. Never edit an old entry; add a new one that replaces it.
+5. Every new text or asset gets a source and licence line in
+   `data/SOURCES.md`.
+6. Verify facts (Play policy, prices, licences, dates) with a live search
+   before stating them, and say what could not be verified.
+7. Never commit secrets: keystores, `.env`, API keys, signing configs.
+8. Ask the owner before any large code generation or build.
