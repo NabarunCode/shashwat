@@ -1,0 +1,89 @@
+# Verse data
+
+The app's offline text. Built by `tools/dataset/build_dataset.py` from the raw
+sources in `data/raw/`; checked by `tools/dataset/check_dataset.py`. Do not edit
+`gita.json` by hand: change the build script and rebuild, so every change is
+recorded.
+
+```
+pip install "indic_transliteration==2.3.*"
+python3 tools/dataset/build_dataset.py
+python3 tools/dataset/check_dataset.py        # add --no-network to skip the cross-check
+```
+
+| File | What it holds |
+|---|---|
+| `gita.json` | All 700 verses plus chapter list. The app reads this. |
+| `arnold.json` | Edwin Arnold's English verse rendering, one entry per chapter. |
+| `raw/` | Unchanged source snapshots the build reads. |
+| `SOURCES.md` | Source and licence of every text. |
+
+## gita.json (schema_version 1)
+
+```jsonc
+{
+  "schema_version": 1,
+  "sources": [{ "id": "sa-gitasupersite", "title": "...", "licence": "..." }],
+  "chapters": [{
+    "number": 2,
+    "name_sa": "साङ्ख्ययोग",          // Devanagari
+    "name_iast": "sāṅkhyayoga",
+    "name_bengali": "সাঙ্খ্যযোগ",      // Sanskrit name in Bengali script
+    "name": { "en": "The Path of Knowledge", "hi": null, "bn": null },
+    "verse_count": 72                  // standard count, excludes "extra" verses
+  }],
+  "verses": [{
+    "id": "2.47",                      // "chapter.verse", stable key
+    "chapter": 2,
+    "verse": 47,
+    "extra": false,                    // true only for 13.0, see below
+    "speaker": "krishna",              // dhritarashtra | sanjaya | arjuna | krishna
+    "speaker_line": null,              // "श्रीभगवानुवाच" etc. only where the book prints it
+    "devanagari": "line 1।\nline 2॥", // half-verses joined by \n, no verse number
+    "bengali": "...",                  // same Sanskrit in Bengali script
+    "iast": "...",                     // roman letters, no dandas
+    "words": [],                       // later: [{ "sa": "karmaṇi", "meaning": { "en": "...", "hi": "...", "bn": "..." } }]
+    "translations": {
+      "en": { "faithful": null, "plain": null, "everyday": null },
+      "hi": { "faithful": null, "plain": null, "everyday": null },
+      "bn": { "faithful": null, "plain": null, "everyday": null }
+    },
+    "passage": null,                   // later: { "start": "2.54", "end": "2.72" }
+    "sources": ["sa-gitasupersite"]    // ids into the top-level "sources" list
+  }]
+}
+```
+
+Rules the app can rely on:
+
+- Numbering is the standard 700-verse count used by Gita Press and Shankara.
+  Chapter 13 has 34 verses and starts with "idaṃ śarīraṃ".
+- Some editions open chapter 13 with an extra question from Arjuna ("prakṛtiṃ
+  puruṣaṃ caiva..."). It is included as id `13.0`, `verse: 0`, `extra: true`, and
+  is not counted in `verse_count`. Verses are in reading order, so 13.0 comes
+  before 13.1.
+- Every translation and word-meaning field may be `null` or empty. All of them
+  are empty today: the English, Hindi and Bengali translations will be the
+  app's own, reviewed by a Sanskrit scholar. No public-domain English exists
+  verse by verse (see `SOURCES.md`).
+- New fields may be added; existing fields keep their meaning within a
+  `schema_version`.
+
+## arnold.json
+
+```jsonc
+{
+  "schema_version": 1, "source": "en-arnold", "title": "The Song Celestial", ...
+  "chapters": [{
+    "chapter": 1,
+    "text": "Dhritirashtra:\nRanged thus for battle on the sacred plain--\n...",
+    "colophon": "HERE ENDETH CHAPTER I. ...",
+    "footnotes": [{ "n": 1, "text": "Some repetitionary lines are here omitted." }]
+  }]
+}
+```
+
+Arnold wrote a verse rendering without verse numbers and left out some verses,
+so his text is offered per chapter (for example as "Read the 1885 English
+poem"), never matched to single verses. `[FN#n]` marks in the text point to the
+chapter's `footnotes`.

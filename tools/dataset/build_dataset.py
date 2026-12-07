@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Build data/gita.json and data/arnold.json from the raw sources in data/raw/.
+
+Usage:  pip install indic_transliteration==2.3.*
+        python3 tools/dataset/build_dataset.py
+Then:   python3 tools/dataset/check_dataset.py      (counts and cross-check)
+
+Every correction to the source Sanskrit is listed in CORRECTIONS below with
+the reason, so the text can be reviewed by the Sanskrit scholar.
+"""
+import json
+import re
+from pathlib import Path
+
+from indic_transliteration import sanscript
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data"
+
+# Standard 700-verse count (Gita Press / Shankara vulgate).
+VERSE_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
+
+CHAPTERS = [
+    # (Sanskrit name, plain English name written for this app)
+    ("अर्जुनविषादयोग", "Arjuna's Despair"),
+    ("साङ्ख्ययोग", "The Path of Knowledge"),
+    ("कर्मयोग", "The Path of Action"),
+    ("ज्ञानकर्मसंन्यासयोग", "Knowledge and Action"),
+    ("कर्मसंन्यासयोग", "Letting Go of Action"),
+    ("ध्यानयोग", "Meditation"),
+    ("ज्ञानविज्ञानयोग", "Knowledge and Wisdom"),
+    ("अक्षरब्रह्मयोग", "The Imperishable"),
+    ("राजविद्याराजगुह्ययोग", "The Royal Secret"),
+    ("विभूतियोग", "Divine Glories"),
+    ("विश्वरूपदर्शनयोग", "The Vision of the Cosmic Form"),
+    ("भक्तियोग", "The Path of Devotion"),
+    ("क्षेत्रक्षेत्रज्ञविभागयोग", "The Field and Its Knower"),
+    ("गुणत्रयविभागयोग", "The Three Qualities"),
+    ("पुरुषोत्तमयोग", "The Supreme Person"),
+    ("दैवासुरसम्पद्विभागयोग", "Divine and Demonic Natures"),
+    ("श्रद्धात्रयविभागयोग", "Three Kinds of Faith"),
+    ("मोक्षसंन्यासयोग", "Freedom Through Letting Go"),
+]
+
+SPEAKERS = {
+    "धृतराष्ट्र उवाच": "dhritarashtra",
+    "सञ्जय उवाच": "sanjaya",
+    "संजय उवाच": "sanjaya",
+    "अर्जुन उवाच": "arjuna",
+    "श्री भगवानुवाच": "krishna",
+}
+SPEAKER_LINE = {  # one spelling per speaker in the output
+    "dhritarashtra": "धृतराष्ट्र उवाच",
+    "sanjaya": "सञ्जय उवाच",
+    "arjuna": "अर्जुन उवाच",
+    "krishna": "श्रीभगवानुवाच",
+}
+
+# Corrections to the gitasupersite text, keyed by SOURCE id (before ch 13 renumbering).
+# Each was found by diffing against the vedicscriptures text and checked against the
+# standard (Gita Press) reading. (old, new, reason)
+CORRECTIONS = {
+    "2.31": [("युद्धाछ्रेयो", "युद्धाच्छ्रेयो", "missing च् (typo)")],
+    "2.33": [("अथ चैत्त्वमिमं", "अथ चेत्त्वमिमं", "चेत् not चैत् (typo)")],
+    "4.29": [("जुह्वति प्राण प्राणे", "जुह्वति प्राणं प्राणे", "missing anusvara")],
+    "6.32": [("दुःखं सः योगी", "दुःखं स योगी", "sandhi: स before consonant")],
+    "9.21": [("एव त्रयीधर्म", "एवं त्रयीधर्म", "missing anusvara")],
+    "11.54": [("ज्ञातुं दृष्टुं", "ज्ञातुं द्रष्टुं", "द्रष्टुम् (to see)")],
+    "15.4": [("परिमार्गितव्य\n", "परिमार्गितव्यं\n", "missing anusvara")],
+    "16.1": [("सत्त्वसंशुद्धिः ज्ञानयोग", "सत्त्वसंशुद्धिर्ज्ञानयोग", "sandhi")],
+    "16.20": [("असुरीं योनिमापन्ना", "आसुरीं योनिमापन्ना", "आसुरीम् (demonic)")],
+    "17.23": [("तत्सदिति", "ॐ तत्सदिति", "ॐ missing at start")],
+}
+
+# 1.20 / 1.21: the source puts the half-line "हृषीकेशं तदा वाक्यमिदमाह महीपते" (Sanjaya
+# speaking) under Arjuna in 1.21. Standard editions end 1.20 with it.
+MOVED_LINE = "हृषीकेशं तदा वाक्यमिदमाह महीपते।"
+
+CONS = "[क-हक़-य़]"
+
+
+def clean(text):
+    """Fix encoding faults common to the source and return (speaker_line, lines)."""
+    t = re.sub(r"्ि(" + CONS + ")", r"्\1ि", text)   # i-sign typed before conjunct
+    t = re.sub(r"(" + CONS + ")ि्र", r"\1्रि", t)      # ति्र -> त्रि
+    t = t.replace("श्रृ", "शृ").replace(":", "ः")
+    t = re.sub(r"[।|]{2}\s*[\d.]+\s*[।|]{1,2}", "", t)   # trailing verse number
+    lines = [l.strip() for l in re.split(r"\n+", t) if l.strip()]
+    speaker = None
+    if lines and lines[0] in SPEAKERS:
+        speaker = SPEAKERS[lines.pop(0)]
+    lines = [l.replace("।।", "॥") for l in lines]
+    if not lines[-1].endswith("॥"):
+        lines[-1] = lines[-1].rstrip("।") + "॥"
+    return speaker, lines
+
+
+def iast(lines):
+    out = []
+    for l in lines:
+        s = sanscript.transliterate(l, sanscript.DEVANAGARI, sanscript.IAST)
+        s = s.replace("''", "").replace("||", "").replace("|", "").replace("॥", "").replace("।", "")
+        out.append(s.strip())
+    return "\n".join(out)
+
+
+def bengali(lines):
+    out = []
+    for l in lines:
+        s = sanscript.transliterate(l, sanscript.DEVANAGARI, sanscript.BENGALI)
+        # khanda-ta: t with virama, unless it starts a conjunct written as one glyph
+        s = re.sub(r"ত্(?![তথনমযরবল])", "ৎ", s)
+        # Bengali convention: y between vowels is written য় (antastha ya), not য
+        s = re.sub(r"(?<![\s্।॥\-])য(?!্)", "য়", s)
+        s = re.sub(r"^য়", "য", s)
+        out.append(s)
+    return "\n".join(out)
+
+
+def build_verses():
+    raw = json.loads((RAW / "gitasupersite_devanagari.json").read_text("utf-8"))
+    for sid, fixes in CORRECTIONS.items():
+        for old, new, _ in fixes:
+            assert old in raw[sid], (sid, old)
+            raw[sid] = raw[sid].replace(old, new)
+    parsed = {sid: clean(t) for sid, t in raw.items()}
+
+    # move the half-line from 1.21 to 1.20
+    sp, l21 = parsed["1.21"]
+    assert l21[0] == MOVED_LINE, l21
+    parsed["1.21"] = (sp, l21[1:])
+    sp20, l20 = parsed["1.20"]
+    parsed["1.20"] = (sp20, [l20[0], l20[1].replace("॥", "।"), MOVED_LINE.replace("।", "॥")])
+
+    verses, current = [], None
+    for sid in raw:
+        ch, v = map(int, sid.split("."))
+        speaker, lines = parsed[sid]
+        extra = False
+        if ch == 13:  # source counts Arjuna's question as 13.1; standard numbering omits it
+            v -= 1
+            extra = v == 0
+        if speaker:
+            current = speaker
+        vid = f"{ch}.{v}"
+        verses.append({
+            "id": vid,
+            "chapter": ch,
+            "verse": v,
+            "extra": extra,
+            "speaker": current,
+            "speaker_line": SPEAKER_LINE[speaker] if speaker else None,
+            "devanagari": "\n".join(lines),
+            "bengali": bengali(lines),
+            "iast": iast(lines),
+            "words": [],
+            "translations": {
+                lang: {"faithful": None, "plain": None, "everyday": None}
+                for lang in ("en", "hi", "bn")
+            },
+            "passage": None,
+            "sources": ["sa-gitasupersite"] + (["corrected"] if sid in CORRECTIONS or sid in ("1.20", "1.21") else []),
+        })
+    return verses
+
+
+def build_arnold():
+    txt = (RAW / "gutenberg_2388_arnold.txt").read_text("utf-8")
+    body = txt[txt.index("\nCHAPTER I\n"):txt.index("End of the Project Gutenberg")]
+    notes_at = body.index("[FN#1] ")
+    text, notes = body[:notes_at], body[notes_at:]
+    footnotes = {int(m.group(1)): " ".join(m.group(2).split())
+                 for m in re.finditer(r"\[FN#(\d+)\]\s+(.*?)(?=\n\[FN#|\Z)", notes, re.S)}
+    parts = re.split(r"\n\s*CHAPTER ([IVXL]+)\s*\n", "\n" + text)
+    chapters = []
+    for i in range(1, len(parts), 2):
+        n = len(chapters) + 1
+        chunk = parts[i + 1]
+        end = re.search(r"\n\s*HERE END", chunk)
+        verse_text, colophon = chunk[:end.start()], chunk[end.start():]
+        lines = [l[2:] if l.startswith("  ") else l for l in verse_text.strip("\n").split("\n")]
+        fns = sorted({int(x) for x in re.findall(r"\[FN#(\d+)\]", verse_text)})
+        chapters.append({
+            "chapter": n,
+            "text": "\n".join(lines).strip(),
+            "colophon": " ".join(colophon.split()),
+            "footnotes": [{"n": f, "text": footnotes[f]} for f in fns],
+        })
+    assert len(chapters) == 18, len(chapters)
+    return {
+        "schema_version": 1,
+        "source": "en-arnold",
+        "title": "The Song Celestial",
+        "translator": "Sir Edwin Arnold",
+        "first_published": 1885,
+        "note": "Verse paraphrase without verse numbers; Arnold omits some verses (see footnotes). Use as a whole-chapter reading, not per verse.",
+        "chapters": chapters,
+    }
+
+
+SOURCES = [
+    {"id": "sa-gitasupersite", "title": "Bhagavad Gita Sanskrit text (Devanagari), Gita Supersite, IIT Kanpur, via the Hugging Face dump yashnbx/gita_supersite_dump",
+     "licence": "Ancient text, public domain. Bengali script and IAST generated from it by this project (CC0)."},
+    {"id": "corrected", "title": "Sanskrit corrected by this project after a cross-check with vedicscriptures/bhagavad-gita-data; see tools/dataset/build_dataset.py CORRECTIONS",
+     "licence": "CC0"},
+    {"id": "en-arnold", "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg eBook #2388", "licence": "Public domain (Arnold died 1904)"},
+    {"id": "app-names", "title": "English chapter names written for this app", "licence": "CC0"},
+]
+
+
+def main():
+    verses = build_verses()
+    data = {
+        "schema_version": 1,
+        "sources": SOURCES,
+        "chapters": [
+            {
+                "number": i + 1,
+                "name_sa": sa,
+                "name_iast": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.IAST),
+                "name_bengali": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.BENGALI),
+                "name": {"en": en, "hi": None, "bn": None},
+                "verse_count": VERSE_COUNTS[i],
+            }
+            for i, (sa, en) in enumerate(CHAPTERS)
+        ],
+        "verses": verses,
+    }
+    (OUT / "gita.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    (OUT / "arnold.json").write_text(json.dumps(build_arnold(), ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print(f"wrote {len(verses)} verses")
+
+
+if __name__ == "__main__":
+    main()
