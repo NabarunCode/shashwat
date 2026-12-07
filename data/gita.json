@@ -882,8 +882,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "King Yudhishthira, son of Kunti, blew Anantavijaya. Nakula and Sahadeva blew Sughosha and Manipushpaka.",
+     "plain": "King Yudhishthira blew his conch Anantavijaya. Nakula and Sahadeva blew Sughosha and Manipushpaka.",
      "everyday": null,
      "classic": "The King Yudhishthira, the son of Kuntî, blew Anantavijaya; Nakula and Sahadeva, Sughosha and Manipushpaka."
     },
@@ -900,6 +900,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -921,8 +923,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The king of Kashi, a superb archer, Shikhandi the great chariot-warrior, Dhrishtadyumna, Virata, and Satyaki, never defeated,",
+     "plain": "The king of Kashi, a fine archer, the great warrior Shikhandi, Dhrishtadyumna, Virata, and Satyaki, who never lost,",
      "everyday": null,
      "classic": "And Kâshya, of the great bow and Shikhandî, the mighty car-warrior, Drishtadyumna and Virâta and Sâtyaki, the unconquered."
     },
@@ -939,6 +941,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -960,8 +964,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Drupada and the sons of Draupadi, O lord of the earth, and the strong-armed son of Subhadra, all blew their own conches on every side.",
+     "plain": "Drupada, Draupadi's sons and Subhadra's strong son all blew their conches, one after another, O king.",
      "everyday": null,
      "classic": "Drupada and the Draupadeyas, O Lord of earth, and Saubhadra, the mighty-armed, on all sides their several conches blew."
     },
@@ -978,6 +982,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -999,8 +1005,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "That tremendous sound echoed through earth and sky and tore at the hearts of Dhritarashtra's sons.",
+     "plain": "The great noise filled the earth and sky, and it shook the hearts of your sons.",
      "everyday": null,
      "classic": "That tumultuous uproar rent the hearts of the sons of Dhritarâshtra, filling the earth and sky with sound."
     },
@@ -1017,6 +1023,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1038,8 +1046,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Then Arjuna, the son of Pandu, whose banner bears the monkey, saw Dhritarashtra's sons standing in their ranks. As the weapons were about to fly, he raised his bow and, O king, spoke these words to Krishna:",
+     "plain": "Then Arjuna, whose flag shows Hanuman, saw your sons lined up. Just as the fighting was about to start, he lifted his bow and said to Krishna:",
      "everyday": null,
      "classic": "Then, beholding the sons of Dhritarâshtra standing arrayed, and flight of missiles about to begin, he whose crest is an ape, the son of Pându, took up his bow, and spake this word to Hrishîkesha, O Lord of Earth:"
     },
@@ -1056,6 +1064,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1078,8 +1088,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Arjuna said: Achyuta, place my chariot between the two armies,",
+     "plain": "Arjuna said: Krishna, take my chariot to the middle, between the two armies,",
      "everyday": null,
      "classic": "In the midst, between the two armies, stay my chariot, O Achyuta,"
     },
@@ -1096,6 +1106,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1118,8 +1130,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "so that I can look at those who stand here eager to fight, and see whom I must face in this battle,",
+     "plain": "so I can see the people who want this war, and know whom I have to fight.",
      "everyday": null,
      "classic": "That I may behold these standing, longing for battle, with whom I must strive in this outbreaking war,"
     },
@@ -1136,6 +1148,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1157,8 +1171,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "I want to see those who have gathered here to fight, wishing to please the wicked-minded son of Dhritarashtra in battle.",
+     "plain": "I want to see everyone who has come here to fight for Duryodhana and his wicked plans.",
      "everyday": null,
      "classic": "And gaze on those here gathered together ready to fight, desirous of pleasing in battle the evil-minded son of Dhritarâshtra."
     },
@@ -1175,6 +1189,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1196,8 +1212,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Sanjaya said: O descendant of Bharata, when Arjuna said this, Krishna drove that finest of chariots into the space between the two armies,",
+     "plain": "Sanjaya said: When Arjuna asked this, Krishna drove the fine chariot into the middle, between the two armies,",
      "everyday": null,
      "classic": "Thus addressed by Gudâkesha, Hrishîkesha, O Bhârata, having stayed that best of chariots in the midst, between the two armies,"
     },
@@ -1214,6 +1230,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1235,8 +1253,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "facing Bhishma, Drona and all the kings of the earth, and said: \"Partha, look at all these Kurus gathered here.\"",
+     "plain": "in front of Bhishma, Drona and all the kings. Krishna said: \"Arjuna, look at all these Kurus gathered here.\"",
      "everyday": null,
      "classic": "Over against Bhîshma, Drona and all the rulers of the world, said: \"O Pârtha, behold these Kurus gathered together.\""
     },
@@ -1253,6 +1271,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1268,14 +1288,14 @@
    "extra": false,
    "speaker": "sanjaya",
    "speaker_line": null,
-   "devanagari": "तत्रापश्यत्स्थितान्पार्थः पितृ़नथ पितामहान्।\nआचार्यान्मातुलान्भ्रातृ़न्पुत्रान्पौत्रान्सखींस्तथा॥",
-   "bengali": "তত্রাপশ্যৎস্থিতান্পার্থঃ পিতৃ़নথ পিতামহান্।\nআচার্যান্মাতুলান্ভ্রাতৃ़ন্পুত্রান্পৌত্রান্সখীংস্তথা॥",
-   "iast": "tatrāpaśyatsthitānpārthaḥ pitṛ़natha pitāmahān\nācāryānmātulānbhrātṛ़nputrānpautrānsakhīṃstathā",
+   "devanagari": "तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान्।\nआचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा॥",
+   "bengali": "তত্রাপশ্যৎস্থিতান্পার্থঃ পিতৄনথ পিতামহান্।\nআচার্যান্মাতুলান্ভ্রাতৄন্পুত্রান্পৌত্রান্সখীংস্তথা॥",
+   "iast": "tatrāpaśyatsthitānpārthaḥ pitṝnatha pitāmahān\nācāryānmātulānbhrātṝnputrānpautrānsakhīṃstathā",
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "There Arjuna saw, standing in both armies, fathers and grandfathers, teachers, uncles, brothers, sons, grandsons and friends,",
+     "plain": "Arjuna looked, and in both armies he saw his elders and grandfathers, teachers, uncles, brothers, sons, grandsons and friends,",
      "everyday": null,
      "classic": "Then saw Pârtha standing there, uncles and grandfathers, teachers, mother's brothers, cousins, sons and grandsons, comrades,"
     },
@@ -1292,6 +1312,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1313,8 +1335,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "fathers-in-law and well-wishers. Seeing all these relatives standing ready, the son of Kunti",
+     "plain": "fathers-in-law and dear friends. When he saw all his own family standing there ready to fight,",
      "everyday": null,
      "classic": "Fathers-in-law and benefactors also in both armies; seeing all these kinsmen thus standing arrayed, Kaunteya,"
     },
@@ -1331,6 +1353,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1352,8 +1376,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "was overcome with deep pity, and said in sorrow: Krishna, when I see my own people standing here, eager for battle,",
+     "plain": "his heart filled with pity, and he said sadly: Krishna, when I see my own family here, ready to fight,",
      "everyday": null,
      "classic": "Deeply moved to pity, thus uttered in sadness: Seeing these my kinsmen, O Krishna, arrayed, eager to fight,"
     },
@@ -1370,6 +1394,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1391,8 +1417,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "my limbs give way and my mouth is dry. My body trembles and my hair stands on end.",
+     "plain": "my legs feel weak and my mouth goes dry. My body shakes, and my hair stands on end.",
      "everyday": null,
      "classic": "My limbs fail and my mouth is parched, my body quivers, and my hair stands on end,"
     },
@@ -1409,6 +1435,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1430,8 +1458,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "My bow Gandiva slips from my hand and my skin burns. I cannot stand steady, and my mind seems to spin.",
+     "plain": "My bow is slipping from my hand. My skin is burning. I cannot stand up straight, and my head is spinning.",
      "everyday": null,
      "classic": "Gândîva slips from my hand, and my skin burns all over, I am not able to stand, my mind is whirling,"
     },
@@ -1448,6 +1476,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1469,8 +1499,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Keshava, I see bad omens, and I see no good in killing my own people in battle.",
+     "plain": "Krishna, I see bad signs everywhere. I see nothing good in killing my own family.",
      "everyday": null,
      "classic": "And I see adverse omens, O Keshava. Nor do I foresee any advantage from slaying kinsmen in battle."
     },
@@ -1487,6 +1517,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1508,8 +1540,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Krishna, I do not want victory, or a kingdom, or pleasures. Govinda, what use is a kingdom to us, or enjoyment, or even life?",
+     "plain": "Krishna, I don't want to win. I don't want a kingdom or comfort. What is the use of a kingdom, or pleasure, or even life?",
      "everyday": null,
      "classic": "For I desire not victory, O Krishna, nor kingdom, nor pleasures; what is kingdom to us, O Govinda, what enjoyment or even life?"
     },
@@ -1526,6 +1558,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1547,8 +1581,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The very people for whom we want a kingdom, enjoyments and pleasures stand here in battle, ready to give up their lives and wealth:",
+     "plain": "The people we wanted these things for are standing here, ready to die and lose everything:",
      "everyday": null,
      "classic": "Those for whose sake we desire kingdom, enjoyments and pleasures, they stand here in battle, abandoning life and riches—"
     },
@@ -1565,6 +1599,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1586,8 +1622,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "teachers, fathers, sons and grandfathers, uncles, fathers-in-law, grandsons, brothers-in-law and other relatives.",
+     "plain": "our teachers, fathers, sons, grandfathers, uncles, fathers-in-law, grandsons, brothers-in-law and other family.",
      "everyday": null,
      "classic": "Teachers, fathers, sons, as well as grandfathers, mother's brothers, fathers-in-law, grandsons, brothers-in-law, and other relatives."
     },
@@ -1604,6 +1640,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1625,8 +1663,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Madhusudana, I do not want to kill them, even if they kill me; not even for the rule of the three worlds, let alone for this earth.",
+     "plain": "Krishna, I don't want to kill them, even if they kill me. I wouldn't do it to rule the whole universe, so why do it for a piece of land?",
      "everyday": null,
      "classic": "These I do not wish to kill, though myself slain, O Madhusûdana, even for the sake of the kingship of the three worlds; how then for earth?"
     },
@@ -1643,6 +1681,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1664,8 +1704,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Janardana, what joy could we have in killing Dhritarashtra's sons? Only sin would come to us from killing these aggressors.",
+     "plain": "Krishna, how could killing our cousins make us happy? Even though they attacked us, killing them would only bring us sin.",
      "everyday": null,
      "classic": "Slaying these sons of Dhritarâshtra, what pleasure can be ours, O Janârdana? Killing these desperadoes, sin will but take hold of us."
     },
@@ -1682,6 +1722,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1703,8 +1745,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "So we should not kill Dhritarashtra's sons, our own relatives. Madhava, how could we be happy after killing our own people?",
+     "plain": "So we must not kill our own cousins. Krishna, how can we be happy after killing our own family?",
      "everyday": null,
      "classic": "Therefore we should not kill the sons of Dhritarâshtra, our relatives; for how, killing our kinsmen, may we be happy, O Mâdhava?"
     },
@@ -1721,6 +1763,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1742,8 +1786,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Even if they, their minds clouded by greed, see no wrong in destroying a family and no sin in betraying friends,",
+     "plain": "Greed has blinded them. They see nothing wrong in destroying a family or turning against friends.",
      "everyday": null,
      "classic": "Although these, with intelligence overpowered by greed, see no guilt in the destruction of a family, no crime in hostility to friends,"
     },
@@ -1760,6 +1804,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1781,8 +1827,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "why should we, who clearly see the wrong in destroying a family, not know enough to turn away from this sin, Janardana?",
+     "plain": "But we can see how wrong it is. So why shouldn't we turn away from this sin, Krishna?",
      "everyday": null,
      "classic": "Why should not we learn to turn away from such a sin, O Janârdana, who see the evils in the destruction of a family?"
     },
@@ -1799,6 +1845,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1820,8 +1868,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When a family is destroyed, its age-old traditions are lost. When dharma is lost, disorder overcomes the whole family.",
+     "plain": "When a family is destroyed, its old ways of right living are lost. Then wrong ways take over the whole family.",
      "everyday": null,
      "classic": "In the destruction of a family the immemorial family traditions perish; in the perishing of tradition, lawlessness overcomes the whole family;"
     },
@@ -1838,6 +1886,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1859,8 +1909,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When disorder prevails, Krishna, the women of the family are led astray, and when they are led astray, Varshneya, the social order is thrown into confusion.",
+     "plain": "When wrong ways take over, Krishna, the women of the family are misled, and the order of society breaks down.",
      "everyday": null,
      "classic": "Owing to predominance of lawlessness, O Krishna, the women of the family become corrupt; women corrupted, O Vârshneya, there ariseth caste confusion;"
     },
@@ -1877,6 +1927,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1898,8 +1950,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "This confusion leads both the family and its destroyers to hell, and their ancestors fall too, deprived of the offerings of rice and water.",
+     "plain": "This breakdown brings ruin to the family and to those who destroyed it. Even the ancestors suffer, because no one is left to make offerings to them.",
      "everyday": null,
      "classic": "This confusion draggeth to hell the slayers of the family, and the family; for their ancestors fall, deprived of rice-balls and libations."
     },
@@ -1916,6 +1968,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1937,8 +1991,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Through these wrongs of the family's destroyers, which confuse the social order, the lasting duties of community and family are uprooted.",
+     "plain": "These wrongs wipe out the lasting customs of the family and the community.",
      "everyday": null,
      "classic": "By these caste-confusing misdeeds of the slayers of the family, the everlasting caste customs and family customs are abolished."
     },
@@ -1955,6 +2009,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -1976,8 +2032,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Janardana, we have heard that people whose family traditions are destroyed must live in hell for a long time.",
+     "plain": "Krishna, we have heard that people who lose their family's ways suffer for a very long time.",
      "everyday": null,
      "classic": "The abode of the men whose family customs are extinguished, O Janârdana, is everlastingly in hell. Thus have we heard."
     },
@@ -1994,6 +2050,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2015,8 +2073,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Alas, what a great sin we are set on committing, ready to kill our own people out of greed for the pleasures of a kingdom!",
+     "plain": "How terrible! We are about to commit a great sin. We are ready to kill our own family just for the comforts of a kingdom.",
      "everyday": null,
      "classic": "Alas! in committing a great sin are we engaged, we who are endeavouring to kill our kindred from greed of the pleasures of kingship."
     },
@@ -2033,6 +2091,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2054,8 +2114,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "It would be better for me if Dhritarashtra's sons, weapons in hand, killed me in battle while I stood unarmed and did not fight back.",
+     "plain": "It would be better if my cousins killed me in battle while I stand here unarmed, not fighting back.",
      "everyday": null,
      "classic": "If the sons of Dhritarâshtra, weapon in hand, should slay me, unresisting, unarmed, in the battle, that would for me be the better."
     },
@@ -2072,6 +2132,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2093,8 +2155,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Sanjaya said: Having spoken this on the battlefield, Arjuna sank down on the seat of his chariot, letting fall his bow and arrows, his mind overwhelmed with grief.",
+     "plain": "Sanjaya said: After saying this on the battlefield, Arjuna sat down in his chariot. He dropped his bow and arrows. His heart was full of sorrow.",
      "everyday": null,
      "classic": "Having thus spoken on the battle-field, Arjuna sank down on the seat of the chariot, casting away his bow and arrow, his mind overborne by grief."
     },
@@ -2111,6 +2173,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2132,8 +2196,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Sanjaya said: To Arjuna, overcome with pity, his eyes full of tears and troubled, sinking in despair, Madhusudana spoke these words:",
+     "plain": "Sanjaya said: Arjuna was full of pity and sorrow, and his eyes were full of tears. Krishna said to him:",
      "everyday": null,
      "classic": "To him thus with pity overcome, with smarting brimming eyes, despondent, Madhusûdana spake these words:"
     },
@@ -2150,6 +2214,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2171,8 +2237,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The Lord said: Arjuna, where has this weakness come from at such a critical moment? It does not suit a noble person. It leads neither to heaven nor to honour.",
+     "plain": "Krishna said: Arjuna, why this weakness now, at the worst moment? A noble person does not act like this. It brings no good and no honour.",
      "everyday": null,
      "classic": "Whence hath this dejection befallen thee in this perilous strait, ignoble, heaven-closing, infamous, O Arjuna?"
     },
@@ -2189,6 +2255,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2210,8 +2278,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Partha, do not give in to unmanliness; it is not worthy of you. Throw off this petty weakness of heart and stand up, scorcher of foes!",
+     "plain": "Don't give in to this weakness, Arjuna. It is not like you. Shake off this small fear in your heart and stand up!",
      "everyday": null,
      "classic": "Yield not to impotence, O Partha! it doth not befit thee. Shake off this paltry faint-heartedness! Stand up, Parantapa!"
     },
@@ -2228,6 +2296,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2249,8 +2319,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Arjuna said: Madhusudana, how can I fight Bhishma and Drona with arrows in battle? Slayer of enemies, they are worthy of my worship.",
+     "plain": "Arjuna said: Krishna, how can I shoot arrows at Bhishma and Drona? I should bow to them, not fight them.",
      "everyday": null,
      "classic": "How, O Madhusûdana, shall I attack Bhîshma and Drona with arrows in battle, they who are worthy of reverence, O slayer of foes?"
     },
@@ -2267,6 +2337,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2288,8 +2360,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "It is better to live in this world even by begging than to kill these noble teachers. If I kill my elders, even out of a wish for gain, every pleasure I enjoy here will be stained with blood.",
+     "plain": "It is better to beg for food than to kill my great teachers. If I kill them, every comfort I enjoy will be stained with their blood.",
      "everyday": null,
      "classic": "Better in this world to eat even the beggar's crust than to slay these most noble Gurus. Slaying these Gurus, our well-wishers, I should taste of blood-besprinkled feasts."
     },
@@ -2306,6 +2378,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2327,8 +2401,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "And we do not know which is better for us: that we defeat them, or that they defeat us. Dhritarashtra's sons stand before us, and if we kill them we would not even wish to live.",
+     "plain": "I don't even know which is better, winning or losing. If we kill our cousins standing there, we won't want to live.",
      "everyday": null,
      "classic": "Nor know I which for us be the better, that we conquer them or they conquer us—these, whom having slain we should not care to live, even these arrayed against us, the sons of Dhritarâshtra."
     },
@@ -2345,6 +2419,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2366,8 +2442,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "My nature is overpowered by weakness and pity, and my mind is confused about what dharma asks of me. I ask you: tell me clearly what is truly better. I am your disciple and I come to you for refuge. Teach me.",
+     "plain": "I am weak with pity and confused about what is right. Please tell me clearly what I should do. I am your student. I come to you. Teach me.",
      "everyday": null,
      "classic": "My heart is weighed down with the vice of faintness; my mind is confused as to duty. I ask thee which may be the better—that tell me decisively. I am thy disciple, suppliant to Thee; teach me."
     },
@@ -2384,6 +2460,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2405,8 +2483,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Even if I gained an unrivalled, prosperous kingdom on earth, or even rule over the gods, I do not see what could remove this grief that is drying up my senses.",
+     "plain": "Even if I won a rich kingdom on earth, or ruled over the gods, I don't see how that could take away this grief that is burning me up.",
      "everyday": null,
      "classic": "For I see not that it would drive away this anguish that withers up my senses, if I should attain unrivalled monarchy on earth, or even the sovereignty of the Shining Ones."
     },
@@ -2423,6 +2501,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2444,8 +2524,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Sanjaya said: Having spoken thus to Krishna, Arjuna, the scorcher of foes, said to Govinda, \"I will not fight,\" and fell silent.",
+     "plain": "Sanjaya said: Arjuna said to Krishna, \"I will not fight.\" Then he fell silent.",
      "everyday": null,
      "classic": "Gudâkesha, conqueror of his foes, having thus addressed Hrishîkesha and said to Govinda, \"I will not fight!\", became silent."
     },
@@ -2462,6 +2542,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2483,8 +2565,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Then, O descendant of Bharata, Krishna, as if smiling, spoke these words to the despairing Arjuna between the two armies:",
+     "plain": "Then, there between the two armies, Krishna smiled a little and spoke to the sad Arjuna:",
      "everyday": null,
      "classic": "Then Hrishîkesha, smiling, as it were, O Bhârata, spake these words to him, despondent, in the midst of the two armies:"
     },
@@ -2501,6 +2583,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2522,8 +2606,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The Lord said: You grieve for those who should not be grieved for, and yet you speak words of wisdom. The wise grieve neither for the dead nor for the living.",
+     "plain": "Krishna said: You are sad about people you need not be sad about, yet you talk like a wise man. Wise people don't grieve for the living or the dead.",
      "everyday": null,
      "classic": "Thou grievest for those that should not be grieved for, yet speakest words of wisdom. The wise grieve neither for the living nor for the dead."
     },
@@ -2540,6 +2624,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2561,8 +2647,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "There was never a time when I did not exist, nor you, nor these kings. Nor will any of us ever cease to exist in the future.",
+     "plain": "There was never a time when I did not exist, or you, or these kings. And none of us will ever stop existing.",
      "everyday": null,
      "classic": "Nor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be, hereafter."
     },
@@ -2579,6 +2665,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2600,8 +2688,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Just as the embodied self passes through childhood, youth and old age in this body, so it passes on to another body. The steady person is not confused by this.",
+     "plain": "In this body, the soul goes from childhood to youth to old age. In the same way, it moves on to another body. A wise person is not upset by this.",
      "everyday": null,
      "classic": "As the dweller in the body experienceth in the body childhood, youth, old age, so passeth he on to another body; the steadfast one grieveth not thereat."
     },
@@ -2618,6 +2706,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2639,8 +2729,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Son of Kunti, the contacts of the senses with their objects bring cold and heat, pleasure and pain. They come and go and do not last. Bear them patiently, Bharata.",
+     "plain": "Arjuna, heat and cold, pleasure and pain come from the senses. They come and go. They don't last. Learn to bear them.",
      "everyday": null,
      "classic": "The contacts of matter, O son of Kuntî, giving cold and heat, pleasure and pain, they come and go, impermanent; endure them bravely, O Bhârata."
     },
@@ -2657,6 +2747,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2678,8 +2770,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Best of men, the steady person whom these do not disturb, who stays the same in pain and pleasure, is fit for immortality.",
+     "plain": "A person who stays calm in pain and in pleasure, and is not shaken by them, is ready for the life that never ends.",
      "everyday": null,
      "classic": "The man whom these torment not, O chief of men, balanced in pain and pleasure, steadfast, he is fitted for immortality."
     },
@@ -2696,6 +2788,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2717,8 +2811,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The unreal never comes into being, and the real never ceases to be. Those who see the truth have seen where both of these end.",
+     "plain": "What is not real does not last. What is real never stops being. Those who see the truth know this difference.",
      "everyday": null,
      "classic": "The unreal hath no being; the real never ceaseth to be; the truth about both hath been perceived by the seers of the essence of things."
     },
@@ -2735,6 +2829,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2756,8 +2852,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Know that what pervades all this is indestructible. No one can destroy that which does not decay.",
+     "plain": "Know this: the one who fills this whole world can never be destroyed. No one can destroy what never fades.",
      "everyday": null,
      "classic": "Know That to be indestructible by whom all this is pervaded. Nor can any work the destruction of that imperishable One."
     },
@@ -2774,6 +2870,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2795,8 +2893,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "These bodies are said to come to an end, but the one who lives in them is eternal, indestructible and beyond measure. So fight, Bharata.",
+     "plain": "Bodies come to an end, but the soul inside them is eternal. It can't be destroyed or measured. So fight, Arjuna.",
      "everyday": null,
      "classic": "These bodies of the embodied One, who is eternal, indestructible and immeasurable, are known as finite. Therefore fight, O Bhârata."
     },
@@ -2813,6 +2911,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2834,8 +2934,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Whoever thinks the self is a killer, and whoever thinks it is killed, both fail to understand. It does not kill, and it is not killed.",
+     "plain": "Someone who thinks the soul kills, and someone who thinks the soul is killed, are both wrong. The soul does not kill, and it cannot be killed.",
      "everyday": null,
      "classic": "He who regardeth this as a slayer, and he who thinketh he is slain, both of them are ignorant. He slayeth not, nor is he slain."
     },
@@ -2852,6 +2952,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2873,8 +2975,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "It is never born and it never dies. It did not come into being, and it will not cease to be. Unborn, eternal, everlasting and ancient, it is not killed when the body is killed.",
+     "plain": "The soul is never born and never dies. It did not begin, and it will not end. It has no birth, it lasts forever, and it is very old. When the body dies, the soul does not.",
      "everyday": null,
      "classic": "He is not born, nor doth he die; nor having been, ceaseth he any more to be; unborn, perpetual, eternal and ancient, he is not slain when the body is slaughtered."
     },
@@ -2891,6 +2993,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2912,8 +3016,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Partha, when a person knows this self to be indestructible, eternal, unborn and unchanging, how can he kill anyone, or cause anyone to be killed?",
+     "plain": "Arjuna, if someone knows that the soul never dies, was never born and never changes, how can that person kill, or make anyone kill?",
      "everyday": null,
      "classic": "Who knoweth him indestructible, perpetual, unborn, undiminishing, how can that man slay, O Pârtha, or cause to be slain?"
     },
@@ -2930,6 +3034,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -2992,8 +3098,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Weapons do not cut it, fire does not burn it, water does not wet it, and wind does not dry it.",
+     "plain": "Weapons can't cut the soul. Fire can't burn it. Water can't wet it. Wind can't dry it.",
      "everyday": null,
      "classic": "Weapons cleave him not, nor fire burneth him, nor waters wet him, nor wind drieth him away."
     },
@@ -3010,6 +3116,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3031,8 +3139,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "It cannot be cut, burned, wetted or dried. It is eternal, present everywhere, stable, unmoving and timeless.",
+     "plain": "It cannot be cut, burned, wet or dried. It lasts forever, it is everywhere, and it never moves or changes.",
      "everyday": null,
      "classic": "Uncleavable he, incombustible he, and indeed neither to be wetted nor dried away; perpetual, all-pervasive, stable, immovable, ancient."
     },
@@ -3049,6 +3157,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3070,8 +3180,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "It is said to be unseen, beyond thought and unchanging. So, knowing it to be like this, you should not grieve.",
+     "plain": "The soul can't be seen or fully understood, and it never changes. Since you know this, you should not be sad.",
      "everyday": null,
      "classic": "Unmanifest, unthinkable, immutable, he is called; therefore knowing him as such, thou shouldst not grieve."
     },
@@ -3088,6 +3198,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3109,8 +3221,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "And even if you think that it is always being born and always dying, even then, strong-armed one, you should not grieve.",
+     "plain": "And even if you think the soul is born and dies again and again, Arjuna, you still should not be sad.",
      "everyday": null,
      "classic": "Or if thou thinkest of him as being constantly born and constantly dying, even then, O mighty-armed, thou shouldst not grieve."
     },
@@ -3127,6 +3239,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3148,8 +3262,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "For death is certain for whatever is born, and birth is certain for whatever dies. So you should not grieve over what cannot be avoided.",
+     "plain": "Whoever is born will surely die, and whoever dies will be born again. You can't change this, so don't grieve over it.",
      "everyday": null,
      "classic": "For certain is death for the born, and certain is birth for the dead; therefore over the inevitable thou shouldst not grieve."
     },
@@ -3166,6 +3280,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3187,8 +3303,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Beings are unseen in their beginning, seen in their middle, and unseen again in their end, Bharata. So why lament?",
+     "plain": "Before birth we can't see beings. We see them during life. After death we can't see them again. So why cry?",
      "everyday": null,
      "classic": "Beings are unmanifest in their origin, manifest in their midmost state, O Bhârata, unmanifest likewise are they in dissolution. What room then for lamentation?"
     },
@@ -3205,6 +3321,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3226,8 +3344,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Some see the self as a wonder. Others speak of it as a wonder. Others hear of it as a wonder. And even after hearing about it, no one truly knows it.",
+     "plain": "Some people see the soul as a wonder. Some talk about it as a wonder. Some hear about it as a wonder. But even after hearing, hardly anyone really knows it.",
      "everyday": null,
      "classic": "As marvellous one regardeth him; as marvellous another speaketh thereof; as marvellous another heareth thereof; yet having heard none indeed understandeth."
     },
@@ -3244,6 +3362,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3265,8 +3385,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Bharata, the one who lives in every body is eternal and can never be killed. So you should not grieve for any being.",
+     "plain": "Arjuna, the soul in every body can never be killed. So you should not grieve for anyone.",
      "everyday": null,
      "classic": "This dweller in the body of everyone is ever invulnerable, O Bhârata; therefore thou shouldst not grieve for any creature."
     },
@@ -3283,6 +3403,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3304,8 +3426,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Also, considering your own dharma, you should not waver. For a warrior there is nothing better than a battle fought for what is right.",
+     "plain": "Think of your own duty, too, and don't be afraid. For a warrior, nothing is better than fighting for what is right.",
      "everyday": null,
      "classic": "Further, looking to thine own duty thou shouldst not tremble; for there is nothing more welcome to a Kshattriya than righteous war."
     },
@@ -3322,6 +3444,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3344,8 +3468,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Partha, happy are the warriors who get such a battle, coming to them unsought, like an open door to heaven.",
+     "plain": "Arjuna, lucky are the warriors who get a fight like this without asking for it. It is like an open door to heaven.",
      "everyday": null,
      "classic": "Happy the Kshattriyas, O Pârtha, who obtain such a fight, offered unsought as an open door to heaven."
     },
@@ -3362,6 +3486,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3383,8 +3509,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "But if you do not fight this righteous battle, then you will abandon your dharma and your honour, and you will commit a wrong.",
+     "plain": "But if you don't fight this good fight, you will fail in your duty, lose your good name, and do wrong.",
      "everyday": null,
      "classic": "But if thou wilt not carry on this righteous warfare, then casting away thine own duty and thine honour, thou wilt incur sin."
     },
@@ -3401,6 +3527,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3423,8 +3551,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "People will speak of your disgrace for ever, and for a respected person, disgrace is worse than death.",
+     "plain": "People will talk about your shame for a long time. For a respected person, shame is worse than death.",
      "everyday": null,
      "classic": "Men will recount thy perpetual dishonour, and, to one highly esteemed, dishonour exceedeth death."
     },
@@ -3441,6 +3569,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3462,8 +3592,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The great chariot-warriors will think you withdrew from battle out of fear. Those who held you in high regard will think little of you.",
+     "plain": "The great warriors will think you ran away out of fear. People who respected you will look down on you.",
      "everyday": null,
      "classic": "The great car-warriors will think thee fled from the battle from fear, and thou, that wast highly thought of by them, wilt be lightly held."
     },
@@ -3480,6 +3610,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3501,8 +3633,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Your enemies will say many things that should not be said, mocking your strength. What could be more painful than that?",
+     "plain": "Your enemies will say cruel things and laugh at your strength. What could hurt more than that?",
      "everyday": null,
      "classic": "Many unseemly words will be spoken by thine enemies, slandering thy strength; what more painful than that?"
     },
@@ -3519,6 +3651,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3540,8 +3674,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "If you are killed, you will reach heaven. If you win, you will enjoy the earth. So stand up, son of Kunti, determined to fight.",
+     "plain": "If you die, you go to heaven. If you win, you rule the earth. So stand up, Arjuna, and make up your mind to fight.",
      "everyday": null,
      "classic": "Slain, thou wilt obtain heaven; victorious, thou wilt enjoy the earth; therefore stand up, O son of Kuntî, resolute to fight."
     },
@@ -3558,6 +3692,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3579,8 +3715,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Treat pleasure and pain, gain and loss, victory and defeat as the same, and then get ready for battle. In this way you will not incur sin.",
+     "plain": "Treat pleasure and pain, gain and loss, winning and losing as the same. Then fight. This way you will do no wrong.",
      "everyday": null,
      "classic": "Taking as equal pleasure and pain, gain and loss, victory and defeat, gird thee for the battle; thus thou shalt not incur sin."
     },
@@ -3597,6 +3733,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3618,8 +3756,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "I have explained this to you as understanding in the way of Sankhya. Now hear it in the way of yoga. Partha, joined with this understanding, you will break free of the bonds of action.",
+     "plain": "I have told you the truth about the soul. Now hear how to act with this wisdom. With it, Arjuna, your actions will no longer tie you down.",
      "everyday": null,
      "classic": "This teaching set forth to thee is in accordance with the Sâñkhya; hear it now according to the Yoga, imbued with which teaching, O Pârtha, thou shalt cast away the bonds of action."
     },
@@ -3636,6 +3774,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3657,8 +3797,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "On this path no effort is ever lost, and there is no setback. Even a little of this dharma protects one from great fear.",
+     "plain": "On this path, no effort is wasted and nothing goes backwards. Even a little of it saves you from great fear.",
      "everyday": null,
      "classic": "In this there is no loss of effort, nor is there transgression. Even a little of this knowledge protects from great fear."
     },
@@ -3675,6 +3815,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3696,8 +3838,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Joy of the Kurus, on this path the resolute mind is single and focused. The thoughts of the irresolute are many-branched and endless.",
+     "plain": "On this path, the mind is firm and focused on one thing. People who can't decide have endless scattered thoughts.",
      "everyday": null,
      "classic": "The determinate Reason is but one-pointed, O joy of the Kurus; many-branched and endless are the thoughts of the irresolute."
     },
@@ -3714,6 +3856,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3735,8 +3879,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Partha, the unwise speak flowery words. They delight in the letter of the Vedas and say there is nothing else.",
+     "plain": "Arjuna, foolish people use fine words. They love the rituals of the Vedas and say nothing else matters.",
      "everyday": null,
      "classic": "Flowery speech is uttered by the foolish, rejoicing in the letter of the Vedas, O Pârtha, saying: \"There is naught but this\";"
     },
@@ -3753,6 +3897,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3774,8 +3920,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Full of desire, with heaven as their highest aim, they speak of many special rituals that promise rebirth as the reward of action and lead to pleasure and power.",
+     "plain": "They are full of wants and aim only for heaven. They talk of many rituals that promise pleasure, power and a good next birth.",
      "everyday": null,
      "classic": "With desire for self, with heaven for goal, they offer birth as the fruit of action, and prescribe many and various ceremonies for the attainment of pleasure and lordship."
     },
@@ -3792,6 +3938,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3813,8 +3961,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Those attached to pleasure and power, whose minds are carried away by such words, do not gain the resolute understanding that rests in deep meditation.",
+     "plain": "People hooked on pleasure and power get carried away by such talk. Their minds never become steady and calm.",
      "everyday": null,
      "classic": "For them who cling to pleasure and lordship, whose minds are captivated by such teaching, is not designed this determinate Reason, on contemplation steadily bent."
     },
@@ -3831,6 +3979,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3852,8 +4002,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The Vedas deal with the three gunas. Arjuna, rise above the three gunas. Be free from the pairs of opposites, always rooted in truth, free from worry about getting and keeping, and centred in the self.",
+     "plain": "The Vedas talk about the three qualities of nature. Arjuna, rise above them. Don't be pulled between opposites. Stay true, don't worry about getting and keeping things, and stay centred in your soul.",
      "everyday": null,
      "classic": "The Vedas deal with the three attributes; be thou above these three attributes, O Arjuna; beyond the pairs of opposites, ever steadfast in purity, careless of possessions, full of the Self."
     },
@@ -3870,6 +4020,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3891,8 +4043,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "As much use as a small well is when there is water everywhere, so much use are all the Vedas to a brahmin who truly knows.",
+     "plain": "When a flood covers the land, a small well has little use. In the same way, the rituals of the Vedas have little use for someone who knows the truth.",
      "everyday": null,
      "classic": "All the Vedas are as useful to an enlightened Brâhmana as is a tank in a place covered all over with water."
     },
@@ -3909,6 +4061,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -3971,8 +4125,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Dhananjaya, established in yoga, do your work, giving up attachment and staying the same in success and failure. This evenness of mind is called yoga.",
+     "plain": "Arjuna, do your work with a calm mind. Let go of attachment. Stay the same whether you succeed or fail. This balance is called yoga.",
      "everyday": null,
      "classic": "Perform action, O Dhananjaya, dwelling in union with the divine, renouncing attachments and balanced evenly in success and failure: equilibrium is called yoga."
     },
@@ -3989,6 +4143,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4010,8 +4166,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Dhananjaya, action alone is far below action guided by wisdom. Take refuge in this understanding. Those who work only for results are to be pitied.",
+     "plain": "Arjuna, work done without wisdom is far lower than work done with wisdom. Hold on to wisdom. People who work only for rewards are to be pitied.",
      "everyday": null,
      "classic": "Far lower than the Yoga of Discrimination is action, O Dhananjaya. Take thou refuge in the Pure Reason; pitiable are they who work for fruit."
     },
@@ -4028,6 +4184,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4049,8 +4207,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "One who is joined with this understanding leaves behind both good and bad deeds here and now. So devote yourself to yoga. Yoga is skill in action.",
+     "plain": "A wise person goes beyond good and bad results, even in this life. So practise yoga. Yoga means doing your work well.",
      "everyday": null,
      "classic": "United to the Pure Reason one abandoneth here both good and evil deeds; therefore cleave thou to yoga; yoga is skill in action."
     },
@@ -4067,6 +4225,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4088,8 +4248,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The wise, joined with this understanding, give up the fruits that come from action. Freed from the bondage of birth, they reach the state beyond all sorrow.",
+     "plain": "Wise people let go of the rewards of their work. They become free from the cycle of birth and reach a place without sorrow.",
      "everyday": null,
      "classic": "The Sages, united to the Pure Reason, renounce the fruit which action yieldeth, and, liberated from the bonds of birth, they go to the blissful seat."
     },
@@ -4106,6 +4266,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4127,8 +4289,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When your understanding crosses beyond the thicket of delusion, you will become indifferent to all that you have heard and all that is yet to be heard.",
+     "plain": "When your mind gets out of the jungle of confusion, you won't care any more about what you have heard or will hear.",
      "everyday": null,
      "classic": "When thy mind shall escape from this tangle of delusion, then thou shalt rise to indifference as to what has been heard and shall be heard."
     },
@@ -4145,6 +4307,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4166,8 +4330,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When your understanding, confused by many conflicting teachings, stands firm and unmoving in deep meditation, then you will attain yoga.",
+     "plain": "Right now, many teachings confuse you. When your mind becomes still and steady in meditation, you will reach yoga.",
      "everyday": null,
      "classic": "When thy mind, bewildered by the Scriptures, shall stand immovable, fixed in contemplation, then shalt thou attain unto yoga."
     },
@@ -4184,6 +4348,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4205,8 +4371,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Arjuna said: Keshava, what is the mark of a person whose wisdom is steady, who is established in meditation? How does such a person speak? How does he sit? How does he walk?",
+     "plain": "Arjuna said: Krishna, how can I tell a person whose mind is steady and calm? How do they talk, sit and walk?",
      "everyday": null,
      "classic": "What the mark, of him who is stable of mind, steadfast in contemplation, O Keshava? How doth the stable-minded talk, how doth he sit, how walk?"
     },
@@ -4223,6 +4389,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4244,8 +4412,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The Lord said: Partha, when a person gives up all the desires that arise in the mind and is content in the self, by the self, then he is said to be steady in wisdom.",
+     "plain": "Krishna said: Arjuna, when someone lets go of all the wants in their mind and is happy within themselves, their mind is steady.",
      "everyday": null,
      "classic": "When a man abandoneth, O Pârtha, all the desires of the heart, and is satisfied in the Self by the Self, then is he called stable in mind."
     },
@@ -4262,6 +4430,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4283,8 +4453,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "One whose mind is not shaken in sorrow, who does not crave pleasure, who is free from attachment, fear and anger, is called a sage of steady mind.",
+     "plain": "A person who is not upset by trouble, does not crave pleasure, and is free from attachment, fear and anger has a steady mind.",
      "everyday": null,
      "classic": "He whose mind is free from anxiety amid pains, indifferent amid pleasures, loosed from passion, fear and anger, is called a sage of stable mind."
     },
@@ -4301,6 +4471,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4322,8 +4494,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "One who is unattached everywhere, who neither rejoices when good comes nor hates when bad comes, has wisdom that is firmly established.",
+     "plain": "A person who clings to nothing, who is not thrilled by good things or angry at bad things, has a steady mind.",
      "everyday": null,
      "classic": "He who on every side is without attachments, whatever hap of fair and foul, who neither likes nor dislikes, of such a one the understanding is well poised."
     },
@@ -4340,6 +4512,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4361,8 +4535,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When, like a tortoise drawing in its limbs from every side, a person draws the senses back from their objects, his wisdom is firmly established.",
+     "plain": "A tortoise pulls its legs and head into its shell. When a person can pull their senses back from the world like that, their mind is steady.",
      "everyday": null,
      "classic": "When, again, as a tortoise draws in on all sides its limbs, he withdraws his senses from the objects of sense, then is his understanding well poised."
     },
@@ -4379,6 +4553,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4400,8 +4576,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The objects of the senses fall away from one who does not feed on them, but the taste for them remains. Even the taste falls away once the Supreme is seen.",
+     "plain": "If you stop feeding your senses, the things fade away, but the craving stays. When you see the Supreme, even the craving goes.",
      "everyday": null,
      "classic": "The objects of sense, but not the relish for them, turn away from an abstemious dweller in the body; and even relish turneth away from him after the Supreme is seen."
     },
@@ -4418,6 +4594,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4439,8 +4617,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Son of Kunti, even when a wise person strives, the turbulent senses can forcibly carry away his mind.",
+     "plain": "Arjuna, even a wise person who is trying hard can have their mind dragged away by restless senses.",
      "everyday": null,
      "classic": "O son of Kuntî, the excited senses of even a wise man, though he be striving, impetuously carry away his mind."
     },
@@ -4457,6 +4635,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4478,8 +4658,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Restraining all of them, one should sit disciplined, with me as the highest goal. One whose senses are under control has wisdom that is firmly established.",
+     "plain": "So control your senses. Sit calmly, with me as your goal. A person whose senses are under control has a steady mind.",
      "everyday": null,
      "classic": "Having restrained them all, he should sit harmonised, I his supreme goal; for, whose senses are mastered, of him the understanding is well poised."
     },
@@ -4496,6 +4676,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4517,8 +4699,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When a person dwells on the objects of the senses, attachment to them grows. From attachment comes desire, and from desire comes anger.",
+     "plain": "When you keep thinking about something you want, you start to cling to it. Clinging makes you want it badly, and wanting brings anger.",
      "everyday": null,
      "classic": "Man, musing on the objects of sense, conceiveth an attachment to these; from attachment ariseth desire; from desire anger cometh forth;"
     },
@@ -4535,6 +4717,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4556,8 +4740,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "From anger comes delusion, from delusion confusion of memory, from confusion of memory the loss of understanding, and with the loss of understanding a person is ruined.",
+     "plain": "Anger clouds the mind. A clouded mind forgets what it has learned. Then good sense is lost, and when good sense is lost, a person is ruined.",
      "everyday": null,
      "classic": "From anger proceedeth delusion; from delusion confused memory; from confused memory the destruction of Reason; from destruction of Reason he perishes."
     },
@@ -4574,6 +4758,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4595,8 +4781,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "But the self-controlled person, moving among the objects of the senses with senses free from attraction and aversion and under his own control, attains inner peace.",
+     "plain": "But a person who lives among things without liking or hating them, and keeps their senses in check, finds peace.",
      "everyday": null,
      "classic": "But the disciplined self, moving among sense-objects with senses free from attraction and repulsion, mastered by the Self, goeth to peace."
     },
@@ -4613,6 +4799,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4634,8 +4822,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "In that peace all sorrows come to an end. For one whose mind is at peace, understanding soon becomes steady.",
+     "plain": "In that peace, all sorrow ends. When the heart is calm, the mind soon becomes steady.",
      "everyday": null,
      "classic": "In that Peace the extinction of all pains ariseth for him, for of him whose heart is peaceful the Reason soon attaineth equilibrium."
     },
@@ -4652,6 +4840,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4673,8 +4863,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "One who is not disciplined has no understanding, and no power of meditation. Without meditation there is no peace, and without peace, how can there be happiness?",
+     "plain": "Without self-control there is no wisdom and no focus. Without focus there is no peace. And without peace, how can anyone be happy?",
      "everyday": null,
      "classic": "There is no Pure Reason for the non-harmonised, nor for the non-harmonised is there concentration; for him without concentration there is no peace, and for the unpeaceful how can there be happiness?"
     },
@@ -4691,6 +4881,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4712,8 +4904,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "When the mind follows the wandering senses, it carries away one's understanding, as the wind carries away a boat on the water.",
+     "plain": "When the mind follows the restless senses, it pulls away your good sense, like wind blowing a boat off course.",
      "everyday": null,
      "classic": "Such of the roving senses as the mind yieldeth to, that hurries away the understanding, just as the gale hurries away a ship upon the waters."
     },
@@ -4730,6 +4922,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4751,8 +4945,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "So, strong-armed one, one whose senses are completely held back from their objects has wisdom that is firmly established.",
+     "plain": "So, Arjuna, a person whose senses are fully held back from the things they chase has a steady mind.",
      "everyday": null,
      "classic": "Therefore, O mighty-armed, whose senses are all completely restrained from the objects of sense, of him the understanding is well poised."
     },
@@ -4769,6 +4963,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4790,8 +4986,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "What is night for all beings is the time of waking for the self-controlled. What is the time of waking for all beings is night for the sage who sees.",
+     "plain": "What others sleep through, the wise person is awake to. What others are busy with, the wise person sees as darkness.",
      "everyday": null,
      "classic": "That which is the night of all beings, for the disciplined man is the time of waking; when other beings are waking, then is it night for the sage who seeth."
     },
@@ -4808,6 +5004,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4829,8 +5027,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "As waters flow into the ocean, which is always being filled yet stays still within its bounds, so the person into whom all desires flow finds peace; not the one who chases desires.",
+     "plain": "Rivers keep flowing into the ocean, yet the ocean stays calm and full. A person who stays calm like that, while desires flow in, finds peace. A person who chases desires does not.",
      "everyday": null,
      "classic": "He attaineth Peace, into whom all desires flow as rivers flow into the ocean, which is filled with water, but remaineth unmoved—not he who desireth desires."
     },
@@ -4847,6 +5045,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4868,8 +5068,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "The person who gives up all desires and moves through life free from longing, without the sense of \"mine\" and without ego, attains peace.",
+     "plain": "A person who lets go of all wants, who has no greed, who does not say \"this is mine,\" and who has no ego, finds peace.",
      "everyday": null,
      "classic": "Whoso forsaketh all desires and goeth onwards free from yearnings, selfless and without egoism—he goeth to Peace."
     },
@@ -4886,6 +5086,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -4907,8 +5109,8 @@
    "words": [],
    "translations": {
     "en": {
-     "faithful": null,
-     "plain": null,
+     "faithful": "Partha, this is the state of Brahman. Having reached it, one is no longer confused. Established in it even at the hour of death, one attains the peace of Brahman.",
+     "plain": "Arjuna, this is the state of oneness with the divine. Once you reach it, you are never confused again. If you stay in it even at death, you reach eternal peace.",
      "everyday": null,
      "classic": "This is the Eternal state, O son of Prithâ. Having attained thereto, none is bewildered. Who, even at the death-hour, is established therein, he goeth to the Nirvâna of the Eternal."
     },
@@ -4925,6 +5127,8 @@
    },
    "translation_sources": {
     "en": {
+     "faithful": "en-shashwat",
+     "plain": "en-shashwat",
      "classic": "en-besant"
     }
    },
@@ -14420,9 +14624,9 @@
    "extra": false,
    "speaker": "krishna",
    "speaker_line": null,
-   "devanagari": "यान्ति देवव्रता देवान् पितृ़न्यान्ति पितृव्रताः।\nभूतानि यान्ति भूतेज्या यान्ति मद्याजिनोऽपि माम्॥",
-   "bengali": "যান্তি দেবব্রতা দেবান্ পিতৃ़ন্যান্তি পিতৃব্রতাঃ।\nভূতানি যান্তি ভূতেজ্যা যান্তি মদ্যাজিনোঽপি মাম্॥",
-   "iast": "yānti devavratā devān pitṛ़nyānti pitṛvratāḥ\nbhūtāni yānti bhūtejyā yānti madyājino'pi mām",
+   "devanagari": "यान्ति देवव्रता देवान् पितॄन्यान्ति पितृव्रताः।\nभूतानि यान्ति भूतेज्या यान्ति मद्याजिनोऽपि माम्॥",
+   "bengali": "যান্তি দেবব্রতা দেবান্ পিতৄন্যান্তি পিতৃব্রতাঃ।\nভূতানি যান্তি ভূতেজ্যা যান্তি মদ্যাজিনোঽপি মাম্॥",
+   "iast": "yānti devavratā devān pitṝnyānti pitṛvratāḥ\nbhūtāni yānti bhūtejyā yānti madyājino'pi mām",
    "words": [],
    "translations": {
     "en": {
@@ -15902,9 +16106,9 @@
    "extra": false,
    "speaker": "krishna",
    "speaker_line": null,
-   "devanagari": "अनन्तश्चास्मि नागानां वरुणो यादसामहम्।\nपितृ़णामर्यमा चास्मि यमः संयमतामहम्॥",
-   "bengali": "অনন্তশ্চাস্মি নাগানাং বরুণো যাদসামহম্।\nপিতৃ़ণামর্যমা চাস্মি যমঃ সংয়মতামহম্॥",
-   "iast": "anantaścāsmi nāgānāṃ varuṇo yādasāmaham\npitṛ़ṇāmaryamā cāsmi yamaḥ saṃyamatāmaham",
+   "devanagari": "अनन्तश्चास्मि नागानां वरुणो यादसामहम्।\nपितॄणामर्यमा चास्मि यमः संयमतामहम्॥",
+   "bengali": "অনন্তশ্চাস্মি নাগানাং বরুণো যাদসামহম্।\nপিতৄণামর্যমা চাস্মি যমঃ সংয়মতামহম্॥",
+   "iast": "anantaścāsmi nāgānāṃ varuṇo yādasāmaham\npitṝṇāmaryamā cāsmi yamaḥ saṃyamatāmaham",
    "words": [],
    "translations": {
     "en": {

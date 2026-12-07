@@ -84,7 +84,7 @@ def clean(text):
     """Fix encoding faults common to the source and return (speaker_line, lines)."""
     t = re.sub(r"्ि(" + CONS + ")", r"्\1ि", text)   # i-sign typed before conjunct
     t = re.sub(r"(" + CONS + ")ि्र", r"\1्रि", t)      # ति्र -> त्रि
-    t = t.replace("श्रृ", "शृ").replace(":", "ः")
+    t = t.replace("श्रृ", "शृ").replace(":", "ः").replace("ृ़", "ॄ")  # nukta typed for long ṝ
     t = re.sub(r"[।|]{2}\s*[\d.]+\s*[।|]{1,2}", "", t)   # trailing verse number
     lines = [l.strip() for l in re.split(r"\n+", t) if l.strip()]
     speaker = None
