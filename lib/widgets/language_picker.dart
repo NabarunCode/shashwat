@@ -87,49 +87,83 @@ class LanguagePicker extends StatelessWidget {
   }
 }
 
-/// "অ A अ": one letter from each launch language, each tilted at its own
-/// angle and in its own colour, packed into a square of [size].
+/// The language mark: three small tiles fanned like a hand of cards, one per
+/// launch script (অ, A, अ), each in its own colour, in a square of [size].
 class LanguageGlyphs extends StatelessWidget {
   const LanguageGlyphs({super.key, this.size = 44});
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final f = size * 0.36;
-    Widget glyph(String t, String font, Color c, double turns) =>
-        Transform.rotate(
-          angle: turns * 2 * math.pi,
-          child: Text(
-            t,
-            style: TextStyle(
-              fontFamily: font,
-              fontSize: f,
-              fontWeight: FontWeight.w700,
-              color: c,
-              height: 1,
+    final w = size * 0.3, h = size * 0.4;
+    Widget tile(
+      String t,
+      String font,
+      Color fill,
+      double degrees,
+      double dx,
+      Alignment letter,
+    ) {
+      return Transform.translate(
+        offset: Offset(dx * size, -size * 0.01),
+        child: Transform.rotate(
+          angle: degrees * math.pi / 180,
+          alignment: Alignment.bottomCenter,
+          child: Container(
+            width: w,
+            height: h,
+            alignment: letter,
+            padding: EdgeInsets.symmetric(horizontal: size * 0.03),
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: BorderRadius.circular(size * 0.08),
+              border: Border.all(color: Palette.surface, width: size * 0.03),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.18),
+                  blurRadius: size * 0.04,
+                  offset: Offset(0, size * 0.02),
+                ),
+              ],
+            ),
+            child: Text(
+              t,
+              style: TextStyle(
+                fontFamily: font,
+                fontSize: size * 0.22,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFFFFFFFF),
+                height: 1,
+              ),
             ),
           ),
-        );
+        ),
+      );
+    }
+
     return ExcludeSemantics(
       child: SizedBox.square(
         dimension: size,
         child: Stack(
+          alignment: Alignment.center,
           children: [
-            Positioned(
-              left: size * 0.14,
-              top: size * 0.14,
-              child: glyph('অ', 'HindSiliguri', Palette.saffron, -0.04),
+            tile(
+              'অ',
+              'HindSiliguri',
+              Palette.tileSaffron,
+              -16,
+              -0.19,
+              const Alignment(-0.9, -0.3),
             ),
-            Positioned(
-              right: size * 0.15,
-              top: size * 0.2,
-              child: glyph('A', 'Hind', Palette.teal, 0.05),
+            tile(
+              'अ',
+              'Hind',
+              Palette.tileViolet,
+              16,
+              0.19,
+              const Alignment(0.9, -0.3),
             ),
-            Positioned(
-              left: size * 0.33,
-              bottom: size * 0.1,
-              child: glyph('अ', 'Hind', Palette.violet, -0.02),
-            ),
+            tile('A', 'Hind', Palette.tileTeal, 0, 0, Alignment.center),
           ],
         ),
       ),

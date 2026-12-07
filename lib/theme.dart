@@ -23,6 +23,10 @@ abstract final class Palette {
   static Color get teal => _p(0xFF63C6CB, 0xFF0E7C80);
   static Color get rose => _p(0xFFF08AA6, 0xFFC2185B);
   static Color get violet => _p(0xFFB99CFF, 0xFF6E4BD8);
+  // Language-mark tiles: deep enough for white letters in both modes.
+  static const tileSaffron = Color(0xFFD9822B);
+  static const tileTeal = Color(0xFF13858A);
+  static const tileViolet = Color(0xFF7457D6);
   static Color get text => _p(0xFFE7F0EE, 0xFF12302F);
   static Color get textBright => _p(0xFFFFFFFF, 0xFF0A1F1E);
   static Color get muted => _p(0xFF9DB5B5, 0xFF55706F);
