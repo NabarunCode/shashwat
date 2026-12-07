@@ -8,6 +8,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/language_picker.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/weekly_rhythm.dart';
@@ -129,10 +130,9 @@ class TodayTab extends StatelessWidget {
               ),
             ),
             // One tap to the big-text view, right on the home screen.
-            OutlinedButton.icon(
+            OutlinedButton(
               onPressed: () => state.mode = AppMode.simple,
-              icon: const Icon(Icons.text_fields, size: 18),
-              label: Text(l10n.switchToSimple),
+              child: Text(l10n.switchToSimple),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -142,6 +142,8 @@ class TodayTab extends StatelessWidget {
                 shape: const StadiumBorder(),
               ),
             ),
+            const SizedBox(width: 8),
+            const LanguageButton(),
             const SizedBox(width: 8),
             IconButton.outlined(
               tooltip: l10n.settings,

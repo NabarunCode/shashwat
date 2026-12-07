@@ -103,6 +103,7 @@ void main() {
       '3-verse',
       {...base, 'mode': 'full'},
       then: () async {
+        await t.ensureVisible(find.text('Read the verse'));
         await t.tap(find.text('Read the verse'));
       },
     ),

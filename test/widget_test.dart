@@ -69,6 +69,18 @@ void main() {
     expect(state.mode, AppMode.full);
   });
 
+  testWidgets('A अ অ button switches the language from the home screen', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'simple'});
+    await tester.tap(find.byTooltip('Language'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('বাংলা'));
+    await tester.pumpAndSettle();
+    expect(state.language!.name, 'bn');
+    expect(find.text('পরের শ্লোক'), findsOneWidget);
+  });
+
   testWidgets('switching translation mode changes the text', (tester) async {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
     final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
@@ -82,6 +94,8 @@ void main() {
     tester,
   ) async {
     final state = await pump(tester, {'mode': 'full'});
+    await tester.ensureVisible(find.text('Read the verse'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Read the verse'));
     await tester.pumpAndSettle();
     expect(find.byType(VerseScreen), findsOneWidget);

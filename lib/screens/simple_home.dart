@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
 import 'full_home.dart';
 import 'settings_screen.dart';
@@ -77,6 +78,8 @@ class _SimpleHomeState extends State<SimpleHome> {
                           ],
                         ),
                       ),
+                      const LanguageButton(big: true),
+                      const SizedBox(width: 8),
                       _SquareButton(
                         label: lang == ContentLanguage.en
                             ? 'A+'
