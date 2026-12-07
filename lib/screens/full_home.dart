@@ -43,7 +43,7 @@ class _FullHomeState extends State<FullHome> {
         child: IndexedStack(index: _tab, children: pages),
       ),
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(top: BorderSide(color: Palette.line)),
         ),
         child: NavigationBar(
@@ -115,7 +115,7 @@ class TodayTab extends StatelessWidget {
                 children: [
                   Text(
                     l10n.appName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: titleFont,
                       fontSize: 24,
                       height: 1.2,
@@ -124,7 +124,7 @@ class TodayTab extends StatelessWidget {
                   ),
                   Text(
                     date,
-                    style: const TextStyle(fontSize: 13, color: Palette.muted),
+                    style: TextStyle(fontSize: 13, color: Palette.muted),
                   ),
                 ],
               ),
@@ -137,7 +137,7 @@ class TodayTab extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 backgroundColor: Palette.surface,
                 foregroundColor: Palette.saffron,
-                side: const BorderSide(color: Palette.line),
+                side: BorderSide(color: Palette.line),
                 shape: const StadiumBorder(),
               ),
               child: Text(l10n.switchToSimple),
@@ -153,7 +153,7 @@ class TodayTab extends StatelessWidget {
               icon: const Icon(Icons.settings_outlined, size: 20),
               style: IconButton.styleFrom(
                 backgroundColor: Palette.surface,
-                side: const BorderSide(color: Palette.line),
+                side: BorderSide(color: Palette.line),
                 minimumSize: const Size(44, 44),
               ),
             ),
@@ -163,7 +163,7 @@ class TodayTab extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.sampleNotice,
-            style: const TextStyle(fontSize: 12, color: Palette.muted),
+            style: TextStyle(fontSize: 12, color: Palette.muted),
           ),
         ],
         const SizedBox(height: 10),
@@ -202,7 +202,7 @@ class TodayTab extends StatelessWidget {
                               TextSpan(text: ' ${l10n.chaptersWord}\n'),
                               TextSpan(
                                 text: l10n.nowChapter(chapterName),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 13,
                                   color: Palette.muted,
                                 ),
@@ -252,9 +252,9 @@ class TodayTab extends StatelessWidget {
               ),
               subtitle: Text(
                 l10n.cardsRecallSoon,
-                style: const TextStyle(fontSize: 13, color: Palette.muted),
+                style: TextStyle(fontSize: 13, color: Palette.muted),
               ),
-              trailing: const Icon(Icons.chevron_right, color: Palette.muted),
+              trailing: Icon(Icons.chevron_right, color: Palette.muted),
               onTap: () =>
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
@@ -321,7 +321,7 @@ class TodayVerseCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Palette.line),
+        side: BorderSide(color: Palette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -346,7 +346,7 @@ class TodayVerseCard extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.todayBadge(id),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: Palette.ground,
@@ -415,7 +415,7 @@ class TodayVerseCard extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(46),
                           foregroundColor: Palette.teal,
-                          side: const BorderSide(color: Palette.teal),
+                          side: BorderSide(color: Palette.teal),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),

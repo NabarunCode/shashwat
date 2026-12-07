@@ -528,6 +528,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read together: {range}'**
   String groupNote(String range);
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark'**
+  String get themeLabel;
+
+  /// No description provided for @themePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get themePhone;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
 }
 
 class _AppLocalizationsDelegate

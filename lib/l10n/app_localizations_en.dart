@@ -278,4 +278,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String groupNote(String range) {
     return 'Read together: $range';
   }
+
+  @override
+  String get themeLabel => 'Light or dark';
+
+  @override
+  String get themePhone => 'Phone';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
 }

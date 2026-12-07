@@ -26,7 +26,7 @@ class ComingSoon extends StatelessWidget {
           Text(
             context.l10n.comingSoon,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, color: Palette.muted),
+            style: TextStyle(fontSize: 15, color: Palette.muted),
           ),
         ],
       ),

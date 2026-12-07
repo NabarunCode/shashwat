@@ -275,4 +275,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String groupNote(String range) {
     return 'साथ में पढ़ें: $range';
   }
+
+  @override
+  String get themeLabel => 'हल्का या गहरा';
+
+  @override
+  String get themePhone => 'फ़ोन जैसा';
+
+  @override
+  String get themeDark => 'गहरा';
+
+  @override
+  String get themeLight => 'हल्का';
 }

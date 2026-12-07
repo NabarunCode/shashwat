@@ -61,7 +61,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                           children: [
                             Text(
                               l10n.appName,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w700,
                                 height: 1.1,
@@ -70,9 +70,9 @@ class _SimpleHomeState extends State<SimpleHome> {
                             ),
                             Text(
                               date,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
-                                color: Color(0xFFB7CCCB),
+                                color: Palette.mutedSoft,
                               ),
                             ),
                           ],
@@ -264,7 +264,7 @@ class _SquareButton extends StatelessWidget {
       color: Palette.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Palette.line, width: 2),
+        side: BorderSide(color: Palette.line, width: 2),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),

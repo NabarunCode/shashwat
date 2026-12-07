@@ -71,7 +71,7 @@ class _ScenePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(sunX, 38),
       20,
-      fill..color = Palette.saffron.withValues(alpha: 0.9),
+      fill..color = Palette.pictureSun.withValues(alpha: 0.9),
     );
 
     // Ground or water.
@@ -90,7 +90,7 @@ class _ScenePainter extends CustomPainter {
     canvas.drawPath(
       ripple,
       stroke
-        ..color = Palette.teal.withValues(alpha: 0.5)
+        ..color = Palette.pictureShell.withValues(alpha: 0.5)
         ..strokeWidth = 1.5,
     );
 
@@ -110,14 +110,14 @@ class _ScenePainter extends CustomPainter {
   void _tortoise(Canvas c, Paint fill, Paint stroke) {
     c.drawOval(
       Rect.fromCenter(center: const Offset(190, 108), width: 144, height: 20),
-      fill..color = Palette.ground.withValues(alpha: 0.35),
+      fill..color = const Color(0xFF071C1F).withValues(alpha: 0.35),
     );
     final shell = Path()
       ..moveTo(128, 104)
       ..cubicTo(128, 66, 160, 48, 192, 48)
       ..cubicTo(224, 48, 256, 66, 256, 104)
       ..close();
-    c.drawPath(shell, fill..color = Palette.teal);
+    c.drawPath(shell, fill..color = Palette.pictureShell);
     final inner = Path()
       ..moveTo(150, 104)
       ..cubicTo(152, 78, 170, 62, 192, 62)
@@ -133,7 +133,7 @@ class _ScenePainter extends CustomPainter {
       ..drawLine(const Offset(192, 50), const Offset(192, 104), stroke)
       ..drawLine(const Offset(160, 70), const Offset(224, 98), stroke)
       ..drawLine(const Offset(224, 70), const Offset(160, 98), stroke);
-    c.drawCircle(const Offset(262, 98), 7, fill..color = Palette.saffron);
+    c.drawCircle(const Offset(262, 98), 7, fill..color = Palette.pictureSun);
     c.drawLine(
       const Offset(120, 106),
       const Offset(262, 106),
@@ -148,23 +148,23 @@ class _ScenePainter extends CustomPainter {
       ..moveTo(160, 96)
       ..quadraticBezierTo(195, 122, 230, 96)
       ..close();
-    c.drawPath(bowl, fill..color = Palette.teal);
+    c.drawPath(bowl, fill..color = Palette.pictureShell);
     final flame = Path()
       ..moveTo(195, 92)
       ..cubicTo(180, 76, 190, 58, 195, 46)
       ..cubicTo(200, 58, 210, 76, 195, 92)
       ..close();
-    c.drawPath(flame, fill..color = Palette.saffron);
+    c.drawPath(flame, fill..color = Palette.pictureSun);
     c.drawCircle(
       const Offset(195, 70),
       34,
-      fill..color = Palette.saffron.withValues(alpha: 0.12),
+      fill..color = Palette.pictureSun.withValues(alpha: 0.12),
     );
   }
 
   void _ocean(Canvas c, Paint stroke) {
     stroke
-      ..color = Palette.teal
+      ..color = Palette.pictureShell
       ..strokeWidth = 3;
     for (var i = 0; i < 4; i++) {
       final y = 70.0 + i * 10;
@@ -179,15 +179,15 @@ class _ScenePainter extends CustomPainter {
     // A simple stacked-stone mark: neutral, clearly a placeholder.
     c.drawOval(
       Rect.fromCenter(center: const Offset(195, 100), width: 90, height: 18),
-      fill..color = Palette.teal,
+      fill..color = Palette.pictureShell,
     );
     c.drawOval(
       Rect.fromCenter(center: const Offset(195, 84), width: 60, height: 16),
-      fill..color = Palette.teal.withValues(alpha: 0.8),
+      fill..color = Palette.pictureShell.withValues(alpha: 0.8),
     );
     c.drawOval(
       Rect.fromCenter(center: const Offset(195, 70), width: 34, height: 12),
-      fill..color = Palette.saffron,
+      fill..color = Palette.pictureSun,
     );
   }
 

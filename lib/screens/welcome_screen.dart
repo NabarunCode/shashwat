@@ -21,7 +21,7 @@ class WelcomeScreen extends StatelessWidget {
           children: [
             Text(
               l10n.appName,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: titleFont,
                 fontSize: 32,
                 color: Palette.saffron,
@@ -31,7 +31,7 @@ class WelcomeScreen extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               l10n.promiseLine,
-              style: const TextStyle(fontSize: 15, color: Palette.muted),
+              style: TextStyle(fontSize: 15, color: Palette.muted),
             ),
             const SizedBox(height: 20),
             const LanguagePicker(),
@@ -62,7 +62,7 @@ class WelcomeScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               l10n.welcomeChangeLater,
-              style: const TextStyle(fontSize: 15, color: Palette.muted),
+              style: TextStyle(fontSize: 15, color: Palette.muted),
             ),
           ],
         ),

@@ -22,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
         children: [
           Text(
             l10n.settingsMode,
-            style: const TextStyle(fontSize: 15, color: Palette.muted),
+            style: TextStyle(fontSize: 15, color: Palette.muted),
           ),
           const SizedBox(height: 8),
           SegmentedButton<AppMode>(
@@ -44,6 +44,30 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           const LanguagePicker(showPhoneOption: true),
+          const SizedBox(height: 24),
+          Text(
+            l10n.themeLabel,
+            style: TextStyle(fontSize: 15, color: Palette.muted),
+          ),
+          const SizedBox(height: 8),
+          SegmentedButton<ThemeChoice>(
+            segments: [
+              ButtonSegment(
+                value: ThemeChoice.phone,
+                label: Text(l10n.themePhone),
+              ),
+              ButtonSegment(
+                value: ThemeChoice.dark,
+                label: Text(l10n.themeDark),
+              ),
+              ButtonSegment(
+                value: ThemeChoice.light,
+                label: Text(l10n.themeLight),
+              ),
+            ],
+            selected: {state.themeChoice},
+            onSelectionChanged: (s) => state.themeChoice = s.first,
+          ),
           if (kDebugMode) ...[
             const SizedBox(height: 24),
             SwitchListTile(
@@ -51,7 +75,7 @@ class SettingsScreen extends StatelessWidget {
               title: Text(l10n.revealAll),
               subtitle: Text(
                 l10n.revealAllHint,
-                style: const TextStyle(color: Palette.muted),
+                style: TextStyle(color: Palette.muted),
               ),
               value: state.revealAll,
               onChanged: (v) => state.revealAll = v,
@@ -67,7 +91,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             l10n.sourcesTitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: Palette.saffron,
@@ -79,13 +103,13 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
                 '${s.title}: ${s.licence}',
-                style: const TextStyle(fontSize: 14, color: Palette.muted),
+                style: TextStyle(fontSize: 14, color: Palette.muted),
               ),
             ),
           if (library.isSample)
             Text(
               l10n.sampleNotice,
-              style: const TextStyle(fontSize: 13, color: Palette.muted),
+              style: TextStyle(fontSize: 13, color: Palette.muted),
             ),
         ],
       ),

@@ -5,6 +5,9 @@ import '../data/models.dart';
 
 enum AppMode { simple, full }
 
+/// Light or dark: follow the phone (default), or fixed.
+enum ThemeChoice { phone, dark, light }
+
 /// Settings and reading progress. Everything lives on the phone in
 /// SharedPreferences: no account, no server, nothing leaves the device.
 class AppState extends ChangeNotifier {
@@ -32,6 +35,7 @@ class AppState extends ChangeNotifier {
   static const _kActiveDays = 'active_days';
   static const _kReadVerses = 'read_verses';
   static const _kRevealAll = 'reveal_all';
+  static const _kTheme = 'theme';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -44,6 +48,10 @@ class AppState extends ChangeNotifier {
   ContentLanguage? get language =>
       _enum(ContentLanguage.values, _prefs.getString(_kLanguage));
   set language(ContentLanguage? l) => _set(_kLanguage, l?.name);
+
+  ThemeChoice get themeChoice =>
+      _enum(ThemeChoice.values, _prefs.getString(_kTheme)) ?? ThemeChoice.phone;
+  set themeChoice(ThemeChoice c) => _set(_kTheme, c.name);
 
   TranslationMode get translationMode =>
       _enum(TranslationMode.values, _prefs.getString(_kTranslationMode)) ??

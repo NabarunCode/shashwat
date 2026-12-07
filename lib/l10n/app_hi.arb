@@ -71,5 +71,9 @@
   "switchToSimple": "सरल रूप",
   "switchToFull": "पूरा रूप",
   "verseRange": "{start} से {end}",
-  "groupNote": "साथ में पढ़ें: {range}"
+  "groupNote": "साथ में पढ़ें: {range}",
+  "themeLabel": "हल्का या गहरा",
+  "themePhone": "फ़ोन जैसा",
+  "themeDark": "गहरा",
+  "themeLight": "हल्का"
 }

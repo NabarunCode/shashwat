@@ -30,12 +30,12 @@ class TranslationModeSwitch extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Icon(Icons.tune, size: 16, color: Palette.saffron),
+            Icon(Icons.tune, size: 16, color: Palette.saffron),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
                 context.l10n.translationMode,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: Palette.saffron,
@@ -44,7 +44,7 @@ class TranslationModeSwitch extends StatelessWidget {
             ),
             Text(
               context.l10n.tapToSwitch,
-              style: const TextStyle(fontSize: 12, color: Palette.muted),
+              style: TextStyle(fontSize: 12, color: Palette.muted),
             ),
           ],
         ),

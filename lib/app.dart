@@ -37,9 +37,20 @@ class ShashwatApp extends StatelessWidget {
             builder: (context, child) {
               // Theme follows the language so Bengali gets Hind Siliguri.
               final lang = AppScope.language(context);
-              return Theme(data: buildTheme(lang), child: child!);
+              final dark = switch (state.themeChoice) {
+                ThemeChoice.dark => true,
+                ThemeChoice.light => false,
+                ThemeChoice.phone =>
+                  MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+              };
+              // The key rebuilds every screen when light and dark flip, so
+              // no widget keeps a colour from the other mode.
+              return Theme(
+                data: buildTheme(lang, dark: dark),
+                child: KeyedSubtree(key: ValueKey(dark), child: child!),
+              );
             },
-            theme: buildTheme(ContentLanguage.en),
+            theme: buildTheme(ContentLanguage.en, dark: true),
             home: switch (state.mode) {
               null => const WelcomeScreen(),
               AppMode.simple => const SimpleHome(),

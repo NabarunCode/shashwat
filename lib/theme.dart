@@ -2,21 +2,32 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/models.dart';
 
-/// Colours from the mockups in design/ (dark peacock teal and saffron).
+/// Colours from the mockups in design/ (dark peacock teal and saffron), and a
+/// warm paper-like light set with the same roles. [Palette.isDark] is set by
+/// the app root from the chosen or phone brightness before anything builds.
 abstract final class Palette {
-  static const ground = Color(0xFF071C1F);
-  static const surface = Color(0xFF0C2A2E);
-  static const navBar = Color(0xFF0A2326);
-  static const line = Color(0xFF1E4247);
+  static bool isDark = true;
+
+  static Color _p(int dark, int light) => Color(isDark ? dark : light);
+
+  static Color get ground => _p(0xFF071C1F, 0xFFF6F1E7);
+  static Color get surface => _p(0xFF0C2A2E, 0xFFFFFFFF);
+  static Color get navBar => _p(0xFF0A2326, 0xFFEFE8DA);
+  static Color get line => _p(0xFF1E4247, 0xFFD9D0BF);
+  // Picture cards stay a dusk scene in both modes, like a printed card.
   static const picture = Color(0xFF0F4A52);
   static const pictureDeep = Color(0xFF0B3A40);
-  static const saffron = Color(0xFFF5A83A);
-  static const teal = Color(0xFF63C6CB);
-  static const rose = Color(0xFFF08AA6);
-  static const text = Color(0xFFE7F0EE);
-  static const textBright = Color(0xFFFFFFFF);
-  static const muted = Color(0xFF9DB5B5);
-  static const sanskrit = Color(0xFFC9DCDB);
+  static const pictureSun = Color(0xFFF5A83A);
+  static const pictureShell = Color(0xFF63C6CB);
+  static Color get saffron => _p(0xFFF5A83A, 0xFFA85A00);
+  static Color get teal => _p(0xFF63C6CB, 0xFF0E7C80);
+  static Color get rose => _p(0xFFF08AA6, 0xFFC2185B);
+  static Color get violet => _p(0xFFB99CFF, 0xFF6E4BD8);
+  static Color get text => _p(0xFFE7F0EE, 0xFF12302F);
+  static Color get textBright => _p(0xFFFFFFFF, 0xFF0A1F1E);
+  static Color get muted => _p(0xFF9DB5B5, 0xFF55706F);
+  static Color get mutedSoft => _p(0xFFB7CCCB, 0xFF55706F);
+  static Color get sanskrit => _p(0xFFC9DCDB, 0xFF24504E);
 }
 
 /// Title face for the app name and Devanagari verses.
@@ -32,9 +43,10 @@ String bodyFontFor(ContentLanguage lang) =>
 String bodyFontOf(BuildContext context) =>
     Theme.of(context).textTheme.bodyMedium?.fontFamily ?? 'Hind';
 
-ThemeData buildTheme(ContentLanguage lang) {
+ThemeData buildTheme(ContentLanguage lang, {required bool dark}) {
+  Palette.isDark = dark;
   final body = bodyFontFor(lang);
-  const scheme = ColorScheme.dark(
+  final scheme = (dark ? ColorScheme.dark : ColorScheme.light)(
     primary: Palette.saffron,
     onPrimary: Palette.ground,
     secondary: Palette.teal,
@@ -47,7 +59,7 @@ ThemeData buildTheme(ContentLanguage lang) {
   );
   final base = ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    brightness: dark ? Brightness.dark : Brightness.light,
     colorScheme: scheme,
     scaffoldBackgroundColor: Palette.ground,
     fontFamily: body,
@@ -72,7 +84,7 @@ ThemeData buildTheme(ContentLanguage lang) {
         color: Palette.text,
       ),
     ),
-    cardTheme: const CardThemeData(
+    cardTheme: CardThemeData(
       color: Palette.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -100,7 +112,7 @@ ThemeData buildTheme(ContentLanguage lang) {
         textStyle: TextStyle(fontFamily: body, fontSize: 16),
       ),
     ),
-    dividerTheme: const DividerThemeData(color: Palette.line, space: 1),
+    dividerTheme: DividerThemeData(color: Palette.line, space: 1),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: Palette.surface,
       contentTextStyle: TextStyle(

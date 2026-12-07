@@ -123,7 +123,7 @@ class _VerseScreenState extends State<VerseScreen> {
                 icon: const Icon(Icons.chevron_left),
                 style: IconButton.styleFrom(
                   minimumSize: const Size(56, 48),
-                  side: const BorderSide(color: Palette.line),
+                  side: BorderSide(color: Palette.line),
                 ),
               ),
               const SizedBox(width: 10),
@@ -144,7 +144,7 @@ class _VerseScreenState extends State<VerseScreen> {
                 icon: const Icon(Icons.chevron_right),
                 style: IconButton.styleFrom(
                   minimumSize: const Size(56, 48),
-                  side: const BorderSide(color: Palette.teal),
+                  side: BorderSide(color: Palette.teal),
                 ),
               ),
             ],
@@ -188,14 +188,14 @@ class _VersePage extends StatelessWidget {
                 context.digits(verse.groupEnd!),
               ),
             ),
-            style: const TextStyle(fontSize: 13, color: Palette.teal),
+            style: TextStyle(fontSize: 13, color: Palette.teal),
           ),
           const SizedBox(height: 6),
         ],
         if (speaker != null && verse.speakerLine != null) ...[
           Text(
             speaker,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: Palette.saffron,
@@ -225,7 +225,7 @@ class _VersePage extends StatelessWidget {
           const SizedBox(height: 24),
           Text(
             l10n.wordMeanings,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: Palette.saffron,
@@ -266,10 +266,7 @@ class _WordChip extends StatelessWidget {
         children: [
           TextSpan(
             text: sa,
-            style: const TextStyle(
-              fontStyle: FontStyle.italic,
-              color: Palette.teal,
-            ),
+            style: TextStyle(fontStyle: FontStyle.italic, color: Palette.teal),
           ),
           if (meaning.isNotEmpty) TextSpan(text: '  $meaning'),
         ],
@@ -315,10 +312,7 @@ class VerseTextView extends StatelessWidget {
         ),
         if (note != null) ...[
           const SizedBox(height: 6),
-          Text(
-            note,
-            style: const TextStyle(fontSize: 12, color: Palette.muted),
-          ),
+          Text(note, style: TextStyle(fontSize: 12, color: Palette.muted)),
         ],
         TranslationCredit(text: text),
       ],

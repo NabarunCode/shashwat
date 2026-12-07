@@ -34,6 +34,8 @@ flutter build apk     # needs the Android SDK
   Firebase (F-Droid safe). The release build has no INTERNET permission at
   all; Flutter adds it only to debug and profile builds.
 - Settings and progress live in SharedPreferences on the phone.
+- Light and dark: follows the phone by default; Settings can fix either.
+  Colours for both are in `lib/theme.dart` (`Palette`).
 
 ### App id
 

@@ -24,7 +24,7 @@ class WeeklyRhythm extends StatelessWidget {
       children: [
         Text(
           l10n.thisWeek,
-          style: const TextStyle(fontSize: 13, color: Palette.muted),
+          style: TextStyle(fontSize: 13, color: Palette.muted),
         ),
         const SizedBox(height: 8),
         Row(
@@ -37,10 +37,7 @@ class WeeklyRhythm extends StatelessWidget {
                     children: [
                       Text(
                         labels[i],
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Palette.muted,
-                        ),
+                        style: TextStyle(fontSize: 11, color: Palette.muted),
                       ),
                       const SizedBox(height: 4),
                       _Pill(
@@ -60,7 +57,7 @@ class WeeklyRhythm extends StatelessWidget {
             children: [
               TextSpan(
                 text: l10n.rhythmDays(context.digits(done.clamp(0, 5))),
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: Palette.saffron,
                 ),

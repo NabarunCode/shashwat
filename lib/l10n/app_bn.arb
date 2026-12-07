@@ -71,5 +71,9 @@
   "switchToSimple": "সহজ ভিউ",
   "switchToFull": "পুরো ভিউ",
   "verseRange": "{start} থেকে {end}",
-  "groupNote": "একসঙ্গে পড়ুন: {range}"
+  "groupNote": "একসঙ্গে পড়ুন: {range}",
+  "themeLabel": "হালকা না গাঢ়",
+  "themePhone": "ফোনের মতো",
+  "themeDark": "গাঢ়",
+  "themeLight": "হালকা"
 }

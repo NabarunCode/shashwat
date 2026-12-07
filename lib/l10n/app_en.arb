@@ -215,5 +215,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "themeLabel": "Light or dark",
+  "themePhone": "Phone",
+  "themeDark": "Dark",
+  "themeLight": "Light"
 }

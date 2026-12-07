@@ -26,7 +26,7 @@ class ReadTab extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Text(
               l10n.navRead,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: titleFont,
                 fontSize: 24,
                 color: Palette.saffron,
@@ -50,7 +50,7 @@ class ReadTab extends StatelessWidget {
               if (c.nameIast != null) c.nameIast!,
               l10n.chapterVerses(context.digits(c.verseCount)),
             ].join(' · '),
-            style: const TextStyle(color: Palette.muted),
+            style: TextStyle(color: Palette.muted),
           ),
           onTap: () => Navigator.of(
             context,
@@ -81,7 +81,7 @@ class ChapterScreen extends StatelessWidget {
                 child: Text(
                   l10n.chapterNotBundled,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Palette.muted, fontSize: 16),
+                  style: TextStyle(color: Palette.muted, fontSize: 16),
                 ),
               ),
             )

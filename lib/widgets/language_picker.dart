@@ -31,7 +31,7 @@ class LanguagePicker extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               context.l10n.languageLabel,
-              style: const TextStyle(fontSize: 15, color: Palette.muted),
+              style: TextStyle(fontSize: 15, color: Palette.muted),
             ),
           ],
         ),
@@ -78,7 +78,7 @@ class LanguagePicker extends StatelessWidget {
       showCheckmark: false,
       selectedColor: Palette.teal,
       backgroundColor: Palette.surface,
-      side: const BorderSide(color: Palette.line),
+      side: BorderSide(color: Palette.line),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       onSelected: (_) => onTap(),
     );
@@ -119,7 +119,7 @@ class LanguageGlyphs extends StatelessWidget {
             Positioned(
               left: size * 0.32,
               bottom: size * 0.06,
-              child: Text('अ', style: s('Hind', const Color(0xFFB99CFF))),
+              child: Text('अ', style: s('Hind', Palette.violet)),
             ),
           ],
         ),
@@ -139,9 +139,9 @@ class LanguageButton extends StatelessWidget {
     final shape = big
         ? RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Palette.line, width: 2),
+            side: BorderSide(color: Palette.line, width: 2),
           )
-        : const CircleBorder(side: BorderSide(color: Palette.line));
+        : CircleBorder(side: BorderSide(color: Palette.line));
     return Semantics(
       button: true,
       label: context.l10n.languageLabel,
@@ -193,7 +193,7 @@ void showLanguageSheet(BuildContext context) {
                       foregroundColor: l == current
                           ? Palette.ground
                           : Palette.text,
-                      side: const BorderSide(color: Palette.line, width: 2),
+                      side: BorderSide(color: Palette.line, width: 2),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),

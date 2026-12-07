@@ -276,4 +276,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String groupNote(String range) {
     return 'একসঙ্গে পড়ুন: $range';
   }
+
+  @override
+  String get themeLabel => 'হালকা না গাঢ়';
+
+  @override
+  String get themePhone => 'ফোনের মতো';
+
+  @override
+  String get themeDark => 'গাঢ়';
+
+  @override
+  String get themeLight => 'হালকা';
 }

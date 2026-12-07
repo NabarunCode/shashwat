@@ -117,6 +117,37 @@ void main() {
     }),
   );
   testWidgets(
+    'full-light',
+    (t) => shot(t, '6-full-home-light', {
+      ...base,
+      'mode': 'full',
+      'theme': 'light',
+      'reveal_all': true,
+      'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
+    }),
+  );
+  testWidgets(
+    'simple-bn-light',
+    (t) => shot(t, '7-simple-bengali-light', {
+      ...base,
+      'mode': 'simple',
+      'language': 'bn',
+      'theme': 'light',
+    }),
+  );
+  testWidgets(
+    'verse-light',
+    (t) => shot(
+      t,
+      '8-verse-light',
+      {...base, 'mode': 'full', 'theme': 'light'},
+      then: () async {
+        await t.ensureVisible(find.text('Read the verse'));
+        await t.tap(find.text('Read the verse'));
+      },
+    ),
+  );
+  testWidgets(
     'simple-en',
     (t) => shot(t, '5-simple-english', {...base, 'mode': 'simple'}),
   );
