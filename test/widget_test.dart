@@ -1,0 +1,126 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shashwat/app.dart';
+import 'package:shashwat/data/verse_library.dart';
+import 'package:shashwat/screens/verse_screen.dart';
+import 'package:shashwat/state/app_state.dart';
+
+void main() {
+  final library = VerseLibrary.parse(
+    File('assets/data/verses.sample.json').readAsStringSync(),
+    isSample: true,
+  );
+
+  Future<AppState> pump(
+    WidgetTester tester, [
+    Map<String, Object> prefs = const {},
+  ]) async {
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(prefs);
+    final state = AppState(
+      await SharedPreferences.getInstance(),
+      clock: () => DateTime(2026, 12, 7, 9),
+    );
+    await tester.pumpWidget(ShashwatApp(state: state, library: library));
+    await tester.pumpAndSettle();
+    return state;
+  }
+
+  testWidgets('first launch asks Simple or Full, then opens Simple', (
+    tester,
+  ) async {
+    final state = await pump(tester);
+    expect(find.text('How would you like to read?'), findsOneWidget);
+    await tester.tap(find.text('Simple'));
+    await tester.pumpAndSettle();
+    expect(state.mode, AppMode.simple);
+    expect(find.text('Listen · 1 min'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+    // Simple mode shows no translation switch.
+    expect(find.text('Translation mode'), findsNothing);
+  });
+
+  testWidgets('Full mode home shows today, the switch and the bottom bar', (
+    tester,
+  ) async {
+    await pump(tester, {'mode': 'full'});
+    expect(find.text('Translation mode'), findsOneWidget);
+    expect(find.text('Read the verse'), findsOneWidget);
+    for (final tab in ['Today', 'Read', 'Listen', 'Cards', 'Feelings']) {
+      expect(find.text(tab), findsOneWidget);
+    }
+    // Rhythm and cards stay hidden on day one.
+    expect(find.text('This week'), findsNothing);
+  });
+
+  testWidgets('home screens switch view in one tap, both ways', (tester) async {
+    final state = await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('Simple view'));
+    await tester.pumpAndSettle();
+    expect(state.mode, AppMode.simple);
+    await tester.ensureVisible(find.text('Full view'));
+    await tester.tap(find.text('Full view'));
+    await tester.pumpAndSettle();
+    expect(state.mode, AppMode.full);
+  });
+
+  testWidgets('A अ অ button switches the language from the home screen', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'simple'});
+    await tester.tap(find.byTooltip('Language'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('বাংলা'));
+    await tester.pumpAndSettle();
+    expect(state.language!.name, 'bn');
+    expect(find.text('পরের শ্লোক'), findsOneWidget);
+  });
+
+  testWidgets('Read tab offers Full reading and Wisdom path', (tester) async {
+    final state = await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('Read').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Full reading'), findsOneWidget);
+    await tester.tap(find.text('Wisdom path'));
+    await tester.pumpAndSettle();
+    expect(state.readingPath, ReadingPath.wisdom);
+    expect(find.text('1 of 47 verses'), findsNothing);
+  });
+
+  testWidgets('switching translation mode changes the text', (tester) async {
+    await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
+    final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
+    expect(find.text(verse.translations['en']!['faithful']!), findsOneWidget);
+    await tester.tap(find.text('Everyday'));
+    await tester.pumpAndSettle();
+    expect(find.text(verse.translations['en']!['everyday']!), findsOneWidget);
+  });
+
+  testWidgets('Read the verse opens the verse screen and marks progress', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'full'});
+    await tester.ensureVisible(find.text('Read the verse'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Read the verse'));
+    await tester.pumpAndSettle();
+    expect(find.byType(VerseScreen), findsOneWidget);
+    expect(state.readVerses, hasLength(1));
+    await tester.tap(find.byTooltip('Next'));
+    await tester.pumpAndSettle();
+    expect(state.readVerses, hasLength(2));
+  });
+
+  testWidgets('Bengali Simple mode uses Bengali digits and script', (
+    tester,
+  ) async {
+    await pump(tester, {'mode': 'simple', 'language': 'bn'});
+    expect(find.text('পরের শ্লোক'), findsOneWidget);
+    expect(find.textContaining('আজকের শ্লোক · ২.'), findsOneWidget);
+  });
+}

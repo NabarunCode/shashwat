@@ -1,0 +1,311 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get appName => 'শাশ্বত';
+
+  @override
+  String get welcomeTitle => 'আপনি কীভাবে পড়তে চান?';
+
+  @override
+  String get welcomeSimpleTitle => 'সহজ';
+
+  @override
+  String get welcomeSimpleBody =>
+      'বড় লেখা, একটাই ভাষা। শুধু শুনুন, আগের আর পরের।';
+
+  @override
+  String get welcomeFullTitle => 'পুরো';
+
+  @override
+  String get welcomeFullBody =>
+      'অনুবাদের ধরন, শব্দের মানে, অধ্যায়-চক্র আর আরও অনেক কিছু, একটু একটু করে খুলবে।';
+
+  @override
+  String get welcomeChangeLater =>
+      'পরে যেকোনো সময় সেটিংসে গিয়ে বদলাতে পারবেন।';
+
+  @override
+  String get languageLabel => 'ভাষা';
+
+  @override
+  String get navToday => 'আজ';
+
+  @override
+  String get navRead => 'পড়ুন';
+
+  @override
+  String get navListen => 'শুনুন';
+
+  @override
+  String get navCards => 'কার্ড';
+
+  @override
+  String get navFeelings => 'মন';
+
+  @override
+  String todayBadge(String id) {
+    return 'আজ · $id';
+  }
+
+  @override
+  String get translationMode => 'অনুবাদের ধরন';
+
+  @override
+  String get tapToSwitch => 'বদলাতে ছুঁয়ে দিন';
+
+  @override
+  String get modeSanskrit => 'সংস্কৃত';
+
+  @override
+  String get modeWord => 'শব্দ';
+
+  @override
+  String get modeFaithful => 'মূলের কাছে';
+
+  @override
+  String get modePlain => 'সহজ';
+
+  @override
+  String get modeEveryday => 'রোজকার';
+
+  @override
+  String get listenOneMin => 'শুনুন · ১ মিনিট';
+
+  @override
+  String get listen => 'শুনুন';
+
+  @override
+  String get readTheVerse => 'শ্লোকটা পড়ুন';
+
+  @override
+  String continueReading(String start, String end) {
+    return 'পাঠ চালিয়ে যান: $start থেকে $end';
+  }
+
+  @override
+  String chaptersDone(String done, String total) {
+    return '$total-র মধ্যে $done';
+  }
+
+  @override
+  String get chaptersWord => 'অধ্যায়';
+
+  @override
+  String nowChapter(String name) {
+    return 'এখন: $name';
+  }
+
+  @override
+  String chapterWheelLabel(int done) {
+    return 'অধ্যায়-চক্র: ১৮-র মধ্যে $doneটা অধ্যায় শেষ';
+  }
+
+  @override
+  String get thisWeek => 'এই সপ্তাহ';
+
+  @override
+  String rhythmDays(String done) {
+    return '৫-এর মধ্যে $done';
+  }
+
+  @override
+  String rhythmNeed(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'দিন। আর $left দিন হলেই সপ্তাহ পূর্ণ।',
+      one: 'দিন। আর একদিন হলেই সপ্তাহ পূর্ণ।',
+      zero: 'দিন। এই সপ্তাহ পূর্ণ হল।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardsCount(String count, String total) {
+    return '$total-র মধ্যে $countটা ছবি-কার্ড';
+  }
+
+  @override
+  String get cardsRecallSoon => 'মনে করার খেলা শিগগিরই আসছে';
+
+  @override
+  String get audioSoon => 'পরের সংস্করণে অধ্যায় ডাউনলোডের সঙ্গে অডিও আসবে।';
+
+  @override
+  String get comingSoon => 'পরের সংস্করণে আসছে।';
+
+  @override
+  String get noTranslationYet => 'এই শ্লোকের অনুবাদ তৈরি হচ্ছে।';
+
+  @override
+  String get fallbackEnglish =>
+      'আপনার ভাষায় এখনও তৈরি হয়নি, তাই ইংরেজিতে দেখানো হল।';
+
+  @override
+  String get fallbackMode =>
+      'এই শ্লোকের জন্য এই ধরনটা এখনও তৈরি হয়নি, তাই অন্যটা দেখানো হল।';
+
+  @override
+  String get wordsNotReady => 'এই শ্লোকের শব্দের মানে তৈরি হচ্ছে।';
+
+  @override
+  String get speakerArjuna => 'অর্জুন বললেন';
+
+  @override
+  String get speakerKrishna => 'শ্রীকৃষ্ণ বললেন';
+
+  @override
+  String get speakerSanjaya => 'সঞ্জয় বললেন';
+
+  @override
+  String get speakerDhritarashtra => 'ধৃতরাষ্ট্র বললেন';
+
+  @override
+  String verseTitle(String id) {
+    return 'শ্লোক $id';
+  }
+
+  @override
+  String chapterTitle(String number) {
+    return 'অধ্যায় $number';
+  }
+
+  @override
+  String chapterVerses(String count) {
+    return '$countটা শ্লোক';
+  }
+
+  @override
+  String get chapterNotBundled =>
+      'এই অধ্যায়ের শ্লোক এখনও এই টেস্ট সংস্করণে নেই।';
+
+  @override
+  String get previousVerse => 'আগের শ্লোক';
+
+  @override
+  String get nextVerse => 'পরের শ্লোক';
+
+  @override
+  String readFullPassage(String start, String end) {
+    return 'পুরো পাঠটা পড়ুন ($start থেকে $end)';
+  }
+
+  @override
+  String passageTitle(String start, String end) {
+    return 'পাঠ $start থেকে $end';
+  }
+
+  @override
+  String get textBigger => 'লেখা বড় করুন';
+
+  @override
+  String todaysVerse(String id) {
+    return 'আজকের শ্লোক · $id';
+  }
+
+  @override
+  String get settings => 'সেটিংস';
+
+  @override
+  String get settingsMode => 'অ্যাপ কেমন দেখাবে';
+
+  @override
+  String get phoneLanguage => 'ফোনের ভাষা';
+
+  @override
+  String get revealAll => 'সব সুবিধা এখনই দেখান';
+
+  @override
+  String get revealAllHint =>
+      'টেস্টারদের জন্য। সাধারণত ছন্দ ৩ দিন পরে আর কার্ড এক সপ্তাহ পরে দেখা যায়।';
+
+  @override
+  String get sampleNotice =>
+      'টেস্ট সংস্করণ: অল্প কয়েকটা নমুনা শ্লোক। অনুবাদ এখনও যাচাই হয়নি।';
+
+  @override
+  String get sourcesTitle => 'উৎস আর লাইসেন্স';
+
+  @override
+  String get sanskritHeading => 'সংস্কৃত';
+
+  @override
+  String get romanHeading => 'রোমান হরফে';
+
+  @override
+  String get wordMeanings => 'শব্দের মানে';
+
+  @override
+  String get meaningHeading => 'মানে';
+
+  @override
+  String pictureLabel(String id) {
+    return 'শ্লোক $id-এর ছবি-কার্ড';
+  }
+
+  @override
+  String get promiseLine =>
+      'চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, নজরদারি নেই। ইন্টারনেট ছাড়াই চলে।';
+
+  @override
+  String translationCredit(String name) {
+    return 'অনুবাদ: $name';
+  }
+
+  @override
+  String get switchToSimple => 'সহজ ভিউ';
+
+  @override
+  String get switchToFull => 'পুরো ভিউ';
+
+  @override
+  String verseRange(String start, String end) {
+    return '$start থেকে $end';
+  }
+
+  @override
+  String groupNote(String range) {
+    return 'একসঙ্গে পড়ুন: $range';
+  }
+
+  @override
+  String get themeLabel => 'হালকা না গাঢ়';
+
+  @override
+  String get themePhone => 'ফোনের মতো';
+
+  @override
+  String get themeDark => 'গাঢ়';
+
+  @override
+  String get themeLight => 'হালকা';
+
+  @override
+  String get pathLabel => 'পড়ার পথ';
+
+  @override
+  String get pathFull => 'পুরো পাঠ';
+
+  @override
+  String get pathWisdom => 'জ্ঞানের পথ';
+
+  @override
+  String get pathFullHint => 'প্রতিটা শ্লোক, পরপর, গল্পসহ।';
+
+  @override
+  String get pathWisdomHint => 'শুধু যে শ্লোকগুলো শেখায়, পরপর। ছোট পাঠ।';
+
+  @override
+  String chapterVersesOf(String shown, String total) {
+    return '$total-র মধ্যে $shownটা শ্লোক';
+  }
+}

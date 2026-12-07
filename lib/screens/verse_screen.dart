@@ -1,0 +1,345 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/models.dart';
+import '../data/verse_text.dart';
+import '../state/scope.dart';
+import '../theme.dart';
+import '../widgets/l10n_ext.dart';
+import '../widgets/mode_switch.dart';
+import '../widgets/picture_card.dart';
+
+/// Opens the verse screen at [verse]. Swiping moves through [within] (a
+/// passage or chapter), or the whole library when it is null.
+void openVerse(
+  BuildContext context,
+  Verse verse, {
+  List<Verse>? within,
+  String? title,
+}) {
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => VerseScreen(initial: verse, within: within, title: title),
+    ),
+  );
+}
+
+void showAudioSoon(BuildContext context) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(context.l10n.audioSoon)));
+}
+
+String? speakerLabel(BuildContext context, String? speaker) =>
+    switch (speaker) {
+      'arjuna' => context.l10n.speakerArjuna,
+      'krishna' => context.l10n.speakerKrishna,
+      'sanjaya' => context.l10n.speakerSanjaya,
+      'dhritarashtra' => context.l10n.speakerDhritarashtra,
+      _ => null,
+    };
+
+class VerseScreen extends StatefulWidget {
+  const VerseScreen({
+    super.key,
+    required this.initial,
+    this.within,
+    this.title,
+  });
+
+  final Verse initial;
+  final List<Verse>? within;
+  final String? title;
+
+  @override
+  State<VerseScreen> createState() => _VerseScreenState();
+}
+
+class _VerseScreenState extends State<VerseScreen> {
+  late List<Verse> _verses;
+  late PageController _controller;
+  late int _page;
+  bool _ready = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ready) return;
+    _verses =
+        widget.within ??
+        AppScope.library(context)
+            .pathVerses(wisdomOnly: AppScope.state(context).wisdomOnly);
+    _page = _verses.indexWhere((v) => v.id == widget.initial.id);
+    if (_page < 0) {
+      _verses = [widget.initial, ..._verses];
+      _page = 0;
+    }
+    _controller = PageController(initialPage: _page);
+    _ready = true;
+    _markRead();
+  }
+
+  void _markRead() {
+    final id = _verses[_page].id;
+    // After this frame, so marking progress never rebuilds during a build.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppScope.state(context).markRead(id);
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _go(int delta) => _controller.animateToPage(
+    _page + delta,
+    duration: const Duration(milliseconds: 250),
+    curve: Curves.easeOut,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final verse = _verses[_page];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.title ?? l10n.verseTitle(context.digits(verse.id))),
+      ),
+      body: PageView.builder(
+        controller: _controller,
+        itemCount: _verses.length,
+        onPageChanged: (i) {
+          setState(() => _page = i);
+          _markRead();
+        },
+        itemBuilder: (context, i) => _VersePage(verse: _verses[i]),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: Row(
+            children: [
+              IconButton.outlined(
+                tooltip: l10n.previousVerse,
+                onPressed: _page > 0 ? () => _go(-1) : null,
+                icon: const Icon(Icons.chevron_left),
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(56, 48),
+                  side: BorderSide(color: Palette.line),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => showAudioSoon(context),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(l10n.listenOneMin),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              IconButton.outlined(
+                tooltip: l10n.nextVerse,
+                onPressed: _page < _verses.length - 1 ? () => _go(1) : null,
+                icon: const Icon(Icons.chevron_right),
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(56, 48),
+                  side: BorderSide(color: Palette.teal),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _VersePage extends StatelessWidget {
+  const _VersePage({required this.verse});
+  final Verse verse;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = AppScope.state(context);
+    final lang = AppScope.language(context);
+    final mode = state.translationMode;
+    final id = context.digits(verse.id);
+    final useBengali = lang == ContentLanguage.bn && verse.bengali != null;
+    final script = useBengali ? verse.bengali : verse.devanagari;
+    final speaker = speakerLabel(context, verse.speaker);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      children: [
+        PictureCard(
+          motif: verse.pictureMotif,
+          semanticLabel: l10n.pictureLabel(id),
+          height: 150,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        const SizedBox(height: 14),
+        if (verse.isGrouped) ...[
+          Text(
+            l10n.groupNote(
+              l10n.verseRange(
+                context.digits(verse.groupStart!),
+                context.digits(verse.groupEnd!),
+              ),
+            ),
+            style: TextStyle(fontSize: 13, color: Palette.teal),
+          ),
+          const SizedBox(height: 6),
+        ],
+        if (speaker != null && verse.speakerLine != null) ...[
+          Text(
+            speaker,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Palette.saffron,
+            ),
+          ),
+          const SizedBox(height: 6),
+        ],
+        if (script != null) ...[
+          SelectableText(
+            script,
+            style: TextStyle(
+              fontFamily: useBengali ? bodyFontFor(lang) : titleFont,
+              fontSize: 19,
+              height: 1.6,
+              color: Palette.sanskrit,
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+        TranslationModeSwitch(
+          value: mode,
+          onChanged: (m) => state.translationMode = m,
+        ),
+        const SizedBox(height: 12),
+        VerseTextView(text: textFor(verse, mode, lang)),
+        if (mode != TranslationMode.word && verse.words.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text(
+            l10n.wordMeanings,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Palette.saffron,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final w in verse.words)
+                _WordChip(
+                  sa: w.sa,
+                  meaning: w.meaning[lang.name] ?? w.meaning['en'] ?? '',
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _WordChip extends StatelessWidget {
+  const _WordChip({required this.sa, required this.meaning});
+  final String sa, meaning;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    decoration: BoxDecoration(
+      color: Palette.surface,
+      border: Border.all(color: Palette.line),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: sa,
+            style: TextStyle(fontStyle: FontStyle.italic, color: Palette.teal),
+          ),
+          if (meaning.isNotEmpty) TextSpan(text: '  $meaning'),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The text for the chosen translation mode, with a short note when it is
+/// missing or shown from a fallback.
+class VerseTextView extends StatelessWidget {
+  const VerseTextView({super.key, required this.text, this.compact = false});
+
+  final VerseText text;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final size = compact ? 16.0 : 19.0;
+    if (text.isEmpty) {
+      return Text(
+        text.isWords ? l10n.wordsNotReady : l10n.noTranslationYet,
+        style: TextStyle(fontSize: size - 2, color: Palette.muted),
+      );
+    }
+    final note = switch (text.fallbackFrom) {
+      null => null,
+      'en' => l10n.fallbackEnglish,
+      _ => l10n.fallbackMode,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          text.text!,
+          style: TextStyle(
+            fontSize: size,
+            height: 1.45,
+            color: Palette.textBright,
+            fontStyle: text.isRoman ? FontStyle.italic : FontStyle.normal,
+          ),
+        ),
+        if (note != null) ...[
+          const SizedBox(height: 6),
+          Text(note, style: TextStyle(fontSize: 12, color: Palette.muted)),
+        ],
+        TranslationCredit(text: text),
+      ],
+    );
+  }
+}
+
+/// "Translation: Annie Besant, 1922" under a translation that names its source.
+class TranslationCredit extends StatelessWidget {
+  const TranslationCredit({super.key, required this.text, this.fontSize = 12});
+
+  final VerseText text;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final source = AppScope.library(context).source(text.sourceId);
+    if (source == null || text.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Text(
+        context.l10n.translationCredit(source.shortCredit),
+        style: TextStyle(fontSize: fontSize, color: Palette.muted),
+      ),
+    );
+  }
+}

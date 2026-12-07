@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "title": "Sample verses for the app skeleton",
+    "status": "placeholder",
+    "note": "A small sample so the app can run before the real dataset lands. Translations are drafts written for this project and are not reviewed. Bengali script and roman letters were converted mechanically from the Devanagari."
+  },
+  "sources": [
+    {
+      "id": "sanskrit",
+      "title": "Bhagavad Gita, Sanskrit text",
+      "licence": "Public domain"
+    },
+    {
+      "id": "shashwat-draft",
+      "title": "Shashwat draft translation (unreviewed)",
+      "licence": "Project's own work",
+      "credit": "Shashwat draft, unreviewed"
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "name_sa": "अर्जुनविषादयोग",
+      "name_iast": "Arjuna Viṣāda Yoga",
+      "name": {
+        "en": "Arjuna's Despair"
+      },
+      "verse_count": 47
+    },
+    {
+      "number": 2,
+      "name_sa": "साङ्ख्ययोग",
+      "name_iast": "Sāṅkhya Yoga",
+      "name": {
+        "en": "The Way of Understanding"
+      },
+      "verse_count": 72
+    },
+    {
+      "number": 3,
+      "name_sa": "कर्मयोग",
+      "name_iast": "Karma Yoga",
+      "name": {
+        "en": "The Way of Action"
+      },
+      "verse_count": 43
+    },
+    {
+      "number": 4,
+      "name_sa": "ज्ञानकर्मसंन्यासयोग",
+      "name_iast": "Jñāna Karma Sannyāsa Yoga",
+      "name": {
+        "en": "Knowledge and Renouncing Action"
+      },
+      "verse_count": 42
+    },
+    {
+      "number": 5,
+      "name_sa": "कर्मसंन्यासयोग",
+      "name_iast": "Karma Sannyāsa Yoga",
+      "name": {
+        "en": "Renouncing Action"
+      },
+      "verse_count": 29
+    },
+    {
+      "number": 6,
+      "name_sa": "ध्यानयोग",
+      "name_iast": "Dhyāna Yoga",
+      "name": {
+        "en": "The Way of Meditation"
+      },
+      "verse_count": 47
+    },
+    {
+      "number": 7,
+      "name_sa": "ज्ञानविज्ञानयोग",
+      "name_iast": "Jñāna Vijñāna Yoga",
+      "name": {
+        "en": "Knowledge and Realisation"
+      },
+      "verse_count": 30
+    },
+    {
+      "number": 8,
+      "name_sa": "अक्षरब्रह्मयोग",
+      "name_iast": "Akṣara Brahma Yoga",
+      "name": {
+        "en": "The Imperishable"
+      },
+      "verse_count": 28
+    },
+    {
+      "number": 9,
+      "name_sa": "राजविद्याराजगुह्ययोग",
+      "name_iast": "Rāja Vidyā Rāja Guhya Yoga",
+      "name": {
+        "en": "The Royal Secret"
+      },
+      "verse_count": 34
+    },
+    {
+      "number": 10,
+      "name_sa": "विभूतियोग",
+      "name_iast": "Vibhūti Yoga",
+      "name": {
+        "en": "Divine Glories"
+      },
+      "verse_count": 42
+    },
+    {
+      "number": 11,
+      "name_sa": "विश्वरूपदर्शनयोग",
+      "name_iast": "Viśvarūpa Darśana Yoga",
+      "name": {
+        "en": "The Universal Form"
+      },
+      "verse_count": 55
+    },
+    {
+      "number": 12,
+      "name_sa": "भक्तियोग",
+      "name_iast": "Bhakti Yoga",
+      "name": {
+        "en": "The Way of Devotion"
+      },
+      "verse_count": 20
+    },
+    {
+      "number": 13,
+      "name_sa": "क्षेत्रक्षेत्रज्ञविभागयोग",
+      "name_iast": "Kṣetra Kṣetrajña Vibhāga Yoga",
+      "name": {
+        "en": "The Field and Its Knower"
+      },
+      "verse_count": 34
+    },
+    {
+      "number": 14,
+      "name_sa": "गुणत्रयविभागयोग",
+      "name_iast": "Guṇatraya Vibhāga Yoga",
+      "name": {
+        "en": "The Three Qualities"
+      },
+      "verse_count": 27
+    },
+    {
+      "number": 15,
+      "name_sa": "पुरुषोत्तमयोग",
+      "name_iast": "Puruṣottama Yoga",
+      "name": {
+        "en": "The Supreme Person"
+      },
+      "verse_count": 20
+    },
+    {
+      "number": 16,
+      "name_sa": "दैवासुरसम्पद्विभागयोग",
+      "name_iast": "Daivāsura Sampad Vibhāga Yoga",
+      "name": {
+        "en": "Divine and Demonic Natures"
+      },
+      "verse_count": 24
+    },
+    {
+      "number": 17,
+      "name_sa": "श्रद्धात्रयविभागयोग",
+      "name_iast": "Śraddhātraya Vibhāga Yoga",
+      "name": {
+        "en": "The Three Kinds of Faith"
+      },
+      "verse_count": 28
+    },
+    {
+      "number": 18,
+      "name_sa": "मोक्षसंन्यासयोग",
+      "name_iast": "Mokṣa Sannyāsa Yoga",
+      "name": {
+        "en": "Freedom Through Letting Go"
+      },
+      "verse_count": 78
+    }
+  ],
+  "verses": [
+    {
+      "id": "2.22",
+      "chapter": 2,
+      "verse": 22,
+      "speaker": "krishna",
+      "devanagari": "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि ।\nतथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही ॥",
+      "translations": {
+        "en": {
+          "faithful": "As a person casts off worn-out clothes and puts on others that are new, so the embodied self casts off worn-out bodies and enters others that are new.",
+          "plain": "Just as we take off old clothes and put on new ones, the self leaves a worn-out body and takes a new one.",
+          "everyday": "The body is like clothing. It wears out and gets changed. You are the one wearing it."
+        }
+      },
+      "passage": {
+        "start": "2.11",
+        "end": "2.30"
+      },
+      "picture": {
+        "motif": "clothes"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "বাসাংসি জীর্ণানি যথা বিহায় নবানি গৃহ্ণাতি নরোঽপরাণি ।\nতথা শরীরাণি বিহায় জীর্ণান্যন্যানি সংযাতি নবানি দেহী ॥",
+      "iast": "vāsāṃsi jīrṇāni yathā vihāya navāni gṛhṇāti naro'parāṇi\ntathā śarīrāṇi vihāya jīrṇānyanyāni saṃyāti navāni dehī"
+    },
+    {
+      "id": "2.47",
+      "chapter": 2,
+      "verse": 47,
+      "speaker": "krishna",
+      "devanagari": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+      "words": [
+        {
+          "sa": "karmaṇi",
+          "meaning": {
+            "en": "in action"
+          }
+        },
+        {
+          "sa": "eva",
+          "meaning": {
+            "en": "only"
+          }
+        },
+        {
+          "sa": "adhikāraḥ",
+          "meaning": {
+            "en": "right, claim"
+          }
+        },
+        {
+          "sa": "te",
+          "meaning": {
+            "en": "your"
+          }
+        },
+        {
+          "sa": "mā",
+          "meaning": {
+            "en": "never"
+          }
+        },
+        {
+          "sa": "phaleṣu",
+          "meaning": {
+            "en": "in the fruits"
+          }
+        },
+        {
+          "sa": "kadācana",
+          "meaning": {
+            "en": "at any time"
+          }
+        },
+        {
+          "sa": "karma-phala-hetuḥ",
+          "meaning": {
+            "en": "the cause of the fruits of action"
+          }
+        },
+        {
+          "sa": "bhūḥ",
+          "meaning": {
+            "en": "be"
+          }
+        },
+        {
+          "sa": "saṅgaḥ",
+          "meaning": {
+            "en": "attachment"
+          }
+        },
+        {
+          "sa": "astu",
+          "meaning": {
+            "en": "let there be"
+          }
+        },
+        {
+          "sa": "akarmaṇi",
+          "meaning": {
+            "en": "to inaction"
+          }
+        }
+      ],
+      "translations": {
+        "en": {
+          "faithful": "Your right is to action alone, never to its fruits. Do not let the fruits of action be your motive, and do not cling to inaction.",
+          "plain": "You have a say in what you do, not in what comes of it. Do not work only for the reward, and do not stop working either.",
+          "everyday": "Do your part well. The result is not yours to hold. And giving up is not the answer."
+        },
+        "hi": {
+          "plain": "तुम्हारा अधिकार केवल कर्म पर है, उसके फल पर कभी नहीं। फल के लिए कर्म मत करो, और कर्म छोड़ने में भी मन मत लगाओ।"
+        },
+        "bn": {
+          "plain": "তোমার অধিকার শুধু কাজে, তার ফলে কখনও নয়। ফলের আশায় কাজ কোরো না, আবার কাজ ছেড়ে দেওয়াতেও মন দিয়ো না।"
+        }
+      },
+      "passage": {
+        "start": "2.47",
+        "end": "2.53"
+      },
+      "picture": {
+        "motif": "bow"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        },
+        "hi": {
+          "plain": "shashwat-draft"
+        },
+        "bn": {
+          "plain": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন ।\nমা কর্মফলহেতুর্ভূর্মা তে সঙ্গোঽস্ত্বকর্মণি ॥",
+      "iast": "karmaṇyevādhikāraste mā phaleṣu kadācana\nmā karmaphalaheturbhūrmā te saṅgo'stvakarmaṇi"
+    },
+    {
+      "id": "2.54",
+      "chapter": 2,
+      "verse": 54,
+      "speaker": "arjuna",
+      "devanagari": "स्थितप्रज्ञस्य का भाषा समाधिस्थस्य केशव ।\nस्थितधीः किं प्रभाषेत किमासीत व्रजेत किम् ॥",
+      "translations": {
+        "en": {
+          "faithful": "Arjuna said: O Keshava, what is the mark of one whose wisdom is steady, who is settled in stillness? How does such a person speak, how do they sit, how do they walk?",
+          "plain": "Arjuna asked: Krishna, how can I recognise someone whose mind is steady? How do they talk, sit and move through the world?",
+          "everyday": "Arjuna asks: what does a truly calm person actually look like, day to day?"
+        }
+      },
+      "passage": {
+        "start": "2.54",
+        "end": "2.72"
+      },
+      "picture": {
+        "motif": "question"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": "अर्जुन उवाच",
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "question",
+      "wisdom": false,
+      "bengali": "স্থিতপ্রজ্ঞস্য কা ভাষা সমাধিস্থস্য কেশব ।\nস্থিতধীঃ কিং প্রভাষেত কিমাসীত ব্রজেত কিম্ ॥",
+      "iast": "sthitaprajñasya kā bhāṣā samādhisthasya keśava\nsthitadhīḥ kiṃ prabhāṣeta kimāsīta vrajeta kim"
+    },
+    {
+      "id": "2.55",
+      "chapter": 2,
+      "verse": 55,
+      "speaker": "krishna",
+      "devanagari": "प्रजहाति यदा कामान्सर्वान्पार्थ मनोगतान् ।\nआत्मन्येवात्मना तुष्टः स्थितप्रज्ञस्तदोच्यते ॥",
+      "translations": {
+        "en": {
+          "faithful": "The Lord said: O Partha, when one gives up all the desires that arise in the mind, content in the self by the self, then one is called steady in wisdom.",
+          "plain": "Krishna said: When a person lets go of every craving in the mind and is content within, that person has steady wisdom.",
+          "everyday": "Steady people are not chasing the next want. They are already content inside."
+        }
+      },
+      "passage": {
+        "start": "2.54",
+        "end": "2.72"
+      },
+      "picture": {
+        "motif": "still_water"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": "श्रीभगवानुवाच",
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "প্রজহাতি যদা কামান্সর্বান্পার্থ মনোগতান্ ।\nআত্মন্যেবাত্মনা তুষ্টঃ স্থিতপ্রজ্ঞস্তদোচ্যতে ॥",
+      "iast": "prajahāti yadā kāmānsarvānpārtha manogatān\nātmanyevātmanā tuṣṭaḥ sthitaprajñastadocyate"
+    },
+    {
+      "id": "2.56",
+      "chapter": 2,
+      "verse": 56,
+      "speaker": "krishna",
+      "devanagari": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः ।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते ॥",
+      "translations": {
+        "en": {
+          "faithful": "One whose mind is not shaken in sorrow, who does not long for pleasures, who is free of attachment, fear and anger, is called a sage of steady mind.",
+          "plain": "Someone who is not shaken by pain, does not crave pleasure, and is free of clinging, fear and anger is a sage with a steady mind.",
+          "everyday": "Bad day, good day: they stay the same person. No clinging, no fear, no anger."
+        }
+      },
+      "passage": {
+        "start": "2.54",
+        "end": "2.72"
+      },
+      "picture": {
+        "motif": "mountain"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "দুঃখেষ্বনুদ্বিগ্নমনাঃ সুখেষু বিগতস্পৃহঃ ।\nবীতরাগভয়ক্রোধঃ স্থিতধীর্মুনিরুচ্যতে ॥",
+      "iast": "duḥkheṣvanudvignamanāḥ sukheṣu vigataspṛhaḥ\nvītarāgabhayakrodhaḥ sthitadhīrmunirucyate"
+    },
+    {
+      "id": "2.57",
+      "chapter": 2,
+      "verse": 57,
+      "speaker": "krishna",
+      "devanagari": "यः सर्वत्रानभिस्नेहस्तत्तत्प्राप्य शुभाशुभम् ।\nनाभिनन्दति न द्वेष्टि तस्य प्रज्ञा प्रतिष्ठिता ॥",
+      "translations": {
+        "en": {
+          "faithful": "One who is without attachment everywhere, who neither rejoices on meeting good nor hates on meeting bad, has wisdom firmly established.",
+          "plain": "Whoever is not tied to anything, and meets good and bad without gloating or resentment, has wisdom that stands firm.",
+          "everyday": "Good news or bad news, they take it in without being knocked over."
+        }
+      },
+      "passage": {
+        "start": "2.54",
+        "end": "2.72"
+      },
+      "picture": {
+        "motif": "scales"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "যঃ সর্বত্রানভিস্নেহস্তত্তত্প্রাপ্য শুভাশুভম্ ।\nনাভিনন্দতি ন দ্বেষ্টি তস্য প্রজ্ঞা প্রতিষ্ঠিতা ॥",
+      "iast": "yaḥ sarvatrānabhisnehastattatprāpya śubhāśubham\nnābhinandati na dveṣṭi tasya prajñā pratiṣṭhitā"
+    },
+    {
+      "id": "2.58",
+      "chapter": 2,
+      "verse": 58,
+      "speaker": "krishna",
+      "devanagari": "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः ।\nइन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥",
+      "words": [
+        {
+          "sa": "yadā",
+          "meaning": {
+            "en": "when"
+          }
+        },
+        {
+          "sa": "saṃharate",
+          "meaning": {
+            "en": "draws in"
+          }
+        },
+        {
+          "sa": "kūrmaḥ",
+          "meaning": {
+            "en": "a tortoise"
+          }
+        },
+        {
+          "sa": "aṅgāni",
+          "meaning": {
+            "en": "limbs"
+          }
+        },
+        {
+          "sa": "iva",
+          "meaning": {
+            "en": "like"
+          }
+        },
+        {
+          "sa": "sarvaśaḥ",
+          "meaning": {
+            "en": "fully"
+          }
+        },
+        {
+          "sa": "indriyāṇi",
+          "meaning": {
+            "en": "the senses"
+          }
+        },
+        {
+          "sa": "indriya-arthebhyaḥ",
+          "meaning": {
+            "en": "from their objects"
+          }
+        },
+        {
+          "sa": "tasya",
+          "meaning": {
+            "en": "his"
+          }
+        },
+        {
+          "sa": "prajñā",
+          "meaning": {
+            "en": "wisdom"
+          }
+        },
+        {
+          "sa": "pratiṣṭhitā",
+          "meaning": {
+            "en": "stands firm"
+          }
+        }
+      ],
+      "translations": {
+        "en": {
+          "faithful": "When one fully withdraws the senses from their objects, as a tortoise draws in its limbs, that person's wisdom is firmly established.",
+          "plain": "Like a tortoise drawing in its limbs, whoever can pull the senses back from what tugs at them stands steady in wisdom.",
+          "everyday": "When everything is pulling at you, pull in like a tortoise. That calm, steady you is wisdom."
+        },
+        "hi": {
+          "plain": "जैसे कछुआ अपने अंग समेट लेता है, वैसे ही जो अपनी इन्द्रियों को उनके विषयों से वापस खींच लेता है, उसकी बुद्धि स्थिर होती है।"
+        },
+        "bn": {
+          "plain": "কচ্ছপ যেমন নিজের হাত-পা গুটিয়ে নেয়, তেমনি যে মানুষ চারপাশের টান থেকে ইন্দ্রিয়কে ফিরিয়ে আনতে পারে, তার জ্ঞান স্থির হয়।"
+        }
+      },
+      "passage": {
+        "start": "2.54",
+        "end": "2.72"
+      },
+      "picture": {
+        "motif": "tortoise"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        },
+        "hi": {
+          "plain": "shashwat-draft"
+        },
+        "bn": {
+          "plain": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "যদা সংহরতে চায়ং কূর্মোঽঙ্গানীব সর্বশঃ ।\nইন্দ্রিয়াণীন্দ্রিয়ার্থেভ্যস্তস্য প্রজ্ঞা প্রতিষ্ঠিতা ॥",
+      "iast": "yadā saṃharate cāyaṃ kūrmo'ṅgānīva sarvaśaḥ\nindriyāṇīndriyārthebhyastasya prajñā pratiṣṭhitā"
+    },
+    {
+      "id": "2.70",
+      "chapter": 2,
+      "verse": 70,
+      "speaker": "krishna",
+      "devanagari": "आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत् ।\nतद्वत्कामा यं प्रविशन्ति सर्वे स शान्तिमाप्नोति न कामकामी ॥",
+      "translations": {
+        "en": {
+          "faithful": "As waters enter the ocean, which is ever being filled yet stays unmoved, so one into whom all desires enter in the same way attains peace, not one who desires desires.",
+          "plain": "Rivers keep pouring into the ocean, yet it stays full and still. A person who lets desires come in like that, without being moved, finds peace. One who chases desires does not.",
+          "everyday": "Be the ocean, not the river. Wants will keep arriving. You do not have to rise and fall with each one."
+        }
+      },
+      "passage": {
+        "start": "2.54",
+        "end": "2.72"
+      },
+      "picture": {
+        "motif": "ocean"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "আপূর্যমাণমচলপ্রতিষ্ঠং সমুদ্রমাপঃ প্রবিশন্তি যদ্বৎ ।\nতদ্বত্কামা যং প্রবিশন্তি সর্বে স শান্তিমাপ্নোতি ন কামকামী ॥",
+      "iast": "āpūryamāṇamacalapratiṣṭhaṃ samudramāpaḥ praviśanti yadvat\ntadvatkāmā yaṃ praviśanti sarve sa śāntimāpnoti na kāmakāmī"
+    },
+    {
+      "id": "6.19",
+      "chapter": 6,
+      "verse": 19,
+      "speaker": "krishna",
+      "devanagari": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता ।\nयोगिनो यतचित्तस्य युञ्जतो योगमात्मनः ॥",
+      "translations": {
+        "en": {
+          "faithful": "As a lamp in a windless place does not flicker: that is the image used for the yogi of controlled mind, practising union with the self.",
+          "plain": "A lamp sheltered from the wind does not flicker. That is how the mind of someone deep in meditation is described.",
+          "everyday": "Find the room with no wind. Let your mind burn like a still flame."
+        }
+      },
+      "passage": {
+        "start": "6.10",
+        "end": "6.32"
+      },
+      "picture": {
+        "motif": "lamp"
+      },
+      "sources": [
+        "sanskrit",
+        "shashwat-draft"
+      ],
+      "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
+      "kind": "teaching",
+      "wisdom": true,
+      "bengali": "যথা দীপো নিবাতস্থো নেঙ্গতে সোপমা স্মৃতা ।\nযোগিনো যতচিত্তস্য যুঞ্জতো যোগমাত্মনঃ ॥",
+      "iast": "yathā dīpo nivātastho neṅgate sopamā smṛtā\nyogino yatacittasya yuñjato yogamātmanaḥ"
+    }
+  ]
+}
