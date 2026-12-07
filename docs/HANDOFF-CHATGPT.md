@@ -49,18 +49,23 @@ in Kolkata, India.
 - D4 Manusmriti: not in v1.
 - D5 Translations: own work and public domain only. Never use, and never
   ask permission for, modern copyrighted translations or commentaries.
-  English base: Annie Besant, 1922 Madras edition (public domain). New
-  plain-English renderings are written fresh from the Sanskrit, reading
-  other translations only for understanding, never copying. Which style
-  becomes the default is pending a 15-verse pilot review.
+  New English is written fresh from the Sanskrit, reading other
+  translations only for understanding, never copying.
 - D6 Google Play developer account created (personal account, developer
   name "Shashwat App", EU non-trader, no website yet).
 - D7 Source of truth: the private repo NabarunCode/shashwat.
+- D8 English style: our own Faithful and Plain English (written from the
+  Sanskrit, draft until the scholar reviews it); Annie Besant 1922
+  (public domain) kept unchanged as a credited "1922 translation" and
+  fallback.
+- D9 Two reading paths: Full (every verse, default) and Wisdom (655
+  verses: Krishna's teaching, Arjuna's questions, a few key narrated
+  verses; skips battle scenes and warrior lists).
+- D10 Reading groups: verses that only make sense together are shown as
+  one card; standard verse numbers are kept.
+- D11 App id: `in.shashwat.gita` (permanent once uploaded to Play).
 
-Pending, not locked: app id `in.shashwat.gita` (permanent once uploaded to
-Play, so do not ship anything to Play with it until confirmed); default
-English translation style; placeholder English in the app; how test APKs
-get built (cloud containers cannot download the Android SDK, so builds run
+Pending, not locked: how test APKs get built (cloud containers cannot download the Android SDK, so builds run
 on the owner's PC or GitHub Actions).
 
 ## 5. Content and licensing rules (the biggest risk)
@@ -84,15 +89,14 @@ In open pull requests (not on main yet):
 - PR #1, branch `claude/project-thread-8ajxsc`: offline verse dataset.
   `data/gita.json` (700 verses + Arjuna's extra question 13.0),
   `data/arnold.json`, `data/SOURCES.md`, `data/raw/` (source texts),
-  `tools/dataset/build_dataset.py` and `check_dataset.py`.
-  Note: it accidentally includes `tools/dataset/__pycache__/*.pyc`; those
-  should be removed before merge.
+  `tools/dataset/build_dataset.py` and `check_dataset.py`. Also has our own
+  Faithful and Plain English for all verses, Wisdom tags and reading groups.
 - PR #2, branch `claude/project-thread-3z5xsw`: Flutter app skeleton.
   `lib/` (screens: welcome, full_home, simple_home, verse, read, settings;
   widgets: chapter_wheel, picture_card, weekly_rhythm, mode_switch,
   language_picker; `l10n/` ARB files for en, hi, bn; `state/app_state.dart`;
   `data/models.dart`, `verse_library.dart`), `assets/fonts`, `assets/data`,
-  `android/`, `test/`. Package `in.shashwat.gita` (pending).
+  `android/`, `test/`. Package `in.shashwat.gita` (locked, D11).
   The app loads `assets/data/gita.json`, else a sample file. After PR #1
   merges, `data/gita.json` must be copied into `assets/data/`.
 
@@ -102,18 +106,25 @@ In open pull requests (not on main yet):
   "schema_version": 1,
   "sources":  [ { "id", "title", "licence", ... } ],
   "chapters": [ { "number", "name_sa", "name_iast", "name_bengali",
-                  "name": { "en", "hi", "bn" }, "verse_count" } ],
+                  "name": { "en", "hi", "bn" }, "verse_count",
+                  "wisdom_count" } ],
   "verses": [ {
     "id": "2.47", "chapter": 2, "verse": 47, "extra": false,
     "speaker": "krishna", "speaker_line": "श्रीभगवानुवाच",
+    "kind": "teaching",                   // e.g. narration, teaching
+    "wisdom": true,                       // on the Wisdom path (D9)
+    "group": { "start": "2.47", "end": "2.47" },  // reading card (D10), or null
     "devanagari": "...", "bengali": "...", "iast": "...",
     "words": [],                          // word meanings: still empty
     "translations": {
-      "en": { "faithful": "Besant text", "plain": null, "everyday": null },
+      "en": { "faithful": "our own", "plain": "our own",
+              "everyday": null, "classic": "Besant 1922" },
       "hi": { "faithful": null, "plain": null, "everyday": null },
       "bn": { "faithful": null, "plain": null, "everyday": null }
     },
-    "translation_sources": { "en": { "faithful": "en-besant" } }
+    "translation_sources": { "en": { "faithful": "en-shashwat",
+                             "plain": "en-shashwat", "classic": "en-besant" } },
+    "passage": ..., "sources": ...
   } ]
 }
 ```
@@ -128,8 +139,8 @@ In open pull requests (not on main yet):
 
 ## 8. Open work (good places to help)
 - Word meanings (`words`) for all verses: must be original or public domain.
-- Plain and Everyday English, then Hindi and Bengali, once the pilot settles
-  the style. Any Sanskrit wording question goes to the scholar reviewer.
+- Everyday English, then Hindi and Bengali (Faithful and Plain English are
+  drafted in PR #1). Any Sanskrit wording question goes to the scholar reviewer.
 - Verse screen detail: translation mode switch and card flip.
 - Picture card prompts for the 108 launch verses (owner generates them).
 - Audio pipeline: audio and pictures on Cloudflare R2, downloaded per chapter.
