@@ -88,7 +88,7 @@ def main():
         if not v["devanagari"].endswith("॥"):
             errors.append(f"{v['id']}: no closing double danda")
         # IAST must round-trip to the same Devanagari letters
-        back = sanscript.transliterate(v["iast"], sanscript.IAST, sanscript.DEVANAGARI)
+        back = sanscript.transliterate(v["iast"].replace("m̐", "~"), sanscript.IAST, sanscript.DEVANAGARI)
         if norm(back) != norm(v["devanagari"]):
             errors.append(f"{v['id']}: IAST round-trip differs")
 

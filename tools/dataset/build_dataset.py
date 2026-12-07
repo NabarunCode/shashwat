@@ -85,6 +85,7 @@ def clean(text):
     t = re.sub(r"्ि(" + CONS + ")", r"्\1ि", text)   # i-sign typed before conjunct
     t = re.sub(r"(" + CONS + ")ि्र", r"\1्रि", t)      # ति्र -> त्रि
     t = t.replace("श्रृ", "शृ").replace(":", "ः").replace("ृ़", "ॄ")  # nukta typed for long ṝ
+    t = t.replace("़", "")  # Sanskrit has no nukta; stray ones are typing faults
     t = re.sub(r"[।|]{2}\s*[\d.]+\s*[।|]{1,2}", "", t)   # trailing verse number
     lines = [l.strip() for l in re.split(r"\n+", t) if l.strip()]
     speaker = None
@@ -100,7 +101,7 @@ def iast(lines):
     out = []
     for l in lines:
         s = sanscript.transliterate(l, sanscript.DEVANAGARI, sanscript.IAST)
-        s = s.replace("''", "").replace("||", "").replace("|", "").replace("॥", "").replace("।", "")
+        s = s.replace("~", "m̐").replace("''", "").replace("||", "").replace("|", "").replace("॥", "").replace("।", "")
         out.append(s.strip())
     return "\n".join(out)
 

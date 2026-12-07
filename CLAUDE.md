@@ -33,7 +33,9 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 - Sanskrit text, own scholar-reviewed translation, and public-domain texts only.
   Keep a source and licence note for every text (India: author's life + 60 years).
 - Never use, or seek permission for, modern copyrighted translations or
-  commentary. English base: Annie Besant (1922 Madras edition, public domain).
+  commentary. English (D8): our own Faithful and Plain, written by Claude from
+  the Sanskrit; Annie Besant (1922 Madras edition, public domain) kept as a
+  credited "1922 translation" and fallback.
 
 ## Tech
 - Flutter (decided 7 Dec 2026). Bundled SQLite for text. Audio and pictures on Cloudflare
@@ -45,8 +47,8 @@ Locked 7 Dec 2026: name Shashwat; Flutter; launch in English, Hindi, Bengali;
 no Manusmriti in v1; own and public-domain translations only; Play developer
 account created ("Shashwat App", personal); this private repo is the source
 of truth.
-Pending: app id `in.shashwat.gita`; default English translation style (pilot
-under review); on-device build route.
+English style: own Faithful + Plain, Besant 1922 as classic (D8).
+Pending: app id `in.shashwat.gita`; on-device build route.
 
 ## How to work with Nabarun
 - Verify facts (Play policy, prices, licences, dates) with a web search before
