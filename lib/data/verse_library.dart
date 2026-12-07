@@ -77,14 +77,31 @@ class VerseLibrary {
     return i == null ? null : verses[i];
   }
 
-  Verse? previous(Verse v) {
-    final i = indexOf(v.id);
-    return i > 0 ? verses[i - 1] : null;
+  /// Whether [v] is on the reading path: every verse for the Full reading,
+  /// only wisdom verses for the Wisdom path. Verses the data does not mark
+  /// stay on both paths.
+  static bool onPath(Verse v, {required bool wisdomOnly}) =>
+      !wisdomOnly || v.wisdom != false;
+
+  /// The library's verses on the reading path, in order.
+  List<Verse> pathVerses({bool wisdomOnly = false}) => wisdomOnly
+      ? verses.where((v) => onPath(v, wisdomOnly: true)).toList()
+      : verses;
+
+  Verse? previous(Verse v, {bool wisdomOnly = false}) {
+    for (var i = indexOf(v.id) - 1; i >= 0; i--) {
+      if (onPath(verses[i], wisdomOnly: wisdomOnly)) return verses[i];
+    }
+    return null;
   }
 
-  Verse? next(Verse v) {
-    final i = indexOf(v.id);
-    return i >= 0 && i < verses.length - 1 ? verses[i + 1] : null;
+  Verse? next(Verse v, {bool wisdomOnly = false}) {
+    final start = indexOf(v.id);
+    if (start < 0) return null;
+    for (var i = start + 1; i < verses.length; i++) {
+      if (onPath(verses[i], wisdomOnly: wisdomOnly)) return verses[i];
+    }
+    return null;
   }
 
   Chapter? chapter(int number) {
@@ -94,8 +111,9 @@ class VerseLibrary {
     return null;
   }
 
-  List<Verse> inChapter(int number) =>
-      verses.where((v) => v.chapter == number).toList();
+  List<Verse> inChapter(int number, {bool wisdomOnly = false}) => verses
+      .where((v) => v.chapter == number && onPath(v, wisdomOnly: wisdomOnly))
+      .toList();
 
   /// [v] and the verses read with it, in order ([v] alone if ungrouped).
   List<Verse> groupOf(Verse v) {
@@ -107,25 +125,33 @@ class VerseLibrary {
   }
 
   /// The group (or single verse) before [v]'s group.
-  List<Verse>? previousGroup(Verse v) {
-    final p = previous(groupOf(v).first);
+  List<Verse>? previousGroup(Verse v, {bool wisdomOnly = false}) {
+    final p = previous(groupOf(v).first, wisdomOnly: wisdomOnly);
     return p == null ? null : groupOf(p);
   }
 
   /// The group (or single verse) after [v]'s group.
-  List<Verse>? nextGroup(Verse v) {
-    final n = next(groupOf(v).last);
+  List<Verse>? nextGroup(Verse v, {bool wisdomOnly = false}) {
+    final n = next(groupOf(v).last, wisdomOnly: wisdomOnly);
     return n == null ? null : groupOf(n);
   }
 
   /// The verses of [v]'s passage that are in the library.
-  List<Verse> passageOf(Verse v) {
+  List<Verse> passageOf(Verse v, {bool wisdomOnly = false}) {
     final s = v.passageStart == null ? null : byId(v.passageStart!);
     final e = v.passageEnd == null ? null : byId(v.passageEnd!);
     final lo = s?.order ?? _parseOrder(v.passageStart);
     final hi = e?.order ?? _parseOrder(v.passageEnd);
     if (lo == null || hi == null) return [v];
-    return verses.where((x) => x.order >= lo && x.order <= hi).toList();
+    final list = verses
+        .where(
+          (x) =>
+              x.order >= lo &&
+              x.order <= hi &&
+              (x.id == v.id || onPath(x, wisdomOnly: wisdomOnly)),
+        )
+        .toList();
+    return list.isEmpty ? [v] : list;
   }
 
   /// Today's verse. Placeholder rule until reading paths exist: walk through

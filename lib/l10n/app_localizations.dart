@@ -552,6 +552,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light'**
   String get themeLight;
+
+  /// No description provided for @pathLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading path'**
+  String get pathLabel;
+
+  /// No description provided for @pathFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full reading'**
+  String get pathFull;
+
+  /// No description provided for @pathWisdom.
+  ///
+  /// In en, this message translates to:
+  /// **'Wisdom path'**
+  String get pathWisdom;
+
+  /// No description provided for @pathFullHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every verse, in order, with the story around it.'**
+  String get pathFullHint;
+
+  /// No description provided for @pathWisdomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the verses that teach, in order. A shorter read.'**
+  String get pathWisdomHint;
+
+  /// No description provided for @chapterVersesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} verses'**
+  String chapterVersesOf(String shown, String total);
 }
 
 class _AppLocalizationsDelegate

@@ -27,7 +27,7 @@ class LanguagePicker extends StatelessWidget {
       children: [
         Row(
           children: [
-            const LanguageGlyphs(size: 30),
+            const LanguageGlyphs(size: 15),
             const SizedBox(width: 6),
             Text(
               context.l10n.languageLabel,
@@ -85,63 +85,51 @@ class LanguagePicker extends StatelessWidget {
   }
 }
 
-/// "অ A अ": one letter from each launch language in three colours, packed
-/// into a small square so it reads as a language switch in little space.
+/// "অ A अ": one letter from each launch language, in a row, each in its own
+/// colour, so the button reads as a language switch in any of them.
 class LanguageGlyphs extends StatelessWidget {
-  const LanguageGlyphs({super.key, this.size = 44});
+  const LanguageGlyphs({super.key, this.size = 17});
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final f = size * 0.42;
     TextStyle s(String font, Color c) => TextStyle(
       fontFamily: font,
-      fontSize: f,
+      fontSize: size,
       fontWeight: FontWeight.w700,
       color: c,
-      height: 1,
+      height: 1.2,
     );
+    final gap = TextSpan(text: '\u2009', style: s('Hind', Palette.muted));
     return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: size,
-        child: Stack(
+      child: Text.rich(
+        TextSpan(
           children: [
-            Positioned(
-              left: size * 0.12,
-              top: size * 0.08,
-              child: Text('অ', style: s('HindSiliguri', Palette.saffron)),
-            ),
-            Positioned(
-              right: size * 0.14,
-              top: size * 0.12,
-              child: Text('A', style: s('Hind', Palette.teal)),
-            ),
-            Positioned(
-              left: size * 0.32,
-              bottom: size * 0.06,
-              child: Text('अ', style: s('Hind', Palette.violet)),
-            ),
+            TextSpan(text: 'অ', style: s('HindSiliguri', Palette.saffron)),
+            gap,
+            TextSpan(text: 'A', style: s('Hind', Palette.teal)),
+            gap,
+            TextSpan(text: 'अ', style: s('Hind', Palette.violet)),
           ],
         ),
+        maxLines: 1,
       ),
     );
   }
 }
 
-/// The "অ A अ" button that opens the language choice.
+/// A rounded "অ A अ" button with a small globe, opening the language choice.
 class LanguageButton extends StatelessWidget {
   const LanguageButton({super.key, this.big = false});
   final bool big;
 
   @override
   Widget build(BuildContext context) {
-    final side = big ? 56.0 : 44.0;
-    final shape = big
-        ? RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Palette.line, width: 2),
-          )
-        : CircleBorder(side: BorderSide(color: Palette.line));
+    final height = big ? 56.0 : 44.0;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(big ? 16 : 22),
+      side: BorderSide(color: Palette.line, width: big ? 2 : 1),
+    );
     return Semantics(
       button: true,
       label: context.l10n.languageLabel,
@@ -153,10 +141,20 @@ class LanguageButton extends StatelessWidget {
           child: InkWell(
             customBorder: shape,
             onTap: () => showLanguageSheet(context),
-            child: Center(
-              child: SizedBox.square(
-                dimension: side,
-                child: LanguageGlyphs(size: side),
+            child: Container(
+              height: height,
+              padding: EdgeInsets.symmetric(horizontal: big ? 12 : 10),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.language,
+                    size: big ? 20 : 16,
+                    color: Palette.muted,
+                  ),
+                  const SizedBox(width: 5),
+                  LanguageGlyphs(size: big ? 19 : 16),
+                ],
               ),
             ),
           ),

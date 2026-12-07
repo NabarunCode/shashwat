@@ -287,4 +287,24 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get themeLight => 'हल्का';
+
+  @override
+  String get pathLabel => 'पढ़ने का रास्ता';
+
+  @override
+  String get pathFull => 'पूरा पाठ';
+
+  @override
+  String get pathWisdom => 'ज्ञान-पथ';
+
+  @override
+  String get pathFullHint => 'हर श्लोक, क्रम से, कथा के साथ।';
+
+  @override
+  String get pathWisdomHint => 'सिर्फ़ सीख देने वाले श्लोक, क्रम से। छोटा पाठ।';
+
+  @override
+  String chapterVersesOf(String shown, String total) {
+    return '$total में से $shown श्लोक';
+  }
 }

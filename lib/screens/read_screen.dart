@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/l10n_ext.dart';
@@ -15,6 +16,7 @@ class ReadTab extends StatelessWidget {
     final l10n = context.l10n;
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
+    final wisdomOnly = AppScope.state(context).wisdomOnly;
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: 8),
       itemCount: library.chapters.length + 1,
@@ -24,13 +26,20 @@ class ReadTab extends StatelessWidget {
         if (i == 0) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Text(
-              l10n.navRead,
-              style: TextStyle(
-                fontFamily: titleFont,
-                fontSize: 24,
-                color: Palette.saffron,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.navRead,
+                  style: TextStyle(
+                    fontFamily: titleFont,
+                    fontSize: 24,
+                    color: Palette.saffron,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const ReadingPathSwitch(),
+              ],
             ),
           );
         }
@@ -48,7 +57,17 @@ class ReadTab extends StatelessWidget {
           subtitle: Text(
             [
               if (c.nameIast != null) c.nameIast!,
-              l10n.chapterVerses(context.digits(c.verseCount)),
+              wisdomOnly
+                  ? l10n.chapterVersesOf(
+                      context.digits(
+                        c.wisdomCount ??
+                            library
+                                .inChapter(c.number, wisdomOnly: true)
+                                .length,
+                      ),
+                      context.digits(c.verseCount),
+                    )
+                  : l10n.chapterVerses(context.digits(c.verseCount)),
             ].join(' · '),
             style: TextStyle(color: Palette.muted),
           ),
@@ -70,7 +89,10 @@ class ChapterScreen extends StatelessWidget {
     final l10n = context.l10n;
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
-    final verses = library.inChapter(chapter.number);
+    final verses = library.inChapter(
+      chapter.number,
+      wisdomOnly: AppScope.state(context).wisdomOnly,
+    );
     final read = AppScope.state(context).readVerses;
     return Scaffold(
       appBar: AppBar(title: Text(chapter.displayName(lang))),
@@ -126,6 +148,44 @@ class ChapterScreen extends StatelessWidget {
                 );
               },
             ),
+    );
+  }
+}
+
+/// Full reading or Wisdom path, with a one-line explanation of the choice.
+class ReadingPathSwitch extends StatelessWidget {
+  const ReadingPathSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = AppScope.state(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SegmentedButton<ReadingPath>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(
+              value: ReadingPath.full,
+              icon: const Icon(Icons.menu_book_outlined),
+              label: Text(l10n.pathFull),
+            ),
+            ButtonSegment(
+              value: ReadingPath.wisdom,
+              icon: const Icon(Icons.lightbulb_outline),
+              label: Text(l10n.pathWisdom),
+            ),
+          ],
+          selected: {state.readingPath},
+          onSelectionChanged: (s) => state.readingPath = s.first,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          state.wisdomOnly ? l10n.pathWisdomHint : l10n.pathFullHint,
+          style: TextStyle(fontSize: 13, color: Palette.muted),
+        ),
+      ],
     );
   }
 }

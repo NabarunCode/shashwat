@@ -85,7 +85,7 @@ void main() {
     });
   }
 
-  const base = {'first_launch': '2026-12-07'};
+  const base = {'first_launch': '2026-12-07', 'theme': 'dark'};
   testWidgets('welcome', (t) => shot(t, '1-welcome', {...base}));
   testWidgets(
     'full',
@@ -144,6 +144,17 @@ void main() {
       then: () async {
         await t.ensureVisible(find.text('Read the verse'));
         await t.tap(find.text('Read the verse'));
+      },
+    ),
+  );
+  testWidgets(
+    'read-wisdom',
+    (t) => shot(
+      t,
+      '9-read-wisdom-path',
+      {...base, 'mode': 'full', 'reading_path': 'wisdom'},
+      then: () async {
+        await t.tap(find.text('Read').last);
       },
     ),
   );

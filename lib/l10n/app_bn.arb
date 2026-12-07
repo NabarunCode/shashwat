@@ -75,5 +75,11 @@
   "themeLabel": "হালকা না গাঢ়",
   "themePhone": "ফোনের মতো",
   "themeDark": "গাঢ়",
-  "themeLight": "হালকা"
+  "themeLight": "হালকা",
+  "pathLabel": "পড়ার পথ",
+  "pathFull": "পুরো পাঠ",
+  "pathWisdom": "জ্ঞানের পথ",
+  "pathFullHint": "প্রতিটা শ্লোক, পরপর, গল্পসহ।",
+  "pathWisdomHint": "শুধু যে শ্লোকগুলো শেখায়, পরপর। ছোট পাঠ।",
+  "chapterVersesOf": "{total}-র মধ্যে {shown}টা শ্লোক"
 }

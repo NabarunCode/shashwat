@@ -5,6 +5,9 @@ import '../data/models.dart';
 
 enum AppMode { simple, full }
 
+/// Full reading (every verse) or the Wisdom path (teaching verses only).
+enum ReadingPath { full, wisdom }
+
 /// Light or dark: follow the phone (default), or fixed.
 enum ThemeChoice { phone, dark, light }
 
@@ -36,6 +39,7 @@ class AppState extends ChangeNotifier {
   static const _kReadVerses = 'read_verses';
   static const _kRevealAll = 'reveal_all';
   static const _kTheme = 'theme';
+  static const _kPath = 'reading_path';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -48,6 +52,11 @@ class AppState extends ChangeNotifier {
   ContentLanguage? get language =>
       _enum(ContentLanguage.values, _prefs.getString(_kLanguage));
   set language(ContentLanguage? l) => _set(_kLanguage, l?.name);
+
+  ReadingPath get readingPath =>
+      _enum(ReadingPath.values, _prefs.getString(_kPath)) ?? ReadingPath.full;
+  set readingPath(ReadingPath p) => _set(_kPath, p.name);
+  bool get wisdomOnly => readingPath == ReadingPath.wisdom;
 
   ThemeChoice get themeChoice =>
       _enum(ThemeChoice.values, _prefs.getString(_kTheme)) ?? ThemeChoice.phone;

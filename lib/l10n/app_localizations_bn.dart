@@ -288,4 +288,24 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get themeLight => 'হালকা';
+
+  @override
+  String get pathLabel => 'পড়ার পথ';
+
+  @override
+  String get pathFull => 'পুরো পাঠ';
+
+  @override
+  String get pathWisdom => 'জ্ঞানের পথ';
+
+  @override
+  String get pathFullHint => 'প্রতিটা শ্লোক, পরপর, গল্পসহ।';
+
+  @override
+  String get pathWisdomHint => 'শুধু যে শ্লোকগুলো শেখায়, পরপর। ছোট পাঠ।';
+
+  @override
+  String chapterVersesOf(String shown, String total) {
+    return '$total-র মধ্যে $shownটা শ্লোক';
+  }
 }

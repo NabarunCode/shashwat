@@ -35,8 +35,8 @@ class _SimpleHomeState extends State<SimpleHome> {
     final today = library.today(state.now, state.firstLaunch);
     final verse = (_verseId == null ? null : library.byId(_verseId!)) ?? today;
     final group = library.groupOf(verse);
-    final prev = library.previousGroup(verse);
-    final next = library.nextGroup(verse);
+    final prev = library.previousGroup(verse, wisdomOnly: state.wisdomOnly);
+    final next = library.nextGroup(verse, wisdomOnly: state.wisdomOnly);
     final size = state.simpleTextSize;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat('EEEE, d MMMM', locale).format(state.now);

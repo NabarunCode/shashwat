@@ -81,6 +81,17 @@ void main() {
     expect(find.text('পরের শ্লোক'), findsOneWidget);
   });
 
+  testWidgets('Read tab offers Full reading and Wisdom path', (tester) async {
+    final state = await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('Read').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Full reading'), findsOneWidget);
+    await tester.tap(find.text('Wisdom path'));
+    await tester.pumpAndSettle();
+    expect(state.readingPath, ReadingPath.wisdom);
+    expect(find.text('1 of 47 verses'), findsNothing);
+  });
+
   testWidgets('switching translation mode changes the text', (tester) async {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
     final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));

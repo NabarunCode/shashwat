@@ -13,6 +13,7 @@ class Chapter {
   const Chapter({
     required this.number,
     required this.verseCount,
+    this.wisdomCount,
     this.nameSa,
     this.nameIast,
     this.names = const {},
@@ -20,6 +21,9 @@ class Chapter {
 
   final int number;
   final int verseCount;
+
+  /// Verses on the Wisdom path (null when the data does not say).
+  final int? wisdomCount;
   final String? nameSa;
   final String? nameIast;
   final Map<String, String> names;

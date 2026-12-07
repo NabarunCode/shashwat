@@ -148,6 +148,20 @@ void main() {
     expect(days, {'1.3', '1.4', '1.7'});
   });
 
+  test('Wisdom path skips non-wisdom verses', () {
+    final v = sample.byId('2.47')!;
+    expect(sample.next(v)!.id, '2.54');
+    expect(sample.next(v, wisdomOnly: true)!.id, '2.55');
+    expect(
+      sample.inChapter(2, wisdomOnly: true).map((v) => v.id),
+      isNot(contains('2.54')),
+    );
+    expect(
+      sample.pathVerses(wisdomOnly: true).length,
+      sample.verses.length - 1,
+    );
+  });
+
   test('rejects an unknown schema version', () {
     expect(
       () => VerseLibrary.parse('{"schema_version": 2, "verses": []}'),

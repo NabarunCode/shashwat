@@ -290,4 +290,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeLight => 'Light';
+
+  @override
+  String get pathLabel => 'Reading path';
+
+  @override
+  String get pathFull => 'Full reading';
+
+  @override
+  String get pathWisdom => 'Wisdom path';
+
+  @override
+  String get pathFullHint => 'Every verse, in order, with the story around it.';
+
+  @override
+  String get pathWisdomHint =>
+      'Only the verses that teach, in order. A shorter read.';
+
+  @override
+  String chapterVersesOf(String shown, String total) {
+    return '$shown of $total verses';
+  }
 }

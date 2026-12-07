@@ -6,6 +6,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
+import 'read_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -42,6 +43,13 @@ class SettingsScreen extends StatelessWidget {
               Navigator.of(context).popUntil((r) => r.isFirst);
             },
           ),
+          const SizedBox(height: 24),
+          Text(
+            l10n.pathLabel,
+            style: TextStyle(fontSize: 15, color: Palette.muted),
+          ),
+          const SizedBox(height: 8),
+          const ReadingPathSwitch(),
           const SizedBox(height: 24),
           const LanguagePicker(showPhoneOption: true),
           const SizedBox(height: 24),

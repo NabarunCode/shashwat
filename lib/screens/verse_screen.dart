@@ -64,7 +64,10 @@ class _VerseScreenState extends State<VerseScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_ready) return;
-    _verses = widget.within ?? AppScope.library(context).verses;
+    _verses =
+        widget.within ??
+        AppScope.library(context)
+            .pathVerses(wisdomOnly: AppScope.state(context).wisdomOnly);
     _page = _verses.indexWhere((v) => v.id == widget.initial.id);
     if (_page < 0) {
       _verses = [widget.initial, ..._verses];

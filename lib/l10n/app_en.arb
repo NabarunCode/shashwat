@@ -219,5 +219,21 @@
   "themeLabel": "Light or dark",
   "themePhone": "Phone",
   "themeDark": "Dark",
-  "themeLight": "Light"
+  "themeLight": "Light",
+  "pathLabel": "Reading path",
+  "pathFull": "Full reading",
+  "pathWisdom": "Wisdom path",
+  "pathFullHint": "Every verse, in order, with the story around it.",
+  "pathWisdomHint": "Only the verses that teach, in order. A shorter read.",
+  "chapterVersesOf": "{shown} of {total} verses",
+  "@chapterVersesOf": {
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  }
 }

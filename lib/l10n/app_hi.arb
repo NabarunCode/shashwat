@@ -75,5 +75,11 @@
   "themeLabel": "हल्का या गहरा",
   "themePhone": "फ़ोन जैसा",
   "themeDark": "गहरा",
-  "themeLight": "हल्का"
+  "themeLight": "हल्का",
+  "pathLabel": "पढ़ने का रास्ता",
+  "pathFull": "पूरा पाठ",
+  "pathWisdom": "ज्ञान-पथ",
+  "pathFullHint": "हर श्लोक, क्रम से, कथा के साथ।",
+  "pathWisdomHint": "सिर्फ़ सीख देने वाले श्लोक, क्रम से। छोटा पाठ।",
+  "chapterVersesOf": "{total} में से {shown} श्लोक"
 }
