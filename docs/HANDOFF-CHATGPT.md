@@ -66,9 +66,12 @@ in Kolkata, India.
 - D11 App id: `in.shashwat.gita` (permanent once uploaded to Play).
 - D12 App created in Play Console (free, default language English UK);
   Play developer account verified and active.
+- D13 Play builds: signed `.aab` from GitHub Actions (`build-aab.yml`, run
+  by hand), upload key only in repo secrets, never in the repo. Version
+  code = workflow run number.
 
-Pending, not locked: how test APKs get built (cloud containers cannot download the Android SDK, so builds run
-on the owner's PC or GitHub Actions).
+Pending, not locked: how test builds run on the owner's PC (cloud containers
+cannot download the Android SDK; GitHub Actions builds the APKs and the AAB).
 
 ## 5. Content and licensing rules (the biggest risk)
 - Every text needs a source and licence note (see data/SOURCES.md).

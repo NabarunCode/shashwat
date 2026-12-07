@@ -1,0 +1,94 @@
+# Builds the signed app bundle (.aab) for Google Play. Run it by hand:
+# Actions tab > "Build Play bundle" > Run workflow. When it finishes (about
+# 10 minutes), download the bundle from the run's "Artifacts" section, unzip
+# it, and upload the .aab in Play Console (Test and release > Testing >
+# Internal testing > Create new release).
+#
+# Signing (D13): the bundle is signed with our upload key, read from two
+# repository secrets, ANDROID_KEYSTORE_BASE64 and ANDROID_STORE_PASSWORD
+# (optional: ANDROID_KEY_ALIAS, default "upload"; ANDROID_KEY_PASSWORD,
+# default the store password). The key is never in the repo.
+# Google re-signs the app with the app signing key it holds (Play App Signing).
+#
+# Version: the name comes from pubspec.yaml (1.0.0); the version code is this
+# workflow's run number, so every run is higher than the last, as Play needs.
+name: Build Play bundle
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: aab
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Write the upload key from secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          for v in ANDROID_KEYSTORE_BASE64 ANDROID_STORE_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Repository secret $v is missing. Add it under Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "keyAlias=${ANDROID_KEY_ALIAS:-upload}"
+            echo "keyPassword=${ANDROID_KEY_PASSWORD:-$ANDROID_STORE_PASSWORD}"
+            echo "storePassword=$ANDROID_STORE_PASSWORD"
+          } > android/key.properties
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+      - name: Build the app bundle
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      - name: Check it is signed with the upload key, not the debug key
+        run: |
+          AAB=build/app/outputs/bundle/release/app-release.aab
+          keytool -printcert -jarfile "$AAB" | tee cert.txt
+          if grep -q "Android Debug" cert.txt || ! grep -q "CN=Shashwat App" cert.txt; then
+            echo "::error::The bundle is not signed with the Shashwat upload key."
+            exit 1
+          fi
+          NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          mkdir -p out
+          cp "$AAB" "out/shashwat-${NAME}-code${{ github.run_number }}.aab"
+          echo "Version name $NAME, version code ${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: shashwat-play-bundle-code${{ github.run_number }}
+          path: out/*.aab
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f android/app/upload-keystore.jks android/key.properties

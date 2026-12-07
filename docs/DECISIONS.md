@@ -93,5 +93,19 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Next: internal testing, then a closed test (12+ testers for 14 days) before
   applying for production access. Store listing and content forms not started.
 
+### D13. Release signing and Play bundle builds (7 Dec 2026)
+- Play builds are `.aab` app bundles built by GitHub Actions
+  (`build-aab.yml`, run by hand), signed with our own upload key. Google
+  re-signs with the app signing key it holds (Play App Signing).
+- Upload key: RSA 4096, alias `upload`, made 7 Dec 2026 on Nabarun's PC, kept
+  in a private folder outside the repo plus a second private copy. It reaches
+  CI only through two repository secrets. Never committed. Certificate
+  SHA-256 begins `9D:5F:27:BE`.
+- If lost or leaked: ask for an upload key reset in Play Console; the app is
+  not lost.
+- Version name from `pubspec.yaml`; version code = the workflow run number.
+- Target API 36 or higher (Play's rule for new apps).
+- F-Droid and GitHub APK releases will be signed separately later.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

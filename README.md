@@ -31,6 +31,30 @@ flutter run           # on a phone or emulator
 flutter build apk     # needs the Android SDK
 ```
 
+### Test APK
+
+GitHub builds one on every push to main (`.github/workflows/build-apk.yml`).
+Open the repo's Actions tab, pick the latest "Build test APK" run, and
+download the artifact. Inside are three APKs; most phones from the last
+several years want `app-arm64-v8a-release.apk`. Once the upload key secrets
+are set (below), APKs are signed with it and a new build installs over the
+old one.
+
+### Play bundle (.aab)
+
+`.github/workflows/build-aab.yml`, run by hand: Actions tab, "Build Play
+bundle", Run workflow. Download the artifact, unzip it, and upload the `.aab`
+in Play Console. The version name comes from `pubspec.yaml`; the version code
+is the workflow run number, so it always goes up.
+
+Signing (D13): our upload key lives only on Nabarun's PC (a private folder
+outside this repo) and in two GitHub repository secrets:
+`ANDROID_KEYSTORE_BASE64` and `ANDROID_STORE_PASSWORD` (alias `upload`; the
+key password is the same). To sign on a PC instead, copy the keystore to
+`android/app/upload-keystore.jks` and write `android/key.properties`
+(`storeFile`, `keyAlias`, `keyPassword`, `storePassword`); both are
+git-ignored. Never commit either.
+
 ### Privacy by construction
 
 - No network code, no analytics or crash SDKs, no Google Play services or
@@ -42,6 +66,4 @@ flutter build apk     # needs the Android SDK
 
 ### App id
 
-`in.shashwat.gita` (locked, D11). It cannot change once the app is on
-Google Play. Release signing is not set up yet;
-release builds currently use the debug key.
+`in.shashwat.gita` (D11). Permanent: it is reserved in Play Console.
