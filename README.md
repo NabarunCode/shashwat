@@ -30,6 +30,15 @@ flutter run           # on a phone or emulator
 flutter build apk     # needs the Android SDK
 ```
 
+### Test APK
+
+GitHub builds one on every push to main (`.github/workflows/build-apk.yml`).
+Open the repo's Actions tab, pick the latest "Build test APK" run, and
+download the artifact. Inside are three APKs; most phones from the last
+several years want `app-arm64-v8a-release.apk`. Builds are signed with a
+throwaway key until release signing is set up, so uninstall the old build
+before installing a new one.
+
 ### Privacy by construction
 
 - No network code, no analytics or crash SDKs, no Google Play services or
