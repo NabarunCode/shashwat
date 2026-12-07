@@ -119,7 +119,7 @@ class LanguageGlyphs extends StatelessWidget {
             Positioned(
               left: size * 0.32,
               bottom: size * 0.06,
-              child: Text('अ', style: s('Hind', Palette.rose)),
+              child: Text('अ', style: s('Hind', const Color(0xFFB99CFF))),
             ),
           ],
         ),
