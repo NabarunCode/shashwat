@@ -257,4 +257,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get promiseLine =>
       'Free forever. No ads, no account, no tracking. Works offline.';
+
+  @override
+  String translationCredit(String name) {
+    return 'Translation: $name';
+  }
 }

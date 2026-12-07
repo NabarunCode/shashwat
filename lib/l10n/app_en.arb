@@ -14,7 +14,13 @@
   "navCards": "Cards",
   "navFeelings": "Feelings",
   "todayBadge": "Today · {id}",
-  "@todayBadge": {"placeholders": {"id": {"type": "String"}}},
+  "@todayBadge": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "translationMode": "Translation mode",
   "tapToSwitch": "Tap to switch",
   "modeSanskrit": "Sanskrit",
@@ -26,21 +32,72 @@
   "listen": "Listen",
   "readTheVerse": "Read the verse",
   "continueReading": "Continue the reading: {start} to {end}",
-  "@continueReading": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@continueReading": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "chaptersDone": "{done} of {total}",
-  "@chaptersDone": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "@chaptersDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "chaptersWord": "chapters",
   "nowChapter": "Now: {name}",
-  "@nowChapter": {"placeholders": {"name": {"type": "String"}}},
+  "@nowChapter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "chapterWheelLabel": "Chapter wheel: {done} of 18 chapters finished",
-  "@chapterWheelLabel": {"placeholders": {"done": {"type": "int"}}},
+  "@chapterWheelLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
   "thisWeek": "This week",
   "rhythmDays": "{done} of 5",
-  "@rhythmDays": {"placeholders": {"done": {"type": "String"}}},
+  "@rhythmDays": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
   "rhythmNeed": "{left, plural, =0{days. This week is kept.} =1{days. One more keeps the week.} other{days. {left} more keep the week.}}",
-  "@rhythmNeed": {"placeholders": {"left": {"type": "int"}}},
+  "@rhythmNeed": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
   "cardsCount": "{count} of {total} picture cards",
-  "@cardsCount": {"placeholders": {"count": {"type": "String"}, "total": {"type": "String"}}},
+  "@cardsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "cardsRecallSoon": "Recall game coming soon",
   "audioSoon": "Audio arrives with chapter downloads in a later build.",
   "comingSoon": "On its way in a later build.",
@@ -53,21 +110,63 @@
   "speakerSanjaya": "Sanjaya said",
   "speakerDhritarashtra": "Dhritarashtra said",
   "verseTitle": "Verse {id}",
-  "@verseTitle": {"placeholders": {"id": {"type": "String"}}},
+  "@verseTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "chapterTitle": "Chapter {number}",
-  "@chapterTitle": {"placeholders": {"number": {"type": "String"}}},
+  "@chapterTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "chapterVerses": "{count} verses",
-  "@chapterVerses": {"placeholders": {"count": {"type": "String"}}},
+  "@chapterVerses": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "chapterNotBundled": "This chapter's verses are not in this test build yet.",
   "previousVerse": "Previous",
   "nextVerse": "Next",
   "readFullPassage": "Read the full passage ({start} to {end})",
-  "@readFullPassage": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@readFullPassage": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "passageTitle": "Reading {start} to {end}",
-  "@passageTitle": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@passageTitle": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "textBigger": "Change text size",
   "todaysVerse": "Today's verse · {id}",
-  "@todaysVerse": {"placeholders": {"id": {"type": "String"}}},
+  "@todaysVerse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "settings": "Settings",
   "settingsMode": "How the app looks",
   "phoneLanguage": "Phone's language",
@@ -80,6 +179,20 @@
   "wordMeanings": "Word meanings",
   "meaningHeading": "Meaning",
   "pictureLabel": "Picture card for verse {id}",
-  "@pictureLabel": {"placeholders": {"id": {"type": "String"}}},
-  "promiseLine": "Free forever. No ads, no account, no tracking. Works offline."
+  "@pictureLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "promiseLine": "Free forever. No ads, no account, no tracking. Works offline.",
+  "translationCredit": "Translation: {name}",
+  "@translationCredit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

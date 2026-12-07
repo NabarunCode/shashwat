@@ -63,6 +63,14 @@ class VerseLibrary {
     );
   }
 
+  SourceNote? source(String? id) {
+    if (id == null) return null;
+    for (final s in sources) {
+      if (s.id == id) return s;
+    }
+    return null;
+  }
+
   int indexOf(String id) => _index[id] ?? -1;
   Verse? byId(String id) {
     final i = _index[id];

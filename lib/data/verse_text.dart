@@ -7,6 +7,7 @@ class VerseText {
     this.isRoman = false,
     this.fallbackFrom,
     this.isWords = false,
+    this.sourceId,
   });
 
   final String? text;
@@ -17,6 +18,9 @@ class VerseText {
   /// Set when the text came from another language or mode because the asked
   /// one is missing, for example "en" when Bengali has no translation yet.
   final String? fallbackFrom;
+
+  /// Source id of a translation, for its credit line (translation_sources).
+  final String? sourceId;
 
   /// True for the word-by-word mode, so an empty result can say so.
   final bool isWords;
@@ -55,6 +59,7 @@ VerseText textFor(Verse v, TranslationMode mode, ContentLanguage lang) {
             return VerseText(
               s,
               fallbackFrom: l != lang.name ? l : (m != mode.name ? m : null),
+              sourceId: v.translationSources[l]?[m],
             );
           }
         }

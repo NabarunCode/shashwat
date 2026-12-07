@@ -136,6 +136,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                           : Palette.textBright,
                     ),
                   ),
+                  TranslationCredit(text: meaning, fontSize: 15),
                 ],
               ),
             ),

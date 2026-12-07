@@ -312,3 +312,24 @@ class VerseTextView extends StatelessWidget {
     );
   }
 }
+
+/// "Translation: Annie Besant, 1922" under a translation that names its source.
+class TranslationCredit extends StatelessWidget {
+  const TranslationCredit({super.key, required this.text, this.fontSize = 12});
+
+  final VerseText text;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final source = AppScope.library(context).source(text.sourceId);
+    if (source == null || text.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Text(
+        context.l10n.translationCredit(source.shortCredit),
+        style: TextStyle(fontSize: fontSize, color: Palette.muted),
+      ),
+    );
+  }
+}

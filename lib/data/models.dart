@@ -60,6 +60,7 @@ class Verse {
     this.iast,
     this.words = const [],
     this.translations = const {},
+    this.translationSources = const {},
     this.passageStart,
     this.passageEnd,
     this.pictureMotif,
@@ -83,6 +84,9 @@ class Verse {
 
   /// language code -> mode name (faithful, plain, everyday) -> text.
   final Map<String, Map<String, String>> translations;
+
+  /// language code -> mode name -> source id, for the credit line.
+  final Map<String, Map<String, String>> translationSources;
   final String? passageStart;
   final String? passageEnd;
   final String? pictureMotif;
@@ -106,13 +110,8 @@ class Verse {
     final passage = j['passage'];
     final picture = j['picture'];
     final rawTranslations = j['translations'];
-    final translations = <String, Map<String, String>>{};
-    if (rawTranslations is Map) {
-      rawTranslations.forEach((lang, modes) {
-        final m = _stringMap(modes);
-        if (m.isNotEmpty) translations[lang as String] = m;
-      });
-    }
+    final translations = _nestedStringMap(rawTranslations);
+    final translationSources = _nestedStringMap(j['translation_sources']);
     return Verse(
       id: j['id'] as String,
       chapter: j['chapter'] as int,
@@ -129,6 +128,7 @@ class Verse {
           if (w is Map<String, dynamic>) WordMeaning.fromJson(w),
       ],
       translations: translations,
+      translationSources: translationSources,
       passageStart: passage is Map ? passage['start'] as String? : null,
       passageEnd: passage is Map ? passage['end'] as String? : null,
       pictureMotif: picture is Map ? picture['motif'] as String? : null,
@@ -144,15 +144,22 @@ class Verse {
 }
 
 class SourceNote {
-  const SourceNote(this.id, this.title, this.licence);
+  const SourceNote(this.id, this.title, this.licence, {this.credit});
   final String id;
   final String title;
   final String licence;
+
+  /// Short credit shown under a translation, e.g. "Annie Besant, 1922".
+  /// Falls back to the title up to its first comma.
+  final String? credit;
+
+  String get shortCredit => credit ?? title.split(',').first;
 
   factory SourceNote.fromJson(Map<String, dynamic> j) => SourceNote(
     j['id'] as String,
     j['title'] as String? ?? j['name'] as String? ?? '',
     j['licence'] as String? ?? '',
+    credit: _nonEmpty(j['credit']),
   );
 }
 
@@ -160,6 +167,17 @@ String? _nonEmpty(Object? v) => v is String && v.trim().isNotEmpty
     // A no-break space keeps a danda from wrapping onto a line of its own.
     ? v.replaceAll(' ।', '\u00A0।').replaceAll(' ॥', '\u00A0॥')
     : null;
+
+Map<String, Map<String, String>> _nestedStringMap(Object? v) {
+  final out = <String, Map<String, String>>{};
+  if (v is Map) {
+    v.forEach((k, inner) {
+      final m = _stringMap(inner);
+      if (m.isNotEmpty) out[k as String] = m;
+    });
+  }
+  return out;
+}
 
 /// Keeps only non-empty string values, so null translations count as missing.
 Map<String, String> _stringMap(Object? v) {

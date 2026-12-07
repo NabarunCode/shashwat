@@ -498,6 +498,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free forever. No ads, no account, no tracking. Works offline.'**
   String get promiseLine;
+
+  /// No description provided for @translationCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: {name}'**
+  String translationCredit(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -73,6 +73,26 @@ void main() {
     expect(lib.today(DateTime(2027), DateTime(2027)).id, '13.1');
   });
 
+  test('translation credit comes from translation_sources', () {
+    final lib = VerseLibrary.parse('''
+{"schema_version": 1,
+ "sources": [{"id": "en-besant", "title": "Annie Besant, The Bhagavad-Gita (1922)", "licence": "PD"}],
+ "verses": [{"id": "2.58", "chapter": 2, "verse": 58,
+   "translations": {"en": {"faithful": "When, again, as a tortoise...", "plain": null}},
+   "translation_sources": {"en": {"faithful": "en-besant"}}}]}''');
+    final t = textFor(
+      lib.verses.first,
+      TranslationMode.plain,
+      ContentLanguage.bn,
+    );
+    expect(t.sourceId, 'en-besant');
+    expect(lib.source(t.sourceId)!.shortCredit, 'Annie Besant');
+    expect(
+      sample.source('shashwat-draft')!.shortCredit,
+      'Shashwat draft, unreviewed',
+    );
+  });
+
   test('rejects an unknown schema version', () {
     expect(
       () => VerseLibrary.parse('{"schema_version": 2, "verses": []}'),

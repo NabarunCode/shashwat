@@ -254,4 +254,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get promiseLine =>
       'हमेशा मुफ़्त। न विज्ञापन, न खाता, न ट्रैकिंग। बिना इंटरनेट चलता है।';
+
+  @override
+  String translationCredit(String name) {
+    return 'अनुवाद: $name';
+  }
 }

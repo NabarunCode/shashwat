@@ -255,4 +255,9 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get promiseLine =>
       'চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, নজরদারি নেই। ইন্টারনেট ছাড়াই চলে।';
+
+  @override
+  String translationCredit(String name) {
+    return 'অনুবাদ: $name';
+  }
 }

@@ -26,7 +26,9 @@ format was agreed with the dataset work on 7 Dec 2026.
 - `schema_version` must be `1`. Any other value stops the file loading (so a
   future format change can't be misread silently).
 - `sources` is shown in Settings under "Sources and licences". Every text in
-  the app needs an entry here (see CLAUDE.md, content rules).
+  the app needs an entry here (see CLAUDE.md, content rules). An optional
+  `credit` gives the short credit line, e.g. `"Annie Besant, 1922"`; without
+  it the app uses the title up to its first comma.
 - `meta` (optional, ignored by the app) is free-form notes.
 
 ## Chapter
@@ -72,6 +74,7 @@ are read and there are at least `verse_count` of them.
 | `devanagari`, `bengali`, `iast` | no | Lines joined by `\n`, no verse number at the end. Bengali readers see `bengali`; others see `devanagari`. `iast` is the Sanskrit translation mode. Use standard IAST (`ṃ`, not `ṁ`); the bundled fonts cover it. |
 | `words` | no | Word-by-word meanings, keyed by language. Empty list is fine. |
 | `translations` | no | Language (`en`, `hi`, `bn`) to mode (`faithful`, `plain`, `everyday`). `null` or missing values count as "not ready". |
+| `translation_sources` | no | Same shape as `translations`, values are source ids, e.g. `{"en": {"faithful": "en-besant"}}`. A translation with a source gets a credit line under it: "Translation: Annie Besant, 1922". |
 | `passage` | no | The reading this verse belongs to, for "Continue the reading". `null` hides the link. |
 | `picture.motif` | no | Placeholder art key until real picture cards exist (`tortoise`, `lamp`, `ocean`; anything else draws a neutral symbol). |
 | `sources` | no | Source ids (strings). Objects with a `source` key are also accepted. |

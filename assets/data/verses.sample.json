@@ -14,7 +14,8 @@
     {
       "id": "shashwat-draft",
       "title": "Shashwat draft translation (unreviewed)",
-      "licence": "Project's own work"
+      "licence": "Project's own work",
+      "credit": "Shashwat draft, unreviewed"
     }
   ],
   "chapters": [
@@ -207,6 +208,13 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "বাসাংসি জীর্ণানি যথা বিহায় নবানি গৃহ্ণাতি নরোঽপরাণি ।\nতথা শরীরাণি বিহায় জীর্ণান্যন্যানি সংযাতি নবানি দেহী ॥",
       "iast": "vāsāṃsi jīrṇāni yathā vihāya navāni gṛhṇāti naro'parāṇi\ntathā śarīrāṇi vihāya jīrṇānyanyāni saṃyāti navāni dehī"
     },
@@ -315,6 +323,19 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        },
+        "hi": {
+          "plain": "shashwat-draft"
+        },
+        "bn": {
+          "plain": "shashwat-draft"
+        }
+      },
       "bengali": "কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন ।\nমা কর্মফলহেতুর্ভূর্মা তে সঙ্গোঽস্ত্বকর্মণি ॥",
       "iast": "karmaṇyevādhikāraste mā phaleṣu kadācana\nmā karmaphalaheturbhūrmā te saṅgo'stvakarmaṇi"
     },
@@ -343,6 +364,13 @@
         "shashwat-draft"
       ],
       "speaker_line": "अर्जुन उवाच",
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "স্থিতপ্রজ্ঞস্য কা ভাষা সমাধিস্থস্য কেশব ।\nস্থিতধীঃ কিং প্রভাষেত কিমাসীত ব্রজেত কিম্ ॥",
       "iast": "sthitaprajñasya kā bhāṣā samādhisthasya keśava\nsthitadhīḥ kiṃ prabhāṣeta kimāsīta vrajeta kim"
     },
@@ -371,6 +399,13 @@
         "shashwat-draft"
       ],
       "speaker_line": "श्रीभगवानुवाच",
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "প্রজহাতি যদা কামান্সর্বান্পার্থ মনোগতান্ ।\nআত্মন্যেবাত্মনা তুষ্টঃ স্থিতপ্রজ্ঞস্তদোচ্যতে ॥",
       "iast": "prajahāti yadā kāmānsarvānpārtha manogatān\nātmanyevātmanā tuṣṭaḥ sthitaprajñastadocyate"
     },
@@ -399,6 +434,13 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "দুঃখেষ্বনুদ্বিগ্নমনাঃ সুখেষু বিগতস্পৃহঃ ।\nবীতরাগভয়ক্রোধঃ স্থিতধীর্মুনিরুচ্যতে ॥",
       "iast": "duḥkheṣvanudvignamanāḥ sukheṣu vigataspṛhaḥ\nvītarāgabhayakrodhaḥ sthitadhīrmunirucyate"
     },
@@ -427,6 +469,13 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "যঃ সর্বত্রানভিস্নেহস্তত্তত্প্রাপ্য শুভাশুভম্ ।\nনাভিনন্দতি ন দ্বেষ্টি তস্য প্রজ্ঞা প্রতিষ্ঠিতা ॥",
       "iast": "yaḥ sarvatrānabhisnehastattatprāpya śubhāśubham\nnābhinandati na dveṣṭi tasya prajñā pratiṣṭhitā"
     },
@@ -529,6 +578,19 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        },
+        "hi": {
+          "plain": "shashwat-draft"
+        },
+        "bn": {
+          "plain": "shashwat-draft"
+        }
+      },
       "bengali": "যদা সংহরতে চায়ং কূর্মোঽঙ্গানীব সর্বশঃ ।\nইন্দ্রিয়াণীন্দ্রিয়ার্থেভ্যস্তস্য প্রজ্ঞা প্রতিষ্ঠিতা ॥",
       "iast": "yadā saṃharate cāyaṃ kūrmo'ṅgānīva sarvaśaḥ\nindriyāṇīndriyārthebhyastasya prajñā pratiṣṭhitā"
     },
@@ -557,6 +619,13 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "আপূর্যমাণমচলপ্রতিষ্ঠং সমুদ্রমাপঃ প্রবিশন্তি যদ্বৎ ।\nতদ্বত্কামা যং প্রবিশন্তি সর্বে স শান্তিমাপ্নোতি ন কামকামী ॥",
       "iast": "āpūryamāṇamacalapratiṣṭhaṃ samudramāpaḥ praviśanti yadvat\ntadvatkāmā yaṃ praviśanti sarve sa śāntimāpnoti na kāmakāmī"
     },
@@ -585,6 +654,13 @@
         "shashwat-draft"
       ],
       "speaker_line": null,
+      "translation_sources": {
+        "en": {
+          "faithful": "shashwat-draft",
+          "plain": "shashwat-draft",
+          "everyday": "shashwat-draft"
+        }
+      },
       "bengali": "যথা দীপো নিবাতস্থো নেঙ্গতে সোপমা স্মৃতা ।\nযোগিনো যতচিত্তস্য যুঞ্জতো যোগমাত্মনঃ ॥",
       "iast": "yathā dīpo nivātastho neṅgate sopamā smṛtā\nyogino yatacittasya yuñjato yogamātmanaḥ"
     }
