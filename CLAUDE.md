@@ -1,4 +1,6 @@
-# Nitya: free Bhagavad Gita app for Android
+# Shashwat: free Bhagavad Gita app for Android
+
+Store title: "Shashwat: Bhagavad Gita Daily". Repo: NabarunCode/shashwat.
 
 Read `docs/HANDOFF.md` first: it holds the full research, every decision and its
 reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual plan.
@@ -35,7 +37,8 @@ reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual pl
 
 ## Open decisions
 1. Flutter vs Kotlin  2. Translation source  3. Launch languages (EN, HI, BN?)
-4. App name (Nitya? check Play and trademarks)  5. Manusmriti in the library?
+4. ~~App name~~ DECIDED 7 Dec 2026: Shashwat (eternal). Clear on Play and in
+   WIPO's global trademark database.  5. Manusmriti in the library?
 
 ## How to work with Nabarun
 - Verify facts (Play policy, prices, licences, dates) with a web search before

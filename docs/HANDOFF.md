@@ -1,4 +1,4 @@
-# Nitya (free Bhagavad Gita app): full handoff from the planning chat
+# Shashwat (free Bhagavad Gita app): full handoff from the planning chat
 
 Written 7 Dec 2026, from a claude.ai chat with Nabarun. This file carries the whole
 conversation's context into the Claude Code project. Read it with `CLAUDE.md`.
@@ -183,10 +183,12 @@ someone on a hard day; elder Bengali reader in Kolkata (large text, no accounts)
   Sanskrit scholar shown in the app.
 
 ### Name and library
-- Brand should not say "Gita" so it can grow: suggested **Nitya** (daily and
-  eternal). Store title "Nitya: Bhagavad Gita Daily" now. Check Play and the
-  trademark registry first. Avoid Sutra, Updesh, Arutra (existing Gita apps).
-  Alternative: Svadhyaya.
+- Brand should not say "Gita" so it can grow. DECIDED 7 Dec 2026: **Shashwat**
+  (eternal). Store title "Shashwat: Bhagavad Gita Daily". Clear on Google Play
+  (no Gita app with that name) and no conflicting mark in WIPO's global brand
+  database. Rejected: Nitya (Play already has "Nitya Gita - Daily Shloka"),
+  Svadhyaya (hard to say), Sarathi (crowded); Ananta, Akshara, Sada taken.
+  Avoid Sutra, Updesh, Arutra (existing Gita apps).
 - Later Hindu texts: Upanishads (Katha shares lines with the Gita), Ashtavakra
   Gita, Yoga Sutras, Hanuman Chalisa. Label commentaries by tradition.
 - Chanakya's sayings on a separate wisdom shelf, "traditionally attributed".
@@ -235,7 +237,7 @@ someone on a hard day; elder Bengali reader in Kolkata (large text, no accounts)
 
 ## 9. Open decisions
 1. Flutter vs Kotlin. 2. Translation source (recommend own + public domain).
-3. Launch languages (recommend English, Hindi, Bengali). 4. App name (Nitya?).
+3. Launch languages (recommend English, Hindi, Bengali). 4. ~~App name~~ (decided: Shashwat).
 5. Manusmriti in the library or not.
 
 ## 10. Suggested next steps
