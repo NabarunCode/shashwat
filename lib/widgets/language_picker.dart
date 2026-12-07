@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
@@ -27,7 +29,7 @@ class LanguagePicker extends StatelessWidget {
       children: [
         Row(
           children: [
-            const LanguageGlyphs(size: 15),
+            const LanguageGlyphs(size: 30),
             const SizedBox(width: 6),
             Text(
               context.l10n.languageLabel,
@@ -85,51 +87,71 @@ class LanguagePicker extends StatelessWidget {
   }
 }
 
-/// "অ A अ": one letter from each launch language, in a row, each in its own
-/// colour, so the button reads as a language switch in any of them.
+/// "অ A अ": one letter from each launch language, each tilted at its own
+/// angle and in its own colour, packed into a square of [size].
 class LanguageGlyphs extends StatelessWidget {
-  const LanguageGlyphs({super.key, this.size = 17});
+  const LanguageGlyphs({super.key, this.size = 44});
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    TextStyle s(String font, Color c) => TextStyle(
-      fontFamily: font,
-      fontSize: size,
-      fontWeight: FontWeight.w700,
-      color: c,
-      height: 1.2,
-    );
-    final gap = TextSpan(text: '\u2009', style: s('Hind', Palette.muted));
+    final f = size * 0.36;
+    Widget glyph(String t, String font, Color c, double turns) =>
+        Transform.rotate(
+          angle: turns * 2 * math.pi,
+          child: Text(
+            t,
+            style: TextStyle(
+              fontFamily: font,
+              fontSize: f,
+              fontWeight: FontWeight.w700,
+              color: c,
+              height: 1,
+            ),
+          ),
+        );
     return ExcludeSemantics(
-      child: Text.rich(
-        TextSpan(
+      child: SizedBox.square(
+        dimension: size,
+        child: Stack(
           children: [
-            TextSpan(text: 'অ', style: s('HindSiliguri', Palette.saffron)),
-            gap,
-            TextSpan(text: 'A', style: s('Hind', Palette.teal)),
-            gap,
-            TextSpan(text: 'अ', style: s('Hind', Palette.violet)),
+            Positioned(
+              left: size * 0.14,
+              top: size * 0.14,
+              child: glyph('অ', 'HindSiliguri', Palette.saffron, -0.04),
+            ),
+            Positioned(
+              right: size * 0.15,
+              top: size * 0.2,
+              child: glyph('A', 'Hind', Palette.teal, 0.05),
+            ),
+            Positioned(
+              left: size * 0.33,
+              bottom: size * 0.1,
+              child: glyph('अ', 'Hind', Palette.violet, -0.02),
+            ),
           ],
         ),
-        maxLines: 1,
       ),
     );
   }
 }
 
-/// A rounded "অ A अ" button with a small globe, opening the language choice.
+/// The language button: same size and outline as the Settings button next
+/// to it, showing the tilted অ A अ.
 class LanguageButton extends StatelessWidget {
   const LanguageButton({super.key, this.big = false});
   final bool big;
 
   @override
   Widget build(BuildContext context) {
-    final height = big ? 56.0 : 44.0;
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(big ? 16 : 22),
-      side: BorderSide(color: Palette.line, width: big ? 2 : 1),
-    );
+    final side = big ? 56.0 : 44.0;
+    final ShapeBorder shape = big
+        ? RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: Palette.line, width: 2),
+          )
+        : CircleBorder(side: BorderSide(color: Palette.line));
     return Semantics(
       button: true,
       label: context.l10n.languageLabel,
@@ -141,22 +163,7 @@ class LanguageButton extends StatelessWidget {
           child: InkWell(
             customBorder: shape,
             onTap: () => showLanguageSheet(context),
-            child: Container(
-              height: height,
-              padding: EdgeInsets.symmetric(horizontal: big ? 12 : 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.language,
-                    size: big ? 20 : 16,
-                    color: Palette.muted,
-                  ),
-                  const SizedBox(width: 5),
-                  LanguageGlyphs(size: big ? 19 : 16),
-                ],
-              ),
-            ),
+            child: LanguageGlyphs(size: side),
           ),
         ),
       ),
