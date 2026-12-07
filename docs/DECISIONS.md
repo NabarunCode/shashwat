@@ -45,9 +45,12 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   code. The old folder on the PC is not kept in sync.
 - Every locked decision is recorded in this file.
 
+### D8. App id: in.shashwat.gita (7 Dec 2026)
+- Android application id and package name `in.shashwat.gita`, used by the
+  Flutter app (PR #2). It is permanent once the first build is uploaded to
+  Google Play.
+
 ## Pending (not locked)
-- App id `in.shashwat.gita`: needs Nabarun's confirmation. It cannot be
-  changed after the first Play upload.
 - English translation default: waiting on the pilot review (D5).
 - Placeholder English text in the app until the translation is chosen.
 - On-device build route (how test APKs are built on the PC).

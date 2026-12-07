@@ -44,8 +44,8 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 Locked 7 Dec 2026: name Shashwat; Flutter; launch in English, Hindi, Bengali;
 no Manusmriti in v1; own and public-domain translations only; Play developer
 account created ("Shashwat App", personal); this private repo is the source
-of truth.
-Pending: app id `in.shashwat.gita`; default English translation style (pilot
+of truth; app id `in.shashwat.gita`.
+Pending: default English translation style (pilot
 under review); on-device build route.
 
 ## How to work with Nabarun
