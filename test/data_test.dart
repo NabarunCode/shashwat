@@ -93,6 +93,21 @@ void main() {
     );
   });
 
+  test('falls back to the classic translation last', () {
+    final lib = VerseLibrary.parse('''
+{"schema_version": 1, "verses": [{"id": "2.58", "chapter": 2, "verse": 58,
+   "translations": {"en": {"faithful": null, "plain": null, "classic": "Besant text"}},
+   "translation_sources": {"en": {"classic": "en-besant"}}}]}''');
+    final t = textFor(
+      lib.verses.first,
+      TranslationMode.everyday,
+      ContentLanguage.en,
+    );
+    expect(t.text, 'Besant text');
+    expect(t.fallbackFrom, 'classic');
+    expect(t.sourceId, 'en-besant');
+  });
+
   test('rejects an unknown schema version', () {
     expect(
       () => VerseLibrary.parse('{"schema_version": 2, "verses": []}'),

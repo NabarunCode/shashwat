@@ -44,10 +44,17 @@ VerseText textFor(Verse v, TranslationMode mode, ContentLanguage lang) {
     case TranslationMode.faithful:
     case TranslationMode.plain:
     case TranslationMode.everyday:
+      // "classic" is a public-domain translation (Besant, 1922), used last
+      // when the project's own translation is not ready yet.
       final order = switch (mode) {
-        TranslationMode.everyday => ['everyday', 'plain', 'faithful'],
-        TranslationMode.plain => ['plain', 'faithful', 'everyday'],
-        _ => ['faithful', 'plain', 'everyday'],
+        TranslationMode.everyday => [
+          'everyday',
+          'plain',
+          'faithful',
+          'classic',
+        ],
+        TranslationMode.plain => ['plain', 'faithful', 'everyday', 'classic'],
+        _ => ['faithful', 'plain', 'everyday', 'classic'],
       };
       final langs = {lang.name, 'en'};
       for (final l in langs) {

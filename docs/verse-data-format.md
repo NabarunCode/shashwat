@@ -73,7 +73,7 @@ are read and there are at least `verse_count` of them.
 | `speaker_line` | no | The printed "X उवाच" heading, only where the book prints one. When present, the verse screen shows "Arjuna said" (in the UI language) above the verse. |
 | `devanagari`, `bengali`, `iast` | no | Lines joined by `\n`, no verse number at the end. Bengali readers see `bengali`; others see `devanagari`. `iast` is the Sanskrit translation mode. Use standard IAST (`ṃ`, not `ṁ`); the bundled fonts cover it. |
 | `words` | no | Word-by-word meanings, keyed by language. Empty list is fine. |
-| `translations` | no | Language (`en`, `hi`, `bn`) to mode (`faithful`, `plain`, `everyday`). `null` or missing values count as "not ready". |
+| `translations` | no | Language (`en`, `hi`, `bn`) to mode (`faithful`, `plain`, `everyday`, `classic`). `classic` is a public-domain translation (Annie Besant, 1922, for English). `null` or missing values count as "not ready". |
 | `translation_sources` | no | Same shape as `translations`, values are source ids, e.g. `{"en": {"faithful": "en-besant"}}`. A translation with a source gets a credit line under it: "Translation: Annie Besant, 1922". |
 | `passage` | no | The reading this verse belongs to, for "Continue the reading". `null` hides the link. |
 | `picture.motif` | no | Placeholder art key until real picture cards exist (`tortoise`, `lamp`, `ocean`; anything else draws a neutral symbol). |
@@ -84,7 +84,7 @@ are read and there are at least `verse_count` of them.
 - Translation in the chosen language missing: English is shown, with a note
   "Not ready in your language yet".
 - The chosen mode missing: the nearest mode is shown (Everyday, then Plain,
-  then Faithful), with a note.
+  then Faithful, then the 1922 classic), with a note and its credit line.
 - No translation at all: "The translation of this verse is being prepared",
   and the Sanskrit stays on screen. Simple mode shows the same line.
 - No word meanings: the Word mode says they are being prepared.
