@@ -5,9 +5,9 @@
 # repos; one run takes roughly 10 minutes. Artifacts are kept 14 days to stay
 # inside the 500 MB free storage.
 #
-# Signing: release signing is not set up yet, so each APK is signed with that
-# run's throwaway debug key. To install a newer build over an older one,
-# uninstall the old one first (reading progress on the phone is lost).
+# Signing: on main, APKs are signed with our upload key (D13) when the
+# repository secrets are set, so a newer test build installs over an older
+# one. Pull request builds never see the secrets and only run the checks.
 name: Build test APK
 
 on:
@@ -42,6 +42,26 @@ jobs:
       - run: flutter analyze
       - run: flutter test
 
+      - name: Write the upload key from secrets (if set)
+        if: github.event_name != 'pull_request'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "No upload key secrets yet; the APKs use a throwaway debug key."
+            exit 0
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            echo "storePassword=$ANDROID_STORE_PASSWORD"
+          } > android/key.properties
+
       - name: Build APKs (one per phone type)
         if: github.event_name != 'pull_request'
         run: flutter build apk --release --split-per-abi
@@ -53,3 +73,7 @@ jobs:
           path: build/app/outputs/flutter-apk/*-release.apk
           retention-days: 14
           if-no-files-found: error
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f android/app/upload-keystore.jks android/key.properties

@@ -64,6 +64,9 @@ in Kolkata, India.
 - D10 Reading groups: verses that only make sense together are shown as
   one card; standard verse numbers are kept.
 - D11 App id: `in.shashwat.gita` (permanent once uploaded to Play).
+- D13 Play builds: signed `.aab` from GitHub Actions (`build-aab.yml`, run
+  by hand), upload key only in repo secrets, never in the repo. Version
+  code = workflow run number.
 
 Pending, not locked: how test APKs get built (cloud containers cannot download the Android SDK, so builds run
 on the owner's PC or GitHub Actions).
@@ -146,7 +149,6 @@ In open pull requests (not on main yet):
 - Audio pipeline: audio and pictures on Cloudflare R2, downloaded per chapter.
 - Reminder (inexact alarm with back-off) and weekly rhythm logic.
 - F-Droid build flavour without Google libraries.
-- GitHub Actions workflow to build a test APK.
 
 ## 9. Working rules for two AIs on one repo
 1. Never commit to `main` directly with code. Make a branch named
