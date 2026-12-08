@@ -200,5 +200,41 @@ Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
 - Production stays a manual step in Play Console.
 - Doc-only changes don't trigger a build, so version codes aren't wasted.
 
+### D21. Second phone test: reading where you left off (8 Dec 2026)
+Nabarun tested 1.0.1 on his phone and listed 11 issues; the emulator run on a
+small phone with big system text found 5 more. All accepted as one fix.
+- The app reopens at the verse last read, in either view. Simple view shows
+  it with "Today" one tap away; Full view shows a "Continue where you left
+  off" card above today's verse.
+- Swipe left or right in Simple view for Next or Previous (the verse screen
+  already swiped).
+- One text size for both views, four steps 1×, 1.25×, 1.5×, 1.75×. The A+
+  button shows the current step under it. Simple body text is 20 px at 1×.
+- Any verse opened in Full view (Wisdom path included) has a Simple view
+  button that opens that verse in Simple view.
+- Verse lists (chapters, Wisdom path, Favourites) show the meaning in the
+  chosen language first and the first Sanskrit line under it, small. Never
+  Sanskrit alone (same rule as D18).
+- Favourites: a star on every verse (Simple, Full, verse screen), listed at
+  the top of the Read tab. Saved on the phone only. Star, not heart: the
+  heart is the Feelings tab.
+- The "x of 18 chapters" card on Today opens the Read tab.
+- Consistency: Language, Text size and Settings buttons share one shape and
+  size per view; Listen and "Read the verse" are stacked full width; one-of-a-
+  few settings are wrapping chips, so Bengali labels never clip; the app
+  title never wraps; Simple view uses a shorter picture on short phones.
+- Checked by test/ux_review_test.dart: every view, language, reading path and
+  text size on a 360x640 phone at system font 1.3, failing on any overflow.
+
+### D22. Hindi and Bengali translations written by Claude (8 Dec 2026)
+The verse file had no Hindi or Bengali meanings, so both languages fell back
+to English. Nabarun chose (decision card, 8 Dec) to have Claude write them.
+- A Plain meaning in Hindi and in Kolkata-style Bengali for all 700 verses,
+  written from the Sanskrit, the same way as the English (D8). Credited as
+  "Shashwat translation (draft)" until reviewed.
+- Reviewed by Nabarun's mother (Sanskrit scholar), chapter by chapter.
+- Faithful and Everyday in Hindi and Bengali come later; until then those
+  modes show the Plain text with the existing "shown in Plain" note.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
