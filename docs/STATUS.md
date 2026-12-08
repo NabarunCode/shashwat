@@ -36,13 +36,14 @@ for 14 days in a row, so the 14-day clock matters most now.
   verse heading, pada line breaks, "Listen · coming soon", per-verse
   pictures, "translation coming soon" note for Bengali and Hindi, passages
   for every verse. Version 1.0.1.
+- Meaning-first verse layout merged (PR #11, D18): translation first,
+  Sanskrit collapsed to its first line with "Show full verse", Settings
+  switch "Always show full Sanskrit", smaller Simple home banner.
 
 ## In progress
-- Meaning-first verse layout (D18): translation first, Sanskrit collapsed to
-  its first line with "Show full verse", Settings switch "Always show full
-  Sanskrit", smaller home picture banner. In PR #11.
 - PR #9: emulator tests on GitHub Actions across screen sizes (D16).
-- Ship version 1.0.1 to the closed test (fixes from PR #10).
+- Version 1.0.1 (bundle code 5, with PR #10 and #11) building for the
+  closed test. Upload code 5, not code 4 (code 4 lacks PR #11).
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
 
