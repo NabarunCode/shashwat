@@ -143,33 +143,36 @@ void defineScenarios({
     }
   }
 
+  // 'full_sanskrit' opens the whole Sanskrit verse ("Show full verse"), the
+  // longest screen: five verses of Sanskrit in the biggest text.
   for (final lang in ['en', 'bn']) {
-    testWidgets('simple, group 1.26 to 1.30, biggest text, $lang', (
-      tester,
-    ) async {
-      final l10n = await start(tester, {
-        'first_launch': day1,
-        'mode': 'simple',
-        'language': lang,
-        'theme': 'dark',
-        'simple_text_step': 2,
+    for (final open in [false, true]) {
+      final tag = 'simple-$lang-group-bigtext${open ? '-sanskrit-open' : ''}';
+      testWidgets(tag, (tester) async {
+        final l10n = await start(tester, {
+          'first_launch': day1,
+          'mode': 'simple',
+          'language': lang,
+          'theme': 'dark',
+          'simple_text_step': 2,
+          'full_sanskrit': open,
+        });
+        final watch = {
+          'picture': find.byType(PictureCard),
+          'Listen button': find.byIcon(Icons.play_arrow),
+        };
+        final problems = <String>[];
+        final group = layout(tester, watch);
+        await shoot(tester, '$tag-1');
+        await tester.tap(find.text(l10n.nextVerse));
+        await tester.pumpAndSettle();
+        await shoot(tester, '$tag-2-next');
+        compare(problems, 'Group to next verse', group, layout(tester, watch));
+        await scrollToEnd(tester);
+        await shoot(tester, '$tag-3-scrolled-to-end');
+        expect(problems, isEmpty, reason: 'The screen jumped between verses');
       });
-      final tag = 'simple-$lang-group-bigtext';
-      final watch = {
-        'picture': find.byType(PictureCard),
-        'Listen button': find.byIcon(Icons.play_arrow),
-      };
-      final problems = <String>[];
-      final group = layout(tester, watch);
-      await shoot(tester, '$tag-1');
-      await tester.tap(find.text(l10n.nextVerse));
-      await tester.pumpAndSettle();
-      await shoot(tester, '$tag-2-next');
-      compare(problems, 'Group to next verse', group, layout(tester, watch));
-      await scrollToEnd(tester);
-      await shoot(tester, '$tag-3-scrolled-to-end');
-      expect(problems, isEmpty, reason: 'The screen jumped between verses');
-    });
+    }
   }
 
   // Full mode --------------------------------------------------------------
@@ -235,17 +238,23 @@ void defineScenarios({
     }
   }
 
-  testWidgets('full, group 1.26 to 1.30 as today, bn', (tester) async {
-    final l10n = await start(tester, {
-      'first_launch': day1,
-      'mode': 'full',
-      'language': 'bn',
-      'theme': 'dark',
-      'reveal_all': true,
+  for (final open in [false, true]) {
+    final tag = 'full-bn-group${open ? '-sanskrit-open' : ''}';
+    testWidgets(tag, (tester) async {
+      final l10n = await start(tester, {
+        'first_launch': day1,
+        'mode': 'full',
+        'language': 'bn',
+        'theme': 'dark',
+        'reveal_all': true,
+        'full_sanskrit': open,
+      });
+      await shoot(tester, '$tag-1-home');
+      final read = find.text(l10n.readTheVerse);
+      await tapVisible(tester, read);
+      await shoot(tester, '$tag-2-verse');
+      await scrollToEnd(tester);
+      await shoot(tester, '$tag-3-verse-scrolled');
     });
-    await shoot(tester, 'full-bn-group-1-home');
-    final read = find.text(l10n.readTheVerse);
-    await tapVisible(tester, read);
-    await shoot(tester, 'full-bn-group-2-verse');
-  });
+  }
 }
