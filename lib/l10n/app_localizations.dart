@@ -322,7 +322,7 @@ abstract class AppLocalizations {
   /// No description provided for @fallbackEnglish.
   ///
   /// In en, this message translates to:
-  /// **'Not ready in your language yet, so shown in English.'**
+  /// **'Translation into your language is in progress, so this is shown in English for now.'**
   String get fallbackEnglish;
 
   /// No description provided for @fallbackMode.

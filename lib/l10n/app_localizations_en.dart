@@ -149,7 +149,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fallbackEnglish =>
-      'Not ready in your language yet, so shown in English.';
+      'Translation into your language is in progress, so this is shown in English for now.';
 
   @override
   String get fallbackMode =>

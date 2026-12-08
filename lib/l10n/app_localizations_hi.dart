@@ -148,7 +148,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fallbackEnglish =>
-      'आपकी भाषा में अभी तैयार नहीं, इसलिए अंग्रेज़ी में दिखाया गया है।';
+      'हिंदी अनुवाद पर काम चल रहा है, इसलिए अभी अंग्रेज़ी में दिखाया गया है।';
 
   @override
   String get fallbackMode =>

@@ -105,7 +105,7 @@
   "audioSoon": "Audio is coming soon. It will download one chapter at a time.",
   "comingSoon": "This is coming soon.",
   "noTranslationYet": "The translation of this verse is being prepared.",
-  "fallbackEnglish": "Not ready in your language yet, so shown in English.",
+  "fallbackEnglish": "Translation into your language is in progress, so this is shown in English for now.",
   "fallbackMode": "This mode is not ready for this verse yet, so another is shown.",
   "wordsNotReady": "Word meanings for this verse are being prepared.",
   "speakerArjuna": "Arjuna said",

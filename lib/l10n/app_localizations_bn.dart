@@ -149,7 +149,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fallbackEnglish =>
-      'আপনার ভাষায় এখনও তৈরি হয়নি, তাই ইংরেজিতে দেখানো হল।';
+      'বাংলা অনুবাদের কাজ চলছে, তাই আপাতত ইংরেজিতে দেখানো হল।';
 
   @override
   String get fallbackMode =>
