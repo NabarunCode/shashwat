@@ -25922,12 +25922,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अर्जुन ने कहा: कुछ लोग आपके साकार रूप से प्रेम करते और उसकी पूजा करते हैं। दूसरे निराकार, अक्षर की उपासना करते हैं। इनमें कौन श्रेष्ठ योगी है?",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অর্জুন বললেন: কেউ তোমার সাকার রূপকে ভালোবেসে পুজো করে। কেউ নিরাকার, অক্ষরের উপাসনা করে। এদের মধ্যে কে বড় যোগী?",
      "everyday": null
     }
    },
@@ -25936,6 +25936,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -25970,12 +25976,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "कृष्ण ने कहा: जो मन मुझमें लगाकर, स्थिर होकर और श्रद्धा से भरकर मेरी उपासना करते हैं, वे मेरी दृष्टि में सबसे श्रेष्ठ योगी हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কৃষ্ণ বললেন: যারা মন আমাতে রেখে, স্থির হয়ে, শ্রদ্ধায় ভরে আমার উপাসনা করে, আমার চোখে তারাই সেরা যোগী।",
      "everyday": null
     }
    },
@@ -25984,6 +25990,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26021,12 +26033,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "दूसरे निराकार की उपासना करते हैं: उस अक्षर की जिसका वर्णन नहीं हो सकता, जो दिखता नहीं, जिसकी कल्पना नहीं हो सकती, जो सर्वत्र है, कभी नहीं बदलता और अचल है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অন্যরা নিরাকারের উপাসনা করে: সেই অক্ষরের, যাকে বলা যায় না, দেখা যায় না, কল্পনা করা যায় না, যা সর্বত্র, কখনও বদলায় না, নড়ে না।",
      "everyday": null
     }
    },
@@ -26035,6 +26047,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26072,12 +26090,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वे इंद्रियों को वश में रखते हैं, समान बुद्धि रखते हैं और सबके हित में लगे रहते हैं। वे भी मुझे ही पाते हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তারা ইন্দ্রিয় বশে রাখে, সমান মনে থাকে, সবার মঙ্গলে কাজ করে। তারাও আমাকেই পায়।",
      "everyday": null
     }
    },
@@ -26086,6 +26104,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26120,12 +26144,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "पर वह मार्ग कठिन है। शरीर में रहने वालों के लिए निराकार तक पहुँचना बहुत कठिन है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কিন্তু সে পথ কঠিন। শরীরে থাকা মানুষের পক্ষে নিরাকারে পৌঁছনো খুব কঠিন।",
      "everyday": null
     }
    },
@@ -26134,6 +26158,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26171,12 +26201,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो अपने सारे कर्म मुझे सौंप देते हैं, मुझे लक्ष्य मानते हैं, और पूरे हृदय से मेरा ध्यान करते हैं,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যারা সব কাজ আমাকে সঁপে দেয়, আমাকে লক্ষ্য রাখে, মন-প্রাণ দিয়ে আমার ধ্যান করে,",
      "everyday": null
     }
    },
@@ -26185,6 +26215,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26222,12 +26258,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "उन्हें मैं जल्दी ही जन्म-मृत्यु के सागर से उबार लेता हूँ, अर्जुन, क्योंकि उनका मन मुझमें टिका है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তাদের আমি তাড়াতাড়ি জন্ম-মৃত্যুর সাগর থেকে তুলে আনি, অর্জুন, কারণ তাদের মন আমাতে স্থির।",
      "everyday": null
     }
    },
@@ -26236,6 +26272,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26270,12 +26312,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "मन मुझमें लगाओ। बुद्धि मुझमें टिकाओ। फिर तुम मुझमें ही रहोगे। इसमें कोई संदेह नहीं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "মন আমাতে রাখো। বুদ্ধি আমাতে স্থির করো। তাহলে তুমি আমাতেই থাকবে। এতে কোনও সন্দেহ নেই।",
      "everyday": null
     }
    },
@@ -26284,6 +26326,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26318,12 +26366,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अगर तुम मन मुझमें नहीं टिका सकते, तो अभ्यास करो। बार-बार मेरी ओर लौटो।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যদি মন আমাতে স্থির রাখতে না পারো, তাহলে অভ্যাস করো। বারবার আমার কাছে ফিরে এসো।",
      "everyday": null
     }
    },
@@ -26332,6 +26380,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26366,12 +26420,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अगर अभ्यास भी नहीं कर सकते, तो मेरे लिए कर्म करो। इससे भी तुम सिद्धि पा लोगे।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অভ্যাসও না পারলে আমার জন্য কাজ করো। এতেও তুমি সিদ্ধি পাবে।",
      "everyday": null
     }
    },
@@ -26380,6 +26434,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26414,12 +26474,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अगर यह भी कठिन लगे, तो मेरा सहारा लो, संयम रखो, और अपने सारे कर्मों के फल छोड़ दो।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তাও যদি কঠিন হয়, আমার উপর ভরসা রাখো, নিজেকে সংযত করো, আর সব কাজের ফল ছেড়ে দাও।",
      "everyday": null
     }
    },
@@ -26428,6 +26488,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26462,12 +26528,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "केवल अभ्यास से समझ बेहतर है। समझ से ध्यान बेहतर है। ध्यान से कर्मफल का त्याग बेहतर है। त्याग से तुरंत शांति मिलती है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "শুধু অভ্যাসের চেয়ে বোঝা ভালো। বোঝার চেয়ে ধ্যান ভালো। ধ্যানের চেয়ে কর্মফল ত্যাগ ভালো। ত্যাগে সঙ্গে সঙ্গে শান্তি মেলে।",
      "everyday": null
     }
    },
@@ -26476,6 +26542,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26513,12 +26585,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो किसी से द्वेष नहीं करता, जो मित्र भाव रखता है और दयालु है, जो \"मैं\" और \"मेरा\" से चिपकता नहीं, जो दुख-सुख में एक जैसा रहता है, और जो क्षमा करता है,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে কাউকে ঘৃণা করে না, বন্ধুর মতো আর দয়ালু, যে \"আমি\" আর \"আমার\" আঁকড়ে থাকে না, সুখে-দুঃখে সমান, যে ক্ষমা করে,",
      "everyday": null
     }
    },
@@ -26527,6 +26599,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26564,12 +26642,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो सदा संतुष्ट, स्थिर, संयमी और दृढ़ है, और जो अपना मन और बुद्धि मुझे दे देता है: वह भक्त मुझे प्रिय है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে সবসময় সন্তুষ্ট, স্থির, সংযমী আর দৃঢ়, যে মন আর বুদ্ধি আমাকে দেয়: সেই ভক্ত আমার প্রিয়।",
      "everyday": null
     }
    },
@@ -26578,6 +26656,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26612,12 +26696,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो दूसरों को परेशान नहीं करता और दूसरों से परेशान नहीं होता, जो हर्ष, ईर्ष्या, भय और चिंता से मुक्त है, वह मुझे प्रिय है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে অন্যকে অস্থির করে না, অন্যের জন্য নিজেও অস্থির হয় না, যে উচ্ছ্বাস, হিংসে, ভয় আর দুশ্চিন্তা থেকে মুক্ত, সে আমার প্রিয়।",
      "everyday": null
     }
    },
@@ -26626,6 +26710,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26660,12 +26750,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो कुछ नहीं चाहता, शुद्ध और कुशल है, शांत और निश्चिंत रहता है, और अपनी योजनाओं के पीछे नहीं भागता: वह भक्त मुझे प्रिय है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে কিছু চায় না, শুদ্ধ আর দক্ষ, শান্ত আর নিশ্চিন্ত, নিজের ফন্দির পেছনে ছোটে না: সেই ভক্ত আমার প্রিয়।",
      "everyday": null
     }
    },
@@ -26674,6 +26764,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26708,12 +26804,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो न हर्ष में बहता है न द्वेष में, न शोक में न लालसा में, जो अच्छे-बुरे फल छोड़ देता है और प्रेम से भरा है, वह मुझे प्रिय है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে আনন্দে বা ঘৃণায়, শোকে বা লোভে ভেসে যায় না, যে ভালো-মন্দ ফল ছেড়ে দেয়, ভালোবাসায় ভরা, সে আমার প্রিয়।",
      "everyday": null
     }
    },
@@ -26722,6 +26818,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26759,12 +26861,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो मित्र और शत्रु से एक जैसा व्यवहार करता है, जो मान-अपमान, सर्दी-गर्मी, सुख-दुख में एक जैसा रहता है, जो आसक्त नहीं होता,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে বন্ধু আর শত্রুকে সমান দেখে, মানে-অপমানে, শীতে-গরমে, সুখে-দুঃখে একই থাকে, যার আসক্তি নেই,",
      "everyday": null
     }
    },
@@ -26773,6 +26875,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26810,12 +26918,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो निंदा और प्रशंसा को एक जैसा लेता है, कम बोलता है, जो मिले उसी में खुश है, घर से बँधा नहीं, और जिसका मन स्थिर और प्रेम से भरा है: वह व्यक्ति मुझे प्रिय है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে নিন্দা আর প্রশংসাকে সমান নেয়, কম কথা বলে, যা পায় তাতেই খুশি, ঘরের টানে বাঁধা নয়, যার মন স্থির আর ভালোবাসায় ভরা: সে আমার প্রিয়।",
      "everyday": null
     }
    },
@@ -26824,6 +26932,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26858,12 +26972,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो श्रद्धा से, मुझे लक्ष्य मानकर, इस अमृत जैसे उपदेश के अनुसार जीते हैं, वे मुझे सबसे अधिक प्रिय हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যারা শ্রদ্ধা নিয়ে, আমাকে লক্ষ্য রেখে, এই অমৃতের মতো উপদেশ মেনে বাঁচে, তারা আমার সবচেয়ে প্রিয়।",
      "everyday": null
     }
    },
@@ -26872,6 +26986,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26906,12 +27026,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अर्जुन ने कहा: कृष्ण, मैं प्रकृति और पुरुष, क्षेत्र और क्षेत्रज्ञ, ज्ञान और ज्ञेय को समझना चाहता हूँ।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অর্জুন বললেন: কৃষ্ণ, আমি প্রকৃতি আর পুরুষ, ক্ষেত্র আর ক্ষেত্রজ্ঞ, জ্ঞান আর জ্ঞেয় বুঝতে চাই।",
      "everyday": null
     }
    },
@@ -26920,6 +27040,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -26954,12 +27080,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "कृष्ण ने कहा: अर्जुन, इस शरीर को क्षेत्र कहते हैं। जो शरीर को जानता है, उसे क्षेत्रज्ञ कहते हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কৃষ্ণ বললেন: অর্জুন, এই শরীরকে ক্ষেত্র বলে। যে শরীরকে জানে, তাকে ক্ষেত্রজ্ঞ বলে।",
      "everyday": null
     }
    },
@@ -26968,6 +27094,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27002,12 +27134,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जानो कि हर शरीर में जानने वाला मैं हूँ। क्षेत्र और क्षेत्रज्ञ को समझना ही सच्चा ज्ञान है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "জেনো, প্রত্যেক শরীরে যে জানে, সে আমি। ক্ষেত্র আর ক্ষেত্রজ্ঞকে বোঝাই আসল জ্ঞান।",
      "everyday": null
     }
    },
@@ -27016,6 +27148,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27050,12 +27188,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "सुनो, मैं संक्षेप में बताता हूँ कि क्षेत्र क्या है, कैसे बदलता है और कहाँ से आता है, और क्षेत्रज्ञ कौन है और उसकी शक्ति क्या है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "শোনো, সংক্ষেপে বলি ক্ষেত্র কী, কীভাবে বদলায়, কোথা থেকে আসে, আর ক্ষেত্রজ্ঞ কে, তার শক্তি কী।",
      "everyday": null
     }
    },
@@ -27064,6 +27202,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27098,12 +27242,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "ऋषियों ने इसे अनेक तरह से, अनेक मंत्रों में, और ब्रह्मसूत्र के स्पष्ट, तर्कपूर्ण पदों में गाया है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "ঋষিরা নানা ভাবে, নানা মন্ত্রে, আর ব্রহ্মসূত্রের স্পষ্ট, যুক্তিপূর্ণ সূত্রে এর কথা গেয়েছেন।",
      "everyday": null
     }
    },
@@ -27112,6 +27256,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27149,12 +27299,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "क्षेत्र इनसे बना है: पाँच महाभूत, अहंकार, बुद्धि, अव्यक्त प्रकृति, दस इंद्रियाँ, मन, और इंद्रियों के पाँच विषय,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "ক্ষেত্র তৈরি এই দিয়ে: পাঁচ মহাভূত, অহংকার, বুদ্ধি, অব্যক্ত প্রকৃতি, দশ ইন্দ্রিয়, মন, আর ইন্দ্রিয়ের পাঁচ বিষয়,",
      "everyday": null
     }
    },
@@ -27163,6 +27313,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27200,12 +27356,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "और इच्छा, द्वेष, सुख, दुख, पूरा शरीर, चेतना और धृति। संक्षेप में यही क्षेत्र और उसके विकार हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "আর ইচ্ছা, দ্বেষ, সুখ, দুঃখ, গোটা শরীর, চেতনা আর ধৃতি। সংক্ষেপে এই হল ক্ষেত্র আর তার বিকার।",
      "everyday": null
     }
    },
@@ -27214,6 +27370,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27251,12 +27413,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "ज्ञान ऐसा दिखता है: विनम्रता, दिखावा न करना, किसी को कष्ट न देना, क्षमा, सरलता, गुरु की सेवा, पवित्रता, स्थिरता, संयम,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "জ্ঞান দেখতে এমন: বিনয়, লোকদেখানো না করা, কাউকে কষ্ট না দেওয়া, ক্ষমা, সরলতা, গুরুর সেবা, শুচিতা, স্থিরতা, সংযম,",
      "everyday": null
     }
    },
@@ -27265,6 +27427,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27302,12 +27470,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "भोगों के पीछे न भागना, अहंकार न होना, जन्म, मृत्यु, बुढ़ापे और रोग के दुख को साफ़ देखना,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "ভোগের পেছনে না ছোটা, অহংকার না থাকা, জন্ম, মৃত্যু, জরা আর রোগের দুঃখ পরিষ্কার দেখা,",
      "everyday": null
     }
    },
@@ -27316,6 +27484,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27353,12 +27527,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "आसक्त न होना, संतान, जीवनसाथी और घर में खो न जाना, और चीज़ें मन के अनुसार हों या न हों, शांत रहना,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "আসক্ত না হওয়া, ছেলেমেয়ে, জীবনসঙ্গী আর ঘরে হারিয়ে না যাওয়া, কিছু মনের মতো হোক বা না হোক, শান্ত থাকা,",
      "everyday": null
     }
    },
@@ -27367,6 +27541,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27404,12 +27584,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "केवल मुझमें स्थिर प्रेम, एकांत स्थान पसंद करना, भीड़ की ज़रूरत न होना,",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "শুধু আমার প্রতি স্থির ভালোবাসা, নিরিবিলি জায়গা ভালোবাসা, ভিড়ের দরকার না পড়া,",
      "everyday": null
     }
    },
@@ -27418,6 +27598,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27455,12 +27641,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "सदा आत्मा को जानने का प्रयास, और सत्य के लक्ष्य को सामने रखना। यही ज्ञान है। बाकी सब अज्ञान है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সবসময় আত্মাকে জানার চেষ্টা, আর সত্যের লক্ষ্য চোখের সামনে রাখা। এই হল জ্ঞান। বাকি সব অজ্ঞান।",
      "everyday": null
     }
    },
@@ -27469,6 +27655,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27503,12 +27695,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अब मैं बताता हूँ कि जानने योग्य क्या है। इसे जानकर तुम अमर हो जाते हो। वह ब्रह्म है, अनादि, \"है\" और \"नहीं है\" दोनों से परे।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "এবার বলি জানার যোগ্য কী। তা জানলে তুমি অমর হও। তিনি ব্রহ্ম, অনাদি, \"আছে\" আর \"নেই\" দুটোরই ঊর্ধ্বে।",
      "everyday": null
     }
    },
@@ -27517,6 +27709,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27551,12 +27749,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "उसके हाथ-पैर हर जगह हैं, आँखें, सिर और मुख हर जगह हैं, कान हर जगह हैं। वह संसार में सब कुछ घेरे हुए है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তাঁর হাত-পা সব জায়গায়, চোখ, মাথা আর মুখ সব জায়গায়, কান সব জায়গায়। তিনি জগতের সব কিছু ঘিরে আছেন।",
      "everyday": null
     }
    },
@@ -27565,6 +27763,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27599,12 +27803,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह देखता, सुनता और अनुभव करता लगता है, फिर भी उसकी इंद्रियाँ नहीं हैं। वह सबको धारण करता है, फिर भी किसी से चिपकता नहीं। वह प्रकृति के गुणों से परे है, फिर भी उन्हें जानता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তিনি দেখছেন, শুনছেন, অনুভব করছেন মনে হয়, অথচ তাঁর ইন্দ্রিয় নেই। সব কিছু ধরে রাখেন, অথচ কিছুতে আটকান না। প্রকৃতির গুণের ঊর্ধ্বে, অথচ তাদের জানেন।",
      "everyday": null
     }
    },
@@ -27613,6 +27817,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27647,12 +27857,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह हर प्राणी के बाहर भी है और भीतर भी। वह चलता भी है और स्थिर भी है। वह इतना सूक्ष्म है कि पकड़ में नहीं आता। वह बहुत दूर भी है और बहुत पास भी।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তিনি প্রত্যেক প্রাণীর বাইরেও, ভেতরেও। চলেনও, স্থিরও। এত সূক্ষ্ম যে ধরা যায় না। খুব দূরে, আবার খুব কাছে।",
      "everyday": null
     }
    },
@@ -27661,6 +27871,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27695,12 +27911,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह एक है, फिर भी सब प्राणियों में बँटा हुआ लगता है। वह उन्हें जीवित रखता है, उन्हें निगल लेता है, और फिर से उत्पन्न करता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তিনি এক, তবু সব প্রাণীর মধ্যে ভাগ হয়ে আছেন মনে হয়। তিনি তাদের বাঁচিয়ে রাখেন, গ্রাস করেন, আবার সৃষ্টি করেন।",
      "everyday": null
     }
    },
@@ -27709,6 +27925,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27743,12 +27965,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह सब प्रकाशों का प्रकाश है, सब अंधकार से परे। वह ज्ञान है, ज्ञेय है, और ज्ञान का लक्ष्य है। वह हर हृदय में रहता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তিনি সব আলোর আলো, সব অন্ধকারের ওপারে। তিনি জ্ঞান, জ্ঞেয়, আর জ্ঞানের লক্ষ্য। তিনি সবার হৃদয়ে থাকেন।",
      "everyday": null
     }
    },
@@ -27757,6 +27979,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27791,12 +28019,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "संक्षेप में यही क्षेत्र, ज्ञान और ज्ञेय है। मेरा भक्त जो इसे समझता है, वह मुझसे एक हो जाता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সংক্ষেপে এই হল ক্ষেত্র, জ্ঞান আর জ্ঞেয়। আমার যে ভক্ত এটা বোঝে, সে আমার সঙ্গে এক হয়ে যায়।",
      "everyday": null
     }
    },
@@ -27805,6 +28033,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27839,12 +28073,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "प्रकृति और पुरुष दोनों अनादि हैं। सारे विकार और सारे गुण प्रकृति से आते हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "প্রকৃতি আর পুরুষ দুজনেই অনাদি। সব বিকার আর সব গুণ আসে প্রকৃতি থেকে।",
      "everyday": null
     }
    },
@@ -27853,6 +28087,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27887,12 +28127,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "प्रकृति शरीर और उसके कार्यों को बनाती है। पुरुष वह है जो सुख-दुख अनुभव करता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "প্রকৃতি শরীর আর তার কাজকর্ম গড়ে। পুরুষ সে, যে সুখ-দুঃখ অনুভব করে।",
      "everyday": null
     }
    },
@@ -27901,6 +28141,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27935,12 +28181,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "पुरुष प्रकृति में रहकर प्रकृति के गुणों का स्वाद लेता है। उनसे आसक्ति ही उसे अच्छी-बुरी योनियों में फिर जन्म दिलाती है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "পুরুষ প্রকৃতিতে থেকে প্রকৃতির গুণের স্বাদ নেয়। তাদের প্রতি আসক্তিই তাকে ভালো-মন্দ জন্মে আবার জন্মায়।",
      "everyday": null
     }
    },
@@ -27949,6 +28195,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -27983,12 +28235,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "इस शरीर में परम पुरुष रहता है। वह देखता है, अनुमति देता है, धारण करता है और अनुभव करता है। वह महेश्वर है, परमात्मा है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "এই শরীরে পরম পুরুষ থাকেন। তিনি দেখেন, অনুমতি দেন, ধরে রাখেন, অনুভব করেন। তিনি মহেশ্বর, পরমাত্মা।",
      "everyday": null
     }
    },
@@ -27997,6 +28249,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28031,12 +28289,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो पुरुष और प्रकृति को इस तरह सच में समझ लेता है, वह फिर जन्म नहीं लेता, उसका जीवन कैसा भी हो।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে পুরুষ আর প্রকৃতিকে এভাবে সত্যিই বোঝে, তার জীবন যেমনই হোক, তার আর জন্ম হয় না।",
      "everyday": null
     }
    },
@@ -28045,6 +28303,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28079,12 +28343,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "कुछ लोग ध्यान से भीतर आत्मा को पाते हैं। कुछ ज्ञान से। कुछ निःस्वार्थ कर्म से।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কেউ ধ্যানে ভেতরে আত্মাকে পায়। কেউ জ্ঞানে। কেউ নিঃস্বার্থ কাজে।",
      "everyday": null
     }
    },
@@ -28093,6 +28357,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28127,12 +28397,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "दूसरे ये मार्ग नहीं जानते, पर जैसा सिखाया गया वैसी उपासना करते हैं। जो सुना उसमें समर्पित होकर वे भी मृत्यु के पार हो जाते हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অন্যরা এসব পথ জানে না, কিন্তু যেমন শেখানো হয়েছে তেমন উপাসনা করে। যা শুনেছে তাতে নিবেদিত থেকে তারাও মৃত্যু পার হয়।",
      "everyday": null
     }
    },
@@ -28141,6 +28411,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28175,12 +28451,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "हर जीव, चर हो या अचर, क्षेत्र और क्षेत्रज्ञ के मिलन से उत्पन्न होता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সব জীব, চলমান বা স্থির, জন্মায় ক্ষেত্র আর ক্ষেত্রজ্ঞের মিলনে।",
      "everyday": null
     }
    },
@@ -28189,6 +28465,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28223,12 +28505,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो सब प्राणियों में एक ही परमेश्वर को रहते देखता है, नश्वरों में अविनाशी को, वही सच में देखता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে সব প্রাণীর মধ্যে একই পরমেশ্বরকে দেখে, নশ্বরের মধ্যে অবিনাশীকে, সে-ই সত্যি দেখে।",
      "everyday": null
     }
    },
@@ -28237,6 +28519,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28271,12 +28559,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "हर जगह एक ही ईश्वर को देखकर ऐसा व्यक्ति न अपने को हानि पहुँचाता है, न किसी और को, और इसलिए परम गति पाता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সব জায়গায় একই ঈশ্বরকে দেখে এমন মানুষ নিজের বা কারও ক্ষতি করে না, তাই পরম গতি পায়।",
      "everyday": null
     }
    },
@@ -28285,6 +28573,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28319,12 +28613,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो देखता है कि सारे कर्म प्रकृति करती है, और आत्मा कुछ नहीं करती, वही सच में देखता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে দেখে সব কাজ প্রকৃতি করে, আত্মা কিছুই করে না, সে-ই সত্যি দেখে।",
      "everyday": null
     }
    },
@@ -28333,6 +28627,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28367,12 +28667,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जब तुम देखते हो कि सारे प्राणी उस एक में टिके हैं और उसी से फैले हैं, तब तुम ब्रह्म को पा लेते हो।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যখন দেখো সব প্রাণী সেই একে আশ্রিত, তার থেকেই ছড়িয়েছে, তখন তুমি ব্রহ্মকে পাও।",
      "everyday": null
     }
    },
@@ -28381,6 +28681,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28415,12 +28721,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "परमात्मा अनादि और गुणरहित है। वह कभी नष्ट नहीं होता। शरीर में रहते हुए भी, अर्जुन, वह कुछ नहीं करता और उसे कुछ नहीं छूता।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "পরমাত্মা অনাদি, গুণহীন। কখনও নষ্ট হন না। শরীরে থেকেও, অর্জুন, তিনি কিছু করেন না, কিছু তাঁকে ছোঁয় না।",
      "everyday": null
     }
    },
@@ -28429,6 +28735,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28463,12 +28775,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "आकाश हर जगह है, फिर भी उसे कुछ नहीं छूता, क्योंकि वह इतना सूक्ष्म है। उसी तरह शरीर में स्थित आत्मा पर कभी दाग नहीं लगता।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "আকাশ সব জায়গায়, তবু কিছু তাকে ছোঁয় না, কারণ সে এত সূক্ষ্ম। তেমনি শরীরের আত্মায় কখনও দাগ লাগে না।",
      "everyday": null
     }
    },
@@ -28477,6 +28789,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28511,12 +28829,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जैसे एक सूर्य पूरे संसार को प्रकाशित करता है, अर्जुन, वैसे ही आत्मा पूरे शरीर को प्रकाशित करती है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যেমন এক সূর্য গোটা জগৎকে আলো দেয়, অর্জুন, তেমনি আত্মা গোটা শরীরকে আলো দেয়।",
      "everyday": null
     }
    },
@@ -28525,6 +28843,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28559,12 +28883,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो ज्ञान की आँख से देखते हैं कि शरीर अपने जानने वाले से कैसे अलग है, और प्राणी प्रकृति से कैसे मुक्त होते हैं, वे परम को पाते हैं।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যারা জ্ঞানের চোখে দেখে শরীর তার জ্ঞাতার থেকে কীভাবে আলাদা, আর প্রাণী কীভাবে প্রকৃতি থেকে মুক্ত হয়, তারা পরমকে পায়।",
      "everyday": null
     }
    },
@@ -28573,6 +28897,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28607,12 +28937,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "कृष्ण ने कहा: मैं तुम्हें फिर से सबसे ऊँचा ज्ञान बताता हूँ। इसे जानकर ऋषियों ने सिद्धि पाई।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কৃষ্ণ বললেন: তোমাকে আবার সবচেয়ে উঁচু জ্ঞানের কথা বলি। এটা জেনেই ঋষিরা সিদ্ধি পেয়েছিলেন।",
      "everyday": null
     }
    },
@@ -28621,6 +28951,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28655,12 +28991,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो इस ज्ञान को थामे रहते हैं, वे मेरे जैसे हो जाते हैं। सृष्टि के समय वे जन्म नहीं लेते, और प्रलय के समय विचलित नहीं होते।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যারা এই জ্ঞান ধরে রাখে, তারা আমার মতো হয়ে যায়। সৃষ্টির সময় তাদের জন্ম হয় না, প্রলয়ের সময় তারা টলে না।",
      "everyday": null
     }
    },
@@ -28669,6 +29005,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28703,12 +29045,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "महान प्रकृति मेरी योनि है। मैं उसमें बीज रखता हूँ, और उसी से सब प्राणी जन्म लेते हैं, अर्जुन।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "মহান প্রকৃতি আমার গর্ভ। আমি তাতে বীজ রাখি, তার থেকেই সব প্রাণী জন্মায়, অর্জুন।",
      "everyday": null
     }
    },
@@ -28717,6 +29059,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28751,12 +29099,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अर्जुन, किसी भी माँ से जो भी जन्म लेता है, प्रकृति ही उसकी सच्ची माँ है और मैं बीज देने वाला पिता हूँ।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অর্জুন, যে মায়ের গর্ভেই যে জন্মাক, প্রকৃতিই তার আসল মা, আর আমি বীজ দেওয়া বাবা।",
      "everyday": null
     }
    },
@@ -28765,6 +29113,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28799,12 +29153,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "प्रकृति के तीन गुण हैं: सत्त्व, रज और तम। ये तीनों अविनाशी आत्मा को शरीर से बाँधते हैं, अर्जुन।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "প্রকৃতির তিন গুণ: সত্ত্ব, রজ আর তম। এই তিনটে অবিনাশী আত্মাকে শরীরে বাঁধে, অর্জুন।",
      "everyday": null
     }
    },
@@ -28813,6 +29167,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28847,12 +29207,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "सत्त्व शुद्ध, उज्ज्वल और स्वस्थ है। पर वह भी सुख और ज्ञान के मोह से बाँधता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সত্ত্ব শুদ্ধ, উজ্জ্বল, সুস্থ। কিন্তু সেও বাঁধে, সুখ আর জ্ঞানের টানে।",
      "everyday": null
     }
    },
@@ -28861,6 +29221,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28895,12 +29261,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "रज कामना है। यह तृष्णा और आसक्ति से आता है। यह कर्म करते रहने की बेचैनी से बाँधता है, अर्जुन।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "রজ হল চাওয়া। আসে তৃষ্ণা আর আসক্তি থেকে। সে বাঁধে কাজ করে যাওয়ার অস্থিরতায়, অর্জুন।",
      "everyday": null
     }
    },
@@ -28909,6 +29275,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28943,12 +29315,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "तम अज्ञान से आता है और सबके मन पर पर्दा डालता है। यह लापरवाही, आलस्य और नींद से बाँधता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তম আসে অজ্ঞান থেকে, সবার মন ঢেকে দেয়। সে বাঁধে অসাবধানতা, আলস্য আর ঘুমে।",
      "everyday": null
     }
    },
@@ -28957,6 +29329,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -28991,12 +29369,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "सत्त्व सुख से बाँधता है। रज कर्म से बाँधता है। तम ज्ञान को ढककर लापरवाही से बाँधता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সত্ত্ব বাঁধে সুখে। রজ বাঁধে কাজে। তম জ্ঞান ঢেকে বাঁধে অসাবধানতায়।",
      "everyday": null
     }
    },
@@ -29005,6 +29383,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29039,12 +29423,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "तीनों बारी-बारी से बढ़ते रहते हैं। कभी सत्त्व बाकी दो पर भारी होता है, कभी रज, कभी तम।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "তিনটে পালা করে বাড়ে। কখনও সত্ত্ব বাকি দুটোকে ছাড়িয়ে যায়, কখনও রজ, কখনও তম।",
      "everyday": null
     }
    },
@@ -29053,6 +29437,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29087,12 +29477,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जब सारी इंद्रियों से साफ़ समझ का प्रकाश चमकता है, तब तुममें सत्त्व प्रबल है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যখন সব ইন্দ্রিয় দিয়ে পরিষ্কার বোধের আলো ফুটে ওঠে, তখন তোমার মধ্যে সত্ত্ব প্রবল।",
      "everyday": null
     }
    },
@@ -29101,6 +29491,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29135,12 +29531,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "लोभ, व्यस्तता, एक के बाद एक काम शुरू करना, बेचैनी और लालसा: ये दिखाते हैं कि रज प्रबल है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "লোভ, ব্যস্ততা, একটার পর একটা কাজ শুরু করা, অস্থিরতা আর আকাঙ্ক্ষা: এগুলো দেখায় রজ প্রবল।",
      "everyday": null
     }
    },
@@ -29149,6 +29545,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29183,12 +29585,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अंधकार, सुस्ती, लापरवाही और मोह: ये दिखाते हैं कि तम प्रबल है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অন্ধকার, জড়তা, অসাবধানতা আর মোহ: এগুলো দেখায় তম প্রবল।",
      "everyday": null
     }
    },
@@ -29197,6 +29599,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29231,12 +29639,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अगर कोई सत्त्व के प्रबल रहते मरता है, तो वह ज्ञानियों के शुद्ध लोकों में जाता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সত্ত্ব প্রবল থাকার সময় কেউ মারা গেলে, সে জ্ঞানীদের শুদ্ধ লোকে যায়।",
      "everyday": null
     }
    },
@@ -29245,6 +29653,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29279,12 +29693,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अगर रज के प्रबल रहते मरता है, तो व्यस्त, कर्म में लगे लोगों में जन्म लेता है। अगर तम प्रबल है, तो मूढ़ लोगों में जन्म लेता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "রজ প্রবল থাকার সময় মারা গেলে, ব্যস্ত, কাজে ছোটা মানুষের মধ্যে জন্মায়। তম প্রবল থাকলে, মূঢ়দের মধ্যে জন্মায়।",
      "everyday": null
     }
    },
@@ -29293,6 +29707,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29327,12 +29747,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अच्छे कर्म का फल शुद्ध होता है। रज का फल दुख है। तम का फल अज्ञान है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "ভালো কাজের ফল শুদ্ধ। রজের ফল দুঃখ। তমের ফল অজ্ঞান।",
      "everyday": null
     }
    },
@@ -29341,6 +29761,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29375,12 +29801,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "सत्त्व से ज्ञान होता है। रज से लोभ। तम से लापरवाही, मोह और अज्ञान।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সত্ত্ব থেকে জ্ঞান। রজ থেকে লোভ। তম থেকে অসাবধানতা, মোহ আর অজ্ঞান।",
      "everyday": null
     }
    },
@@ -29389,6 +29815,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29423,12 +29855,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "सत्त्व ऊपर उठाता है। रज बीच में रखता है। तम नीचे खींचता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সত্ত্ব উপরে তোলে। রজ মাঝখানে রাখে। তম নিচে টানে।",
      "everyday": null
     }
    },
@@ -29437,6 +29869,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29471,12 +29909,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जब तुम देखते हो कि केवल ये गुण ही सब कुछ कर रहे हैं, और जानते हो कि इनसे परे क्या है, तब तुम मेरे पास आते हो।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যখন দেখো শুধু এই গুণগুলোই সব করছে, আর জানো এদের ওপারে কী আছে, তখন তুমি আমার কাছে আসো।",
      "everyday": null
     }
    },
@@ -29485,6 +29923,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29519,12 +29963,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "शरीर को बनाने वाले इन तीन गुणों से ऊपर उठो, तो तुम जन्म, मृत्यु, बुढ़ापे और दुख से मुक्त हो जाओगे। तुम अमृत का स्वाद पाओगे।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "শরীর গড়া এই তিন গুণের ঊর্ধ্বে ওঠো, তাহলে জন্ম, মৃত্যু, জরা আর দুঃখ থেকে মুক্ত হবে। অমৃতের স্বাদ পাবে।",
      "everyday": null
     }
    },
@@ -29533,6 +29977,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29567,12 +30017,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "अर्जुन ने कहा: प्रभु, तीनों गुणों से ऊपर उठे व्यक्ति को कैसे पहचानें? वह कैसे जीता है? वह इनसे ऊपर कैसे उठता है?",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "অর্জুন বললেন: প্রভু, তিন গুণের ঊর্ধ্বে ওঠা মানুষকে চিনব কী করে? সে কীভাবে বাঁচে? কী করে এদের ঊর্ধ্বে ওঠে?",
      "everyday": null
     }
    },
@@ -29581,6 +30031,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29618,12 +30074,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "कृष्ण ने कहा: ऐसा व्यक्ति प्रकाश, व्यस्तता या मोह के आने पर उनसे द्वेष नहीं करता, और उनके जाने पर उनकी चाह नहीं करता।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কৃষ্ণ বললেন: এমন মানুষ আলো, ব্যস্ততা বা মোহ এলে তাদের ঘৃণা করে না, চলে গেলে তাদের জন্য আফসোস করে না।",
      "everyday": null
     }
    },
@@ -29632,6 +30088,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29669,12 +30131,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह ऐसे बैठता है जैसे बाहर से देख रहा हो, अडिग। वह जानता है, \"बस प्रकृति के गुण काम कर रहे हैं,\" और स्थिर रहता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সে বসে থাকে যেন বাইরে থেকে দেখছে, অটল। সে জানে, \"শুধু প্রকৃতির গুণ কাজ করছে,\" আর স্থির থাকে।",
      "everyday": null
     }
    },
@@ -29683,6 +30145,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29720,12 +30188,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह दुख-सुख में एक जैसा रहता है। वह अपने में स्थित रहता है। उसके लिए मिट्टी, पत्थर और सोना एक जैसे हैं। चीज़ें प्रिय हों या अप्रिय, उसकी निंदा हो या प्रशंसा, वह स्थिर रहता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সে সুখে-দুঃখে সমান। নিজের মধ্যে স্থিত। তার কাছে মাটি, পাথর আর সোনা সমান। ভালো লাগুক বা না লাগুক, নিন্দা হোক বা প্রশংসা, সে স্থির থাকে।",
      "everyday": null
     }
    },
@@ -29734,6 +30202,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29771,12 +30245,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "वह मान-अपमान में, मित्र-शत्रु के प्रति एक जैसा है। वह अपनी योजनाओं के पीछे नहीं भागता। ऐसा व्यक्ति तीनों गुणों से ऊपर उठ गया है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "সে মানে-অপমানে, বন্ধু-শত্রুর প্রতি সমান। নিজের ফন্দির পেছনে ছোটে না। এমন মানুষ তিন গুণের ঊর্ধ্বে উঠেছে।",
      "everyday": null
     }
    },
@@ -29785,6 +30259,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29819,12 +30299,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "जो बिना डगमगाए मुझसे प्रेम करता और मेरी सेवा करता है, वह इन गुणों से ऊपर उठकर ब्रह्म से एक हो जाता है।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "যে না টলে আমাকে ভালোবাসে আর আমার সেবা করে, সে এই গুণের ঊর্ধ্বে উঠে ব্রহ্মের সঙ্গে এক হয়।",
      "everyday": null
     }
    },
@@ -29833,6 +30313,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
@@ -29867,12 +30353,12 @@
     },
     "hi": {
      "faithful": null,
-     "plain": null,
+     "plain": "क्योंकि मैं ब्रह्म का, अमृत और अविनाशी का, सनातन धर्म का, और परम आनंद का आधार हूँ।",
      "everyday": null
     },
     "bn": {
      "faithful": null,
-     "plain": null,
+     "plain": "কারণ আমিই ব্রহ্মের, অমৃত আর অবিনাশীর, চিরন্তন ধর্মের, আর পরম আনন্দের আশ্রয়।",
      "everyday": null
     }
    },
@@ -29881,6 +30367,12 @@
      "faithful": "en-shashwat",
      "plain": "en-shashwat",
      "classic": "en-besant"
+    },
+    "hi": {
+     "plain": "hi-shashwat"
+    },
+    "bn": {
+     "plain": "bn-shashwat"
     }
    },
    "passage": {
