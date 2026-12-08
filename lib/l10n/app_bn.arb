@@ -87,5 +87,11 @@
   "showFullVerse": "পুরো শ্লোক দেখুন",
   "showLessVerse": "কম দেখান",
   "alwaysFullSanskrit": "সবসময় পুরো সংস্কৃত শ্লোক দেখান",
-  "alwaysFullSanskritHint": "না হলে আগে মানে, আর সংস্কৃতের একটা লাইন দেখানো হবে।"
+  "alwaysFullSanskritHint": "না হলে আগে মানে, আর সংস্কৃতের একটা লাইন দেখানো হবে।",
+  "updateAvailable": "শাশ্বতের নতুন সংস্করণ এসেছে।",
+  "updateNow": "আপডেট করুন",
+  "updateLater": "পরে",
+  "updateDownloading": "আপডেট ডাউনলোড হচ্ছে। পড়তে থাকুন।",
+  "updateReady": "আপডেট ডাউনলোড হয়ে গেছে। চালু করতে অ্যাপটা আবার খুলুন।",
+  "updateRestart": "আবার খুলুন"
 }

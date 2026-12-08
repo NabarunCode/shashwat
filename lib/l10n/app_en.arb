@@ -234,5 +234,11 @@
   "showFullVerse": "Show full verse",
   "showLessVerse": "Show less",
   "alwaysFullSanskrit": "Always show the full Sanskrit",
-  "alwaysFullSanskritHint": "Otherwise the meaning comes first and the Sanskrit shows one line."
+  "alwaysFullSanskritHint": "Otherwise the meaning comes first and the Sanskrit shows one line.",
+  "updateAvailable": "A new version of Shashwat is ready.",
+  "updateNow": "Update",
+  "updateLater": "Later",
+  "updateDownloading": "Downloading the update. Keep reading.",
+  "updateReady": "Update downloaded. Restart to use it.",
+  "updateRestart": "Restart"
 }

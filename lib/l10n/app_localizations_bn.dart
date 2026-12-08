@@ -325,4 +325,23 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get alwaysFullSanskritHint =>
       'না হলে আগে মানে, আর সংস্কৃতের একটা লাইন দেখানো হবে।';
+
+  @override
+  String get updateAvailable => 'শাশ্বতের নতুন সংস্করণ এসেছে।';
+
+  @override
+  String get updateNow => 'আপডেট করুন';
+
+  @override
+  String get updateLater => 'পরে';
+
+  @override
+  String get updateDownloading => 'আপডেট ডাউনলোড হচ্ছে। পড়তে থাকুন।';
+
+  @override
+  String get updateReady =>
+      'আপডেট ডাউনলোড হয়ে গেছে। চালু করতে অ্যাপটা আবার খুলুন।';
+
+  @override
+  String get updateRestart => 'আবার খুলুন';
 }

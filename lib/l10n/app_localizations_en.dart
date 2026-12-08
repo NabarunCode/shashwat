@@ -328,4 +328,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get alwaysFullSanskritHint =>
       'Otherwise the meaning comes first and the Sanskrit shows one line.';
+
+  @override
+  String get updateAvailable => 'A new version of Shashwat is ready.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateDownloading => 'Downloading the update. Keep reading.';
+
+  @override
+  String get updateReady => 'Update downloaded. Restart to use it.';
+
+  @override
+  String get updateRestart => 'Restart';
 }
