@@ -29,6 +29,7 @@ on:
       - 'test_driver/**'
       - 'pubspec.*'
       - 'tools/emulator_test.sh'
+      - 'tools/log_screens.py'
       - '.github/workflows/emulator-test.yml'
 
 concurrency:
@@ -95,6 +96,12 @@ jobs:
           disable-animations: true
           disk-size: 4096M
           script: tools/emulator_test.sh ${{ matrix.name }} ${{ matrix.font }}
+
+      - name: Print screenshots into the log (for review from Claude sessions)
+        if: always()
+        run: |
+          pip install --quiet pillow
+          python3 tools/log_screens.py build/emulator/${{ matrix.name }}
 
       - uses: actions/upload-artifact@v5
         if: always()
