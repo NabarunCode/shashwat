@@ -14,12 +14,13 @@ import '../widgets/picture_card.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/weekly_rhythm.dart';
-import 'coming_soon.dart';
+import 'feelings_screen.dart';
 import 'read_screen.dart';
 import 'settings_screen.dart';
 import 'verse_screen.dart';
 
-/// Full mode: bottom bar with Today, Read, Listen, Cards, Feelings.
+/// Full mode: bottom bar with Today, Read and Feelings. Listen and Cards
+/// join the bar on the build where they work (D23).
 class FullHome extends StatefulWidget {
   const FullHome({super.key});
 
@@ -34,11 +35,12 @@ class _FullHomeState extends State<FullHome> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final pages = [
-      TodayTab(onBrowse: () => setState(() => _tab = 1)),
+      TodayTab(
+        onBrowse: () => setState(() => _tab = 1),
+        onFeelings: () => setState(() => _tab = 2),
+      ),
       const ReadTab(),
-      ComingSoon(title: l10n.navListen, icon: Icons.headphones_outlined),
-      ComingSoon(title: l10n.navCards, icon: Icons.style_outlined),
-      ComingSoon(title: l10n.navFeelings, icon: Icons.favorite_border),
+      const FeelingsScreen(),
     ];
     return Scaffold(
       body: SafeArea(
@@ -61,14 +63,6 @@ class _FullHomeState extends State<FullHome> {
               label: l10n.navRead,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.headphones_outlined),
-              label: l10n.navListen,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.style_outlined),
-              label: l10n.navCards,
-            ),
-            NavigationDestination(
               icon: const Icon(Icons.favorite_border),
               label: l10n.navFeelings,
             ),
@@ -81,10 +75,13 @@ class _FullHomeState extends State<FullHome> {
 
 /// The Today screen from design/Main.dc.html.
 class TodayTab extends StatelessWidget {
-  const TodayTab({super.key, this.onBrowse});
+  const TodayTab({super.key, this.onBrowse, this.onFeelings});
 
   /// Opens the Read tab (all chapters and verses).
   final VoidCallback? onBrowse;
+
+  /// Opens the Feelings tab ("Hard day? Find a verse").
+  final VoidCallback? onFeelings;
 
   @override
   Widget build(BuildContext context) {
@@ -105,6 +102,22 @@ class TodayTab extends StatelessWidget {
           c.number,
     };
     final current = verse.chapter;
+    // Share of each chapter read, so the wheel moves from the first day.
+    final progress = <int, double>{
+      for (final c in library.chapters)
+        if (c.verseCount > 0)
+          c.number:
+              library
+                  .inChapter(c.number)
+                  .where((v) => read.contains(v.id))
+                  .length /
+              c.verseCount,
+    };
+    final currentInfo = library.chapter(current);
+    final currentRead = library
+        .inChapter(current)
+        .where((v) => read.contains(v.id))
+        .length;
     final lastId = state.lastVerseId;
     final lastOpen = lastId == null ? null : library.byId(lastId);
     // Only when it differs from today's verse, which is shown anyway.
@@ -165,7 +178,7 @@ class TodayTab extends StatelessWidget {
             icon: const Icon(Icons.text_fields, size: 18),
             label: Text(l10n.switchToSimple),
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 40),
+              minimumSize: const Size(0, 48),
               padding: const EdgeInsets.symmetric(horizontal: 14),
               backgroundColor: Palette.surface,
               foregroundColor: Palette.saffron,
@@ -205,6 +218,7 @@ class TodayTab extends StatelessWidget {
                           ChapterWheel(
                             finished: finished,
                             current: current,
+                            progress: progress,
                             semanticLabel: l10n.chapterWheelLabel(
                               finished.length,
                             ),
@@ -226,10 +240,20 @@ class TodayTab extends StatelessWidget {
                                 TextSpan(
                                   text: l10n.nowChapter(chapterName),
                                   style: TextStyle(
-                                    fontSize: 13,
+                                    fontSize: 14,
                                     color: Palette.muted,
                                   ),
                                 ),
+                                if (currentInfo != null &&
+                                    currentInfo.verseCount > 0)
+                                  TextSpan(
+                                    text:
+                                        '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(currentInfo.verseCount))}',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Palette.teal,
+                                    ),
+                                  ),
                               ],
                             ),
                             textAlign: TextAlign.center,
@@ -282,30 +306,24 @@ class TodayTab extends StatelessWidget {
             ],
           ),
         ),
-        if (state.showCards) ...[
+        // Picture cards join on the build where real cards exist (D23).
+        if (onFeelings != null) ...[
           const SizedBox(height: 10),
           Card(
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
-              ),
-              leading: const _CardStack(),
+              key: const ValueKey('hard-day'),
+              minTileHeight: 56,
+              leading: Icon(Icons.favorite_border, color: Palette.teal),
               title: Text(
-                l10n.cardsCount(context.digits(0), context.digits(700)),
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                l10n.hardDay,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Palette.teal,
                 ),
               ),
-              subtitle: Text(
-                l10n.cardsRecallSoon,
-                style: TextStyle(fontSize: 13, color: Palette.muted),
-              ),
-              trailing: Icon(Icons.chevron_right, color: Palette.muted),
-              onTap: () =>
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+              trailing: Icon(Icons.chevron_right, color: Palette.teal),
+              onTap: onFeelings,
             ),
           ),
         ],
@@ -354,33 +372,6 @@ class _ContinueCard extends StatelessWidget {
   }
 }
 
-class _CardStack extends StatelessWidget {
-  const _CardStack();
-
-  @override
-  Widget build(BuildContext context) {
-    Widget card(Color c) => Container(
-      width: 30,
-      height: 40,
-      decoration: BoxDecoration(
-        color: c,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Palette.surface, width: 2),
-      ),
-    );
-    return SizedBox(
-      width: 50,
-      child: Stack(
-        children: [
-          card(Palette.teal),
-          Positioned(left: 10, child: card(Palette.saffron)),
-          Positioned(left: 20, child: card(Palette.rose)),
-        ],
-      ),
-    );
-  }
-}
-
 /// Today's verse card: picture, Sanskrit, translation mode switch, Listen,
 /// Read the verse, and Continue the reading.
 class TodayVerseCard extends StatelessWidget {
@@ -394,7 +385,13 @@ class TodayVerseCard extends StatelessWidget {
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
     final mode = state.translationMode;
-    final group = AppScope.library(context).groupOf(verse);
+    final library = AppScope.library(context);
+    final group = library.groupOf(verse);
+    final readToday = group.every((v) => state.readVerses.contains(v.id));
+    final tomorrow = library.today(
+      state.now.add(const Duration(days: 1)),
+      state.firstLaunch,
+    );
     final shown = textForGroup(group, mode, lang);
     final id = context.verseLabel(group);
     String? joined(String? Function(Verse) f) {
@@ -476,54 +473,45 @@ class TodayVerseCard extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 8),
-                // Listen and Read the verse stacked at full width: same
-                // height and text size, nothing squeezed.
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(46),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          textStyle: TextStyle(
-                            fontFamily: bodyFontOf(context),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        onPressed: () => showAudioSoon(context),
-                        icon: const Icon(Icons.play_arrow),
-                        label: Text(l10n.listenSoon),
-                      ),
+                // Read the verse is the main button. Listen stays quiet
+                // until audio works (D23).
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    const SizedBox(height: 8),
-                    SizedBox(
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(46),
-                          foregroundColor: Palette.teal,
-                          side: BorderSide(color: Palette.teal),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          textStyle: TextStyle(
-                            fontFamily: bodyFontOf(context),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        onPressed: () => openVerse(context, group.first),
-                        child: Text(
-                          l10n.readTheVerse,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                    textStyle: TextStyle(
+                      fontFamily: bodyFontOf(context),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
-                  ],
+                  ),
+                  onPressed: () => openVerse(context, group.first),
+                  child: Text(l10n.readTheVerse, textAlign: TextAlign.center),
                 ),
+                const SizedBox(height: 8),
+                QuietListenButton(onPressed: () => showAudioSoon(context)),
+                if (readToday) ...[
+                  const SizedBox(height: 10),
+                  Row(
+                    key: const ValueKey('read-today'),
+                    children: [
+                      Icon(Icons.check_circle, size: 20, color: Palette.teal),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          '${l10n.readToday} · ${l10n.tomorrowVerse(context.verseLabel(library.groupOf(tomorrow)))}',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: Palette.teal,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 if (verse.hasPassage) ...[
                   const SizedBox(height: 6),
                   Align(
@@ -531,10 +519,11 @@ class TodayVerseCard extends StatelessWidget {
                     child: TextButton.icon(
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,
-                        foregroundColor: Palette.saffron,
+                        minimumSize: const Size(0, 48),
+                        foregroundColor: Palette.teal,
                         textStyle: TextStyle(
                           fontFamily: bodyFontOf(context),
-                          fontSize: 14,
+                          fontSize: 15,
                         ),
                       ),
                       iconAlignment: IconAlignment.end,

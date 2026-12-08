@@ -117,11 +117,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rhythmNeed(int left) {
+  String rhythmNeed(int left, String count) {
     String _temp0 = intl.Intl.pluralLogic(
       left,
       locale: localeName,
-      other: 'days. $left more keep the week.',
+      other: 'days. $count more keep the week.',
       one: 'days. One more keeps the week.',
       zero: 'days. This week is kept.',
     );
@@ -138,10 +138,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioSoon =>
-      'Audio arrives with chapter downloads in a later build.';
+      'Audio is coming soon. It will download one chapter at a time.';
 
   @override
-  String get comingSoon => 'On its way in a later build.';
+  String get comingSoon => 'This is coming soon.';
 
   @override
   String get noTranslationYet =>
@@ -309,7 +309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pathWisdomHint =>
-      'Only the verses that teach, in order. A shorter read.';
+      'The core of the Gita, without the scene-setting. A shorter read.';
 
   @override
   String chapterVersesOf(String shown, String total) {
@@ -372,4 +372,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swipeHint => 'Swipe left or right for the next or previous verse.';
+
+  @override
+  String get feelingsIntro =>
+      'Having a hard day? Pick what fits. Each opens three verses.';
+
+  @override
+  String get feelAnxious => 'Anxious or worried';
+
+  @override
+  String get feelGrieving => 'Grieving a loss';
+
+  @override
+  String get feelAngry => 'Angry';
+
+  @override
+  String get feelOverwhelmed => 'Overwhelmed';
+
+  @override
+  String get feelLost => 'Lost or unsure';
+
+  @override
+  String get feelTired => 'Tired and low';
+
+  @override
+  String get helplineTitle => 'Need to talk to someone now?';
+
+  @override
+  String get helplineBody =>
+      'Tele-MANAS, India\'s free mental health helpline, is open 24 hours: 14416 or 1800-891-4416.';
+
+  @override
+  String get hardDay => 'Hard day? Find a verse';
+
+  @override
+  String get aboutTexts => 'About the texts';
+
+  @override
+  String get aboutSanskritTitle => 'Sanskrit';
+
+  @override
+  String get aboutSanskritBody =>
+      'The Sanskrit text is from the Gita Supersite, IIT Kanpur, checked against a second edition. It is ancient and free for everyone. The Bengali script and roman letters are made from it by this app.';
+
+  @override
+  String get aboutOursTitle => 'Faithful and Plain';
+
+  @override
+  String get aboutOursBody =>
+      'Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar.';
+
+  @override
+  String get aboutClassicTitle => '1922 translation';
+
+  @override
+  String get aboutClassicBody =>
+      'Annie Besant\'s English translation, Madras, 1922. It is in the public domain.';
+
+  @override
+  String get aboutPicturesTitle => 'Pictures';
+
+  @override
+  String get aboutPicturesBody =>
+      'Simple drawings made for this app. Picture cards for each verse come later.';
+
+  @override
+  String get readToday => 'Read today';
+
+  @override
+  String tomorrowVerse(String id) {
+    return 'Tomorrow: $id';
+  }
+
+  @override
+  String versesReadOf(String done, String total) {
+    return '$done of $total verses read';
+  }
+
+  @override
+  String weekDayKept(String day) {
+    return '$day: read';
+  }
+
+  @override
+  String weekDayOpen(String day) {
+    return '$day: not yet';
+  }
 }

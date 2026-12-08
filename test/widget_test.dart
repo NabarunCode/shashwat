@@ -51,9 +51,13 @@ void main() {
     await pump(tester, {'mode': 'full'});
     expect(find.text('Translation mode'), findsOneWidget);
     expect(find.text('Read the verse'), findsOneWidget);
-    for (final tab in ['Today', 'Read', 'Listen', 'Cards', 'Feelings']) {
+    for (final tab in ['Today', 'Read', 'Feelings']) {
       expect(find.text(tab), findsOneWidget);
     }
+    // Listen and Cards join the bar when they work (D23).
+    expect(find.text('Cards'), findsNothing);
+    expect(find.text('Word'), findsNothing);
+    expect(find.text('Everyday'), findsNothing);
     // Rhythm and cards stay hidden on day one.
     expect(find.text('This week'), findsNothing);
   });
@@ -96,9 +100,9 @@ void main() {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
     final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
     expect(find.text(verse.translations['en']!['faithful']!), findsOneWidget);
-    await tester.tap(find.text('Everyday'));
+    await tester.tap(find.text('Plain'));
     await tester.pumpAndSettle();
-    expect(find.text(verse.translations['en']!['everyday']!), findsOneWidget);
+    expect(find.text(verse.translations['en']!['plain']!), findsOneWidget);
   });
 
   testWidgets('Read the verse opens the verse screen and marks progress', (
@@ -110,9 +114,14 @@ void main() {
     await tester.tap(find.text('Read the verse'));
     await tester.pumpAndSettle();
     expect(find.byType(VerseScreen), findsOneWidget);
+    // Opening alone is not reading: it counts after 8 seconds (D23).
+    expect(state.readVerses, isEmpty);
+    await tester.pump(const Duration(seconds: 9));
     expect(state.readVerses, hasLength(1));
     await tester.tap(find.byTooltip('Next'));
     await tester.pumpAndSettle();
+    expect(state.readVerses, hasLength(1));
+    await tester.pump(const Duration(seconds: 9));
     expect(state.readVerses, hasLength(2));
   });
 

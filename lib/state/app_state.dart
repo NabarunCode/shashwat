@@ -65,9 +65,20 @@ class AppState extends ChangeNotifier {
       _enum(ThemeChoice.values, _prefs.getString(_kTheme)) ?? ThemeChoice.phone;
   set themeChoice(ThemeChoice c) => _set(_kTheme, c.name);
 
-  TranslationMode get translationMode =>
-      _enum(TranslationMode.values, _prefs.getString(_kTranslationMode)) ??
-      TranslationMode.plain;
+  /// Word and Everyday are hidden until their text exists (D23), so a saved
+  /// choice of either falls back to Plain.
+  TranslationMode get translationMode {
+    final m = _enum(
+      TranslationMode.values,
+      _prefs.getString(_kTranslationMode),
+    );
+    return m == null ||
+            m == TranslationMode.word ||
+            m == TranslationMode.everyday
+        ? TranslationMode.plain
+        : m;
+  }
+
   set translationMode(TranslationMode m) => _set(_kTranslationMode, m.name);
 
   /// Text size for reading, shared by Simple and Full view. The button

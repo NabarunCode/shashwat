@@ -68,7 +68,7 @@ class WeeklyRhythm extends StatelessWidget {
                 ),
               ),
               const TextSpan(text: ' '),
-              TextSpan(text: l10n.rhythmNeed(left)),
+              TextSpan(text: l10n.rhythmNeed(left, context.digits(left))),
             ],
           ),
           style: const TextStyle(fontSize: 15, height: 1.3),

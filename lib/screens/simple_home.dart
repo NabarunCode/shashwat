@@ -231,30 +231,6 @@ class SimpleHome extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      textStyle: TextStyle(
-                        fontFamily: bodyFontOf(context),
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    onPressed: () {
-                      for (final v in group) {
-                        state.markRead(v.id);
-                      }
-                      showAudioSoon(context);
-                    },
-                    icon: const Icon(Icons.play_arrow, size: 30),
-                    label: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(l10n.listenSoon, maxLines: 1),
-                    ),
-                  ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -269,17 +245,24 @@ class SimpleHome extends StatelessWidget {
                       Expanded(
                         child: _BigButton(
                           label: l10n.nextVerse,
-                          border: Palette.teal,
+                          border: Palette.saffron,
+                          primary: true,
                           onTap: next == null ? null : goNext,
                         ),
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  // Quiet until audio works; it does not count as reading.
+                  QuietListenButton(
+                    big: true,
+                    onPressed: () => showAudioSoon(context),
+                  ),
                   // Full view is one tap away, never hidden in Settings.
                   TextButton.icon(
                     style: TextButton.styleFrom(
                       foregroundColor: Palette.muted,
-                      minimumSize: const Size.fromHeight(40),
+                      minimumSize: const Size.fromHeight(48),
                       textStyle: TextStyle(
                         fontFamily: bodyFontOf(context),
                         fontSize: 16,
@@ -347,7 +330,7 @@ class _VerseHeading extends StatelessWidget {
                     style: TextButton.styleFrom(
                       foregroundColor: Palette.teal,
                       padding: const EdgeInsets.symmetric(horizontal: 6),
-                      minimumSize: const Size(0, 36),
+                      minimumSize: const Size(0, 48),
                       textStyle: TextStyle(
                         fontFamily: bodyFontOf(context),
                         fontSize: 15,
@@ -404,17 +387,21 @@ class _BigButton extends StatelessWidget {
     required this.label,
     required this.border,
     required this.onTap,
+    this.primary = false,
   });
   final String label;
   final Color border;
   final VoidCallback? onTap;
 
+  /// Filled saffron: the one main action on the screen (Next).
+  final bool primary;
+
   @override
   Widget build(BuildContext context) => OutlinedButton(
     style: OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(52),
-      backgroundColor: Palette.surface,
-      foregroundColor: Palette.text,
+      minimumSize: const Size.fromHeight(56),
+      backgroundColor: primary ? Palette.saffron : Palette.surface,
+      foregroundColor: primary ? Palette.ground : Palette.text,
       side: BorderSide(color: border, width: 2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       textStyle: TextStyle(

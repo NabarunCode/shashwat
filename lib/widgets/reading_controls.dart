@@ -15,7 +15,7 @@ ShapeBorder headerButtonShape({required bool big}) => big
       )
     : CircleBorder(side: BorderSide(color: Palette.line));
 
-double headerButtonSide({required bool big}) => big ? 56 : 44;
+double headerButtonSide({required bool big}) => big ? 56 : 48;
 
 /// One header button: [child] centred in the shared shape.
 class HeaderButton extends StatelessWidget {

@@ -73,9 +73,9 @@ class FeelingsScreen extends StatelessWidget {
         for (final f in feelings)
           Builder(
             builder: (context) {
-              final verses = [
-                for (final id in f.verseIds) library.byId(id),
-              ].whereType<Verse>().toList();
+              final verses = [for (final id in f.verseIds) library.byId(id)]
+                  .whereType<Verse>()
+                  .toList();
               final label = feelingLabel(context, f.key);
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
