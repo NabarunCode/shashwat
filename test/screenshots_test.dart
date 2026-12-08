@@ -53,14 +53,18 @@ void main() {
     File('assets/data/verses.sample.json').readAsStringSync(),
     isSample: true,
   );
+  // The full dataset, as the phone build has it.
+  final real = VerseLibrary.parse(File('data/gita.json').readAsStringSync());
 
   Future<void> shot(
     WidgetTester tester,
     String name,
     Map<String, Object> prefs, {
     Future<void> Function()? then,
+    VerseLibrary? data,
+    Size size = const Size(390, 844),
   }) async {
-    tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+    tester.view.physicalSize = size * 2;
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(prefs);
@@ -69,7 +73,9 @@ void main() {
       await SharedPreferences.getInstance(),
       clock: () => DateTime(2026, 12, 13, 9),
     );
-    await tester.pumpWidget(ShashwatApp(state: state, library: library));
+    await tester.pumpWidget(
+      ShashwatApp(state: state, library: data ?? library),
+    );
     await tester.pumpAndSettle();
     if (then != null) await then();
     await tester.pumpAndSettle();
@@ -161,5 +167,76 @@ void main() {
   testWidgets(
     'simple-en',
     (t) => shot(t, '5-simple-english', {...base, 'mode': 'simple'}),
+  );
+
+  // Real data on a Samsung-sized screen (1080 x 2197 px is about 411 x 837).
+  // First launch on 13 Dec makes today's verse 1.1.
+  const phone = Size(411, 837);
+  const realBase = {'first_launch': '2026-12-13', 'theme': 'dark'};
+  testWidgets(
+    'phone-simple-en',
+    (t) => shot(
+      t,
+      'phone-1-simple-en-1.1',
+      {...realBase, 'mode': 'simple'},
+      data: real,
+      size: phone,
+    ),
+  );
+  testWidgets(
+    'phone-simple-bn-group',
+    (t) => shot(
+      t,
+      'phone-2-simple-bn-1.26',
+      {...realBase, 'mode': 'simple', 'language': 'bn'},
+      data: real,
+      size: phone,
+      then: () async {
+        for (var i = 0; i < 30; i++) {
+          if (find.textContaining('১.২৬').evaluate().isNotEmpty) break;
+          await t.tap(find.text('পরের শ্লোক'));
+          await t.pumpAndSettle();
+        }
+        expect(find.textContaining('১.২৬'), findsOneWidget);
+      },
+    ),
+  );
+  testWidgets(
+    'phone-full-en',
+    (t) => shot(
+      t,
+      'phone-3-full-en',
+      {...realBase, 'mode': 'full'},
+      data: real,
+      size: phone,
+    ),
+  );
+  // Largest Simple text size, where long half-verses split at the pada.
+  testWidgets(
+    'phone-simple-en-big',
+    (t) => shot(
+      t,
+      'phone-4-simple-en-1.1-big',
+      {...realBase, 'mode': 'simple', 'simple_text_step': 2},
+      data: real,
+      size: phone,
+    ),
+  );
+  testWidgets(
+    'phone-simple-bn-big',
+    (t) => shot(
+      t,
+      'phone-5-simple-bn-1.26-big',
+      {...realBase, 'mode': 'simple', 'language': 'bn', 'simple_text_step': 2},
+      data: real,
+      size: phone,
+      then: () async {
+        for (var i = 0; i < 30; i++) {
+          if (find.textContaining('১.২৬').evaluate().isNotEmpty) break;
+          await t.tap(find.text('পরের শ্লোক'));
+          await t.pumpAndSettle();
+        }
+      },
+    ),
   );
 }

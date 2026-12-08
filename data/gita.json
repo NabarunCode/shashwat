@@ -311,7 +311,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": {
+    "motif": "chariot"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -358,7 +364,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -405,7 +415,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -452,7 +466,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -499,7 +517,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -546,7 +568,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -593,7 +619,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -640,7 +670,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -687,7 +721,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -731,7 +769,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -775,7 +817,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.1",
+    "end": "1.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -819,7 +865,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -863,7 +915,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -907,7 +965,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -954,7 +1018,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1001,7 +1071,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1048,7 +1124,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1095,7 +1177,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1139,7 +1227,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.12",
+    "end": "1.19"
+   },
+   "picture": {
+    "motif": "conch"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1186,7 +1280,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -1234,7 +1332,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": {
+    "motif": "chariot"
+   },
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -1282,7 +1386,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1329,7 +1437,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1376,7 +1488,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": {
+    "motif": "chariot"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1423,7 +1541,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1470,7 +1592,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": {
+    "motif": "bow"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1517,7 +1645,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1564,7 +1696,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1611,7 +1747,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1658,7 +1798,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.20",
+    "end": "1.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1702,7 +1846,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1746,7 +1894,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1793,7 +1945,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1840,7 +1996,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1884,7 +2044,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1928,7 +2092,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -1972,7 +2140,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2019,7 +2191,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2066,7 +2242,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.31",
+    "end": "1.39"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2110,7 +2290,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2154,7 +2338,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2198,7 +2386,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2242,7 +2434,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2286,7 +2482,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2330,7 +2530,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2374,7 +2578,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2418,7 +2626,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "1.40",
+    "end": "1.47"
+   },
+   "picture": {
+    "motif": "bow"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2462,7 +2676,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2506,7 +2724,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2550,7 +2772,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2594,7 +2820,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2638,7 +2868,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2682,7 +2916,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2726,7 +2964,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2770,7 +3012,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2814,7 +3060,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2858,7 +3108,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.1",
+    "end": "2.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2902,7 +3156,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2946,7 +3204,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -2990,7 +3252,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3034,7 +3300,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3078,7 +3348,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3122,7 +3396,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3166,7 +3444,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3210,7 +3492,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3254,7 +3540,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3298,7 +3588,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3342,7 +3636,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.11",
+    "end": "2.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3386,7 +3684,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": {
+    "motif": "clothes"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3430,7 +3734,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3474,7 +3782,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3518,7 +3830,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3562,7 +3878,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3606,7 +3926,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3650,7 +3974,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3694,7 +4022,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3738,7 +4070,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.22",
+    "end": "2.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3782,7 +4118,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -3827,7 +4167,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3871,7 +4215,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -3916,7 +4264,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -3960,7 +4312,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4004,7 +4360,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4048,7 +4408,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4092,7 +4456,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.31",
+    "end": "2.38"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4136,7 +4504,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4180,7 +4552,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4224,7 +4600,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4271,7 +4651,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4318,7 +4702,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4365,7 +4753,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4409,7 +4801,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4453,7 +4849,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4497,7 +4897,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4541,7 +4945,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4585,7 +4993,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4629,7 +5041,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4673,7 +5089,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4717,7 +5137,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4761,7 +5185,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.39",
+    "end": "2.53"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4805,7 +5233,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4849,7 +5281,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4893,7 +5329,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4937,7 +5377,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -4981,7 +5425,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": {
+    "motif": "tortoise"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5025,7 +5475,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5069,7 +5523,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5113,7 +5571,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5160,7 +5622,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5207,7 +5673,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.54",
+    "end": "2.63"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5251,7 +5721,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5295,7 +5769,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5339,7 +5817,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5383,7 +5865,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": {
+    "motif": "boat"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5427,7 +5915,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5471,7 +5963,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5515,7 +6011,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": {
+    "motif": "ocean"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5559,7 +6061,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5603,7 +6109,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "2.64",
+    "end": "2.72"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5647,7 +6157,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5691,7 +6205,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5735,7 +6253,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5779,7 +6301,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5823,7 +6349,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5867,7 +6397,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5911,7 +6445,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5955,7 +6493,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.1",
+    "end": "3.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -5999,7 +6541,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6046,7 +6592,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6093,7 +6643,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6140,7 +6694,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6184,7 +6742,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6228,7 +6790,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6272,7 +6838,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6316,7 +6886,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.9",
+    "end": "3.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6363,7 +6937,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6410,7 +6988,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6454,7 +7036,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6498,7 +7084,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6542,7 +7132,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6589,7 +7183,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6636,7 +7234,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6683,7 +7285,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6727,7 +7333,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6771,7 +7381,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.17",
+    "end": "3.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6815,7 +7429,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6859,7 +7477,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6903,7 +7525,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6947,7 +7573,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -6991,7 +7621,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7035,7 +7669,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7079,7 +7717,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7123,7 +7765,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7167,7 +7813,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.27",
+    "end": "3.35"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7211,7 +7861,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7255,7 +7909,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7299,7 +7957,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": {
+    "motif": "mirror"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7343,7 +8007,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7387,7 +8055,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7431,7 +8103,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7475,7 +8151,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7519,7 +8199,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "3.36",
+    "end": "3.43"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7563,7 +8247,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7607,7 +8295,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7651,7 +8343,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7695,7 +8391,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7739,7 +8439,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7783,7 +8487,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7827,7 +8535,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7871,7 +8583,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7915,7 +8631,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -7959,7 +8679,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.1",
+    "end": "4.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8003,7 +8727,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8047,7 +8775,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8091,7 +8823,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8135,7 +8871,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8179,7 +8919,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8223,7 +8967,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8267,7 +9015,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8311,7 +9063,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.11",
+    "end": "4.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8355,7 +9111,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.19",
+    "end": "4.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8399,7 +9159,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.19",
+    "end": "4.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8443,7 +9207,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.19",
+    "end": "4.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8487,7 +9255,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.19",
+    "end": "4.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8531,7 +9303,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.19",
+    "end": "4.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8575,7 +9351,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.19",
+    "end": "4.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8622,7 +9402,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8669,7 +9453,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8716,7 +9504,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8763,7 +9555,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8810,7 +9606,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -8858,7 +9658,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8902,7 +9706,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8946,7 +9754,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -8990,7 +9802,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.25",
+    "end": "4.33"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9034,7 +9850,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9078,7 +9898,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9122,7 +9946,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9166,7 +9994,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": {
+    "motif": "fire"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9210,7 +10044,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9254,7 +10092,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9298,7 +10140,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9342,7 +10188,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9386,7 +10236,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "4.34",
+    "end": "4.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9430,7 +10284,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.1",
+    "end": "5.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9474,7 +10332,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.1",
+    "end": "5.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9518,7 +10380,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.1",
+    "end": "5.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9562,7 +10428,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.1",
+    "end": "5.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9606,7 +10476,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.1",
+    "end": "5.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9650,7 +10524,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.1",
+    "end": "5.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9694,7 +10572,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.7",
+    "end": "5.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9741,7 +10623,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.7",
+    "end": "5.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9788,7 +10674,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.7",
+    "end": "5.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9832,7 +10722,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.7",
+    "end": "5.12"
+   },
+   "picture": {
+    "motif": "lotus"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9876,7 +10772,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.7",
+    "end": "5.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9920,7 +10820,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.7",
+    "end": "5.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -9964,7 +10868,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10008,7 +10916,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10052,7 +10964,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10096,7 +11012,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10140,7 +11060,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10184,7 +11108,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10228,7 +11156,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10272,7 +11204,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10316,7 +11252,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.13",
+    "end": "5.21"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10360,7 +11300,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10404,7 +11348,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10448,7 +11396,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10492,7 +11444,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10536,7 +11492,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10583,7 +11543,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10630,7 +11594,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10674,7 +11642,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "5.22",
+    "end": "5.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10718,7 +11690,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10762,7 +11738,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10806,7 +11786,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10850,7 +11834,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10894,7 +11882,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10938,7 +11930,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -10982,7 +11978,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11026,7 +12026,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11070,7 +12074,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.1",
+    "end": "6.9"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11114,7 +12122,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11161,7 +12173,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11208,7 +12224,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11255,7 +12275,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11302,7 +12326,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11346,7 +12374,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11390,7 +12422,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11434,7 +12470,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.10",
+    "end": "6.17"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11478,7 +12518,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11522,7 +12566,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": {
+    "motif": "lamp"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11569,7 +12619,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11616,7 +12670,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11663,7 +12721,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11710,7 +12772,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11757,7 +12823,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11804,7 +12874,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11848,7 +12922,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11892,7 +12970,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11936,7 +13018,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.18",
+    "end": "6.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -11980,7 +13066,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12024,7 +13114,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12068,7 +13162,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12112,7 +13210,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -12157,7 +13259,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12201,7 +13307,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": {
+    "motif": "wind"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12245,7 +13357,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12289,7 +13405,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.29",
+    "end": "6.36"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12336,7 +13456,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12383,7 +13507,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12427,7 +13555,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12471,7 +13603,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12515,7 +13651,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12559,7 +13699,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12603,7 +13747,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12647,7 +13795,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12691,7 +13843,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12735,7 +13891,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12779,7 +13939,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "6.37",
+    "end": "6.47"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12823,7 +13987,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12867,7 +14035,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12911,7 +14083,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12955,7 +14131,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -12999,7 +14179,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13043,7 +14227,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13087,7 +14275,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.1",
+    "end": "7.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13131,7 +14323,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.8",
+    "end": "7.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13175,7 +14371,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.8",
+    "end": "7.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13219,7 +14419,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.8",
+    "end": "7.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13263,7 +14467,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.8",
+    "end": "7.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13307,7 +14515,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.8",
+    "end": "7.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13351,7 +14563,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13395,7 +14611,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13439,7 +14659,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13483,7 +14707,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13527,7 +14755,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13571,7 +14803,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13615,7 +14851,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.13",
+    "end": "7.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13659,7 +14899,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13703,7 +14947,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13747,7 +14995,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13791,7 +15043,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13835,7 +15091,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13879,7 +15139,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13923,7 +15187,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -13967,7 +15235,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14011,7 +15283,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14055,7 +15331,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14099,7 +15379,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "7.20",
+    "end": "7.30"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14146,7 +15430,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.1",
+    "end": "8.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14193,7 +15481,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.1",
+    "end": "8.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14237,7 +15529,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.1",
+    "end": "8.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14281,7 +15577,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.1",
+    "end": "8.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14325,7 +15625,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14369,7 +15673,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14413,7 +15721,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14457,7 +15769,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14504,7 +15820,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14551,7 +15871,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14595,7 +15919,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14642,7 +15970,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14689,7 +16021,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14733,7 +16069,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14777,7 +16117,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14821,7 +16165,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.5",
+    "end": "8.16"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14865,7 +16213,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.17",
+    "end": "8.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14909,7 +16261,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.17",
+    "end": "8.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14953,7 +16309,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.17",
+    "end": "8.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -14997,7 +16357,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.17",
+    "end": "8.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15041,7 +16405,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.17",
+    "end": "8.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15085,7 +16453,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.17",
+    "end": "8.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15129,7 +16501,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.23",
+    "end": "8.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15173,7 +16549,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.23",
+    "end": "8.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15217,7 +16597,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.23",
+    "end": "8.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15261,7 +16645,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.23",
+    "end": "8.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15305,7 +16693,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.23",
+    "end": "8.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15349,7 +16741,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "8.23",
+    "end": "8.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15393,7 +16789,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15437,7 +16837,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15481,7 +16885,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15525,7 +16933,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15569,7 +16981,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15613,7 +17029,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15657,7 +17077,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15701,7 +17125,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15745,7 +17173,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15789,7 +17221,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.1",
+    "end": "9.10"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15833,7 +17269,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15877,7 +17317,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15921,7 +17365,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -15965,7 +17413,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16009,7 +17461,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16053,7 +17509,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16097,7 +17557,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16141,7 +17605,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16185,7 +17653,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.11",
+    "end": "9.19"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16229,7 +17701,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.20",
+    "end": "9.25"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16273,7 +17749,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.20",
+    "end": "9.25"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -16318,7 +17798,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.20",
+    "end": "9.25"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16362,7 +17846,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.20",
+    "end": "9.25"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16406,7 +17894,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.20",
+    "end": "9.25"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16450,7 +17942,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.20",
+    "end": "9.25"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16494,7 +17990,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16538,7 +18038,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16582,7 +18086,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16626,7 +18134,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16670,7 +18182,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16714,7 +18230,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16758,7 +18278,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16802,7 +18326,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16846,7 +18374,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "9.26",
+    "end": "9.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16890,7 +18422,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16934,7 +18470,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -16978,7 +18518,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17025,7 +18569,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17072,7 +18620,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17116,7 +18668,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17160,7 +18716,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17204,7 +18764,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17248,7 +18812,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17292,7 +18860,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17336,7 +18908,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.1",
+    "end": "10.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17383,7 +18959,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17430,7 +19010,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17474,7 +19058,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17518,7 +19106,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17562,7 +19154,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17606,7 +19202,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17650,7 +19250,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.12",
+    "end": "10.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17694,7 +19298,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17738,7 +19346,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17782,7 +19394,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17826,7 +19442,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17870,7 +19490,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17914,7 +19538,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -17958,7 +19586,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18002,7 +19634,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18046,7 +19682,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18090,7 +19730,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18134,7 +19778,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.19",
+    "end": "10.29"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18178,7 +19826,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18222,7 +19874,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18266,7 +19922,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18310,7 +19970,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18354,7 +20018,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18398,7 +20066,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18442,7 +20114,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18486,7 +20162,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18530,7 +20210,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18574,7 +20258,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18618,7 +20306,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18662,7 +20354,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18706,7 +20402,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "10.30",
+    "end": "10.42"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18750,7 +20450,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18794,7 +20498,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18838,7 +20546,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18882,7 +20594,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18926,7 +20642,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -18970,7 +20690,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19014,7 +20738,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19058,7 +20786,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.1",
+    "end": "11.8"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19105,7 +20837,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.9",
+    "end": "11.14"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19152,7 +20888,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.9",
+    "end": "11.14"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19199,7 +20939,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.9",
+    "end": "11.14"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19243,7 +20987,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.9",
+    "end": "11.14"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19287,7 +21035,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.9",
+    "end": "11.14"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19331,7 +21083,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.9",
+    "end": "11.14"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19375,7 +21131,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19419,7 +21179,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19463,7 +21227,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19507,7 +21275,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19551,7 +21323,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19595,7 +21371,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19639,7 +21419,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19683,7 +21467,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.15",
+    "end": "11.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19727,7 +21515,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19771,7 +21563,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19815,7 +21611,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19862,7 +21662,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19909,7 +21713,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19953,7 +21761,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -19997,7 +21809,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20041,7 +21857,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20085,7 +21905,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.23",
+    "end": "11.31"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20129,7 +21953,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20173,7 +22001,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20217,7 +22049,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20261,7 +22097,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20305,7 +22145,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20349,7 +22193,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20393,7 +22241,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20437,7 +22289,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20481,7 +22337,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20528,7 +22388,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20575,7 +22439,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20619,7 +22487,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20663,7 +22535,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20707,7 +22583,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20751,7 +22631,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.32",
+    "end": "11.46"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20795,7 +22679,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20839,7 +22727,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20883,7 +22775,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20927,7 +22823,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -20971,7 +22871,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21015,7 +22919,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21059,7 +22967,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21103,7 +23015,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -21148,7 +23064,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "11.47",
+    "end": "11.55"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21192,7 +23112,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21236,7 +23160,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21283,7 +23211,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21330,7 +23262,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21374,7 +23310,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21421,7 +23361,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21468,7 +23412,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.1",
+    "end": "12.7"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21512,7 +23460,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.8",
+    "end": "12.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21556,7 +23508,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.8",
+    "end": "12.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21600,7 +23556,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.8",
+    "end": "12.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21644,7 +23604,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.8",
+    "end": "12.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21688,7 +23652,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.8",
+    "end": "12.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21735,7 +23703,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21782,7 +23754,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21826,7 +23802,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21870,7 +23850,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21914,7 +23898,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -21961,7 +23949,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22008,7 +24000,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22052,7 +24048,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "12.13",
+    "end": "12.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22096,7 +24096,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22140,7 +24144,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22184,7 +24192,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22228,7 +24240,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22272,7 +24288,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22319,7 +24339,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22366,7 +24390,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.0",
+    "end": "13.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22413,7 +24441,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22460,7 +24492,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22507,7 +24543,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22554,7 +24594,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22601,7 +24645,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22645,7 +24693,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22689,7 +24741,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22733,7 +24789,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22777,7 +24837,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22821,7 +24885,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22865,7 +24933,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22909,7 +24981,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.7",
+    "end": "13.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22953,7 +25029,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -22997,7 +25077,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23041,7 +25125,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23085,7 +25173,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23129,7 +25221,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23173,7 +25269,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23217,7 +25317,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23261,7 +25365,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.19",
+    "end": "13.26"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23305,7 +25413,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23349,7 +25461,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23393,7 +25509,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23437,7 +25557,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23481,7 +25605,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23525,7 +25653,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23569,7 +25701,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23613,7 +25749,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "13.27",
+    "end": "13.34"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23657,7 +25797,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.1",
+    "end": "14.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23701,7 +25845,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.1",
+    "end": "14.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23745,7 +25893,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.1",
+    "end": "14.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23789,7 +25941,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.1",
+    "end": "14.4"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23833,7 +25989,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23877,7 +26037,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23921,7 +26085,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -23965,7 +26133,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24009,7 +26181,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24053,7 +26229,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24097,7 +26277,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24141,7 +26325,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24185,7 +26373,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.5",
+    "end": "14.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24229,7 +26421,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24273,7 +26469,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24317,7 +26517,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24361,7 +26565,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24405,7 +26613,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24449,7 +26661,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24493,7 +26709,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.14",
+    "end": "14.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24537,7 +26757,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24584,7 +26808,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24631,7 +26859,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24678,7 +26910,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24725,7 +26961,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24769,7 +27009,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24813,7 +27057,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "14.21",
+    "end": "14.27"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24857,7 +27105,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.1",
+    "end": "15.6"
+   },
+   "picture": {
+    "motif": "tree"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24901,7 +27155,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.1",
+    "end": "15.6"
+   },
+   "picture": {
+    "motif": "tree"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24948,7 +27208,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.1",
+    "end": "15.6"
+   },
+   "picture": {
+    "motif": "tree"
+   },
    "sources": [
     "sa-gitasupersite"
    ]
@@ -24995,7 +27261,13 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.1",
+    "end": "15.6"
+   },
+   "picture": {
+    "motif": "tree"
+   },
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -25040,7 +27312,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.1",
+    "end": "15.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25084,7 +27360,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.1",
+    "end": "15.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25128,7 +27408,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.7",
+    "end": "15.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25172,7 +27456,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.7",
+    "end": "15.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25216,7 +27504,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.7",
+    "end": "15.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25260,7 +27552,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.7",
+    "end": "15.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25304,7 +27600,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.7",
+    "end": "15.11"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25348,7 +27648,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.12",
+    "end": "15.15"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25392,7 +27696,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.12",
+    "end": "15.15"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25436,7 +27744,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.12",
+    "end": "15.15"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25480,7 +27792,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.12",
+    "end": "15.15"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25524,7 +27840,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.16",
+    "end": "15.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25568,7 +27888,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.16",
+    "end": "15.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25612,7 +27936,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.16",
+    "end": "15.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25656,7 +27984,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.16",
+    "end": "15.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25700,7 +28032,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "15.16",
+    "end": "15.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25747,7 +28083,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.1",
+    "end": "16.5"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -25795,7 +28135,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.1",
+    "end": "16.5"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25842,7 +28186,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.1",
+    "end": "16.5"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25886,7 +28234,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.1",
+    "end": "16.5"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25930,7 +28282,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.1",
+    "end": "16.5"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -25974,7 +28330,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26018,7 +28378,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26062,7 +28426,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26106,7 +28474,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26150,7 +28522,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26197,7 +28573,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26244,7 +28624,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.6",
+    "end": "16.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26291,7 +28675,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26338,7 +28726,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26385,7 +28777,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26429,7 +28825,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26473,7 +28873,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26517,7 +28921,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26561,7 +28969,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26605,7 +29017,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.13",
+    "end": "16.20"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -26650,7 +29066,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.21",
+    "end": "16.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26694,7 +29114,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.21",
+    "end": "16.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26738,7 +29162,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.21",
+    "end": "16.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26782,7 +29210,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "16.21",
+    "end": "16.24"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26826,7 +29258,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.1",
+    "end": "17.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26870,7 +29306,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.1",
+    "end": "17.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26914,7 +29354,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.1",
+    "end": "17.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -26958,7 +29402,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.1",
+    "end": "17.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27005,7 +29453,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.1",
+    "end": "17.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27052,7 +29504,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.1",
+    "end": "17.6"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27096,7 +29552,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27140,7 +29600,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27184,7 +29648,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27228,7 +29696,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27272,7 +29744,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27316,7 +29792,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27360,7 +29840,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.7",
+    "end": "17.13"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27404,7 +29888,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27448,7 +29936,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27492,7 +29984,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27536,7 +30032,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27580,7 +30080,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27624,7 +30128,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27668,7 +30176,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27712,7 +30224,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27756,7 +30272,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.14",
+    "end": "17.22"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27800,7 +30320,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.23",
+    "end": "17.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite",
     "corrected"
@@ -27845,7 +30369,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.23",
+    "end": "17.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27889,7 +30417,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.23",
+    "end": "17.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27933,7 +30465,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.23",
+    "end": "17.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -27977,7 +30513,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.23",
+    "end": "17.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28021,7 +30561,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "17.23",
+    "end": "17.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28065,7 +30609,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28109,7 +30657,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28153,7 +30705,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28197,7 +30753,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28241,7 +30801,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28285,7 +30849,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28329,7 +30897,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28373,7 +30945,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28417,7 +30993,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28461,7 +31041,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28505,7 +31089,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28549,7 +31137,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.1",
+    "end": "18.12"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28593,7 +31185,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.13",
+    "end": "18.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28637,7 +31233,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.13",
+    "end": "18.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28681,7 +31281,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.13",
+    "end": "18.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28725,7 +31329,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.13",
+    "end": "18.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28769,7 +31377,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.13",
+    "end": "18.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28813,7 +31425,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.13",
+    "end": "18.18"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28857,7 +31473,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28901,7 +31521,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28945,7 +31569,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -28989,7 +31617,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29033,7 +31665,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29077,7 +31713,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29121,7 +31761,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29165,7 +31809,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29209,7 +31857,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29253,7 +31905,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.19",
+    "end": "18.28"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29297,7 +31953,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29341,7 +32001,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29385,7 +32049,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29429,7 +32097,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29473,7 +32145,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29517,7 +32193,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29561,7 +32241,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29608,7 +32292,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29655,7 +32343,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29699,7 +32391,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29743,7 +32439,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29787,7 +32487,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.29",
+    "end": "18.40"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29831,7 +32535,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29875,7 +32583,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29919,7 +32631,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -29963,7 +32679,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30007,7 +32727,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30051,7 +32775,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30095,7 +32823,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30139,7 +32871,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.41",
+    "end": "18.48"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30183,7 +32919,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30227,7 +32967,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30274,7 +33018,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30321,7 +33069,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30368,7 +33120,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30412,7 +33168,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30456,7 +33216,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30500,7 +33264,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.49",
+    "end": "18.56"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30544,7 +33312,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30588,7 +33360,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30632,7 +33408,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30676,7 +33456,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30720,7 +33504,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30764,7 +33552,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30808,7 +33600,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30852,7 +33648,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30896,7 +33696,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30940,7 +33744,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.57",
+    "end": "18.66"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -30984,7 +33792,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31028,7 +33840,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31072,7 +33888,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31116,7 +33936,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31160,7 +33984,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31204,7 +34032,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31248,7 +34080,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31292,7 +34128,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31336,7 +34176,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31380,7 +34224,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31424,7 +34272,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]
@@ -31468,7 +34320,11 @@
      "classic": "en-besant"
     }
    },
-   "passage": null,
+   "passage": {
+    "start": "18.67",
+    "end": "18.78"
+   },
+   "picture": null,
    "sources": [
     "sa-gitasupersite"
    ]

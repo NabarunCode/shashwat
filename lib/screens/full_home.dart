@@ -11,6 +11,7 @@ import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/sanskrit_text.dart';
 import '../widgets/weekly_rhythm.dart';
 import 'coming_soon.dart';
 import 'read_screen.dart';
@@ -89,7 +90,7 @@ class TodayTab extends StatelessWidget {
     final lang = AppScope.language(context);
     final verse = library.today(state.now, state.firstLaunch);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final date = DateFormat('EEEE, d MMMM', locale).format(state.now);
+    final date = DateFormat('EEE, d MMM', locale).format(state.now);
 
     final read = state.readVerses;
     final finished = <int>{
@@ -334,6 +335,7 @@ class TodayVerseCard extends StatelessWidget {
             children: [
               PictureCard(
                 motif: verse.pictureMotif,
+                seed: verse.id,
                 semanticLabel: l10n.pictureLabel(id),
               ),
               Positioned(
@@ -366,7 +368,7 @@ class TodayVerseCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (devanagari != null || bengali != null)
-                  Text(
+                  SanskritText(
                     (lang == ContentLanguage.bn
                         ? bengali ?? devanagari
                         : devanagari ?? bengali)!,
@@ -409,7 +411,7 @@ class TodayVerseCard extends StatelessWidget {
                         icon: const Icon(Icons.play_arrow),
                         label: FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(l10n.listenOneMin, maxLines: 1),
+                          child: Text(l10n.listenSoon, maxLines: 1),
                         ),
                       ),
                     ),

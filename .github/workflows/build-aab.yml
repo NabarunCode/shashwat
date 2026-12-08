@@ -10,7 +10,7 @@
 # default the store password). The key is never in the repo.
 # Google re-signs the app with the app signing key it holds (Play App Signing).
 #
-# Version: the name comes from pubspec.yaml (1.0.0); the version code is this
+# Version: the name comes from pubspec.yaml; the version code is this
 # workflow's run number, so every run is higher than the last, as Play needs.
 name: Build Play bundle
 

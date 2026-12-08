@@ -223,11 +223,11 @@ abstract class AppLocalizations {
   /// **'Everyday'**
   String get modeEveryday;
 
-  /// No description provided for @listenOneMin.
+  /// No description provided for @listenSoon.
   ///
   /// In en, this message translates to:
-  /// **'Listen · 1 min'**
-  String get listenOneMin;
+  /// **'Listen · coming soon'**
+  String get listenSoon;
 
   /// No description provided for @listen.
   ///
@@ -415,11 +415,23 @@ abstract class AppLocalizations {
   /// **'Change text size'**
   String get textBigger;
 
-  /// No description provided for @todaysVerse.
+  /// No description provided for @todayLabel.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s verse · {id}'**
-  String todaysVerse(String id);
+  /// **'Today\'s verse'**
+  String get todayLabel;
+
+  /// No description provided for @verseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse'**
+  String get verseLabel;
+
+  /// No description provided for @backToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to today\'s verse'**
+  String get backToToday;
 
   /// No description provided for @settings.
   ///

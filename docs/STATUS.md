@@ -34,7 +34,9 @@ for 14 days in a row, so the 14-day clock matters most now.
 - Nabarun installed the Play build on his phone and reported 11 UI issues.
 
 ## In progress
-- Fixing the 11 UI issues found on the phone.
+- PR #10: fixes for the 11 phone issues (D17): diya icon, steady verse
+  heading, pada line breaks, honest Listen label, fallback note, passages,
+  varied placeholder pictures. Ships as version 1.0.1.
 - Testing the app on emulators across screen sizes.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
