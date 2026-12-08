@@ -135,7 +135,7 @@ void main() {
     expect(find.textContaining('২.'), findsWidgets);
     // No Bengali translation yet: the English is labelled as a fallback.
     expect(
-      find.text('আপনার ভাষায় এখনও তৈরি হয়নি, তাই ইংরেজিতে দেখানো হল।'),
+      find.text('বাংলা অনুবাদের কাজ চলছে, তাই আপাতত ইংরেজিতে দেখানো হল।'),
       findsOneWidget,
     );
   });
