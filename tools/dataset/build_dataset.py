@@ -109,6 +109,55 @@ GROUPS = [
 ]
 
 
+# Reading passages, for "Continue the reading": each chapter split into
+# sections of about 5 to 15 verses that read as one scene or one teaching.
+# Every verse belongs to exactly one passage, and no group (above) is split.
+PASSAGES = {
+    1: [1, 12, 20, 31, 40],
+    2: [1, 11, 22, 31, 39, 54, 64],
+    3: [1, 9, 17, 27, 36],
+    4: [1, 11, 19, 25, 34],
+    5: [1, 7, 13, 22],
+    6: [1, 10, 18, 29, 37],
+    7: [1, 8, 13, 20],
+    8: [1, 5, 17, 23],
+    9: [1, 11, 20, 26],
+    10: [1, 12, 19, 30],
+    11: [1, 9, 15, 23, 32, 47],
+    12: [1, 8, 13],
+    13: [0, 7, 19, 27],
+    14: [1, 5, 14, 21],
+    15: [1, 7, 12, 16],
+    16: [1, 6, 13, 21],
+    17: [1, 7, 14, 23],
+    18: [1, 13, 19, 29, 41, 49, 57, 67],
+}
+
+# Placeholder picture motifs, drawn by the app until the FLUX cards exist.
+# The Gita's own images first; every other verse gets a varied scene picked
+# from its number, so neighbouring cards still look different.
+PICTURES = {
+    "1.1": "chariot", "1.21": "chariot", "1.24": "chariot",
+    **{f"1.{n}": "conch" for n in range(12, 20)},
+    "1.26": "bow", "1.47": "bow",  # the bow slips (1.30), is laid down (1.47)
+    "2.22": "clothes", "2.58": "tortoise", "2.67": "boat", "2.70": "ocean",
+    "3.38": "mirror", "4.37": "fire", "5.10": "lotus", "6.19": "lamp",
+    "6.34": "wind", "15.1": "tree", "15.2": "tree", "15.3": "tree", "15.4": "tree",
+}
+
+
+def passage_index(counts):
+    idx = {}
+    for ch, starts in PASSAGES.items():
+        last = counts[ch - 1]
+        for i, a in enumerate(starts):
+            b = starts[i + 1] - 1 if i + 1 < len(starts) else last
+            assert a <= b, (ch, a, b)
+            for n in range(a, b + 1):
+                idx[f"{ch}.{n}"] = {"start": f"{ch}.{a}", "end": f"{ch}.{b}"}
+    return idx
+
+
 def group_index():
     idx = {}
     for start, end in GROUPS:
@@ -236,6 +285,7 @@ def build_verses():
     besant[1][21] = (sa21, en21[len(clause):])
 
     groups = group_index()
+    passages = passage_index(VERSE_COUNTS)
     verses, current = [], None
     for sid in raw:
         ch, v = map(int, sid.split("."))
@@ -277,7 +327,8 @@ def build_verses():
             },
             # which source each filled translation comes from (ids in "sources")
             "translation_sources": {"en": en_src},
-            "passage": None,
+            "passage": passages.get(vid),
+            "picture": {"motif": PICTURES[vid]} if vid in PICTURES else None,
             "sources": ["sa-gitasupersite"] + (["corrected"] if sid in CORRECTIONS or sid in ("1.20", "1.21") else []),
         })
     # a group is never split by the Wisdom path: if any verse in it is on the path, all are
@@ -286,6 +337,12 @@ def build_verses():
         if any(v["wisdom"] for v in members):
             for v in members:
                 v["wisdom"] = True
+    # every verse has a passage, and a group never crosses a passage edge
+    for v in verses:
+        assert v["passage"], v["id"]
+        if v["group"]:
+            g = v["group"]
+            assert passages[g["start"]] == passages[g["end"]], g
     return verses
 
 

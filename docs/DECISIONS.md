@@ -142,5 +142,34 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Runs on pull requests that change the app and by hand. About 35 Linux
   minutes a run, within the free monthly Actions allowance.
 
+### D17. Fixes from the first phone test (8 Dec 2026)
+Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
+- Simple mode verse heading is always two fixed lines: a small label ("Today's
+  verse", or "Verse" after Previous/Next, with "Back to today's verse") and
+  the verse number, shrunk to fit. The screen never jumps between verses.
+- Sanskrit: one half-verse per line when it fits, else split at the pada
+  (quarter-verse), never mid-pada.
+- Listen says "Listen · coming soon" until audio exists; no "1 min" claim.
+- Where Hindi or Bengali text is missing, the English is labelled as a fallback.
+- Reading passages (5 to 15 verses) for every verse, so "Continue the reading"
+  always shows. Placeholder picture motifs from the Gita's own images; other
+  verses get a scene picked from the verse number until the FLUX cards arrive.
+- Launcher icon: the diya (adaptive icon, Android 8+).
+
+### D18. Meaning-first verse layout (8 Dec 2026)
+Design decision, approved by Nabarun after the first phone test. Most people
+open the app for the meaning, so it comes first without scrolling.
+- Order under the verse number: the translation in the chosen language,
+  then the Sanskrit.
+- Sanskrit is collapsed to its first line, with a "Show full verse" toggle
+  that opens all lines in place.
+- The choice is remembered per user, and Settings gets an "Always show full
+  Sanskrit" switch for chanters and students.
+- Sanskrit is never hidden entirely: it is what makes this a Gita app, Listen
+  will read it, and many elders read it in Bengali script.
+- The home screen picture becomes a shorter banner; full size stays in Full
+  view and on share cards.
+- Numbering note: D16 is reserved for emulator tests (PR #9).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

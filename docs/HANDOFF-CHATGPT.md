@@ -74,6 +74,11 @@ in Kolkata, India.
   assets declared.
 - D15 Closed test live on Play since 8 Dec 2026 (all 178 countries). Not
   public yet: needs 12+ testers opted in for 14 days.
+- D17 Fixes from the first phone test: steady two-line verse heading,
+  pada line breaks, "Listen · coming soon", fallback note, diya icon.
+- D18 Meaning-first layout: translation first, Sanskrit collapsed to one
+  line with "Show full verse" (remembered; Settings switch), never hidden.
+  (D16, emulator tests, is on PR #9.) Design decisions are logged too.
 
 Pending, not locked: how test builds run on the owner's PC (cloud containers
 cannot download the Android SDK; GitHub Actions builds the APKs and the AAB).

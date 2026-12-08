@@ -39,7 +39,7 @@ void main() {
     await tester.tap(find.text('Simple'));
     await tester.pumpAndSettle();
     expect(state.mode, AppMode.simple);
-    expect(find.text('Listen · 1 min'), findsOneWidget);
+    expect(find.text('Listen · coming soon'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
     // Simple mode shows no translation switch.
     expect(find.text('Translation mode'), findsNothing);
@@ -121,6 +121,26 @@ void main() {
   ) async {
     await pump(tester, {'mode': 'simple', 'language': 'bn'});
     expect(find.text('পরের শ্লোক'), findsOneWidget);
-    expect(find.textContaining('আজকের শ্লোক · ২.'), findsOneWidget);
+    expect(find.text('আজকের শ্লোক'), findsOneWidget);
+    expect(find.textContaining('২.'), findsWidgets);
+    // No Bengali translation yet: the English is labelled as a fallback.
+    expect(
+      find.text('আপনার ভাষায় এখনও তৈরি হয়নি, তাই ইংরেজিতে দেখানো হল।'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Simple mode: after Next the heading says Verse, with a way '
+      'back to today', (tester) async {
+    await pump(tester, {'mode': 'simple'});
+    expect(find.text("Today's verse"), findsOneWidget);
+    expect(find.text("Back to today's verse"), findsNothing);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text("Today's verse"), findsNothing);
+    expect(find.text('Verse'), findsOneWidget);
+    await tester.tap(find.text("Back to today's verse"));
+    await tester.pumpAndSettle();
+    expect(find.text("Today's verse"), findsOneWidget);
   });
 }
