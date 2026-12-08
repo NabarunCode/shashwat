@@ -53,7 +53,8 @@ for 14 days in a row, so the 14-day clock matters most now.
 ## Next
 - After 14 days with 12+ testers: apply for production access.
 - Scholar review of the English, chapter by chapter.
-- Hindi and Bengali translations, Everyday English, word meanings.
+- Hindi and Bengali Plain meanings for all 700 verses written (D22, PR #15),
+  drafts awaiting the scholar's review. Still to do: Everyday English, word meanings.
 - Gita Jayanti, Sun 20 Dec 2026: announce and recruit more testers.
 
 ## Housekeeping
