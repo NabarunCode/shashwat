@@ -49,11 +49,12 @@ no Manusmriti in v1; own and public-domain translations only; Play developer
 account created ("Shashwat App", personal); this private repo is the source
 of truth; app id `in.shashwat.gita` (D11); app created in Play Console
 8 Dec 2026 (D12); Play builds are .aab bundles from GitHub Actions, signed
-with our upload key held in repo secrets (D13).
+with our upload key held in repo secrets (D13); Play setup and declarations
+done (D14); closed test live 8 Dec 2026, app not public yet (D15).
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).
-Phone-test fixes (D14, 8 Dec 2026): steady verse heading, pada line breaks,
+Phone-test fixes (D16, 8 Dec 2026): steady verse heading, pada line breaks,
 "Listen · coming soon", passages for every verse, diya launcher icon.
 Pending: on-device build route.
 

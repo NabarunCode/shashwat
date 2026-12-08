@@ -1,6 +1,6 @@
 # Shashwat: handoff brief for a second AI assistant
 
-Written 7 Dec 2026, updated 8 Dec 2026. Paste this whole file into a new
+Written 7 Dec 2026, last updated 8 Dec 2026 evening. Paste this whole file into a new
 chat. You (the assistant reading this) will work on the app alongside another AI assistant (Claude).
 Both of you commit to the same private GitHub repo, so follow the working
 rules at the end exactly.
@@ -69,6 +69,11 @@ in Kolkata, India.
 - D13 Play builds: signed `.aab` from GitHub Actions (`build-aab.yml`, run
   by hand), upload key only in repo secrets, never in the repo. Version
   code = workflow run number.
+- D14 Play setup done: no ads, no sign-in, audience 13+, no data
+  collected, Books & reference, privacy policy, brass diya icon, AI-made
+  assets declared.
+- D15 Closed test live on Play since 8 Dec 2026 (all 178 countries). Not
+  public yet: needs 12+ testers opted in for 14 days.
 
 Pending, not locked: how test builds run on the owner's PC (cloud containers
 cannot download the Android SDK; GitHub Actions builds the APKs and the AAB).
@@ -99,9 +104,10 @@ Current progress is in `docs/STATUS.md`: read it first. On `main`:
   files for en, hi, bn. Also `assets/fonts`, `android/`, `test/`.
   Package `in.shashwat.gita` (D11). The app bundles `data/gita.json`.
 
-Open: PR #4 (GitHub Actions CI and test APK, waiting for Actions to be
-enabled). In progress: a signed Play-ready .aab for internal testing.
-The app exists in Play Console (D12); store listing not started.
+Live: closed test on Play (D15). GitHub Actions builds a test APK on every
+push to main and the signed .aab on demand. In progress: fixes for 11 UI
+issues found on the phone, emulator testing, PR #8 (store listing files).
+See `docs/STATUS.md` for the current picture.
 
 ## 7. Data schema (data/gita.json, schema_version 1)
 ```

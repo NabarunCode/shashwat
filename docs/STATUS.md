@@ -3,8 +3,17 @@
 Updated 8 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 
+## Where we are (8 Dec 2026)
+The app is in a **closed test on Google Play**, not public yet. Release
+"1.0.0 closed test" (version code 3) was approved by Google on 8 Dec and is
+live for testers. Opt-in link:
+https://play.google.com/apps/testing/in.shashwat.gita
+
+Tester count: 6 on the list. Production access needs 12 or more opted in
+for 14 days in a row, so the 14-day clock matters most now.
+
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D12) on main.
+- Planning docs, design mockups and the decisions log (D1 to D15) on main.
 - Verse dataset merged (PR #1): 700 verses plus 13.0 in Devanagari, Bengali
   script and IAST; our own Faithful and Plain English for every verse;
   Besant 1922 as the credited classic; Wisdom path tags; reading groups.
@@ -13,23 +22,35 @@ Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
   The app bundles `data/gita.json` directly.
 - Language button redrawn as three fanned script cards (PR #3).
 - App screenshots in `docs/screenshots/`, shown at the end of this file.
-- Google Play developer account verified and active (8 Dec 2026).
+- Google Play developer account verified and fully active.
 - App created in Play Console, package `in.shashwat.gita` (D12, PR #5).
+- Signed Play bundle (.aab) built by GitHub Actions with our upload key
+  (D13, PR #6 and #7). GitHub Actions is on: test APK on every push to main.
+- All 11 Play setup tasks done: no ads, no sign-in, audience 13+, no data
+  collected, Books & reference, privacy policy, store graphics with the
+  brass diya icon, AI-made assets declared (D14).
+- Closed test track set up for all 178 countries; first release approved
+  and live (D15).
+- Nabarun installed the Play build on his phone and reported 11 UI issues.
 
 ## In progress
-- Fixes from the first phone test (D14): diya icon, steady verse heading,
-  pada line breaks, honest Listen label, fallback note, passages, varied
-  placeholder pictures. Ships as version 1.0.1 to the closed test.
-- PR #4: GitHub Actions CI (analyze and test on every PR) and a test APK
-  on every push to main. Waiting for Actions to be enabled on the repo.
-- A signed, Play-ready release bundle (.aab) for internal testing.
+- PR #10: fixes for the 11 phone issues (D16): diya icon, steady verse
+  heading, pada line breaks, honest Listen label, fallback note, passages,
+  varied placeholder pictures. Ships as version 1.0.1.
+- Testing the app on emulators across screen sizes.
+- PR #8: store listing text, privacy policy and graphics into the repo.
+- Recruiting testers: 6 now, need 12+ opted in for 14 days.
 
 ## Next
-- Internal testing on Play, then a closed test (12+ testers for 14 days)
-  before applying for production access.
-- Store listing and the Play content forms (not started).
+- Ship a fixed closed-test release once the UI issues are done.
+- After 14 days with 12+ testers: apply for production access.
 - Scholar review of the English, chapter by chapter.
 - Hindi and Bengali translations, Everyday English, word meanings.
+- Gita Jayanti, Sun 20 Dec 2026: announce and recruit more testers.
+
+## Housekeeping
+- PR #4 (test APK workflow) is superseded: `build-apk.yml` already reached
+  main through PR #6. It can be closed.
 
 ## Pending decisions
 - On-device build route (how test APKs are built on the PC).

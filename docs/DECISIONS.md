@@ -107,7 +107,25 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Target API 36 or higher (Play's rule for new apps).
 - F-Droid and GitHub APK releases will be signed separately later.
 
-### D14. Fixes from the first phone test (8 Dec 2026)
+### D14. Play store setup and content declarations (8 Dec 2026)
+- All 11 Play Console setup tasks done.
+- Ads: none. App access: no sign-in needed. Target audience: 13 and over.
+- Data safety: no data collected or shared.
+- Category: Books & reference.
+- Privacy policy published as a public Google Doc (text in
+  `store/privacy-policy.md`).
+- Store graphics: brass diya icon, feature graphic and phone screenshots
+  (`store/graphics/`). Assets declared as AI-made where they are.
+
+### D15. Closed test on Google Play (8 Dec 2026)
+- Track "Closed testing - Alpha", available in all 178 countries.
+- Release "1.0.0 closed test" (version code 3) approved by Google on
+  8 Dec 2026 and live for testers.
+- Opt-in link: https://play.google.com/apps/testing/in.shashwat.gita
+- Production access needs 12 or more testers opted in for 14 days in a row.
+  The app is not public yet.
+
+### D16. Fixes from the first phone test (8 Dec 2026)
 Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
 - Simple mode verse heading is always two fixed lines: a small label ("Today's
   verse", or "Verse" after Previous/Next, with "Back to today's verse") and
