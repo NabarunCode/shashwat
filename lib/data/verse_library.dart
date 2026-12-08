@@ -154,9 +154,10 @@ class VerseLibrary {
     return list.isEmpty ? [v] : list;
   }
 
-  /// Today's verse. Placeholder rule until reading paths exist: walk through
-  /// the Wisdom-path verses (else all standard verses) one a day, counted
-  /// from the first launch.
+  /// Today's verse: walk through the Wisdom-path verses (else all standard
+  /// verses) one a day, counted from the first launch. The walk starts at
+  /// 2.11, where Krishna's teaching begins, so nobody's first days land on
+  /// the battlefield scene of chapter 1 (D21); chapter 1 comes at the end.
   Verse today(DateTime now, DateTime firstLaunch) {
     final days = DateTime(now.year, now.month, now.day)
         .difference(
@@ -172,7 +173,10 @@ class VerseLibrary {
     final list = wisdom.isNotEmpty
         ? wisdom
         : (standard.isEmpty ? verses : standard);
-    return list[days.abs() % list.length];
+    final start = list.indexWhere(
+      (v) => v.chapter > 2 || (v.chapter == 2 && v.verse >= 11),
+    );
+    return list[(days.abs() + (start < 0 ? 0 : start)) % list.length];
   }
 
   static int? _parseOrder(String? id) {

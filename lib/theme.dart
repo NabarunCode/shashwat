@@ -13,29 +13,33 @@ abstract final class Palette {
   static Color get ground => _p(0xFF071C1F, 0xFFF6F1E7);
   static Color get surface => _p(0xFF0C2A2E, 0xFFFFFFFF);
   static Color get navBar => _p(0xFF0A2326, 0xFFEFE8DA);
-  static Color get line => _p(0xFF1E4247, 0xFFD9D0BF);
+  static Color get line => _p(0xFF2F5C62, 0xFFC9BFA9);
   // Picture cards stay a dusk scene in both modes, like a printed card.
   static const picture = Color(0xFF0F4A52);
   static const pictureDeep = Color(0xFF0B3A40);
   static const pictureSun = Color(0xFFF5A83A);
   static const pictureShell = Color(0xFF63C6CB);
-  static Color get saffron => _p(0xFFF5A83A, 0xFFA85A00);
-  static Color get teal => _p(0xFF63C6CB, 0xFF0E7C80);
+  static Color get saffron => _p(0xFFF5A83A, 0xFF9A5000);
+  static Color get teal => _p(0xFF63C6CB, 0xFF0B6E72);
   static Color get rose => _p(0xFFF08AA6, 0xFFC2185B);
   static Color get violet => _p(0xFFB99CFF, 0xFF6E4BD8);
   // Language-mark tiles: deep enough for white letters in both modes.
-  static const tileSaffron = Color(0xFFD9822B);
-  static const tileTeal = Color(0xFF13858A);
+  static const tileSaffron = Color(0xFFB8651A);
+  static const tileTeal = Color(0xFF0F7478);
   static const tileViolet = Color(0xFF7457D6);
   static Color get text => _p(0xFFE7F0EE, 0xFF12302F);
   static Color get textBright => _p(0xFFFFFFFF, 0xFF0A1F1E);
-  static Color get muted => _p(0xFF9DB5B5, 0xFF55706F);
-  static Color get mutedSoft => _p(0xFFB7CCCB, 0xFF55706F);
+  static Color get muted => _p(0xFF9DB5B5, 0xFF4A6564);
+  static Color get mutedSoft => _p(0xFFB7CCCB, 0xFF4A6564);
   static Color get sanskrit => _p(0xFFC9DCDB, 0xFF24504E);
 }
 
 /// Title face for the app name and Devanagari verses.
 const titleFont = 'Gotu';
+
+/// Gotu has Latin and Devanagari but no Bengali letters: titles in Bengali
+/// (and any letter Gotu lacks) fall back to Hind Siliguri, then Hind.
+const titleFallback = ['HindSiliguri', 'Hind'];
 
 /// Body font for each language: Hind covers Latin and Devanagari, Hind
 /// Siliguri covers Bengali.

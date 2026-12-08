@@ -23,6 +23,7 @@ class WelcomeScreen extends StatelessWidget {
               l10n.appName,
               style: TextStyle(
                 fontFamily: titleFont,
+                fontFamilyFallback: titleFallback,
                 fontSize: 32,
                 color: Palette.saffron,
                 height: 1.2,

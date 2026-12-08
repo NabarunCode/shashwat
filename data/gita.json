@@ -13,7 +13,7 @@
   },
   {
    "id": "en-shashwat",
-   "credit": "Shashwat translation (draft)",
+   "credit": "Shashwat translation",
    "title": "Shashwat's own English, written from the Sanskrit; draft pending scholar review. Source file: data/translations/en_shashwat.json",
    "licence": "Ours, CC0"
   },
@@ -2838,7 +2838,7 @@
    "translations": {
     "en": {
      "faithful": "It would be better for me if Dhritarashtra's sons, weapons in hand, killed me in battle while I stood unarmed and did not fight back.",
-     "plain": "It would be better if my cousins killed me in battle while I stand here unarmed, not fighting back.",
+     "plain": "It would be better if Dhritarashtra's sons killed me in battle while I stand here unarmed, not fighting back.",
      "everyday": null,
      "classic": "If the sons of Dhritarâshtra, weapon in hand, should slay me, unresisting, unarmed, in the battle, that would for me be the better."
     },
@@ -37862,7 +37862,7 @@
    "translations": {
     "en": {
      "faithful": "Set aside every other duty and take refuge in me alone. I will free you from all wrongdoing. Do not grieve.",
-     "plain": "Leave every other path and come to me for shelter. I will free you from all wrong. Don't be afraid.",
+     "plain": "Leave every other path and come to me for shelter. I will free you from all wrong. Do not grieve.",
      "everyday": null,
      "classic": "Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins."
     },

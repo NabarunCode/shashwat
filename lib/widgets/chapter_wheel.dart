@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
-/// The 18-spoke chapter wheel: finished chapters in saffron, the current one
-/// in teal, the rest dim.
+/// The 18-spoke chapter wheel: finished chapters in saffron, the rest dim.
+/// A chapter's spoke fills outward in teal as its verses are read, so the
+/// wheel moves from the first day, not only when a chapter is finished.
 class ChapterWheel extends StatelessWidget {
   const ChapterWheel({
     super.key,
@@ -13,7 +15,11 @@ class ChapterWheel extends StatelessWidget {
     this.current,
     this.size = 80,
     required this.semanticLabel,
+    this.progress = const {},
   });
+
+  /// Share of each chapter's verses read, 0 to 1, by chapter number.
+  final Map<int, double> progress;
 
   /// Chapter numbers (1 to 18) that are finished.
   final Set<int> finished;
@@ -27,15 +33,16 @@ class ChapterWheel extends StatelessWidget {
     image: true,
     child: CustomPaint(
       size: Size.square(size),
-      painter: _WheelPainter(finished, current),
+      painter: _WheelPainter(finished, current, progress),
     ),
   );
 }
 
 class _WheelPainter extends CustomPainter {
-  _WheelPainter(this.finished, this.current);
+  _WheelPainter(this.finished, this.current, this.progress);
   final Set<int> finished;
   final int? current;
+  final Map<int, double> progress;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -64,12 +71,21 @@ class _WheelPainter extends CustomPainter {
       final a = -math.pi / 2 + i * 2 * math.pi / 18;
       final dir = Offset(math.cos(a), math.sin(a));
       final chapter = i + 1;
-      p.color = finished.contains(chapter)
-          ? Palette.saffron
-          : chapter == current
-          ? Palette.teal
+      if (finished.contains(chapter)) {
+        p.color = Palette.saffron;
+        canvas.drawLine(c + dir * 12, c + dir * 38, p);
+        continue;
+      }
+      p.color = chapter == current
+          ? Palette.teal.withValues(alpha: 0.35)
           : Palette.line;
       canvas.drawLine(c + dir * 12, c + dir * 38, p);
+      final share = (progress[chapter] ?? 0).clamp(0.0, 1.0);
+      if (share > 0) {
+        p.color = Palette.teal;
+        // At least a dot, so one verse read is visible.
+        canvas.drawLine(c + dir * 12, c + dir * (12 + 26 * share), p);
+      }
     }
     canvas.drawCircle(c, 11, Paint()..color = Palette.ground);
     canvas.drawCircle(
@@ -83,5 +99,7 @@ class _WheelPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_WheelPainter old) =>
-      old.current != current || old.finished.length != finished.length;
+      old.current != current ||
+      old.finished.length != finished.length ||
+      !mapEquals(old.progress, progress);
 }

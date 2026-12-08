@@ -1,0 +1,149 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/models.dart';
+import '../state/scope.dart';
+import '../theme.dart';
+import '../widgets/l10n_ext.dart';
+import 'verse_screen.dart';
+
+/// One feeling and the verses chosen for it.
+class Feeling {
+  const Feeling(this.key, this.icon, this.verseIds);
+  final String key;
+  final IconData icon;
+  final List<String> verseIds;
+}
+
+/// The hard-day list (D21): six feelings, three verses each, picked by hand.
+/// Draft selection, pending the Sanskrit scholar's review. Static and
+/// offline: nothing is typed, tracked or sent.
+const feelings = [
+  Feeling('anxious', Icons.waves, ['2.47', '2.48', '2.14']),
+  Feeling('grieving', Icons.water_drop_outlined, ['2.13', '2.20', '2.27']),
+  Feeling('angry', Icons.local_fire_department_outlined, [
+    '2.62',
+    '12.13',
+    '16.21',
+  ]),
+  Feeling('overwhelmed', Icons.landscape_outlined, ['18.66', '9.22', '2.70']),
+  Feeling('lost', Icons.explore_outlined, ['2.7', '18.63', '6.6']),
+  Feeling('tired', Icons.bedtime_outlined, ['6.5', '2.3', '6.17']),
+];
+
+String feelingLabel(BuildContext context, String key) => switch (key) {
+  'anxious' => context.l10n.feelAnxious,
+  'grieving' => context.l10n.feelGrieving,
+  'angry' => context.l10n.feelAngry,
+  'overwhelmed' => context.l10n.feelOverwhelmed,
+  'lost' => context.l10n.feelLost,
+  _ => context.l10n.feelTired,
+};
+
+/// The Feelings tab, and the page "Hard day?" on Today opens.
+class FeelingsScreen extends StatelessWidget {
+  const FeelingsScreen({super.key, this.asPage = false});
+
+  /// True when pushed as its own page (with a back arrow).
+  final bool asPage;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final library = AppScope.library(context);
+    final list = ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      children: [
+        if (!asPage) ...[
+          Text(
+            l10n.navFeelings,
+            style: TextStyle(
+              fontFamily: titleFont,
+              fontFamilyFallback: titleFallback,
+              fontSize: 24,
+              color: Palette.saffron,
+            ),
+          ),
+          const SizedBox(height: 4),
+        ],
+        Text(
+          l10n.feelingsIntro,
+          style: TextStyle(fontSize: 16, color: Palette.muted),
+        ),
+        const SizedBox(height: 14),
+        for (final f in feelings)
+          Builder(
+            builder: (context) {
+              final verses = [
+                for (final id in f.verseIds) library.byId(id),
+              ].whereType<Verse>().toList();
+              final label = feelingLabel(context, f.key);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Card(
+                  child: ListTile(
+                    minTileHeight: 64,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 4,
+                    ),
+                    leading: Icon(f.icon, color: Palette.teal, size: 28),
+                    title: Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    subtitle: Text(
+                      verses.map((v) => context.digits(v.id)).join(' · '),
+                      style: TextStyle(fontSize: 14, color: Palette.muted),
+                    ),
+                    trailing: Icon(Icons.chevron_right, color: Palette.teal),
+                    onTap: verses.isEmpty
+                        ? null
+                        : () => openVerse(
+                            context,
+                            verses.first,
+                            within: verses,
+                            title: label,
+                          ),
+                  ),
+                ),
+              );
+            },
+          ),
+        const SizedBox(height: 14),
+        // A real crisis needs a person, not a verse. Static text only.
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            border: Border.all(color: Palette.line),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.helplineTitle,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              SelectableText(
+                l10n.helplineBody,
+                style: TextStyle(fontSize: 15, color: Palette.text),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    if (!asPage) return list;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navFeelings)),
+      body: list,
+    );
+  }
+}
