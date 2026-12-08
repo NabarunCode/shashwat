@@ -66,6 +66,9 @@ Reading groups: linked verses shown as one card, numbers kept (D10).
 Emulator tests run on GitHub Actions for every app PR (D16).
 Phone-test fixes (D17, 8 Dec 2026): steady verse heading, pada line breaks,
 "Listen · coming soon", passages for every verse, diya launcher icon.
+Later (D19 to D24): update banner; auto upload to the closed test; second
+phone-test fixes; Hindi and Bengali drafts; UX panel changes; Play
+Integrity left off.
 Pending: on-device build route.
 
 ## How to work with Nabarun

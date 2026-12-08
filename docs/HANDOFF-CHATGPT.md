@@ -1,6 +1,6 @@
 # Shashwat: handoff brief for a second AI assistant
 
-Written 7 Dec 2026, last updated 8 Dec 2026 evening. Paste this whole file into a new
+Written 7 Dec 2026, last updated 9 Dec 2026. Paste this whole file into a new
 chat. You (the assistant reading this) will work on the app alongside another AI assistant (Claude).
 Both of you commit to the same private GitHub repo, so follow the working
 rules at the end exactly.
@@ -78,7 +78,13 @@ in Kolkata, India.
   pada line breaks, "Listen · coming soon", fallback note, diya icon.
 - D18 Meaning-first layout: translation first, Sanskrit collapsed to one
   line with "Show full verse" (remembered; Settings switch), never hidden.
-  (D16, emulator tests, is on PR #9.) Design decisions are logged too.
+- D16 Emulator tests on GitHub Actions. D19 In-app update banner. D20
+  Every app change on main is uploaded to the closed test automatically.
+  D21 Second phone test (resume, swipe, text size, favourites). D22 Hindi
+  and Bengali Plain meanings, drafts for scholar review. D23 UX panel
+  changes (bottom bar Today / Read / Feelings, Tele-MANAS helpline).
+  D24 Play Integrity and device checks left off. Design decisions are
+  logged too; read docs/DECISIONS.md for the details.
 
 Pending, not locked: how test builds run on the owner's PC (cloud containers
 cannot download the Android SDK; GitHub Actions builds the APKs and the AAB).
@@ -109,9 +115,9 @@ Current progress is in `docs/STATUS.md`: read it first. On `main`:
   files for en, hi, bn. Also `assets/fonts`, `android/`, `test/`.
   Package `in.shashwat.gita` (D11). The app bundles `data/gita.json`.
 
-Live: closed test on Play (D15). GitHub Actions builds a test APK on every
-push to main and the signed .aab on demand. In progress: fixes for 11 UI
-issues found on the phone, emulator testing, PR #8 (store listing files).
+Live: closed test on Play (D15). Every app change merged to main is built,
+signed and uploaded to the closed test (D20). Open items: round header
+icons with no labels, smoother swipe animation, real picture cards.
 See `docs/STATUS.md` for the current picture.
 
 ## 7. Data schema (data/gita.json, schema_version 1)

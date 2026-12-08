@@ -284,5 +284,11 @@ your panel", 8 Dec) and the recommended answer to each open call.
   tags, levels or titles (status-game risk), share as picture (after real
   cards), the daily reminder (its own feature, offered on day 2).
 
+### D24. Play pre-launch checks and integrity (8 Dec 2026)
+- Pre-launch report and Protected with Play ran on the closed-test build
+  with no failures.
+- The optional Play Integrity and device checks in Play Console were
+  deliberately left off.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
