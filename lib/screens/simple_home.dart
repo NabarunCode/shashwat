@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import 'full_home.dart';
 import 'settings_screen.dart';
@@ -16,16 +17,12 @@ import 'verse_screen.dart';
 
 /// Simple mode (design/Simple.dc.html): today's verse, its picture, the
 /// meaning in one language, a big Listen, Previous and Next. Nothing else.
-class SimpleHome extends StatefulWidget {
+///
+/// It opens on the verse the person last read (AppState.lastVerseId), in
+/// either view, with "Back to today's verse" one tap away. Swiping left or
+/// right does the same as Next and Previous.
+class SimpleHome extends StatelessWidget {
   const SimpleHome({super.key});
-
-  @override
-  State<SimpleHome> createState() => _SimpleHomeState();
-}
-
-class _SimpleHomeState extends State<SimpleHome> {
-  /// Null means today's verse; set when the person taps Previous or Next.
-  String? _verseId;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +31,8 @@ class _SimpleHomeState extends State<SimpleHome> {
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
     final today = library.today(state.now, state.firstLaunch);
-    final verse = (_verseId == null ? null : library.byId(_verseId!)) ?? today;
+    final last = state.lastVerseId;
+    final verse = (last == null ? null : library.byId(last)) ?? today;
     final group = library.groupOf(verse);
     final prev = library.previousGroup(verse, wisdomOnly: state.wisdomOnly);
     final next = library.nextGroup(verse, wisdomOnly: state.wisdomOnly);
@@ -47,6 +45,18 @@ class _SimpleHomeState extends State<SimpleHome> {
     final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
     final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
     final meaning = textForGroup(group, TranslationMode.plain, lang);
+    void goPrev() {
+      if (prev != null) state.lastVerseId = prev.first.id;
+    }
+
+    void goNext() {
+      if (next == null) return;
+      for (final v in group) {
+        state.markRead(v.id);
+      }
+      state.lastVerseId = next.first.id;
+    }
+
     final fallbackNote = meaning.isEmpty
         ? null
         : switch (meaning.fallbackFrom) {
@@ -60,145 +70,157 @@ class _SimpleHomeState extends State<SimpleHome> {
         child: Column(
           children: [
             Expanded(
-              // The text fades out above the buttons, so it reads as "scroll
-              // for more" rather than cut off.
-              child: ShaderMask(
-                blendMode: BlendMode.dstIn,
-                shaderCallback: (rect) => const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
-                  stops: [0.9, 1],
-                ).createShader(rect),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.appName,
-                                style: TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.1,
-                                  color: Palette.saffron,
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onHorizontalDragEnd: (d) {
+                  final v = d.primaryVelocity ?? 0;
+                  if (v < -250) goNext();
+                  if (v > 250) goPrev();
+                },
+                // The text fades out above the buttons, so it reads as "scroll
+                // for more" rather than cut off.
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+                    stops: [0.9, 1],
+                  ).createShader(rect),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Never wraps: shrinks to fit beside the header buttons.
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    l10n.appName,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      fontSize: 28,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.1,
+                                      color: Palette.saffron,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                date,
-                                maxLines: 1,
-                                softWrap: false,
-                                overflow: TextOverflow.fade,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Palette.mutedSoft,
+                                Text(
+                                  date,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  overflow: TextOverflow.fade,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Palette.mutedSoft,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const LanguageButton(big: true),
-                        const SizedBox(width: 8),
-                        _SquareButton(
-                          label: lang == ContentLanguage.en
-                              ? 'A+'
-                              : lang == ContentLanguage.hi
-                              ? 'अ+'
-                              : 'অ+',
-                          tooltip: l10n.textBigger,
-                          onTap: state.cycleSimpleTextSize,
-                        ),
-                        const SizedBox(width: 8),
-                        _SquareButton(
-                          icon: Icons.settings_outlined,
-                          tooltip: l10n.settings,
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const SettingsScreen(),
+                              ],
                             ),
+                          ),
+                          const LanguageButton(big: true),
+                          const SizedBox(width: 8),
+                          const TextSizeButton(big: true),
+                          const SizedBox(width: 8),
+                          SettingsButton(
+                            big: true,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const SettingsScreen(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      _VerseHeading(
+                        label: [
+                          isToday ? l10n.todayLabel : l10n.verseLabel,
+                          if (state.wisdomOnly) l10n.pathWisdom,
+                        ].join(' · '),
+                        number: id,
+                        size: size,
+                        favouriteId: group.first.id,
+                        backToToday: isToday
+                            ? null
+                            : () => state.lastVerseId = null,
+                      ),
+                      const SizedBox(height: 14),
+                      PictureCard(
+                        motif: verse.pictureMotif,
+                        seed: verse.id,
+                        semanticLabel: l10n.pictureLabel(id),
+                        // A short banner, so the meaning shows without scrolling;
+                        // shorter still on small phones.
+                        height: MediaQuery.sizeOf(context).height < 720
+                            ? 72
+                            : 110,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      const SizedBox(height: 14),
+                      if (fallbackNote != null) ...[
+                        Text(
+                          fallbackNote,
+                          style: TextStyle(fontSize: 15, color: Palette.muted),
+                        ),
+                        const SizedBox(height: 6),
+                      ],
+                      Text(
+                        meaning.text ?? l10n.noTranslationYet,
+                        style: TextStyle(
+                          fontSize: size + 2,
+                          height: 1.5,
+                          color: meaning.isEmpty
+                              ? Palette.muted
+                              : Palette.textBright,
+                        ),
+                      ),
+                      TranslationCredit(text: meaning, fontSize: 15),
+                      if (sanskrit != null) ...[
+                        const SizedBox(height: 16),
+                        SanskritBlock(
+                          sanskrit,
+                          style: TextStyle(
+                            fontSize: size,
+                            height: 1.5,
+                            color: Palette.sanskrit,
+                            fontFamily: lang == ContentLanguage.bn
+                                ? bodyFontFor(lang)
+                                : titleFont,
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 14),
-                    _VerseHeading(
-                      label: isToday ? l10n.todayLabel : l10n.verseLabel,
-                      number: id,
-                      size: size,
-                      backToToday: isToday
-                          ? null
-                          : () => setState(() => _verseId = null),
-                    ),
-                    const SizedBox(height: 14),
-                    PictureCard(
-                      motif: verse.pictureMotif,
-                      seed: verse.id,
-                      semanticLabel: l10n.pictureLabel(id),
-                      // A short banner, so the meaning shows without scrolling.
-                      height: 110,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    const SizedBox(height: 14),
-                    if (fallbackNote != null) ...[
-                      Text(
-                        fallbackNote,
-                        style: TextStyle(fontSize: 15, color: Palette.muted),
-                      ),
-                      const SizedBox(height: 6),
-                    ],
-                    Text(
-                      meaning.text ?? l10n.noTranslationYet,
-                      style: TextStyle(
-                        fontSize: size + 2,
-                        height: 1.5,
-                        color: meaning.isEmpty
-                            ? Palette.muted
-                            : Palette.textBright,
-                      ),
-                    ),
-                    TranslationCredit(text: meaning, fontSize: 15),
-                    if (sanskrit != null) ...[
-                      const SizedBox(height: 16),
-                      SanskritBlock(
-                        sanskrit,
-                        style: TextStyle(
-                          fontSize: size,
-                          height: 1.5,
-                          color: Palette.sanskrit,
-                          fontFamily: lang == ContentLanguage.bn
-                              ? bodyFontFor(lang)
-                              : titleFont,
-                        ),
-                      ),
-                    ],
-                    if (verse.hasPassage) ...[
-                      const SizedBox(height: 8),
-                      TextButton(
-                        style: TextButton.styleFrom(
-                          foregroundColor: Palette.saffron,
-                          minimumSize: const Size.fromHeight(44),
-                          textStyle: TextStyle(
-                            fontFamily: bodyFontOf(context),
-                            fontSize: 17,
+                      if (verse.hasPassage) ...[
+                        const SizedBox(height: 8),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            foregroundColor: Palette.saffron,
+                            minimumSize: const Size.fromHeight(44),
+                            textStyle: TextStyle(
+                              fontFamily: bodyFontOf(context),
+                              fontSize: 17,
+                            ),
+                          ),
+                          onPressed: () =>
+                              TodayVerseCard.openPassage(context, verse),
+                          child: Text(
+                            l10n.readFullPassage(
+                              context.digits(verse.passageStart!),
+                              context.digits(verse.passageEnd!),
+                            ),
+                            textAlign: TextAlign.center,
                           ),
                         ),
-                        onPressed: () =>
-                            TodayVerseCard.openPassage(context, verse),
-                        child: Text(
-                          l10n.readFullPassage(
-                            context.digits(verse.passageStart!),
-                            context.digits(verse.passageEnd!),
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                      ],
+                      const SizedBox(height: 24),
                     ],
-                    const SizedBox(height: 24),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -211,13 +233,13 @@ class _SimpleHomeState extends State<SimpleHome> {
                 children: [
                   FilledButton.icon(
                     style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(68),
+                      minimumSize: const Size.fromHeight(56),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
                       textStyle: TextStyle(
                         fontFamily: bodyFontOf(context),
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -240,9 +262,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                         child: _BigButton(
                           label: l10n.previousVerse,
                           border: Palette.line,
-                          onTap: prev == null
-                              ? null
-                              : () => setState(() => _verseId = prev.first.id),
+                          onTap: prev == null ? null : goPrev,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -250,14 +270,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                         child: _BigButton(
                           label: l10n.nextVerse,
                           border: Palette.teal,
-                          onTap: next == null
-                              ? null
-                              : () {
-                                  for (final v in group) {
-                                    state.markRead(v.id);
-                                  }
-                                  setState(() => _verseId = next.first.id);
-                                },
+                          onTap: next == null ? null : goNext,
                         ),
                       ),
                     ],
@@ -266,7 +279,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                   TextButton.icon(
                     style: TextButton.styleFrom(
                       foregroundColor: Palette.muted,
-                      minimumSize: const Size.fromHeight(44),
+                      minimumSize: const Size.fromHeight(40),
                       textStyle: TextStyle(
                         fontFamily: bodyFontOf(context),
                         fontSize: 16,
@@ -294,11 +307,13 @@ class _VerseHeading extends StatelessWidget {
     required this.label,
     required this.number,
     required this.size,
+    required this.favouriteId,
     this.backToToday,
   });
   final String label;
   final String number;
   final double size;
+  final String favouriteId;
   final VoidCallback? backToToday;
 
   @override
@@ -312,6 +327,7 @@ class _VerseHeading extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(
+                flex: 3,
                 child: Text(
                   label,
                   maxLines: 1,
@@ -341,7 +357,7 @@ class _VerseHeading extends StatelessWidget {
                     onPressed: backToToday,
                     icon: const Icon(Icons.today_outlined, size: 18),
                     label: Text(
-                      context.l10n.backToToday,
+                      context.l10n.navToday,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -352,72 +368,35 @@ class _VerseHeading extends StatelessWidget {
         ),
         SizedBox(
           height: (size + 6) * 1.35,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                number,
-                maxLines: 1,
-                softWrap: false,
-                style: TextStyle(
-                  fontSize: size + 6,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                  color: Palette.textBright,
+          child: Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      number,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        fontSize: size + 6,
+                        fontWeight: FontWeight.w700,
+                        height: 1.2,
+                        color: Palette.textBright,
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
+              FavouriteButton(verseId: favouriteId, size: 30),
+            ],
           ),
         ),
       ],
     );
   }
-}
-
-class _SquareButton extends StatelessWidget {
-  const _SquareButton({
-    this.label,
-    this.icon,
-    required this.tooltip,
-    required this.onTap,
-  });
-  final String? label;
-  final IconData? icon;
-  final String tooltip;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: Material(
-      color: Palette.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Palette.line, width: 2),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: SizedBox(
-          width: 56,
-          height: 56,
-          child: Center(
-            child: icon != null
-                ? Icon(icon, size: 26, color: Palette.text)
-                : Text(
-                    label!,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 class _BigButton extends StatelessWidget {
@@ -433,7 +412,7 @@ class _BigButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => OutlinedButton(
     style: OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(58),
+      minimumSize: const Size.fromHeight(52),
       backgroundColor: Palette.surface,
       foregroundColor: Palette.text,
       side: BorderSide(color: border, width: 2),
@@ -445,6 +424,9 @@ class _BigButton extends StatelessWidget {
       ),
     ),
     onPressed: onTap,
-    child: Text(label, textAlign: TextAlign.center),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(label, maxLines: 1, textAlign: TextAlign.center),
+    ),
   );
 }

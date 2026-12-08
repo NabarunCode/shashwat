@@ -240,5 +240,20 @@
   "updateLater": "Later",
   "updateDownloading": "Downloading the update. Keep reading.",
   "updateReady": "Update downloaded. Restart to use it.",
-  "updateRestart": "Restart"
+  "updateRestart": "Restart",
+  "textSizeLevel": "Text size {level}. Tap to change.",
+  "continueWhere": "Continue where you left off",
+  "favourites": "Favourites",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "favouritesEmpty": "Tap the star on any verse to keep it here.",
+  "browseVerses": "All chapters and verses",
+  "swipeHint": "Swipe left or right for the next or previous verse.",
+  "@textSizeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  }
 }

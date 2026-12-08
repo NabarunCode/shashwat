@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../data/verse_text.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 
 /// Opens the verse screen at [verse]. Swiping moves through [within] (a
@@ -79,12 +81,24 @@ class _VerseScreenState extends State<VerseScreen> {
     _markRead();
   }
 
+  /// Marks the verse read and remembers it, so the app reopens here.
   void _markRead() {
     final id = _verses[_page].id;
     // After this frame, so marking progress never rebuilds during a build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppScope.state(context).markRead(id);
+      if (!mounted) return;
+      final state = AppScope.state(context);
+      state.markRead(id);
+      state.lastVerseId = id;
     });
+  }
+
+  /// Opens this verse in Simple view (big text, Listen, Previous, Next).
+  void _openSimple() {
+    final state = AppScope.state(context);
+    state.lastVerseId = _verses[_page].id;
+    state.mode = AppMode.simple;
+    Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
   @override
@@ -105,7 +119,40 @@ class _VerseScreenState extends State<VerseScreen> {
     final verse = _verses[_page];
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title ?? l10n.verseTitle(context.digits(verse.id))),
+        // The verse number on top (it changes as you swipe), the chapter or
+        // passage under it, small.
+        titleSpacing: 0,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.verseTitle(
+                context.verseLabel(AppScope.library(context).groupOf(verse)),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (widget.title != null)
+              Text(
+                widget.title!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 13, color: Palette.muted),
+              ),
+          ],
+        ),
+        actions: [
+          FavouriteButton(verseId: verse.id),
+          IconButton(
+            tooltip: l10n.switchToSimple,
+            onPressed: _openSimple,
+            icon: const Icon(Icons.text_fields),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(right: 8),
+            child: TextSizeButton(),
+          ),
+        ],
       ),
       body: PageView.builder(
         controller: _controller,
@@ -176,6 +223,7 @@ class _VersePage extends StatelessWidget {
     final useBengali = lang == ContentLanguage.bn && verse.bengali != null;
     final script = useBengali ? verse.bengali : verse.devanagari;
     final speaker = speakerLabel(context, verse.speaker);
+    final scale = state.textScale;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -224,7 +272,7 @@ class _VersePage extends StatelessWidget {
             selectable: true,
             style: TextStyle(
               fontFamily: useBengali ? bodyFontFor(lang) : titleFont,
-              fontSize: 19,
+              fontSize: 19 * scale,
               height: 1.6,
               color: Palette.sanskrit,
             ),
@@ -247,6 +295,7 @@ class _VersePage extends StatelessWidget {
             children: [
               for (final w in verse.words)
                 _WordChip(
+                  scale: scale,
                   sa: w.sa,
                   meaning: w.meaning[lang.name] ?? w.meaning['en'] ?? '',
                 ),
@@ -259,8 +308,9 @@ class _VersePage extends StatelessWidget {
 }
 
 class _WordChip extends StatelessWidget {
-  const _WordChip({required this.sa, required this.meaning});
+  const _WordChip({required this.sa, required this.meaning, this.scale = 1});
   final String sa, meaning;
+  final double scale;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -271,6 +321,7 @@ class _WordChip extends StatelessWidget {
       borderRadius: BorderRadius.circular(10),
     ),
     child: Text.rich(
+      style: TextStyle(fontSize: 15 * scale),
       TextSpan(
         children: [
           TextSpan(
@@ -295,7 +346,7 @@ class VerseTextView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final size = compact ? 16.0 : 19.0;
+    final size = (compact ? 16.0 : 19.0) * AppScope.state(context).textScale;
     if (text.isEmpty) {
       return Text(
         text.isWords ? l10n.wordsNotReady : l10n.noTranslationYet,

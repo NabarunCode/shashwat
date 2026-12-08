@@ -35,9 +35,14 @@ class WeeklyRhythm extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 2),
                   child: Column(
                     children: [
-                      Text(
-                        labels[i],
-                        style: TextStyle(fontSize: 11, color: Palette.muted),
+                      // One line always, even for two-letter Bengali days.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          labels[i],
+                          maxLines: 1,
+                          style: TextStyle(fontSize: 11, color: Palette.muted),
+                        ),
                       ),
                       const SizedBox(height: 4),
                       _Pill(
