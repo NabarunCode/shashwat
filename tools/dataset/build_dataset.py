@@ -43,6 +43,28 @@ CHAPTERS = [
     ("मोक्षसंन्यासयोग", "Freedom Through Letting Go"),
 ]
 
+# Plain chapter names in Hindi and Kolkata-style Bengali (D22), same order
+CHAPTER_NAMES_HI_BN = [
+    ("अर्जुन का विषाद", "অর্জুনের বিষাদ"),
+    ("ज्ञान का मार्ग", "জ্ঞানের পথ"),
+    ("कर्म का मार्ग", "কর্মের পথ"),
+    ("ज्ञान और कर्म", "জ্ঞান আর কর্ম"),
+    ("कर्म का त्याग", "কর্ম ছেড়ে দেওয়া"),
+    ("ध्यान", "ধ্যান"),
+    ("ज्ञान और विज्ञान", "জ্ঞান আর বিজ্ঞান"),
+    ("अविनाशी ब्रह्म", "অবিনাশী ব্রহ্ম"),
+    ("राजविद्या, परम रहस्य", "রাজবিদ্যা, পরম রহস্য"),
+    ("दिव्य विभूतियाँ", "দিব্য বিভূতি"),
+    ("विश्वरूप का दर्शन", "বিশ্বরূপ দর্শন"),
+    ("भक्ति का मार्ग", "ভক্তির পথ"),
+    ("क्षेत्र और क्षेत्रज्ञ", "ক্ষেত্র আর ক্ষেত্রজ্ঞ"),
+    ("तीन गुण", "তিন গুণ"),
+    ("पुरुषोत्तम", "পুরুষোত্তম"),
+    ("दैवी और आसुरी स्वभाव", "দৈবী আর আসুরী স্বভাব"),
+    ("तीन प्रकार की श्रद्धा", "তিন রকম শ্রদ্ধা"),
+    ("त्याग से मुक्ति", "ত্যাগে মুক্তি"),
+]
+
 SPEAKERS = {
     "धृतराष्ट्र उवाच": "dhritarashtra",
     "सञ्जय उवाच": "sanjaya",
@@ -276,6 +298,11 @@ def build_verses():
 
     besant = {ch: parse_besant(ch) for ch in range(1, 19)}
     own = json.loads((OUT / "translations" / "en_shashwat.json").read_text("utf-8"))["verses"]
+    # Hindi and Bengali Plain, written for Shashwat (D22); may be partial while in progress
+    own_hi_bn = {}
+    for lang in ("hi", "bn"):
+        f = OUT / "translations" / f"{lang}_shashwat.json"
+        own_hi_bn[lang] = json.loads(f.read_text("utf-8"))["verses"] if f.exists() else {}
     # Besant follows the source's 1.20/1.21 split; move the same clause in English.
     clause = "And spake this word to Hrishîkesha, O Lord of Earth: "
     sa21, en21 = besant[1][21]
@@ -322,11 +349,13 @@ def build_verses():
             "words": [],
             "translations": {
                 "en": en,
-                "hi": {"faithful": None, "plain": None, "everyday": None},
-                "bn": {"faithful": None, "plain": None, "everyday": None},
+                **{lang: {"faithful": None, "plain": own_hi_bn[lang].get(vid, {}).get("plain"),
+                          "everyday": None} for lang in ("hi", "bn")},
             },
             # which source each filled translation comes from (ids in "sources")
-            "translation_sources": {"en": en_src},
+            "translation_sources": {"en": en_src, **{
+                lang: {"plain": f"{lang}-shashwat"} for lang in ("hi", "bn")
+                if own_hi_bn[lang].get(vid, {}).get("plain")}},
             "passage": passages.get(vid),
             "picture": {"motif": PICTURES[vid]} if vid in PICTURES else None,
             "sources": ["sa-gitasupersite"] + (["corrected"] if sid in CORRECTIONS or sid in ("1.20", "1.21") else []),
@@ -387,10 +416,14 @@ SOURCES = [
      "licence": "CC0"},
     {"id": "en-shashwat", "credit": "Shashwat translation (draft)", "title": "Shashwat's own English, written from the Sanskrit; draft pending scholar review. Source file: data/translations/en_shashwat.json",
      "licence": "Ours, CC0"},
+    {"id": "hi-shashwat", "credit": "शाश्वत अनुवाद (प्रारूप)", "title": "Shashwat's own Hindi (Plain), written from the Sanskrit; draft pending scholar review. Source file: data/translations/hi_shashwat.json",
+     "licence": "Ours, CC0"},
+    {"id": "bn-shashwat", "credit": "শাশ্বত অনুবাদ (খসড়া)", "title": "Shashwat's own Bengali (Plain, Kolkata style), written from the Sanskrit; draft pending scholar review. Source file: data/translations/bn_shashwat.json",
+     "licence": "Ours, CC0"},
     {"id": "en-besant", "credit": "Annie Besant, 1922", "title": "Annie Besant, The Bhagavad-Gita, 4th edition (G. A. Natesan, Madras, 1922), transcribed on Wikisource",
      "licence": "Public domain (published 1922; Besant died 1933). Footnotes left out."},
     {"id": "en-arnold", "credit": "Edwin Arnold, 1885", "title": "Edwin Arnold, The Song Celestial (1885), Project Gutenberg eBook #2388", "licence": "Public domain (Arnold died 1904)"},
-    {"id": "app-names", "title": "English chapter names written for this app", "licence": "CC0"},
+    {"id": "app-names", "title": "English, Hindi and Bengali chapter names written for this app", "licence": "CC0"},
 ]
 
 
@@ -405,7 +438,7 @@ def main():
                 "name_sa": sa,
                 "name_iast": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.IAST),
                 "name_bengali": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.BENGALI),
-                "name": {"en": en, "hi": None, "bn": None},
+                "name": {"en": en, "hi": CHAPTER_NAMES_HI_BN[i][0], "bn": CHAPTER_NAMES_HI_BN[i][1]},
                 "verse_count": VERSE_COUNTS[i],
                 "wisdom_count": sum(1 for v in verses if v["chapter"] == i + 1 and v["wisdom"]),
             }
