@@ -35,7 +35,7 @@ for 14 days in a row, so the 14-day clock matters most now.
 
 ## In progress
 - Fixing the 11 UI issues found on the phone.
-- Emulator tests on GitHub Actions (D16, PR #9): two Android emulators walk
+- Emulator tests on GitHub Actions (D17, PR #9): two Android emulators walk
   through the app on every app PR and save a screenshot of each step.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
