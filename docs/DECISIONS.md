@@ -125,7 +125,7 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Production access needs 12 or more testers opted in for 14 days in a row.
   The app is not public yet.
 
-### D16. Fixes from the first phone test (8 Dec 2026)
+### D17. Fixes from the first phone test (8 Dec 2026)
 Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
 - Simple mode verse heading is always two fixed lines: a small label ("Today's
   verse", or "Verse" after Previous/Next, with "Back to today's verse") and
