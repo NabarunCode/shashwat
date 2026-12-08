@@ -230,5 +230,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "showFullVerse": "Show full verse",
+  "showLessVerse": "Show less",
+  "alwaysFullSanskrit": "Always show the full Sanskrit",
+  "alwaysFullSanskritHint": "Otherwise the meaning comes first and the Sanskrit shows one line."
 }

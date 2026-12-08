@@ -315,4 +315,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String chapterVersesOf(String shown, String total) {
     return '$shown of $total verses';
   }
+
+  @override
+  String get showFullVerse => 'Show full verse';
+
+  @override
+  String get showLessVerse => 'Show less';
+
+  @override
+  String get alwaysFullSanskrit => 'Always show the full Sanskrit';
+
+  @override
+  String get alwaysFullSanskritHint =>
+      'Otherwise the meaning comes first and the Sanskrit shows one line.';
 }

@@ -152,6 +152,12 @@ open the app for the meaning, so it comes first without scrolling.
   will read it, and many elders read it in Bengali script.
 - The home screen picture becomes a shorter banner; full size stays in Full
   view and on share cards.
+- As built (PR #11): applies to Simple home, the Full home card and the verse
+  screen, in all three languages. "First line" means the first half-verse
+  when it fits on one line, else its first pada. Simple home banner is 110 px
+  high (was 170); the Full home card keeps its short 118 px picture and the
+  verse screen its 150 px one. The open/closed choice and the Settings switch
+  are the same setting.
 - Numbering note: D16 is reserved for emulator tests (PR #9).
 
 ## Pending (not locked)

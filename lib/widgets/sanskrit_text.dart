@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../state/scope.dart';
+import '../theme.dart';
+import 'l10n_ext.dart';
+
 /// Shows a Sanskrit verse so a line never breaks in the middle of a pada.
 ///
 /// The data holds one half-verse per line. When a half-verse fits the screen
@@ -157,3 +161,80 @@ bool _isMark(int c) =>
     (c >= 0x09BC && c <= 0x09CC) ||
     c == 0x09D7 ||
     (c >= 0x09E2 && c <= 0x09E3);
+
+/// The Sanskrit verse under its meaning: by default only its first line (the
+/// first pada), with "Show full verse" to open it in place. The choice is
+/// remembered (AppState.fullSanskrit), so a chanter opens it once.
+class SanskritBlock extends StatelessWidget {
+  const SanskritBlock(
+    this.text, {
+    super.key,
+    required this.style,
+    this.selectable = false,
+    this.toggleSize = 15,
+  });
+
+  final String text;
+  final TextStyle style;
+  final bool selectable;
+  final double toggleSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.state(context);
+    final l10n = context.l10n;
+    final full = state.fullSanskrit;
+    final firstLine = text.split('\n').first;
+    final collapsible =
+        firstLine.trim() != text.trim() || splitPadas(firstLine).length > 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (full || !collapsible)
+          SanskritText(text, style: style, selectable: selectable)
+        else
+          LayoutBuilder(
+            builder: (context, constraints) {
+              // The first half-verse when it fits on one line, else its
+              // first pada.
+              final line = '$firstLine …';
+              final painter = TextPainter(
+                text: TextSpan(
+                  text: line,
+                  style: DefaultTextStyle.of(context).style.merge(style),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                maxLines: 1,
+              )..layout();
+              final fits = painter.width <= constraints.maxWidth;
+              painter.dispose();
+              return Text(
+                fits ? line : '${splitPadas(firstLine).first} …',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: style,
+              );
+            },
+          ),
+        if (collapsible)
+          TextButton.icon(
+            style: TextButton.styleFrom(
+              foregroundColor: Palette.teal,
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 40),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              textStyle: TextStyle(
+                fontFamily: bodyFontOf(context),
+                fontSize: toggleSize,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            onPressed: () => state.fullSanskrit = !full,
+            icon: Icon(full ? Icons.expand_less : Icons.expand_more, size: 20),
+            label: Text(full ? l10n.showLessVerse : l10n.showFullVerse),
+          ),
+      ],
+    );
+  }
+}

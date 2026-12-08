@@ -38,6 +38,7 @@ class AppState extends ChangeNotifier {
   static const _kActiveDays = 'active_days';
   static const _kReadVerses = 'read_verses';
   static const _kRevealAll = 'reveal_all';
+  static const _kFullSanskrit = 'full_sanskrit';
   static const _kTheme = 'theme';
   static const _kPath = 'reading_path';
 
@@ -117,6 +118,15 @@ class AppState extends ChangeNotifier {
   bool get showRhythm => revealAll || activeDays.length >= 3;
   bool get showCards =>
       revealAll || _today().difference(_firstLaunch).inDays >= 7;
+
+  /// Show every line of the Sanskrit verse. Off by default: the meaning comes
+  /// first and the Sanskrit shows its first line with "Show full verse".
+  /// Opening it once keeps it open; Settings has the same switch.
+  bool get fullSanskrit => _prefs.getBool(_kFullSanskrit) ?? false;
+  set fullSanskrit(bool v) {
+    _prefs.setBool(_kFullSanskrit, v);
+    notifyListeners();
+  }
 
   /// Testers' switch (Settings, debug builds) to see every feature at once.
   bool get revealAll => _prefs.getBool(_kRevealAll) ?? false;

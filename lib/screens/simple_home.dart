@@ -138,22 +138,10 @@ class _SimpleHomeState extends State<SimpleHome> {
                       motif: verse.pictureMotif,
                       seed: verse.id,
                       semanticLabel: l10n.pictureLabel(id),
-                      height: 170,
+                      // A short banner, so the meaning shows without scrolling.
+                      height: 110,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    const SizedBox(height: 14),
-                    if (sanskrit != null)
-                      SanskritText(
-                        sanskrit,
-                        style: TextStyle(
-                          fontSize: size,
-                          height: 1.5,
-                          color: Palette.sanskrit,
-                          fontFamily: lang == ContentLanguage.bn
-                              ? bodyFontFor(lang)
-                              : titleFont,
-                        ),
-                      ),
                     const SizedBox(height: 14),
                     if (fallbackNote != null) ...[
                       Text(
@@ -173,6 +161,20 @@ class _SimpleHomeState extends State<SimpleHome> {
                       ),
                     ),
                     TranslationCredit(text: meaning, fontSize: 15),
+                    if (sanskrit != null) ...[
+                      const SizedBox(height: 16),
+                      SanskritBlock(
+                        sanskrit,
+                        style: TextStyle(
+                          fontSize: size,
+                          height: 1.5,
+                          color: Palette.sanskrit,
+                          fontFamily: lang == ContentLanguage.bn
+                              ? bodyFontFor(lang)
+                              : titleFont,
+                        ),
+                      ),
+                    ],
                     if (verse.hasPassage) ...[
                       const SizedBox(height: 8),
                       TextButton(

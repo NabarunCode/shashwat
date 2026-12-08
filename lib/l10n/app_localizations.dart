@@ -600,6 +600,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{shown} of {total} verses'**
   String chapterVersesOf(String shown, String total);
+
+  /// No description provided for @showFullVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Show full verse'**
+  String get showFullVerse;
+
+  /// No description provided for @showLessVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLessVerse;
+
+  /// No description provided for @alwaysFullSanskrit.
+  ///
+  /// In en, this message translates to:
+  /// **'Always show the full Sanskrit'**
+  String get alwaysFullSanskrit;
+
+  /// No description provided for @alwaysFullSanskritHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise the meaning comes first and the Sanskrit shows one line.'**
+  String get alwaysFullSanskritHint;
 }
 
 class _AppLocalizationsDelegate
