@@ -143,4 +143,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsOneWidget);
   });
+
+  testWidgets('Sanskrit shows one line until opened, and stays open', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'simple'});
+    expect(state.fullSanskrit, isFalse);
+    await tester.dragUntilVisible(
+      find.text('Show full verse'),
+      find.byType(Scrollable).first,
+      const Offset(0, -100),
+    );
+    await tester.tap(find.text('Show full verse'));
+    await tester.pumpAndSettle();
+    expect(state.fullSanskrit, isTrue);
+    expect(find.text('Show less'), findsOneWidget);
+    // Remembered across verses.
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Show less'), findsOneWidget);
+  });
 }

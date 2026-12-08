@@ -40,7 +40,7 @@ for 14 days in a row, so the 14-day clock matters most now.
 ## In progress
 - Meaning-first verse layout (D18): translation first, Sanskrit collapsed to
   its first line with "Show full verse", Settings switch "Always show full
-  Sanskrit", smaller home picture banner. Built after the emulator results.
+  Sanskrit", smaller home picture banner. In PR #11.
 - PR #9: emulator tests on GitHub Actions across screen sizes (D16).
 - Ship version 1.0.1 to the closed test (fixes from PR #10).
 - PR #8: store listing text, privacy policy and graphics into the repo.

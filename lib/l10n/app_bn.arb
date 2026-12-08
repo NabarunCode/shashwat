@@ -83,5 +83,9 @@
   "pathWisdom": "জ্ঞানের পথ",
   "pathFullHint": "প্রতিটা শ্লোক, পরপর, গল্পসহ।",
   "pathWisdomHint": "শুধু যে শ্লোকগুলো শেখায়, পরপর। ছোট পাঠ।",
-  "chapterVersesOf": "{total}-র মধ্যে {shown}টা শ্লোক"
+  "chapterVersesOf": "{total}-র মধ্যে {shown}টা শ্লোক",
+  "showFullVerse": "পুরো শ্লোক দেখুন",
+  "showLessVerse": "কম দেখান",
+  "alwaysFullSanskrit": "সবসময় পুরো সংস্কৃত শ্লোক দেখান",
+  "alwaysFullSanskritHint": "না হলে আগে মানে, আর সংস্কৃতের একটা লাইন দেখানো হবে।"
 }

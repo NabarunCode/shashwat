@@ -76,6 +76,17 @@ class SettingsScreen extends StatelessWidget {
             selected: {state.themeChoice},
             onSelectionChanged: (s) => state.themeChoice = s.first,
           ),
+          const SizedBox(height: 16),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.alwaysFullSanskrit),
+            subtitle: Text(
+              l10n.alwaysFullSanskritHint,
+              style: TextStyle(color: Palette.muted),
+            ),
+            value: state.fullSanskrit,
+            onChanged: (v) => state.fullSanskrit = v,
+          ),
           if (kDebugMode) ...[
             const SizedBox(height: 24),
             SwitchListTile(

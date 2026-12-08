@@ -211,8 +211,15 @@ class _VersePage extends StatelessWidget {
           ),
           const SizedBox(height: 6),
         ],
+        TranslationModeSwitch(
+          value: mode,
+          onChanged: (m) => state.translationMode = m,
+        ),
+        const SizedBox(height: 12),
+        VerseTextView(text: textFor(verse, mode, lang)),
         if (script != null) ...[
-          SanskritText(
+          const SizedBox(height: 16),
+          SanskritBlock(
             script,
             selectable: true,
             style: TextStyle(
@@ -222,14 +229,7 @@ class _VersePage extends StatelessWidget {
               color: Palette.sanskrit,
             ),
           ),
-          const SizedBox(height: 16),
         ],
-        TranslationModeSwitch(
-          value: mode,
-          onChanged: (m) => state.translationMode = m,
-        ),
-        const SizedBox(height: 12),
-        VerseTextView(text: textFor(verse, mode, lang)),
         if (mode != TranslationMode.word && verse.words.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text(

@@ -311,4 +311,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String chapterVersesOf(String shown, String total) {
     return '$total में से $shown श्लोक';
   }
+
+  @override
+  String get showFullVerse => 'पूरा श्लोक देखें';
+
+  @override
+  String get showLessVerse => 'कम दिखाएँ';
+
+  @override
+  String get alwaysFullSanskrit => 'हमेशा पूरा संस्कृत श्लोक दिखाएँ';
+
+  @override
+  String get alwaysFullSanskritHint =>
+      'नहीं तो पहले अर्थ, और संस्कृत की एक पंक्ति दिखेगी।';
 }
