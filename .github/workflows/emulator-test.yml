@@ -93,6 +93,22 @@ jobs:
 
       - run: flutter pub get
 
+      # The app build needs CMake 3.22.1 (a plugin's native code). Gradle
+      # downloads it mid-build with no retry, and one corrupt download failed
+      # a run; install it up front and retry if the download is bad.
+      - name: Install CMake for the Android build
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          sdkm="$(command -v sdkmanager || echo "$sdk/cmdline-tools/latest/bin/sdkmanager")"
+          for i in 1 2 3; do
+            yes | "$sdkm" --install 'cmake;3.22.1' > /dev/null \
+              && [ -x "$sdk/cmake/3.22.1/bin/cmake" ] && break
+            echo "CMake install attempt $i failed, retrying"
+            rm -rf "$sdk/cmake/3.22.1"
+            sleep 10
+          done
+          "$sdk/cmake/3.22.1/bin/cmake" --version
+
       # Build the normal app now, before the emulator starts. Building it
       # later, beside a running Pixel 7 emulator, ran the runner out of memory
       # and GitHub shut the job down after the tests had passed.
