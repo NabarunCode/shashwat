@@ -83,8 +83,9 @@ class _WheelPainter extends CustomPainter {
       final share = (progress[chapter] ?? 0).clamp(0.0, 1.0);
       if (share > 0) {
         p.color = Palette.teal;
-        // At least a dot, so one verse read is visible.
-        canvas.drawLine(c + dir * 12, c + dir * (12 + 26 * share), p);
+        // At least a quarter spoke, so one verse read is visible.
+        final len = 26 * math.max(share, 0.25);
+        canvas.drawLine(c + dir * 14, c + dir * (14 + len - 2), p);
       }
     }
     canvas.drawCircle(c, 11, Paint()..color = Palette.ground);
