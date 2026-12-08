@@ -54,7 +54,7 @@ done (D14); closed test live 8 Dec 2026, app not public yet (D15).
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).
-Emulator tests run on GitHub Actions for every app PR (D17).
+Emulator tests run on GitHub Actions for every app PR (D16).
 Pending: on-device build route.
 
 ## How to work with Nabarun

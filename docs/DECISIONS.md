@@ -125,7 +125,7 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Production access needs 12 or more testers opted in for 14 days in a row.
   The app is not public yet.
 
-### D17. Emulator tests on GitHub Actions (8 Dec 2026)
+### D16. Emulator tests on GitHub Actions (8 Dec 2026)
 - Nabarun asked (8 Dec) for every build to be installed and tested on our
   side before it reaches his phone. Cloud sessions can't download the Android
   SDK, so the emulators run on GitHub Actions (`emulator-test.yml`, with
