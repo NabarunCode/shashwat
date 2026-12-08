@@ -475,15 +475,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chaptersButton => 'अध्याय';
 
   @override
-  String get captionLanguage => 'भाषा';
-
-  @override
-  String get captionText => 'बड़े अक्षर';
-
-  @override
-  String get captionSettings => 'सेटिंग्स';
-
-  @override
   String get feelExam => 'परीक्षा से पहले';
 
   @override

@@ -476,15 +476,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chaptersButton => 'Chapters';
 
   @override
-  String get captionLanguage => 'Language';
-
-  @override
-  String get captionText => 'Text size';
-
-  @override
-  String get captionSettings => 'Settings';
-
-  @override
   String get feelExam => 'Before an exam';
 
   @override

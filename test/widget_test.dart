@@ -170,10 +170,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.fullSanskrit, isTrue);
     expect(find.text('Show less'), findsOneWidget);
-    // Remembered across verses.
+    // Remembered across verses. The next verse opens at its top, so scroll
+    // down to its Sanskrit.
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
+    await tester.dragUntilVisible(
+      find.text('Show less'),
+      find.byType(ListView).first,
+      const Offset(0, -100),
+    );
     expect(find.text('Show less'), findsOneWidget);
+    expect(find.text('Show full verse'), findsNothing);
   });
 
   // Review changes (D23).
@@ -234,5 +241,46 @@ void main() {
     await tester.tap(find.text('1922'));
     await tester.pumpAndSettle();
     expect(state.translationMode, TranslationMode.classic);
+  });
+
+  testWidgets('Simple swipe follows the finger and settles on the next verse', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'simple', 'last_verse': '2.47'});
+    final pager = find.byType(PageView);
+    final page = find.byKey(const ValueKey('simple-page-2.47'));
+    final x0 = tester.getTopLeft(page).dx;
+    // A slow half drag moves the verse with the finger, nothing is saved yet.
+    final g = await tester.startGesture(tester.getCenter(pager));
+    await g.moveBy(const Offset(-60, 0));
+    await g.moveBy(const Offset(-60, 0));
+    await tester.pump();
+    expect(tester.getTopLeft(page).dx, lessThan(x0 - 50));
+    expect(state.lastVerseId, '2.47');
+    // A short drag let go springs back to the same verse.
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(page).dx, x0);
+    expect(state.lastVerseId, '2.47');
+    // Next slides over and saves the move when it lands.
+    await tester.tap(find.text('Next'));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(state.lastVerseId, '2.47');
+    await tester.pumpAndSettle();
+    expect(state.lastVerseId, '2.54');
+    expect(state.readVerses, contains('2.47'));
+    await tester.tap(find.text('Previous'));
+    await tester.pumpAndSettle();
+    expect(state.lastVerseId, '2.47');
+  });
+
+  testWidgets('With animations off, Next moves at once', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final state = await pump(tester, {'mode': 'simple', 'last_verse': '2.47'});
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(state.lastVerseId, '2.54');
   });
 }

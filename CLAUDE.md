@@ -60,6 +60,8 @@ Hindi and Bengali Plain meanings written by Claude, scholar-reviewed (D22).
 UX review panel (D23): Read/Next are the main buttons, Listen quiet until audio;
 bar Today/Read/Feelings; Feelings list + Tele-MANAS; read after 8 s or Next;
 Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
+Header buttons round in both views, no captions, overruling D23; verse swipe
+follows the finger and settles softly, off with "Remove animations" (D25).
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).

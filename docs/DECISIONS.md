@@ -290,5 +290,21 @@ your panel", 8 Dec) and the recommended answer to each open call.
 - The optional Play Integrity and device checks in Play Console were
   deliberately left off.
 
+### D25. Same round header buttons in both views; fluid swipe (8 Dec 2026)
+- Simple view's Language, Text size and Settings buttons are now the same
+  48 px round buttons as Full view, with no words under them. The A+ button
+  still shows the level (1x to 1.75x). Nabarun's call: he prefers the round
+  icons and one look in both views. This overrules the D23 panel advice
+  (squares with captions for elders); the buttons keep their spoken labels
+  and long-press tooltips for screen readers.
+- Swiping between verses now turns like a page: the verse follows the
+  finger, the next one slides in beside it, and it settles with a soft spring
+  (no bounce). A short drag springs back. Previous and Next play the same
+  slide (320 ms). The page leaving fades a little and drifts back. In Simple
+  view the header stays put while the verse moves. The full verse screen uses
+  the same feel. With Android "Remove animations" on, nothing fades and the
+  buttons move at once.
+- Each new verse opens at its top.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
