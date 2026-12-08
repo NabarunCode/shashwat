@@ -139,5 +139,20 @@ Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
   verses get a scene picked from the verse number until the FLUX cards arrive.
 - Launcher icon: the diya (adaptive icon, Android 8+).
 
+### D18. Meaning-first verse layout (8 Dec 2026)
+Design decision, approved by Nabarun after the first phone test. Most people
+open the app for the meaning, so it comes first without scrolling.
+- Order under the verse number: the translation in the chosen language,
+  then the Sanskrit.
+- Sanskrit is collapsed to its first line, with a "Show full verse" toggle
+  that opens all lines in place.
+- The choice is remembered per user, and Settings gets an "Always show full
+  Sanskrit" switch for chanters and students.
+- Sanskrit is never hidden entirely: it is what makes this a Gita app, Listen
+  will read it, and many elders read it in Bengali script.
+- The home screen picture becomes a shorter banner; full size stays in Full
+  view and on share cards.
+- Numbering note: D16 is reserved for emulator tests (PR #9).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

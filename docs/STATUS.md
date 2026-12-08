@@ -13,7 +13,7 @@ Tester count: 6 on the list. Production access needs 12 or more opted in
 for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D15) on main.
+- Planning docs, design mockups and the decisions log (D1 to D18) on main.
 - Verse dataset merged (PR #1): 700 verses plus 13.0 in Devanagari, Bengali
   script and IAST; our own Faithful and Plain English for every verse;
   Besant 1922 as the credited classic; Wisdom path tags; reading groups.
@@ -32,17 +32,21 @@ for 14 days in a row, so the 14-day clock matters most now.
 - Closed test track set up for all 178 countries; first release approved
   and live (D15).
 - Nabarun installed the Play build on his phone and reported 11 UI issues.
+- All 11 fixed and merged (PR #10, D17): diya launcher icon, steady two-line
+  verse heading, pada line breaks, "Listen · coming soon", per-verse
+  pictures, "translation coming soon" note for Bengali and Hindi, passages
+  for every verse. Version 1.0.1.
 
 ## In progress
-- PR #10: fixes for the 11 phone issues (D17): diya icon, steady verse
-  heading, pada line breaks, honest Listen label, fallback note, passages,
-  varied placeholder pictures. Ships as version 1.0.1.
-- Testing the app on emulators across screen sizes.
+- Meaning-first verse layout (D18): translation first, Sanskrit collapsed to
+  its first line with "Show full verse", Settings switch "Always show full
+  Sanskrit", smaller home picture banner. Built after the emulator results.
+- PR #9: emulator tests on GitHub Actions across screen sizes (D16).
+- Ship version 1.0.1 to the closed test (fixes from PR #10).
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
 
 ## Next
-- Ship a fixed closed-test release once the UI issues are done.
 - After 14 days with 12+ testers: apply for production access.
 - Scholar review of the English, chapter by chapter.
 - Hindi and Bengali translations, Everyday English, word meanings.
