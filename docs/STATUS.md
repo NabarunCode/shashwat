@@ -62,7 +62,8 @@ for 14 days in a row, so the 14-day clock matters most now.
 ## Next
 - After 14 days with 12+ testers: apply for production access.
 - Scholar review of the English, chapter by chapter.
-- Everyday English, word meanings, Hindi and Bengali chapter names.
+- Everyday English and word meanings. Hindi and Bengali Plain meanings and
+  chapter names are done (D22, PR #15) but are drafts awaiting the scholar's review.
 - Gita Jayanti, Sun 20 Dec 2026: announce and recruit more testers.
 
 ## Housekeeping
