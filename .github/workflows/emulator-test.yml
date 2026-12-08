@@ -1,4 +1,4 @@
-# Tests the app on Android emulators before it reaches a phone (D14).
+# Tests the app on Android emulators before it reaches a phone (D16).
 #
 # Each job starts an emulator, walks through the app (Welcome, Simple and Full
 # mode, English, Bengali and Hindi, light and dark, grouped verses, biggest
