@@ -1,8 +1,19 @@
-# Builds the signed app bundle (.aab) for Google Play. Run it by hand:
-# Actions tab > "Build Play bundle" > Run workflow. When it finishes (about
-# 10 minutes), download the bundle from the run's "Artifacts" section, unzip
-# it, and upload the .aab in Play Console (Test and release > Testing >
-# Internal testing > Create new release).
+# Builds the signed app bundle (.aab) for Google Play and, from main, uploads
+# it to the closed test by itself (D20).
+#
+# When it runs:
+# - on every merge to main that changes the app (lib, android, assets, data,
+#   pubspec), then the bundle goes straight to "Closed testing - Alpha";
+# - by hand: Actions tab > "Build Play bundle" > Run workflow. Run on main it
+#   also uploads; run on any other branch it only builds (a check), and the
+#   .aab is under the run's "Artifacts".
+#
+# Upload (D20): Google's Play Developer API through r0adkll/upload-google-play,
+# signed in as a Google Cloud service account whose JSON key is the
+# repository secret PLAY_SERVICE_ACCOUNT_JSON. The account has release rights
+# for this app only. Production is never touched: that stays a manual step
+# in Play Console. Without the secret the upload is skipped, not failed.
+# Setup steps: docs/PLAY-AUTO-UPLOAD.md.
 #
 # Signing (D13): the bundle is signed with our upload key, read from two
 # repository secrets, ANDROID_KEYSTORE_BASE64 and ANDROID_STORE_PASSWORD
@@ -17,6 +28,14 @@ name: Build Play bundle
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'data/gita.json'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
     tags: ['v*']
 
 concurrency:
@@ -70,6 +89,7 @@ jobs:
         run: flutter build appbundle --release --build-number=${{ github.run_number }}
 
       - name: Check it is signed with the upload key, not the debug key
+        id: bundle
         run: |
           AAB=build/app/outputs/bundle/release/app-release.aab
           keytool -printcert -jarfile "$AAB" | tee cert.txt
@@ -81,6 +101,7 @@ jobs:
           mkdir -p out
           cp "$AAB" "out/shashwat-${NAME}-code${{ github.run_number }}.aab"
           echo "Version name $NAME, version code ${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v5
         with:
@@ -88,6 +109,39 @@ jobs:
           path: out/*.aab
           retention-days: 30
           if-no-files-found: error
+
+      - name: Is the Play upload set up?
+        id: play
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "Not on main: built only, not uploaded." >> "$GITHUB_STEP_SUMMARY"
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$PLAY_JSON" ]; then
+            echo "::warning::PLAY_SERVICE_ACCOUNT_JSON is not set, so the bundle was not uploaded. See docs/PLAY-AUTO-UPLOAD.md."
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload to the closed test on Google Play
+        if: steps.play.outputs.upload == 'true'
+        uses: r0adkll/upload-google-play@v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: in.shashwat.gita
+          releaseFiles: out/*.aab
+          # "alpha" is the API name of "Closed testing - Alpha".
+          tracks: alpha
+          status: completed
+          releaseName: ${{ steps.bundle.outputs.name }} (code ${{ github.run_number }})
+          # Testers see "A new version is ready" (D19); 2 of 5 = gentle.
+          inAppUpdatePriority: 2
+
+      - name: Say where it went
+        if: steps.play.outputs.upload == 'true'
+        run: echo "Uploaded to Closed testing - Alpha. Google reviews it, then testers get it." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the key from the runner
         if: always()
