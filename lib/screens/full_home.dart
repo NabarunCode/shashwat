@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/chapter_notes.dart';
 import '../data/models.dart';
 import '../data/verse_text.dart';
 import '../state/app_state.dart';
@@ -153,7 +154,7 @@ class TodayTab extends StatelessWidget {
                   ),
                   Text(
                     date,
-                    style: TextStyle(fontSize: 13, color: Palette.muted),
+                    style: TextStyle(fontSize: 14, color: Palette.muted),
                   ),
                 ],
               ),
@@ -181,7 +182,7 @@ class TodayTab extends StatelessWidget {
               minimumSize: const Size(0, 48),
               padding: const EdgeInsets.symmetric(horizontal: 14),
               backgroundColor: Palette.surface,
-              foregroundColor: Palette.saffron,
+              foregroundColor: Palette.teal,
               side: BorderSide(color: Palette.line),
               shape: const StadiumBorder(),
             ),
@@ -298,6 +299,7 @@ class TodayTab extends StatelessWidget {
                       child: WeeklyRhythm(
                         days: state.thisWeek(),
                         todayIndex: state.todayIndex,
+                        startWeekday: state.weekStart.weekday,
                       ),
                     ),
                   ),
@@ -417,6 +419,8 @@ class TodayVerseCard extends StatelessWidget {
                 motif: verse.pictureMotif,
                 seed: verse.id,
                 semanticLabel: l10n.pictureLabel(id),
+                height: 90,
+                chapter: verse.chapter,
               ),
               Positioned(
                 left: 14,
@@ -451,6 +455,21 @@ class TodayVerseCard extends StatelessWidget {
                   value: mode,
                   onChanged: (m) => state.translationMode = m,
                 ),
+                if (chapterNote(verse.chapter, lang) case final note?) ...[
+                  const SizedBox(height: 8),
+                  // Where we are in the story, so a verse like 1.46 is
+                  // read in context (D23).
+                  Text(
+                    note,
+                    key: const ValueKey('chapter-note'),
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.35,
+                      fontStyle: FontStyle.italic,
+                      color: Palette.muted,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 90),

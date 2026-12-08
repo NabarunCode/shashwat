@@ -43,6 +43,7 @@ class AppState extends ChangeNotifier {
   static const _kFullSanskrit = 'full_sanskrit';
   static const _kTheme = 'theme';
   static const _kPath = 'reading_path';
+  static const _kShowRoman = 'show_roman';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -136,19 +137,27 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Days this week (Monday first) that were active, as 7 booleans.
-  List<bool> thisWeek() {
+  /// First day of the rhythm week. In the first 7 days after install the
+  /// week starts on the install day, so nobody starts a week already behind
+  /// (D23); after that, weeks start on Monday.
+  DateTime get weekStart {
     final today = _today();
-    final monday = today.subtract(Duration(days: today.weekday - 1));
+    if (today.difference(_firstLaunch).inDays < 7) return _firstLaunch;
+    return today.subtract(Duration(days: today.weekday - 1));
+  }
+
+  /// Days of this rhythm week that were active, as 7 booleans.
+  List<bool> thisWeek() {
+    final start = weekStart;
     final days = activeDays;
     return [
       for (var i = 0; i < 7; i++)
-        days.contains(_dateKey(monday.add(Duration(days: i)))),
+        days.contains(_dateKey(start.add(Duration(days: i)))),
     ];
   }
 
-  /// Index of today in [thisWeek], 0 for Monday.
-  int get todayIndex => _today().weekday - 1;
+  /// Index of today in [thisWeek].
+  int get todayIndex => _today().difference(weekStart).inDays;
 
   /// Gradual reveal in Full mode: rhythm after 3 active days, picture cards
   /// after the first week.
@@ -162,6 +171,14 @@ class AppState extends ChangeNotifier {
   bool get fullSanskrit => _prefs.getBool(_kFullSanskrit) ?? false;
   set fullSanskrit(bool v) {
     _prefs.setBool(_kFullSanskrit, v);
+    notifyListeners();
+  }
+
+  /// A roman-letter (IAST) line under the Sanskrit on the verse screen, for
+  /// pronunciation. On by default (D23).
+  bool get showRoman => _prefs.getBool(_kShowRoman) ?? true;
+  set showRoman(bool v) {
+    _prefs.setBool(_kShowRoman, v);
     notifyListeners();
   }
 

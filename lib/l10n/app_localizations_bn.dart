@@ -27,7 +27,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get welcomeFullBody =>
-      'অনুবাদের ধরন, শব্দের মানে, অধ্যায়-চক্র আর আরও অনেক কিছু, একটু একটু করে খুলবে।';
+      'অনুবাদের ধরন, অধ্যায়-চক্র আর আরও অনেক কিছু, একটু একটু করে খুলবে।';
 
   @override
   String get welcomeChangeLater =>
@@ -49,7 +49,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navCards => 'কার্ড';
 
   @override
-  String get navFeelings => 'মন';
+  String get navFeelings => 'মনের কথা';
 
   @override
   String todayBadge(String id) {
@@ -88,7 +88,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String continueReading(String start, String end) {
-    return 'পাঠ চালিয়ে যান: $start থেকে $end';
+    return 'পুরো পাঠটা পড়ুন: $start থেকে $end';
   }
 
   @override
@@ -221,7 +221,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settings => 'সেটিংস';
 
   @override
-  String get settingsMode => 'অ্যাপ কেমন দেখাবে';
+  String get settingsMode => 'পড়ার ধরন';
 
   @override
   String get phoneLanguage => 'ফোনের ভাষা';
@@ -231,7 +231,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get revealAllHint =>
-      'টেস্টারদের জন্য। সাধারণত ছন্দ ৩ দিন পরে আর কার্ড এক সপ্তাহ পরে দেখা যায়।';
+      'টেস্টারদের জন্য। সাধারণত সাপ্তাহিক অভ্যাস ৩ দিন পরে আর কার্ড এক সপ্তাহ পরে দেখা যায়।';
 
   @override
   String get sampleNotice =>
@@ -259,7 +259,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get promiseLine =>
-      'চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, নজরদারি নেই। ইন্টারনেট ছাড়াই চলে।';
+      'চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, কেউ আপনার ওপর নজর রাখে না। ইন্টারনেট ছাড়াই চলে।';
 
   @override
   String translationCredit(String name) {
@@ -304,7 +304,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pathWisdom => 'জ্ঞানের পথ';
 
   @override
-  String get pathFullHint => 'প্রতিটা শ্লোক, পরপর, গল্পসহ।';
+  String get pathFullHint => 'প্রতিটা শ্লোক, পরপর, প্রসঙ্গসহ।';
 
   @override
   String get pathWisdomHint =>
@@ -329,7 +329,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'না হলে আগে মানে, আর সংস্কৃতের একটা লাইন দেখানো হবে।';
 
   @override
-  String get updateAvailable => 'শাশ্বতের নতুন সংস্করণ এসেছে।';
+  String get updateAvailable => 'শাশ্বতের নতুন আপডেট এসেছে।';
 
   @override
   String get updateNow => 'আপডেট করুন';
@@ -458,4 +458,34 @@ class AppLocalizationsBn extends AppLocalizations {
   String weekDayOpen(String day) {
     return '$day: এখনও নয়';
   }
+
+  @override
+  String get welcomeNotSure => 'ঠিক বুঝতে পারছেন না? সহজ পাঠ দিয়ে শুরু করুন।';
+
+  @override
+  String get modeClassic => '১৯২২';
+
+  @override
+  String get showRoman => 'শ্লোক রোমান হরফেও দেখান';
+
+  @override
+  String get showRomanHint => 'সংস্কৃতের নিচে একটা লাইন, উচ্চারণে সুবিধে হবে।';
+
+  @override
+  String get chaptersButton => 'অধ্যায়';
+
+  @override
+  String get captionLanguage => 'ভাষা';
+
+  @override
+  String get captionText => 'বড় লেখা';
+
+  @override
+  String get captionSettings => 'সেটিংস';
+
+  @override
+  String get feelExam => 'পরীক্ষার আগে';
+
+  @override
+  String get feelHurt => 'কাছের কেউ কষ্ট দিয়েছে';
 }

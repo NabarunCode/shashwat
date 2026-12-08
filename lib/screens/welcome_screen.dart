@@ -62,6 +62,11 @@ class WelcomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
+              l10n.welcomeNotSure,
+              style: TextStyle(fontSize: 16, color: Palette.teal),
+            ),
+            const SizedBox(height: 6),
+            Text(
               l10n.welcomeChangeLater,
               style: TextStyle(fontSize: 15, color: Palette.muted),
             ),

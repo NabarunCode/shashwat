@@ -181,6 +181,7 @@ class LanguageButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HeaderButton(
     big: big,
+    caption: big ? context.l10n.captionLanguage : null,
     tooltip: context.l10n.languageLabel,
     onTap: () => showLanguageSheet(context),
     child: LanguageGlyphs(size: headerButtonSide(big: big)),
@@ -196,6 +197,7 @@ class SettingsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HeaderButton(
     big: big,
+    caption: big ? context.l10n.captionSettings : null,
     tooltip: context.l10n.settings,
     onTap: onTap,
     child: Icon(

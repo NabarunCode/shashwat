@@ -23,12 +23,17 @@ void main() {
     expect(s.showCards, isTrue);
   });
 
-  test('this week starts on Monday and counts active days', () async {
-    var now = DateTime(2026, 12, 9, 20); // Wednesday
+  test('the first week starts on install day, later weeks on Monday', () async {
+    var now = DateTime(2026, 12, 9, 20); // Wednesday, install day
     final s = await make(() => now);
     s.markRead('2.58');
-    expect(s.thisWeek(), [false, false, true, false, false, false, false]);
-    expect(s.todayIndex, 2);
+    // Nobody starts a week already behind (D23).
+    expect(s.weekStart, DateTime(2026, 12, 9));
+    expect(s.thisWeek(), [true, false, false, false, false, false, false]);
+    expect(s.todayIndex, 0);
+    now = DateTime(2026, 12, 18, 9); // Friday of the second week
+    expect(s.weekStart, DateTime(2026, 12, 14));
+    expect(s.todayIndex, 4);
   });
 
   test('text size cycles 1x to 1.75x and shows its level', () async {

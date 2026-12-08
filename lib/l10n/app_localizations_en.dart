@@ -27,7 +27,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeFullBody =>
-      'Translation modes, word meanings, the chapter wheel and more, shown a little at a time.';
+      'Translation modes, the chapter wheel and more, shown a little at a time.';
 
   @override
   String get welcomeChangeLater => 'You can change this any time in Settings.';
@@ -87,7 +87,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String continueReading(String start, String end) {
-    return 'Continue the reading: $start to $end';
+    return 'Read the full passage: $start to $end';
   }
 
   @override
@@ -222,7 +222,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get settingsMode => 'How the app looks';
+  String get settingsMode => 'Reading mode';
 
   @override
   String get phoneLanguage => 'Phone\'s language';
@@ -458,4 +458,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String weekDayOpen(String day) {
     return '$day: not yet';
   }
+
+  @override
+  String get welcomeNotSure => 'Not sure? Start with Simple.';
+
+  @override
+  String get modeClassic => '1922';
+
+  @override
+  String get showRoman => 'Show the verse in roman letters too';
+
+  @override
+  String get showRomanHint =>
+      'A line under the Sanskrit, to help with pronunciation.';
+
+  @override
+  String get chaptersButton => 'Chapters';
+
+  @override
+  String get captionLanguage => 'Language';
+
+  @override
+  String get captionText => 'Text size';
+
+  @override
+  String get captionSettings => 'Settings';
+
+  @override
+  String get feelExam => 'Before an exam';
+
+  @override
+  String get feelHurt => 'Hurt by someone close';
 }

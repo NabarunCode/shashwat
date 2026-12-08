@@ -27,7 +27,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get welcomeFullBody =>
-      'अनुवाद के तरीके, शब्दार्थ, अध्याय-चक्र और बहुत कुछ, धीरे-धीरे सामने आएगा।';
+      'अनुवाद के तरीके, अध्याय-चक्र और बहुत कुछ, धीरे-धीरे सामने आएगा।';
 
   @override
   String get welcomeChangeLater => 'इसे आप कभी भी सेटिंग्स में बदल सकते हैं।';
@@ -87,7 +87,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String continueReading(String start, String end) {
-    return 'पाठ जारी रखें: $start से $end';
+    return 'पूरा पाठ पढ़ें: $start से $end';
   }
 
   @override
@@ -220,7 +220,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settings => 'सेटिंग्स';
 
   @override
-  String get settingsMode => 'ऐप कैसा दिखे';
+  String get settingsMode => 'पढ़ने का तरीका';
 
   @override
   String get phoneLanguage => 'फ़ोन की भाषा';
@@ -457,4 +457,35 @@ class AppLocalizationsHi extends AppLocalizations {
   String weekDayOpen(String day) {
     return '$day: अभी नहीं';
   }
+
+  @override
+  String get welcomeNotSure => 'तय नहीं कर पा रहे? सरल से शुरू कीजिए।';
+
+  @override
+  String get modeClassic => '1922';
+
+  @override
+  String get showRoman => 'श्लोक रोमन लिपि में भी दिखाएँ';
+
+  @override
+  String get showRomanHint =>
+      'संस्कृत के नीचे एक पंक्ति, उच्चारण में मदद के लिए।';
+
+  @override
+  String get chaptersButton => 'अध्याय';
+
+  @override
+  String get captionLanguage => 'भाषा';
+
+  @override
+  String get captionText => 'बड़े अक्षर';
+
+  @override
+  String get captionSettings => 'सेटिंग्स';
+
+  @override
+  String get feelExam => 'परीक्षा से पहले';
+
+  @override
+  String get feelHurt => 'किसी अपने ने दुख दिया';
 }

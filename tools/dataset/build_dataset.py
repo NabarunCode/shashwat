@@ -24,10 +24,10 @@ VERSE_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 
 CHAPTERS = [
     # (Sanskrit name, plain English name written for this app)
     ("अर्जुनविषादयोग", "Arjuna's Despair"),
-    ("साङ्ख्ययोग", "The Path of Knowledge"),
+    ("साङ्ख्ययोग", "Knowing the Self"),
     ("कर्मयोग", "The Path of Action"),
     ("ज्ञानकर्मसंन्यासयोग", "Knowledge and Action"),
-    ("कर्मसंन्यासयोग", "Letting Go of Action"),
+    ("कर्मसंन्यासयोग", "Renouncing Action"),
     ("ध्यानयोग", "Meditation"),
     ("ज्ञानविज्ञानयोग", "Knowledge and Wisdom"),
     ("अक्षरब्रह्मयोग", "The Imperishable"),
@@ -40,7 +40,7 @@ CHAPTERS = [
     ("पुरुषोत्तमयोग", "The Supreme Person"),
     ("दैवासुरसम्पद्विभागयोग", "Divine and Demonic Natures"),
     ("श्रद्धात्रयविभागयोग", "Three Kinds of Faith"),
-    ("मोक्षसंन्यासयोग", "Freedom Through Letting Go"),
+    ("मोक्षसंन्यासयोग", "Freedom and Surrender"),
 ]
 
 # Plain chapter names in Hindi and Kolkata-style Bengali (D22), same order

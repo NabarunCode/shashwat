@@ -276,6 +276,7 @@ class _VersePage extends StatelessWidget {
           semanticLabel: l10n.pictureLabel(id),
           height: 150,
           borderRadius: BorderRadius.circular(18),
+          chapter: verse.chapter,
         ),
         const SizedBox(height: 14),
         if (verse.isGrouped) ...[
@@ -320,6 +321,21 @@ class _VersePage extends StatelessWidget {
               fontSize: 19 * scale,
               height: 1.6,
               color: Palette.sanskrit,
+            ),
+          ),
+        ],
+        if (state.showRoman &&
+            mode != TranslationMode.sanskrit &&
+            verse.iast != null) ...[
+          const SizedBox(height: 8),
+          SelectableText(
+            verse.iast!,
+            key: const ValueKey('roman-line'),
+            style: TextStyle(
+              fontSize: 15,
+              height: 1.5,
+              fontStyle: FontStyle.italic,
+              color: Palette.muted,
             ),
           ),
         ],
@@ -427,7 +443,7 @@ class VerseTextView extends StatelessWidget {
         ),
         if (note != null) ...[
           const SizedBox(height: 6),
-          Text(note, style: TextStyle(fontSize: 12, color: Palette.muted)),
+          Text(note, style: TextStyle(fontSize: 14, color: Palette.muted)),
         ],
         TranslationCredit(text: text),
       ],
@@ -437,7 +453,7 @@ class VerseTextView extends StatelessWidget {
 
 /// "Translation: Annie Besant, 1922" under a translation that names its source.
 class TranslationCredit extends StatelessWidget {
-  const TranslationCredit({super.key, required this.text, this.fontSize = 12});
+  const TranslationCredit({super.key, required this.text, this.fontSize = 14});
 
   final VerseText text;
   final double fontSize;

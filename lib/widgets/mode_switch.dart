@@ -9,6 +9,7 @@ const shownModes = [
   TranslationMode.sanskrit,
   TranslationMode.faithful,
   TranslationMode.plain,
+  TranslationMode.classic,
 ];
 
 /// The translation mode switch from the mockup.
@@ -28,6 +29,7 @@ class TranslationModeSwitch extends StatelessWidget {
     TranslationMode.faithful => context.l10n.modeFaithful,
     TranslationMode.plain => context.l10n.modePlain,
     TranslationMode.everyday => context.l10n.modeEveryday,
+    TranslationMode.classic => context.l10n.modeClassic,
   };
 
   @override
@@ -37,15 +39,15 @@ class TranslationModeSwitch extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.tune, size: 16, color: Palette.saffron),
+            Icon(Icons.tune, size: 16, color: Palette.muted),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
                 context.l10n.translationMode,
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: Palette.saffron,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Palette.muted,
                 ),
               ),
             ),

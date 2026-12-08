@@ -130,7 +130,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeFullBody.
   ///
   /// In en, this message translates to:
-  /// **'Translation modes, word meanings, the chapter wheel and more, shown a little at a time.'**
+  /// **'Translation modes, the chapter wheel and more, shown a little at a time.'**
   String get welcomeFullBody;
 
   /// No description provided for @welcomeChangeLater.
@@ -244,7 +244,7 @@ abstract class AppLocalizations {
   /// No description provided for @continueReading.
   ///
   /// In en, this message translates to:
-  /// **'Continue the reading: {start} to {end}'**
+  /// **'Read the full passage: {start} to {end}'**
   String continueReading(String start, String end);
 
   /// No description provided for @chaptersDone.
@@ -442,7 +442,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMode.
   ///
   /// In en, this message translates to:
-  /// **'How the app looks'**
+  /// **'Reading mode'**
   String get settingsMode;
 
   /// No description provided for @phoneLanguage.
@@ -852,6 +852,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day}: not yet'**
   String weekDayOpen(String day);
+
+  /// No description provided for @welcomeNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure? Start with Simple.'**
+  String get welcomeNotSure;
+
+  /// No description provided for @modeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'1922'**
+  String get modeClassic;
+
+  /// No description provided for @showRoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the verse in roman letters too'**
+  String get showRoman;
+
+  /// No description provided for @showRomanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A line under the Sanskrit, to help with pronunciation.'**
+  String get showRomanHint;
+
+  /// No description provided for @chaptersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get chaptersButton;
+
+  /// No description provided for @captionLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get captionLanguage;
+
+  /// No description provided for @captionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get captionText;
+
+  /// No description provided for @captionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get captionSettings;
+
+  /// No description provided for @feelExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Before an exam'**
+  String get feelExam;
+
+  /// No description provided for @feelHurt.
+  ///
+  /// In en, this message translates to:
+  /// **'Hurt by someone close'**
+  String get feelHurt;
 }
 
 class _AppLocalizationsDelegate

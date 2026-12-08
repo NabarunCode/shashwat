@@ -4,7 +4,9 @@
 library;
 
 /// The five ways a verse can be shown, in the order of the switch.
-enum TranslationMode { sanskrit, word, faithful, plain, everyday }
+/// Classic is the public-domain 1922 translation (Annie Besant), shown as
+/// its own chip (D23).
+enum TranslationMode { sanskrit, word, faithful, plain, everyday, classic }
 
 /// UI and content languages at launch.
 enum ContentLanguage { en, hi, bn }
@@ -16,6 +18,7 @@ class Chapter {
     this.wisdomCount,
     this.nameSa,
     this.nameIast,
+    this.nameBengali,
     this.names = const {},
   });
 
@@ -26,17 +29,28 @@ class Chapter {
   final int? wisdomCount;
   final String? nameSa;
   final String? nameIast;
+  final String? nameBengali;
   final Map<String, String> names;
 
   /// A name in [lang], else English, else the roman Sanskrit name.
   String displayName(ContentLanguage lang) =>
-      names[lang.name] ?? names['en'] ?? nameIast ?? 'Chapter $number';
+      names[lang.name] ??
+      // Bengali and Hindi readers know the traditional yoga names (D23).
+      switch (lang) {
+        ContentLanguage.bn => nameBengali,
+        ContentLanguage.hi => nameSa,
+        ContentLanguage.en => null,
+      } ??
+      names['en'] ??
+      nameIast ??
+      'Chapter $number';
 
   factory Chapter.fromJson(Map<String, dynamic> j) => Chapter(
     number: j['number'] as int,
     verseCount: (j['verse_count'] as int?) ?? 0,
     nameSa: j['name_sa'] as String?,
     nameIast: j['name_iast'] as String?,
+    nameBengali: j['name_bengali'] as String?,
     names: _stringMap(j['name']),
   );
 }

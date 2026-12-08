@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
+import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
@@ -173,5 +174,65 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('Show less'), findsOneWidget);
+  });
+
+  // Review changes (D23).
+  testWidgets('Feelings tab lists the hard-day feelings and a helpline', (
+    tester,
+  ) async {
+    await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('Feelings').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Anxious or worried'), findsOneWidget);
+    expect(find.text('Before an exam'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('14416'), 200);
+    expect(find.textContaining('14416'), findsOneWidget);
+  });
+
+  testWidgets('Today has a quiet Listen, a main Read button and Hard day', (
+    tester,
+  ) async {
+    await pump(tester, {'mode': 'full'});
+    expect(find.widgetWithText(FilledButton, 'Read the verse'), findsOneWidget);
+    expect(find.byType(QuietListenButton), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('hard-day')),
+      200,
+    );
+    await tester.tap(find.byKey(const ValueKey('hard-day')));
+    await tester.pumpAndSettle();
+    expect(find.text('Anxious or worried'), findsOneWidget);
+  });
+
+  testWidgets('Settings opens About the texts, with no file paths', (
+    tester,
+  ) async {
+    await pump(tester, {'mode': 'full'});
+    await tester.tap(find.byTooltip('Settings').first);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('about-texts')),
+      200,
+    );
+    await tester.tap(find.byKey(const ValueKey('about-texts')));
+    await tester.pumpAndSettle();
+    expect(find.text('1922 translation'), findsOneWidget);
+    expect(find.textContaining('.json'), findsNothing);
+  });
+
+  testWidgets('Simple view has a Chapters button', (tester) async {
+    await pump(tester, {'mode': 'simple'});
+    await tester.ensureVisible(find.byKey(const ValueKey('simple-chapters')));
+    await tester.tap(find.byKey(const ValueKey('simple-chapters')));
+    await tester.pumpAndSettle();
+    expect(find.text('Chapters'), findsWidgets);
+    expect(find.text('Full reading'), findsOneWidget);
+  });
+
+  testWidgets('the 1922 chip shows the classic translation', (tester) async {
+    final state = await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('1922'));
+    await tester.pumpAndSettle();
+    expect(state.translationMode, TranslationMode.classic);
   });
 }

@@ -129,6 +129,10 @@ ThemeData buildTheme(ContentLanguage lang, {required bool dark}) {
         fontSize: 15,
       ),
       behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        side: BorderSide(color: Palette.line),
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: Palette.navBar,
@@ -137,12 +141,12 @@ ThemeData buildTheme(ContentLanguage lang, {required bool dark}) {
       labelTextStyle: WidgetStateProperty.resolveWith(
         (s) => TextStyle(
           fontFamily: body,
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: s.contains(WidgetState.selected)
               ? FontWeight.w700
               : FontWeight.w400,
           color: s.contains(WidgetState.selected)
-              ? Palette.saffron
+              ? Palette.teal
               : Palette.muted,
         ),
       ),
@@ -150,9 +154,19 @@ ThemeData buildTheme(ContentLanguage lang, {required bool dark}) {
         (s) => IconThemeData(
           size: 24,
           color: s.contains(WidgetState.selected)
-              ? Palette.saffron
+              ? Palette.teal
               : Palette.muted,
         ),
+      ),
+    ),
+    // Teal marks what you can tap or have chosen; saffron is the brand and
+    // the one main button (D23).
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Palette.ground : null,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Palette.teal : null,
       ),
     ),
   );

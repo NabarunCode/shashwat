@@ -14,11 +14,12 @@ class Feeling {
   final List<String> verseIds;
 }
 
-/// The hard-day list (D21): six feelings, three verses each, picked by hand.
+/// The hard-day list (D23): eight feelings, three verses each, picked by hand.
 /// Draft selection, pending the Sanskrit scholar's review. Static and
 /// offline: nothing is typed, tracked or sent.
 const feelings = [
   Feeling('anxious', Icons.waves, ['2.47', '2.48', '2.14']),
+  Feeling('exam', Icons.edit_note, ['2.50', '6.5', '2.47']),
   Feeling('grieving', Icons.water_drop_outlined, ['2.13', '2.20', '2.27']),
   Feeling('angry', Icons.local_fire_department_outlined, [
     '2.62',
@@ -27,6 +28,7 @@ const feelings = [
   ]),
   Feeling('overwhelmed', Icons.landscape_outlined, ['18.66', '9.22', '2.70']),
   Feeling('lost', Icons.explore_outlined, ['2.7', '18.63', '6.6']),
+  Feeling('hurt', Icons.heart_broken_outlined, ['12.13', '6.9', '2.14']),
   Feeling('tired', Icons.bedtime_outlined, ['6.5', '2.3', '6.17']),
 ];
 
@@ -36,6 +38,8 @@ String feelingLabel(BuildContext context, String key) => switch (key) {
   'angry' => context.l10n.feelAngry,
   'overwhelmed' => context.l10n.feelOverwhelmed,
   'lost' => context.l10n.feelLost,
+  'exam' => context.l10n.feelExam,
+  'hurt' => context.l10n.feelHurt,
   _ => context.l10n.feelTired,
 };
 
