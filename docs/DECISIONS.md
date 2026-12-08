@@ -236,5 +236,53 @@ to English. Nabarun chose (decision card, 8 Dec) to have Claude write them.
 - Faithful and Everyday in Hindi and Bengali come later; until then those
   modes show the Plain text with the existing "shown in Plain" note.
 
+### D23. UX review panel changes (8 Dec 2026)
+Twelve independent reviewers (seven personas and five departments) reviewed
+v1.0.1; the report is in the project files (ux-review-2026-12). Nabarun
+approved every change ("approved all", then "do all changes as mentioned by
+your panel", 8 Dec) and the recommended answer to each open call.
+- Main button: "Read the verse" on Today and Next in Simple view are the
+  filled saffron buttons. Listen is a quiet outlined button until audio works,
+  and tapping it no longer counts as reading.
+- Bottom bar: Today, Read, Feelings. Listen and Cards return on the build
+  where they work. The "0 of 700 picture cards" row and the Word and Everyday
+  chips are hidden until their content exists.
+- Feelings: a static list of 8 feelings (anxious, before an exam, grieving,
+  angry, hurt by someone close, overwhelmed, lost, tired), 3 hand-picked
+  verses each, plus the Tele-MANAS helpline (14416, verified on government
+  sites). "Hard day? Find a verse" on Today opens it. Draft selection,
+  pending the scholar's review.
+- Reading counts after 8 seconds on a verse or on Next, not on opening. The
+  chapter wheel fills each spoke as verses are read ("4 of 72 verses read").
+  After Today's verse is read: "Read today · Tomorrow: 2.12".
+- Today's daily walk starts at 2.11, where Krishna's teaching begins, so the
+  first days never land on chapter 1's battlefield verses (such as 1.46).
+  Every Today card shows a one-line chapter note (draft, 18 per language).
+- First week: the rhythm week starts on the install day, so nobody starts a
+  week behind; after 7 days weeks start on Monday.
+- Settings: Language first, "Reading mode", reading path, light or dark,
+  Sanskrit, a new "roman letters" switch (IAST line under the Sanskrit, on by
+  default). Sources move to an "About the texts" page in plain words; the
+  tester switch stays debug-only. "(draft)" leaves every verse and is said once
+  on About the texts.
+- A sixth chip "1922" shows Annie Besant's translation (D8).
+- Bengali and Hindi: traditional chapter names (অর্জুনবিষাদযোগ...), roman
+  chapter names in English only; Plain is "সোজা কথায়" / "सीधी भाषा" so it no
+  longer matches Simple; Kolkata-style wording fixes; Bengali digits everywhere.
+- English fixes: 18.66 Plain ends "Do not grieve."; 1.46 Plain says
+  "Dhritarashtra's sons"; "X said:" is not repeated under the speaker label.
+  Chapter names: 2 "Knowing the Self", 5 "Renouncing Action", 18 "Freedom and
+  Surrender".
+- Look: teal marks what you can tap or have chosen, saffron is the brand and
+  the one main button. Light-theme teal #0B6E72, saffron #9A5000, muted
+  #4A6564 (AA 4.5:1). Darker card edges. Header buttons 48 px, targets at
+  least 48 px, supporting text at least 14 px. Simple header buttons have words
+  under them; Simple view gets a Chapters button. Placeholder pictures take a
+  light tint per chapter and are shorter on Today. Welcome adds "Not sure?
+  Start with Simple." and no longer promises word meanings.
+- Parked: picture-card sets and rewards (wait for real cards), verse theme
+  tags, levels or titles (status-game risk), share as picture (after real
+  cards), the daily reminder (its own feature, offered on day 2).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
