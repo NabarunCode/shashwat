@@ -346,4 +346,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRestart => 'Restart';
+
+  @override
+  String textSizeLevel(String level) {
+    return 'Text size $level. Tap to change.';
+  }
+
+  @override
+  String get continueWhere => 'Continue where you left off';
+
+  @override
+  String get favourites => 'Favourites';
+
+  @override
+  String get addFavourite => 'Add to favourites';
+
+  @override
+  String get removeFavourite => 'Remove from favourites';
+
+  @override
+  String get favouritesEmpty => 'Tap the star on any verse to keep it here.';
+
+  @override
+  String get browseVerses => 'All chapters and verses';
+
+  @override
+  String get swipeHint => 'Swipe left or right for the next or previous verse.';
 }

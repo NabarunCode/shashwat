@@ -33,7 +33,9 @@ class AppState extends ChangeNotifier {
   static const _kMode = 'mode';
   static const _kLanguage = 'language';
   static const _kTranslationMode = 'translation_mode';
-  static const _kSimpleTextStep = 'simple_text_step';
+  static const _kTextStep = 'text_step';
+  static const _kLastVerse = 'last_verse';
+  static const _kFavourites = 'favourites';
   static const _kFirstLaunch = 'first_launch';
   static const _kActiveDays = 'active_days';
   static const _kReadVerses = 'read_verses';
@@ -68,18 +70,42 @@ class AppState extends ChangeNotifier {
       TranslationMode.plain;
   set translationMode(TranslationMode m) => _set(_kTranslationMode, m.name);
 
-  /// Simple mode text sizes, from the plan: 19 to 24 px body text.
-  static const simpleTextSizes = [19.0, 21.0, 24.0];
-  int get simpleTextStep => (_prefs.getInt(_kSimpleTextStep) ?? 1).clamp(
-    0,
-    simpleTextSizes.length - 1,
-  );
-  double get simpleTextSize => simpleTextSizes[simpleTextStep];
-  void cycleSimpleTextSize() {
-    _prefs.setInt(
-      _kSimpleTextStep,
-      (simpleTextStep + 1) % simpleTextSizes.length,
-    );
+  /// Text size for reading, shared by Simple and Full view. The button
+  /// shows the level ("1×", "1.25×" ...) so people know where they are.
+  static const textScales = [1.0, 1.25, 1.5, 1.75];
+  int get textStep =>
+      (_prefs.getInt(_kTextStep) ?? 0).clamp(0, textScales.length - 1);
+  double get textScale => textScales[textStep];
+
+  /// "1×", "1.25×", "1.5×", "1.75×".
+  String get textScaleLabel {
+    final s = textScale;
+    final n = s == s.roundToDouble() ? s.toStringAsFixed(0) : '$s';
+    return '$n×';
+  }
+
+  /// Simple mode body text: 20 px at 1×, up to 35 px.
+  double get simpleTextSize => 20 * textScale;
+  void cycleTextSize() {
+    _prefs.setInt(_kTextStep, (textStep + 1) % textScales.length);
+    notifyListeners();
+  }
+
+  /// The verse the person last had open, in either view, so the app opens
+  /// where they left off. Null before they move away from today's verse.
+  String? get lastVerseId => _prefs.getString(_kLastVerse);
+  set lastVerseId(String? id) {
+    if (id == lastVerseId) return;
+    _set(_kLastVerse, id);
+  }
+
+  /// Favourite verses, saved on the phone.
+  List<String> get favourites => _prefs.getStringList(_kFavourites) ?? const [];
+  bool isFavourite(String id) => favourites.contains(id);
+  void toggleFavourite(String id) {
+    final list = [...favourites];
+    if (!list.remove(id)) list.add(id);
+    _prefs.setStringList(_kFavourites, list);
     notifyListeners();
   }
 

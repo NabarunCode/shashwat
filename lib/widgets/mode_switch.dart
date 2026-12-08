@@ -58,8 +58,11 @@ class TranslationModeSwitch extends StatelessWidget {
           ),
           child: Row(
             children: [
+              // Each segment is as wide as its label needs, so a long one
+              // like "Everyday" is never squeezed or clipped.
               for (final m in TranslationMode.values)
                 Expanded(
+                  flex: _label(context, m).length + 3,
                   child: Semantics(
                     inMutuallyExclusiveGroup: true,
                     checked: m == value,

@@ -85,6 +85,15 @@ jobs:
 
       - run: flutter pub get
 
+      # Build the normal app now, before the emulator starts. Building it
+      # later, beside a running Pixel 7 emulator, ran the runner out of memory
+      # and GitHub shut the job down after the tests had passed.
+      - name: Build the app for the cold-start screenshot
+        run: |
+          flutter build apk --debug --no-pub
+          cp build/app/outputs/flutter-apk/app-debug.apk build/cold-start.apk
+          (cd android && ./gradlew --stop) || true
+
       - name: Run the app on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:

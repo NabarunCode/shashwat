@@ -93,5 +93,13 @@
   "updateLater": "बाद में",
   "updateDownloading": "अपडेट डाउनलोड हो रहा है। पढ़ते रहें।",
   "updateReady": "अपडेट डाउनलोड हो गया। इस्तेमाल के लिए फिर से खोलें।",
-  "updateRestart": "फिर से खोलें"
+  "updateRestart": "फिर से खोलें",
+  "textSizeLevel": "अक्षरों का आकार {level}. बदलने के लिए छुएँ।",
+  "continueWhere": "जहाँ छोड़ा था, वहीं से पढ़ें",
+  "favourites": "पसंदीदा",
+  "addFavourite": "पसंदीदा में जोड़ें",
+  "removeFavourite": "पसंदीदा से हटाएँ",
+  "favouritesEmpty": "किसी भी श्लोक पर तारा छूकर उसे यहाँ रखें।",
+  "browseVerses": "सभी अध्याय और श्लोक",
+  "swipeHint": "अगले या पिछले श्लोक के लिए बाएँ या दाएँ सरकाएँ।"
 }

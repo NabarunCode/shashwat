@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'l10n_ext.dart';
+import 'reading_controls.dart';
 
 /// Language names are always written in their own script.
 const languageNames = {
@@ -178,31 +179,31 @@ class LanguageButton extends StatelessWidget {
   final bool big;
 
   @override
-  Widget build(BuildContext context) {
-    final side = big ? 56.0 : 44.0;
-    final ShapeBorder shape = big
-        ? RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Palette.line, width: 2),
-          )
-        : CircleBorder(side: BorderSide(color: Palette.line));
-    return Semantics(
-      button: true,
-      label: context.l10n.languageLabel,
-      child: Tooltip(
-        message: context.l10n.languageLabel,
-        child: Material(
-          color: Palette.surface,
-          shape: shape,
-          child: InkWell(
-            customBorder: shape,
-            onTap: () => showLanguageSheet(context),
-            child: LanguageGlyphs(size: side),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => HeaderButton(
+    big: big,
+    tooltip: context.l10n.languageLabel,
+    onTap: () => showLanguageSheet(context),
+    child: LanguageGlyphs(size: headerButtonSide(big: big)),
+  );
+}
+
+/// The Settings button, same shape as the language and text size buttons.
+class SettingsButton extends StatelessWidget {
+  const SettingsButton({super.key, this.big = false, required this.onTap});
+  final bool big;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => HeaderButton(
+    big: big,
+    tooltip: context.l10n.settings,
+    onTap: onTap,
+    child: Icon(
+      Icons.settings_outlined,
+      size: big ? 26 : 22,
+      color: Palette.text,
+    ),
+  );
 }
 
 void showLanguageSheet(BuildContext context) {

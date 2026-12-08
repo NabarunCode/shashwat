@@ -24,8 +24,16 @@ STATUS=${PIPESTATUS[0]}
 
 # 2. Install the normal app, start it fresh like a new user, and capture the
 #    whole phone screen (status bar, real font size) after a cold start.
-flutter build apk --debug --no-pub > /dev/null
-adb install -r build/app/outputs/flutter-apk/app-debug.apk > /dev/null
+#    The app was built before the emulator started (see the workflow): a
+#    Gradle build next to a running Pixel 7 emulator ran the runner out of
+#    memory and GitHub shut it down. Stop the Gradle daemon flutter drive left.
+(cd android && ./gradlew --stop > /dev/null 2>&1) || true
+APK=build/cold-start.apk
+if [ ! -f "$APK" ]; then
+  flutter build apk --debug --no-pub > /dev/null
+  APK=build/app/outputs/flutter-apk/app-debug.apk
+fi
+adb install -r "$APK" > /dev/null
 adb shell pm clear in.shashwat.gita > /dev/null
 adb shell am start -W -n in.shashwat.gita/.MainActivity > "$OUT/cold-start.txt"
 sleep 8
