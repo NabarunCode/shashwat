@@ -4,7 +4,15 @@ import '../data/models.dart';
 import '../theme.dart';
 import 'l10n_ext.dart';
 
-/// The five-way translation mode switch from the mockup.
+/// Modes shown now. Word and Everyday join when their text exists (D23).
+const shownModes = [
+  TranslationMode.sanskrit,
+  TranslationMode.faithful,
+  TranslationMode.plain,
+  TranslationMode.classic,
+];
+
+/// The translation mode switch from the mockup.
 class TranslationModeSwitch extends StatelessWidget {
   const TranslationModeSwitch({
     super.key,
@@ -21,6 +29,7 @@ class TranslationModeSwitch extends StatelessWidget {
     TranslationMode.faithful => context.l10n.modeFaithful,
     TranslationMode.plain => context.l10n.modePlain,
     TranslationMode.everyday => context.l10n.modeEveryday,
+    TranslationMode.classic => context.l10n.modeClassic,
   };
 
   @override
@@ -30,15 +39,15 @@ class TranslationModeSwitch extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.tune, size: 16, color: Palette.saffron),
+            Icon(Icons.tune, size: 16, color: Palette.muted),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
                 context.l10n.translationMode,
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: Palette.saffron,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Palette.muted,
                 ),
               ),
             ),
@@ -60,7 +69,7 @@ class TranslationModeSwitch extends StatelessWidget {
             children: [
               // Each segment is as wide as its label needs, so a long one
               // like "Everyday" is never squeezed or clipped.
-              for (final m in TranslationMode.values)
+              for (final m in shownModes)
                 Expanded(
                   flex: _label(context, m).length + 3,
                   child: Semantics(

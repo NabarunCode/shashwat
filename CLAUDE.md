@@ -57,6 +57,9 @@ Merges to main that change the app upload to the closed test by themselves (D20)
 Second phone test (D21): reopen at the last verse, swipe, one text size 1× to
 1.75× shown on the A+ button, verse lists meaning-first, favourites (star).
 Hindi and Bengali Plain meanings written by Claude, scholar-reviewed (D22).
+UX review panel (D23): Read/Next are the main buttons, Listen quiet until audio;
+bar Today/Read/Feelings; Feelings list + Tele-MANAS; read after 8 s or Next;
+Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).

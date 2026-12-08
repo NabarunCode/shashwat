@@ -24,10 +24,10 @@ VERSE_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 
 CHAPTERS = [
     # (Sanskrit name, plain English name written for this app)
     ("अर्जुनविषादयोग", "Arjuna's Despair"),
-    ("साङ्ख्ययोग", "The Path of Knowledge"),
+    ("साङ्ख्ययोग", "Knowing the Self"),
     ("कर्मयोग", "The Path of Action"),
     ("ज्ञानकर्मसंन्यासयोग", "Knowledge and Action"),
-    ("कर्मसंन्यासयोग", "Letting Go of Action"),
+    ("कर्मसंन्यासयोग", "Renouncing Action"),
     ("ध्यानयोग", "Meditation"),
     ("ज्ञानविज्ञानयोग", "Knowledge and Wisdom"),
     ("अक्षरब्रह्मयोग", "The Imperishable"),
@@ -40,7 +40,7 @@ CHAPTERS = [
     ("पुरुषोत्तमयोग", "The Supreme Person"),
     ("दैवासुरसम्पद्विभागयोग", "Divine and Demonic Natures"),
     ("श्रद्धात्रयविभागयोग", "Three Kinds of Faith"),
-    ("मोक्षसंन्यासयोग", "Freedom Through Letting Go"),
+    ("मोक्षसंन्यासयोग", "Freedom and Surrender"),
 ]
 
 # Plain chapter names in Hindi and Kolkata-style Bengali (D22), same order
@@ -421,7 +421,7 @@ SOURCES = [
      "licence": "Ancient text, public domain. Bengali script and IAST generated from it by this project (CC0)."},
     {"id": "corrected", "title": "Sanskrit corrected by this project after a cross-check with vedicscriptures/bhagavad-gita-data; see tools/dataset/build_dataset.py CORRECTIONS",
      "licence": "CC0"},
-    {"id": "en-shashwat", "credit": "Shashwat translation (draft)", "title": "Shashwat's own English, written from the Sanskrit; draft pending scholar review. Source file: data/translations/en_shashwat.json",
+    {"id": "en-shashwat", "credit": "Shashwat translation", "title": "Shashwat's own English, written from the Sanskrit; draft pending scholar review. Source file: data/translations/en_shashwat.json",
      "licence": "Ours, CC0"},
     {"id": "hi-shashwat", "credit": "शाश्वत अनुवाद", "title": "Shashwat's own Hindi (Plain), written from the Sanskrit; draft pending scholar review. Source file: data/translations/hi_shashwat.json",
      "licence": "Ours, CC0"},

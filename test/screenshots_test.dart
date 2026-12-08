@@ -178,7 +178,7 @@ void main() {
     (t) => shot(
       t,
       'phone-1-simple-en-1.1',
-      {...realBase, 'mode': 'simple'},
+      {...realBase, 'mode': 'simple', 'last_verse': '1.1'},
       data: real,
       size: phone,
     ),
@@ -188,7 +188,7 @@ void main() {
     (t) => shot(
       t,
       'phone-2-simple-bn-1.26',
-      {...realBase, 'mode': 'simple', 'language': 'bn'},
+      {...realBase, 'mode': 'simple', 'language': 'bn', 'last_verse': '1.26'},
       data: real,
       size: phone,
       then: () async {
@@ -217,7 +217,12 @@ void main() {
     (t) => shot(
       t,
       'phone-4-simple-en-1.1-big',
-      {...realBase, 'mode': 'simple', 'simple_text_step': 2},
+      {
+        ...realBase,
+        'mode': 'simple',
+        'simple_text_step': 2,
+        'last_verse': '1.1',
+      },
       data: real,
       size: phone,
     ),
@@ -227,7 +232,13 @@ void main() {
     (t) => shot(
       t,
       'phone-5-simple-bn-1.26-big',
-      {...realBase, 'mode': 'simple', 'language': 'bn', 'simple_text_step': 2},
+      {
+        ...realBase,
+        'mode': 'simple',
+        'language': 'bn',
+        'simple_text_step': 2,
+        'last_verse': '1.26',
+      },
       data: real,
       size: phone,
       then: () async {
@@ -244,7 +255,13 @@ void main() {
     (t) => shot(
       t,
       'phone-6-simple-bn-1.26-sanskrit-open',
-      {...realBase, 'mode': 'simple', 'language': 'bn', 'full_sanskrit': true},
+      {
+        ...realBase,
+        'mode': 'simple',
+        'language': 'bn',
+        'full_sanskrit': true,
+        'last_verse': '1.26',
+      },
       data: real,
       size: phone,
       then: () async {

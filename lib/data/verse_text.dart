@@ -44,6 +44,7 @@ VerseText textFor(Verse v, TranslationMode mode, ContentLanguage lang) {
     case TranslationMode.faithful:
     case TranslationMode.plain:
     case TranslationMode.everyday:
+    case TranslationMode.classic:
       // "classic" is a public-domain translation (Besant, 1922), used last
       // when the project's own translation is not ready yet.
       final order = switch (mode) {
@@ -54,6 +55,7 @@ VerseText textFor(Verse v, TranslationMode mode, ContentLanguage lang) {
           'classic',
         ],
         TranslationMode.plain => ['plain', 'faithful', 'everyday', 'classic'],
+        TranslationMode.classic => ['classic'],
         _ => ['faithful', 'plain', 'everyday', 'classic'],
       };
       final langs = {lang.name, 'en'};
@@ -65,7 +67,10 @@ VerseText textFor(Verse v, TranslationMode mode, ContentLanguage lang) {
           if (s != null) {
             return VerseText(
               s,
-              fallbackFrom: l != lang.name ? l : (m != mode.name ? m : null),
+              // The 1922 translation is English by nature: no fallback note.
+              fallbackFrom: mode == TranslationMode.classic
+                  ? null
+                  : (l != lang.name ? l : (m != mode.name ? m : null)),
               sourceId: v.translationSources[l]?[m],
             );
           }

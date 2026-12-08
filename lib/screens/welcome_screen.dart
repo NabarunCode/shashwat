@@ -23,6 +23,7 @@ class WelcomeScreen extends StatelessWidget {
               l10n.appName,
               style: TextStyle(
                 fontFamily: titleFont,
+                fontFamilyFallback: titleFallback,
                 fontSize: 32,
                 color: Palette.saffron,
                 height: 1.2,
@@ -60,6 +61,11 @@ class WelcomeScreen extends StatelessWidget {
               onTap: () => state.mode = AppMode.full,
             ),
             const SizedBox(height: 16),
+            Text(
+              l10n.welcomeNotSure,
+              style: TextStyle(fontSize: 16, color: Palette.teal),
+            ),
+            const SizedBox(height: 6),
             Text(
               l10n.welcomeChangeLater,
               style: TextStyle(fontSize: 15, color: Palette.muted),

@@ -23,12 +23,14 @@ typedef Prepare = Future<void> Function(WidgetTester tester);
 /// 30 September"), to catch the header date wrapping.
 final testNow = DateTime(2026, 9, 30, 9);
 
-/// First launch on [testNow] makes today's verse 1.1; Next then walks through
-/// the groups 1.2 to 1.3, 1.4 to 1.6 and 1.7 to 1.9.
+/// First launch on [testNow] makes today's verse 2.11 (D23). Simple mode
+/// scenarios reopen at 1.1, so Next walks through the groups 1.2 to 1.3,
+/// 1.4 to 1.6 and 1.7 to 1.9.
 const day0 = '2026-09-30';
 
-/// First launch the day before makes today's verse the group 1.26 to 1.30.
-const day1 = '2026-09-29';
+/// First launch 31 days earlier makes today's verse the group 2.42 to 2.44.
+/// Simple mode scenarios reopen at the group 1.26 to 1.30.
+const day1 = '2026-08-30';
 
 void defineScenarios({
   required Future<VerseLibrary> Function() library,
@@ -118,13 +120,14 @@ void defineScenarios({
       testWidgets(tag, (tester) async {
         final l10n = await start(tester, {
           'first_launch': day0,
+          'last_verse': '1.1',
           'mode': 'simple',
           'language': lang,
           'theme': theme,
         });
         final watch = {
           'picture': find.byType(PictureCard),
-          'Listen button': find.byIcon(Icons.play_arrow),
+          'Listen button': find.byIcon(Icons.headphones_outlined),
           'Next button': find.text(l10n.nextVerse),
         };
         final problems = <String>[];
@@ -151,6 +154,7 @@ void defineScenarios({
       testWidgets(tag, (tester) async {
         final l10n = await start(tester, {
           'first_launch': day1,
+          'last_verse': '1.26',
           'mode': 'simple',
           'language': lang,
           'theme': 'dark',
@@ -159,7 +163,7 @@ void defineScenarios({
         });
         final watch = {
           'picture': find.byType(PictureCard),
-          'Listen button': find.byIcon(Icons.play_arrow),
+          'Listen button': find.byIcon(Icons.headphones_outlined),
         };
         final problems = <String>[];
         final group = layout(tester, watch);
@@ -200,7 +204,7 @@ void defineScenarios({
         final watch = {
           'picture': find.byType(PictureCard),
           'Next button': find.byTooltip(l10n.nextVerse),
-          'Listen button': find.byIcon(Icons.play_arrow),
+          'Listen button': find.byIcon(Icons.headphones_outlined),
         };
         final problems = <String>[];
         final first = layout(tester, watch);

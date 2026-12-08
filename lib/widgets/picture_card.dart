@@ -16,7 +16,12 @@ class PictureCard extends StatelessWidget {
     required this.semanticLabel,
     this.height = 118,
     this.borderRadius = BorderRadius.zero,
+    this.chapter,
   });
+
+  /// Placeholder pictures take a light tint per chapter (18 hues), so cards
+  /// from different chapters look different until real cards arrive (D23).
+  final int? chapter;
 
   final String? motif;
 
@@ -37,7 +42,22 @@ class PictureCard extends StatelessWidget {
         child: SizedBox(
           height: height,
           width: double.infinity,
-          child: CustomPaint(painter: _ScenePainter(motif, seed)),
+          child: chapter == null
+              ? CustomPaint(painter: _ScenePainter(motif, seed))
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CustomPaint(painter: _ScenePainter(motif, seed)),
+                    ColoredBox(
+                      color: HSLColor.fromAHSL(
+                        0.22,
+                        (chapter! * 37) % 360.0,
+                        0.6,
+                        0.45,
+                      ).toColor(),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

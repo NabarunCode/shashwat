@@ -130,7 +130,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeFullBody.
   ///
   /// In en, this message translates to:
-  /// **'Translation modes, word meanings, the chapter wheel and more, shown a little at a time.'**
+  /// **'Translation modes, the chapter wheel and more, shown a little at a time.'**
   String get welcomeFullBody;
 
   /// No description provided for @welcomeChangeLater.
@@ -244,7 +244,7 @@ abstract class AppLocalizations {
   /// No description provided for @continueReading.
   ///
   /// In en, this message translates to:
-  /// **'Continue the reading: {start} to {end}'**
+  /// **'Read the full passage: {start} to {end}'**
   String continueReading(String start, String end);
 
   /// No description provided for @chaptersDone.
@@ -286,8 +286,8 @@ abstract class AppLocalizations {
   /// No description provided for @rhythmNeed.
   ///
   /// In en, this message translates to:
-  /// **'{left, plural, =0{days. This week is kept.} =1{days. One more keeps the week.} other{days. {left} more keep the week.}}'**
-  String rhythmNeed(int left);
+  /// **'{left, plural, =0{days. This week is kept.} =1{days. One more keeps the week.} other{days. {count} more keep the week.}}'**
+  String rhythmNeed(int left, String count);
 
   /// No description provided for @cardsCount.
   ///
@@ -304,13 +304,13 @@ abstract class AppLocalizations {
   /// No description provided for @audioSoon.
   ///
   /// In en, this message translates to:
-  /// **'Audio arrives with chapter downloads in a later build.'**
+  /// **'Audio is coming soon. It will download one chapter at a time.'**
   String get audioSoon;
 
   /// No description provided for @comingSoon.
   ///
   /// In en, this message translates to:
-  /// **'On its way in a later build.'**
+  /// **'This is coming soon.'**
   String get comingSoon;
 
   /// No description provided for @noTranslationYet.
@@ -322,7 +322,7 @@ abstract class AppLocalizations {
   /// No description provided for @fallbackEnglish.
   ///
   /// In en, this message translates to:
-  /// **'Not ready in your language yet, so shown in English.'**
+  /// **'Translation into your language is in progress, so this is shown in English for now.'**
   String get fallbackEnglish;
 
   /// No description provided for @fallbackMode.
@@ -442,7 +442,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMode.
   ///
   /// In en, this message translates to:
-  /// **'How the app looks'**
+  /// **'Reading mode'**
   String get settingsMode;
 
   /// No description provided for @phoneLanguage.
@@ -592,7 +592,7 @@ abstract class AppLocalizations {
   /// No description provided for @pathWisdomHint.
   ///
   /// In en, this message translates to:
-  /// **'Only the verses that teach, in order. A shorter read.'**
+  /// **'The core of the Gita, without the scene-setting. A shorter read.'**
   String get pathWisdomHint;
 
   /// No description provided for @chapterVersesOf.
@@ -708,6 +708,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swipe left or right for the next or previous verse.'**
   String get swipeHint;
+
+  /// No description provided for @feelingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Having a hard day? Pick what fits. Each opens three verses.'**
+  String get feelingsIntro;
+
+  /// No description provided for @feelAnxious.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious or worried'**
+  String get feelAnxious;
+
+  /// No description provided for @feelGrieving.
+  ///
+  /// In en, this message translates to:
+  /// **'Grieving a loss'**
+  String get feelGrieving;
+
+  /// No description provided for @feelAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get feelAngry;
+
+  /// No description provided for @feelOverwhelmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwhelmed'**
+  String get feelOverwhelmed;
+
+  /// No description provided for @feelLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost or unsure'**
+  String get feelLost;
+
+  /// No description provided for @feelTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired and low'**
+  String get feelTired;
+
+  /// No description provided for @helplineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need to talk to someone now?'**
+  String get helplineTitle;
+
+  /// No description provided for @helplineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tele-MANAS, India\'s free mental health helpline, is open 24 hours: 14416 or 1800-891-4416.'**
+  String get helplineBody;
+
+  /// No description provided for @hardDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard day? Find a verse'**
+  String get hardDay;
+
+  /// No description provided for @aboutTexts.
+  ///
+  /// In en, this message translates to:
+  /// **'About the texts'**
+  String get aboutTexts;
+
+  /// No description provided for @aboutSanskritTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanskrit'**
+  String get aboutSanskritTitle;
+
+  /// No description provided for @aboutSanskritBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sanskrit text is from the Gita Supersite, IIT Kanpur, checked against a second edition. It is ancient and free for everyone. The Bengali script and roman letters are made from it by this app.'**
+  String get aboutSanskritBody;
+
+  /// No description provided for @aboutOursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Faithful and Plain'**
+  String get aboutOursTitle;
+
+  /// No description provided for @aboutOursBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar.'**
+  String get aboutOursBody;
+
+  /// No description provided for @aboutClassicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1922 translation'**
+  String get aboutClassicTitle;
+
+  /// No description provided for @aboutClassicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Annie Besant\'s English translation, Madras, 1922. It is in the public domain.'**
+  String get aboutClassicBody;
+
+  /// No description provided for @aboutPicturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get aboutPicturesTitle;
+
+  /// No description provided for @aboutPicturesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple drawings made for this app. Picture cards for each verse come later.'**
+  String get aboutPicturesBody;
+
+  /// No description provided for @readToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Read today'**
+  String get readToday;
+
+  /// No description provided for @tomorrowVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {id}'**
+  String tomorrowVerse(String id);
+
+  /// No description provided for @versesReadOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} verses read'**
+  String versesReadOf(String done, String total);
+
+  /// No description provided for @weekDayKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: read'**
+  String weekDayKept(String day);
+
+  /// No description provided for @weekDayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: not yet'**
+  String weekDayOpen(String day);
+
+  /// No description provided for @welcomeNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure? Start with Simple.'**
+  String get welcomeNotSure;
+
+  /// No description provided for @modeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'1922'**
+  String get modeClassic;
+
+  /// No description provided for @showRoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the verse in roman letters too'**
+  String get showRoman;
+
+  /// No description provided for @showRomanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A line under the Sanskrit, to help with pronunciation.'**
+  String get showRomanHint;
+
+  /// No description provided for @chaptersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get chaptersButton;
+
+  /// No description provided for @captionLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get captionLanguage;
+
+  /// No description provided for @captionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get captionText;
+
+  /// No description provided for @captionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get captionSettings;
+
+  /// No description provided for @feelExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Before an exam'**
+  String get feelExam;
+
+  /// No description provided for @feelHurt.
+  ///
+  /// In en, this message translates to:
+  /// **'Hurt by someone close'**
+  String get feelHurt;
 }
 
 class _AppLocalizationsDelegate

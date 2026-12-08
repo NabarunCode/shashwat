@@ -5,7 +5,7 @@
   "welcomeSimpleTitle": "Simple",
   "welcomeSimpleBody": "Big text, one language. Just Listen, Previous and Next.",
   "welcomeFullTitle": "Full",
-  "welcomeFullBody": "Translation modes, word meanings, the chapter wheel and more, shown a little at a time.",
+  "welcomeFullBody": "Translation modes, the chapter wheel and more, shown a little at a time.",
   "welcomeChangeLater": "You can change this any time in Settings.",
   "languageLabel": "Language",
   "navToday": "Today",
@@ -31,7 +31,7 @@
   "listenSoon": "Listen · coming soon",
   "listen": "Listen",
   "readTheVerse": "Read the verse",
-  "continueReading": "Continue the reading: {start} to {end}",
+  "continueReading": "Read the full passage: {start} to {end}",
   "@continueReading": {
     "placeholders": {
       "start": {
@@ -79,11 +79,14 @@
       }
     }
   },
-  "rhythmNeed": "{left, plural, =0{days. This week is kept.} =1{days. One more keeps the week.} other{days. {left} more keep the week.}}",
+  "rhythmNeed": "{left, plural, =0{days. This week is kept.} =1{days. One more keeps the week.} other{days. {count} more keep the week.}}",
   "@rhythmNeed": {
     "placeholders": {
       "left": {
         "type": "int"
+      },
+      "count": {
+        "type": "String"
       }
     }
   },
@@ -99,10 +102,10 @@
     }
   },
   "cardsRecallSoon": "Recall game coming soon",
-  "audioSoon": "Audio arrives with chapter downloads in a later build.",
-  "comingSoon": "On its way in a later build.",
+  "audioSoon": "Audio is coming soon. It will download one chapter at a time.",
+  "comingSoon": "This is coming soon.",
   "noTranslationYet": "The translation of this verse is being prepared.",
-  "fallbackEnglish": "Not ready in your language yet, so shown in English.",
+  "fallbackEnglish": "Translation into your language is in progress, so this is shown in English for now.",
   "fallbackMode": "This mode is not ready for this verse yet, so another is shown.",
   "wordsNotReady": "Word meanings for this verse are being prepared.",
   "speakerArjuna": "Arjuna said",
@@ -163,7 +166,7 @@
   "verseLabel": "Verse",
   "backToToday": "Back to today's verse",
   "settings": "Settings",
-  "settingsMode": "How the app looks",
+  "settingsMode": "Reading mode",
   "phoneLanguage": "Phone's language",
   "revealAll": "Show all features now",
   "revealAllHint": "For testers. Normally the rhythm appears after 3 days and cards after a week.",
@@ -219,7 +222,7 @@
   "pathFull": "Full reading",
   "pathWisdom": "Wisdom path",
   "pathFullHint": "Every verse, in order, with the story around it.",
-  "pathWisdomHint": "Only the verses that teach, in order. A shorter read.",
+  "pathWisdomHint": "The core of the Gita, without the scene-setting. A shorter read.",
   "chapterVersesOf": "{shown} of {total} verses",
   "@chapterVersesOf": {
     "placeholders": {
@@ -255,5 +258,70 @@
         "type": "String"
       }
     }
-  }
+  },
+  "feelingsIntro": "Having a hard day? Pick what fits. Each opens three verses.",
+  "feelAnxious": "Anxious or worried",
+  "feelGrieving": "Grieving a loss",
+  "feelAngry": "Angry",
+  "feelOverwhelmed": "Overwhelmed",
+  "feelLost": "Lost or unsure",
+  "feelTired": "Tired and low",
+  "helplineTitle": "Need to talk to someone now?",
+  "helplineBody": "Tele-MANAS, India's free mental health helpline, is open 24 hours: 14416 or 1800-891-4416.",
+  "hardDay": "Hard day? Find a verse",
+  "aboutTexts": "About the texts",
+  "aboutSanskritTitle": "Sanskrit",
+  "aboutSanskritBody": "The Sanskrit text is from the Gita Supersite, IIT Kanpur, checked against a second edition. It is ancient and free for everyone. The Bengali script and roman letters are made from it by this app.",
+  "aboutOursTitle": "Faithful and Plain",
+  "aboutOursBody": "Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar.",
+  "aboutClassicTitle": "1922 translation",
+  "aboutClassicBody": "Annie Besant's English translation, Madras, 1922. It is in the public domain.",
+  "aboutPicturesTitle": "Pictures",
+  "aboutPicturesBody": "Simple drawings made for this app. Picture cards for each verse come later.",
+  "readToday": "Read today",
+  "tomorrowVerse": "Tomorrow: {id}",
+  "@tomorrowVerse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "versesReadOf": "{done} of {total} verses read",
+  "@versesReadOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "weekDayKept": "{day}: read",
+  "@weekDayKept": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "weekDayOpen": "{day}: not yet",
+  "@weekDayOpen": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeNotSure": "Not sure? Start with Simple.",
+  "modeClassic": "1922",
+  "showRoman": "Show the verse in roman letters too",
+  "showRomanHint": "A line under the Sanskrit, to help with pronunciation.",
+  "chaptersButton": "Chapters",
+  "captionLanguage": "Language",
+  "captionText": "Text size",
+  "captionSettings": "Settings",
+  "feelExam": "Before an exam",
+  "feelHurt": "Hurt by someone close"
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
@@ -25,6 +27,45 @@ void openVerse(
     ),
   );
 }
+
+/// Listen, quiet until audio works: outlined, muted, never the main button
+/// (D23). Tapping it says audio is coming; it does not count as reading.
+class QuietListenButton extends StatelessWidget {
+  const QuietListenButton({
+    super.key,
+    required this.onPressed,
+    this.big = false,
+  });
+  final VoidCallback onPressed;
+  final bool big;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    style: OutlinedButton.styleFrom(
+      minimumSize: Size.fromHeight(big ? 52 : 48),
+      foregroundColor: Palette.muted,
+      side: BorderSide(color: Palette.line),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(big ? 16 : 14),
+      ),
+      textStyle: TextStyle(
+        fontFamily: bodyFontOf(context),
+        fontSize: big ? 18 : 15,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+    onPressed: onPressed,
+    icon: Icon(Icons.headphones_outlined, size: big ? 24 : 20),
+    label: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(context.l10n.listenSoon, maxLines: 1),
+    ),
+  );
+}
+
+/// "Arjuna said: ..." at the start of a translation, when the speaker label
+/// above already says it.
+final _speakerPrefix = RegExp(r'^[A-Z][A-Za-z ]{2,30} (said|asked|replied): ');
 
 void showAudioSoon(BuildContext context) {
   ScaffoldMessenger.of(context)
@@ -81,15 +122,20 @@ class _VerseScreenState extends State<VerseScreen> {
     _markRead();
   }
 
-  /// Marks the verse read and remembers it, so the app reopens here.
+  Timer? _readTimer;
+
+  /// Remembers the verse, so the app reopens here. It counts as read after
+  /// 8 seconds on it, or when the reader moves on with Next (D23).
   void _markRead() {
     final id = _verses[_page].id;
     // After this frame, so marking progress never rebuilds during a build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final state = AppScope.state(context);
-      state.markRead(id);
-      state.lastVerseId = id;
+      AppScope.state(context).lastVerseId = id;
+    });
+    _readTimer?.cancel();
+    _readTimer = Timer(const Duration(seconds: 8), () {
+      if (mounted) AppScope.state(context).markRead(id);
     });
   }
 
@@ -103,6 +149,7 @@ class _VerseScreenState extends State<VerseScreen> {
 
   @override
   void dispose() {
+    _readTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -158,6 +205,8 @@ class _VerseScreenState extends State<VerseScreen> {
         controller: _controller,
         itemCount: _verses.length,
         onPageChanged: (i) {
+          // Moving forward counts the verse just left as read.
+          if (i > _page) AppScope.state(context).markRead(_verses[_page].id);
           setState(() => _page = i);
           _markRead();
         },
@@ -179,16 +228,8 @@ class _VerseScreenState extends State<VerseScreen> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: FilledButton.icon(
+                child: QuietListenButton(
                   onPressed: () => showAudioSoon(context),
-                  icon: const Icon(Icons.play_arrow),
-                  label: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(l10n.listenSoon, maxLines: 1),
-                  ),
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -198,7 +239,8 @@ class _VerseScreenState extends State<VerseScreen> {
                 icon: const Icon(Icons.chevron_right),
                 style: IconButton.styleFrom(
                   minimumSize: const Size(56, 48),
-                  side: BorderSide(color: Palette.teal),
+                  side: BorderSide(color: Palette.teal, width: 2),
+                  foregroundColor: Palette.teal,
                 ),
               ),
             ],
@@ -234,6 +276,7 @@ class _VersePage extends StatelessWidget {
           semanticLabel: l10n.pictureLabel(id),
           height: 150,
           borderRadius: BorderRadius.circular(18),
+          chapter: verse.chapter,
         ),
         const SizedBox(height: 14),
         if (verse.isGrouped) ...[
@@ -264,7 +307,10 @@ class _VersePage extends StatelessWidget {
           onChanged: (m) => state.translationMode = m,
         ),
         const SizedBox(height: 12),
-        VerseTextView(text: textFor(verse, mode, lang)),
+        VerseTextView(
+          text: textFor(verse, mode, lang),
+          dropSpeaker: speaker != null && verse.speakerLine != null,
+        ),
         if (script != null) ...[
           const SizedBox(height: 16),
           SanskritBlock(
@@ -275,6 +321,21 @@ class _VersePage extends StatelessWidget {
               fontSize: 19 * scale,
               height: 1.6,
               color: Palette.sanskrit,
+            ),
+          ),
+        ],
+        if (state.showRoman &&
+            mode != TranslationMode.sanskrit &&
+            verse.iast != null) ...[
+          const SizedBox(height: 8),
+          SelectableText(
+            verse.iast!,
+            key: const ValueKey('roman-line'),
+            style: TextStyle(
+              fontSize: 15,
+              height: 1.5,
+              fontStyle: FontStyle.italic,
+              color: Palette.muted,
             ),
           ),
         ],
@@ -338,10 +399,18 @@ class _WordChip extends StatelessWidget {
 /// The text for the chosen translation mode, with a short note when it is
 /// missing or shown from a fallback.
 class VerseTextView extends StatelessWidget {
-  const VerseTextView({super.key, required this.text, this.compact = false});
+  const VerseTextView({
+    super.key,
+    required this.text,
+    this.compact = false,
+    this.dropSpeaker = false,
+  });
 
   final VerseText text;
   final bool compact;
+
+  /// Leave out "Arjuna said: " when the speaker label above shows it.
+  final bool dropSpeaker;
 
   @override
   Widget build(BuildContext context) {
@@ -362,7 +431,9 @@ class VerseTextView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          text.text!,
+          dropSpeaker
+              ? text.text!.replaceFirst(_speakerPrefix, '')
+              : text.text!,
           style: TextStyle(
             fontSize: size,
             height: 1.45,
@@ -372,7 +443,7 @@ class VerseTextView extends StatelessWidget {
         ),
         if (note != null) ...[
           const SizedBox(height: 6),
-          Text(note, style: TextStyle(fontSize: 12, color: Palette.muted)),
+          Text(note, style: TextStyle(fontSize: 14, color: Palette.muted)),
         ],
         TranslationCredit(text: text),
       ],
@@ -382,7 +453,7 @@ class VerseTextView extends StatelessWidget {
 
 /// "Translation: Annie Besant, 1922" under a translation that names its source.
 class TranslationCredit extends StatelessWidget {
-  const TranslationCredit({super.key, required this.text, this.fontSize = 12});
+  const TranslationCredit({super.key, required this.text, this.fontSize = 14});
 
   final VerseText text;
   final double fontSize;

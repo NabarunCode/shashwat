@@ -41,6 +41,9 @@ for 14 days in a row, so the 14-day clock matters most now.
   switch "Always show full Sanskrit", smaller Simple home banner.
 
 ## In progress
+- UX review panel changes (D23), on branch claude/project-thread-1c1mon, built
+  on top of the second phone-test fixes (PR 14). Merge after PR 14. Before and
+  after screens: ux-review-2026-12/before-after in the project files.
 - Second phone test (1.0.1): 11 issues from Nabarun plus 5 from the emulator
   run, fixed in one PR (D21): resume at the last verse, swipe, text size with
   a visible level in both views, Simple view for any verse, meaning-first

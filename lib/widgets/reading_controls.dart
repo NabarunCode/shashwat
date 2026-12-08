@@ -15,7 +15,7 @@ ShapeBorder headerButtonShape({required bool big}) => big
       )
     : CircleBorder(side: BorderSide(color: Palette.line));
 
-double headerButtonSide({required bool big}) => big ? 56 : 44;
+double headerButtonSide({required bool big}) => big ? 56 : 48;
 
 /// One header button: [child] centred in the shared shape.
 class HeaderButton extends StatelessWidget {
@@ -25,6 +25,7 @@ class HeaderButton extends StatelessWidget {
     required this.onTap,
     required this.child,
     this.big = false,
+    this.caption,
   });
 
   final String tooltip;
@@ -32,11 +33,14 @@ class HeaderButton extends StatelessWidget {
   final Widget child;
   final bool big;
 
+  /// A word under the button (Simple view), so its use is never a guess.
+  final String? caption;
+
   @override
   Widget build(BuildContext context) {
     final shape = headerButtonShape(big: big);
     final side = headerButtonSide(big: big);
-    return Semantics(
+    final button = Semantics(
       button: true,
       label: tooltip,
       excludeSemantics: true,
@@ -55,6 +59,25 @@ class HeaderButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (caption == null) return button;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        button,
+        const SizedBox(height: 2),
+        SizedBox(
+          width: side + 8,
+          child: Text(
+            caption!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            textScaler: TextScaler.noScaling,
+            style: TextStyle(fontSize: 13, color: Palette.mutedSoft),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -77,6 +100,7 @@ class TextSizeButton extends StatelessWidget {
     final level = state.textScaleLabel;
     return HeaderButton(
       big: big,
+      caption: big ? context.l10n.captionText : null,
       tooltip: context.l10n.textSizeLevel(level),
       onTap: state.cycleTextSize,
       child: Column(

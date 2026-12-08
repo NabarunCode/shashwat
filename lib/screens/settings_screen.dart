@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import 'about_texts_screen.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
@@ -22,6 +23,9 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // Language first: it changes every other label here (D23).
+          const LanguagePicker(showPhoneOption: true),
+          const SizedBox(height: 24),
           Text(
             l10n.settingsMode,
             style: TextStyle(fontSize: 15, color: Palette.muted),
@@ -45,8 +49,6 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const ReadingPathSwitch(),
-          const SizedBox(height: 24),
-          const LanguagePicker(showPhoneOption: true),
           const SizedBox(height: 24),
           Text(
             l10n.themeLabel,
@@ -73,6 +75,16 @@ class SettingsScreen extends StatelessWidget {
             value: state.fullSanskrit,
             onChanged: (v) => state.fullSanskrit = v,
           ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.showRoman),
+            subtitle: Text(
+              l10n.showRomanHint,
+              style: TextStyle(color: Palette.muted),
+            ),
+            value: state.showRoman,
+            onChanged: (v) => state.showRoman = v,
+          ),
           if (kDebugMode) ...[
             const SizedBox(height: 24),
             SwitchListTile(
@@ -93,24 +105,25 @@ class SettingsScreen extends StatelessWidget {
             l10n.promiseLine,
             style: const TextStyle(fontSize: 15, height: 1.4),
           ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.sourcesTitle,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: Palette.saffron,
-            ),
-          ),
-          const SizedBox(height: 6),
-          for (final s in library.sources)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                '${s.title}: ${s.licence}',
-                style: TextStyle(fontSize: 14, color: Palette.muted),
+          const SizedBox(height: 8),
+          ListTile(
+            key: const ValueKey('about-texts'),
+            contentPadding: EdgeInsets.zero,
+            minTileHeight: 56,
+            leading: Icon(Icons.info_outline, color: Palette.teal),
+            title: Text(
+              l10n.aboutTexts,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Palette.teal,
               ),
             ),
+            trailing: Icon(Icons.chevron_right, color: Palette.teal),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const AboutTextsScreen())),
+          ),
           if (library.isSample)
             Text(
               l10n.sampleNotice,

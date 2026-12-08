@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/chapter_notes.dart';
 import '../data/models.dart';
 import '../data/verse_text.dart';
 import '../state/app_state.dart';
@@ -82,21 +83,26 @@ class ReadTab extends StatelessWidget {
           ),
           subtitle: Text(
             [
-              if (c.nameIast != null) c.nameIast!,
-              wisdomOnly
-                  ? l10n.chapterVersesOf(
-                      context.digits(
-                        c.wisdomCount ??
-                            library
-                                .inChapter(c.number, wisdomOnly: true)
-                                .length,
-                      ),
-                      context.digits(c.verseCount),
-                    )
-                  : l10n.chapterVerses(context.digits(c.verseCount)),
-            ].join(' · '),
-            style: TextStyle(color: Palette.muted),
+                  if (c.nameIast != null && lang == ContentLanguage.en)
+                    c.nameIast!,
+                  wisdomOnly
+                      ? l10n.chapterVersesOf(
+                          context.digits(
+                            c.wisdomCount ??
+                                library
+                                    .inChapter(c.number, wisdomOnly: true)
+                                    .length,
+                          ),
+                          context.digits(c.verseCount),
+                        )
+                      : l10n.chapterVerses(context.digits(c.verseCount)),
+                ].join(' · ') +
+                (chapterNote(c.number, lang) == null
+                    ? ''
+                    : '\n${chapterNote(c.number, lang)}'),
+            style: TextStyle(color: Palette.muted, height: 1.35),
           ),
+          isThreeLine: true,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => ChapterScreen(chapter: c))),

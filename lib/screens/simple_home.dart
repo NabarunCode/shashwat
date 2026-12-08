@@ -12,6 +12,7 @@ import '../widgets/picture_card.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import 'full_home.dart';
+import 'read_screen.dart';
 import 'settings_screen.dart';
 import 'verse_screen.dart';
 
@@ -162,12 +163,16 @@ class SimpleHome extends StatelessWidget {
                             ? 72
                             : 110,
                         borderRadius: BorderRadius.circular(20),
+                        chapter: verse.chapter,
                       ),
                       const SizedBox(height: 14),
                       if (fallbackNote != null) ...[
                         Text(
                           fallbackNote,
-                          style: TextStyle(fontSize: 15, color: Palette.muted),
+                          style: TextStyle(
+                            fontSize: 17,
+                            color: Palette.mutedSoft,
+                          ),
                         ),
                         const SizedBox(height: 6),
                       ],
@@ -181,7 +186,7 @@ class SimpleHome extends StatelessWidget {
                               : Palette.textBright,
                         ),
                       ),
-                      TranslationCredit(text: meaning, fontSize: 15),
+                      TranslationCredit(text: meaning, fontSize: 17),
                       if (sanskrit != null) ...[
                         const SizedBox(height: 16),
                         SanskritBlock(
@@ -200,8 +205,8 @@ class SimpleHome extends StatelessWidget {
                         const SizedBox(height: 8),
                         TextButton(
                           style: TextButton.styleFrom(
-                            foregroundColor: Palette.saffron,
-                            minimumSize: const Size.fromHeight(44),
+                            foregroundColor: Palette.teal,
+                            minimumSize: const Size.fromHeight(48),
                             textStyle: TextStyle(
                               fontFamily: bodyFontOf(context),
                               fontSize: 17,
@@ -231,30 +236,6 @@ class SimpleHome extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      textStyle: TextStyle(
-                        fontFamily: bodyFontOf(context),
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    onPressed: () {
-                      for (final v in group) {
-                        state.markRead(v.id);
-                      }
-                      showAudioSoon(context);
-                    },
-                    icon: const Icon(Icons.play_arrow, size: 30),
-                    label: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(l10n.listenSoon, maxLines: 1),
-                    ),
-                  ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -269,25 +250,66 @@ class SimpleHome extends StatelessWidget {
                       Expanded(
                         child: _BigButton(
                           label: l10n.nextVerse,
-                          border: Palette.teal,
+                          border: Palette.saffron,
+                          primary: true,
                           onTap: next == null ? null : goNext,
                         ),
                       ),
                     ],
                   ),
-                  // Full view is one tap away, never hidden in Settings.
-                  TextButton.icon(
-                    style: TextButton.styleFrom(
-                      foregroundColor: Palette.muted,
-                      minimumSize: const Size.fromHeight(40),
-                      textStyle: TextStyle(
-                        fontFamily: bodyFontOf(context),
-                        fontSize: 16,
+                  const SizedBox(height: 10),
+                  // Quiet until audio works; it does not count as reading.
+                  QuietListenButton(
+                    big: true,
+                    onPressed: () => showAudioSoon(context),
+                  ),
+                  // Chapters and Full view, one tap each (D23).
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextButton.icon(
+                          key: const ValueKey('simple-chapters'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Palette.teal,
+                            minimumSize: const Size.fromHeight(48),
+                            textStyle: TextStyle(
+                              fontFamily: bodyFontOf(context),
+                              fontSize: 17,
+                            ),
+                          ),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => Scaffold(
+                                appBar: AppBar(
+                                  title: Text(l10n.chaptersButton),
+                                ),
+                                body: const ReadTab(),
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.list_alt, size: 22),
+                          label: Text(l10n.chaptersButton),
+                        ),
                       ),
-                    ),
-                    onPressed: () => state.mode = AppMode.full,
-                    icon: const Icon(Icons.auto_stories_outlined, size: 20),
-                    label: Text(l10n.switchToFull),
+                      Expanded(
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            foregroundColor: Palette.muted,
+                            minimumSize: const Size.fromHeight(48),
+                            textStyle: TextStyle(
+                              fontFamily: bodyFontOf(context),
+                              fontSize: 17,
+                            ),
+                          ),
+                          onPressed: () => state.mode = AppMode.full,
+                          icon: const Icon(
+                            Icons.auto_stories_outlined,
+                            size: 20,
+                          ),
+                          label: Text(l10n.switchToFull),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -347,7 +369,7 @@ class _VerseHeading extends StatelessWidget {
                     style: TextButton.styleFrom(
                       foregroundColor: Palette.teal,
                       padding: const EdgeInsets.symmetric(horizontal: 6),
-                      minimumSize: const Size(0, 36),
+                      minimumSize: const Size(0, 48),
                       textStyle: TextStyle(
                         fontFamily: bodyFontOf(context),
                         fontSize: 15,
@@ -404,17 +426,21 @@ class _BigButton extends StatelessWidget {
     required this.label,
     required this.border,
     required this.onTap,
+    this.primary = false,
   });
   final String label;
   final Color border;
   final VoidCallback? onTap;
 
+  /// Filled saffron: the one main action on the screen (Next).
+  final bool primary;
+
   @override
   Widget build(BuildContext context) => OutlinedButton(
     style: OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(52),
-      backgroundColor: Palette.surface,
-      foregroundColor: Palette.text,
+      minimumSize: const Size.fromHeight(56),
+      backgroundColor: primary ? Palette.saffron : Palette.surface,
+      foregroundColor: primary ? Palette.ground : Palette.text,
       side: BorderSide(color: border, width: 2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       textStyle: TextStyle(
