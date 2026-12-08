@@ -17,6 +17,10 @@ Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 - App created in Play Console, package `in.shashwat.gita` (D12, PR #5).
 
 ## In progress
+- Emulator tests on GitHub Actions (D14): two Android emulators walk through
+  the app on every app PR and save a screenshot of each step. First runs
+  find the verse heading jumping between verses in Bengali and Hindi
+  (being fixed in the phone-issues PR).
 - PR #4: GitHub Actions CI (analyze and test on every PR) and a test APK
   on every push to main. Waiting for Actions to be enabled on the repo.
 - A signed, Play-ready release bundle (.aab) for internal testing.

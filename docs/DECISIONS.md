@@ -107,5 +107,22 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Target API 36 or higher (Play's rule for new apps).
 - F-Droid and GitHub APK releases will be signed separately later.
 
+### D14. Emulator tests on GitHub Actions (8 Dec 2026)
+- Nabarun asked (8 Dec) for every build to be installed and tested on our
+  side before it reaches his phone. Cloud sessions can't download the Android
+  SDK, so the emulators run on GitHub Actions (`emulator-test.yml`, with
+  reactivecircus/android-emulator-runner).
+- Two emulators per run: a small older phone with the biggest system text
+  (Nexus 5 size, 360 x 640 dp, Android 10, font scale 1.3) and a Pixel 7
+  (Android 14, normal text). More sizes can be added to the matrix.
+- Steps live in `integration_test/scenarios.dart`: Welcome, Simple and Full
+  mode, English, Bengali and Hindi, light and dark, grouped verses, biggest
+  text, Read tab and Settings, with the real verse data. A run fails on any
+  overflowing text or if the picture or buttons move between verses.
+- Every step is saved as a screenshot, plus the real phone screen after a
+  cold start, the launcher icon in the app drawer, and the phone's error log.
+- Runs on pull requests that change the app and by hand. About 35 Linux
+  minutes a run, within the free monthly Actions allowance.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
