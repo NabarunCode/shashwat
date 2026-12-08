@@ -53,6 +53,7 @@ with our upload key held in repo secrets (D13); Play setup and declarations
 done (D14); closed test live 8 Dec 2026, app not public yet (D15); phone-test fixes
 (D17); meaning-first verse layout, Sanskrit collapsed but never hidden (D18).
 In-app update banner via Play (D19); F-Droid postponed until after Play launch.
+Merges to main that change the app upload to the closed test by themselves (D20).
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).

@@ -172,5 +172,16 @@ Nabarun asked for the app to say when an update is waiting ("go", 8 Dec).
   Play launch. When it happens, this library goes into a Play-only flavour,
   since F-Droid accepts no Google libraries.
 
+### D20. Automatic upload to the closed test (8 Dec 2026)
+Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
+- Every merge to main that changes the app builds the signed bundle and
+  uploads it to "Closed testing - Alpha" (API track `alpha`) through the Play
+  Developer API (GitHub action r0adkll/upload-google-play).
+- It signs in as a Google Cloud service account with release rights to
+  testing tracks for this app only; key in repo secret
+  PLAY_SERVICE_ACCOUNT_JSON. Setup: docs/PLAY-AUTO-UPLOAD.md.
+- Production stays a manual step in Play Console.
+- Doc-only changes don't trigger a build, so version codes aren't wasted.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
