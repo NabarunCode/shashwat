@@ -13,7 +13,7 @@ Tester count: 6 on the list. Production access needs 12 or more opted in
 for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D18) on main.
+- Planning docs, design mockups and the decisions log (D1 to D18; D16 arrives with PR #9) on main.
 - Verse dataset merged (PR #1): 700 verses plus 13.0 in Devanagari, Bengali
   script and IAST; our own Faithful and Plain English for every verse;
   Besant 1922 as the credited classic; Wisdom path tags; reading groups.
