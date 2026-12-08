@@ -169,7 +169,36 @@ open the app for the meaning, so it comes first without scrolling.
   will read it, and many elders read it in Bengali script.
 - The home screen picture becomes a shorter banner; full size stays in Full
   view and on share cards.
+- As built (PR #11): applies to Simple home, the Full home card and the verse
+  screen, in all three languages. "First line" means the first half-verse
+  when it fits on one line, else its first pada. Simple home banner is 110 px
+  high (was 170); the Full home card keeps its short 118 px picture and the
+  verse screen its 150 px one. The open/closed choice and the Settings switch
+  are the same setting.
 - Numbering note: D16 is reserved for emulator tests (PR #9).
+
+### D19. In-app update banner (8 Dec 2026)
+Nabarun asked for the app to say when an update is waiting ("go", 8 Dec).
+- On opening, the Play build asks Google Play (Play Core in-app updates,
+  Flutter package `in_app_update`) whether a newer version exists.
+- If so, a slim bar says so with Update and Later. Update downloads in the
+  background (flexible update) while reading continues, then Restart installs.
+  Never forced, never blocks reading; Later hides it until the next launch.
+- Nothing about the person is sent; offline or outside Play it shows nothing.
+- No separate F-Droid build for now: F-Droid is postponed until after the
+  Play launch. When it happens, this library goes into a Play-only flavour,
+  since F-Droid accepts no Google libraries.
+
+### D20. Automatic upload to the closed test (8 Dec 2026)
+Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
+- Every merge to main that changes the app builds the signed bundle and
+  uploads it to "Closed testing - Alpha" (API track `alpha`) through the Play
+  Developer API (GitHub action r0adkll/upload-google-play).
+- It signs in as a Google Cloud service account with release rights to
+  testing tracks for this app only; key in repo secret
+  PLAY_SERVICE_ACCOUNT_JSON. Setup: docs/PLAY-AUTO-UPLOAD.md.
+- Production stays a manual step in Play Console.
+- Doc-only changes don't trigger a build, so version codes aren't wasted.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

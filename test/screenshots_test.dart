@@ -239,4 +239,21 @@ void main() {
       },
     ),
   );
+  testWidgets(
+    'phone-simple-bn-open',
+    (t) => shot(
+      t,
+      'phone-6-simple-bn-1.26-sanskrit-open',
+      {...realBase, 'mode': 'simple', 'language': 'bn', 'full_sanskrit': true},
+      data: real,
+      size: phone,
+      then: () async {
+        for (var i = 0; i < 30; i++) {
+          if (find.textContaining('১.২৬').evaluate().isNotEmpty) break;
+          await t.tap(find.text('পরের শ্লোক'));
+          await t.pumpAndSettle();
+        }
+      },
+    ),
+  );
 }

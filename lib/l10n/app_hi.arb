@@ -83,5 +83,15 @@
   "pathWisdom": "ज्ञान-पथ",
   "pathFullHint": "हर श्लोक, क्रम से, कथा के साथ।",
   "pathWisdomHint": "सिर्फ़ सीख देने वाले श्लोक, क्रम से। छोटा पाठ।",
-  "chapterVersesOf": "{total} में से {shown} श्लोक"
+  "chapterVersesOf": "{total} में से {shown} श्लोक",
+  "showFullVerse": "पूरा श्लोक देखें",
+  "showLessVerse": "कम दिखाएँ",
+  "alwaysFullSanskrit": "हमेशा पूरा संस्कृत श्लोक दिखाएँ",
+  "alwaysFullSanskritHint": "नहीं तो पहले अर्थ, और संस्कृत की एक पंक्ति दिखेगी।",
+  "updateAvailable": "शाश्वत का नया संस्करण तैयार है।",
+  "updateNow": "अपडेट करें",
+  "updateLater": "बाद में",
+  "updateDownloading": "अपडेट डाउनलोड हो रहा है। पढ़ते रहें।",
+  "updateReady": "अपडेट डाउनलोड हो गया। इस्तेमाल के लिए फिर से खोलें।",
+  "updateRestart": "फिर से खोलें"
 }

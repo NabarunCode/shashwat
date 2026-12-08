@@ -312,4 +312,36 @@ class AppLocalizationsBn extends AppLocalizations {
   String chapterVersesOf(String shown, String total) {
     return '$total-র মধ্যে $shownটা শ্লোক';
   }
+
+  @override
+  String get showFullVerse => 'পুরো শ্লোক দেখুন';
+
+  @override
+  String get showLessVerse => 'কম দেখান';
+
+  @override
+  String get alwaysFullSanskrit => 'সবসময় পুরো সংস্কৃত শ্লোক দেখান';
+
+  @override
+  String get alwaysFullSanskritHint =>
+      'না হলে আগে মানে, আর সংস্কৃতের একটা লাইন দেখানো হবে।';
+
+  @override
+  String get updateAvailable => 'শাশ্বতের নতুন সংস্করণ এসেছে।';
+
+  @override
+  String get updateNow => 'আপডেট করুন';
+
+  @override
+  String get updateLater => 'পরে';
+
+  @override
+  String get updateDownloading => 'আপডেট ডাউনলোড হচ্ছে। পড়তে থাকুন।';
+
+  @override
+  String get updateReady =>
+      'আপডেট ডাউনলোড হয়ে গেছে। চালু করতে অ্যাপটা আবার খুলুন।';
+
+  @override
+  String get updateRestart => 'আবার খুলুন';
 }

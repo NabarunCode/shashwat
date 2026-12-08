@@ -9,12 +9,21 @@ import 'screens/welcome_screen.dart';
 import 'state/app_state.dart';
 import 'state/scope.dart';
 import 'theme.dart';
+import 'update/update_banner.dart';
 
 class ShashwatApp extends StatelessWidget {
-  const ShashwatApp({super.key, required this.state, required this.library});
+  const ShashwatApp({
+    super.key,
+    required this.state,
+    required this.library,
+    this.updates,
+  });
 
   final AppState state;
   final VerseLibrary library;
+
+  /// Checks Google Play for a newer version (null in tests and debug runs).
+  final UpdateService? updates;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +56,10 @@ class ShashwatApp extends StatelessWidget {
               // no widget keeps a colour from the other mode.
               return Theme(
                 data: buildTheme(lang, dark: dark),
-                child: KeyedSubtree(key: ValueKey(dark), child: child!),
+                child: KeyedSubtree(
+                  key: ValueKey(dark),
+                  child: UpdateBanner(service: updates, child: child!),
+                ),
               );
             },
             theme: buildTheme(ContentLanguage.en, dark: true),

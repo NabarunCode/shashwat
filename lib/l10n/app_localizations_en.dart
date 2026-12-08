@@ -315,4 +315,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String chapterVersesOf(String shown, String total) {
     return '$shown of $total verses';
   }
+
+  @override
+  String get showFullVerse => 'Show full verse';
+
+  @override
+  String get showLessVerse => 'Show less';
+
+  @override
+  String get alwaysFullSanskrit => 'Always show the full Sanskrit';
+
+  @override
+  String get alwaysFullSanskritHint =>
+      'Otherwise the meaning comes first and the Sanskrit shows one line.';
+
+  @override
+  String get updateAvailable => 'A new version of Shashwat is ready.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateDownloading => 'Downloading the update. Keep reading.';
+
+  @override
+  String get updateReady => 'Update downloaded. Restart to use it.';
+
+  @override
+  String get updateRestart => 'Restart';
 }

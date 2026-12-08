@@ -367,8 +367,18 @@ class TodayVerseCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (devanagari != null || bengali != null)
-                  SanskritText(
+                TranslationModeSwitch(
+                  value: mode,
+                  onChanged: (m) => state.translationMode = m,
+                ),
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 90),
+                  child: VerseTextView(text: shown, compact: true),
+                ),
+                if (devanagari != null || bengali != null) ...[
+                  const SizedBox(height: 10),
+                  SanskritBlock(
                     (lang == ContentLanguage.bn
                         ? bengali ?? devanagari
                         : devanagari ?? bengali)!,
@@ -381,16 +391,7 @@ class TodayVerseCard extends StatelessWidget {
                       color: Palette.sanskrit,
                     ),
                   ),
-                const SizedBox(height: 10),
-                TranslationModeSwitch(
-                  value: mode,
-                  onChanged: (m) => state.translationMode = m,
-                ),
-                const SizedBox(height: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 90),
-                  child: VerseTextView(text: shown, compact: true),
-                ),
+                ],
                 const SizedBox(height: 8),
                 Row(
                   children: [
