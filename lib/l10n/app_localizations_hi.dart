@@ -324,4 +324,23 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get alwaysFullSanskritHint =>
       'नहीं तो पहले अर्थ, और संस्कृत की एक पंक्ति दिखेगी।';
+
+  @override
+  String get updateAvailable => 'शाश्वत का नया संस्करण तैयार है।';
+
+  @override
+  String get updateNow => 'अपडेट करें';
+
+  @override
+  String get updateLater => 'बाद में';
+
+  @override
+  String get updateDownloading => 'अपडेट डाउनलोड हो रहा है। पढ़ते रहें।';
+
+  @override
+  String get updateReady =>
+      'अपडेट डाउनलोड हो गया। इस्तेमाल के लिए फिर से खोलें।';
+
+  @override
+  String get updateRestart => 'फिर से खोलें';
 }

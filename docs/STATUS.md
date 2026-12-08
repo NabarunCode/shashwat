@@ -41,8 +41,9 @@ for 14 days in a row, so the 14-day clock matters most now.
   switch "Always show full Sanskrit", smaller Simple home banner.
 
 ## In progress
-- Automatic upload to the closed test (D20): workflow ready in a PR;
-  needs the one-time service account setup (docs/PLAY-AUTO-UPLOAD.md).
+- In-app update banner (D19, PR #12) and automatic upload to the closed
+  test (D20, PR #13) merged. Auto upload waits for the one-time service
+  account setup (docs/PLAY-AUTO-UPLOAD.md).
 - PR #9: emulator tests on GitHub Actions across screen sizes (D16).
 - Version 1.0.1 (bundle code 5, with PR #10 and #11) building for the
   closed test. Upload code 5, not code 4 (code 4 lacks PR #11).

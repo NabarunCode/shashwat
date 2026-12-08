@@ -160,6 +160,18 @@ open the app for the meaning, so it comes first without scrolling.
   are the same setting.
 - Numbering note: D16 is reserved for emulator tests (PR #9).
 
+### D19. In-app update banner (8 Dec 2026)
+Nabarun asked for the app to say when an update is waiting ("go", 8 Dec).
+- On opening, the Play build asks Google Play (Play Core in-app updates,
+  Flutter package `in_app_update`) whether a newer version exists.
+- If so, a slim bar says so with Update and Later. Update downloads in the
+  background (flexible update) while reading continues, then Restart installs.
+  Never forced, never blocks reading; Later hides it until the next launch.
+- Nothing about the person is sent; offline or outside Play it shows nothing.
+- No separate F-Droid build for now: F-Droid is postponed until after the
+  Play launch. When it happens, this library goes into a Play-only flavour,
+  since F-Droid accepts no Google libraries.
+
 ### D20. Automatic upload to the closed test (8 Dec 2026)
 Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
 - Every merge to main that changes the app builds the signed bundle and
