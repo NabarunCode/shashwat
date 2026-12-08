@@ -17,6 +17,9 @@ Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 - App created in Play Console, package `in.shashwat.gita` (D12, PR #5).
 
 ## In progress
+- Fixes from the first phone test (D14): diya icon, steady verse heading,
+  pada line breaks, honest Listen label, fallback note, passages, varied
+  placeholder pictures. Ships as version 1.0.1 to the closed test.
 - PR #4: GitHub Actions CI (analyze and test on every PR) and a test APK
   on every push to main. Waiting for Actions to be enabled on the repo.
 - A signed, Play-ready release bundle (.aab) for internal testing.

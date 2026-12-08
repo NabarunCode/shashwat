@@ -28,7 +28,7 @@
   "modeFaithful": "Faithful",
   "modePlain": "Plain",
   "modeEveryday": "Everyday",
-  "listenOneMin": "Listen · 1 min",
+  "listenSoon": "Listen · coming soon",
   "listen": "Listen",
   "readTheVerse": "Read the verse",
   "continueReading": "Continue the reading: {start} to {end}",
@@ -159,14 +159,9 @@
     }
   },
   "textBigger": "Change text size",
-  "todaysVerse": "Today's verse · {id}",
-  "@todaysVerse": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
+  "todayLabel": "Today's verse",
+  "verseLabel": "Verse",
+  "backToToday": "Back to today's verse",
   "settings": "Settings",
   "settingsMode": "How the app looks",
   "phoneLanguage": "Phone's language",

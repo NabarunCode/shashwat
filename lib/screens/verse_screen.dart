@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/sanskrit_text.dart';
 
 /// Opens the verse screen at [verse]. Swiping moves through [within] (a
 /// passage or chapter), or the whole library when it is null.
@@ -134,7 +135,10 @@ class _VerseScreenState extends State<VerseScreen> {
                 child: FilledButton.icon(
                   onPressed: () => showAudioSoon(context),
                   icon: const Icon(Icons.play_arrow),
-                  label: Text(l10n.listenOneMin),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(l10n.listenSoon, maxLines: 1),
+                  ),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                   ),
@@ -178,6 +182,7 @@ class _VersePage extends StatelessWidget {
       children: [
         PictureCard(
           motif: verse.pictureMotif,
+          seed: verse.id,
           semanticLabel: l10n.pictureLabel(id),
           height: 150,
           borderRadius: BorderRadius.circular(18),
@@ -207,8 +212,9 @@ class _VersePage extends StatelessWidget {
           const SizedBox(height: 6),
         ],
         if (script != null) ...[
-          SelectableText(
+          SanskritText(
             script,
+            selectable: true,
             style: TextStyle(
               fontFamily: useBengali ? bodyFontFor(lang) : titleFont,
               fontSize: 19,

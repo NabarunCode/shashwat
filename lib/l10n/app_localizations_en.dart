@@ -77,7 +77,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeEveryday => 'Everyday';
 
   @override
-  String get listenOneMin => 'Listen · 1 min';
+  String get listenSoon => 'Listen · coming soon';
 
   @override
   String get listen => 'Listen';
@@ -210,9 +210,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get textBigger => 'Change text size';
 
   @override
-  String todaysVerse(String id) {
-    return 'Today\'s verse · $id';
-  }
+  String get todayLabel => 'Today\'s verse';
+
+  @override
+  String get verseLabel => 'Verse';
+
+  @override
+  String get backToToday => 'Back to today\'s verse';
 
   @override
   String get settings => 'Settings';

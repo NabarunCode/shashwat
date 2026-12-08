@@ -107,5 +107,19 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Target API 36 or higher (Play's rule for new apps).
 - F-Droid and GitHub APK releases will be signed separately later.
 
+### D14. Fixes from the first phone test (8 Dec 2026)
+Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
+- Simple mode verse heading is always two fixed lines: a small label ("Today's
+  verse", or "Verse" after Previous/Next, with "Back to today's verse") and
+  the verse number, shrunk to fit. The screen never jumps between verses.
+- Sanskrit: one half-verse per line when it fits, else split at the pada
+  (quarter-verse), never mid-pada.
+- Listen says "Listen · coming soon" until audio exists; no "1 min" claim.
+- Where Hindi or Bengali text is missing, the English is labelled as a fallback.
+- Reading passages (5 to 15 verses) for every verse, so "Continue the reading"
+  always shows. Placeholder picture motifs from the Gita's own images; other
+  verses get a scene picked from the verse number until the FLUX cards arrive.
+- Launcher icon: the diya (adaptive icon, Android 8+).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

@@ -77,7 +77,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get modeEveryday => 'रोज़मर्रा';
 
   @override
-  String get listenOneMin => 'सुनें · 1 मिनट';
+  String get listenSoon => 'सुनें · जल्द आ रहा है';
 
   @override
   String get listen => 'सुनें';
@@ -207,9 +207,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get textBigger => 'अक्षरों का आकार बदलें';
 
   @override
-  String todaysVerse(String id) {
-    return 'आज का श्लोक · $id';
-  }
+  String get todayLabel => 'आज का श्लोक';
+
+  @override
+  String get verseLabel => 'श्लोक';
+
+  @override
+  String get backToToday => 'आज के श्लोक पर लौटें';
 
   @override
   String get settings => 'सेटिंग्स';

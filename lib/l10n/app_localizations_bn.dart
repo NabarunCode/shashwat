@@ -78,7 +78,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get modeEveryday => 'রোজকার';
 
   @override
-  String get listenOneMin => 'শুনুন · ১ মিনিট';
+  String get listenSoon => 'শুনুন · শীঘ্রই আসছে';
 
   @override
   String get listen => 'শুনুন';
@@ -208,9 +208,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get textBigger => 'লেখা বড় করুন';
 
   @override
-  String todaysVerse(String id) {
-    return 'আজকের শ্লোক · $id';
-  }
+  String get todayLabel => 'আজকের শ্লোক';
+
+  @override
+  String get verseLabel => 'শ্লোক';
+
+  @override
+  String get backToToday => 'আজকের শ্লোকে ফিরুন';
 
   @override
   String get settings => 'সেটিংস';

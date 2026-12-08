@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/sanskrit_text.dart';
 import 'full_home.dart';
 import 'settings_screen.dart';
 import 'verse_screen.dart';
@@ -39,113 +40,168 @@ class _SimpleHomeState extends State<SimpleHome> {
     final next = library.nextGroup(verse, wisdomOnly: state.wisdomOnly);
     final size = state.simpleTextSize;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final date = DateFormat('EEEE, d MMMM', locale).format(state.now);
+    // Short form so the date always fits on one line ("Tue, 8 Dec").
+    final date = DateFormat('EEE, d MMM', locale).format(state.now);
+    final isToday = group.any((v) => v.id == today.id);
     final id = context.verseLabel(group);
     final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
     final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
     final meaning = textForGroup(group, TranslationMode.plain, lang);
+    final fallbackNote = meaning.isEmpty
+        ? null
+        : switch (meaning.fallbackFrom) {
+            null => null,
+            'en' => l10n.fallbackEnglish,
+            _ => l10n.fallbackMode,
+          };
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.appName,
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w700,
-                                height: 1.1,
-                                color: Palette.saffron,
+              // The text fades out above the buttons, so it reads as "scroll
+              // for more" rather than cut off.
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (rect) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+                  stops: [0.9, 1],
+                ).createShader(rect),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.appName,
+                                style: TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.1,
+                                  color: Palette.saffron,
+                                ),
                               ),
-                            ),
-                            Text(
-                              date,
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Palette.mutedSoft,
+                              Text(
+                                date,
+                                maxLines: 1,
+                                softWrap: false,
+                                overflow: TextOverflow.fade,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Palette.mutedSoft,
+                                ),
                               ),
+                            ],
+                          ),
+                        ),
+                        const LanguageButton(big: true),
+                        const SizedBox(width: 8),
+                        _SquareButton(
+                          label: lang == ContentLanguage.en
+                              ? 'A+'
+                              : lang == ContentLanguage.hi
+                              ? 'अ+'
+                              : 'অ+',
+                          tooltip: l10n.textBigger,
+                          onTap: state.cycleSimpleTextSize,
+                        ),
+                        const SizedBox(width: 8),
+                        _SquareButton(
+                          icon: Icons.settings_outlined,
+                          tooltip: l10n.settings,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const SettingsScreen(),
                             ),
-                          ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    _VerseHeading(
+                      label: isToday ? l10n.todayLabel : l10n.verseLabel,
+                      number: id,
+                      size: size,
+                      backToToday: isToday
+                          ? null
+                          : () => setState(() => _verseId = null),
+                    ),
+                    const SizedBox(height: 14),
+                    PictureCard(
+                      motif: verse.pictureMotif,
+                      seed: verse.id,
+                      semanticLabel: l10n.pictureLabel(id),
+                      height: 170,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    const SizedBox(height: 14),
+                    if (sanskrit != null)
+                      SanskritText(
+                        sanskrit,
+                        style: TextStyle(
+                          fontSize: size,
+                          height: 1.5,
+                          color: Palette.sanskrit,
+                          fontFamily: lang == ContentLanguage.bn
+                              ? bodyFontFor(lang)
+                              : titleFont,
                         ),
                       ),
-                      const LanguageButton(big: true),
-                      const SizedBox(width: 8),
-                      _SquareButton(
-                        label: lang == ContentLanguage.en
-                            ? 'A+'
-                            : lang == ContentLanguage.hi
-                            ? 'अ+'
-                            : 'অ+',
-                        tooltip: l10n.textBigger,
-                        onTap: state.cycleSimpleTextSize,
+                    const SizedBox(height: 14),
+                    if (fallbackNote != null) ...[
+                      Text(
+                        fallbackNote,
+                        style: TextStyle(fontSize: 15, color: Palette.muted),
                       ),
-                      const SizedBox(width: 8),
-                      _SquareButton(
-                        icon: Icons.settings_outlined,
-                        tooltip: l10n.settings,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const SettingsScreen(),
+                      const SizedBox(height: 6),
+                    ],
+                    Text(
+                      meaning.text ?? l10n.noTranslationYet,
+                      style: TextStyle(
+                        fontSize: size + 2,
+                        height: 1.5,
+                        color: meaning.isEmpty
+                            ? Palette.muted
+                            : Palette.textBright,
+                      ),
+                    ),
+                    TranslationCredit(text: meaning, fontSize: 15),
+                    if (verse.hasPassage) ...[
+                      const SizedBox(height: 8),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Palette.saffron,
+                          minimumSize: const Size.fromHeight(44),
+                          textStyle: TextStyle(
+                            fontFamily: bodyFontOf(context),
+                            fontSize: 17,
                           ),
+                        ),
+                        onPressed: () =>
+                            TodayVerseCard.openPassage(context, verse),
+                        child: Text(
+                          l10n.readFullPassage(
+                            context.digits(verse.passageStart!),
+                            context.digits(verse.passageEnd!),
+                          ),
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    l10n.todaysVerse(id),
-                    style: TextStyle(
-                      fontSize: size + 3,
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                      color: Palette.textBright,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  PictureCard(
-                    motif: verse.pictureMotif,
-                    semanticLabel: l10n.pictureLabel(id),
-                    height: 170,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  const SizedBox(height: 14),
-                  if (sanskrit != null)
-                    Text(
-                      sanskrit,
-                      style: TextStyle(
-                        fontSize: size,
-                        height: 1.5,
-                        color: Palette.sanskrit,
-                        fontFamily: lang == ContentLanguage.bn
-                            ? bodyFontFor(lang)
-                            : titleFont,
-                      ),
-                    ),
-                  const SizedBox(height: 14),
-                  Text(
-                    meaning.text ?? l10n.noTranslationYet,
-                    style: TextStyle(
-                      fontSize: size + 2,
-                      height: 1.5,
-                      color: meaning.isEmpty
-                          ? Palette.muted
-                          : Palette.textBright,
-                    ),
-                  ),
-                  TranslationCredit(text: meaning, fontSize: 15),
-                ],
+                    const SizedBox(height: 24),
+                  ],
+                ),
               ),
             ),
+            Divider(height: 1, thickness: 1, color: Palette.line),
+            const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: Column(
@@ -170,7 +226,10 @@ class _SimpleHomeState extends State<SimpleHome> {
                       showAudioSoon(context);
                     },
                     icon: const Icon(Icons.play_arrow, size: 30),
-                    label: Text(l10n.listenOneMin),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(l10n.listenSoon, maxLines: 1),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -201,26 +260,6 @@ class _SimpleHomeState extends State<SimpleHome> {
                       ),
                     ],
                   ),
-                  if (verse.hasPassage)
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Palette.saffron,
-                        minimumSize: const Size.fromHeight(44),
-                        textStyle: TextStyle(
-                          fontFamily: bodyFontOf(context),
-                          fontSize: 17,
-                        ),
-                      ),
-                      onPressed: () =>
-                          TodayVerseCard.openPassage(context, verse),
-                      child: Text(
-                        l10n.readFullPassage(
-                          context.digits(verse.passageStart!),
-                          context.digits(verse.passageEnd!),
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
                   // Full view is one tap away, never hidden in Settings.
                   TextButton.icon(
                     style: TextButton.styleFrom(
@@ -241,6 +280,96 @@ class _SimpleHomeState extends State<SimpleHome> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The verse heading always takes the same two lines, a small label and the
+/// verse number, so moving between a single verse and a long group like
+/// 1.26 to 1.30 never pushes the screen down. A long number shrinks to fit.
+class _VerseHeading extends StatelessWidget {
+  const _VerseHeading({
+    required this.label,
+    required this.number,
+    required this.size,
+    this.backToToday,
+  });
+  final String label;
+  final String number;
+  final double size;
+  final VoidCallback? backToToday;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 36,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: Palette.saffron,
+                  ),
+                ),
+              ),
+              if (backToToday != null)
+                Flexible(
+                  flex: 2,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Palette.teal,
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      minimumSize: const Size(0, 36),
+                      textStyle: TextStyle(
+                        fontFamily: bodyFontOf(context),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    onPressed: backToToday,
+                    icon: const Icon(Icons.today_outlined, size: 18),
+                    label: Text(
+                      context.l10n.backToToday,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: (size + 6) * 1.35,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                number,
+                maxLines: 1,
+                softWrap: false,
+                style: TextStyle(
+                  fontSize: size + 6,
+                  fontWeight: FontWeight.w700,
+                  height: 1.2,
+                  color: Palette.textBright,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
