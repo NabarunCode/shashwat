@@ -11,6 +11,7 @@ import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/weekly_rhythm.dart';
 import 'coming_soon.dart';
@@ -33,7 +34,7 @@ class _FullHomeState extends State<FullHome> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final pages = [
-      const TodayTab(),
+      TodayTab(onBrowse: () => setState(() => _tab = 1)),
       const ReadTab(),
       ComingSoon(title: l10n.navListen, icon: Icons.headphones_outlined),
       ComingSoon(title: l10n.navCards, icon: Icons.style_outlined),
@@ -80,7 +81,10 @@ class _FullHomeState extends State<FullHome> {
 
 /// The Today screen from design/Main.dc.html.
 class TodayTab extends StatelessWidget {
-  const TodayTab({super.key});
+  const TodayTab({super.key, this.onBrowse});
+
+  /// Opens the Read tab (all chapters and verses).
+  final VoidCallback? onBrowse;
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +105,14 @@ class TodayTab extends StatelessWidget {
           c.number,
     };
     final current = verse.chapter;
+    final lastId = state.lastVerseId;
+    final lastOpen = lastId == null ? null : library.byId(lastId);
+    // Only when it differs from today's verse, which is shown anyway.
+    final lastVerse =
+        lastOpen == null ||
+            library.groupOf(verse).any((v) => v.id == lastOpen.id)
+        ? null
+        : lastOpen;
     final chapterName =
         library.chapter(current)?.displayName(lang) ??
         l10n.chapterTitle(context.digits(current));
@@ -117,7 +129,10 @@ class TodayTab extends StatelessWidget {
                   Text(
                     l10n.appName,
                     style: TextStyle(
-                      fontFamily: titleFont,
+                      // Gotu has no Bengali letters.
+                      fontFamily: lang == ContentLanguage.bn
+                          ? bodyFontFor(lang)
+                          : titleFont,
                       fontSize: 24,
                       height: 1.2,
                       color: Palette.saffron,
@@ -132,17 +147,12 @@ class TodayTab extends StatelessWidget {
             ),
             const LanguageButton(),
             const SizedBox(width: 8),
-            IconButton.outlined(
-              tooltip: l10n.settings,
-              onPressed: () => Navigator.of(
+            const TextSizeButton(),
+            const SizedBox(width: 8),
+            SettingsButton(
+              onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
-              icon: const Icon(Icons.settings_outlined, size: 20),
-              style: IconButton.styleFrom(
-                backgroundColor: Palette.surface,
-                side: BorderSide(color: Palette.line),
-                minimumSize: const Size(44, 44),
-              ),
             ),
           ],
         ),
@@ -171,6 +181,10 @@ class TodayTab extends StatelessWidget {
             style: TextStyle(fontSize: 12, color: Palette.muted),
           ),
         ],
+        if (lastVerse != null) ...[
+          const SizedBox(height: 10),
+          _ContinueCard(verse: lastVerse),
+        ],
         const SizedBox(height: 10),
         TodayVerseCard(verse: verse),
         const SizedBox(height: 12),
@@ -180,44 +194,73 @@ class TodayTab extends StatelessWidget {
             children: [
               Expanded(
                 child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      children: [
-                        ChapterWheel(
-                          finished: finished,
-                          current: current,
-                          semanticLabel: l10n.chapterWheelLabel(
-                            finished.length,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: const ValueKey('browse'),
+                    onTap: onBrowse,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        children: [
+                          ChapterWheel(
+                            finished: finished,
+                            current: current,
+                            semanticLabel: l10n.chapterWheelLabel(
+                              finished.length,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: l10n.chaptersDone(
-                                  context.digits(finished.length),
-                                  context.digits(18),
+                          const SizedBox(height: 6),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: l10n.chaptersDone(
+                                    context.digits(finished.length),
+                                    context.digits(18),
+                                  ),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
+                                TextSpan(text: ' ${l10n.chaptersWord}\n'),
+                                TextSpan(
+                                  text: l10n.nowChapter(chapterName),
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Palette.muted,
+                                  ),
                                 ),
-                              ),
-                              TextSpan(text: ' ${l10n.chaptersWord}\n'),
-                              TextSpan(
-                                text: l10n.nowChapter(chapterName),
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Palette.muted,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 14, height: 1.3),
                           ),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 14, height: 1.3),
-                        ),
-                      ],
+                          if (onBrowse != null) ...[
+                            const SizedBox(height: 4),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    l10n.browseVerses,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: Palette.teal,
+                                    ),
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.chevron_right,
+                                  size: 18,
+                                  color: Palette.teal,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -267,6 +310,46 @@ class TodayTab extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// "Continue where you left off": the verse last open, one tap away.
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard({required this.verse});
+  final Verse verse;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final library = AppScope.library(context);
+    final group = library.groupOf(verse);
+    final lang = AppScope.language(context);
+    final meaning = textForGroup(group, TranslationMode.plain, lang).text;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        leading: Icon(Icons.bookmark_outline, color: Palette.teal, size: 28),
+        title: Text(
+          '${l10n.continueWhere} · ${context.verseLabel(group)}',
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: Palette.teal,
+          ),
+        ),
+        subtitle: meaning == null
+            ? null
+            : Text(
+                meaning,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 14, color: Palette.muted),
+              ),
+        trailing: Icon(Icons.chevron_right, color: Palette.muted),
+        onTap: () => openVerse(context, group.first),
+      ),
     );
   }
 }
@@ -386,16 +469,19 @@ class TodayVerseCard extends StatelessWidget {
                       fontFamily: lang == ContentLanguage.bn && bengali != null
                           ? bodyFontFor(lang)
                           : titleFont,
-                      fontSize: 15,
+                      fontSize: 16 * state.textScale,
                       height: 1.5,
                       color: Palette.sanskrit,
                     ),
                   ),
                 ],
                 const SizedBox(height: 8),
-                Row(
+                // Listen and Read the verse stacked at full width: same
+                // height and text size, nothing squeezed.
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
+                    SizedBox(
                       child: FilledButton.icon(
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(46),
@@ -410,14 +496,11 @@ class TodayVerseCard extends StatelessWidget {
                         ),
                         onPressed: () => showAudioSoon(context),
                         icon: const Icon(Icons.play_arrow),
-                        label: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(l10n.listenSoon, maxLines: 1),
-                        ),
+                        label: Text(l10n.listenSoon),
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
+                    const SizedBox(height: 8),
+                    SizedBox(
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(46),

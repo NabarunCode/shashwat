@@ -54,9 +54,13 @@ done (D14); closed test live 8 Dec 2026, app not public yet (D15); phone-test fi
 (D17); meaning-first verse layout, Sanskrit collapsed but never hidden (D18).
 In-app update banner via Play (D19); F-Droid postponed until after Play launch.
 Merges to main that change the app upload to the closed test by themselves (D20).
+Second phone test (D21): reopen at the last verse, swipe, one text size 1× to
+1.75× shown on the A+ button, verse lists meaning-first, favourites (star).
+Hindi and Bengali Plain meanings written by Claude, scholar-reviewed (D22).
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).
+Emulator tests run on GitHub Actions for every app PR (D16).
 Phone-test fixes (D17, 8 Dec 2026): steady verse heading, pada line breaks,
 "Listen · coming soon", passages for every verse, diya launcher icon.
 Pending: on-device build route.

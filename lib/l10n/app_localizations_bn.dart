@@ -344,4 +344,30 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get updateRestart => 'আবার খুলুন';
+
+  @override
+  String textSizeLevel(String level) {
+    return 'লেখার মাপ $level। বদলাতে ছুঁয়ে দিন।';
+  }
+
+  @override
+  String get continueWhere => 'যেখানে থেমেছিলেন, সেখান থেকে পড়ুন';
+
+  @override
+  String get favourites => 'প্রিয় শ্লোক';
+
+  @override
+  String get addFavourite => 'প্রিয় শ্লোকে রাখুন';
+
+  @override
+  String get removeFavourite => 'প্রিয় শ্লোক থেকে সরান';
+
+  @override
+  String get favouritesEmpty => 'যে কোনও শ্লোকে তারাটা ছুঁলে সেটা এখানে থাকবে।';
+
+  @override
+  String get browseVerses => 'সব অধ্যায় আর শ্লোক';
+
+  @override
+  String get swipeHint => 'পরের বা আগের শ্লোকের জন্য ডানে বা বাঁয়ে সরান।';
 }

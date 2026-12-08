@@ -134,12 +134,12 @@ void main() {
       'back to today', (tester) async {
     await pump(tester, {'mode': 'simple'});
     expect(find.text("Today's verse"), findsOneWidget);
-    expect(find.text("Back to today's verse"), findsNothing);
+    expect(find.byIcon(Icons.today_outlined), findsNothing);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsNothing);
     expect(find.text('Verse'), findsOneWidget);
-    await tester.tap(find.text("Back to today's verse"));
+    await tester.tap(find.byIcon(Icons.today_outlined));
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsOneWidget);
   });
@@ -154,6 +154,8 @@ void main() {
       find.byType(Scrollable).first,
       const Offset(0, -100),
     );
+    await tester.ensureVisible(find.text('Show full verse'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Show full verse'));
     await tester.pumpAndSettle();
     expect(state.fullSanskrit, isTrue);

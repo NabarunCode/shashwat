@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import 'read_screen.dart';
@@ -26,20 +27,14 @@ class SettingsScreen extends StatelessWidget {
             style: TextStyle(fontSize: 15, color: Palette.muted),
           ),
           const SizedBox(height: 8),
-          SegmentedButton<AppMode>(
-            segments: [
-              ButtonSegment(
-                value: AppMode.simple,
-                label: Text(l10n.welcomeSimpleTitle),
-              ),
-              ButtonSegment(
-                value: AppMode.full,
-                label: Text(l10n.welcomeFullTitle),
-              ),
+          ChoiceRow<AppMode>(
+            choices: [
+              Choice(AppMode.simple, l10n.welcomeSimpleTitle),
+              Choice(AppMode.full, l10n.welcomeFullTitle),
             ],
-            selected: {state.mode ?? AppMode.full},
-            onSelectionChanged: (s) {
-              state.mode = s.first;
+            selected: state.mode ?? AppMode.full,
+            onChanged: (m) {
+              state.mode = m;
               Navigator.of(context).popUntil((r) => r.isFirst);
             },
           ),
@@ -58,23 +53,14 @@ class SettingsScreen extends StatelessWidget {
             style: TextStyle(fontSize: 15, color: Palette.muted),
           ),
           const SizedBox(height: 8),
-          SegmentedButton<ThemeChoice>(
-            segments: [
-              ButtonSegment(
-                value: ThemeChoice.phone,
-                label: Text(l10n.themePhone),
-              ),
-              ButtonSegment(
-                value: ThemeChoice.dark,
-                label: Text(l10n.themeDark),
-              ),
-              ButtonSegment(
-                value: ThemeChoice.light,
-                label: Text(l10n.themeLight),
-              ),
+          ChoiceRow<ThemeChoice>(
+            choices: [
+              Choice(ThemeChoice.phone, l10n.themePhone),
+              Choice(ThemeChoice.dark, l10n.themeDark),
+              Choice(ThemeChoice.light, l10n.themeLight),
             ],
-            selected: {state.themeChoice},
-            onSelectionChanged: (s) => state.themeChoice = s.first,
+            selected: state.themeChoice,
+            onChanged: (c) => state.themeChoice = c,
           ),
           const SizedBox(height: 16),
           SwitchListTile(

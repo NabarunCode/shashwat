@@ -125,6 +125,23 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Production access needs 12 or more testers opted in for 14 days in a row.
   The app is not public yet.
 
+### D16. Emulator tests on GitHub Actions (8 Dec 2026)
+- Nabarun asked (8 Dec) for every build to be installed and tested on our
+  side before it reaches his phone. Cloud sessions can't download the Android
+  SDK, so the emulators run on GitHub Actions (`emulator-test.yml`, with
+  reactivecircus/android-emulator-runner).
+- Two emulators per run: a small older phone with the biggest system text
+  (Nexus 5 size, 360 x 640 dp, Android 10, font scale 1.3) and a Pixel 7
+  (Android 14, normal text). More sizes can be added to the matrix.
+- Steps live in `integration_test/scenarios.dart`: Welcome, Simple and Full
+  mode, English, Bengali and Hindi, light and dark, grouped verses, biggest
+  text, Read tab and Settings, with the real verse data. A run fails on any
+  overflowing text or if the picture or buttons move between verses.
+- Every step is saved as a screenshot, plus the real phone screen after a
+  cold start, the launcher icon in the app drawer, and the phone's error log.
+- Runs on pull requests that change the app and by hand. About 35 Linux
+  minutes a run, within the free monthly Actions allowance.
+
 ### D17. Fixes from the first phone test (8 Dec 2026)
 Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
 - Simple mode verse heading is always two fixed lines: a small label ("Today's
@@ -182,6 +199,42 @@ Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
   PLAY_SERVICE_ACCOUNT_JSON. Setup: docs/PLAY-AUTO-UPLOAD.md.
 - Production stays a manual step in Play Console.
 - Doc-only changes don't trigger a build, so version codes aren't wasted.
+
+### D21. Second phone test: reading where you left off (8 Dec 2026)
+Nabarun tested 1.0.1 on his phone and listed 11 issues; the emulator run on a
+small phone with big system text found 5 more. All accepted as one fix.
+- The app reopens at the verse last read, in either view. Simple view shows
+  it with "Today" one tap away; Full view shows a "Continue where you left
+  off" card above today's verse.
+- Swipe left or right in Simple view for Next or Previous (the verse screen
+  already swiped).
+- One text size for both views, four steps 1×, 1.25×, 1.5×, 1.75×. The A+
+  button shows the current step under it. Simple body text is 20 px at 1×.
+- Any verse opened in Full view (Wisdom path included) has a Simple view
+  button that opens that verse in Simple view.
+- Verse lists (chapters, Wisdom path, Favourites) show the meaning in the
+  chosen language first and the first Sanskrit line under it, small. Never
+  Sanskrit alone (same rule as D18).
+- Favourites: a star on every verse (Simple, Full, verse screen), listed at
+  the top of the Read tab. Saved on the phone only. Star, not heart: the
+  heart is the Feelings tab.
+- The "x of 18 chapters" card on Today opens the Read tab.
+- Consistency: Language, Text size and Settings buttons share one shape and
+  size per view; Listen and "Read the verse" are stacked full width; one-of-a-
+  few settings are wrapping chips, so Bengali labels never clip; the app
+  title never wraps; Simple view uses a shorter picture on short phones.
+- Checked by test/ux_review_test.dart: every view, language, reading path and
+  text size on a 360x640 phone at system font 1.3, failing on any overflow.
+
+### D22. Hindi and Bengali translations written by Claude (8 Dec 2026)
+The verse file had no Hindi or Bengali meanings, so both languages fell back
+to English. Nabarun chose (decision card, 8 Dec) to have Claude write them.
+- A Plain meaning in Hindi and in Kolkata-style Bengali for all 700 verses,
+  written from the Sanskrit, the same way as the English (D8). Credited as
+  "Shashwat translation (draft)" until reviewed.
+- Reviewed by Nabarun's mother (Sanskrit scholar), chapter by chapter.
+- Faithful and Everyday in Hindi and Bengali come later; until then those
+  modes show the Plain text with the existing "shown in Plain" note.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

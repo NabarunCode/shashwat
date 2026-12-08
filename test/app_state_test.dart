@@ -31,12 +31,28 @@ void main() {
     expect(s.todayIndex, 2);
   });
 
-  test('simple text size cycles through 19, 21 and 24', () async {
+  test('text size cycles 1x to 1.75x and shows its level', () async {
     final s = await make(DateTime.now);
-    expect(s.simpleTextSize, 21);
-    s.cycleSimpleTextSize();
-    expect(s.simpleTextSize, 24);
-    s.cycleSimpleTextSize();
-    expect(s.simpleTextSize, 19);
+    expect(s.textScaleLabel, '1×');
+    expect(s.simpleTextSize, 20);
+    s.cycleTextSize();
+    expect(s.textScaleLabel, '1.25×');
+    s.cycleTextSize();
+    s.cycleTextSize();
+    expect(s.textScaleLabel, '1.75×');
+    expect(s.simpleTextSize, 35);
+    s.cycleTextSize();
+    expect(s.textScaleLabel, '1×');
+  });
+
+  test('remembers the last verse and favourites', () async {
+    final s = await make(DateTime.now);
+    expect(s.lastVerseId, isNull);
+    s.lastVerseId = '2.47';
+    expect(s.lastVerseId, '2.47');
+    s.toggleFavourite('2.47');
+    expect(s.isFavourite('2.47'), isTrue);
+    s.toggleFavourite('2.47');
+    expect(s.favourites, isEmpty);
   });
 }

@@ -343,4 +343,30 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get updateRestart => 'फिर से खोलें';
+
+  @override
+  String textSizeLevel(String level) {
+    return 'अक्षरों का आकार $level. बदलने के लिए छुएँ।';
+  }
+
+  @override
+  String get continueWhere => 'जहाँ छोड़ा था, वहीं से पढ़ें';
+
+  @override
+  String get favourites => 'पसंदीदा';
+
+  @override
+  String get addFavourite => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get removeFavourite => 'पसंदीदा से हटाएँ';
+
+  @override
+  String get favouritesEmpty => 'किसी भी श्लोक पर तारा छूकर उसे यहाँ रखें।';
+
+  @override
+  String get browseVerses => 'सभी अध्याय और श्लोक';
+
+  @override
+  String get swipeHint => 'अगले या पिछले श्लोक के लिए बाएँ या दाएँ सरकाएँ।';
 }

@@ -660,6 +660,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restart'**
   String get updateRestart;
+
+  /// No description provided for @textSizeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size {level}. Tap to change.'**
+  String textSizeLevel(String level);
+
+  /// No description provided for @continueWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off'**
+  String get continueWhere;
+
+  /// No description provided for @favourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favourites;
+
+  /// No description provided for @addFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get addFavourite;
+
+  /// No description provided for @removeFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFavourite;
+
+  /// No description provided for @favouritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the star on any verse to keep it here.'**
+  String get favouritesEmpty;
+
+  /// No description provided for @browseVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'All chapters and verses'**
+  String get browseVerses;
+
+  /// No description provided for @swipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left or right for the next or previous verse.'**
+  String get swipeHint;
 }
 
 class _AppLocalizationsDelegate

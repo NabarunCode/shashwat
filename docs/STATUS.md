@@ -41,20 +41,29 @@ for 14 days in a row, so the 14-day clock matters most now.
   switch "Always show full Sanskrit", smaller Simple home banner.
 
 ## In progress
+- Second phone test (1.0.1): 11 issues from Nabarun plus 5 from the emulator
+  run, fixed in one PR (D21): resume at the last verse, swipe, text size with
+  a visible level in both views, Simple view for any verse, meaning-first
+  verse lists, favourites, chapter card opens the Read tab, even header
+  buttons, no clipped labels on small phones with big text.
+- Hindi and Bengali Plain meanings for all 700 verses (D22): Claude writing
+  them chapter by chapter, then scholar review. Until then both languages
+  show English with a note.
+- Version 1.0.1 (code 7, PRs 10 to 13) sent to Google for review on the
+  closed test, 8 Dec.
 - In-app update banner (D19, PR #12) and automatic upload to the closed
   test (D20, PR #13) merged. Auto upload waits for the one-time service
   account setup (docs/PLAY-AUTO-UPLOAD.md).
-- PR #9: emulator tests on GitHub Actions across screen sizes (D16).
-- Version 1.0.1 (bundle code 5, with PR #10 and #11) building for the
-  closed test. Upload code 5, not code 4 (code 4 lacks PR #11).
+- PR #9: emulator tests on GitHub Actions across screen sizes (D16). Also
+  merged into the D21 fix branch so its run checks those fixes.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
 
 ## Next
 - After 14 days with 12+ testers: apply for production access.
 - Scholar review of the English, chapter by chapter.
-- Hindi and Bengali Plain meanings for all 700 verses written (D22, PR #15),
-  drafts awaiting the scholar's review. Still to do: Everyday English, word meanings.
+- Everyday English and word meanings. Hindi and Bengali Plain meanings and
+  chapter names are done (D22, PR #15) but are drafts awaiting the scholar's review.
 - Gita Jayanti, Sun 20 Dec 2026: announce and recruit more testers.
 
 ## Housekeeping

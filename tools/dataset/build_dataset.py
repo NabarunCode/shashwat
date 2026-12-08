@@ -246,6 +246,13 @@ def bengali(lines):
     return "\n".join(out)
 
 
+def bengali_name(sa):
+    """Chapter name in Bengali script. Compound members keep য at their start
+    (কর্মযোগ), but traya ends in য় (গুণত্রয়বিভাগযোগ)."""
+    s = sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.BENGALI)
+    return re.sub(r"ত্রয(?![়্])", "ত্রয়", s)
+
+
 DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 BESANT_FILE = "besant/Bhagavad-Gita_(Besant_4th)_Discourse_{}.txt"
 
@@ -437,7 +444,7 @@ def main():
                 "number": i + 1,
                 "name_sa": sa,
                 "name_iast": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.IAST),
-                "name_bengali": sanscript.transliterate(sa, sanscript.DEVANAGARI, sanscript.BENGALI),
+                "name_bengali": bengali_name(sa),
                 "name": {"en": en, "hi": CHAPTER_NAMES_HI_BN[i][0], "bn": CHAPTER_NAMES_HI_BN[i][1]},
                 "verse_count": VERSE_COUNTS[i],
                 "wisdom_count": sum(1 for v in verses if v["chapter"] == i + 1 and v["wisdom"]),
