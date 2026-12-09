@@ -35,6 +35,7 @@ flutter:
   assets:
     - assets/data/
     - assets/cards/
+    - assets/murals/
     # The real verse dataset, used straight from data/ so there is one copy.
     - data/gita.json
 

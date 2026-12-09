@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/card_images.dart';
+import '../data/mural_images.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 
@@ -81,7 +82,7 @@ class PictureCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (cardImageAsset(seed) case final asset?)
+                if ((cardImageAsset(seed) ?? muralAsset(seed)) case final asset?)
                   Image.asset(
                     asset,
                     fit: BoxFit.cover,

@@ -348,6 +348,10 @@ your panel", 8 Dec) and the recommended answer to each open call.
   muted three-ink look). Mural prompts push the halftone grain harder so the
   murals match the cards.
 
+- 9 Dec 2026, approved by Nabarun ("looks ok ... let's push to build"): 90 chapter murals
+  (18 chapters x 5 speaker variations) show on every verse without its own card, chosen by
+  chapter and speaker and rotated so neighbours differ. Bundled as 1024 x 512 WebP (5.4 MB).
+
 ### D27. UI guard: approved design can't change by accident (9 Dec 2026)
 In PR 17, making the header buttons round also shrank Simple view's buttons
 from 56 px to 48 px, and Nabarun had to catch it. He asked (9 Dec) for such
