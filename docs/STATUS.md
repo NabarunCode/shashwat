@@ -40,12 +40,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - UX review panel changes (PR #16, D23): "Read the verse" as the main
   button, bottom bar Today / Read / Feelings, Feelings list with the
   Tele-MANAS helpline, reading counts after 8 seconds, AA colour contrast.
+- Round 56 px header buttons in both views, no captions, and a page-like
+  swipe that follows the finger (PR #17, D25, merged 9 Dec).
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- Round header buttons in Simple view and a fluid, page-like swipe (D25),
-  branch claude/project-thread-n1bbx9. Before and after screens:
-  header-swipe-2026-12 in the project files.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
@@ -55,8 +54,6 @@ https://play.google.com/apps/testing/in.shashwat.gita
   the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
 
 ## Open items (not started)
-- Round header icons with no text labels, in both Simple and Full view.
-- Smoother swipe animation between verses.
 - Real picture cards (FLUX.1 [schnell], checked by hand) to replace the
   placeholder pictures.
 
