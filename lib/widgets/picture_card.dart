@@ -2,13 +2,14 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/card_images.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 
-/// Placeholder picture card. The real cards will be hand-checked images made
-/// with FLUX.1 [schnell] and downloaded per chapter; until then each verse
-/// gets a simple drawn scene from its "picture.motif", so cards still look
-/// different from one another.
+/// Picture card. The 108 best-known verses show their hand-checked halftone
+/// picture (D26, bundled in assets/cards). Other verses get a simple drawn
+/// scene from their "picture.motif" until the chapter murals arrive, so
+/// cards still look different from one another.
 class PictureCard extends StatelessWidget {
   const PictureCard({
     super.key,
@@ -80,16 +81,27 @@ class PictureCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CustomPaint(painter: _ScenePainter(motif, seed)),
-                if (chapter != null)
-                  ColoredBox(
-                    color: HSLColor.fromAHSL(
-                      0.22,
-                      (chapter! * 37) % 360.0,
-                      0.6,
-                      0.45,
-                    ).toColor(),
-                  ),
+                if (cardImageAsset(seed) case final asset?)
+                  Image.asset(
+                    asset,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, _, _) =>
+                        CustomPaint(painter: _ScenePainter(motif, seed)),
+                  )
+                else ...[
+                  CustomPaint(painter: _ScenePainter(motif, seed)),
+                  if (chapter != null)
+                    ColoredBox(
+                      color: HSLColor.fromAHSL(
+                        0.22,
+                        (chapter! * 37) % 360.0,
+                        0.6,
+                        0.45,
+                      ).toColor(),
+                    ),
+                ],
                 if (dark)
                   ColoredBox(
                     key: const ValueKey('picture-dark-dim'),

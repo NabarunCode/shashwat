@@ -1,0 +1,213 @@
+{
+ "note": "Chapter murals (D26): one continuous scene per chapter, 5 speaker-symbol variations. Prompt = halftone + scene + foreground + tail. Seeds 50000+ch*100+v*10+k.",
+ "halftone": "A risograph halftone print with a clearly visible coarse dot pattern over every area, like an old screen-printed poster: three faded ink layers of dusty teal, muted saffron and soft ochre on warm off-white paper, slight ink misregistration, flat simple shapes and no outlines. ",
+ "tail": " Hazy, quiet, ethereal and timeless mood. Soft diffused light. The halftone dots are visible in the sky, the ground and every shape. The artwork fills the whole frame edge to edge, with no border and no lettering. Wide landscape picture.",
+ "foreground": {
+  "K": "In the foreground, large and clear, a gorgeous straight bansuri flute, an even-width golden bamboo tube with both ends the same width, wrapped with engraved lotus and vine bands and small jewelled rings, a silk tassel with tiny pearls hanging from one end, and a single peacock feather tucked beside it lies across the front.",
+  "K2": "In the lower right foreground, large and clear, a gorgeous straight bansuri flute, an even-width golden bamboo tube with both ends the same width, wrapped with engraved lotus and vine bands and small jewelled rings, a silk tassel with tiny pearls hanging from one end, and a single peacock feather tucked beside it rests on a folded saffron cloth.",
+  "KB": "A soft faded teal-blue glow fills the sky like dusk, and a single large peacock feather floats in the foreground.",
+  "A": "In the foreground, large and clear, a great curved wooden bow with its string drawn taut and a white conch shell resting beside it on a chariot seat.",
+  "S": "In the foreground, large and clear, a small brass oil lamp glowing with a steady flame beside a large wooden chariot wheel.",
+  "D": "In the foreground, large and clear, a quiet palace hall with tall carved pillars and an empty royal seat in soft shadow."
+ },
+ "chapters": [
+  {
+   "chapter": 1,
+   "scene": "two great armies facing each other on a wide plain with banners, conch shells raised, and a single chariot in the middle between them",
+   "variants": [
+    "D",
+    "S",
+    "A",
+    "S",
+    "A"
+   ]
+  },
+  {
+   "chapter": 2,
+   "scene": "a chariot between two distant armies, a tortoise resting on a river stone, rivers flowing into a full calm ocean",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "S"
+   ]
+  },
+  {
+   "chapter": 3,
+   "scene": "a farmer ploughing with oxen, rain clouds over green fields, smoke rising from a small fire offering, a waterwheel turning",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 4,
+   "scene": "a small sacred fire, a teacher and a student seated under a banyan tree, a rope knot cut through by a bright blade, dawn over hills",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 5,
+   "scene": "a lotus leaf on a pond holding drops of water, a cow, an elephant and a dog standing under one sun",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 6,
+   "scene": "a lamp glowing in a sheltered stone niche, a simple grass mat in a forest clearing, a mountain path climbing",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 7,
+   "scene": "a string of pearls, soft bands of earth, water, fire and sky, a jasmine flower",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 8,
+   "scene": "a sun setting and a sun rising at the two ends of a long road, an hourglass, a path of light rising to the sky",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 9,
+   "scene": "a leaf, a flower, a fruit and a cup of water on a banana leaf, rain falling on a tree, a seed sprouting",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 10,
+   "scene": "snowy Himalayan peaks, the Ganga flowing from them, a lion, a banyan tree and a full moon",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 11,
+   "scene": "a sky blazing with countless suns, a great circle of light, a tiny chariot on the open plain below",
+   "variants": [
+    "K",
+    "KB",
+    "A",
+    "S",
+    "K2"
+   ]
+  },
+  {
+   "chapter": 12,
+   "scene": "a heron standing still in calm water, a tree giving shade, a small lamp in a doorway",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 13,
+   "scene": "a wide patchwork of fields seen from a hill, one moon reflected in many clay water pots, one sun over many houses",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 14,
+   "scene": "three braided ropes of white, muted brick-red and dark grey, a lamp, a fire, and a lump of mud, a stone and a gold bar side by side",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 15,
+   "scene": "a great fig tree hanging upside down from the sky with roots above and branches below, an axe resting at its roots, flowers in a breeze",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 16,
+   "scene": "three old stone gateways along a road, a deer drinking at a pond of white lotuses, an open book on a stand",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 17,
+   "scene": "three bowls of food, a temple bell in a carved doorway, a clay bowl of water offered at a village roadside",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "K"
+   ]
+  },
+  {
+   "chapter": 18,
+   "scene": "a wooden spinning wheel, a crossroads at dawn, a chariot with a flag and white horses, a bow raised in clear light",
+   "variants": [
+    "K",
+    "K2",
+    "KB",
+    "A",
+    "S"
+   ]
+  }
+ ]
+}

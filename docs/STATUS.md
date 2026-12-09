@@ -49,10 +49,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- Picture cards (D26, PR #18): muted halftone style, 2:1 picture slots in
-  the app, Qwen-Image (fast mode) on Hugging Face. The 108 launch cards are
-  rendering (4 tries each, 9 Dec) for the hand check; chapter murals with
-  speaker symbols (ornate flute + feather for Krishna) come next.
+- Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
+  picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).
+  Gallery: https://claude.ai/artifact/WUHWsFXRywYTEHT4MTm5y1 . Chapter
+  murals for the other verses are rendering (9 Dec).
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - ChatGPT review fixes (D29, PR on top of #18): reading groups as one page
