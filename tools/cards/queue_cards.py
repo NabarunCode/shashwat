@@ -20,9 +20,9 @@ def build_prompt(pack, card):
         card["subject"],
         pack["framing"][card["framing"]],
         pack["key_colour"][card["key"]],
-        pack["people_rule"],
+        pack["people_rule"] if card.get("people") else "",
         pack["style"],
-    ])
+    ]).replace("  ", " ")
 
 
 def main():

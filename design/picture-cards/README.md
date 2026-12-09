@@ -19,14 +19,14 @@ pictures help memory only when they look distinct).
 
 How a prompt is built (always in this order):
 
-    subject + framing + key colour + people rule + style
+    subject + framing + key colour + people rule (if people) + style
 
 | Part | Changes per card? | Purpose |
 |---|---|---|
 | Subject | yes | the Gita's own image, or a clear symbol |
 | Framing | one of 10 | wide, close-up, still life, top-down, ... so layouts differ |
 | Key colour | one of 5 | which palette colour leads, so neighbours differ |
-| People rule | never | silhouettes or from behind, no faces |
+| People rule | only on cards with `people: true` | silhouettes or from behind, no faces (on other cards it invites unwanted people in) |
 | Style | never | medium, palette, light, mood, shape |
 
 ## 2. The style (locked)
@@ -69,8 +69,13 @@ the hex values are for checking and for the LoRA training set.
 | LoRA | `shashwat-style.safetensors`, strength 0.8 | once trained (section 5) |
 | Export | WebP, quality 80, about 150 KB | 700 cards about 105 MB, downloaded per chapter |
 
-Keep the main subject inside the middle band (roughly the middle half of the
-height): the Today strip crops to about 3.7:1.
+App picture slots, measured from the code on 9 Dec 2026 (fixed height, full
+width): verse screen 150 px (2.2:1 to 2.5:1 on phones), Today card 90 px
+(3.6:1 to 4.2:1), Simple view 72 to 110 px (2.9:1 to 4.4:1), tablets much
+wider. Thin strips cut the subject (see samples-round2/crops.jpg in project
+files), so the proposal is for the app to show pictures at a fixed 2:1 with a
+width cap on tablets. Until then the style text keeps the subject in a wide
+band across the middle.
 
 ### No negative prompt (on purpose)
 
