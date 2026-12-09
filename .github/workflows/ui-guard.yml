@@ -1,0 +1,177 @@
+# UI guard (D27): stops approved design from changing by accident.
+#
+# On every pull request that can change how the app looks, this job:
+# 1. Runs the design lock (test/design_lock_test.dart): the approved sizes and
+#    colours from docs/DECISIONS.md, typed in as numbers (56 px round header
+#    buttons, 48 px tap targets, 14 px smallest text, Simple reading text 19
+#    to 24 px, AA contrast...). Fails on any break.
+# 2. Compares 59 golden screenshots (test/goldens/) with the app as built.
+#    Fails on any unapproved pixel change, and posts before/after pictures of
+#    every changed screen on the PR.
+# 3. If the PR itself updates golden pictures (an intended change), posts
+#    their before/after too, and stays red until Nabarun has looked and added
+#    the label "ui-approved".
+#
+# Pictures are pushed to the "ui-diffs" branch (never merged) so the PR
+# comment can show them. Cost: about 3 to 4 Linux minutes a run (the tests
+# take under a minute), well inside the free 2,000 minutes a month.
+name: UI guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'data/gita.json'
+      - 'test/**'
+      - 'pubspec.*'
+      - 'dart_test.yaml'
+      - 'tools/golden_report.py'
+      - '.github/workflows/ui-guard.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ui-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write        # push before/after pictures to the ui-diffs branch
+  pull-requests: write   # post the before/after comment
+
+jobs:
+  guard:
+    name: Design lock and screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Design lock (approved sizes and colours)
+        id: lock
+        continue-on-error: true
+        run: flutter test test/design_lock_test.dart
+
+      - name: Golden screenshots
+        id: golden
+        continue-on-error: true
+        run: flutter test --tags golden
+
+      - name: Collect before/after pictures
+        id: collect
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -e
+          mkdir -p pairs
+          # a) Screens that no longer match their approved picture.
+          if [ -d test/failures ]; then
+            for f in test/failures/*_masterImage.png; do
+              [ -e "$f" ] || continue
+              name=$(basename "$f" _masterImage.png)
+              mkdir -p "pairs/$name"
+              cp "$f" "pairs/$name/before.png"
+              cp "test/failures/${name}_testImage.png" "pairs/$name/after.png"
+            done
+          fi
+          unapproved=$(ls pairs | wc -l)
+          # b) Approved pictures this PR changes on purpose.
+          changed=0
+          base=$(git merge-base "$BASE" HEAD)
+          for f in $(git diff --name-only "$base" HEAD -- 'test/goldens/*.png'); do
+            name=$(basename "$f" .png)
+            mkdir -p "pairs/updated-$name"
+            git show "$base:$f" > "pairs/updated-$name/before.png" 2>/dev/null || rm -f "pairs/updated-$name/before.png"
+            [ -f "$f" ] && cp "$f" "pairs/updated-$name/after.png"
+            changed=$((changed + 1))
+          done
+          echo "unapproved=$unapproved" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "Screens not matching: $unapproved. Pictures updated by this PR: $changed."
+
+      - name: Post before/after on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          UNAPPROVED: ${{ steps.collect.outputs.unapproved }}
+          CHANGED: ${{ steps.collect.outputs.changed }}
+        run: |
+          set -e
+          # The bot's earlier comment on this PR, if any (updated in place).
+          old=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+            --jq '[.[] | select(.body | startswith("<!-- ui-guard -->"))][0].id // empty')
+          if [ "$UNAPPROVED" = "0" ] && [ "$CHANGED" = "0" ]; then
+            body="<!-- ui-guard -->
+          ### UI guard: no screen changed
+          All 59 golden screenshots match the approved pictures."
+            if [ -n "$old" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$old" -f body="$body" > /dev/null
+            fi
+            exit 0
+          fi
+          python3 -m pip install --quiet pillow
+          dir="pr-$PR/run-${{ github.run_id }}-${{ github.run_attempt }}"
+          base_url="https://github.com/$REPO/blob/ui-diffs/$dir"
+          if [ "$UNAPPROVED" != "0" ]; then
+            title="UI guard: $UNAPPROVED screen(s) changed without approval"
+          else
+            title="UI guard: this PR changes $CHANGED approved picture(s). Nabarun: look, then add the label ui-approved"
+          fi
+          python3 tools/golden_report.py pairs "out/$dir" "$base_url" "$title"
+          # Push the pictures to the ui-diffs branch (created on first use).
+          git config user.name "ui-guard"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin ui-diffs > /dev/null; then
+            git fetch -q --depth 1 origin ui-diffs
+            git worktree add -q diffs FETCH_HEAD
+          else
+            git worktree add -q --detach diffs
+            (cd diffs && git checkout -q --orphan ui-diffs && git rm -rq . && \
+             printf 'Before/after pictures posted by the UI guard (D27). Never merged.\n' > README.md && \
+             git add README.md)
+          fi
+          mkdir -p "diffs/$dir"
+          cp out/$dir/*.png "diffs/$dir/"
+          (cd diffs && git add -A && git commit -qm "UI guard pictures for PR $PR" && \
+           for i in 1 2 3 4; do git push -q origin HEAD:ui-diffs && break; sleep $((i * 3)); \
+             git pull -q --rebase origin ui-diffs || true; done)
+          if [ -n "$old" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$old" -F body=@"out/$dir/comment.md" > /dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@"out/$dir/comment.md" > /dev/null
+          fi
+
+      - name: Verdict
+        env:
+          LOCK: ${{ steps.lock.outcome }}
+          GOLDEN: ${{ steps.golden.outcome }}
+          CHANGED: ${{ steps.collect.outputs.changed }}
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'ui-approved') }}
+        run: |
+          fail=0
+          if [ "$LOCK" != "success" ]; then
+            echo "::error::Design lock failed: an approved size or colour changed (see 'Design lock' step). Restore it, or get Nabarun's approval and update docs/DECISIONS.md and test/design_lock_test.dart together."
+            fail=1
+          fi
+          if [ "$GOLDEN" != "success" ]; then
+            echo "::error::Screens changed without approval. See the before/after comment on the PR. If the change is wanted: get Nabarun's OK, run 'flutter test --tags golden --update-goldens' and commit test/goldens/."
+            fail=1
+          fi
+          if [ "${CHANGED:-0}" != "0" ] && [ "$APPROVED" != "true" ]; then
+            echo "::error::This PR changes $CHANGED approved screenshot(s). Nabarun must look at the before/after comment and add the label 'ui-approved'."
+            fail=1
+          fi
+          exit $fail

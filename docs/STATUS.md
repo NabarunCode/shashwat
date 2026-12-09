@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D24) on main.
+- Planning docs, design mockups and the decisions log (D1 to D27) on main.
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
   and IAST; our own Faithful and Plain English; Besant 1922 as the credited
   classic; Wisdom path tags; reading groups.
@@ -49,6 +49,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
+- UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
+  of the approved sizes and colours, 59 golden screenshots, and a CI job
+  that posts before/after pictures on every PR. Found 40 older breaks of
+  the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
 
 ## Open items (not started)
 - Round header icons with no text labels, in both Simple and Full view.

@@ -307,5 +307,41 @@ your panel", 8 Dec) and the recommended answer to each open call.
   buttons move at once.
 - Each new verse opens at its top.
 
+### D27. UI guard: approved design can't change by accident (9 Dec 2026)
+In PR 17, making the header buttons round also shrank Simple view's buttons
+from 56 px to 48 px, and Nabarun had to catch it. He asked (9 Dec) for such
+slips to be caught automatically, every time, without him.
+- Design lock (`test/design_lock_test.dart`): the approved values from this
+  file, typed in as numbers with the decision they come from. Header
+  buttons 56 px circles in both views, every language, both phone sizes, at
+  1x and 1.75x text (D25); tap targets at least 48 px and text at least
+  14 px on every screen (D23); Simple reading text 19 to 24 px, body 20 px
+  (D21); text steps 1x to 1.75x (D21); one filled saffron main button,
+  56 px in Simple and 48 px in Full (D23); bottom bar of three (D23);
+  picture heights (D18, D21, D23); light colours and AA contrast (D23);
+  Sanskrit always shown (D18).
+- Older breaks found when the guard was added (40, such as 12 px labels on
+  the translation chips and 40 px chip height) are listed in the test. The
+  list can only shrink: a new break fails, and a fixed one must leave the
+  list.
+- Golden screenshots (`test/goldens/`, 59 screens): Simple, Full and the
+  verse screen in English, Hindi and Bengali, dark and light, a small phone
+  with big system text and a normal phone, plus 1.75x text, Read, Feelings,
+  Settings and Welcome. Any pixel change fails until the new pictures are
+  committed.
+- `ui-guard.yml` runs both on every pull request that can change the app,
+  and posts before/after pictures (with what moved in magenta) of every
+  changed screen as a PR comment. A PR that changes approved pictures stays
+  red until Nabarun has looked and added the label `ui-approved`.
+- The signed Play build (`build-aab.yml`) runs every test including the
+  goldens, so a stale picture also stops the closed-test upload.
+- Rule for every AI working on the repo (CLAUDE.md, HANDOFF-CHATGPT.md):
+  check each UI change against this file and the earlier approved sizes;
+  never shrink or change an approved element as a side effect; a changed
+  locked value needs Nabarun's OK, an entry here and the test updated in
+  the same PR.
+- Cost: about 3 to 4 Linux minutes a PR, inside GitHub Free's 2,000 a month.
+  Pictures for the PR comments live on the `ui-diffs` branch, never merged.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

@@ -1,0 +1,488 @@
+// Design lock (D27): the sizes, colours and rules Nabarun has approved, written
+// down as numbers so a change elsewhere can never shrink or move them by
+// accident. Every value below quotes the decision it comes from in
+// docs/DECISIONS.md. The numbers are typed here on purpose, not read from
+// lib/: if the app code changes a locked value, this test fails.
+//
+// To change a locked value: get Nabarun's approval first, record it in
+// docs/DECISIONS.md, then change the number here in the same pull request.
+//
+// Run with: flutter test test/design_lock_test.dart
+import 'dart:math' as math;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shashwat/state/app_state.dart';
+import 'package:shashwat/theme.dart';
+import 'package:shashwat/widgets/language_picker.dart';
+import 'package:shashwat/widgets/picture_card.dart';
+import 'package:shashwat/widgets/reading_controls.dart';
+import 'package:shashwat/widgets/sanskrit_text.dart';
+
+import 'support/ui_harness.dart';
+
+// ---------------------------------------------------------------------------
+// Locked values
+// ---------------------------------------------------------------------------
+
+/// D25 (9 Dec 2026): Language, Text size and Settings are 56 px circles in
+/// both views. In PR 17 a change made Simple's buttons 48 px by accident.
+const headerButtonPx = 56.0;
+
+/// D23: every tap target at least 48 x 48 px (Android guideline).
+const minTapTargetPx = 48.0;
+
+/// D23: supporting text at least 14 px (at phone font 1.0, app text 1x).
+const minTextPx = 14.0;
+
+/// Simple mode (CLAUDE.md, D21): reading text 19 to 24 px at 1x; body 20 px.
+const simpleReadingMinPx = 19.0;
+const simpleReadingMaxPx = 24.0;
+const simpleBodyPx = 20.0;
+
+/// D21: one text size for both views, four steps.
+const textSteps = [1.0, 1.25, 1.5, 1.75];
+
+/// D23: Simple's Next button is the one filled saffron button, 56 px high.
+/// Full's "Read the verse" is a filled saffron button, at least 48 px high.
+const simpleMainButtonPx = 56.0;
+const fullMainButtonPx = 48.0;
+
+/// D23: light theme colours (AA 4.5:1 on the light background).
+const lightTeal = Color(0xFF0B6E72);
+const lightSaffron = Color(0xFF9A5000);
+const lightMuted = Color(0xFF4A6564);
+
+/// D23: body text contrast at least 4.5:1 (WCAG AA).
+const minContrast = 4.5;
+
+/// D18, D21, D23: picture heights. Simple banner 110 px (72 px on short
+/// phones), Full Today card 90 px (D23 made it shorter than D18's 118 px),
+/// verse screen 150 px.
+const simplePicturePx = 110.0;
+const simplePictureShortPx = 72.0;
+const fullPicturePx = 90.0;
+const versePicturePx = 150.0;
+
+/// D23: bottom bar is Today, Read, Feelings.
+const bottomBarItems = 3;
+
+// ---------------------------------------------------------------------------
+// Known breaks of the rules above, found when this guard was added (9 Dec
+// 2026). They were already in the app before the guard. The list may only
+// shrink: a new break fails the test, and so does a fixed one that is still
+// listed (remove it, so it can't come back). Fixing them changes how the app
+// looks, so that waits for Nabarun's go-ahead.
+// ---------------------------------------------------------------------------
+const knownBreaks = <String>{
+  'feelings: text 13 px "Feelings"',
+  'feelings: text 13 px "Read"',
+  'feelings: text 13 px "Today"',
+  'full: target 101x40 "Faithful"',
+  'full: target 101x40 "Sanskrit"',
+  'full: target 129x40 "Show full verse"',
+  'full: target 232x19 "Read the full passage: 2"',
+  'full: target 64x40 "1922"',
+  'full: target 73x40 "Plain"',
+  'full: text 12 px "1922"',
+  'full: text 12 px "Faithful"',
+  'full: text 12 px "Plain"',
+  'full: text 12 px "Sanskrit"',
+  'full: text 12 px "Tap to switch"',
+  'full: text 12 px "Today · 2.17"',
+  'full: text 13 px "1×"',
+  'full: text 13 px "Feelings"',
+  'full: text 13 px "Read"',
+  'full: text 13 px "Today"',
+  'read: text 13 px "Every verse, in order, w"',
+  'read: text 13 px "Feelings"',
+  'read: text 13 px "Read"',
+  'read: text 13 px "Today"',
+  'settings: text 13 px "Every verse, in order, w"',
+  'simple: target 129x40 "Show full verse"',
+  'simple: target 48x35 "Remove from favourites"',
+  'simple: target 78x36 "Today"',
+  'simple: text 13 px "1×"',
+  'verse: target 110x40 "Faithful"',
+  'verse: target 110x40 "Sanskrit"',
+  'verse: target 129x40 "Show full verse"',
+  'verse: target 379x46 "?"',
+  'verse: target 70x40 "1922"',
+  'verse: target 80x40 "Plain"',
+  'verse: text 12 px "1922"',
+  'verse: text 12 px "Faithful"',
+  'verse: text 12 px "Plain"',
+  'verse: text 12 px "Sanskrit"',
+  'verse: text 12 px "Tap to switch"',
+  'verse: text 13 px "1×"',
+};
+
+// ---------------------------------------------------------------------------
+
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance(), lb = b.computeLuminance();
+  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+}
+
+/// Text drawn smaller than [minTextPx], skipping pure decoration (the
+/// language mark tiles are hidden from screen readers and are a logo).
+List<String> _smallText(WidgetTester t, String screen) {
+  final out = <String>[];
+  void walk(RenderObject r) {
+    if (r is RenderParagraph) {
+      double? size;
+      r.text.visitChildren((s) {
+        if (s is TextSpan && s.style?.fontSize != null) {
+          size ??= s.style!.fontSize;
+        }
+        return true;
+      });
+      final px = r.textScaler.scale(size ?? 14);
+      final text = r.text.toPlainText().replaceAll('\n', ' ').trim();
+      final decorative = text.length == 1 && 'Aअঅ'.contains(text);
+      if (px < minTextPx - 0.01 &&
+          !decorative &&
+          text.isNotEmpty &&
+          _onScreen(t, r)) {
+        final short = text.length > 24 ? text.substring(0, 24) : text;
+        out.add('$screen: text ${px.toStringAsFixed(0)} px "$short"');
+      }
+    }
+    _visitShown(r, walk);
+  }
+
+  walk(t.binding.renderViews.first);
+  return out;
+}
+
+/// Visits only children that are on show: the current tab of an
+/// IndexedStack, onstage routes, nothing Offstage.
+void _visitShown(RenderObject r, void Function(RenderObject) visit) {
+  if (r is RenderOffstage && r.offstage) return;
+  if (r is RenderIndexedStack) {
+    var i = 0;
+    r.visitChildren((c) {
+      if (i++ == (r.index ?? 0)) visit(c);
+    });
+    return;
+  }
+  if (r.runtimeType.toString() == '_RenderTheater') {
+    r.visitChildrenForSemantics(visit);
+    return;
+  }
+  r.visitChildren(visit);
+}
+
+/// True when [r] is at least partly inside the phone screen.
+bool _onScreen(WidgetTester t, RenderBox r) {
+  if (!r.hasSize || !r.attached) return false;
+  final view = t.view.physicalSize / t.view.devicePixelRatio;
+  final rect = MatrixUtils.transformRect(
+    r.getTransformTo(null),
+    Offset.zero & r.size,
+  );
+  return rect.overlaps(Offset.zero & view);
+}
+
+/// Tap targets smaller than 48 x 48 px, from the semantics tree (the same
+/// check as Android's accessibility scanner).
+List<String> _smallTargets(WidgetTester t, String screen) {
+  final out = <String>[];
+  final view = t.view.physicalSize / t.view.devicePixelRatio;
+  void walk(SemanticsNode n, Matrix4 transform) {
+    final m = transform.clone();
+    if (n.transform != null) m.multiply(n.transform!);
+    final data = n.getSemanticsData();
+    final rect = MatrixUtils.transformRect(m, n.rect);
+    final tappable =
+        data.hasAction(SemanticsAction.tap) ||
+        data.hasAction(SemanticsAction.longPress);
+    final onScreen =
+        rect.left >= -1 &&
+        rect.top >= -1 &&
+        rect.right <= view.width + 1 &&
+        rect.bottom <= view.height + 1;
+    if (tappable && onScreen && !n.isMergedIntoParent) {
+      // Like Android, a target clipped by the screen edge is not judged.
+      if (rect.width < minTapTargetPx - 0.5 ||
+          rect.height < minTapTargetPx - 0.5) {
+        final name = [
+          data.label,
+          data.tooltip,
+        ].firstWhere((s) => s.isNotEmpty, orElse: () => '?');
+        final short = name.length > 24 ? name.substring(0, 24) : name;
+        out.add(
+          '$screen: target ${rect.width.round()}x${rect.height.round()} '
+          '"${short.replaceAll('\n', ' ')}"',
+        );
+      }
+    }
+    n.visitChildren((c) {
+      walk(c, m);
+      return true;
+    });
+  }
+
+  SemanticsNode? root = t.getSemantics(find.byType(MaterialApp).first);
+  while (root!.parent != null) {
+    root = root.parent;
+  }
+  walk(root, Matrix4.identity());
+  return out;
+}
+
+void _expectHeaderButtons(WidgetTester t, String where) {
+  for (final type in [LanguageButton, TextSizeButton, SettingsButton]) {
+    final f = find.byType(type);
+    expect(f, findsOneWidget, reason: '$where: $type is missing');
+    expect(
+      t.getSize(f),
+      const Size.square(headerButtonPx),
+      reason: '$where: $type must be ${headerButtonPx}px (D25)',
+    );
+    final material = t.widget<Material>(
+      find.descendant(of: f, matching: find.byType(Material)).first,
+    );
+    expect(
+      material.shape,
+      isA<CircleBorder>(),
+      reason: '$where: $type must be round (D25)',
+    );
+  }
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  group('Header buttons are 56 px circles (D25)', () {
+    for (final mode in ['simple', 'full']) {
+      for (final lang in ['en', 'hi', 'bn']) {
+        for (final phone in [Phone.small, Phone.normal]) {
+          for (final step in [0, 3]) {
+            final where = '$mode $lang ${phone.name} step $step';
+            testWidgets(where, (t) async {
+              await startApp(
+                t,
+                phone,
+                readerPrefs(mode: mode, lang: lang, dark: true, textStep: step),
+              );
+              _expectHeaderButtons(t, where);
+            });
+          }
+        }
+      }
+    }
+    testWidgets('verse screen text size button', (t) async {
+      await startApp(
+        t,
+        Phone.normal,
+        readerPrefs(mode: 'full', lang: 'en', dark: true),
+      );
+      await t.tap(find.widgetWithText(FilledButton, 'Read the verse'));
+      await t.pumpAndSettle();
+      final f = find.byType(TextSizeButton);
+      expect(t.getSize(f), const Size.square(headerButtonPx));
+    });
+  });
+
+  test('Text size steps and Simple body size (D21)', () {
+    expect(AppState.textScales, textSteps);
+  });
+
+  test('Light colours and contrast (D23)', () {
+    Palette.isDark = false;
+    expect(Palette.teal, lightTeal);
+    expect(Palette.saffron, lightSaffron);
+    expect(Palette.muted, lightMuted);
+    for (final dark in [true, false]) {
+      Palette.isDark = dark;
+      final theme = dark ? 'dark' : 'light';
+      for (final bg in {
+        'ground': Palette.ground,
+        'surface': Palette.surface,
+      }.entries) {
+        for (final fg in {
+          'text': Palette.text,
+          'muted': Palette.muted,
+          'teal': Palette.teal,
+          'saffron': Palette.saffron,
+        }.entries) {
+          expect(
+            _contrast(fg.value, bg.value),
+            greaterThanOrEqualTo(minContrast),
+            reason: '$theme ${fg.key} on ${bg.key}',
+          );
+        }
+      }
+      // Words on the filled saffron button.
+      expect(
+        _contrast(Palette.ground, Palette.saffron),
+        greaterThanOrEqualTo(minContrast),
+        reason: '$theme button text on saffron',
+      );
+    }
+    Palette.isDark = true;
+  });
+
+  group('Simple view (CLAUDE.md, D18, D21, D23)', () {
+    for (final lang in ['en', 'hi', 'bn']) {
+      testWidgets('reading text, Next, picture, Sanskrit $lang', (t) async {
+        final state = await startApp(
+          t,
+          Phone.normal,
+          readerPrefs(mode: 'simple', lang: lang, dark: true),
+        );
+        expect(state.simpleTextSize, simpleBodyPx);
+
+        // Reading text (any paragraph of 60+ letters) is 19 to 24 px.
+        var reading = 0;
+        void walk(RenderObject r) {
+          if (r is RenderParagraph && r.text.toPlainText().length >= 60) {
+            double? size;
+            r.text.visitChildren((s) {
+              if (s is TextSpan && s.style?.fontSize != null) {
+                size ??= s.style!.fontSize;
+              }
+              return true;
+            });
+            final px = r.textScaler.scale(size ?? 14);
+            reading++;
+            expect(
+              px,
+              inInclusiveRange(simpleReadingMinPx, simpleReadingMaxPx),
+              reason: 'Simple reading text is ${px}px',
+            );
+          }
+          r.visitChildren(walk);
+        }
+
+        walk(t.binding.renderViews.first);
+        expect(reading, greaterThan(0), reason: 'no reading text found');
+
+        // Next: the one filled saffron button, 56 px high.
+        final buttons = t.widgetList<OutlinedButton>(
+          find.byType(OutlinedButton),
+        );
+        final filled = buttons.where(
+          (b) => b.style?.backgroundColor?.resolve({}) == Palette.saffron,
+        );
+        expect(filled.length, 1, reason: 'one main (saffron) button');
+        expect(
+          t.getSize(find.byWidget(filled.single)).height,
+          greaterThanOrEqualTo(simpleMainButtonPx),
+        );
+
+        // Picture banner and Sanskrit (never hidden).
+        expect(
+          t.getSize(find.byType(PictureCard).first).height,
+          simplePicturePx,
+        );
+        expect(find.byType(SanskritBlock), findsWidgets);
+      });
+    }
+    testWidgets('short phone picture', (t) async {
+      await startApp(
+        t,
+        Phone.small,
+        readerPrefs(mode: 'simple', lang: 'en', dark: true),
+      );
+      expect(
+        t.getSize(find.byType(PictureCard).first).height,
+        simplePictureShortPx,
+      );
+    });
+  });
+
+  group('Full view (D18, D23)', () {
+    for (final lang in ['en', 'hi', 'bn']) {
+      testWidgets('main button, bottom bar, pictures $lang', (t) async {
+        await startApp(
+          t,
+          Phone.normal,
+          readerPrefs(mode: 'full', lang: lang, dark: false),
+        );
+        expect(
+          find.byType(NavigationDestination),
+          findsNWidgets(bottomBarItems),
+        );
+        final read = find.byType(FilledButton).first;
+        expect(t.getSize(read).height, greaterThanOrEqualTo(fullMainButtonPx));
+        final scheme = Theme.of(t.element(read)).colorScheme;
+        expect(scheme.primary, Palette.saffron, reason: 'filled = saffron');
+        expect(t.getSize(find.byType(PictureCard).first).height, fullPicturePx);
+        expect(find.byType(SanskritBlock), findsWidgets);
+
+        await t.tap(read);
+        await t.pumpAndSettle();
+        expect(
+          t.getSize(find.byType(PictureCard).first).height,
+          versePicturePx,
+        );
+        expect(find.byType(SanskritBlock), findsWidgets);
+      });
+    }
+  });
+
+  testWidgets('Tap targets 48 px and text 14 px on every screen (D23)', (
+    t,
+  ) async {
+    final found = <String>[];
+    Future<void> check(String screen) async {
+      await t.pumpAndSettle();
+      found
+        ..addAll(_smallTargets(t, screen))
+        ..addAll(_smallText(t, screen));
+    }
+
+    final semantics = t.ensureSemantics();
+    for (final phone in [Phone.normal]) {
+      // Welcome (first launch).
+      await startApp(t, phone, {'theme': 'light'});
+      await check('welcome');
+
+      await startApp(
+        t,
+        phone,
+        readerPrefs(mode: 'simple', lang: 'en', dark: false),
+      );
+      await check('simple');
+      await t.tap(find.byType(SettingsButton));
+      await check('settings');
+
+      await startApp(
+        t,
+        phone,
+        readerPrefs(mode: 'full', lang: 'en', dark: false),
+      );
+      await check('full');
+      await t.tap(find.byType(NavigationDestination).at(1));
+      await check('read');
+      await t.tap(find.byType(NavigationDestination).at(2));
+      await check('feelings');
+      await t.tap(find.byType(NavigationDestination).at(0));
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(FilledButton, 'Read the verse'));
+      await check('verse');
+    }
+    semantics.dispose();
+
+    final unique = found.toSet();
+    final added = unique.difference(knownBreaks).toList()..sort();
+    final fixed = knownBreaks.difference(unique).toList()..sort();
+    expect(
+      added,
+      isEmpty,
+      reason:
+          'New breaks of the D23 sizes. Make them at least '
+          '${minTapTargetPx}px / ${minTextPx}px:\n${added.join('\n')}',
+    );
+    expect(
+      fixed,
+      isEmpty,
+      reason:
+          'Fixed, so remove from knownBreaks (it must not come back):\n'
+          '${fixed.join('\n')}',
+    );
+  });
+}

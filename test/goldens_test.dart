@@ -1,0 +1,150 @@
+// Golden screenshots (D27): approved pictures of the key screens. Any change
+// to how a screen looks, even one pixel, fails this test until the new
+// pictures are approved and committed. CI then posts a before/after image
+// of every changed screen on the pull request, so the change is seen.
+//
+// Matrix: Simple home, Full home and the verse screen in English, Hindi and
+// Bengali, dark and light, on a small phone with big system text (360x640,
+// font 1.3) and a normal phone (411x837); the same three at the biggest app
+// text (1.75x); Read, Feelings and Settings; Welcome.
+//
+// Check:   flutter test --tags golden
+// Approve: flutter test --tags golden --update-goldens   (then commit
+//          test/goldens/, and say in the PR which change Nabarun approved)
+@Tags(['golden'])
+library;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shashwat/widgets/language_picker.dart';
+
+import 'support/ui_harness.dart';
+
+Future<void> _snap(WidgetTester t, String name) async {
+  await t.pumpAndSettle();
+  await expectLater(
+    find.byType(RepaintBoundary).first,
+    matchesGoldenFile('goldens/$name.png'),
+  );
+}
+
+Future<void> _openVerse(WidgetTester t) async {
+  await t.tap(find.byType(FilledButton).first);
+  await t.pumpAndSettle();
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  const langs = ['en', 'hi', 'bn'];
+
+  // Simple home, Full home, verse screen: every language, theme and phone.
+  for (final phone in [Phone.small, Phone.normal]) {
+    for (final dark in [true, false]) {
+      for (final lang in langs) {
+        final tag = '$lang-${dark ? 'dark' : 'light'}-${phone.name}';
+        testWidgets('simple $tag', (t) async {
+          await startApp(
+            t,
+            phone,
+            readerPrefs(mode: 'simple', lang: lang, dark: dark),
+          );
+          await _snap(t, 'simple-$tag');
+        });
+        testWidgets('full $tag', (t) async {
+          await startApp(
+            t,
+            phone,
+            readerPrefs(mode: 'full', lang: lang, dark: dark),
+          );
+          await _snap(t, 'full-$tag');
+        });
+        testWidgets('verse $tag', (t) async {
+          await startApp(
+            t,
+            phone,
+            readerPrefs(mode: 'full', lang: lang, dark: dark),
+          );
+          await _openVerse(t);
+          await _snap(t, 'verse-$tag');
+        });
+      }
+    }
+  }
+
+  // Biggest app text (1.75x) on the small phone with big system text.
+  for (final lang in langs) {
+    final tag = '$lang-dark-small-175x';
+    testWidgets('simple $tag', (t) async {
+      await startApp(
+        t,
+        Phone.small,
+        readerPrefs(mode: 'simple', lang: lang, dark: true, textStep: 3),
+      );
+      await _snap(t, 'simple-$tag');
+    });
+    testWidgets('full $tag', (t) async {
+      await startApp(
+        t,
+        Phone.small,
+        readerPrefs(mode: 'full', lang: lang, dark: true, textStep: 3),
+      );
+      await _snap(t, 'full-$tag');
+    });
+    testWidgets('verse $tag', (t) async {
+      await startApp(
+        t,
+        Phone.small,
+        readerPrefs(mode: 'full', lang: lang, dark: true, textStep: 3),
+      );
+      await _openVerse(t);
+      await _snap(t, 'verse-$tag');
+    });
+  }
+
+  // Read, Feelings and Settings.
+  final others = [
+    for (final lang in langs) (lang, true, Phone.small),
+    ('en', false, Phone.normal),
+  ];
+  for (final (lang, dark, phone) in others) {
+    final tag = '$lang-${dark ? 'dark' : 'light'}-${phone.name}';
+    testWidgets('read $tag', (t) async {
+      await startApp(
+        t,
+        phone,
+        readerPrefs(mode: 'full', lang: lang, dark: dark),
+      );
+      await t.tap(find.byType(NavigationDestination).at(1));
+      await _snap(t, 'read-$tag');
+    });
+    testWidgets('feelings $tag', (t) async {
+      await startApp(
+        t,
+        phone,
+        readerPrefs(mode: 'full', lang: lang, dark: dark),
+      );
+      await t.tap(find.byType(NavigationDestination).at(2));
+      await _snap(t, 'feelings-$tag');
+    });
+    testWidgets('settings $tag', (t) async {
+      await startApp(
+        t,
+        phone,
+        readerPrefs(mode: 'full', lang: lang, dark: dark),
+      );
+      await t.tap(find.byType(SettingsButton));
+      await _snap(t, 'settings-$tag');
+    });
+  }
+
+  // Welcome, at first launch.
+  testWidgets('welcome dark small', (t) async {
+    await startApp(t, Phone.small, {'theme': 'dark'});
+    await _snap(t, 'welcome-en-dark-small');
+  });
+  testWidgets('welcome light normal', (t) async {
+    await startApp(t, Phone.normal, {'theme': 'light'});
+    await _snap(t, 'welcome-en-light-normal');
+  });
+}

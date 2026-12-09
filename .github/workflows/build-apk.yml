@@ -40,7 +40,8 @@ jobs:
 
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+      # Golden screenshots run in ui-guard.yml (D27).
+      - run: flutter test --exclude-tags golden
 
       - name: Write the upload key from secrets (if set)
         if: github.event_name != 'pull_request'
