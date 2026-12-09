@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--tag", default="murals")
     ap.add_argument("--tries", type=int, default=3)
+    ap.add_argument("--only", default="", help="render only these symbols, e.g. A")
     a = ap.parse_args()
     pack = json.load(open(a.pack, encoding="utf-8"))
     chs = [c for c in pack["chapters"] if not a.chapters or c["chapter"] in a.chapters]
@@ -42,6 +43,8 @@ def main():
     for n, c in enumerate(chs, 1):
         ch = c["chapter"]
         for v, sym in enumerate(c["variants"]):
+            if a.only and sym not in a.only.split(","):
+                continue
             for k in range(a.tries):
                 seed = 50000 + ch * 100 + v * 10 + k
                 img = pipe(prompt=prompt(pack, c, sym), width=1664, height=832, num_inference_steps=8,

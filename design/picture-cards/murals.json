@@ -6,7 +6,7 @@
   "K": "In the foreground, large and clear, a gorgeous straight bansuri flute, an even-width golden bamboo tube with both ends the same width, wrapped with engraved lotus and vine bands and small jewelled rings, a silk tassel with tiny pearls hanging from one end, and a single peacock feather tucked beside it lies across the front.",
   "K2": "In the lower right foreground, large and clear, a gorgeous straight bansuri flute, an even-width golden bamboo tube with both ends the same width, wrapped with engraved lotus and vine bands and small jewelled rings, a silk tassel with tiny pearls hanging from one end, and a single peacock feather tucked beside it rests on a folded saffron cloth.",
   "KB": "A soft faded teal-blue glow fills the sky like dusk, and a single large peacock feather floats in the foreground.",
-  "A": "In the foreground, large and clear, a great curved wooden bow with its string drawn taut and a white conch shell resting beside it on a chariot seat.",
+  "A": "In the foreground, large and clear, a tall archer's longbow made of dark polished wood standing upright on its tip and leaning against a weathered stone, its two thin limbs curving gently and joined by one straight taut bowstring, a quiver of arrows beside it, and a large white conch shell lying on the ground at its foot.",
   "S": "In the foreground, large and clear, a small brass oil lamp glowing with a steady flame beside a large wooden chariot wheel.",
   "D": "In the foreground, large and clear, a quiet palace hall with tall carved pillars and an empty royal seat in soft shadow."
  },
@@ -79,7 +79,7 @@
   },
   {
    "chapter": 7,
-   "scene": "a string of pearls, soft bands of earth, water, fire and sky, a jasmine flower",
+   "scene": "a string of pearls lying on a sandy riverbank beside calm water, a small flame glowing on a far hill, a single jasmine flower, wide open sky",
    "variants": [
     "K",
     "K2",
@@ -90,7 +90,7 @@
   },
   {
    "chapter": 8,
-   "scene": "a sun setting and a sun rising at the two ends of a long road, an hourglass, a path of light rising to the sky",
+   "scene": "a winding dirt footpath across open fields to the far horizon, the sun setting at one end and rising at the other, an old brass hourglass, a soft beam of light rising to the sky",
    "variants": [
     "K",
     "K2",
@@ -134,7 +134,7 @@
   },
   {
    "chapter": 12,
-   "scene": "a heron standing still in calm water, a tree giving shade, a small lamp in a doorway",
+   "scene": "a heron standing still in calm water, a tree giving shade, a small clay oil lamp glowing in the doorway of a mud hut",
    "variants": [
     "K",
     "K2",
@@ -156,7 +156,7 @@
   },
   {
    "chapter": 14,
-   "scene": "three braided ropes of white, muted brick-red and dark grey, a lamp, a fire, and a lump of mud, a stone and a gold bar side by side",
+   "scene": "three braided ropes of white, muted brick-red and dark grey, a small clay oil lamp, a fire, and a lump of mud, a plain stone and a gold nugget side by side",
    "variants": [
     "K",
     "K2",
@@ -200,7 +200,7 @@
   },
   {
    "chapter": 18,
-   "scene": "a wooden spinning wheel, a crossroads at dawn, a chariot with a flag and white horses, a bow raised in clear light",
+   "scene": "a wooden spinning wheel, two dirt paths meeting at dawn, a chariot with a pennant and white horses, a bow raised in clear light",
    "variants": [
     "K",
     "K2",
