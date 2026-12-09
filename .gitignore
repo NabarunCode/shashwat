@@ -45,3 +45,4 @@ comfyui_output/
 # Python
 __pycache__/
 *.pyc
+test/failures/
