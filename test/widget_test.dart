@@ -22,7 +22,7 @@ void main() {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues(prefs);
+    SharedPreferences.setMockInitialValues({'swipe_hint_seen': true, ...prefs});
     final state = AppState(
       await SharedPreferences.getInstance(),
       clock: () => DateTime(2026, 12, 7, 9),

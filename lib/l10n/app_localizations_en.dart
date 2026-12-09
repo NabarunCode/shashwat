@@ -376,7 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browseVerses => 'All chapters and verses';
 
   @override
-  String get swipeHint => 'Swipe left or right for the next or previous verse.';
+  String get swipeHint => 'Swipe to see the next verse';
 
   @override
   String get feelingsIntro =>

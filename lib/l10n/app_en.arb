@@ -325,5 +325,7 @@
   "showRomanHint": "A line under the Sanskrit, to help with pronunciation.",
   "chaptersButton": "Chapters",
   "feelExam": "Before an exam",
-  "feelHurt": "Hurt by someone close"
+  "feelHurt": "Hurt by someone close",
+  "swipeHint": "Swipe to see the next verse",
+  "@swipeHint": {"description": "One-time hint on the verse screen that verses can be swiped (D30)."}
 }

@@ -449,5 +449,20 @@ Nabarun approved the fixes (9 Dec).
   0.15); `test/reading_groups_test.dart` checks groups, the full passage
   and 18.66.
 
+### D30. One-time swipe hint on the verse screen (9 Dec 2026)
+Nabarun asked how readers learn they can swipe between verses (D21, D25)
+instead of pressing Previous and Next.
+- The first time a verse is shown, in Simple view and on the Full verse
+  screen, the page slides about a third of the way toward the next verse
+  (the next verse peeks in), then springs back. A line with a hand icon
+  sits at the bottom of the verse area: "Swipe to see the next verse",
+  Hindi "अगला श्लोक देखने के लिए स्वाइप करें", Bengali "পরের শ্লোক দেখতে
+  সোয়াইপ করুন".
+- It never covers Listen, Previous or Next, and nothing locked changes size.
+- It goes for good on the first swipe, Previous, Next or a tap on the line
+  (flag `swipe_hint_seen` on the phone). Not shown on the last verse.
+- With "Remove animations" on, the line shows but the page does not move.
+- Checked by `test/swipe_hint_test.dart` and two goldens (`hint-*`).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

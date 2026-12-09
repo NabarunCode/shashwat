@@ -13,6 +13,7 @@ import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
+import '../widgets/swipe_hint.dart';
 import '../widgets/swipe_effect.dart';
 
 /// Opens the verse screen at [verse]. Swiping moves through [within] (a
@@ -229,20 +230,25 @@ class _VerseScreenState extends State<VerseScreen> {
           ),
         ],
       ),
-      body: PageView.builder(
+      body: SwipeHint(
         controller: _controller,
-        physics: const VersePagePhysics(),
-        itemCount: _pages.length,
-        onPageChanged: (i) {
-          // Moving forward counts the verses just left as read.
-          if (i > _page) _markGroupRead(_pages[_page]);
-          setState(() => _page = i);
-          _markRead();
-        },
-        itemBuilder: (context, i) => SwipePageEffect(
+        hasNext: _page < _pages.length - 1,
+        child: PageView.builder(
           controller: _controller,
-          index: i,
-          child: _VersePage(group: _pages[i]),
+          physics: const VersePagePhysics(),
+          itemCount: _pages.length,
+          onPageChanged: (i) {
+            // Moving forward counts the verses just left as read.
+            if (i > _page) _markGroupRead(_pages[_page]);
+            AppScope.state(context).swipeHintSeen = true;
+            setState(() => _page = i);
+            _markRead();
+          },
+          itemBuilder: (context, i) => SwipePageEffect(
+            controller: _controller,
+            index: i,
+            child: _VersePage(group: _pages[i]),
+          ),
         ),
       ),
       bottomNavigationBar: SafeArea(

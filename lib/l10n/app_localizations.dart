@@ -709,10 +709,10 @@ abstract class AppLocalizations {
   /// **'All chapters and verses'**
   String get browseVerses;
 
-  /// No description provided for @swipeHint.
+  /// One-time hint on the verse screen that verses can be swiped (D30).
   ///
   /// In en, this message translates to:
-  /// **'Swipe left or right for the next or previous verse.'**
+  /// **'Swipe to see the next verse'**
   String get swipeHint;
 
   /// No description provided for @feelingsIntro.

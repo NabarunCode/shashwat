@@ -376,7 +376,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get browseVerses => 'সব অধ্যায় আর শ্লোক';
 
   @override
-  String get swipeHint => 'পরের বা আগের শ্লোকের জন্য ডানে বা বাঁয়ে সরান।';
+  String get swipeHint => 'পরের শ্লোক দেখতে সোয়াইপ করুন';
 
   @override
   String get feelingsIntro =>
