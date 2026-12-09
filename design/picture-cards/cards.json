@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "note": "Locked style for Shashwat picture cards. Do not edit 'style', 'people_rule' or the settings without a new entry in docs/DECISIONS.md. Prompt = subject + framing + key colour + people rule (only when people: true) + style, in that order (tools/cards/queue_cards.py).",
  "model": "FLUX.1 [schnell] (Apache 2.0). Never FLUX.1 [dev].",
  "settings": {
@@ -13,7 +13,7 @@
   "lora": "shashwat-style.safetensors at 0.8 (once trained)",
   "export": "WebP quality 80, 1408x704, about 150 KB"
  },
- "style": "Flat painted illustration like a modern Indian picture book: matte gouache on warm handmade paper, soft visible paper grain, simple clean shapes with gentle hand-painted edges and no outlines. Limited palette of deep teal, dark night teal, saffron orange, soft aqua and warm cream, with a small touch of terracotta. Calm dusk light from the left, soft long shadows. One clear main subject in the centre, large and easy to read even when small, with calm empty space around it, kept within a wide band across the middle of the picture so the top and bottom can be cropped. Serene, timeless, devotional mood. Wide landscape picture.",
+ "style": "Muted risograph print with a soft halftone dot texture: three faded ink layers of dusty teal, muted saffron and soft ochre on warm off-white paper, slight ink misregistration, flat simple shapes and no outlines. Hazy, quiet, ethereal and timeless mood, like an old print faded by time. Soft diffused light. One clear main subject in the centre, large and easy to read even when small, with calm empty space around it, kept within a wide band across the middle of the picture so the top and bottom can be cropped. Wide landscape picture.",
  "people_rule": "Any people are small simple silhouettes or seen from behind, with no faces shown.",
  "framing": {
   "wide": "Wide view with a low horizon.",
@@ -28,11 +28,11 @@
   "circle": "Arranged in a circle around the centre."
  },
  "key_colour": {
-  "teal": "Mostly deep teal tones.",
-  "saffron": "Mostly warm saffron tones.",
-  "aqua": "Mostly soft aqua tones.",
-  "cream": "Mostly warm cream tones.",
-  "terracotta": "Mostly terracotta and saffron tones."
+  "teal": "Mostly dusty teal ink.",
+  "saffron": "Mostly muted saffron ink.",
+  "aqua": "Mostly pale faded teal ink.",
+  "cream": "Mostly off-white paper with little ink.",
+  "terracotta": "Mostly soft ochre ink."
  },
  "cards": [
   {

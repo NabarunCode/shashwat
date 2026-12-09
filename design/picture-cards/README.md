@@ -29,31 +29,31 @@ How a prompt is built (always in this order):
 | People rule | only on cards with `people: true` | silhouettes or from behind, no faces (on other cards it invites unwanted people in) |
 | Style | never | medium, palette, light, mood, shape |
 
-## 2. The style (locked)
+## 2. The style (locked 9 Dec 2026: muted halftone)
 
-> Flat painted illustration like a modern Indian picture book: matte gouache
-> on warm handmade paper, soft visible paper grain, simple clean shapes with
-> gentle hand-painted edges and no outlines. Limited palette of deep teal,
-> dark night teal, saffron orange, soft aqua and warm cream, with a small
-> touch of terracotta. Calm dusk light from the left, soft long shadows. One
-> clear main subject in the centre, large and easy to read even when small,
-> with calm empty space around it. Serene, timeless, devotional mood. Wide
+Nabarun compared gouache and muted halftone side by side in the real app
+screens and chose halftone: quieter, timeless, and it lets the verse text lead.
+
+> Muted risograph print with a soft halftone dot texture: three faded ink
+> layers of dusty teal, muted saffron and soft ochre on warm off-white paper,
+> slight ink misregistration, flat simple shapes and no outlines. Hazy, quiet,
+> ethereal and timeless mood, like an old print faded by time. Soft diffused
+> light. One clear main subject in the centre, large and easy to read even
+> when small, with calm empty space around it, kept within a wide band across
+> the middle of the picture so the top and bottom can be cropped. Wide
 > landscape picture.
 
-Palette (from the app's own picture colours in `lib/theme.dart`, so cards sit
-naturally in the app in light and dark mode):
+Inks (close to the app's own colours in `lib/theme.dart`, faded):
 
-| Name | Hex | Use |
+| Ink | Approx. hex | Use |
 |---|---|---|
-| Deep teal | `#0F4A52` | sky, water, shadow |
-| Night teal | `#0B3A40` | darkest areas |
-| Saffron | `#F5A83A` | light, fire, the sun, focus |
-| Soft aqua | `#63C6CB` | water, highlights |
-| Warm cream | `#F3E6CC` | paper, light ground |
-| Terracotta | `#B5543C` | small accents, clay, earth |
+| Dusty teal | `#4F7A7A` | water, sky, shadow |
+| Muted saffron | `#D9A24A` | light, fire, focus |
+| Soft ochre | `#B98A4E` | earth, clay, wood |
+| Off-white paper | `#F1E9D6` | ground, empty space |
 
-FLUX follows colour names better than hex codes, so the prompt uses names;
-the hex values are for checking and for the LoRA training set.
+The lead colour per card (`key`) now picks which ink leads. Samples:
+`picture-cards/samples-round2/` and `picture-cards/ui-preview/` in project files.
 
 ## 3. Settings (locked)
 

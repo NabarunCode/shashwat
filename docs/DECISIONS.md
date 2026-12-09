@@ -294,10 +294,11 @@ your panel", 8 Dec) and the recommended answer to each open call.
 - Nabarun found the placeholder pictures vague and repetitive (the same sun
   and birds every few cards). Real cards will replace them, made in the home
   lab with ComfyUI and FLUX.1 [schnell] only, and checked by hand.
-- One locked style for every card: flat gouache picture-book illustration on
-  warm paper, the app's own palette (deep teal, saffron, soft aqua, cream, a
-  touch of terracotta), dusk light from the left, one clear subject. Only the
-  subject, framing and lead colour change per card.
+- One locked style for every card: muted risograph / halftone print, three
+  faded inks (dusty teal, muted saffron, soft ochre) on warm off-white paper,
+  hazy and quiet, one clear subject. Chosen by Nabarun on 9 Dec 2026 over a
+  brighter gouache style after seeing both inside the real app screens. Only
+  the subject, framing and lead ink change per card.
 - People appear only as silhouettes or from behind, no faces; Krishna only as
   flute, peacock feather, chariot, conch or silhouette.
 - Settings fixed: 1408 x 704, 4 steps, CFG 1, euler / simple, seed from the
