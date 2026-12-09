@@ -340,8 +340,9 @@ slips to be caught automatically, every time, without him.
   committed.
 - `ui-guard.yml` runs both on every pull request that can change the app,
   and posts before/after pictures (with what moved in magenta) of every
-  changed screen as a PR comment. A PR that changes approved pictures stays
-  red until Nabarun has looked and added the label `ui-approved`.
+  changed screen as a PR comment. A PR that changes approved pictures gets
+  a yellow "UI approval" status (pending, not a failure) until Nabarun has
+  looked and added the label `ui-approved`. Red means a real fault only.
 - The signed Play build (`build-aab.yml`) runs every test including the
   goldens, so a stale picture also stops the closed-test upload.
 - Rule for every AI working on the repo (CLAUDE.md, HANDOFF-CHATGPT.md):

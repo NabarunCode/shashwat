@@ -9,8 +9,9 @@
 #    Fails on any unapproved pixel change, and posts before/after pictures of
 #    every changed screen on the PR.
 # 3. If the PR itself updates golden pictures (an intended change), posts
-#    their before/after too, and stays red until Nabarun has looked and added
-#    the label "ui-approved".
+#    their before/after too, and sets a separate yellow "UI approval" status
+#    (pending, not a failure) until Nabarun has looked and added the label
+#    "ui-approved". Red means a real problem only, never "waiting for you".
 #
 # Pictures are pushed to the "ui-diffs" branch (never merged) so the PR
 # comment can show them. Cost: about 3 to 4 Linux minutes a run (the tests
@@ -38,6 +39,7 @@ concurrency:
 permissions:
   contents: write        # push before/after pictures to the ui-diffs branch
   pull-requests: write   # post the before/after comment
+  statuses: write        # the yellow/green "UI approval" status
 
 jobs:
   guard:
@@ -156,6 +158,9 @@ jobs:
 
       - name: Verdict
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
           LOCK: ${{ steps.lock.outcome }}
           GOLDEN: ${{ steps.golden.outcome }}
           CHANGED: ${{ steps.collect.outputs.changed }}
@@ -170,8 +175,19 @@ jobs:
             echo "::error::Screens changed without approval. See the before/after comment on the PR. If the change is wanted: get Nabarun's OK, run 'flutter test --tags golden --update-goldens' and commit test/goldens/."
             fail=1
           fi
-          if [ "${CHANGED:-0}" != "0" ] && [ "$APPROVED" != "true" ]; then
-            echo "::error::This PR changes $CHANGED approved screenshot(s). Nabarun must look at the before/after comment and add the label 'ui-approved'."
-            fail=1
+          # Approval of intended picture changes: a status of its own, yellow
+          # while it waits for Nabarun, so this job is red only for real faults.
+          if [ -n "$SHA" ]; then
+            if [ "${CHANGED:-0}" = "0" ]; then
+              state=success; desc="No approved screen changed"
+            elif [ "$APPROVED" = "true" ]; then
+              state=success; desc="$CHANGED changed screen(s) approved by Nabarun"
+            else
+              state=pending; desc="$CHANGED screen(s) changed: Nabarun to look and add the ui-approved label"
+              echo "::notice::$desc"
+            fi
+            gh api -X POST "repos/$REPO/statuses/$SHA" -f state="$state" \
+              -f context="UI approval" -f description="$desc" \
+              -f target_url="https://github.com/$REPO/pull/${{ github.event.pull_request.number }}" > /dev/null
           fi
           exit $fail

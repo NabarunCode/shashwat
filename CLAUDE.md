@@ -86,8 +86,9 @@ Pending: on-device build route.
   changed and why.
 - A locked value changes only with Nabarun's OK: add a DECISIONS.md entry
   and change the number in the design lock test in the same PR.
-- Never merge a PR with the UI guard red, and never add `ui-approved`
-  yourself: that label is Nabarun's look at the before/after pictures.
+- Never merge a PR with the UI guard red or "UI approval" still pending,
+  and never add `ui-approved` yourself: that label is Nabarun's look at
+  the before/after pictures.
 
 ## How to work with Nabarun
 - Verify facts (Play policy, prices, licences, dates) with a web search before
