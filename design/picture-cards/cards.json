@@ -1,19 +1,17 @@
 {
- "version": 2,
+ "version": 3,
  "note": "Locked style for Shashwat picture cards. Do not edit 'style', 'people_rule' or the settings without a new entry in docs/DECISIONS.md. Prompt = subject + framing + key colour + people rule (only when people: true) + style, in that order (tools/cards/queue_cards.py).",
- "model": "FLUX.1 [schnell] (Apache 2.0). Never FLUX.1 [dev].",
+ "model": "Qwen-Image (Apache 2.0) with the Qwen-Image-Lightning 8-step LoRA (Apache 2.0), rendered on Hugging Face (tools/cards/hf_batch.py). FLUX.1 [dev] and FLUX.2 klein 9B are non-commercial: never.",
  "settings": {
-  "width": 1408,
-  "height": 704,
-  "steps": 4,
-  "cfg": 1.0,
-  "sampler": "euler",
-  "scheduler": "simple",
+  "width": 1664,
+  "height": 832,
+  "steps": 8,
+  "true_cfg_scale": 1.0,
+  "lora": "lightx2v/Qwen-Image-Lightning, Qwen-Image-Lightning-8steps-V1.0.safetensors",
   "seed": "chapter*1000 + verse*10 + k, k = 0..3",
-  "lora": "shashwat-style.safetensors at 0.8 (once trained)",
-  "export": "WebP quality 80, 1408x704, about 150 KB"
+  "export": "crop any border, resize to 1408x704, WebP quality 80, about 150 KB"
  },
- "style": "Muted risograph print with a soft halftone dot texture: three faded ink layers of dusty teal, muted saffron and soft ochre on warm off-white paper, slight ink misregistration, flat simple shapes and no outlines. Hazy, quiet, ethereal and timeless mood, like an old print faded by time. Soft diffused light. One clear main subject in the centre, large and easy to read even when small, with calm empty space around it, kept within a wide band across the middle of the picture so the top and bottom can be cropped. Wide landscape picture.",
+ "style": "Full-bleed artwork with a risograph halftone texture: three faded ink layers of dusty teal, muted saffron and soft ochre on warm off-white, slight ink misregistration, flat simple shapes and no outlines. Hazy, quiet, ethereal and timeless mood. Soft diffused light. One clear main subject in the centre, large and easy to read even when small, with calm empty space around it, kept within a wide band across the middle of the picture. The artwork fills the whole frame edge to edge, with no border and no lettering. Wide landscape picture.",
  "people_rule": "Any people are small simple silhouettes or seen from behind, with no faces shown.",
  "framing": {
   "wide": "Wide view with a low horizon.",
@@ -86,7 +84,7 @@
   {
    "id": "2.7",
    "title": "I am your student",
-   "subject": "Two seated silhouettes under a chariot canopy, one with head bowed and hands folded, the other sitting calm with a flute resting across the knees, seen from behind and the side, faces not shown.",
+   "subject": "Two seated silhouettes under a chariot canopy, seen from behind: one with head bowed and hands folded, the other sitting calm with a flute resting across the knees.",
    "framing": "silhouette",
    "key": "teal",
    "people": true
@@ -134,7 +132,7 @@
   {
    "id": "2.23",
    "title": "Nothing can touch the soul",
-   "subject": "A small glowing sphere of light hovering untouched at the centre while a sword, a flame, a splash of water and a gust of wind swirl around it without reaching it.",
+   "subject": "A small glowing sphere of light hovering at the centre, perfectly whole, while a sword, a flame, a splash of water and a gust of wind swirl in a ring around it.",
    "framing": "centred",
    "key": "teal",
    "people": false
@@ -166,7 +164,7 @@
   {
    "id": "2.47",
    "title": "Do the work, not for the fruit",
-   "subject": "A farmer seen from behind sowing seeds into dark ploughed earth at dawn, the fields stretching ahead, no harvest yet in sight.",
+   "subject": "A farmer seen from behind sowing seeds into dark ploughed earth at dawn, the empty fields stretching ahead.",
    "framing": "wide",
    "key": "terracotta",
    "people": true
@@ -198,7 +196,7 @@
   {
    "id": "2.58",
    "title": "The tortoise",
-   "subject": "A tortoise on a flat stone at the edge of a calm river, its head and all four legs fully pulled inside its shell, so only the smooth dome of the shell shows. Still reeds behind it.",
+   "subject": "A closed tortoise shell resting on a flat river stone, as still as the stone itself: a smooth high dome with a hexagon pattern, its lower rim pressed flat against the stone all the way round, the front opening only a thin dark shadowed slit. Calm water and reeds behind.",
    "framing": "side view",
    "key": "aqua",
    "people": false
@@ -382,7 +380,7 @@
   {
    "id": "5.10",
    "title": "The lotus leaf",
-   "subject": "A broad lotus leaf on a pond with round drops of water rolling on it like pearls, not wetting it, one pink lotus bud beside it.",
+   "subject": "A broad lotus leaf on a pond with round drops of water beading up and rolling off it like pearls, one pink lotus bud beside it.",
    "framing": "close-up",
    "key": "aqua",
    "people": false
@@ -430,7 +428,7 @@
   {
    "id": "6.11",
    "title": "A steady seat",
-   "subject": "A simple meditation seat in a forest clearing: a mat of kusha grass, a folded deer-coloured cloth on top, on clean swept ground, not too high and not too low.",
+   "subject": "A simple low meditation seat in a forest clearing: a mat of kusha grass with a folded deer-coloured cloth on top, on clean swept ground.",
    "framing": "still life",
    "key": "teal",
    "people": false
@@ -830,7 +828,7 @@
   {
    "id": "17.20",
    "title": "A gift given rightly",
-   "subject": "A hand offering a bowl of water to a tired traveller at a roadside at midday, both seen from the side, faces not shown.",
+   "subject": "A hand offering a bowl of water to a tired traveller at a roadside at midday, both seen from the side as simple silhouettes.",
    "framing": "close-up",
    "key": "terracotta",
    "people": true

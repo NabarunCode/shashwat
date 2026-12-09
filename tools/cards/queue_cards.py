@@ -1,5 +1,8 @@
 """Queue Shashwat picture cards in a local ComfyUI (FLUX.1 [schnell]).
 
+Superseded on 9 Dec 2026: cards are rendered with Qwen-Image on Hugging Face
+(tools/cards/hf_batch.py). Kept for local experiments on a 12 GB card.
+
 Usage (ComfyUI running on this PC at http://127.0.0.1:8188):
   python tools/cards/queue_cards.py                 # all 108 cards, 4 seeds each
   python tools/cards/queue_cards.py 2.58 6.19       # only these verses
