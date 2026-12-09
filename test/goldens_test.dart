@@ -181,4 +181,25 @@ void main() {
     await startApp(t, Phone.normal, {'theme': 'light'});
     await _snap(t, 'welcome-en-light-normal');
   });
+
+  // One-time swipe hint (D30), at rest after its peek.
+  testWidgets('swipe hint simple en dark small', (t) async {
+    await startApp(t, Phone.small, {
+      ...readerPrefs(mode: 'simple', lang: 'en', dark: true),
+      'swipe_hint_seen': false,
+    });
+    // Let the picture decode, so the shot is the same alone or in the suite.
+    await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
+    await _snap(t, 'hint-simple-en-dark-small');
+  });
+  testWidgets('swipe hint verse bn light normal', (t) async {
+    await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'full', lang: 'bn', dark: false),
+      'swipe_hint_seen': false,
+    });
+    await _openVerse(t);
+    // Let the picture decode, so the shot is the same alone or in the suite.
+    await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
+    await _snap(t, 'hint-verse-bn-light-normal');
+  });
 }

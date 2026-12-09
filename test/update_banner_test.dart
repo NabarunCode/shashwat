@@ -30,7 +30,7 @@ void main() {
   );
 
   Future<void> pump(WidgetTester tester, UpdateService? updates) async {
-    SharedPreferences.setMockInitialValues({'mode': 'simple'});
+    SharedPreferences.setMockInitialValues({'mode': 'simple', 'swipe_hint_seen': true});
     final state = AppState(await SharedPreferences.getInstance());
     await tester.pumpWidget(
       ShashwatApp(state: state, library: library, updates: updates),

@@ -375,7 +375,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get browseVerses => 'सभी अध्याय और श्लोक';
 
   @override
-  String get swipeHint => 'अगले या पिछले श्लोक के लिए बाएँ या दाएँ सरकाएँ।';
+  String get swipeHint => 'अगला श्लोक देखने के लिए स्वाइप करें';
 
   @override
   String get feelingsIntro =>

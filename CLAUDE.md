@@ -62,7 +62,7 @@ bar Today/Read/Feelings; Feelings list + Tele-MANAS; read after 8 s or Next;
 Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
 Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
-UI guard (D27): design lock test + 83 golden screenshots on every PR, with
+UI guard (D27): design lock test + 85 golden screenshots on every PR, with
 before/after pictures; Nabarun approves visual changes in chat, no label.
 Versions (D28): every Play build gets a new version name automatically
 (MAJOR.MINOR in pubspec, patch from tags); PR titles become "What's new",
@@ -82,6 +82,8 @@ phone-test fixes; Hindi and Bengali drafts; UX panel changes; Play
 Integrity left off.
 Picture cards (D26): muted halftone style, prompt pack in `design/picture-cards/`,
 pictures always 2:1 in the app (height capped on tablets and short phones).
+Swipe hint (D30): first verse peeks a third toward the next and back, one
+line "Swipe to see the next verse", gone after the first swipe, button or tap.
 Pending: on-device build route.
 
 ## UI changes (D27, never skip)

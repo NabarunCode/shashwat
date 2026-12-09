@@ -12,6 +12,7 @@ import '../widgets/picture_card.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_effect.dart';
+import '../widgets/swipe_hint.dart';
 import 'full_home.dart';
 import 'read_screen.dart';
 import 'settings_screen.dart';
@@ -84,11 +85,14 @@ class _SimpleHomeState extends State<SimpleHome> {
     final controller = _controllerFor(group.first.id, centre);
 
     void commitPrev() {
-      if (prev != null) state.lastVerseId = prev.first.id;
+      if (prev == null) return;
+      state.swipeHintSeen = true;
+      state.lastVerseId = prev.first.id;
     }
 
     void commitNext() {
       if (next == null) return;
+      state.swipeHintSeen = true;
       for (final v in group) {
         state.markRead(v.id);
       }
@@ -178,19 +182,24 @@ class _SimpleHomeState extends State<SimpleHome> {
                   if (page > centre) commitNext();
                   return false;
                 },
-                child: PageView(
-                  key: ValueKey('simple-pager-${group.first.id}'),
+                child: SwipeHint(
+                  key: ValueKey('simple-hint-${group.first.id}'),
                   controller: controller,
-                  physics: const VersePagePhysics(),
-                  children: [
-                    for (final (i, g) in pages.indexed)
-                      SwipePageEffect(
-                        key: ValueKey('simple-page-${g.first.id}'),
-                        controller: controller,
-                        index: i,
-                        child: _SimpleVersePage(group: g, today: today),
-                      ),
-                  ],
+                  hasNext: next != null,
+                  child: PageView(
+                    key: ValueKey('simple-pager-${group.first.id}'),
+                    controller: controller,
+                    physics: const VersePagePhysics(),
+                    children: [
+                      for (final (i, g) in pages.indexed)
+                        SwipePageEffect(
+                          key: ValueKey('simple-page-${g.first.id}'),
+                          controller: controller,
+                          index: i,
+                          child: _SimpleVersePage(group: g, today: today),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

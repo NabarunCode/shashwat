@@ -42,13 +42,14 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Tele-MANAS helpline, reading counts after 8 seconds, AA colour contrast.
 - Round 56 px header buttons in both views, no captions, and a page-like
   swipe that follows the finger (PR #17, D25, merged 9 Dec).
-- UI guard (PR #19, D27): design lock test, 83 golden screenshots, before/
+- UI guard (PR #19, D27): design lock test, 85 golden screenshots, before/
   after pictures on every PR; app stays 600 dp wide on tablets. 40 older
   breaks of the D23 sizes are listed in the test (fixing them needs
   Nabarun's OK). Version names (D28): a new name for every Play build.
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- One-time swipe hint on the verse screen (D30), waiting for Nabarun's OK.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
   picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).
   Gallery: https://claude.ai/artifact/WUHWsFXRywYTEHT4MTm5y1 . Chapter

@@ -44,6 +44,7 @@ class AppState extends ChangeNotifier {
   static const _kTheme = 'theme';
   static const _kPath = 'reading_path';
   static const _kShowRoman = 'show_roman';
+  static const _kSwipeHintSeen = 'swipe_hint_seen';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -179,6 +180,14 @@ class AppState extends ChangeNotifier {
   bool get showRoman => _prefs.getBool(_kShowRoman) ?? true;
   set showRoman(bool v) {
     _prefs.setBool(_kShowRoman, v);
+    notifyListeners();
+  }
+
+  /// The one-time "swipe to see the next verse" hint has been seen (D30).
+  bool get swipeHintSeen => _prefs.getBool(_kSwipeHintSeen) ?? false;
+  set swipeHintSeen(bool v) {
+    if (v == swipeHintSeen) return;
+    _prefs.setBool(_kSwipeHintSeen, v);
     notifyListeners();
   }
 

@@ -42,7 +42,7 @@ void defineScenarios({
     Map<String, Object> prefs,
   ) async {
     if (prepare != null) await prepare(tester);
-    SharedPreferences.setMockInitialValues(prefs);
+    SharedPreferences.setMockInitialValues({'swipe_hint_seen': true, ...prefs});
     final state = AppState(
       await SharedPreferences.getInstance(),
       clock: () => testNow,
