@@ -1,0 +1,901 @@
+{
+ "version": 3,
+ "note": "Locked style for Shashwat picture cards. Do not edit 'style', 'people_rule' or the settings without a new entry in docs/DECISIONS.md. Prompt = subject + framing + key colour + people rule (only when people: true) + style, in that order (tools/cards/queue_cards.py).",
+ "model": "Qwen-Image (Apache 2.0) with the Qwen-Image-Lightning 8-step LoRA (Apache 2.0), rendered on Hugging Face (tools/cards/hf_batch.py). FLUX.1 [dev] and FLUX.2 klein 9B are non-commercial: never.",
+ "settings": {
+  "width": 1664,
+  "height": 832,
+  "steps": 8,
+  "true_cfg_scale": 1.0,
+  "lora": "lightx2v/Qwen-Image-Lightning, Qwen-Image-Lightning-8steps-V1.0.safetensors",
+  "seed": "chapter*1000 + verse*10 + k, k = 0..3",
+  "export": "crop any border, resize to 1408x704, WebP quality 80, about 150 KB"
+ },
+ "style": "Full-bleed artwork with a risograph halftone texture: three faded ink layers of dusty teal, muted saffron and soft ochre on warm off-white, slight ink misregistration, flat simple shapes and no outlines. Hazy, quiet, ethereal and timeless mood. Soft diffused light. One clear main subject in the centre, large and easy to read even when small, with calm empty space around it, kept within a wide band across the middle of the picture. The artwork fills the whole frame edge to edge, with no border and no lettering. Wide landscape picture.",
+ "people_rule": "Any people are small simple silhouettes or seen from behind, with no faces shown.",
+ "framing": {
+  "wide": "Wide view with a low horizon.",
+  "close-up": "Close-up, the subject fills the middle of the picture.",
+  "still life": "Still life seen at eye level on a plain surface.",
+  "top-down": "Seen from directly above, like a map.",
+  "centred": "Symmetrical, the subject exactly in the centre.",
+  "side view": "Seen from the side at ground level.",
+  "low angle": "Seen from a low angle looking up.",
+  "silhouette": "Dark silhouettes against a bright glowing sky.",
+  "split": "The picture is divided into a left half and a right half.",
+  "circle": "Arranged in a circle around the centre."
+ },
+ "key_colour": {
+  "teal": "Mostly dusty teal ink.",
+  "saffron": "Mostly muted saffron ink.",
+  "aqua": "Mostly pale faded teal ink.",
+  "cream": "Mostly off-white paper with little ink.",
+  "terracotta": "Mostly soft ochre ink."
+ },
+ "cards": [
+  {
+   "id": "1.1",
+   "title": "The field of dharma",
+   "subject": "A bird's-eye map of a wide plain between two rivers, two great armies drawn as neat blocks of tiny tents and banners facing each other across an empty strip of land, like an old painted map.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "1.14",
+   "title": "Two conches",
+   "subject": "Two large white conch shells held up high against the evening sky above a chariot drawn by white horses, sound rings spreading out from the conches like ripples.",
+   "framing": "low angle",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "1.21",
+   "title": "Between two armies",
+   "subject": "A single chariot with a peacock-feather flag standing alone in the empty middle of a vast plain, far rows of spears on the left and on the right, seen from far away.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "1.30",
+   "title": "The slipping bow",
+   "subject": "Close-up of a great wooden bow slipping from an open, trembling hand, the arrow falling loose, all against a blurred battlefield.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": true
+  },
+  {
+   "id": "1.47",
+   "title": "The bow laid down",
+   "subject": "An empty chariot seat with a bow and a quiver of arrows laid down on it, a small figure seen from behind sitting slumped beside them.",
+   "framing": "still life",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "2.3",
+   "title": "Stand up",
+   "subject": "A lion rising from tall dry grass to its full height, mane catching the first light, mist lifting around it.",
+   "framing": "side view",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "2.7",
+   "title": "I am your student",
+   "subject": "Two seated silhouettes under a chariot canopy, seen from behind: one with head bowed and hands folded, the other sitting calm with a flute resting across the knees.",
+   "framing": "silhouette",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "2.11",
+   "title": "The wise do not grieve",
+   "subject": "A great banyan tree standing calm while a few dry leaves drift down past fresh green buds on the same branch.",
+   "framing": "wide",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "2.13",
+   "title": "Childhood, youth, old age",
+   "subject": "Three sets of footprints along a sandy riverbank path: small child's footprints, then a young adult's, then an old person's beside the marks of a walking stick, all leading toward the horizon.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": true
+  },
+  {
+   "id": "2.14",
+   "title": "Heat and cold come and go",
+   "subject": "A single stone in an open field split down the middle by weather: blazing summer sun on its left half, falling snow on its right half.",
+   "framing": "split",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "2.20",
+   "title": "Never born, never dies",
+   "subject": "A glowing unbroken circle of light floating above a field of grass where flowers bloom, wither and bloom again around it.",
+   "framing": "centred",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "2.22",
+   "title": "Old clothes, new clothes",
+   "subject": "An empty courtyard clothesline: on the left a faded, torn old cloth slipping off the line and falling, on the right a fresh saffron cloth hanging bright and whole.",
+   "framing": "still life",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "2.23",
+   "title": "Nothing can touch the soul",
+   "subject": "A small glowing sphere of light hovering at the centre, perfectly whole, while a sword, a flame, a splash of water and a gust of wind swirl in a ring around it.",
+   "framing": "centred",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "2.27",
+   "title": "Birth and death turn",
+   "subject": "The phases of the moon in an arc across the night sky, from thin new crescent to full moon and back again, above a quiet village.",
+   "framing": "wide",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "2.38",
+   "title": "Equal in gain and loss",
+   "subject": "An old brass balance scale hanging perfectly level, one pan holding a gold coin and the other a single dry leaf.",
+   "framing": "still life",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "2.40",
+   "title": "No effort is lost",
+   "subject": "A clay pot slowly filling from single drops of water falling from a leaf above, already half full.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "2.47",
+   "title": "Do the work, not for the fruit",
+   "subject": "A farmer seen from behind sowing seeds into dark ploughed earth at dawn, the empty fields stretching ahead.",
+   "framing": "wide",
+   "key": "terracotta",
+   "people": true
+  },
+  {
+   "id": "2.48",
+   "title": "Balance is yoga",
+   "subject": "A potter's hands centring a spinning lump of clay on a wheel, the clay perfectly steady at the centre.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": true
+  },
+  {
+   "id": "2.50",
+   "title": "Skill in action",
+   "subject": "A wooden hand loom with a half-woven cloth showing a perfect even pattern, the shuttle mid-pass.",
+   "framing": "still life",
+   "key": "saffron",
+   "people": true
+  },
+  {
+   "id": "2.56",
+   "title": "Steady mind",
+   "subject": "A tall rock peak standing above a sea of storm clouds and lightning, its top in calm clear sky.",
+   "framing": "wide",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "2.58",
+   "title": "The tortoise",
+   "subject": "A closed tortoise shell resting on a flat river stone, as still as the stone itself: a smooth high dome with a hexagon pattern, its lower rim pressed flat against the stone all the way round, the front opening only a thin dark shadowed slit. Calm water and reeds behind.",
+   "framing": "side view",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "2.62",
+   "title": "From wanting to anger",
+   "subject": "A tiny spark on dry grass growing step by step into a line of bigger and bigger flames across a field.",
+   "framing": "side view",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "2.67",
+   "title": "Boat blown off course",
+   "subject": "A small boat with a torn sail tossed sideways by strong wind on choppy water, the shore lamp left far behind.",
+   "framing": "wide",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "2.69",
+   "title": "Awake in the night",
+   "subject": "A sleeping village under a starry night, every window dark except one small window with a steady lamp glowing.",
+   "framing": "wide",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "2.70",
+   "title": "The full ocean",
+   "subject": "Many rivers flowing down from the hills into a vast calm ocean, whose surface stays smooth and level.",
+   "framing": "top-down",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "3.5",
+   "title": "Nothing stays still",
+   "subject": "A wooden water wheel turning in a stream, water pouring from its buckets, a few birds flying past.",
+   "framing": "side view",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "3.8",
+   "title": "Doing is better",
+   "subject": "A pair of bullocks pulling a wooden plough through a field, a ploughman seen from behind, a straight fresh furrow behind them.",
+   "framing": "wide",
+   "key": "terracotta",
+   "people": true
+  },
+  {
+   "id": "3.14",
+   "title": "The cycle of rain",
+   "subject": "A circle made of rain clouds, falling rain, green rice fields and a small fire offering with rising smoke that forms the clouds again.",
+   "framing": "circle",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "3.19",
+   "title": "Work without clinging",
+   "subject": "A ferryman seen from behind poling a small boat across a wide river, the far bank in soft light.",
+   "framing": "wide",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "3.21",
+   "title": "Others follow",
+   "subject": "A mother duck swimming ahead on a pond with a neat line of ducklings following exactly in her ripples.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "3.35",
+   "title": "Your own dharma",
+   "subject": "A fish swimming in a clear pond below and a bird flying in open sky above, each at home in its own place.",
+   "framing": "split",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "3.37",
+   "title": "Desire and anger",
+   "subject": "A thorny vine growing into the shape of a flame, wrapping around a small tree.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "3.38",
+   "title": "Smoke and dust",
+   "subject": "A hand-held round mirror covered with a layer of dust beside a fire half hidden by thick grey smoke.",
+   "framing": "still life",
+   "key": "cream",
+   "people": true
+  },
+  {
+   "id": "3.42",
+   "title": "Higher and higher",
+   "subject": "A stone stairway of four wide steps rising toward a soft bright light at the top, each step lighter than the one below.",
+   "framing": "low angle",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "4.7",
+   "title": "Whenever dharma fades",
+   "subject": "A dark land under a heavy sky where a single peacock feather of light appears like a dawn on the horizon.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "4.8",
+   "title": "Protector in every age",
+   "subject": "A young sapling sheltered under a large round shield of soft light while thorny brambles stay outside it.",
+   "framing": "centred",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "4.11",
+   "title": "Every path leads home",
+   "subject": "Many winding paths from all sides of a valley climbing up one mountain to a single lit hilltop temple.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "4.18",
+   "title": "Action in stillness",
+   "subject": "A spinning wooden top so fast it looks perfectly still, its shadow sharp on a smooth floor.",
+   "framing": "close-up",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "4.24",
+   "title": "All is the offering",
+   "subject": "A long wooden ladle pouring a thin golden stream of ghee into a square fire altar.",
+   "framing": "close-up",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "4.34",
+   "title": "Learn from a teacher",
+   "subject": "Under a huge banyan tree, a small student seen from behind sits before a seated teacher, both small silhouettes, in dappled light.",
+   "framing": "silhouette",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "4.37",
+   "title": "Fire of wisdom",
+   "subject": "A pile of logs burning down into a neat mound of pale ash with bright embers.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "4.38",
+   "title": "Nothing purifies like wisdom",
+   "subject": "A clear spring bubbling up between rocks into a pool so transparent every pebble shows.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "4.42",
+   "title": "Sword of wisdom",
+   "subject": "A shining sword of light cutting through a tangled knot of dark ropes, the cut ends falling away.",
+   "framing": "close-up",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "5.10",
+   "title": "The lotus leaf",
+   "subject": "A broad lotus leaf on a pond with round drops of water beading up and rolling off it like pearls, one pink lotus bud beside it.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "5.18",
+   "title": "Seeing all as equal",
+   "subject": "A row of silhouettes standing side by side on a riverbank at the same height: a cow, an elephant, a dog and two people, all lit by the same sun.",
+   "framing": "silhouette",
+   "key": "saffron",
+   "people": true
+  },
+  {
+   "id": "5.22",
+   "title": "Pleasures begin and end",
+   "subject": "A large soap bubble shimmering in the air, with a second one bursting into tiny droplets beside it.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "5.29",
+   "title": "Friend of all beings",
+   "subject": "Two open hands held out with birds, a squirrel and a butterfly resting calmly on them.",
+   "framing": "close-up",
+   "key": "cream",
+   "people": true
+  },
+  {
+   "id": "6.5",
+   "title": "Lift yourself",
+   "subject": "A climber seen from behind pulling up on a rope over a rocky ledge toward a bright plateau.",
+   "framing": "low angle",
+   "key": "terracotta",
+   "people": true
+  },
+  {
+   "id": "6.6",
+   "title": "Your own friend",
+   "subject": "A lone walker on a long road at sunset with their long shadow walking beside them like a companion.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": true
+  },
+  {
+   "id": "6.11",
+   "title": "A steady seat",
+   "subject": "A simple low meditation seat in a forest clearing: a mat of kusha grass with a folded deer-coloured cloth on top, on clean swept ground.",
+   "framing": "still life",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "6.17",
+   "title": "Balance in all things",
+   "subject": "A simple brass plate with a modest meal of rice, a small bowl of lentils and fruit, beside a folded sleeping mat and an oil lamp.",
+   "framing": "still life",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "6.19",
+   "title": "Lamp without wind",
+   "subject": "A single small clay oil lamp with a tall, perfectly still, upright flame on a stone ledge in an empty, quiet temple alcove at night, a thin line of smoke rising straight up.",
+   "framing": "close-up",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "6.26",
+   "title": "Bring the mind back",
+   "subject": "A herder seen from behind gently leading a runaway calf back along a path toward the herd.",
+   "framing": "wide",
+   "key": "cream",
+   "people": true
+  },
+  {
+   "id": "6.34",
+   "title": "Mind like the wind",
+   "subject": "Wind whipping through tall grass and bending a lone palm tree, leaves and petals flying in spirals.",
+   "framing": "wide",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "6.35",
+   "title": "Practice and letting go",
+   "subject": "A stone well whose stone rim has a deep groove worn by a rope over years, a rope and bucket hanging in it.",
+   "framing": "close-up",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "6.40",
+   "title": "No good work is lost",
+   "subject": "A traveller seen from behind on a forest path at night, a lantern hanging from a branch ahead lighting the way.",
+   "framing": "wide",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "7.4",
+   "title": "Eight elements",
+   "subject": "Eight nested rings like a mandala: earth, water, fire, air and space, then three faint glowing rings for mind, intellect and ego.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "7.7",
+   "title": "Pearls on a string",
+   "subject": "A long strand of pearls in a gentle curve, the shining thread visible through every pearl.",
+   "framing": "close-up",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "7.8",
+   "title": "Taste in water",
+   "subject": "Sun setting and moon rising at the same time over a still lake, a cupped hand lifting clear water.",
+   "framing": "wide",
+   "key": "aqua",
+   "people": true
+  },
+  {
+   "id": "7.14",
+   "title": "Hard to cross",
+   "subject": "A labyrinth of tall hedges in three colours, white, red and dark, with a single bright path through to the centre.",
+   "framing": "top-down",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "7.16",
+   "title": "Four kinds of seekers",
+   "subject": "Four different lamps in a row lit from one flame: a small clay lamp, a tall brass lamp, a hanging lantern and a torch.",
+   "framing": "still life",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "8.5",
+   "title": "Remember at the end",
+   "subject": "The last rim of the sun touching the horizon over the sea, one small sailboat heading straight toward it.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "8.7",
+   "title": "Remember me and fight",
+   "subject": "A hand gripping a bow by a chariot, a peacock feather tied to the bow's tip.",
+   "framing": "close-up",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "8.17",
+   "title": "A day of the Creator",
+   "subject": "A vast hourglass standing in space, its sand made of tiny stars and galaxies.",
+   "framing": "centred",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "8.24",
+   "title": "The path of light",
+   "subject": "The arc of the sun's path across a wide sky shown as a bright trail moving north over the mountains, a small fire burning below.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "9.6",
+   "title": "Wind within the sky",
+   "subject": "A huge open sky with a gentle wind drawn as soft swirling lines carrying clouds, birds and leaves, all held inside the round dome of the sky.",
+   "framing": "wide",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "9.26",
+   "title": "A leaf, a flower, a fruit",
+   "subject": "A single green leaf, a marigold flower, a mango and a small cup of water laid neatly on a banana leaf.",
+   "framing": "still life",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "9.27",
+   "title": "Whatever you do, offer it",
+   "subject": "Everyday tools laid in a neat circle and garlanded with marigolds: a plough blade, a writing reed, a broom, a cooking pot and a spindle.",
+   "framing": "top-down",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "9.29",
+   "title": "The same to everyone",
+   "subject": "Gentle rain falling evenly over a field with a tall tree, a small bush and a single flower, all getting the same rain.",
+   "framing": "wide",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "9.34",
+   "title": "Mind on me",
+   "subject": "A compass needle pointing steadily at one bright star in a dark sky.",
+   "framing": "close-up",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "10.8",
+   "title": "Source of all",
+   "subject": "One small spring high on a mountain giving rise to many streams spreading down into a green land.",
+   "framing": "top-down",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "10.11",
+   "title": "Lamp in the heart",
+   "subject": "A torch held up inside a dark cave, its warm light pushing the darkness back to the walls.",
+   "framing": "centred",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "10.20",
+   "title": "In the heart of all",
+   "subject": "A ring of many different animals and birds sitting in a circle around a single soft glow at the centre, all turned toward it.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "10.25",
+   "title": "The Himalayas",
+   "subject": "Majestic snow-covered Himalayan peaks at dawn, still and immovable above the clouds.",
+   "framing": "wide",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "10.41",
+   "title": "A spark of glory",
+   "subject": "A single spark rising from a small fire and becoming a sky full of stars.",
+   "framing": "low angle",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "11.8",
+   "title": "Divine sight",
+   "subject": "A great round opening in heavy clouds revealing a sky full of stars and galaxies, a tiny chariot on the ground below.",
+   "framing": "low angle",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "11.12",
+   "title": "A thousand suns",
+   "subject": "A sky completely filled with countless suns rising at once, over a tiny chariot on a plain.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "11.29",
+   "title": "Moths into the flame",
+   "subject": "Moths flying fast into the bright flame of a large torch at night.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "11.32",
+   "title": "I am Time",
+   "subject": "A huge swirling whirlpool of dry leaves and dust sweeping across a dark plain, drawing everything in.",
+   "framing": "wide",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "11.33",
+   "title": "Only an instrument",
+   "subject": "A bamboo flute held up in the wind, sound drawn as gentle lines flowing from its holes, a peacock feather tied to it.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "12.8",
+   "title": "Rest your mind in me",
+   "subject": "An arrow resting exactly at the centre of a round target of woven straw.",
+   "framing": "close-up",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "12.13",
+   "title": "Friendly to all",
+   "subject": "A big shade tree spreading its branches over a resting traveller and a woodcutter with an axe alike, both small figures seen from far.",
+   "framing": "wide",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "12.15",
+   "title": "Not upset, not upsetting",
+   "subject": "A heron standing perfectly still in a shallow pond, the ripples around its legs fading before they reach the shore.",
+   "framing": "side view",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "13.2",
+   "title": "The field and its knower",
+   "subject": "A patchwork of green and gold farm fields seen from high above, with one tiny watcher standing on a hill at the edge.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "13.16",
+   "title": "One moon, many pots",
+   "subject": "A row of seven round clay pots filled to the brim with still water, seen from slightly above, a small bright reflection of the full moon floating in the water of every pot, the full moon high in the night sky above.",
+   "framing": "wide",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "13.32",
+   "title": "Space is never stained",
+   "subject": "Smoke and dust drifting through a perfectly clear blue sky, the sky itself untouched and clean.",
+   "framing": "wide",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "13.33",
+   "title": "One sun lights all",
+   "subject": "A single sun shining over a village of many little houses, its light entering every window at once.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "14.5",
+   "title": "Three qualities",
+   "subject": "Three ropes, one white, one red and one black, braided together and tied around a small bird's leg as it tries to fly.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "14.24",
+   "title": "Mud, stone and gold",
+   "subject": "A lump of mud, a river stone and a bar of gold placed side by side on a plain cloth, treated exactly alike.",
+   "framing": "still life",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "15.1",
+   "title": "The upside-down tree",
+   "subject": "A great fig tree upside down, its roots spreading in the sky above and its branches and leaves hanging down toward the earth.",
+   "framing": "centred",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "15.3",
+   "title": "The axe of letting go",
+   "subject": "A shining axe resting against the thick tangled roots of an old tree.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "15.7",
+   "title": "A part of me",
+   "subject": "A single drop of water lifted from the ocean, held on a fingertip, reflecting the whole sea.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": true
+  },
+  {
+   "id": "15.8",
+   "title": "Wind carries the scent",
+   "subject": "A breeze carrying the scent of jasmine flowers, drawn as soft swirling trails with petals, across a moonlit garden.",
+   "framing": "wide",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "16.1",
+   "title": "Fearless and pure",
+   "subject": "A deer drinking calmly from a clear pond of white lotuses at dawn.",
+   "framing": "side view",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "16.21",
+   "title": "Three gates",
+   "subject": "Three dark stone gateways standing in a row on a barren slope, smoke at their feet, and a clear path turning away from them.",
+   "framing": "wide",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "16.24",
+   "title": "Let scripture guide",
+   "subject": "An open palm-leaf manuscript lying on a stand, with a path drawn on it leading toward distant hills.",
+   "framing": "still life",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "17.3",
+   "title": "As your faith, so you are",
+   "subject": "Clear water being poured into three vessels of different shapes, taking the shape of each.",
+   "framing": "still life",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "17.8",
+   "title": "Good food",
+   "subject": "A simple meal on a banana leaf: rice, fresh vegetables, fruit, a small bowl of milk, steam rising softly.",
+   "framing": "top-down",
+   "key": "cream",
+   "people": false
+  },
+  {
+   "id": "17.15",
+   "title": "Kind and true words",
+   "subject": "A small temple bell swaying gently with soft sound rings spreading, a songbird perched beside it.",
+   "framing": "close-up",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "17.20",
+   "title": "A gift given rightly",
+   "subject": "A hand offering a bowl of water to a tired traveller at a roadside at midday, both seen from the side as simple silhouettes.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": true
+  },
+  {
+   "id": "18.37",
+   "title": "Bitter first, sweet later",
+   "subject": "A branch of bitter green neem leaves on the left turning into a honeycomb dripping honey on the right.",
+   "framing": "split",
+   "key": "saffron",
+   "people": false
+  },
+  {
+   "id": "18.38",
+   "title": "Sweet first, bitter later",
+   "subject": "A ripe sweet fruit hanging on a fishing hook from a line, seen in close-up.",
+   "framing": "close-up",
+   "key": "terracotta",
+   "people": false
+  },
+  {
+   "id": "18.61",
+   "title": "Riding the wheel",
+   "subject": "A great wooden wheel turning slowly with many tiny figures riding along its rim, a soft light at its hub.",
+   "framing": "centred",
+   "key": "teal",
+   "people": true
+  },
+  {
+   "id": "18.63",
+   "title": "Think, then choose",
+   "subject": "A crossroads in open country with three paths, a lone figure seen from behind standing at the centre, considering.",
+   "framing": "wide",
+   "key": "cream",
+   "people": true
+  },
+  {
+   "id": "18.65",
+   "title": "Dear to me",
+   "subject": "A single peacock feather resting on a folded saffron cloth beside a small offering of tulsi leaves.",
+   "framing": "still life",
+   "key": "teal",
+   "people": false
+  },
+  {
+   "id": "18.66",
+   "title": "Take shelter",
+   "subject": "A small bird sheltering under the wide wing of a large bird during rain.",
+   "framing": "close-up",
+   "key": "aqua",
+   "people": false
+  },
+  {
+   "id": "18.73",
+   "title": "Doubt is gone",
+   "subject": "A figure seen from behind standing tall on a chariot, raising a bow again as morning mist clears and the sun rises.",
+   "framing": "silhouette",
+   "key": "saffron",
+   "people": true
+  },
+  {
+   "id": "18.78",
+   "title": "Where Krishna and Arjuna are",
+   "subject": "A chariot drawn by four white horses, its flag with a peacock feather flying, rolling toward a great rising sun.",
+   "framing": "wide",
+   "key": "saffron",
+   "people": false
+  }
+ ]
+}

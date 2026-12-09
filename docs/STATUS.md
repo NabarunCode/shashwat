@@ -49,6 +49,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Picture cards (D26, PR #18): muted halftone style, 2:1 picture slots in
+  the app, Qwen-Image (fast mode) on Hugging Face. The 108 launch cards are
+  rendering (4 tries each, 9 Dec) for the hand check; chapter murals with
+  speaker symbols (ornate flute + feather for Krishna) come next.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
@@ -58,8 +62,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   so it needs uploading by hand.
 
 ## Open items (not started)
-- Real picture cards (FLUX.1 [schnell], checked by hand) to replace the
-  placeholder pictures.
+- None beyond the Next list.
 
 ## Next
 - After 14 days with 12+ testers: apply for production access.

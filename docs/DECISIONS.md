@@ -307,6 +307,45 @@ your panel", 8 Dec) and the recommended answer to each open call.
   buttons move at once.
 - Each new verse opens at its top.
 
+### D26. Picture-card style and prompt pack (9 Dec 2026)
+- Nabarun found the placeholder pictures vague and repetitive (the same sun
+  and birds every few cards). Real cards will replace them, made in the home
+  lab with ComfyUI and FLUX.1 [schnell] only, and checked by hand.
+- One locked style for every card: muted risograph / halftone print, three
+  faded inks (dusty teal, muted saffron, soft ochre) on warm off-white paper,
+  hazy and quiet, one clear subject. Chosen by Nabarun on 9 Dec 2026 over a
+  brighter gouache style after seeing both inside the real app screens. Only
+  the subject, framing and lead ink change per card.
+- People appear only as silhouettes or from behind, no faces; Krishna only as
+  flute, peacock feather, chariot, conch or silhouette.
+- Settings fixed: 1408 x 704, 4 steps, CFG 1, euler / simple, seed from the
+  verse number, no negative prompt (schnell ignores it at CFG 1). WebP about
+  150 KB.
+- Style LoRA trained by us on our own schnell pilot images (ostris
+  ai-toolkit + schnell training adapter), never a downloaded LoRA trained on
+  FLUX.1 [dev].
+- The 108 launch verses, their subjects and the hand-check list live in
+  `design/picture-cards/`. No running cost: generation is on the home GPU.
+- Picture slots in the app keep the pictures' 2:1 shape everywhere (Simple,
+  Full Today card, verse screen) instead of thin fixed-height strips, which
+  cut the subject. Height stops at 280 px on tablets and at a fifth of the
+  screen height on short phones. Approved by Nabarun from before/after
+  screens on 9 Dec 2026.
+- Model: Qwen-Image (Apache 2.0), rendered on Hugging Face GPUs (his
+  home RTX 4070 has 12 GB, too small for it). Small paid runs; the cost of
+  each batch is reported before it starts.
+- Verses outside the 108 (9 Dec 2026, "perfecto"): one halftone mural per
+  chapter with about 5 variations, built from the chapter's own scenes and
+  symbols, plus speaker symbols so the card shows who speaks: Krishna as
+  flute, peacock feather or Krishna blue; Arjuna as the Gandiva bow or
+  Devadatta conch; Sanjaya as the chariot or a lamp; Dhritarashtra as the
+  palace. Variations rotate so neighbouring verses never share a picture.
+- Speaker symbols tested on chapter 2 (9 Dec 2026, Nabarun chose A): Krishna's
+  verses use the bamboo flute with a peacock feather in the foreground. Krishna
+  blue is only a faded teal-blue tint, never a bright blue sky (it broke the
+  muted three-ink look). Mural prompts push the halftone grain harder so the
+  murals match the cards.
+
 ### D27. UI guard: approved design can't change by accident (9 Dec 2026)
 In PR 17, making the header buttons round also shrank Simple view's buttons
 from 56 px to 48 px, and Nabarun had to catch it. He asked (9 Dec) for such

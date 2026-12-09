@@ -62,13 +62,13 @@ const lightMuted = Color(0xFF4A6564);
 /// D23: body text contrast at least 4.5:1 (WCAG AA).
 const minContrast = 4.5;
 
-/// D18, D21, D23: picture heights. Simple banner 110 px (72 px on short
-/// phones), Full Today card 90 px (D23 made it shorter than D18's 118 px),
-/// verse screen 150 px.
-const simplePicturePx = 110.0;
-const simplePictureShortPx = 72.0;
-const fullPicturePx = 90.0;
-const versePicturePx = 150.0;
+/// D26 (9 Dec 2026): pictures are always 2:1 (width twice the height), at
+/// most 280 px high (tablets) and at most 20% of the screen height (short
+/// phones), in Simple, Full and the verse screen. This replaced the fixed
+/// heights of D18, D21 and D23 (110, 72, 90 and 150 px).
+const pictureAspect = 2.0;
+const pictureMaxPx = 280.0;
+const pictureMaxScreenFraction = 0.2;
 
 /// D27: on tablets and sideways phones the app is at most 600 dp wide,
 /// centred, so lines stay readable. No phone is that wide.
@@ -91,7 +91,6 @@ const knownBreaks = <String>{
   'full: target 101x40 "Faithful"',
   'full: target 101x40 "Sanskrit"',
   'full: target 129x40 "Show full verse"',
-  'full: target 232x19 "Read the full passage: 2"',
   'full: target 64x40 "1922"',
   'full: target 73x40 "Plain"',
   'full: text 12 px "1922"',
@@ -408,25 +407,50 @@ void main() {
           greaterThanOrEqualTo(simpleMainButtonPx),
         );
 
-        // Picture banner and Sanskrit (never hidden).
-        expect(
-          t.getSize(find.byType(PictureCard).first).height,
-          greaterThanOrEqualTo(simplePicturePx),
-        );
+        // Sanskrit is never hidden (pictures: see the D26 group below).
         expect(find.byType(SanskritBlock), findsWidgets);
       });
     }
-    testWidgets('short phone picture', (t) async {
-      await startApp(
-        t,
-        Phone.small,
-        readerPrefs(mode: 'simple', lang: 'en', dark: true),
+  });
+
+  group('Pictures 2:1 on every screen size (D26)', () {
+    void checkPicture(WidgetTester t, String where) {
+      final screenH = (t.view.physicalSize / t.view.devicePixelRatio).height;
+      final size = t.getSize(find.byType(PictureCard).first);
+      final want = math.min(
+        size.width / pictureAspect,
+        math.min(pictureMaxPx, screenH * pictureMaxScreenFraction),
       );
       expect(
-        t.getSize(find.byType(PictureCard).first).height,
-        greaterThanOrEqualTo(simplePictureShortPx),
+        size.height,
+        closeTo(want, 1),
+        reason:
+            '$where: picture ${size.width}x${size.height}, want 2:1 '
+            'capped at $pictureMaxPx px and 20% of $screenH px',
       );
-    });
+    }
+
+    for (final phone in [Phone.small, Phone.normal, ...Phone.others]) {
+      testWidgets('Simple ${phone.name}', (t) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'simple', lang: 'en', dark: true),
+        );
+        checkPicture(t, 'simple ${phone.name}');
+      });
+      testWidgets('Full and verse ${phone.name}', (t) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'full', lang: 'en', dark: false),
+        );
+        checkPicture(t, 'full ${phone.name}');
+        await t.tap(find.byType(FilledButton).first);
+        await t.pumpAndSettle();
+        checkPicture(t, 'verse ${phone.name}');
+      });
+    }
   });
 
   group('Full view (D18, D23)', () {
@@ -445,18 +469,10 @@ void main() {
         expect(t.getSize(read).height, greaterThanOrEqualTo(fullMainButtonPx));
         final scheme = Theme.of(t.element(read)).colorScheme;
         expect(scheme.primary, Palette.saffron, reason: 'filled = saffron');
-        expect(
-          t.getSize(find.byType(PictureCard).first).height,
-          greaterThanOrEqualTo(fullPicturePx),
-        );
         expect(find.byType(SanskritBlock), findsWidgets);
 
         await t.tap(read);
         await t.pumpAndSettle();
-        expect(
-          t.getSize(find.byType(PictureCard).first).height,
-          greaterThanOrEqualTo(versePicturePx),
-        );
         expect(find.byType(SanskritBlock), findsWidgets);
       });
     }
