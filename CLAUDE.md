@@ -62,6 +62,11 @@ bar Today/Read/Feelings; Feelings list + Tele-MANAS; read after 8 s or Next;
 Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
 Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
+UI guard (D27): design lock test + 83 golden screenshots on every PR, with
+before/after pictures; changed pictures need the `ui-approved` label.
+Versions (D28): every Play build gets a new version name automatically
+(MAJOR.MINOR in pubspec, patch from tags); PR titles become "What's new",
+so write them in plain words.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).
@@ -72,6 +77,21 @@ Later (D19 to D24): update banner; auto upload to the closed test; second
 phone-test fixes; Hindi and Bengali drafts; UX panel changes; Play
 Integrity left off.
 Pending: on-device build route.
+
+## UI changes (D27, never skip)
+- Before any UI change, read the decisions it touches in docs/DECISIONS.md
+  and the approved sizes in `test/design_lock_test.dart`. Never shrink, move,
+  recolour or remove an approved element as a side effect of another change.
+- Run `flutter test test/design_lock_test.dart` and
+  `flutter test --tags golden` before pushing. If a golden changes, look at
+  every changed picture yourself first; only intended changes may be
+  approved with `--update-goldens`, and the PR must say which screens
+  changed and why.
+- A locked value changes only with Nabarun's OK: add a DECISIONS.md entry
+  and change the number in the design lock test in the same PR.
+- Never merge a PR with the UI guard red or "UI approval" still pending,
+  and never add `ui-approved` yourself: that label is Nabarun's look at
+  the before/after pictures.
 
 ## How to work with Nabarun
 - Verify facts (Play policy, prices, licences, dates) with a web search before

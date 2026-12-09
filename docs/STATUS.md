@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D24) on main.
+- Planning docs, design mockups and the decisions log (D1 to D27) on main.
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
   and IAST; our own Faithful and Plain English; Besant 1922 as the credited
   classic; Wisdom path tags; reading groups.
@@ -40,19 +40,22 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - UX review panel changes (PR #16, D23): "Read the verse" as the main
   button, bottom bar Today / Read / Feelings, Feelings list with the
   Tele-MANAS helpline, reading counts after 8 seconds, AA colour contrast.
+- Round 56 px header buttons in both views, no captions, and a page-like
+  swipe that follows the finger (PR #17, D25, merged 9 Dec).
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- Round header buttons in Simple view and a fluid, page-like swipe (D25),
-  branch claude/project-thread-n1bbx9. Before and after screens:
-  header-swipe-2026-12 in the project files.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
+- Version names (D28): next Play build is 1.1.0, then 1.1.1 and so on,
+  each with "What's new" notes. In PR 19.
+- UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
+  of the approved sizes and colours, 83 golden screenshots, and a CI job
+  that posts before/after pictures on every PR. Found 40 older breaks of
+  the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
 
 ## Open items (not started)
-- Round header icons with no text labels, in both Simple and Full view.
-- Smoother swipe animation between verses.
 - Real picture cards (FLUX.1 [schnell], checked by hand) to replace the
   placeholder pictures.
 

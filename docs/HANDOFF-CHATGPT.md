@@ -186,3 +186,15 @@ See `docs/STATUS.md` for the current picture.
    before stating them, and say what could not be verified.
 7. Never commit secrets: keystores, `.env`, API keys, signing configs.
 8. Ask the owner before any large code generation or build.
+9. UI guard (D27): every UI change is checked against `docs/DECISIONS.md`
+   and the approved sizes in `test/design_lock_test.dart`. Never shrink or
+   change an approved element as a side effect. Run
+   `flutter test test/design_lock_test.dart` and `flutter test --tags golden`
+   before pushing. Update goldens (`--update-goldens`) only for intended
+   changes, list the changed screens in the PR, and never add the
+   `ui-approved` label yourself: the owner adds it after looking at the
+   before/after pictures the CI posts.
+10. Versions (D28): never reuse a version name. The Play build picks the
+   patch number itself; raise MINOR in `pubspec.yaml` only for a feature
+   release. PR titles become the testers' "What's new", so write them in
+   plain words.

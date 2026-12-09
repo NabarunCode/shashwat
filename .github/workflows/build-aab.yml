@@ -21,8 +21,17 @@
 # default the store password). The key is never in the repo.
 # Google re-signs the app with the app signing key it holds (Play App Signing).
 #
-# Version: the name comes from pubspec.yaml; the version code is this
-# workflow's run number, so every run is higher than the last, as Play needs.
+# Version (D28): every build gets a new version name by itself, so Play
+# Console and testers always see that something changed.
+# - pubspec.yaml holds MAJOR.MINOR (e.g. 1.1.0). Raise MINOR by hand for a
+#   release with new features; set the patch there to 0.
+# - The patch counts up automatically: one more than the highest tag
+#   vMAJOR.MINOR.* (so 1.1.0, 1.1.1, 1.1.2 ...). After a successful upload
+#   from main the build is tagged vX.Y.Z and a GitHub release lists what
+#   changed (the merged PR titles since the last version).
+# - The same list goes to Play as "What's new" for testers.
+# - The version code is this workflow's run number, always higher than the
+#   last, as Play needs.
 name: Build Play bundle
 
 on:
@@ -36,11 +45,13 @@ on:
       - 'data/gita.json'
       - 'pubspec.yaml'
       - 'pubspec.lock'
-    tags: ['v*']
 
 concurrency:
   group: aab
   cancel-in-progress: false
+
+permissions:
+  contents: write   # tag each uploaded version and create its release (D28)
 
 jobs:
   build:
@@ -48,6 +59,31 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # tags and history, for the version name (D28)
+
+      - name: Version name and what's new (D28)
+        id: ver
+        run: |
+          BASE=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          MM=${BASE%.*}
+          LAST=$(git tag -l "v$MM.*" | sed "s/^v$MM\.//" | grep -E '^[0-9]+$' | sort -n | tail -1)
+          if [ -z "$LAST" ]; then PATCH=${BASE##*.}; else PATCH=$((LAST + 1)); fi
+          NAME="$MM.$PATCH"
+          PREV=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          # Before the first tag: the last 1.0.1 build (code 12, PR 17).
+          PREV=${PREV:-f7dc72f7b15160828d32dde0ab1904eebf482f65}
+          RANGE=${PREV:+$PREV..HEAD}
+          # Merged PR titles since the last version, without PR numbers.
+          git log --no-merges --format='%s' ${RANGE:--15} \
+            | sed -E 's/ \(#[0-9]+\)$//; s/ \(D[0-9]+\)//g' | grep -viE '^(merge|status|docs?:)' \
+            | sed 's/^/- /' > notes.md || true
+          [ -s notes.md ] || echo "- Small fixes" > notes.md
+          mkdir -p whatsnew
+          head -c 490 notes.md > whatsnew/whatsnew-en-GB
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "Version $NAME (code ${{ github.run_number }}). What's new:" >> "$GITHUB_STEP_SUMMARY"
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-java@v5
         with:
@@ -86,7 +122,7 @@ jobs:
       - run: flutter test
 
       - name: Build the app bundle
-        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+        run: flutter build appbundle --release --build-name=${{ steps.ver.outputs.name }} --build-number=${{ github.run_number }}
 
       - name: Check it is signed with the upload key, not the debug key
         id: bundle
@@ -97,7 +133,7 @@ jobs:
             echo "::error::The bundle is not signed with the Shashwat upload key."
             exit 1
           fi
-          NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          NAME=${{ steps.ver.outputs.name }}
           mkdir -p out
           cp "$AAB" "out/shashwat-${NAME}-code${{ github.run_number }}.aab"
           echo "Version name $NAME, version code ${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
@@ -138,6 +174,19 @@ jobs:
           releaseName: ${{ steps.bundle.outputs.name }} (code ${{ github.run_number }})
           # Testers see "A new version is ready" (D19); 2 of 5 = gentle.
           inAppUpdatePriority: 2
+          whatsNewDirectory: whatsnew
+
+      - name: Tag the version and list what changed (D28)
+        if: steps.play.outputs.upload == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          git tag "v$NAME" "$GITHUB_SHA"
+          git push origin "v$NAME"
+          gh api "repos/${{ github.repository }}/releases" -f tag_name="v$NAME" \
+            -f name="$NAME (code ${{ github.run_number }})" -F prerelease=true \
+            -F body=@notes.md > /dev/null
 
       - name: Say where it went
         if: steps.play.outputs.upload == 'true'

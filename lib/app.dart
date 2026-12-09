@@ -10,6 +10,7 @@ import 'state/app_state.dart';
 import 'state/scope.dart';
 import 'theme.dart';
 import 'update/update_banner.dart';
+import 'widgets/readable_width.dart';
 
 class ShashwatApp extends StatelessWidget {
   const ShashwatApp({
@@ -58,7 +59,9 @@ class ShashwatApp extends StatelessWidget {
                 data: buildTheme(lang, dark: dark),
                 child: KeyedSubtree(
                   key: ValueKey(dark),
-                  child: UpdateBanner(service: updates, child: child!),
+                  child: ReadableWidth(
+                    child: UpdateBanner(service: updates, child: child!),
+                  ),
                 ),
               );
             },
