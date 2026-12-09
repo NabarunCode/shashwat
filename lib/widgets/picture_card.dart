@@ -2,12 +2,13 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/card_images.dart';
 import '../theme.dart';
 
-/// Placeholder picture card. The real cards will be hand-checked images made
-/// with FLUX.1 [schnell] and downloaded per chapter; until then each verse
-/// gets a simple drawn scene from its "picture.motif", so cards still look
-/// different from one another.
+/// Picture card. The 108 best-known verses show their hand-checked halftone
+/// picture (D26, bundled in assets/cards). Other verses get a simple drawn
+/// scene from their "picture.motif" until the chapter murals arrive, so
+/// cards still look different from one another.
 class PictureCard extends StatelessWidget {
   const PictureCard({
     super.key,
@@ -56,7 +57,16 @@ class PictureCard extends StatelessWidget {
               ),
             ),
             width: double.infinity,
-            child: chapter == null
+            child: cardImageAsset(seed) != null
+                ? Image.asset(
+                    cardImageAsset(seed)!,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, _, _) =>
+                        CustomPaint(painter: _ScenePainter(motif, seed)),
+                  )
+                : chapter == null
                 ? CustomPaint(painter: _ScenePainter(motif, seed))
                 : Stack(
                     fit: StackFit.expand,
