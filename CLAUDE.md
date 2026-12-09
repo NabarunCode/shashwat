@@ -67,6 +67,10 @@ before/after pictures; Nabarun approves visual changes in chat, no label.
 Versions (D28): every Play build gets a new version name automatically
 (MAJOR.MINOR in pubspec, patch from tags); PR titles become "What's new",
 so write them in plain words.
+ChatGPT review fixes (D29): reading groups are one page in Full view too,
+"Read the full passage" shows every verse on the Wisdom path, smaller
+picture at big text on short screens, dimmer picture in dark mode, 18.66
+and 16.5 "do not grieve" in Hindi and Bengali.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).

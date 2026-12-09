@@ -196,6 +196,11 @@
   "switchToSimple": "Simple view",
   "switchToFull": "Full view",
   "verseRange": "{start} to {end}",
+  "verseRangeEnd": "to {end}",
+  "@verseRangeEnd": {
+    "description": "Second line of a linked group's number in verse lists, under the first verse, e.g. \"to 1.30\".",
+    "placeholders": {"end": {"type": "String"}}
+  },
   "groupNote": "Read together: {range}",
   "@verseRange": {
     "placeholders": {

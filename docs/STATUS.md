@@ -55,6 +55,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   speaker symbols (ornate flute + feather for Krishna) come next.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
+- ChatGPT review fixes (D29, PR on top of #18): reading groups as one page
+  in Full view, full passage on the Wisdom path, smaller picture at big text
+  on short screens, dimmer picture in dark mode, 18.66 and 16.5 "do not
+  grieve" in Hindi and Bengali. Waiting for Nabarun's `ui-approved`.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
 - Version 1.1.0 (code 13, PRs 17 and 19) is built: the bundle is in the
   "Build Play bundle" run 13 artifacts. Automatic upload (D20) is not set

@@ -125,6 +125,8 @@ class ChapterScreen extends StatelessWidget {
       chapter.number,
       wisdomOnly: AppScope.state(context).wisdomOnly,
     );
+    // One row per linked group (D10, D29).
+    final rows = groupPages(library, verses).map((g) => g.first).toList();
     final read = AppScope.state(context).readVerses;
     return Scaffold(
       appBar: AppBar(title: Text(chapter.displayName(lang))),
@@ -140,14 +142,14 @@ class ChapterScreen extends StatelessWidget {
               ),
             )
           : ListView.separated(
-              itemCount: verses.length,
+              itemCount: rows.length,
               separatorBuilder: (_, _) => const Divider(),
               itemBuilder: (context, i) => VerseListTile(
-                verse: verses[i],
-                read: read.contains(verses[i].id),
+                verse: rows[i],
+                read: read.contains(rows[i].id),
                 onTap: () => openVerse(
                   context,
-                  verses[i],
+                  rows[i],
                   within: verses,
                   title: chapter.displayName(lang),
                 ),
@@ -181,18 +183,38 @@ class VerseListTile extends StatelessWidget {
     final sanskrit = (verse.sanskritFor(lang) ?? verse.iast ?? '')
         .split('\n')
         .first;
-    final fav = AppScope.state(context).isFavourite(verse.id);
+    final fav = group.any((v) => AppScope.state(context).isFavourite(v.id));
     return ListTile(
       onTap: onTap,
       leading: SizedBox(
         width: 52,
-        child: Text(
-          context.digits(verse.id),
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 15,
-            color: read ? Palette.saffron : Palette.teal,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.digits(group.first.id),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+                color: read ? Palette.saffron : Palette.teal,
+              ),
+            ),
+            // A linked group shows its range: "1.26" over "to 1.30".
+            if (group.length > 1)
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  context.l10n.verseRangeEnd(context.digits(group.last.id)),
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: read ? Palette.saffron : Palette.teal,
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
       title: Text(
@@ -232,7 +254,11 @@ class FavouritesScreen extends StatelessWidget {
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final ids = state.favourites.toSet();
-    final verses = library.verses.where((v) => ids.contains(v.id)).toList();
+    // A starred verse inside a linked group shows as that group, once.
+    final verses = groupPages(
+      library,
+      library.verses.where((v) => ids.contains(v.id)).toList(),
+    ).map((g) => g.first).toList();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.favourites)),
       body: verses.isEmpty

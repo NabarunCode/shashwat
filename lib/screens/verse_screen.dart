@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../data/verse_library.dart';
 import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
@@ -15,7 +16,8 @@ import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_effect.dart';
 
 /// Opens the verse screen at [verse]. Swiping moves through [within] (a
-/// passage or chapter), or the whole library when it is null.
+/// passage or chapter), or the whole library when it is null. Linked verses
+/// (D10) are one page, with their own numbers inside the text (D29).
 void openVerse(
   BuildContext context,
   Verse verse, {
@@ -99,8 +101,22 @@ class VerseScreen extends StatefulWidget {
   State<VerseScreen> createState() => _VerseScreenState();
 }
 
+/// [list] as pages: a linked group (D10) is one page, every other verse its
+/// own page, in order.
+List<List<Verse>> groupPages(VerseLibrary library, List<Verse> list) {
+  final pages = <List<Verse>>[];
+  final seen = <String>{};
+  for (final v in list) {
+    if (seen.contains(v.id)) continue;
+    final g = library.groupOf(v);
+    seen.addAll(g.map((x) => x.id));
+    pages.add(g);
+  }
+  return pages;
+}
+
 class _VerseScreenState extends State<VerseScreen> {
-  late List<Verse> _verses;
+  late List<List<Verse>> _pages;
   late PageController _controller;
   late int _page;
   bool _ready = false;
@@ -109,13 +125,15 @@ class _VerseScreenState extends State<VerseScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_ready) return;
-    _verses =
-        widget.within ??
-        AppScope.library(context)
-            .pathVerses(wisdomOnly: AppScope.state(context).wisdomOnly);
-    _page = _verses.indexWhere((v) => v.id == widget.initial.id);
+    final library = AppScope.library(context);
+    _pages = groupPages(
+      library,
+      widget.within ??
+          library.pathVerses(wisdomOnly: AppScope.state(context).wisdomOnly),
+    );
+    _page = _pages.indexWhere((g) => g.any((v) => v.id == widget.initial.id));
     if (_page < 0) {
-      _verses = [widget.initial, ..._verses];
+      _pages = [library.groupOf(widget.initial), ..._pages];
       _page = 0;
     }
     _controller = PageController(initialPage: _page);
@@ -128,7 +146,8 @@ class _VerseScreenState extends State<VerseScreen> {
   /// Remembers the verse, so the app reopens here. It counts as read after
   /// 8 seconds on it, or when the reader moves on with Next (D23).
   void _markRead() {
-    final id = _verses[_page].id;
+    final group = _pages[_page];
+    final id = group.first.id;
     // After this frame, so marking progress never rebuilds during a build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -136,14 +155,21 @@ class _VerseScreenState extends State<VerseScreen> {
     });
     _readTimer?.cancel();
     _readTimer = Timer(const Duration(seconds: 8), () {
-      if (mounted) AppScope.state(context).markRead(id);
+      if (mounted) _markGroupRead(group);
     });
+  }
+
+  void _markGroupRead(List<Verse> group) {
+    final state = AppScope.state(context);
+    for (final v in group) {
+      state.markRead(v.id);
+    }
   }
 
   /// Opens this verse in Simple view (big text, Listen, Previous, Next).
   void _openSimple() {
     final state = AppScope.state(context);
-    state.lastVerseId = _verses[_page].id;
+    state.lastVerseId = _pages[_page].first.id;
     state.mode = AppMode.simple;
     Navigator.of(context).popUntil((r) => r.isFirst);
   }
@@ -166,7 +192,7 @@ class _VerseScreenState extends State<VerseScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final verse = _verses[_page];
+    final group = _pages[_page];
     return Scaffold(
       appBar: AppBar(
         // The verse number on top (it changes as you swipe), the chapter or
@@ -176,9 +202,7 @@ class _VerseScreenState extends State<VerseScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.verseTitle(
-                context.verseLabel(AppScope.library(context).groupOf(verse)),
-              ),
+              l10n.verseTitle(context.verseLabel(group)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -192,7 +216,8 @@ class _VerseScreenState extends State<VerseScreen> {
           ],
         ),
         actions: [
-          FavouriteButton(verseId: verse.id),
+          // A group is starred on its first verse, as in Simple view.
+          FavouriteButton(verseId: group.first.id),
           IconButton(
             tooltip: l10n.switchToSimple,
             onPressed: _openSimple,
@@ -207,17 +232,17 @@ class _VerseScreenState extends State<VerseScreen> {
       body: PageView.builder(
         controller: _controller,
         physics: const VersePagePhysics(),
-        itemCount: _verses.length,
+        itemCount: _pages.length,
         onPageChanged: (i) {
-          // Moving forward counts the verse just left as read.
-          if (i > _page) AppScope.state(context).markRead(_verses[_page].id);
+          // Moving forward counts the verses just left as read.
+          if (i > _page) _markGroupRead(_pages[_page]);
           setState(() => _page = i);
           _markRead();
         },
         itemBuilder: (context, i) => SwipePageEffect(
           controller: _controller,
           index: i,
-          child: _VersePage(verse: _verses[i]),
+          child: _VersePage(group: _pages[i]),
         ),
       ),
       bottomNavigationBar: SafeArea(
@@ -243,7 +268,7 @@ class _VerseScreenState extends State<VerseScreen> {
               const SizedBox(width: 10),
               IconButton.outlined(
                 tooltip: l10n.nextVerse,
-                onPressed: _page < _verses.length - 1 ? () => _go(1) : null,
+                onPressed: _page < _pages.length - 1 ? () => _go(1) : null,
                 icon: const Icon(Icons.chevron_right),
                 style: IconButton.styleFrom(
                   minimumSize: const Size(56, 48),
@@ -260,8 +285,8 @@ class _VerseScreenState extends State<VerseScreen> {
 }
 
 class _VersePage extends StatelessWidget {
-  const _VersePage({required this.verse});
-  final Verse verse;
+  const _VersePage({required this.group});
+  final List<Verse> group;
 
   @override
   Widget build(BuildContext context) {
@@ -269,9 +294,16 @@ class _VersePage extends StatelessWidget {
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
     final mode = state.translationMode;
-    final id = context.digits(verse.id);
+    final verse = group.first;
+    final id = context.verseLabel(group);
     final useBengali = lang == ContentLanguage.bn && verse.bengali != null;
-    final script = useBengali ? verse.bengali : verse.devanagari;
+    final scripts = group
+        .map((v) => useBengali ? v.bengali : v.devanagari)
+        .whereType<String>();
+    final script = scripts.isEmpty ? null : scripts.join('\n');
+    final romans = group.map((v) => v.iast).whereType<String>();
+    final roman = romans.isEmpty ? null : romans.join('\n');
+    final words = [for (final v in group) ...v.words];
     final speaker = speakerLabel(context, verse.speaker);
     final scale = state.textScale;
 
@@ -286,12 +318,12 @@ class _VersePage extends StatelessWidget {
           chapter: verse.chapter,
         ),
         const SizedBox(height: 14),
-        if (verse.isGrouped) ...[
+        if (group.length > 1) ...[
           Text(
             l10n.groupNote(
               l10n.verseRange(
-                context.digits(verse.groupStart!),
-                context.digits(verse.groupEnd!),
+                context.digits(group.first.id),
+                context.digits(group.last.id),
               ),
             ),
             style: TextStyle(fontSize: 13, color: Palette.teal),
@@ -314,10 +346,19 @@ class _VersePage extends StatelessWidget {
           onChanged: (m) => state.translationMode = m,
         ),
         const SizedBox(height: 12),
-        VerseTextView(
-          text: textFor(verse, mode, lang),
-          dropSpeaker: speaker != null && verse.speakerLine != null,
-        ),
+        if (group.length == 1)
+          VerseTextView(
+            text: textFor(verse, mode, lang),
+            dropSpeaker: speaker != null && verse.speakerLine != null,
+          )
+        else
+          GroupTextView(
+            parts: [
+              for (final v in group)
+                (label: context.digits(v.id), text: textFor(v, mode, lang)),
+            ],
+            dropSpeaker: speaker != null && verse.speakerLine != null,
+          ),
         if (script != null) ...[
           const SizedBox(height: 16),
           SanskritBlock(
@@ -333,10 +374,10 @@ class _VersePage extends StatelessWidget {
         ],
         if (state.showRoman &&
             mode != TranslationMode.sanskrit &&
-            verse.iast != null) ...[
+            roman != null) ...[
           const SizedBox(height: 8),
           SelectableText(
-            verse.iast!,
+            roman,
             key: const ValueKey('roman-line'),
             style: TextStyle(
               fontSize: 15,
@@ -346,7 +387,7 @@ class _VersePage extends StatelessWidget {
             ),
           ),
         ],
-        if (mode != TranslationMode.word && verse.words.isNotEmpty) ...[
+        if (mode != TranslationMode.word && words.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text(
             l10n.wordMeanings,
@@ -361,7 +402,7 @@ class _VersePage extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final w in verse.words)
+              for (final w in words)
                 _WordChip(
                   scale: scale,
                   sa: w.sa,
@@ -453,6 +494,80 @@ class VerseTextView extends StatelessWidget {
           Text(note, style: TextStyle(fontSize: 14, color: Palette.muted)),
         ],
         TranslationCredit(text: text),
+      ],
+    );
+  }
+}
+
+/// A linked group's text in one passage, each verse's own number small and
+/// teal before its words, so the verses read as one but can still be cited
+/// (D10, D29).
+class GroupTextView extends StatelessWidget {
+  const GroupTextView({
+    super.key,
+    required this.parts,
+    this.dropSpeaker = false,
+  });
+
+  final List<({String label, VerseText text})> parts;
+
+  /// Leave out "Arjuna said: " at the start when the label above shows it.
+  final bool dropSpeaker;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final size = 19.0 * AppScope.state(context).textScale;
+    final present = parts.where((p) => !p.text.isEmpty).toList();
+    if (present.isEmpty) return VerseTextView(text: parts.first.text);
+    final fallback = present
+        .map((p) => p.text.fallbackFrom)
+        .firstWhere((f) => f != null, orElse: () => null);
+    final note = switch (fallback) {
+      null => null,
+      'en' => l10n.fallbackEnglish,
+      _ => l10n.fallbackMode,
+    };
+    final numberStyle = TextStyle(
+      fontSize: size * 0.68,
+      fontWeight: FontWeight.w700,
+      fontStyle: FontStyle.normal,
+      color: Palette.teal,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text.rich(
+          key: const ValueKey('group-text'),
+          TextSpan(
+            style: TextStyle(
+              fontSize: size,
+              height: 1.45,
+              color: Palette.textBright,
+              fontStyle: present.first.text.isRoman
+                  ? FontStyle.italic
+                  : FontStyle.normal,
+            ),
+            children: [
+              for (final (i, p) in present.indexed) ...[
+                TextSpan(
+                  text: '${i == 0 ? '' : ' '}${p.label}\u00A0',
+                  style: numberStyle,
+                ),
+                TextSpan(
+                  text: i == 0 && dropSpeaker
+                      ? p.text.text!.replaceFirst(_speakerPrefix, '')
+                      : p.text.text!,
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (note != null) ...[
+          const SizedBox(height: 6),
+          Text(note, style: TextStyle(fontSize: 14, color: Palette.muted)),
+        ],
+        TranslationCredit(text: present.first.text),
       ],
     );
   }
