@@ -274,7 +274,6 @@ class _VersePage extends StatelessWidget {
           motif: verse.pictureMotif,
           seed: verse.id,
           semanticLabel: l10n.pictureLabel(id),
-          height: 150,
           borderRadius: BorderRadius.circular(18),
           chapter: verse.chapter,
         ),

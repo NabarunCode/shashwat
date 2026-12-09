@@ -419,7 +419,6 @@ class TodayVerseCard extends StatelessWidget {
                 motif: verse.pictureMotif,
                 seed: verse.id,
                 semanticLabel: l10n.pictureLabel(id),
-                height: 90,
                 chapter: verse.chapter,
               ),
               Positioned(

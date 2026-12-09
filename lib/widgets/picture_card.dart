@@ -14,7 +14,6 @@ class PictureCard extends StatelessWidget {
     required this.motif,
     this.seed,
     required this.semanticLabel,
-    this.height = 118,
     this.borderRadius = BorderRadius.zero,
     this.chapter,
   });
@@ -29,7 +28,14 @@ class PictureCard extends StatelessWidget {
   /// neighbouring cards look different.
   final String? seed;
   final String semanticLabel;
-  final double height;
+
+  /// Pictures are made at 2:1 (D26). The slot keeps that shape, so nothing
+  /// is cut off; on wide screens (tablets) the height stops growing at
+  /// [maxHeight] and the middle band of the picture shows. On short phones
+  /// it also stays within a fifth of the screen height, so the meaning
+  /// still shows without scrolling.
+  static const aspect = 2.0;
+  static const maxHeight = 280.0;
   final BorderRadius borderRadius;
 
   @override
@@ -39,25 +45,30 @@ class PictureCard extends StatelessWidget {
       label: semanticLabel,
       child: ClipRRect(
         borderRadius: borderRadius,
-        child: SizedBox(
-          height: height,
-          width: double.infinity,
-          child: chapter == null
-              ? CustomPaint(painter: _ScenePainter(motif, seed))
-              : Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    CustomPaint(painter: _ScenePainter(motif, seed)),
-                    ColoredBox(
-                      color: HSLColor.fromAHSL(
-                        0.22,
-                        (chapter! * 37) % 360.0,
-                        0.6,
-                        0.45,
-                      ).toColor(),
-                    ),
-                  ],
-                ),
+        child: LayoutBuilder(
+          builder: (context, box) => SizedBox(
+            height: math.min(
+              box.maxWidth / aspect,
+              math.min(maxHeight, MediaQuery.sizeOf(context).height * 0.2),
+            ),
+            width: double.infinity,
+            child: chapter == null
+                ? CustomPaint(painter: _ScenePainter(motif, seed))
+                : Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CustomPaint(painter: _ScenePainter(motif, seed)),
+                      ColoredBox(
+                        color: HSLColor.fromAHSL(
+                          0.22,
+                          (chapter! * 37) % 360.0,
+                          0.6,
+                          0.45,
+                        ).toColor(),
+                      ),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

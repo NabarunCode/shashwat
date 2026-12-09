@@ -309,6 +309,11 @@ your panel", 8 Dec) and the recommended answer to each open call.
   FLUX.1 [dev].
 - The 108 launch verses, their subjects and the hand-check list live in
   `design/picture-cards/`. No running cost: generation is on the home GPU.
+- Picture slots in the app keep the pictures' 2:1 shape everywhere (Simple,
+  Full Today card, verse screen) instead of thin fixed-height strips, which
+  cut the subject. Height stops at 280 px on tablets and at a fifth of the
+  screen height on short phones. Approved by Nabarun from before/after
+  screens on 9 Dec 2026.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

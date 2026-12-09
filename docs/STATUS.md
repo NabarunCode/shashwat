@@ -44,8 +44,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 
 ## In progress
 - Picture-card prompt pack (D26): locked style, settings, ComfyUI workflow
-  and prompts for the 108 launch verses in `design/picture-cards/`. Sample
-  cards for Nabarun's approval of the style, then the pilot and style LoRA.
+  and prompts for the 108 launch verses in `design/picture-cards/`. Muted
+  halftone style chosen 9 Dec; picture slots changed to 2:1 in the app
+  (PR #18). Next: pick the model (Qwen-Image leads), fix 2.58 with an edit
+  model, then the pilot and style LoRA.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.

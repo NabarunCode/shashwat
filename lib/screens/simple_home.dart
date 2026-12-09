@@ -157,11 +157,6 @@ class SimpleHome extends StatelessWidget {
                         motif: verse.pictureMotif,
                         seed: verse.id,
                         semanticLabel: l10n.pictureLabel(id),
-                        // A short banner, so the meaning shows without scrolling;
-                        // shorter still on small phones.
-                        height: MediaQuery.sizeOf(context).height < 720
-                            ? 72
-                            : 110,
                         borderRadius: BorderRadius.circular(20),
                         chapter: verse.chapter,
                       ),
