@@ -123,6 +123,19 @@ Don't download a ready-made style LoRA from Civitai or similar: most are
 trained on FLUX.1 [dev], whose non-commercial licence would follow the cards.
 A LoRA trained by us on our own schnell images stays clean.
 
+## 5b. Prompt rules learned in the 9 Dec tests
+
+- Describe only what should be visible. Never name a part that must be
+  hidden: "head and legs pulled inside" draws a head and legs. 2.58 works as
+  "a closed tortoise shell resting on a flat stone, its rim pressed flat
+  against the stone all round, the front opening only a thin dark slit".
+- Edit models take comparisons literally ("like a closed box" drew a box).
+- The words "print" or "poster" make Qwen add a paper border and a fake
+  pencil signature. Ask for full-bleed artwork with a risograph halftone
+  texture, and crop any border before export.
+- The "people" line invites people into scenes that have none; add it only
+  where the subject has people.
+
 ## 6. Hand check (every card)
 
 Reject the card if any of these is true:
