@@ -290,5 +290,24 @@ your panel", 8 Dec) and the recommended answer to each open call.
 - The optional Play Integrity and device checks in Play Console were
   deliberately left off.
 
+### D26. Picture-card style and prompt pack (9 Dec 2026)
+- Nabarun found the placeholder pictures vague and repetitive (the same sun
+  and birds every few cards). Real cards will replace them, made in the home
+  lab with ComfyUI and FLUX.1 [schnell] only, and checked by hand.
+- One locked style for every card: flat gouache picture-book illustration on
+  warm paper, the app's own palette (deep teal, saffron, soft aqua, cream, a
+  touch of terracotta), dusk light from the left, one clear subject. Only the
+  subject, framing and lead colour change per card.
+- People appear only as silhouettes or from behind, no faces; Krishna only as
+  flute, peacock feather, chariot, conch or silhouette.
+- Settings fixed: 1408 x 704, 4 steps, CFG 1, euler / simple, seed from the
+  verse number, no negative prompt (schnell ignores it at CFG 1). WebP about
+  150 KB.
+- Style LoRA trained by us on our own schnell pilot images (ostris
+  ai-toolkit + schnell training adapter), never a downloaded LoRA trained on
+  FLUX.1 [dev].
+- The 108 launch verses, their subjects and the hand-check list live in
+  `design/picture-cards/`. No running cost: generation is on the home GPU.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

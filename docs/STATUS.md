@@ -43,6 +43,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Picture-card prompt pack (D26): locked style, settings, ComfyUI workflow
+  and prompts for the 108 launch verses in `design/picture-cards/`. Sample
+  cards for Nabarun's approval of the style, then the pilot and style LoRA.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
@@ -50,8 +53,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 ## Open items (not started)
 - Round header icons with no text labels, in both Simple and Full view.
 - Smoother swipe animation between verses.
-- Real picture cards (FLUX.1 [schnell], checked by hand) to replace the
-  placeholder pictures.
+- Generating the real picture cards from the pack (Nabarun, home lab).
 
 ## Next
 - After 14 days with 12+ testers: apply for production access.

@@ -69,6 +69,7 @@ Phone-test fixes (D17, 8 Dec 2026): steady verse heading, pada line breaks,
 Later (D19 to D24): update banner; auto upload to the closed test; second
 phone-test fixes; Hindi and Bengali drafts; UX panel changes; Play
 Integrity left off.
+Picture cards (D26): one locked style and prompt pack in `design/picture-cards/`.
 Pending: on-device build route.
 
 ## How to work with Nabarun
