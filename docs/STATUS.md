@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D24) on main.
+- Planning docs, design mockups and the decisions log (D1 to D27) on main.
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
   and IAST; our own Faithful and Plain English; Besant 1922 as the credited
   classic; Wisdom path tags; reading groups.
@@ -40,25 +40,27 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - UX review panel changes (PR #16, D23): "Read the verse" as the main
   button, bottom bar Today / Read / Feelings, Feelings list with the
   Tele-MANAS helpline, reading counts after 8 seconds, AA colour contrast.
+- Round 56 px header buttons in both views, no captions, and a page-like
+  swipe that follows the finger (PR #17, D25, merged 9 Dec).
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- Picture-card prompt pack (D26): locked style, settings, ComfyUI workflow
-  and prompts for the 108 launch verses in `design/picture-cards/`. Muted
-  halftone style chosen 9 Dec; picture slots changed to 2:1 in the app
-  (PR #18). Next: pick the model (Qwen-Image leads), fix 2.58 with an edit
-  model, then the pilot and style LoRA.
-- Round header buttons in Simple view and a fluid, page-like swipe (D25),
-  branch claude/project-thread-n1bbx9. Before and after screens:
-  header-swipe-2026-12 in the project files.
+- Picture cards (D26, PR #18): muted halftone style, 2:1 picture slots in
+  the app, Qwen-Image (fast mode) on Hugging Face. The 108 launch cards are
+  rendering (4 tries each, 9 Dec) for the hand check; chapter murals with
+  speaker symbols (ornate flute + feather for Krishna) come next.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
+- Version names (D28): next Play build is 1.1.0, then 1.1.1 and so on,
+  each with "What's new" notes. In PR 19.
+- UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
+  of the approved sizes and colours, 83 golden screenshots, and a CI job
+  that posts before/after pictures on every PR. Found 40 older breaks of
+  the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
 
 ## Open items (not started)
-- Round header icons with no text labels, in both Simple and Full view.
-- Smoother swipe animation between verses.
-- Generating the real picture cards from the pack (Nabarun, home lab).
+- None beyond the Next list.
 
 ## Next
 - After 14 days with 12+ testers: apply for production access.

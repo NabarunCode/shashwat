@@ -346,5 +346,65 @@ your panel", 8 Dec) and the recommended answer to each open call.
   muted three-ink look). Mural prompts push the halftone grain harder so the
   murals match the cards.
 
+### D27. UI guard: approved design can't change by accident (9 Dec 2026)
+In PR 17, making the header buttons round also shrank Simple view's buttons
+from 56 px to 48 px, and Nabarun had to catch it. He asked (9 Dec) for such
+slips to be caught automatically, every time, without him.
+- Design lock (`test/design_lock_test.dart`): the approved values from this
+  file, typed in as numbers with the decision they come from. Header
+  buttons 56 px circles in both views, every language, both phone sizes, at
+  1x and 1.75x text (D25); tap targets at least 48 px and text at least
+  14 px on every screen (D23); Simple reading text 19 to 24 px, body 20 px
+  (D21); text steps 1x to 1.75x (D21); one filled saffron main button,
+  56 px in Simple and 48 px in Full (D23); bottom bar of three (D23);
+  picture heights (D18, D21, D23); light colours and AA contrast (D23);
+  Sanskrit always shown (D18).
+- Sizes are logical pixels (dp), which Android scales by screen density,
+  so 56 dp is about 9 mm on every phone and tablet; the phone's font size
+  setting scales text on top. Locked sizes are minimums: bigger is fine,
+  smaller fails. Header buttons must also match each other (D21).
+- Tablets and sideways phones (Nabarun's question, 9 Dec): the app is laid
+  out at most 600 dp wide, centred on the background, so lines stay
+  readable instead of stretching. Every phone is narrower, so phones are
+  unchanged (all 59 phone screenshots identical before and after).
+- Older breaks found when the guard was added (40, such as 12 px labels on
+  the translation chips and 40 px chip height) are listed in the test. The
+  list can only shrink: a new break fails, and a fixed one must leave the
+  list.
+- Golden screenshots (`test/goldens/`, 83 screens): Simple, Full and the
+  verse screen in English, Hindi and Bengali, dark and light, a small phone
+  with big system text and a normal phone, plus 1.75x text, Read, Feelings,
+  Settings and Welcome; and a very small phone (320 dp), a very large phone
+  (448 dp), 7 and 10 inch tablets. Any pixel change fails until the new pictures are
+  committed.
+- `ui-guard.yml` runs both on every pull request that can change the app,
+  and posts before/after pictures (with what moved in magenta) of every
+  changed screen as a PR comment. A PR that changes approved pictures gets
+  a yellow "UI approval" status (pending, not a failure) until Nabarun has
+  looked and added the label `ui-approved`. Red means a real fault only.
+- The signed Play build (`build-aab.yml`) runs every test including the
+  goldens, so a stale picture also stops the closed-test upload.
+- Rule for every AI working on the repo (CLAUDE.md, HANDOFF-CHATGPT.md):
+  check each UI change against this file and the earlier approved sizes;
+  never shrink or change an approved element as a side effect; a changed
+  locked value needs Nabarun's OK, an entry here and the test updated in
+  the same PR.
+- Cost: about 3 to 4 Linux minutes a PR, inside GitHub Free's 2,000 a month.
+  Pictures for the PR comments live on the `ui-diffs` branch, never merged.
+
+### D28. A new version name for every Play build (9 Dec 2026)
+Builds 7, 11 and 12 all showed "1.0.1" in Play Console, which looked as if
+nothing was being fixed (Nabarun, 9 Dec).
+- `pubspec.yaml` holds MAJOR.MINOR.0. Raise MINOR by hand for a release
+  with new features (1.1.0, 1.2.0 ...).
+- `build-aab.yml` sets the patch by itself: one more than the highest
+  `vMAJOR.MINOR.*` tag, so every upload gets a new name (1.1.0, 1.1.1 ...).
+  The version code stays the run number.
+- After a successful upload from main the build is tagged `vX.Y.Z` and a
+  GitHub release lists the merged PR titles since the last version. The
+  same list is sent to Play as "What's new" for testers. `CHANGELOG.md`
+  holds the history before 1.1.0.
+- The next build (PRs 17 to 19) is 1.1.0.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
