@@ -6,7 +6,9 @@
 // Matrix: Simple home, Full home and the verse screen in English, Hindi and
 // Bengali, dark and light, on a small phone with big system text (360x640,
 // font 1.3) and a normal phone (411x837); the same three at the biggest app
-// text (1.75x); Read, Feelings and Settings; Welcome.
+// text (1.75x); a very small phone (320x568), a very large phone (448x998)
+// and 7 and 10 inch tablets in English dark and Bengali light; Read,
+// Feelings and Settings; Welcome.
 //
 // Check:   flutter test --tags golden
 // Approve: flutter test --tags golden --update-goldens   (then commit
@@ -100,6 +102,38 @@ void main() {
       await _openVerse(t);
       await _snap(t, 'verse-$tag');
     });
+  }
+
+  // Very small and very large phones, 7 and 10 inch tablets.
+  for (final phone in Phone.others) {
+    for (final (lang, dark) in [('en', true), ('bn', false)]) {
+      final tag = '$lang-${dark ? 'dark' : 'light'}-${phone.name}';
+      testWidgets('simple $tag', (t) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'simple', lang: lang, dark: dark),
+        );
+        await _snap(t, 'simple-$tag');
+      });
+      testWidgets('full $tag', (t) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'full', lang: lang, dark: dark),
+        );
+        await _snap(t, 'full-$tag');
+      });
+      testWidgets('verse $tag', (t) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'full', lang: lang, dark: dark),
+        );
+        await _openVerse(t);
+        await _snap(t, 'verse-$tag');
+      });
+    }
   }
 
   // Read, Feelings and Settings.

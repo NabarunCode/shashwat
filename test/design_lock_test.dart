@@ -4,6 +4,11 @@
 // docs/DECISIONS.md. The numbers are typed here on purpose, not read from
 // lib/: if the app code changes a locked value, this test fails.
 //
+// All sizes are logical pixels (dp), which Android scales to every screen's
+// density: 56 dp is about 9 mm on a small phone, a large phone and a tablet
+// alike, and the phone's own font size setting scales text on top. Sizes are
+// minimums: bigger is fine (e.g. on a tablet), smaller fails.
+//
 // To change a locked value: get Nabarun's approval first, record it in
 // docs/DECISIONS.md, then change the number here in the same pull request.
 //
@@ -64,6 +69,10 @@ const simplePicturePx = 110.0;
 const simplePictureShortPx = 72.0;
 const fullPicturePx = 90.0;
 const versePicturePx = 150.0;
+
+/// D27: on tablets and sideways phones the app is at most 600 dp wide,
+/// centred, so lines stay readable. No phone is that wide.
+const maxReadingWidthPx = 600.0;
 
 /// D23: bottom bar is Today, Read, Feelings.
 const bottomBarItems = 3;
@@ -233,14 +242,19 @@ List<String> _smallTargets(WidgetTester t, String screen) {
 }
 
 void _expectHeaderButtons(WidgetTester t, String where) {
+  Size? first;
   for (final type in [LanguageButton, TextSizeButton, SettingsButton]) {
     final f = find.byType(type);
     expect(f, findsOneWidget, reason: '$where: $type is missing');
+    final size = t.getSize(f);
     expect(
-      t.getSize(f),
-      const Size.square(headerButtonPx),
-      reason: '$where: $type must be ${headerButtonPx}px (D25)',
+      size.width,
+      greaterThanOrEqualTo(headerButtonPx),
+      reason: '$where: $type must be at least ${headerButtonPx}dp (D25)',
     );
+    expect(size.height, size.width, reason: '$where: $type must be round');
+    // D21: the three share one shape and size.
+    expect(size, first ??= size, reason: '$where: header buttons differ');
     final material = t.widget<Material>(
       find.descendant(of: f, matching: find.byType(Material)).first,
     );
@@ -258,7 +272,7 @@ void main() {
   group('Header buttons are 56 px circles (D25)', () {
     for (final mode in ['simple', 'full']) {
       for (final lang in ['en', 'hi', 'bn']) {
-        for (final phone in [Phone.small, Phone.normal]) {
+        for (final phone in [Phone.small, Phone.normal, ...Phone.others]) {
           for (final step in [0, 3]) {
             final where = '$mode $lang ${phone.name} step $step';
             testWidgets(where, (t) async {
@@ -282,8 +296,29 @@ void main() {
       await t.tap(find.widgetWithText(FilledButton, 'Read the verse'));
       await t.pumpAndSettle();
       final f = find.byType(TextSizeButton);
-      expect(t.getSize(f), const Size.square(headerButtonPx));
+      expect(t.getSize(f).width, greaterThanOrEqualTo(headerButtonPx));
     });
+  });
+
+  group('Tablets keep phone-like line lengths (D27)', () {
+    for (final phone in [Phone.tablet7, Phone.tablet10]) {
+      for (final mode in ['simple', 'full']) {
+        testWidgets('$mode ${phone.name}', (t) async {
+          await startApp(
+            t,
+            phone,
+            readerPrefs(mode: mode, lang: 'en', dark: true),
+          );
+          final rect = t.getRect(find.byType(Scaffold).first);
+          expect(rect.width, lessThanOrEqualTo(maxReadingWidthPx));
+          expect(
+            rect.center.dx,
+            closeTo(phone.size.width / 2, 1),
+            reason: 'centred',
+          );
+        });
+      }
+    }
   });
 
   test('Text size steps and Simple body size (D21)', () {
@@ -376,7 +411,7 @@ void main() {
         // Picture banner and Sanskrit (never hidden).
         expect(
           t.getSize(find.byType(PictureCard).first).height,
-          simplePicturePx,
+          greaterThanOrEqualTo(simplePicturePx),
         );
         expect(find.byType(SanskritBlock), findsWidgets);
       });
@@ -389,7 +424,7 @@ void main() {
       );
       expect(
         t.getSize(find.byType(PictureCard).first).height,
-        simplePictureShortPx,
+        greaterThanOrEqualTo(simplePictureShortPx),
       );
     });
   });
@@ -410,14 +445,17 @@ void main() {
         expect(t.getSize(read).height, greaterThanOrEqualTo(fullMainButtonPx));
         final scheme = Theme.of(t.element(read)).colorScheme;
         expect(scheme.primary, Palette.saffron, reason: 'filled = saffron');
-        expect(t.getSize(find.byType(PictureCard).first).height, fullPicturePx);
+        expect(
+          t.getSize(find.byType(PictureCard).first).height,
+          greaterThanOrEqualTo(fullPicturePx),
+        );
         expect(find.byType(SanskritBlock), findsWidgets);
 
         await t.tap(read);
         await t.pumpAndSettle();
         expect(
           t.getSize(find.byType(PictureCard).first).height,
-          versePicturePx,
+          greaterThanOrEqualTo(versePicturePx),
         );
         expect(find.byType(SanskritBlock), findsWidgets);
       });

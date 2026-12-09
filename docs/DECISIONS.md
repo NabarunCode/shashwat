@@ -320,14 +320,23 @@ slips to be caught automatically, every time, without him.
   56 px in Simple and 48 px in Full (D23); bottom bar of three (D23);
   picture heights (D18, D21, D23); light colours and AA contrast (D23);
   Sanskrit always shown (D18).
+- Sizes are logical pixels (dp), which Android scales by screen density,
+  so 56 dp is about 9 mm on every phone and tablet; the phone's font size
+  setting scales text on top. Locked sizes are minimums: bigger is fine,
+  smaller fails. Header buttons must also match each other (D21).
+- Tablets and sideways phones (Nabarun's question, 9 Dec): the app is laid
+  out at most 600 dp wide, centred on the background, so lines stay
+  readable instead of stretching. Every phone is narrower, so phones are
+  unchanged (all 59 phone screenshots identical before and after).
 - Older breaks found when the guard was added (40, such as 12 px labels on
   the translation chips and 40 px chip height) are listed in the test. The
   list can only shrink: a new break fails, and a fixed one must leave the
   list.
-- Golden screenshots (`test/goldens/`, 59 screens): Simple, Full and the
+- Golden screenshots (`test/goldens/`, 83 screens): Simple, Full and the
   verse screen in English, Hindi and Bengali, dark and light, a small phone
   with big system text and a normal phone, plus 1.75x text, Read, Feelings,
-  Settings and Welcome. Any pixel change fails until the new pictures are
+  Settings and Welcome; and a very small phone (320 dp), a very large phone
+  (448 dp), 7 and 10 inch tablets. Any pixel change fails until the new pictures are
   committed.
 - `ui-guard.yml` runs both on every pull request that can change the app,
   and posts before/after pictures (with what moved in magenta) of every

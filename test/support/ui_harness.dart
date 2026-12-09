@@ -27,6 +27,21 @@ class Phone {
 
   /// A normal Samsung-size phone at normal text.
   static const normal = Phone('normal', Size(411, 837), 1.0);
+
+  /// A very small, old phone (iPhone SE 1st gen / Android Go size).
+  static const tiny = Phone('tiny', Size(320, 568), 1.0);
+
+  /// A very large phone (Pixel Pro XL / Galaxy Ultra size).
+  static const large = Phone('large', Size(448, 998), 1.0);
+
+  /// A 7 inch tablet, portrait.
+  static const tablet7 = Phone('tablet7', Size(600, 960), 1.0);
+
+  /// A 10 inch tablet, portrait.
+  static const tablet10 = Phone('tablet10', Size(800, 1280), 1.0);
+
+  /// Phones and tablets beyond the two main ones.
+  static const others = [tiny, large, tablet7, tablet10];
 }
 
 Future<void> _font(String family, List<String> files) async {

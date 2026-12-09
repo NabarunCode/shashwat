@@ -50,7 +50,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
 - UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
-  of the approved sizes and colours, 59 golden screenshots, and a CI job
+  of the approved sizes and colours, 83 golden screenshots, and a CI job
   that posts before/after pictures on every PR. Found 40 older breaks of
   the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
 

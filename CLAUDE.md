@@ -62,7 +62,7 @@ bar Today/Read/Feelings; Feelings list + Tele-MANAS; read after 8 s or Next;
 Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
 Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
-UI guard (D27): design lock test + 59 golden screenshots on every PR, with
+UI guard (D27): design lock test + 83 golden screenshots on every PR, with
 before/after pictures; changed pictures need the `ui-approved` label.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
