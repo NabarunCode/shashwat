@@ -42,6 +42,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Tele-MANAS helpline, reading counts after 8 seconds, AA colour contrast.
 - Round 56 px header buttons in both views, no captions, and a page-like
   swipe that follows the finger (PR #17, D25, merged 9 Dec).
+- UI guard (PR #19, D27): design lock test, 83 golden screenshots, before/
+  after pictures on every PR; app stays 600 dp wide on tablets. 40 older
+  breaks of the D23 sizes are listed in the test (fixing them needs
+  Nabarun's OK). Version names (D28): a new name for every Play build.
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
@@ -52,12 +56,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
-- Version names (D28): next Play build is 1.1.0, then 1.1.1 and so on,
-  each with "What's new" notes. In PR 19.
-- UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
-  of the approved sizes and colours, 83 golden screenshots, and a CI job
-  that posts before/after pictures on every PR. Found 40 older breaks of
-  the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
+- Version 1.1.0 (code 13, PRs 17 and 19) is built: the bundle is in the
+  "Build Play bundle" run 13 artifacts. Automatic upload (D20) is not set
+  up yet (secret PLAY_SERVICE_ACCOUNT_JSON missing, docs/PLAY-AUTO-UPLOAD.md),
+  so it needs uploading by hand.
 
 ## Open items (not started)
 - None beyond the Next list.
