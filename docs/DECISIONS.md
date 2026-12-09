@@ -340,6 +340,11 @@ your panel", 8 Dec) and the recommended answer to each open call.
   flute, peacock feather or Krishna blue; Arjuna as the Gandiva bow or
   Devadatta conch; Sanjaya as the chariot or a lamp; Dhritarashtra as the
   palace. Variations rotate so neighbouring verses never share a picture.
+- Speaker symbols tested on chapter 2 (9 Dec 2026, Nabarun chose A): Krishna's
+  verses use the bamboo flute with a peacock feather in the foreground. Krishna
+  blue is only a faded teal-blue tint, never a bright blue sky (it broke the
+  muted three-ink look). Mural prompts push the halftone grain harder so the
+  murals match the cards.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
