@@ -63,6 +63,7 @@ void main() {
     Future<void> Function()? then,
     VerseLibrary? data,
     Size size = const Size(390, 844),
+    bool settle = true,
   }) async {
     tester.view.physicalSize = size * 2;
     tester.view.devicePixelRatio = 2;
@@ -78,7 +79,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     if (then != null) await then();
-    await tester.pumpAndSettle();
+    if (settle) await tester.pumpAndSettle();
     final boundary = tester.renderObject<RenderRepaintBoundary>(
       find.byType(RepaintBoundary).first,
     );
@@ -181,6 +182,25 @@ void main() {
       {...realBase, 'mode': 'simple', 'last_verse': '1.1'},
       data: real,
       size: phone,
+    ),
+  );
+  // Mid-swipe: the verse follows the finger, the next one slides in.
+  testWidgets(
+    'phone-simple-en-swiping',
+    (t) => shot(
+      t,
+      'phone-7-simple-en-swiping',
+      {...realBase, 'mode': 'simple', 'last_verse': '2.47'},
+      data: real,
+      size: phone,
+      settle: false,
+      then: () async {
+        final g = await t.startGesture(t.getCenter(find.byType(PageView)));
+        for (var i = 0; i < 8; i++) {
+          await g.moveBy(const Offset(-20, 0));
+        }
+        await t.pump();
+      },
     ),
   );
   testWidgets(

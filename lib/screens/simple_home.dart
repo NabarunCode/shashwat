@@ -11,6 +11,7 @@ import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
+import '../widgets/swipe_effect.dart';
 import 'full_home.dart';
 import 'read_screen.dart';
 import 'settings_screen.dart';
@@ -20,37 +21,73 @@ import 'verse_screen.dart';
 /// meaning in one language, a big Listen, Previous and Next. Nothing else.
 ///
 /// It opens on the verse the person last read (AppState.lastVerseId), in
-/// either view, with "Back to today's verse" one tap away. Swiping left or
-/// right does the same as Next and Previous.
-class SimpleHome extends StatelessWidget {
+/// either view, with "Back to today's verse" one tap away.
+///
+/// Swiping moves to the next or previous verse like turning a page: the verse
+/// follows the finger, the neighbour slides in beside it, and it settles with
+/// a soft spring. Previous and Next play the same slide. The header (name,
+/// date, language, text size, settings) stays put.
+class SimpleHome extends StatefulWidget {
   const SimpleHome({super.key});
+
+  @override
+  State<SimpleHome> createState() => _SimpleHomeState();
+}
+
+class _SimpleHomeState extends State<SimpleHome> {
+  PageController? _controller;
+
+  /// The verse the pager is built around, and its page index (0 when there
+  /// is no previous verse, else 1).
+  String? _centreId;
+  int _centre = 0;
+  bool _moving = false;
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  /// A fresh controller whenever the verse in the middle changes, so the
+  /// pager always rests on the middle page with its neighbours either side.
+  PageController _controllerFor(String id, int centre) {
+    if (_controller != null && id == _centreId && centre == _centre) {
+      return _controller!;
+    }
+    final old = _controller;
+    if (old != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
+    _centreId = id;
+    _centre = centre;
+    _moving = false;
+    return _controller = PageController(initialPage: centre);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
-    final lang = AppScope.language(context);
     final today = library.today(state.now, state.firstLaunch);
     final last = state.lastVerseId;
     final verse = (last == null ? null : library.byId(last)) ?? today;
     final group = library.groupOf(verse);
     final prev = library.previousGroup(verse, wisdomOnly: state.wisdomOnly);
     final next = library.nextGroup(verse, wisdomOnly: state.wisdomOnly);
-    final size = state.simpleTextSize;
     final locale = Localizations.localeOf(context).toLanguageTag();
     // Short form so the date always fits on one line ("Tue, 8 Dec").
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
-    final isToday = group.any((v) => v.id == today.id);
-    final id = context.verseLabel(group);
-    final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
-    final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
-    final meaning = textForGroup(group, TranslationMode.plain, lang);
-    void goPrev() {
+    final pages = [?prev, group, ?next];
+    final centre = prev == null ? 0 : 1;
+    final controller = _controllerFor(group.first.id, centre);
+
+    void commitPrev() {
       if (prev != null) state.lastVerseId = prev.first.id;
     }
 
-    void goNext() {
+    void commitNext() {
       if (next == null) return;
       for (final v in group) {
         state.markRead(v.id);
@@ -58,174 +95,102 @@ class SimpleHome extends StatelessWidget {
       state.lastVerseId = next.first.id;
     }
 
-    final fallbackNote = meaning.isEmpty
-        ? null
-        : switch (meaning.fallbackFrom) {
-            null => null,
-            'en' => l10n.fallbackEnglish,
-            _ => l10n.fallbackMode,
-          };
+    // Buttons slide the page the same way a swipe does; the move is saved
+    // when the slide lands (see the ScrollEndNotification below).
+    void slideTo(int page, VoidCallback commit) {
+      if (_moving) return;
+      if (reduceMotion(context) || !controller.hasClients) {
+        commit();
+        return;
+      }
+      _moving = true;
+      controller.animateToPage(
+        page,
+        duration: swipeDuration,
+        curve: swipeCurve,
+      );
+    }
+
+    void goPrev() => slideTo(centre - 1, commitPrev);
+    void goNext() => slideTo(centre + 1, commitNext);
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            Expanded(
-              child: GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onHorizontalDragEnd: (d) {
-                  final v = d.primaryVelocity ?? 0;
-                  if (v < -250) goNext();
-                  if (v > 250) goPrev();
-                },
-                // The text fades out above the buttons, so it reads as "scroll
-                // for more" rather than cut off.
-                child: ShaderMask(
-                  blendMode: BlendMode.dstIn,
-                  shaderCallback: (rect) => const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
-                    stops: [0.9, 1],
-                  ).createShader(rect),
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Never wraps: shrinks to fit beside the header buttons.
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    l10n.appName,
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      fontSize: 28,
-                                      fontWeight: FontWeight.w700,
-                                      height: 1.1,
-                                      color: Palette.saffron,
-                                    ),
-                                  ),
-                                ),
-                                Text(
-                                  date,
-                                  maxLines: 1,
-                                  softWrap: false,
-                                  overflow: TextOverflow.fade,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Palette.mutedSoft,
-                                  ),
-                                ),
-                              ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Never wraps: shrinks to fit beside the header buttons.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            l10n.appName,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                              height: 1.1,
+                              color: Palette.saffron,
                             ),
                           ),
-                          const LanguageButton(big: true),
-                          const SizedBox(width: 8),
-                          const TextSizeButton(big: true),
-                          const SizedBox(width: 8),
-                          SettingsButton(
-                            big: true,
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const SettingsScreen(),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      _VerseHeading(
-                        label: [
-                          isToday ? l10n.todayLabel : l10n.verseLabel,
-                          if (state.wisdomOnly) l10n.pathWisdom,
-                        ].join(' · '),
-                        number: id,
-                        size: size,
-                        favouriteId: group.first.id,
-                        backToToday: isToday
-                            ? null
-                            : () => state.lastVerseId = null,
-                      ),
-                      const SizedBox(height: 14),
-                      PictureCard(
-                        motif: verse.pictureMotif,
-                        seed: verse.id,
-                        semanticLabel: l10n.pictureLabel(id),
-                        // A short banner, so the meaning shows without scrolling;
-                        // shorter still on small phones.
-                        height: MediaQuery.sizeOf(context).height < 720
-                            ? 72
-                            : 110,
-                        borderRadius: BorderRadius.circular(20),
-                        chapter: verse.chapter,
-                      ),
-                      const SizedBox(height: 14),
-                      if (fallbackNote != null) ...[
+                        ),
                         Text(
-                          fallbackNote,
+                          date,
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.fade,
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 16,
                             color: Palette.mutedSoft,
                           ),
                         ),
-                        const SizedBox(height: 6),
                       ],
-                      Text(
-                        meaning.text ?? l10n.noTranslationYet,
-                        style: TextStyle(
-                          fontSize: size + 2,
-                          height: 1.5,
-                          color: meaning.isEmpty
-                              ? Palette.muted
-                              : Palette.textBright,
-                        ),
-                      ),
-                      TranslationCredit(text: meaning, fontSize: 17),
-                      if (sanskrit != null) ...[
-                        const SizedBox(height: 16),
-                        SanskritBlock(
-                          sanskrit,
-                          style: TextStyle(
-                            fontSize: size,
-                            height: 1.5,
-                            color: Palette.sanskrit,
-                            fontFamily: lang == ContentLanguage.bn
-                                ? bodyFontFor(lang)
-                                : titleFont,
-                          ),
-                        ),
-                      ],
-                      if (verse.hasPassage) ...[
-                        const SizedBox(height: 8),
-                        TextButton(
-                          style: TextButton.styleFrom(
-                            foregroundColor: Palette.teal,
-                            minimumSize: const Size.fromHeight(48),
-                            textStyle: TextStyle(
-                              fontFamily: bodyFontOf(context),
-                              fontSize: 17,
-                            ),
-                          ),
-                          onPressed: () =>
-                              TodayVerseCard.openPassage(context, verse),
-                          child: Text(
-                            l10n.readFullPassage(
-                              context.digits(verse.passageStart!),
-                              context.digits(verse.passageEnd!),
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 24),
-                    ],
+                    ),
                   ),
+                  // Same round buttons as Full view, no captions (8 Dec 2026).
+                  const LanguageButton(),
+                  const SizedBox(width: 8),
+                  const TextSizeButton(),
+                  const SizedBox(width: 8),
+                  SettingsButton(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: NotificationListener<ScrollEndNotification>(
+                onNotification: (n) {
+                  // Only the pager itself (depth 0), not the verse scrolling.
+                  if (n.depth != 0 || !controller.hasClients) return false;
+                  final page = (controller.page ?? centre.toDouble()).round();
+                  _moving = false;
+                  if (page < centre) commitPrev();
+                  if (page > centre) commitNext();
+                  return false;
+                },
+                child: PageView(
+                  key: ValueKey('simple-pager-${group.first.id}'),
+                  controller: controller,
+                  physics: const VersePagePhysics(),
+                  children: [
+                    for (final (i, g) in pages.indexed)
+                      SwipePageEffect(
+                        key: ValueKey('simple-page-${g.first.id}'),
+                        controller: controller,
+                        index: i,
+                        child: _SimpleVersePage(group: g, today: today),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -316,6 +281,126 @@ class SimpleHome extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// One verse (or linked group) as a page of the Simple pager: heading,
+/// picture, meaning, Sanskrit and the passage link, scrolling on its own.
+class _SimpleVersePage extends StatelessWidget {
+  const _SimpleVersePage({required this.group, required this.today});
+  final List<Verse> group;
+  final Verse today;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = AppScope.state(context);
+    final lang = AppScope.language(context);
+    final verse = group.first;
+    final size = state.simpleTextSize;
+    final isToday = group.any((v) => v.id == today.id);
+    final id = context.verseLabel(group);
+    final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
+    final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
+    final meaning = textForGroup(group, TranslationMode.plain, lang);
+    final fallbackNote = meaning.isEmpty
+        ? null
+        : switch (meaning.fallbackFrom) {
+            null => null,
+            'en' => l10n.fallbackEnglish,
+            _ => l10n.fallbackMode,
+          };
+
+    // The text fades out above the buttons, so it reads as "scroll for more"
+    // rather than cut off.
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) => const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+        stops: [0.9, 1],
+      ).createShader(rect),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+        children: [
+          _VerseHeading(
+            label: [
+              isToday ? l10n.todayLabel : l10n.verseLabel,
+              if (state.wisdomOnly) l10n.pathWisdom,
+            ].join(' · '),
+            number: id,
+            size: size,
+            favouriteId: group.first.id,
+            backToToday: isToday ? null : () => state.lastVerseId = null,
+          ),
+          const SizedBox(height: 14),
+          PictureCard(
+            motif: verse.pictureMotif,
+            seed: verse.id,
+            semanticLabel: l10n.pictureLabel(id),
+            // A short banner, so the meaning shows without scrolling;
+            // shorter still on small phones.
+            height: MediaQuery.sizeOf(context).height < 720 ? 72 : 110,
+            borderRadius: BorderRadius.circular(20),
+            chapter: verse.chapter,
+          ),
+          const SizedBox(height: 14),
+          if (fallbackNote != null) ...[
+            Text(
+              fallbackNote,
+              style: TextStyle(fontSize: 17, color: Palette.mutedSoft),
+            ),
+            const SizedBox(height: 6),
+          ],
+          Text(
+            meaning.text ?? l10n.noTranslationYet,
+            style: TextStyle(
+              fontSize: size + 2,
+              height: 1.5,
+              color: meaning.isEmpty ? Palette.muted : Palette.textBright,
+            ),
+          ),
+          TranslationCredit(text: meaning, fontSize: 17),
+          if (sanskrit != null) ...[
+            const SizedBox(height: 16),
+            SanskritBlock(
+              sanskrit,
+              style: TextStyle(
+                fontSize: size,
+                height: 1.5,
+                color: Palette.sanskrit,
+                fontFamily: lang == ContentLanguage.bn
+                    ? bodyFontFor(lang)
+                    : titleFont,
+              ),
+            ),
+          ],
+          if (verse.hasPassage) ...[
+            const SizedBox(height: 8),
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: Palette.teal,
+                minimumSize: const Size.fromHeight(48),
+                textStyle: TextStyle(
+                  fontFamily: bodyFontOf(context),
+                  fontSize: 17,
+                ),
+              ),
+              onPressed: () => TodayVerseCard.openPassage(context, verse),
+              child: Text(
+                l10n.readFullPassage(
+                  context.digits(verse.passageStart!),
+                  context.digits(verse.passageEnd!),
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+          const SizedBox(height: 24),
+        ],
       ),
     );
   }

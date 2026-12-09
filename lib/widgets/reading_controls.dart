@@ -6,41 +6,31 @@ import '../theme.dart';
 import 'l10n_ext.dart';
 
 /// Header button shape shared by Language, Text size and Settings, so the
-/// three always match: a 44 px circle in Full view, a 56 px rounded square
-/// in Simple view.
-ShapeBorder headerButtonShape({required bool big}) => big
-    ? RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Palette.line, width: 2),
-      )
-    : CircleBorder(side: BorderSide(color: Palette.line));
+/// three always match: a 56 px circle, the same in Simple and Full view
+/// (Nabarun, 8 to 9 Dec 2026; replaces the captioned squares from D23 and
+/// keeps their size).
+ShapeBorder get headerButtonShape =>
+    CircleBorder(side: BorderSide(color: Palette.line));
 
-double headerButtonSide({required bool big}) => big ? 56 : 48;
+const double headerButtonSide = 56;
 
-/// One header button: [child] centred in the shared shape.
+/// One header button: [child] centred in the shared round shape.
 class HeaderButton extends StatelessWidget {
   const HeaderButton({
     super.key,
     required this.tooltip,
     required this.onTap,
     required this.child,
-    this.big = false,
-    this.caption,
   });
 
   final String tooltip;
   final VoidCallback onTap;
   final Widget child;
-  final bool big;
-
-  /// A word under the button (Simple view), so its use is never a guess.
-  final String? caption;
 
   @override
   Widget build(BuildContext context) {
-    final shape = headerButtonShape(big: big);
-    final side = headerButtonSide(big: big);
-    final button = Semantics(
+    final shape = headerButtonShape;
+    return Semantics(
       button: true,
       label: tooltip,
       excludeSemantics: true,
@@ -53,31 +43,12 @@ class HeaderButton extends StatelessWidget {
             customBorder: shape,
             onTap: onTap,
             child: SizedBox.square(
-              dimension: side,
+              dimension: headerButtonSide,
               child: Center(child: child),
             ),
           ),
         ),
       ),
-    );
-    if (caption == null) return button;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        button,
-        const SizedBox(height: 2),
-        SizedBox(
-          width: side + 8,
-          child: Text(
-            caption!,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            textScaler: TextScaler.noScaling,
-            style: TextStyle(fontSize: 13, color: Palette.mutedSoft),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -85,8 +56,7 @@ class HeaderButton extends StatelessWidget {
 /// A+ with the current level under it ("1×", "1.25×" ...). Each tap goes
 /// one step bigger, and from the biggest back to 1×.
 class TextSizeButton extends StatelessWidget {
-  const TextSizeButton({super.key, this.big = false});
-  final bool big;
+  const TextSizeButton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -99,8 +69,6 @@ class TextSizeButton extends StatelessWidget {
     };
     final level = state.textScaleLabel;
     return HeaderButton(
-      big: big,
-      caption: big ? context.l10n.captionText : null,
       tooltip: context.l10n.textSizeLevel(level),
       onTap: state.cycleTextSize,
       child: Column(
@@ -110,7 +78,7 @@ class TextSizeButton extends StatelessWidget {
             glyph,
             textScaler: TextScaler.noScaling,
             style: TextStyle(
-              fontSize: big ? 20 : 15,
+              fontSize: 20,
               fontWeight: FontWeight.w700,
               height: 1.1,
               color: Palette.text,
@@ -121,7 +89,7 @@ class TextSizeButton extends StatelessWidget {
             textScaler: TextScaler.noScaling,
             style: TextStyle(
               fontFamily: 'Hind',
-              fontSize: big ? 13 : 10,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               height: 1.1,
               color: Palette.saffron,

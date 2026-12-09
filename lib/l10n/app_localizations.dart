@@ -883,24 +883,6 @@ abstract class AppLocalizations {
   /// **'Chapters'**
   String get chaptersButton;
 
-  /// No description provided for @captionLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get captionLanguage;
-
-  /// No description provided for @captionText.
-  ///
-  /// In en, this message translates to:
-  /// **'Text size'**
-  String get captionText;
-
-  /// No description provided for @captionSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get captionSettings;
-
   /// No description provided for @feelExam.
   ///
   /// In en, this message translates to:

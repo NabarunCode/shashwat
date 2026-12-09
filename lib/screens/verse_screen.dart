@@ -12,6 +12,7 @@ import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
+import '../widgets/swipe_effect.dart';
 
 /// Opens the verse screen at [verse]. Swiping moves through [within] (a
 /// passage or chapter), or the whole library when it is null.
@@ -154,11 +155,13 @@ class _VerseScreenState extends State<VerseScreen> {
     super.dispose();
   }
 
-  void _go(int delta) => _controller.animateToPage(
-    _page + delta,
-    duration: const Duration(milliseconds: 250),
-    curve: Curves.easeOut,
-  );
+  void _go(int delta) => reduceMotion(context)
+      ? _controller.jumpToPage(_page + delta)
+      : _controller.animateToPage(
+          _page + delta,
+          duration: swipeDuration,
+          curve: swipeCurve,
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -203,6 +206,7 @@ class _VerseScreenState extends State<VerseScreen> {
       ),
       body: PageView.builder(
         controller: _controller,
+        physics: const VersePagePhysics(),
         itemCount: _verses.length,
         onPageChanged: (i) {
           // Moving forward counts the verse just left as read.
@@ -210,7 +214,11 @@ class _VerseScreenState extends State<VerseScreen> {
           setState(() => _page = i);
           _markRead();
         },
-        itemBuilder: (context, i) => _VersePage(verse: _verses[i]),
+        itemBuilder: (context, i) => SwipePageEffect(
+          controller: _controller,
+          index: i,
+          child: _VersePage(verse: _verses[i]),
+        ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

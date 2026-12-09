@@ -43,6 +43,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Round header buttons in Simple view and a fluid, page-like swipe (D25),
+  branch claude/project-thread-n1bbx9. Before and after screens:
+  header-swipe-2026-12 in the project files.
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
