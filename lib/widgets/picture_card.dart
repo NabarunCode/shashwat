@@ -36,6 +36,7 @@ class PictureCard extends StatelessWidget {
   /// still shows without scrolling.
   static const aspect = 2.0;
   static const maxHeight = 280.0;
+  static const maxScreenFraction = 0.2;
   final BorderRadius borderRadius;
 
   @override
@@ -49,7 +50,10 @@ class PictureCard extends StatelessWidget {
           builder: (context, box) => SizedBox(
             height: math.min(
               box.maxWidth / aspect,
-              math.min(maxHeight, MediaQuery.sizeOf(context).height * 0.2),
+              math.min(
+                maxHeight,
+                MediaQuery.sizeOf(context).height * maxScreenFraction,
+              ),
             ),
             width: double.infinity,
             child: chapter == null
