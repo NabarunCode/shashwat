@@ -9,9 +9,10 @@
 #    Fails on any unapproved pixel change, and posts before/after pictures of
 #    every changed screen on the PR.
 # 3. If the PR itself updates golden pictures (an intended change), posts
-#    their before/after too, and sets a separate yellow "UI approval" status
-#    (pending, not a failure) until Nabarun has looked and added the label
-#    "ui-approved". Red means a real problem only, never "waiting for you".
+#    their before/after too, for information. There is no label gate
+#    (D27 amended 9 Dec): the thread making the change shows Nabarun the
+#    before/after in chat and his OK there is the approval. Red means a real
+#    problem only, never "waiting for you".
 #
 # Pictures are pushed to the "ui-diffs" branch (never merged) so the PR
 # comment can show them. Cost: about 3 to 4 Linux minutes a run (the tests
@@ -39,7 +40,7 @@ concurrency:
 permissions:
   contents: write        # push before/after pictures to the ui-diffs branch
   pull-requests: write   # post the before/after comment
-  statuses: write        # the yellow/green "UI approval" status
+  statuses: write        # clears the old "UI approval" status (no longer a gate)
 
 jobs:
   guard:
@@ -130,7 +131,7 @@ jobs:
           if [ "$UNAPPROVED" != "0" ]; then
             title="UI guard: $UNAPPROVED screen(s) changed without approval"
           else
-            title="UI guard: this PR changes $CHANGED approved picture(s). Nabarun: look, then add the label ui-approved"
+            title="UI guard: this PR changes $CHANGED approved picture(s) on purpose (for information)"
           fi
           python3 tools/golden_report.py pairs "out/$dir" "$base_url" "$title"
           # Push the pictures to the ui-diffs branch (created on first use).
@@ -164,7 +165,6 @@ jobs:
           LOCK: ${{ steps.lock.outcome }}
           GOLDEN: ${{ steps.golden.outcome }}
           CHANGED: ${{ steps.collect.outputs.changed }}
-          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'ui-approved') }}
         run: |
           fail=0
           if [ "$LOCK" != "success" ]; then
@@ -172,22 +172,14 @@ jobs:
             fail=1
           fi
           if [ "$GOLDEN" != "success" ]; then
-            echo "::error::Screens changed without approval. See the before/after comment on the PR. If the change is wanted: get Nabarun's OK, run 'flutter test --tags golden --update-goldens' and commit test/goldens/."
+            echo "::error::Screens changed but test/goldens/ was not updated. See the before/after comment on the PR. If the change is wanted: get Nabarun's OK in chat, run 'flutter test --tags golden --update-goldens' and commit test/goldens/."
             fail=1
           fi
-          # Approval of intended picture changes: a status of its own, yellow
-          # while it waits for Nabarun, so this job is red only for real faults.
+          # The old "UI approval" status (a label gate until 9 Dec) is no
+          # longer used; mark it done so no PR waits on it.
           if [ -n "$SHA" ]; then
-            if [ "${CHANGED:-0}" = "0" ]; then
-              state=success; desc="No approved screen changed"
-            elif [ "$APPROVED" = "true" ]; then
-              state=success; desc="$CHANGED changed screen(s) approved by Nabarun"
-            else
-              state=pending; desc="$CHANGED screen(s) changed: Nabarun to look and add the ui-approved label"
-              echo "::notice::$desc"
-            fi
-            gh api -X POST "repos/$REPO/statuses/$SHA" -f state="$state" \
-              -f context="UI approval" -f description="$desc" \
-              -f target_url="https://github.com/$REPO/pull/${{ github.event.pull_request.number }}" > /dev/null
+            gh api -X POST "repos/$REPO/statuses/$SHA" -f state=success \
+              -f context="UI approval" \
+              -f description="No label needed: approval is Nabarun's OK in chat (D27)" > /dev/null
           fi
           exit $fail

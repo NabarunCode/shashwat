@@ -191,9 +191,9 @@ See `docs/STATUS.md` for the current picture.
    change an approved element as a side effect. Run
    `flutter test test/design_lock_test.dart` and `flutter test --tags golden`
    before pushing. Update goldens (`--update-goldens`) only for intended
-   changes, list the changed screens in the PR, and never add the
-   `ui-approved` label yourself: the owner adds it after looking at the
-   before/after pictures the CI posts.
+   changes and list the changed screens in the PR. The CI posts before/after
+   pictures; the owner approves a visual change by saying OK in chat (no
+   label). Never merge with the UI guard red.
 10. Versions (D28): never reuse a version name. The Play build picks the
    patch number itself; raise MINOR in `pubspec.yaml` only for a feature
    release. PR titles become the testers' "What's new", so write them in
