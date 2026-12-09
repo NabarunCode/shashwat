@@ -194,3 +194,7 @@ See `docs/STATUS.md` for the current picture.
    changes, list the changed screens in the PR, and never add the
    `ui-approved` label yourself: the owner adds it after looking at the
    before/after pictures the CI posts.
+10. Versions (D28): never reuse a version name. The Play build picks the
+   patch number itself; raise MINOR in `pubspec.yaml` only for a feature
+   release. PR titles become the testers' "What's new", so write them in
+   plain words.

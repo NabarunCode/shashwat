@@ -48,6 +48,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - Build 11 in the closed test: waiting for Nabarun to submit it for review.
 - PR #8: store listing text, privacy policy and graphics into the repo.
 - Recruiting testers: 6 now, need 12+ opted in for 14 days.
+- Version names (D28): next Play build is 1.1.0, then 1.1.1 and so on,
+  each with "What's new" notes. In PR 19.
 - UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
   of the approved sizes and colours, 83 golden screenshots, and a CI job
   that posts before/after pictures on every PR. Found 40 older breaks of

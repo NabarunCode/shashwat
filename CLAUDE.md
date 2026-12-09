@@ -64,6 +64,9 @@ Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
 UI guard (D27): design lock test + 83 golden screenshots on every PR, with
 before/after pictures; changed pictures need the `ui-approved` label.
+Versions (D28): every Play build gets a new version name automatically
+(MAJOR.MINOR in pubspec, patch from tags); PR titles become "What's new",
+so write them in plain words.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).

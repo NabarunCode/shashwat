@@ -353,5 +353,19 @@ slips to be caught automatically, every time, without him.
 - Cost: about 3 to 4 Linux minutes a PR, inside GitHub Free's 2,000 a month.
   Pictures for the PR comments live on the `ui-diffs` branch, never merged.
 
+### D28. A new version name for every Play build (9 Dec 2026)
+Builds 7, 11 and 12 all showed "1.0.1" in Play Console, which looked as if
+nothing was being fixed (Nabarun, 9 Dec).
+- `pubspec.yaml` holds MAJOR.MINOR.0. Raise MINOR by hand for a release
+  with new features (1.1.0, 1.2.0 ...).
+- `build-aab.yml` sets the patch by itself: one more than the highest
+  `vMAJOR.MINOR.*` tag, so every upload gets a new name (1.1.0, 1.1.1 ...).
+  The version code stays the run number.
+- After a successful upload from main the build is tagged `vX.Y.Z` and a
+  GitHub release lists the merged PR titles since the last version. The
+  same list is sent to Play as "What's new" for testers. `CHANGELOG.md`
+  holds the history before 1.1.0.
+- The next build (PRs 17 to 19) is 1.1.0.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
