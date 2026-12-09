@@ -56,10 +56,6 @@ https://play.google.com/apps/testing/in.shashwat.gita
   "Build Play bundle" run 13 artifacts. Automatic upload (D20) is not set
   up yet (secret PLAY_SERVICE_ACCOUNT_JSON missing, docs/PLAY-AUTO-UPLOAD.md),
   so it needs uploading by hand.
-- UI guard (D27, branch `claude/project-thread-9bronn`): design lock test
-  of the approved sizes and colours, 83 golden screenshots, and a CI job
-  that posts before/after pictures on every PR. Found 40 older breaks of
-  the D23 sizes (listed in the test; fixing them needs Nabarun's OK).
 
 ## Open items (not started)
 - Real picture cards (FLUX.1 [schnell], checked by hand) to replace the
