@@ -292,7 +292,8 @@ your panel", 8 Dec) and the recommended answer to each open call.
 
 ### D25. Same round header buttons in both views; fluid swipe (8 Dec 2026)
 - Simple view's Language, Text size and Settings buttons are now the same
-  48 px round buttons as Full view, with no words under them. The A+ button
+  round buttons as Full view, with no words under them, all 56 px (the old
+  Simple size; Full grew from 48 px, 9 Dec at Nabarun's ask). The A+ button
   still shows the level (1x to 1.75x). Nabarun's call: he prefers the round
   icons and one look in both views. This overrules the D23 panel advice
   (squares with captions for elders); the buttons keep their spoken labels

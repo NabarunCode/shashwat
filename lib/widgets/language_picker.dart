@@ -194,7 +194,7 @@ class SettingsButton extends StatelessWidget {
   Widget build(BuildContext context) => HeaderButton(
     tooltip: context.l10n.settings,
     onTap: onTap,
-    child: Icon(Icons.settings_outlined, size: 22, color: Palette.text),
+    child: Icon(Icons.settings_outlined, size: 26, color: Palette.text),
   );
 }
 

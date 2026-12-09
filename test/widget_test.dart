@@ -206,6 +206,9 @@ void main() {
       find.byKey(const ValueKey('hard-day')),
       200,
     );
+    // Clear of the bottom bar before tapping.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('hard-day')));
     await tester.pumpAndSettle();
     expect(find.text('Anxious or worried'), findsOneWidget);

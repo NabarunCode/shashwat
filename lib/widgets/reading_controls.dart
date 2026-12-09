@@ -6,12 +6,13 @@ import '../theme.dart';
 import 'l10n_ext.dart';
 
 /// Header button shape shared by Language, Text size and Settings, so the
-/// three always match: a 48 px circle, the same in Simple and Full view
-/// (Nabarun, 8 Dec 2026; replaces the captioned squares from D23).
+/// three always match: a 56 px circle, the same in Simple and Full view
+/// (Nabarun, 8 to 9 Dec 2026; replaces the captioned squares from D23 and
+/// keeps their size).
 ShapeBorder get headerButtonShape =>
     CircleBorder(side: BorderSide(color: Palette.line));
 
-const double headerButtonSide = 48;
+const double headerButtonSide = 56;
 
 /// One header button: [child] centred in the shared round shape.
 class HeaderButton extends StatelessWidget {
@@ -77,7 +78,7 @@ class TextSizeButton extends StatelessWidget {
             glyph,
             textScaler: TextScaler.noScaling,
             style: TextStyle(
-              fontSize: 15,
+              fontSize: 20,
               fontWeight: FontWeight.w700,
               height: 1.1,
               color: Palette.text,
@@ -88,7 +89,7 @@ class TextSizeButton extends StatelessWidget {
             textScaler: TextScaler.noScaling,
             style: TextStyle(
               fontFamily: 'Hind',
-              fontSize: 10,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               height: 1.1,
               color: Palette.saffron,
