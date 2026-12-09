@@ -73,6 +73,7 @@
   "switchToSimple": "সহজ পাঠ",
   "switchToFull": "সব সুবিধা",
   "verseRange": "{start} থেকে {end}",
+  "verseRangeEnd": "থেকে {end}",
   "groupNote": "একসঙ্গে পড়ুন: {range}",
   "themeLabel": "হালকা না গাঢ়",
   "themePhone": "ফোনের মতো",

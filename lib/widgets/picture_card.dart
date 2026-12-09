@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../state/scope.dart';
 import '../theme.dart';
 
 /// Placeholder picture card. The real cards will be hand-checked images made
@@ -37,10 +38,33 @@ class PictureCard extends StatelessWidget {
   static const aspect = 2.0;
   static const maxHeight = 280.0;
   static const maxScreenFraction = 0.2;
+
+  /// Screens shorter than this (in dp) are "short": there, bigger text
+  /// makes the picture smaller, so the meaning still starts above the fold
+  /// (D29). At 1.75x text on a 640 dp phone the cap is about 11%.
+  static const shortScreen = 720.0;
+
+  /// The largest share of the screen height the picture may take.
+  static double screenFraction(double screenHeight, double textScale) =>
+      screenHeight < shortScreen && textScale > 1
+      ? maxScreenFraction / textScale
+      : maxScreenFraction;
+
+  /// In dark mode the picture is dimmed a little, so a light card is not the
+  /// brightest thing on a dark screen (D29).
+  static const darkDim = 0.15;
   final BorderRadius borderRadius;
 
   @override
   Widget build(BuildContext context) {
+    final screenH = MediaQuery.sizeOf(context).height;
+    final textScale =
+        context
+            .dependOnInheritedWidgetOfExactType<AppScope>()
+            ?.notifier
+            ?.textScale ??
+        1.0;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Semantics(
       image: true,
       label: semanticLabel,
@@ -50,28 +74,29 @@ class PictureCard extends StatelessWidget {
           builder: (context, box) => SizedBox(
             height: math.min(
               box.maxWidth / aspect,
-              math.min(
-                maxHeight,
-                MediaQuery.sizeOf(context).height * maxScreenFraction,
-              ),
+              math.min(maxHeight, screenH * screenFraction(screenH, textScale)),
             ),
             width: double.infinity,
-            child: chapter == null
-                ? CustomPaint(painter: _ScenePainter(motif, seed))
-                : Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      CustomPaint(painter: _ScenePainter(motif, seed)),
-                      ColoredBox(
-                        color: HSLColor.fromAHSL(
-                          0.22,
-                          (chapter! * 37) % 360.0,
-                          0.6,
-                          0.45,
-                        ).toColor(),
-                      ),
-                    ],
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                CustomPaint(painter: _ScenePainter(motif, seed)),
+                if (chapter != null)
+                  ColoredBox(
+                    color: HSLColor.fromAHSL(
+                      0.22,
+                      (chapter! * 37) % 360.0,
+                      0.6,
+                      0.45,
+                    ).toColor(),
                   ),
+                if (dark)
+                  ColoredBox(
+                    key: const ValueKey('picture-dark-dim'),
+                    color: Colors.black.withValues(alpha: darkDim),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

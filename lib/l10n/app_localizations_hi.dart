@@ -277,6 +277,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String verseRangeEnd(String end) {
+    return 'से $end';
+  }
+
+  @override
   String groupNote(String range) {
     return 'साथ में पढ़ें: $range';
   }

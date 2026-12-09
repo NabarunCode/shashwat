@@ -70,6 +70,12 @@ const pictureAspect = 2.0;
 const pictureMaxPx = 280.0;
 const pictureMaxScreenFraction = 0.2;
 
+/// D29 (9 Dec 2026): on short screens (under 720 dp high) bigger text makes
+/// the picture smaller (20% divided by the text size), so the meaning starts
+/// above the fold. In dark mode the picture is dimmed by 15%.
+const pictureShortScreenPx = 720.0;
+const pictureDarkDim = 0.15;
+
 /// D27: on tablets and sideways phones the app is at most 600 dp wide,
 /// centred, so lines stay readable. No phone is that wide.
 const maxReadingWidthPx = 600.0;
@@ -414,12 +420,15 @@ void main() {
   });
 
   group('Pictures 2:1 on every screen size (D26)', () {
-    void checkPicture(WidgetTester t, String where) {
+    void checkPicture(WidgetTester t, String where, {double textScale = 1}) {
       final screenH = (t.view.physicalSize / t.view.devicePixelRatio).height;
       final size = t.getSize(find.byType(PictureCard).first);
+      final fraction = screenH < pictureShortScreenPx && textScale > 1
+          ? pictureMaxScreenFraction / textScale
+          : pictureMaxScreenFraction;
       final want = math.min(
         size.width / pictureAspect,
-        math.min(pictureMaxPx, screenH * pictureMaxScreenFraction),
+        math.min(pictureMaxPx, screenH * fraction),
       );
       expect(
         size.height,
@@ -429,6 +438,26 @@ void main() {
             'capped at $pictureMaxPx px and 20% of $screenH px',
       );
     }
+
+    testWidgets('short screen, 1.75x text: smaller picture (D29)', (t) async {
+      await startApp(
+        t,
+        Phone.small,
+        readerPrefs(mode: 'simple', lang: 'bn', dark: true, textStep: 3),
+      );
+      checkPicture(t, 'simple small 1.75x', textScale: 1.75);
+      expect(
+        find.byKey(const ValueKey('picture-dark-dim')),
+        findsWidgets,
+        reason: 'dark mode dims the picture (D29)',
+      );
+    });
+
+    test('locked numbers match the app (D26, D29)', () {
+      expect(PictureCard.shortScreen, pictureShortScreenPx);
+      expect(PictureCard.darkDim, pictureDarkDim);
+      expect(PictureCard.maxScreenFraction, pictureMaxScreenFraction);
+    });
 
     for (final phone in [Phone.small, Phone.normal, ...Phone.others]) {
       testWidgets('Simple ${phone.name}', (t) async {

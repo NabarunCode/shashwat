@@ -62,7 +62,9 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Full reading: every verse in order (default).
 - Wisdom path: 655 of 700 verses. All of Krishna's teaching, Arjuna's questions
   and his crisis, and a few key narrated verses (1.1, 1.47, 11.12, 11.13,
-  18.74, 18.76 to 18.78). Skips battle scenes, lists of warriors and 1.33 to 1.44.
+  18.74, 18.76 to 18.78). Skips battle scenes, lists of warriors and 1.33 to
+  1.44, except 1.35 (Arjuna will not kill even for the three worlds), which
+  stays on the path (corrected 9 Dec 2026 to match the data, D29).
 - Data: `kind` and `wisdom` on every verse, `wisdom_count` per chapter.
 - The daily verse can also draw from the Wisdom path.
 
@@ -408,6 +410,33 @@ nothing was being fixed (Nabarun, 9 Dec).
   as "What's new" when the workflow uploads. `CHANGELOG.md`
   holds the history before 1.1.0.
 - The next build (PRs 17 to 19) is 1.1.0.
+
+### D29. ChatGPT review fixes: reading groups, full passage, big text (9 Dec 2026)
+ChatGPT reviewed the app; Claude checked each point against the code and
+Nabarun approved the fixes (9 Dec).
+- Reading groups (D10) are one page on the Full verse screen too, as in
+  Simple: all verses of the group in one passage, each verse's own number
+  small and teal before its words. Next goes to the verse after the group
+  (1.26 to 1.30, then 1.31). Chapter and Favourites lists show a group once
+  ("1.26" over "to 1.30"). A group is starred on its first verse.
+- "Read the full passage" shows every verse of the passage, also on the
+  Wisdom path (before, 1.1 to 1.11 showed only 1.1). Back returns to where
+  the reader was.
+- Big text on short screens (under 720 dp high): the picture's height cap
+  is 20% of the screen divided by the text size (about 11% at 1.75x), so
+  the meaning starts above the fold (D18). Tablets and taller phones keep
+  D26 as it was.
+- Dark mode dims the picture by 15%, so a light card is not the brightest
+  thing on a dark screen.
+- 18.66 *mā śucaḥ* is "do not grieve" in every language: Hindi
+  "शोक मत करो", Bengali "শোক কোরো না" (they said "fear"). 16.5 has the same
+  words and now says the same in all three (it said "worry").
+  For the scholar to confirm. Also for her: 1.46 *dhārtarāṣṭrāḥ* is
+  "Dhritarashtra's sons" in English but "brothers" in Hindi and Bengali,
+  and "cousins" in English 1.36, 1.37 and 2.6 (left as is).
+- Locked in `test/design_lock_test.dart` (short screen 720 dp, dark dim
+  0.15); `test/reading_groups_test.dart` checks groups, the full passage
+  and 18.66.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
