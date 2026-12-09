@@ -391,6 +391,13 @@ slips to be caught automatically, every time, without him.
   the same PR.
 - Cost: about 3 to 4 Linux minutes a PR, inside GitHub Free's 2,000 a month.
   Pictures for the PR comments live on the `ui-diffs` branch, never merged.
+- Update 9 Dec 2026 (Nabarun: he will not click an approval on every PR):
+  the `ui-approved` label and the yellow "UI approval" status are gone.
+  The design lock stays a hard red failure, and so does a screen that
+  changed while `test/goldens/` was not updated. Intended picture changes
+  are informational: the guard still posts before/after on the PR, and the
+  thread making the change shows Nabarun the before/after in chat. His OK
+  in chat is the approval; no label or click on GitHub.
 
 ### D28. A new version name for every Play build (9 Dec 2026)
 Builds 7, 11 and 12 all showed "1.0.1" in Play Console, which looked as if

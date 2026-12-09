@@ -14,7 +14,7 @@
 - [ ] `flutter test --tags golden` passes. Screens whose pictures changed on
       purpose (each one looked at):
       <!-- e.g. simple-*-small: Next button 4 px taller (D28) -->
-- [ ] The UI guard comment on this PR shows only the changes listed above.
-      Nabarun adds `ui-approved` after looking; never add it yourself.
+- [ ] The UI guard comment on this PR shows only the changes listed above,
+      and Nabarun has OK'd them in chat (no label needed).
 
 ## Tests
