@@ -25,10 +25,10 @@
 # Console and testers always see that something changed.
 # - pubspec.yaml holds MAJOR.MINOR (e.g. 1.1.0). Raise MINOR by hand for a
 #   release with new features; set the patch there to 0.
-# - The patch counts up automatically: one more than the highest tag
-#   vMAJOR.MINOR.* (so 1.1.0, 1.1.1, 1.1.2 ...). After a successful upload
-#   from main the build is tagged vX.Y.Z and a GitHub release lists what
-#   changed (the merged PR titles since the last version).
+# - The patch counts up automatically: the number of app changes merged
+#   since the version line changed (so 1.1.0, 1.1.1, 1.1.2 ...). Every build
+#   from main is tagged vX.Y.Z with a GitHub release listing what changed
+#   (the merged PR titles since the last version), uploaded or not.
 # - The same list goes to Play as "What's new" for testers.
 # - The version code is this workflow's run number, always higher than the
 #   last, as Play needs.
@@ -67,8 +67,12 @@ jobs:
         run: |
           BASE=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           MM=${BASE%.*}
-          LAST=$(git tag -l "v$MM.*" | sed "s/^v$MM\.//" | grep -E '^[0-9]+$' | sort -n | tail -1)
-          if [ -z "$LAST" ]; then PATCH=${BASE##*.}; else PATCH=$((LAST + 1)); fi
+          # Patch = app changes merged since the version line last changed,
+          # so every build from main gets the next number with no tags or
+          # uploads needed (1.1.0 for the commit that set 1.1.0, then 1.1.1 ...).
+          SINCE=$(git log -1 --format=%H -G'^version:' -- pubspec.yaml)
+          PATCH=$(( ${BASE##*.} + $(git rev-list --count "$SINCE"..HEAD -- \
+            lib android assets data/gita.json pubspec.yaml pubspec.lock) ))
           NAME="$MM.$PATCH"
           PREV=$(git tag -l 'v*' --sort=-v:refname | head -1)
           # Before the first tag: the last 1.0.1 build (code 12, PR 17).
@@ -177,11 +181,14 @@ jobs:
           whatsNewDirectory: whatsnew
 
       - name: Tag the version and list what changed (D28)
-        if: steps.play.outputs.upload == 'true'
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.ver.outputs.name }}
         run: |
+          if git ls-remote --exit-code --tags origin "v$NAME" > /dev/null; then
+            echo "v$NAME already tagged (a re-run)."; exit 0
+          fi
           git tag "v$NAME" "$GITHUB_SHA"
           git push origin "v$NAME"
           gh api "repos/${{ github.repository }}/releases" -f tag_name="v$NAME" \
