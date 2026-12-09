@@ -175,36 +175,26 @@ class LanguageGlyphs extends StatelessWidget {
 /// The language button: same size and outline as the Settings button next
 /// to it, showing the tilted অ A अ.
 class LanguageButton extends StatelessWidget {
-  const LanguageButton({super.key, this.big = false});
-  final bool big;
+  const LanguageButton({super.key});
 
   @override
   Widget build(BuildContext context) => HeaderButton(
-    big: big,
-    caption: big ? context.l10n.captionLanguage : null,
     tooltip: context.l10n.languageLabel,
     onTap: () => showLanguageSheet(context),
-    child: LanguageGlyphs(size: headerButtonSide(big: big)),
+    child: LanguageGlyphs(size: headerButtonSide),
   );
 }
 
 /// The Settings button, same shape as the language and text size buttons.
 class SettingsButton extends StatelessWidget {
-  const SettingsButton({super.key, this.big = false, required this.onTap});
-  final bool big;
+  const SettingsButton({super.key, required this.onTap});
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => HeaderButton(
-    big: big,
-    caption: big ? context.l10n.captionSettings : null,
     tooltip: context.l10n.settings,
     onTap: onTap,
-    child: Icon(
-      Icons.settings_outlined,
-      size: big ? 26 : 22,
-      color: Palette.text,
-    ),
+    child: Icon(Icons.settings_outlined, size: 26, color: Palette.text),
   );
 }
 

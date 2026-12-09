@@ -140,16 +140,22 @@ class TodayTab extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.appName,
-                    style: TextStyle(
-                      // Gotu has no Bengali letters.
-                      fontFamily: lang == ContentLanguage.bn
-                          ? bodyFontFor(lang)
-                          : titleFont,
-                      fontSize: 24,
-                      height: 1.2,
-                      color: Palette.saffron,
+                  // Never wraps: shrinks to fit beside the header buttons.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      l10n.appName,
+                      maxLines: 1,
+                      style: TextStyle(
+                        // Gotu has no Bengali letters.
+                        fontFamily: lang == ContentLanguage.bn
+                            ? bodyFontFor(lang)
+                            : titleFont,
+                        fontSize: 24,
+                        height: 1.2,
+                        color: Palette.saffron,
+                      ),
                     ),
                   ),
                   Text(

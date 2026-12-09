@@ -290,6 +290,7 @@ your panel", 8 Dec) and the recommended answer to each open call.
 - The optional Play Integrity and device checks in Play Console were
   deliberately left off.
 
+<<<<<<< HEAD
 ### D26. Picture-card style and prompt pack (9 Dec 2026)
 - Nabarun found the placeholder pictures vague and repetitive (the same sun
   and birds every few cards). Real cards will replace them, made in the home
@@ -314,6 +315,33 @@ your panel", 8 Dec) and the recommended answer to each open call.
   cut the subject. Height stops at 280 px on tablets and at a fifth of the
   screen height on short phones. Approved by Nabarun from before/after
   screens on 9 Dec 2026.
+- Model: Qwen-Image (Apache 2.0), rendered on Hugging Face GPUs (his
+  home RTX 4070 has 12 GB, too small for it). Small paid runs; the cost of
+  each batch is reported before it starts.
+- Verses outside the 108 (9 Dec 2026, "perfecto"): one halftone mural per
+  chapter with about 5 variations, built from the chapter's own scenes and
+  symbols, plus speaker symbols so the card shows who speaks: Krishna as
+  flute, peacock feather or Krishna blue; Arjuna as the Gandiva bow or
+  Devadatta conch; Sanjaya as the chariot or a lamp; Dhritarashtra as the
+  palace. Variations rotate so neighbouring verses never share a picture.
+=======
+### D25. Same round header buttons in both views; fluid swipe (8 Dec 2026)
+- Simple view's Language, Text size and Settings buttons are now the same
+  round buttons as Full view, with no words under them, all 56 px (the old
+  Simple size; Full grew from 48 px, 9 Dec at Nabarun's ask). The A+ button
+  still shows the level (1x to 1.75x). Nabarun's call: he prefers the round
+  icons and one look in both views. This overrules the D23 panel advice
+  (squares with captions for elders); the buttons keep their spoken labels
+  and long-press tooltips for screen readers.
+- Swiping between verses now turns like a page: the verse follows the
+  finger, the next one slides in beside it, and it settles with a soft spring
+  (no bounce). A short drag springs back. Previous and Next play the same
+  slide (320 ms). The page leaving fades a little and drifts back. In Simple
+  view the header stays put while the verse moves. The full verse screen uses
+  the same feel. With Android "Remove animations" on, nothing fades and the
+  buttons move at once.
+- Each new verse opens at its top.
+>>>>>>> origin/main
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

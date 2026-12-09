@@ -83,7 +83,8 @@ in Kolkata, India.
   D21 Second phone test (resume, swipe, text size, favourites). D22 Hindi
   and Bengali Plain meanings, drafts for scholar review. D23 UX panel
   changes (bottom bar Today / Read / Feelings, Tele-MANAS helpline).
-  D24 Play Integrity and device checks left off. Design decisions are
+  D24 Play Integrity and device checks left off. D25 round header buttons
+  in both views (no captions) and a page-like swipe that follows the finger. Design decisions are
   logged too; read docs/DECISIONS.md for the details.
 
 Pending, not locked: how test builds run on the owner's PC (cloud containers
@@ -116,8 +117,8 @@ Current progress is in `docs/STATUS.md`: read it first. On `main`:
   Package `in.shashwat.gita` (D11). The app bundles `data/gita.json`.
 
 Live: closed test on Play (D15). Every app change merged to main is built,
-signed and uploaded to the closed test (D20). Open items: round header
-icons with no labels, smoother swipe animation, real picture cards.
+signed and uploaded to the closed test (D20). Open items: real picture
+cards. Round header icons and the fluid swipe are in D25.
 See `docs/STATUS.md` for the current picture.
 
 ## 7. Data schema (data/gita.json, schema_version 1)

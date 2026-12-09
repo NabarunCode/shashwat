@@ -475,15 +475,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chaptersButton => 'অধ্যায়';
 
   @override
-  String get captionLanguage => 'ভাষা';
-
-  @override
-  String get captionText => 'বড় লেখা';
-
-  @override
-  String get captionSettings => 'সেটিংস';
-
-  @override
   String get feelExam => 'পরীক্ষার আগে';
 
   @override

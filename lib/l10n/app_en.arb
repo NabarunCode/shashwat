@@ -319,9 +319,6 @@
   "showRoman": "Show the verse in roman letters too",
   "showRomanHint": "A line under the Sanskrit, to help with pronunciation.",
   "chaptersButton": "Chapters",
-  "captionLanguage": "Language",
-  "captionText": "Text size",
-  "captionSettings": "Settings",
   "feelExam": "Before an exam",
   "feelHurt": "Hurt by someone close"
 }
