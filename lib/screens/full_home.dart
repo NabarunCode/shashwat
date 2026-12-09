@@ -572,10 +572,9 @@ class TodayVerseCard extends StatelessWidget {
 
   static void openPassage(BuildContext context, Verse verse) {
     final library = AppScope.library(context);
-    final list = library.passageOf(
-      verse,
-      wisdomOnly: AppScope.state(context).wisdomOnly,
-    );
+    // Asked for the full passage, so every verse in it shows, on the Wisdom
+    // path too (D29). Back returns to where the reader was.
+    final list = library.passageOf(verse);
     openVerse(
       context,
       verse,

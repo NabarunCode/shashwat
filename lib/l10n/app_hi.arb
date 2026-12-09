@@ -73,6 +73,7 @@
   "switchToSimple": "सरल रूप",
   "switchToFull": "पूरा रूप",
   "verseRange": "{start} से {end}",
+  "verseRangeEnd": "से {end}",
   "groupNote": "साथ में पढ़ें: {range}",
   "themeLabel": "हल्का या गहरा",
   "themePhone": "फ़ोन जैसा",

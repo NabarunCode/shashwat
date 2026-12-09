@@ -63,10 +63,14 @@ Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
 Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
 UI guard (D27): design lock test + 83 golden screenshots on every PR, with
-before/after pictures; changed pictures need the `ui-approved` label.
+before/after pictures; Nabarun approves visual changes in chat, no label.
 Versions (D28): every Play build gets a new version name automatically
 (MAJOR.MINOR in pubspec, patch from tags); PR titles become "What's new",
 so write them in plain words.
+ChatGPT review fixes (D29): reading groups are one page in Full view too,
+"Read the full passage" shows every verse on the Wisdom path, smaller
+picture at big text on short screens, dimmer picture in dark mode, 18.66
+and 16.5 "do not grieve" in Hindi and Bengali.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
 Reading groups: linked verses shown as one card, numbers kept (D10).
@@ -91,9 +95,10 @@ Pending: on-device build route.
   changed and why.
 - A locked value changes only with Nabarun's OK: add a DECISIONS.md entry
   and change the number in the design lock test in the same PR.
-- Never merge a PR with the UI guard red or "UI approval" still pending,
-  and never add `ui-approved` yourself: that label is Nabarun's look at
-  the before/after pictures.
+- A visual change needs Nabarun's OK in chat before merging: show him the
+  before/after pictures (2 or 3 clear pairs, not a contact sheet) and say
+  which screens changed and why. His chat OK is the approval; there is no
+  label or GitHub click. Never merge with the UI guard red.
 
 ## How to work with Nabarun
 - Verify facts (Play policy, prices, licences, dates) with a web search before

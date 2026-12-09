@@ -279,6 +279,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String verseRangeEnd(String end) {
+    return 'to $end';
+  }
+
+  @override
   String groupNote(String range) {
     return 'Read together: $range';
   }

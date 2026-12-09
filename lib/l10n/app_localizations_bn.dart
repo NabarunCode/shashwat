@@ -278,6 +278,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String verseRangeEnd(String end) {
+    return 'থেকে $end';
+  }
+
+  @override
   String groupNote(String range) {
     return 'একসঙ্গে পড়ুন: $range';
   }

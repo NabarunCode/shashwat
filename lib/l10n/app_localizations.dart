@@ -535,6 +535,12 @@ abstract class AppLocalizations {
   /// **'{start} to {end}'**
   String verseRange(String start, String end);
 
+  /// Second line of a linked group's number in verse lists, under the first verse, e.g. "to 1.30".
+  ///
+  /// In en, this message translates to:
+  /// **'to {end}'**
+  String verseRangeEnd(String end);
+
   /// No description provided for @groupNote.
   ///
   /// In en, this message translates to:
