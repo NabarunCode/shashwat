@@ -276,8 +276,8 @@
   {
    "id": "3.35",
    "title": "Your own dharma",
-   "subject": "A fish swimming in a clear pond below and a bird flying in open sky above, each at home in its own place.",
-   "framing": "split",
+   "subject": "A calm pond in open country: a fish swimming just under the clear water surface, and a swallow gliding in the open sky above the same pond, each at home in its own place.",
+   "framing": "wide",
    "key": "aqua",
    "people": false
   },
@@ -324,8 +324,8 @@
   {
    "id": "4.11",
    "title": "Every path leads home",
-   "subject": "Many winding paths from all sides of a valley climbing up one mountain to a single lit hilltop temple.",
-   "framing": "top-down",
+   "subject": "Many winding paths from all sides of a valley climbing one mountain to a small Indian stone temple at the summit, with a curved shikhara spire and a saffron flag, lit softly.",
+   "framing": "wide",
    "key": "cream",
    "people": false
   },
@@ -428,7 +428,7 @@
   {
    "id": "6.11",
    "title": "A steady seat",
-   "subject": "A simple low meditation seat in a forest clearing: a mat of kusha grass with a folded deer-coloured cloth on top, on clean swept ground.",
+   "subject": "A simple low meditation seat in a quiet forest clearing: a flat mat of pale kusha grass with a folded plain ochre cloth laid on top, on clean swept ground.",
    "framing": "still life",
    "key": "teal",
    "people": false
@@ -484,8 +484,8 @@
   {
    "id": "7.4",
    "title": "Eight elements",
-   "subject": "Eight nested rings like a mandala: earth, water, fire, air and space, then three faint glowing rings for mind, intellect and ego.",
-   "framing": "top-down",
+   "subject": "Eight soft concentric circles like ripples of light on a plain background: an inner ring of brown earth, then rings of water, flame, pale air and deep space, and three faint glowing outer rings.",
+   "framing": "centred",
    "key": "cream",
    "people": false
   },
@@ -572,8 +572,8 @@
   {
    "id": "9.27",
    "title": "Whatever you do, offer it",
-   "subject": "Everyday tools laid in a neat circle and garlanded with marigolds: a plough blade, a writing reed, a broom, a cooking pot and a spindle.",
-   "framing": "top-down",
+   "subject": "On a plain woven mat, everyday tools laid in a neat circle and garlanded with marigolds: a plough blade, a writing reed, a broom, a cooking pot and a spindle.",
+   "framing": "still life",
    "key": "terracotta",
    "people": false
   },
@@ -612,8 +612,8 @@
   {
    "id": "10.20",
    "title": "In the heart of all",
-   "subject": "A ring of many different animals and birds sitting in a circle around a single soft glow at the centre, all turned toward it.",
-   "framing": "top-down",
+   "subject": "On open grassland at dusk, a ring of many different animals and birds sitting in a circle around a single soft glow at the centre, all turned toward it.",
+   "framing": "centred",
    "key": "cream",
    "people": false
   },
@@ -676,7 +676,7 @@
   {
    "id": "12.8",
    "title": "Rest your mind in me",
-   "subject": "An arrow resting exactly at the centre of a round target of woven straw.",
+   "subject": "Drawn as flat shapes: an arrow resting exactly at the centre of a round target made of coiled woven straw, standing in an open field.",
    "framing": "close-up",
    "key": "cream",
    "people": false
@@ -716,7 +716,7 @@
   {
    "id": "13.32",
    "title": "Space is never stained",
-   "subject": "Smoke and dust drifting through a perfectly clear blue sky, the sky itself untouched and clean.",
+   "subject": "Wisps of smoke and dust drifting through a wide pale sky above a quiet plain, the sky around them clean, calm and still.",
    "framing": "wide",
    "key": "aqua",
    "people": false
@@ -732,7 +732,7 @@
   {
    "id": "14.5",
    "title": "Three qualities",
-   "subject": "Three ropes, one white, one red and one black, braided together and tied around a small bird's leg as it tries to fly.",
+   "subject": "Three ropes, one white, one muted brick-red and one dark grey, braided together and tied around the leg of a small sparrow as it tries to fly.",
    "framing": "close-up",
    "key": "terracotta",
    "people": false
@@ -748,10 +748,11 @@
   {
    "id": "15.1",
    "title": "The upside-down tree",
-   "subject": "A great fig tree upside down, its roots spreading in the sky above and its branches and leaves hanging down toward the earth.",
+   "subject": "A great fig tree standing alone on a plain off-white background with no horizon: its wide roots spreading out on both sides, its broad crown of large leaves and small hanging figs.",
    "framing": "centred",
    "key": "teal",
-   "people": false
+   "people": false,
+   "flip_vertical": true
   },
   {
    "id": "15.3",
@@ -828,8 +829,8 @@
   {
    "id": "17.20",
    "title": "A gift given rightly",
-   "subject": "A hand offering a bowl of water to a tired traveller at a roadside at midday, both seen from the side as simple silhouettes.",
-   "framing": "close-up",
+   "subject": "Two simple silhouettes by a dusty village roadside at midday under a neem tree: an older person in a dhoti and shawl offers a clay bowl of water to a tired traveller carrying a cloth bundle.",
+   "framing": "side view",
    "key": "terracotta",
    "people": true
   },
@@ -852,7 +853,7 @@
   {
    "id": "18.61",
    "title": "Riding the wheel",
-   "subject": "A great wooden wheel turning slowly with many tiny figures riding along its rim, a soft light at its hub.",
+   "subject": "A large old wooden spinning wheel, a charkha, turning slowly in soft light, with many tiny seated figures along its rim like beads, and a soft light glowing at its hub.",
    "framing": "centred",
    "key": "teal",
    "people": true

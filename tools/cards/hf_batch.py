@@ -56,6 +56,8 @@ def main():
             seed = ch * 1000 + v * 10 + k
             img = pipe(prompt=prompt, width=1664, height=832, num_inference_steps=8, true_cfg_scale=1.0,
                        generator=torch.Generator("cuda").manual_seed(seed)).images[0]
+            if c.get("flip_vertical"):  # e.g. 15.1: draw a normal tree, then turn it upside down
+                img = img.transpose(1)  # Image.FLIP_TOP_BOTTOM
             img.save(f"out/{c['id']}-s{seed}.jpg", "JPEG", quality=90)
         print("done", c["id"], flush=True)
         if n % 12 == 0 or n == len(cards):  # upload as we go, so a crash loses little
