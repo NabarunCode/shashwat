@@ -48,7 +48,8 @@ def main():
     pipe.load_lora_weights("lightx2v/Qwen-Image-Lightning", weight_name="Qwen-Image-Lightning-8steps-V1.0.safetensors")
 
     os.makedirs("out", exist_ok=True)
-    for c in cards:
+    api = HfApi()
+    for n, c in enumerate(cards, 1):
         ch, v = (int(x) for x in c["id"].split("."))
         prompt = build_prompt(pack, c)
         for k in range(a.tries):
@@ -57,7 +58,8 @@ def main():
                        generator=torch.Generator("cuda").manual_seed(seed)).images[0]
             img.save(f"out/{c['id']}-s{seed}.jpg", "JPEG", quality=90)
         print("done", c["id"], flush=True)
-    HfApi().upload_folder(folder_path="out", repo_id=a.repo, repo_type="dataset", path_in_repo=a.tag)
+        if n % 12 == 0 or n == len(cards):  # upload as we go, so a crash loses little
+            api.upload_folder(folder_path="out", repo_id=a.repo, repo_type="dataset", path_in_repo=a.tag)
     print("DONE")
 
 
