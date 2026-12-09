@@ -140,47 +140,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                               color: Palette.saffron,
                             ),
                           ),
-<<<<<<< HEAD
-                          const LanguageButton(big: true),
-                          const SizedBox(width: 8),
-                          const TextSizeButton(big: true),
-                          const SizedBox(width: 8),
-                          SettingsButton(
-                            big: true,
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const SettingsScreen(),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      _VerseHeading(
-                        label: [
-                          isToday ? l10n.todayLabel : l10n.verseLabel,
-                          if (state.wisdomOnly) l10n.pathWisdom,
-                        ].join(' · '),
-                        number: id,
-                        size: size,
-                        favouriteId: group.first.id,
-                        backToToday: isToday
-                            ? null
-                            : () => state.lastVerseId = null,
-                      ),
-                      const SizedBox(height: 14),
-                      PictureCard(
-                        motif: verse.pictureMotif,
-                        seed: verse.id,
-                        semanticLabel: l10n.pictureLabel(id),
-                        borderRadius: BorderRadius.circular(20),
-                        chapter: verse.chapter,
-                      ),
-                      const SizedBox(height: 14),
-                      if (fallbackNote != null) ...[
-=======
                         ),
->>>>>>> origin/main
                         Text(
                           date,
                           maxLines: 1,
@@ -381,9 +341,6 @@ class _SimpleVersePage extends StatelessWidget {
             motif: verse.pictureMotif,
             seed: verse.id,
             semanticLabel: l10n.pictureLabel(id),
-            // A short banner, so the meaning shows without scrolling;
-            // shorter still on small phones.
-            height: MediaQuery.sizeOf(context).height < 720 ? 72 : 110,
             borderRadius: BorderRadius.circular(20),
             chapter: verse.chapter,
           ),
