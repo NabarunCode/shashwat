@@ -489,6 +489,18 @@ Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
   "আওয়াজ খুব কম। শুনতে হলে ভলিউম বাড়ান।"
 - Design reference: infographic at
   https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS
+- Grouped pages (reading groups, "Read the full passage", Wisdom path)
+  have one Listen that plays a playlist, chant then meaning, verse by verse
+  (2.20 chant, 2.20 meaning, 2.21 chant, ...), about half a second apart.
+  The verse being read is highlighted. The whole group is fetched before
+  it plays. Nabarun chose this order (A) on 10 Dec over all chants first.
+- On the phone, files keep the server layout in the app's private storage:
+  `audio/v1/{sa,en,hi,bn}/{chapter}/{verse}.opus` (for example
+  `audio/v1/sa/02/2.47.opus`). A small index file lists every file's size
+  and SHA-256 checksum. Downloads are checked against it (a bad or partial
+  file is discarded and fetched again), and a re-recorded verse replaces
+  only that file. `v1` allows a later full voice set without mixing.
+  Settings shows the space used.
 
 ### D32. Release notes with every build (10 Dec 2026)
 Nabarun: every build hand-off must come with release notes, kept in the repo,
@@ -529,9 +541,19 @@ structure.
 ### D35. Bengali voice: a cloned Kolkata voice (10 Dec 2026)
 - All Indic Parler Bengali voices (Aditi, Arjun and the rest) rejected.
   Nabarun liked Arjun's deep style but not the voice itself.
-- Chosen: clone a real Kolkata male voice with IndicF5 (MIT), from a
-  person who agrees in writing. Reference clips come from the 4-clip
-  phonetic script; no clips are used without that written consent.
+- Chosen: clone a real Kolkata male voice. Nabarun records his own voice
+  (10 Dec), so no separate consent form is needed. Reference clips: the
+  4-clip script in project files `audio-samples/bengali-voice-clone-script.md`,
+  8 to 11 seconds each (these models cut the reference at about 12 s),
+  1 second of silence at the end, 2 or 3 takes per clip. Clip 3 (calm Gita
+  advice) is the closest match to the real job.
+- Model bake-off before the full render: the same clip and the same 3 verses
+  through IndicF5 (AI4Bharat, MIT, trained partly on Indian Bengali) and
+  BanglaBox `Banglabox/chatterbox-bangla-tts` (MIT; scores higher than
+  IndicF5 in its own paper, arXiv 2610.09211, but trained on Bangladeshi
+  speech). Nabarun picks by ear, judging the Kolkata pronunciation most.
+  Not usable: DhVaani (non-commercial licence), svara-TTS (no clear
+  licence), Vachana (not open).
 - Fallback: Google Chirp 3 HD bn-IN male voices.
 - Rejected: Gemini voices (Bangladeshi accent only). Rule: Bengali audio
   is Kolkata accent only, never Bangladeshi.
@@ -556,6 +578,67 @@ re-run on every push to main. From now on:
   label changes. Every PR workflow cancels a run when a newer push arrives.
 - Doc-only pull requests run nothing.
 - Expected cost: about 10 minutes per app-PR push, about 8 per Play build.
+
+### D38. Audio loudness gate (10 Dec 2026)
+Nabarun heard that the Hindi audio was far too quiet. Measured: Hindi -33 to
+-38 LUFS, English -15 to -19 (peaks up to 0 dBTP), Sanskrit -16 to -17. The
+full render had only been checked for file counts, and no review step
+listened to audio. From now on:
+- Every audio file in every language and voice is normalised to -16 LUFS
+  integrated, true peak at or below -1.5 dBTP, Opus 32 kbps mono.
+- An automatic gate (`tools/audio/loudness.py`) measures every file before a
+  batch is uploaded or handed off: outside -16 LUFS ±1, a peak above
+  -1.5 dBTP, or shorter than 1 s fails the whole batch.
+- Hand-offs quote the gate numbers. Nabarun must never be the one to find a
+  measurable fault; the same rule applies to any generated batch (audio,
+  pictures): check it objectively before showing it.
+- All 2,103 rendered files (sa, en, hi) re-normalised on 10 Dec.
+
+### D39. Spoken Sanskrit by default, chant as an option (10 Dec 2026)
+Nabarun found the Vagdhenu chant too much like a South Indian puja
+recitation. Vagdhenu cannot change style (slower, more even and plain
+versions measured the same). He compared spoken Sanskrit samples and chose
+Aryan (Indic Parler-TTS, Apache-2.0): "Aryan recites slowly and steadily in
+a deep, calm, devotional voice", seed 7. Decided on his card:
+- Listen plays Aryan's spoken Sanskrit by default (`v1/sa-spoken/`).
+- Settings offers the Vagdhenu chant instead (`v1/sa/`, kept).
+- Every spoken verse must last 0.17 to 0.45 s per syllable, so a verse cut
+  short is re-rendered with another seed; then the D38 loudness gate.
+- Render of all 701 on Hugging Face, about $3. Pronunciation to be checked
+  by ear (Nabarun, and the Sanskrit reviewer when possible).
+
+### D40. Bengali voice: Nabarun's own voice with IndicF5 (10 Dec 2026)
+Nabarun recorded four clips of his own voice (no consent form needed). Both
+cloning models read 2.47, 2.20 and 18.66 from each clip. He chose IndicF5
+(ai4bharat, MIT): "Indic it is", because BanglaBox sounds Bangladeshi. This
+settles D35 (no Chirp 3 HD fallback needed).
+- Reference: his Track 37 recording of script clip 4, declipped and trimmed
+  (`input/bn-ref/track37.wav`), about 0.14 s per Bengali letter.
+- Text: our Plain Bengali meaning (D22) for all 701 verses -> `v1/bn/`.
+- Checks per verse: 0.09 to 0.20 s per letter, Whisper transcript at least
+  0.45 similar to the text (below 0.65 listed for review), else another
+  seed; then the D38 loudness gate on every batch.
+- Render of all 701 on Hugging Face (a10g-small), about $3.
+
+### D41. First-use tips and pinch to resize (10 Dec 2026)
+Nabarun asked whether the app should act out a tap on the language and
+text size buttons, like the swipe peek (D30). Recommendation, approved by
+him on 10 Dec: no fake taps (several demos in a row feel like an ad, and
+elders may think the app is acting on its own). Instead:
+- One tip at a time, spread over the first days: the swipe peek on day 1
+  as now; then a soft pulse on the button with a one-line bubble. The tip
+  never opens the menu or changes the size itself.
+- Text size tip: Simple view on the first open (after the swipe hint);
+  Full view after 30 s on one verse, or from the third open. Language
+  tip: from the second open.
+- Each tip shows once, goes the moment the control is used (or on a tap,
+  or after 12 s), and Settings "Show tips again" replays all of them.
+- No tip during Listen and none in the first 10 s.
+- Pinch with two fingers changes the text size, next to the A+ button.
+  Same steps (1× to 1.75×, D21), stops at the ends; the button shows the
+  same level.
+- Built in PR #33 (first logged there as D38). The visual change waits for
+  Nabarun's OK on the before/after pictures before merging.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

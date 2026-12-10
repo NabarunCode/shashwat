@@ -129,8 +129,10 @@ Settings (S10), top to bottom
 ├── Show all features now  [switch, debug builds only]
 ├── Promise line ("Free forever. No ads, no account, no tracking...")
 ├── About the texts  → S11
+├── Show tips again                      Planned (D41, PR #33)
+├── Sanskrit audio: Spoken · Chant       Planned (D39, Spoken default)
 ├── Download all audio (Wi-Fi only)      Planned (D31)
-└── Delete downloaded audio              Planned (D31)
+└── Delete downloaded audio              Planned (D31, shows space used)
 
 Read (S4) and Chapters (S6)
 ├── Reading path switch: Full reading · Wisdom path
