@@ -1,0 +1,31 @@
+# D32: every pull request that changes the app must add reader-facing
+# release notes under "## Unreleased" in docs/CHANGELOG.md.
+name: Release notes check
+
+on:
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'data/gita.json'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Unreleased has notes
+        run: |
+          awk '/^## Unreleased/{f=1;next} /^## /{f=0} f && /^- /' docs/CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error file=docs/CHANGELOG.md::Add a line under '## Unreleased' saying what readers will notice (D32)."
+            exit 1
+          fi
+          if grep -q '—' notes.md; then
+            echo "::error file=docs/CHANGELOG.md::No em dashes in release notes."
+            exit 1
+          fi
+          echo "Notes for the next build:"; cat notes.md

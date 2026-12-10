@@ -58,7 +58,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   audio" and "Delete downloaded audio"; a gentle note when volume is low.
   Bengali voice: Arjun (voice A) under evaluation, Parler default rejected.
 - Build 18 is skipped for Play; the next upload is the first audio build.
-- PR #28: release notes with every build (D32).
+- Release notes with every build (D32): `docs/CHANGELOG.md`, PR check, build files notes per code. Play has code 17.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
   picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).
   Gallery: https://claude.ai/artifact/WUHWsFXRywYTEHT4MTm5y1 . Chapter

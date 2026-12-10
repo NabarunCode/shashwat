@@ -490,6 +490,20 @@ Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
 - Design reference: infographic at
   https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS
 
+### D32. Release notes with every build (10 Dec 2026)
+Nabarun: every build hand-off must come with release notes, kept in the repo,
+without him having to ask.
+- `docs/CHANGELOG.md` holds reader-facing notes, one entry per Play build
+  ("## 1.1.5 (code 18), 9 Dec 2026"), English (India), no em dashes, at most
+  500 characters per build (Play's limit). Codes 16 to 18 backfilled.
+- Every pull request that changes the app adds lines under "## Unreleased";
+  the "Release notes check" workflow fails the PR without them.
+- "Build Play bundle" stops if "Unreleased" is empty, uses those lines for
+  the GitHub release, Play "What's new" (en-IN) and the run summary, then
+  files them under the new version and code and commits the changelog.
+- Every hand-off message carries the notes ready to paste. When Nabarun
+  skips builds, he gets every entry since the last code he uploaded.
+
 ### D33. First audio release: all 700 verses, rendered on Hugging Face (10 Dec 2026)
 - The first audio release covers all 700 verses at once, not a sample.
 - Rendered on Hugging Face paid compute (about $8 one-time), not on
