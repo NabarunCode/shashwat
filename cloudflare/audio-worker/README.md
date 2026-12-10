@@ -3,6 +3,8 @@
 Listen-mode audio for the app. The files live in a **private** Cloudflare R2
 bucket, `shashwat-audio`. This Worker is the only way in. It runs on the free
 `workers.dev` address: https://shashwat-audio.shashwat-app.workers.dev
+(account subdomain `shashwat-app`; deployed 10 Dec 2026 from Nabarun's PC,
+folder `OneDrive\projects\shashwat-cloudflare`).
 
 ```
 phone app ──signed GET──▶ Worker (free plan) ──one read──▶ R2 bucket (private)
@@ -23,7 +25,10 @@ Checked against Cloudflare's docs on 10 Dec:
 
 No custom domain, no r2.dev public URL, no routes, no paid plan, no cache
 rules. R2 is the only part that *can* bill, which is why it is private and
-reachable only through the Worker.
+reachable only through the Worker. In the dashboard R2 shows as "R2 Paid"
+at $0: that is normal, R2 is always pay-as-you-go with a free allowance and
+no hard cap of its own. Workers is on the Free plan (no Workers Paid
+subscription), and that plan's daily cap is what bounds R2 reads.
 
 ## Who can get a file
 - **The app.** `GET /v1/<path>?t=<unix seconds>&s=<hex>`, where `s` is
@@ -36,7 +41,8 @@ reachable only through the Worker.
 - **Uploads.** `PUT /v1/<path>` with `authorization: Bearer <ADMIN_KEY>`,
   1 MB at most. `ADMIN_KEY` exists only on Nabarun's PC
   (`OneDrive\projects\shashwat-cloudflare\ADMIN_KEY.secret.txt`) and as a
-  Worker secret. Never commit it.
+  Worker secret. Never commit it. If it is lost, make a new one and set it
+  again with `wrangler secret put ADMIN_KEY`; nothing else changes.
 - Everything else: 403 (bad or missing signature), 404 (any path outside the
   layout below), 405 (other methods).
 
