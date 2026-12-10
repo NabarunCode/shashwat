@@ -15,7 +15,8 @@ TARGET_LUFS = -16.0
 LUFS_TOLERANCE = 1.0
 MAX_TRUE_PEAK = -1.5
 MIN_SECONDS = 1.0
-LIMIT_LINEAR = 0.5  # -6 dBFS sample peak: Opus 32k adds up to ~2 dB of peak overshoot
+# Limiter ceilings tried in order (about -2, -3, -4.4, -6 dBFS sample peak).
+LIMITS = (0.79, 0.7, 0.6, 0.5)
 EXTS = (".opus", ".ogg", ".wav", ".mp3")
 
 
@@ -35,29 +36,29 @@ def measure(path):
 
 
 def normalise_to_opus(src, out, bitrate="32k"):
-    """Gain to -16 LUFS plus a soft peak limiter, then Opus mono 48 kHz.
-    Re-measures the encoded file and corrects the gain up to 3 times.
-    Raises if the result still fails the gate. Returns the source measurement."""
+    """Gain to -16 LUFS plus a peak limiter, then Opus mono 48 kHz.
+    Tries the gentlest limiter ceiling first (Opus at 32 kbps can add up to
+    about 2 dB of peak overshoot), re-measures the encoded file and corrects
+    the gain. Raises if no setting passes the gate. Returns the source measurement."""
     m0 = measure(src)
-    gain = TARGET_LUFS - m0["lufs"]
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    for _ in range(4):
-        # Limiter ceiling leaves room for Opus overshoot and inter-sample peaks.
-        f = (f"volume={gain:.2f}dB,alimiter=limit={LIMIT_LINEAR}:level=false:"
-             f"attack=2:release=60:asc=1")
-        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src, "-af", f,
-                        "-ar", "48000", "-ac", "1", "-c:a", "libopus", "-b:a", bitrate, out], check=True)
-        m = measure(out)
-        problems = check_one(out, m)
-        if not problems and abs(m["lufs"] - TARGET_LUFS) <= 0.3:
-            return m0
-        if m["tp"] > MAX_TRUE_PEAK and abs(m["lufs"] - TARGET_LUFS) <= LUFS_TOLERANCE:
-            gain -= 0.5
-        else:
+    problems = ["not tried"]
+    for limit in LIMITS:
+        gain = TARGET_LUFS - m0["lufs"]
+        for _ in range(4):
+            f = f"volume={gain:.2f}dB,alimiter=limit={limit}:level=false:attack=2:release=60"
+            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src, "-af", f,
+                            "-ar", "48000", "-ac", "1", "-c:a", "libopus", "-b:a", bitrate, out], check=True)
+            m = measure(out)
+            problems = check_one(out, m)
+            if not problems and abs(m["lufs"] - TARGET_LUFS) <= 0.4:
+                return m0
+            if m["tp"] > MAX_TRUE_PEAK:
+                break  # ceiling too high for this file: try a lower one
             gain += TARGET_LUFS - m["lufs"]
-    if problems:
-        raise RuntimeError(f"{out}: {'; '.join(problems)}")
-    return m0
+        if not problems:
+            return m0
+    raise RuntimeError(f"{out}: {'; '.join(problems)}")
 
 
 def check_one(path, m=None):

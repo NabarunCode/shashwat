@@ -24,6 +24,7 @@ Why: on 10 Dec 2026 the first full render went out with Hindi about 18 dB
 quieter than English and Sanskrit, and English peaking at 0 dBTP. Only file
 counts had been checked. Nabarun found it by ear.
 
-How the normaliser works: gain to -16 LUFS, a soft limiter at -6 dBFS (Opus at
-32 kbps adds up to about 2 dB of peak overshoot), Opus encode, then re-measure
-and correct the gain up to three times.
+How the normaliser works: gain to -16 LUFS, a peak limiter, Opus encode, then
+re-measure and correct the gain. It tries the gentlest limiter ceiling first
+(-2 dBFS) and steps down to -6 dBFS only when Opus pushes the peak over the
+gate (Opus at 32 kbps adds up to about 2 dB of peak overshoot).
