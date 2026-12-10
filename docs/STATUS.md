@@ -16,7 +16,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D31 and D33; D32 is on PR #28) on main.
+- Planning docs, design mockups and the decisions log (D1 to D31, D33 and D34; D32 is on PR #28) on main.
+- UI design document (D34): `docs/DESIGN.md` and a clickable screen map
+  (https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk).
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
   and IAST; our own Faithful and Plain English; Besant 1922 as the credited
   classic; Wisdom path tags; reading groups.
@@ -46,6 +48,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   after pictures on every PR; app stays 600 dp wide on tablets. 40 older
   breaks of the D23 sizes are listed in the test (fixing them needs
   Nabarun's OK). Version names (D28): a new name for every Play build.
+- One-time swipe hint on Simple and the verse screen (PR #25, D30).
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
@@ -56,7 +59,6 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Bengali voice: Arjun (voice A) under evaluation, Parler default rejected.
 - Build 18 is skipped for Play; the next upload is the first audio build.
 - PR #28: release notes with every build (D32).
-- One-time swipe hint on the verse screen (D30), waiting for Nabarun's OK.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
   picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).
   Gallery: https://claude.ai/artifact/WUHWsFXRywYTEHT4MTm5y1 . Chapter

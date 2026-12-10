@@ -498,5 +498,19 @@ Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
   with audio.
 - D32 is reserved for release notes (PR #28).
 
+### D34. UI design document (10 Dec 2026)
+Nabarun asked for a design document for the whole app: where everything
+sits, how screens lead to each other, what each control does, and the menu
+structure.
+- `docs/DESIGN.md` is the written UI spec: screen inventory, navigation
+  map, menu and settings tree, per-screen layout with approved sizes, every
+  control and its action, states, Simple vs Full and the gradual reveal,
+  and planned parts (Listen) marked as planned. It describes the app on
+  main; it does not change any locked value.
+- Visual version: a clickable screen-flow map with golden-test screenshots,
+  https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk
+- Any PR that changes a screen, a route, a control or a locked size updates
+  DESIGN.md in the same PR; the visual map is refreshed after it merges.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

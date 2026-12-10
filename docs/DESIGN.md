@@ -1,0 +1,366 @@
+# Shashwat UI design
+
+How the app looks and moves: every screen, how screens connect, the menus,
+what sits where, what each control does, and the states a screen can be in.
+Written from the code on `main` (10 Dec 2026), `docs/DECISIONS.md` and the
+locked values in `test/design_lock_test.dart` (D27).
+
+Visual version (clickable flow map with screenshots):
+https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk
+
+**Keep this file current.** Any PR that changes a screen, a control, a
+route or a locked size updates the matching section here in the same PR.
+
+Legend: **Built** = in the app on `main`. **Planned** = decided, not built
+yet (marked *Planned* everywhere below). Sizes are in dp at 1x app text and
+phone font 1.0; locked sizes are minimums (D27).
+
+---
+
+## 1. Screen inventory
+
+| # | Screen | Where in code | Reached from | Status |
+|---|---|---|---|---|
+| S1 | Welcome (first launch) | `screens/welcome_screen.dart` | App start when no mode is saved | Built |
+| S2 | Simple home | `screens/simple_home.dart` | Welcome "Simple", Settings, "Simple view" buttons | Built |
+| S3 | Full home, Today tab | `screens/full_home.dart` (`TodayTab`) | Welcome "Full", Settings, "Full view" | Built |
+| S4 | Full home, Read tab | `screens/read_screen.dart` (`ReadTab`) | Bottom bar "Read", chapter wheel card | Built |
+| S5 | Full home, Feelings tab | `screens/feelings_screen.dart` | Bottom bar "Feelings", "Hard day?" row | Built |
+| S6 | Chapters (Simple) | `ReadTab` inside its own page | Simple "Chapters" button | Built |
+| S7 | Chapter verse list | `ChapterScreen` | Tap a chapter in S4 or S6 | Built |
+| S8 | Favourites | `FavouritesScreen` | "Favourites" row at top of S4 / S6 | Built |
+| S9 | Verse screen (pager) | `screens/verse_screen.dart` | "Read the verse", Continue card, any verse row, passage link, a feeling | Built |
+| S10 | Settings | `screens/settings_screen.dart` | Gear button on S2 or S3 | Built |
+| S11 | About the texts | `screens/about_texts_screen.dart` | Settings, last row | Built |
+| O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
+| O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
+| O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
+| O4 | "Audio is coming soon" snackbar | `showAudioSoon` | Any Listen button today | Built, goes away with audio |
+| P1 | Listen player states | not yet | Listen buttons | *Planned* (D31, D33) |
+| P2 | Audio settings rows | not yet | Settings | *Planned* (D31) |
+
+`ComingSoon` (`screens/coming_soon.dart`) is a spare placeholder, not used by
+any route now.
+
+---
+
+## 2. Navigation map
+
+```mermaid
+flowchart LR
+  start([App start]) -->|no mode saved| W[S1 Welcome]
+  start -->|mode = Simple| SH[S2 Simple home]
+  start -->|mode = Full| T[S3 Today]
+  W -->|tap Simple| SH
+  W -->|tap Full| T
+
+  subgraph Full home bottom bar
+    T <-->|tab| R[S4 Read]
+    T <-->|tab| F[S5 Feelings]
+    R <-->|tab| F
+  end
+  T -->|chapter wheel card| R
+  T -->|Hard day? row| F
+  T -->|Read the verse / Continue card / passage link| V[S9 Verse]
+  R -->|chapter row| C[S7 Chapter]
+  R -->|Favourites row| FV[S8 Favourites]
+  C -->|verse row| V
+  FV -->|verse row| V
+  F -->|feeling row| V
+
+  SH -->|Chapters| SC[S6 Chapters]
+  SC -->|chapter row| C
+  SC -->|Favourites row| FV
+  SH -->|passage link| V
+  SH -->|swipe / Previous / Next| SH
+
+  V -->|swipe / chevrons| V
+  V -->|Simple view icon| SH
+  SH -->|Full view| T
+  T -->|Simple view chip| SH
+
+  T -->|gear| S[S10 Settings]
+  SH -->|gear| S
+  S -->|About the texts| A[S11 About]
+  S -->|Reading mode changed| SH
+  S -->|Reading mode changed| T
+  T -.->|language button| L[(O1 Language sheet)]
+  SH -.->|language button| L
+```
+
+Rules:
+- **Back** (Android back or the app bar arrow) pops one page. On a home
+  screen (S2, S3, S4, S5) back leaves the app; Full home does not step back
+  through tabs.
+- **Changing mode** (Welcome, Settings, "Simple view", "Full view", the
+  verse screen's Simple icon) replaces the home screen and clears every
+  page above it. From the verse screen, Simple opens at that verse.
+- **Tabs** keep their scroll position (they live in one stack).
+- **Swipe** moves between verses on S2 and S9 only. On S9 the swipe stays
+  inside the list it was opened from: a chapter, a passage, Favourites, a
+  feeling's three verses, or the whole reading path when opened from Today
+  or the Continue card.
+- **Reopen**: the app opens on the last verse read (D21). Simple shows it
+  directly; Full shows it as the "Continue where you left off" card.
+
+---
+
+## 3. Menu and settings tree
+
+```
+Header buttons (S2 and S3, same three, 56 dp circles, D25)
+├── Language  (অ A अ fan)  → O1 sheet: English / हिन्दी / বাংলা
+├── Text size (A+ with "1×")  → cycles 1× → 1.25× → 1.5× → 1.75× → 1×
+└── Settings (gear)  → S10
+
+Full home bottom bar (D23): Today · Read · Feelings
+   (Listen and Cards join the bar on the build where they work: Planned)
+
+Settings (S10), top to bottom
+├── Language: Phone's language · English · हिन्दी · বাংলা
+├── Reading mode: Simple · Full            (returns to the new home)
+├── Reading path: Full reading · Wisdom path  (+ one-line hint)
+├── Light or dark: Phone · Dark · Light
+├── Always show the full Sanskrit  [switch, off]
+├── Show the verse in roman letters too  [switch, on]
+├── Show all features now  [switch, debug builds only]
+├── Promise line ("Free forever. No ads, no account, no tracking...")
+├── About the texts  → S11
+├── Download all audio (Wi-Fi only)      Planned (D31)
+└── Delete downloaded audio              Planned (D31)
+
+Read (S4) and Chapters (S6)
+├── Reading path switch: Full reading · Wisdom path
+├── Favourites (count)  → S8
+└── Chapters 1 to 18  → S7 → verse rows → S9
+
+Verse screen (S9) app bar: Back · Verse number · Star · Simple view · A+
+```
+
+---
+
+## 4. Shared parts
+
+| Part | Look | Action | Locked |
+|---|---|---|---|
+| Header button | 56 dp circle, surface fill, thin line edge | see tree above; tooltip and screen-reader label | 56 dp, round (D25) |
+| A+ button | glyph by language (A+, अ+, অ+) 20 px over level "1×" 13 px saffron | next text size | 4 steps 1 to 1.75 (D21) |
+| Translation mode switch | label "Translation mode" + "Tap to switch"; segmented bar Sanskrit · Faithful · Plain · 1922, chosen = teal | sets the mode for every verse, remembered | Word and Everyday hidden until their text exists (D23) |
+| Picture card | always 2:1, at most 280 dp high, at most 20% of screen height; on short screens (<720 dp) divided by text size; dimmed 15% in dark | none (decorative, has a spoken label) | D26, D29 |
+| Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
+| Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
+| Quiet Listen | outlined, muted, headphones icon, "Listen · coming soon" | shows O4 snackbar; does not count as reading | 48 dp (52 in Simple); never the main button until audio works (D23) |
+| Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
+| Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
+| Tap targets / text | at least 48 x 48 dp; supporting text at least 14 px | | D23 (40 older breaks listed in the lock test) |
+
+---
+
+## 5. Screens
+
+### S1 Welcome (first launch)
+Top to bottom, 20 dp side padding, scrolls:
+1. "Shashwat" 32 px saffron (title font), promise line 15 px muted.
+2. Language picker: label with small অ A अ mark, chips English / हिन्दी /
+   বাংলা (17 px). Tapping a chip changes every word on screen at once.
+3. "How would you like to read?" 24 px bold.
+4. **Simple** card: saffron 2 dp edge, 44 dp icon, title 26 px, body 19 px
+   "Big text, one language. Just Listen, Previous and Next."
+5. **Full** card: teal edge, 36 dp icon, title 22 px, body 16 px.
+6. "Not sure? Start with Simple." (teal), "You can change this any time in
+   Settings." (muted).
+
+Tap a card: mode saved, home for that mode opens. No back to Welcome.
+
+### S2 Simple home
+Three fixed bands; only the middle one moves.
+1. **Header** (stays put): "Shashwat" 28 px bold saffron (shrinks, never
+   wraps), date "Wed, 10 Dec" 16 px; right: Language, A+, Settings (56 dp).
+2. **Verse pager** (swipe left/right like a page, D25). Each page scrolls
+   on its own and fades out at the bottom:
+   - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
+     17 px saffron; on any other verse a teal "Today" button (48 dp) jumps
+     back to today's verse.
+   - Verse number, body size + 6 (26 px at 1x), bold; star 30 dp at right.
+   - Picture card, radius 20.
+   - Meaning (Plain, chosen language) body size + 2 = 22 px at 1x, up to
+     38.5 px at 1.75x; translation credit 17 px.
+   - Sanskrit (Bengali script for Bengali readers), body size 20 px.
+   - "Read the full passage (2.11 to 2.30)" teal link, 48 dp, when the
+     verse has a passage.
+3. **Controls** (fixed, under a line):
+   - Previous (outlined) and **Next** (filled saffron, the one main
+     button), 56 dp high, 19 px. Disabled at the ends.
+   - Listen, big quiet button, 52 dp.
+   - "Chapters" (teal) → S6, and "Full view" (muted) → S3; 48 dp each.
+
+Moving on with Next or a swipe marks the verse read and saves it as the
+last verse. Previous does not mark it read.
+
+Locked: header 56 dp; body 20 px at 1x within 19 to 24 px; Next 56 dp and
+the only filled saffron button; Sanskrit present.
+
+### S3 Full home: Today tab
+Scrolls, 16 dp padding:
+1. Header: "Shashwat" 24 px saffron, date 14 px; Language, A+, Settings.
+2. "Simple view" chip (outlined, stadium, 48 dp) → S2.
+3. **Continue where you left off · 2.47** card (only when the last verse
+   is not today's): bookmark icon, two lines of the meaning, chevron →
+   S9 at that verse.
+4. **Today card** (radius 20):
+   - Picture with a saffron "Today · 2.17" badge.
+   - Translation mode switch.
+   - Chapter note, 14 px italic muted (where we are in the story).
+   - Verse text in the chosen mode, 16 px x text size.
+   - Sanskrit block, 16 px x text size.
+   - **Read the verse**: filled saffron, full width, 48 dp → S9.
+   - Listen (quiet).
+   - After reading: "✓ Read today · Tomorrow: 2.18" (teal).
+   - "Read the full passage: 2.11 to 2.30 ›" → S9 over that passage.
+5. Two cards side by side:
+   - **Chapter wheel**: 18 spokes, finished = saffron, each spoke fills
+     teal as its verses are read; "3 of 18 chapters", "Now: Knowing the
+     Self", "4 of 72 verses read", "All chapters and verses ›". Tap → Read
+     tab.
+   - **This week** (gradual reveal): 7 day pills, "4 of 5 days. One more
+     keeps the week." Never resets, never scolds.
+6. "Hard day? Find a verse" row (56 dp) → Feelings tab.
+
+Bottom bar: Today · Read · Feelings (3 items, locked D23).
+
+### S4 Read tab / S6 Chapters
+1. "Read" title 24 px saffron (S4 only; S6 has an app bar "Chapters").
+2. Reading path switch: Full reading · Wisdom path, with its hint line.
+3. Favourites card: star, count → S8.
+4. Chapters 1 to 18: number in a circle, name in the chosen language
+   (traditional names in Hindi and Bengali), roman name in English, verse
+   count (on the Wisdom path "40 of 72 verses"), chapter note. Tap → S7.
+
+### S7 Chapter verse list / S8 Favourites
+App bar with back and the chapter name (or "Favourites"). One row per verse
+or linked group (D10): number (teal, saffron once read; "to 1.30" under a
+group), two lines of meaning 16 px, first Sanskrit line 13 px, star if
+favourite. Tap → S9, swiping within this list.
+
+### S9 Verse screen
+- **App bar**: back; "Verse 2.17" with the list name under it (chapter,
+  "Reading 2.11 to 2.30", feeling, Favourites); star; Simple view icon;
+  A+ button.
+- **Body** (swipes like S2, each page scrolls):
+  picture (radius 18) → "Read together: 1.26 to 1.30" for groups →
+  speaker ("Krishna said", saffron) → translation mode switch → text
+  19 px x size (group verses carry their own small teal numbers) →
+  credit → Sanskrit 19 px x size (selectable) → roman line 15 px italic
+  (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
+- **Bottom bar**: ‹ Previous (56 x 48, outlined) · Listen (quiet, fills
+  the middle) · Next › (56 x 48, teal 2 dp edge).
+- A verse counts as read after 8 seconds on it or when moving forward.
+
+### S5 Feelings
+"Feelings" title, intro "Having a hard day? Pick what fits. Each opens
+three verses." Eight rows (64 dp, icon, label, the three verse numbers):
+Anxious or worried, Before an exam, Grieving a loss, Angry, Overwhelmed,
+Lost or unsure, Hurt by someone close, Tired and low. Tap → S9 over those
+three. Last: a boxed note "Need to talk to someone now?" with Tele-MANAS
+14416 / 1800-891-4416 (selectable text, no links, nothing sent).
+
+### S10 Settings, S11 About the texts
+Settings follows the tree in section 3, Language first because it changes
+every label. Mode change returns straight to the new home.
+About the texts: four short sections (Sanskrit, Faithful and Plain, 1922
+translation, Pictures) and the promise line. *Planned*: credit for the
+Vagdhenu chant voice (D31).
+
+### O1 Language sheet
+Bottom sheet with a drag handle: three 60 dp buttons, each name in its own
+script, 21 px; current one teal. Tap: language changes everywhere, sheet
+closes.
+
+### O2 Update banner
+Slim bar above every screen: "A new version of Shashwat is ready." [Later]
+[Update] → "Downloading the update. Keep reading." → "Update downloaded.
+Restart to use it." [Later] [Restart]. Later hides it until next launch.
+Never blocks reading. Play builds only.
+
+### O3 Swipe hint (D30)
+First verse shown in S2 or S9: the page peeks a third toward the next
+verse and springs back, and a pill at the bottom of the verse area says
+"Swipe to see the next verse" (hand icon, 48 dp). Gone for good after the
+first swipe, Previous, Next or a tap on it. Not on the last verse. With
+"Remove animations" on, the line shows without the motion.
+
+---
+
+## 6. States
+
+| State | What the person sees |
+|---|---|
+| First launch | Welcome (S1). Today's verse starts at 2.11 (D23). The week starts on the install day. |
+| First days in Full | No "This week" card until 3 active days; the wheel card is alone on its row. |
+| Empty Favourites | "Tap the star on any verse to keep it here." centred. |
+| Chapter with no verses (test builds) | "This chapter's verses are not in this test build yet." |
+| Missing translation | "The translation of this verse is being prepared." |
+| Fallback | Note under the text: shown in English for now, or another mode shown. |
+| Sample data build | "Test build: only a few sample verses..." under the header and in Settings. |
+| Offline | Everything works: text, pictures, progress are on the phone. The update banner just doesn't appear. *Planned*: Listen offline plays downloaded verses; otherwise "Connect once to get this chapter's audio. Reading still works." |
+| Loading | No loading screens: text is bundled. *Planned*: first Listen in a chapter shows a short progress bar while one verse (about 70 KB) downloads. |
+| Low volume | *Planned*: gentle note "Your volume is low. Turn it up to listen." Audio still plays. |
+| Dark / light | Follows the phone by default; picture dimmed 15% in dark. |
+| Big text | 4 steps; picture shrinks on short screens so the meaning starts above the fold (D29). |
+| Remove animations | Swipes and buttons jump instead of sliding; hint shows without motion. |
+| Tablet / landscape | Content 600 dp wide, centred; picture at most 280 dp high. |
+
+---
+
+## 7. Simple vs Full
+
+| | Simple (S2) | Full (S3 to S5) |
+|---|---|---|
+| For | Elders, casual listeners | Students, daily readers |
+| Opens on | Last verse read, else today's | Today tab with Continue card |
+| Language | One, the chosen one | Same, plus the 1922 English chip |
+| Translation | Plain only | Sanskrit / Faithful / Plain / 1922 |
+| Text | 20 px body at 1x, up to 35 px | 16 to 19 px at 1x |
+| Main button | Next (filled saffron, 56 dp) | Read the verse (filled saffron, 48 dp) |
+| Move | Swipe, Previous, Next on the home | Open a verse, then swipe |
+| Extra | Chapters, Full view | Wheel, week, Feelings, Read, Favourites |
+| Header | Same three 56 dp round buttons | Same |
+| Switch | "Full view" button | "Simple view" chip, verse Simple icon |
+
+**Gradual reveal in Full** (`AppState.showRhythm`, `showCards`):
+- Day 1: Today card, chapter wheel, Feelings row, bottom bar.
+- After 3 active days: "This week" card.
+- After 7 days: picture-card collection row (*Planned*: the row and the Cards
+  tab return only when the collection and recall game exist, D23).
+- Testers: "Show all features now" (debug builds) shows everything.
+
+---
+
+## 8. Planned additions
+
+**Listen** (D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS)
+- Same in Simple and Full. The quiet Listen buttons become real buttons.
+- Tap: check volume (gentle note if low) → if the verse is on the phone,
+  play at once → else fetch that verse (about 70 KB) and play → then fetch
+  the rest of the chapter in the background (2 to 8 MB).
+- Plays the Sanskrit chant (Vagdhenu) then the meaning (Indic Parler,
+  English and Hindi; Bengali voice still being chosen).
+- Offline with nothing downloaded: "Connect once to get this chapter's
+  audio. Reading still works."
+- Settings: "Download all audio" (Wi-Fi only), "Delete downloaded audio".
+- Listen and Cards return to the Full bottom bar when they work (D23).
+- Listening does not count as reading until audio exists; then it does.
+
+**Other planned UI** (from the plan, not yet decided in detail): daily
+reminder (one a day, backs off), picture-card collection and recall game,
+share card, Word and Everyday modes, Simple "Listen" as the main action
+once audio works.
+
+---
+
+## 9. How to keep this current
+- Change a screen → update its section in 5, and 2 or 3 if a route or menu
+  moved. Change a locked size → also D-entry + `design_lock_test.dart`.
+- New screen → add a row to section 1 and a node to the map.
+- Then refresh the visual flow map (link at the top; D34). Its pictures
+  are the light, normal-phone goldens from `test/goldens/`.
