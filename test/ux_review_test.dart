@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shashwat/widgets/language_picker.dart';
 import 'package:shashwat/app.dart';
 import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/state/app_state.dart';
@@ -165,12 +166,11 @@ void main() {
           await save(t, 'chapter-$tag');
           await t.tap(find.byType(ListTile).at(2));
           await save(t, 'verse-$tag');
-          // Simple view from a verse opens that verse in Simple mode.
-          final id = state.lastVerseId;
-          await t.tap(find.byIcon(Icons.text_fields));
-          await t.pumpAndSettle();
-          expect(state.mode, AppMode.simple);
-          expect(state.lastVerseId, id);
+          // One verse screen (D44): the same round language and text size
+          // buttons as the home screens, no bare view-switch icon.
+          expect(find.byType(LanguageButton), findsOneWidget);
+          expect(find.byIcon(Icons.text_fields), findsNothing);
+          expect(state.mode, AppMode.full);
         });
       }
     }

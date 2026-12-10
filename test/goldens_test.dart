@@ -31,7 +31,12 @@ Future<void> _snap(WidgetTester t, String name) async {
 }
 
 Future<void> _openVerse(WidgetTester t) async {
-  await t.tap(find.byType(FilledButton).first);
+  // On small phones "Read the verse" is below the fold: scroll to it first,
+  // or the tap misses and the golden shows the home screen instead (D44).
+  final button = find.byType(FilledButton).first;
+  await t.ensureVisible(button);
+  await t.pumpAndSettle();
+  await t.tap(button);
   await t.pumpAndSettle();
 }
 

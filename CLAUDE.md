@@ -115,6 +115,9 @@ URLs; layout `v1/{sa-spoken,sa-chant,en,hi,bn}/CC/C.V.opus`, `v1/bed/`,
 `v1/manifest.json`. Nothing may ever be charged to Nabarun's card.
 Background sound (D43): tanpura drone from our own code, looped about 20 dB
 under the voice, Settings switch and volume, served from `v1/bed/`.
+Two views only (D44): in Simple view a verse picked from any list opens in
+Simple view; the Full verse page has the same round Language and A+
+buttons as the home screens, no "Tt" icon.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

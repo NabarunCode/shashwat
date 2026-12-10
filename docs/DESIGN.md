@@ -36,7 +36,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | S6 | Chapters (Simple) | `ReadTab` inside its own page | Simple "Chapters" button | Built |
 | S7 | Chapter verse list | `ChapterScreen` | Tap a chapter in S4 or S6 | Built |
 | S8 | Favourites | `FavouritesScreen` | "Favourites" row at top of S4 / S6 | Built |
-| S9 | Verse screen (pager) | `screens/verse_screen.dart` | "Read the verse", Continue card, any verse row, passage link, a feeling | Built |
+| S9 | Verse screen (pager), Full view only (D44) | `screens/verse_screen.dart` | "Read the verse", Continue card, any verse row, passage link, a feeling (in Simple view these open S2 instead) | Built |
 | S10 | Settings | `screens/settings_screen.dart` | Gear button on S2 or S3 | Built |
 | S11 | About the texts | `screens/about_texts_screen.dart` | Settings, last row | Built |
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
@@ -72,18 +72,19 @@ flowchart LR
   T -->|Read the verse / Continue card / passage link| V[S9 Verse]
   R -->|chapter row| C[S7 Chapter]
   R -->|Favourites row| FV[S8 Favourites]
-  C -->|verse row| V
-  FV -->|verse row| V
+  C -->|verse row, Full view| V
+  FV -->|verse row, Full view| V
+  C -->|verse row, Simple view| SH
+  FV -->|verse row, Simple view| SH
   F -->|feeling row| V
 
   SH -->|Chapters| SC[S6 Chapters]
   SC -->|chapter row| C
   SC -->|Favourites row| FV
-  SH -->|passage link| V
+  SH -->|passage link: first verse| SH
   SH -->|swipe / Previous / Next| SH
 
   V -->|swipe / chevrons| V
-  V -->|Simple view icon| SH
   SH -->|Full view| T
   T -->|Simple view chip| SH
 
@@ -100,9 +101,11 @@ Rules:
 - **Back** (Android back or the app bar arrow) pops one page. On a home
   screen (S2, S3, S4, S5) back leaves the app; Full home does not step back
   through tabs.
-- **Changing mode** (Welcome, Settings, "Simple view", "Full view", the
-  verse screen's Simple icon) replaces the home screen and clears every
-  page above it. From the verse screen, Simple opens at that verse.
+- **Changing mode** (Welcome, Settings, "Simple view", "Full view")
+  replaces the home screen and clears every page above it.
+- **Two views only (D44).** In Simple view, tapping a verse in Chapters
+  (S6), a chapter (S7) or Favourites (S8) closes those lists and shows the
+  verse on Simple home (S2). S9 opens only in Full view.
 - **Tabs** keep their scroll position (they live in one stack).
 - **Swipe** moves between verses on S2 and S9 only. On S9 the swipe stays
   inside the list it was opened from: a chapter, a passage, Favourites, a
@@ -147,7 +150,7 @@ Read (S4) and Chapters (S6)
 ├── Favourites (count)  → S8
 └── Chapters 1 to 18  → S7 → verse rows → S9
 
-Verse screen (S9) app bar: Back · Verse number · Star · Simple view · A+
+Verse screen (S9, Full view only) app bar: Back · Verse number · Star · Language · A+
 ```
 
 ---
@@ -200,7 +203,8 @@ Three fixed bands; only the middle one moves.
      38.5 px at 1.75x; translation credit 17 px.
    - Sanskrit (Bengali script for Bengali readers), body size 20 px.
    - "Read the full passage (2.11 to 2.30)" teal link, 48 dp, when the
-     verse has a passage.
+     verse has a passage and is not its first verse; it goes to the first
+     verse, here in Simple view (D44).
 3. **Controls** (fixed, under a line):
    - Previous (outlined) and **Next** (filled saffron, the one main
      button), 56 dp high, 19 px. Disabled at the ends.
@@ -256,9 +260,11 @@ group), two lines of meaning 16 px, first Sanskrit line 13 px, star if
 favourite. Tap → S9, swiping within this list.
 
 ### S9 Verse screen
-- **App bar**: back; "Verse 2.17" with the list name under it (chapter,
-  "Reading 2.11 to 2.30", feeling, Favourites); star; Simple view icon;
-  A+ button.
+- Full view only (D44); in Simple view a picked verse opens on S2.
+- **App bar** (72 dp high): back; "Verse 2.17" with the list name under
+  it (chapter, "Reading 2.11 to 2.30", feeling, Favourites), a long number
+  shrinks to fit; star; Language and A+ as 56 dp round header buttons,
+  same as S2 and S3 (D25, D44). No view-switch icon.
 - **Body** (swipes like S2, each page scrolls):
   picture (radius 18) → "Read together: 1.26 to 1.30" for groups →
   speaker ("Krishna said", saffron) → translation mode switch → text

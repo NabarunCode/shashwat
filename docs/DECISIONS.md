@@ -687,5 +687,24 @@ chose the tanpura drone ("tanpura drone it is .. plz lock it", 10 Dec).
 - Served from R2 as `v1/bed/<name>.opus` and listed in `v1/manifest.json`;
   downloaded once and kept on the phone like the verse audio.
 
+### D44. Two views only: one verse screen per view (10 Dec 2026)
+On code 21 Nabarun opened Simple > Chapters > Wisdom path > a verse and got
+the Full view's verse page, with different buttons and a "Tt" icon that
+jumped back to Simple ("do we have 3 different views? I am really
+confused"). He asked to keep it uniform with Simple and Full.
+- There are two views only. In Simple view, a verse picked anywhere
+  (Chapters, Wisdom path, Favourites) opens in Simple view itself: the
+  lists close and Simple shows that verse with its usual header, Previous,
+  Next and Listen. Simple never shows the Full verse page.
+- Simple's "Read the full passage" now goes to the passage's first verse in
+  Simple view (Next reads on), and is not shown on that first verse.
+- Full view's verse page (S9) keeps its back arrow, verse number and star,
+  and now has the same round 56 dp Language and A+ buttons as the home
+  screens (D25). The bare "Tt" (switch to Simple) icon is removed; the
+  labelled "Simple view" button stays on the Today screen and in Settings.
+- A long verse number on S9 (1.26 to 1.30) shrinks to fit instead of being
+  cut off. Small and tiny phone goldens now really open the verse page
+  (before, the tap missed below the fold and they showed the home screen).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
