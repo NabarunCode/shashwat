@@ -68,7 +68,11 @@ void main() {
     tester.view.physicalSize = size * 2;
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'swipe_hint_seen': true, ...prefs});
+    SharedPreferences.setMockInitialValues({
+      'swipe_hint_seen': true,
+      'hints_seen': ['language', 'textSize'],
+      ...prefs,
+    });
     // 2026-12-13 is 6 days after first launch: today's verse is 2.58.
     final state = AppState(
       await SharedPreferences.getInstance(),

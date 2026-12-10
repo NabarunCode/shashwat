@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import 'first_use_hints.dart';
 import 'l10n_ext.dart';
 import 'reading_controls.dart';
 
@@ -178,10 +180,18 @@ class LanguageButton extends StatelessWidget {
   const LanguageButton({super.key});
 
   @override
-  Widget build(BuildContext context) => HeaderButton(
-    tooltip: context.l10n.languageLabel,
-    onTap: () => showLanguageSheet(context),
-    child: LanguageGlyphs(size: headerButtonSide),
+  Widget build(BuildContext context) => HintTarget(
+    // A pulse and a one-line bubble on a later open (D41); never opens the
+    // sheet by itself.
+    kind: HintKind.language,
+    child: HeaderButton(
+      tooltip: context.l10n.languageLabel,
+      onTap: () {
+        AppScope.state(context).dismissHint(HintKind.language);
+        showLanguageSheet(context);
+      },
+      child: LanguageGlyphs(size: headerButtonSide),
+    ),
   );
 }
 

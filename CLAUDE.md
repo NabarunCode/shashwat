@@ -104,6 +104,10 @@ in the background, kept offline; Settings "Download all audio" / "Delete
 downloaded audio"; low-volume note. All 700 verses rendered on Hugging Face
 (about $8); R2 free tier checked 10 Dec (D36). Build 18 skipped; next Play upload is the first audio build.
 UI design document (D34): docs/DESIGN.md plus a clickable screen map.
+First-use hints and pinch (D41, 10 Dec): pulse + one-line bubble on the
+language and A+ buttons, one per open, never in the first 10 s or during
+Listen, "Show tips again" in Settings; no fake taps. Pinch steps the text
+size 1× to 1.75×, no wrap.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

@@ -900,6 +900,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hurt by someone close'**
   String get feelHurt;
+
+  /// First-use hint bubble under the language button (D41). Language names stay in their own script.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap here to change the language: English, বাংলা, हिन्दी'**
+  String get hintLanguage;
+
+  /// First-use hint bubble under the A+ text size button; mentions pinch (D41).
+  ///
+  /// In en, this message translates to:
+  /// **'Tap here for bigger text, or spread two fingers on the verse'**
+  String get hintTextSize;
+
+  /// Settings row that replays the first-use hints (D41).
+  ///
+  /// In en, this message translates to:
+  /// **'Show tips again'**
+  String get showTipsAgain;
+
+  /// Subtitle of the Show tips again row.
+  ///
+  /// In en, this message translates to:
+  /// **'The small hints for swiping, language and text size.'**
+  String get showTipsAgainHint;
+
+  /// Snack bar after Show tips again.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips will show again.'**
+  String get tipsWillShow;
 }
 
 class _AppLocalizationsDelegate

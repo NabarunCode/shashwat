@@ -8,9 +8,11 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/first_use_hints.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_hint.dart';
@@ -230,24 +232,31 @@ class _VerseScreenState extends State<VerseScreen> {
           ),
         ],
       ),
-      body: SwipeHint(
-        controller: _controller,
-        hasNext: _page < _pages.length - 1,
-        child: PageView.builder(
+      // Text size hint after 30 s on one verse (D41); pinch to resize.
+      body: FirstUseHints(
+        place: HintPlace.verse,
+        pageKey: _page,
+        child: SwipeHint(
           controller: _controller,
-          physics: const VersePagePhysics(),
-          itemCount: _pages.length,
-          onPageChanged: (i) {
-            // Moving forward counts the verses just left as read.
-            if (i > _page) _markGroupRead(_pages[_page]);
-            AppScope.state(context).swipeHintSeen = true;
-            setState(() => _page = i);
-            _markRead();
-          },
-          itemBuilder: (context, i) => SwipePageEffect(
-            controller: _controller,
-            index: i,
-            child: _VersePage(group: _pages[i]),
+          hasNext: _page < _pages.length - 1,
+          child: PinchTextSize(
+            child: PageView.builder(
+              controller: _controller,
+              physics: const VersePagePhysics(),
+              itemCount: _pages.length,
+              onPageChanged: (i) {
+                // Moving forward counts the verses just left as read.
+                if (i > _page) _markGroupRead(_pages[_page]);
+                AppScope.state(context).swipeHintSeen = true;
+                setState(() => _page = i);
+                _markRead();
+              },
+              itemBuilder: (context, i) => SwipePageEffect(
+                controller: _controller,
+                index: i,
+                child: _VersePage(group: _pages[i]),
+              ),
+            ),
           ),
         ),
       ),

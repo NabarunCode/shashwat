@@ -124,6 +124,24 @@ class SettingsScreen extends StatelessWidget {
               context,
             ).push(MaterialPageRoute(builder: (_) => const AboutTextsScreen())),
           ),
+          // Last row: replays the swipe, language and text size hints (D41).
+          ListTile(
+            key: const ValueKey('show-tips-again'),
+            contentPadding: EdgeInsets.zero,
+            minTileHeight: 56,
+            leading: Icon(Icons.lightbulb_outline, color: Palette.teal),
+            title: Text(l10n.showTipsAgain),
+            subtitle: Text(
+              l10n.showTipsAgainHint,
+              style: TextStyle(color: Palette.muted),
+            ),
+            onTap: () {
+              state.resetHints();
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(content: Text(l10n.tipsWillShow)));
+            },
+          ),
           if (library.isSample)
             Text(
               l10n.sampleNotice,

@@ -484,4 +484,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get feelHurt => 'किसी अपने ने दुख दिया';
+
+  @override
+  String get hintLanguage =>
+      'भाषा बदलने के लिए यहाँ छुएँ: English, বাংলা, हिन्दी';
+
+  @override
+  String get hintTextSize =>
+      'अक्षर बड़े करने के लिए यहाँ छुएँ, या दो उँगलियों से फैलाएँ';
+
+  @override
+  String get showTipsAgain => 'सुझाव फिर से दिखाएँ';
+
+  @override
+  String get showTipsAgainHint =>
+      'स्वाइप, भाषा और अक्षरों के आकार के छोटे संकेत।';
+
+  @override
+  String get tipsWillShow => 'सुझाव फिर से दिखेंगे।';
 }

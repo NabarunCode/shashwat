@@ -6,9 +6,11 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/first_use_hints.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_effect.dart';
@@ -118,177 +120,186 @@ class _SimpleHomeState extends State<SimpleHome> {
     void goPrev() => slideTo(centre - 1, commitPrev);
     void goNext() => slideTo(centre + 1, commitNext);
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Never wraps: shrinks to fit beside the header buttons.
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            l10n.appName,
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w700,
-                              height: 1.1,
-                              color: Palette.saffron,
+    // Hints (D41) wait 10 s; the swipe hint (D30) always comes first.
+    return FirstUseHints(
+      place: HintPlace.simpleHome,
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Never wraps: shrinks to fit beside the header buttons.
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              l10n.appName,
+                              maxLines: 1,
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.w700,
+                                height: 1.1,
+                                color: Palette.saffron,
+                              ),
                             ),
                           ),
+                          Text(
+                            date,
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.fade,
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Palette.mutedSoft,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Same round buttons as Full view, no captions (8 Dec 2026).
+                    const LanguageButton(),
+                    const SizedBox(width: 8),
+                    const TextSizeButton(),
+                    const SizedBox(width: 8),
+                    SettingsButton(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const SettingsScreen(),
                         ),
-                        Text(
-                          date,
-                          maxLines: 1,
-                          softWrap: false,
-                          overflow: TextOverflow.fade,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Palette.mutedSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: NotificationListener<ScrollEndNotification>(
+                  onNotification: (n) {
+                    // Only the pager itself (depth 0), not the verse scrolling.
+                    if (n.depth != 0 || !controller.hasClients) return false;
+                    final page = (controller.page ?? centre.toDouble()).round();
+                    _moving = false;
+                    if (page < centre) commitPrev();
+                    if (page > centre) commitNext();
+                    return false;
+                  },
+                  child: SwipeHint(
+                    key: ValueKey('simple-hint-${group.first.id}'),
+                    controller: controller,
+                    hasNext: next != null,
+                    // Two fingers change the text size (D41); one swipes.
+                    child: PinchTextSize(
+                      child: PageView(
+                        key: ValueKey('simple-pager-${group.first.id}'),
+                        controller: controller,
+                        physics: const VersePagePhysics(),
+                        children: [
+                          for (final (i, g) in pages.indexed)
+                            SwipePageEffect(
+                              key: ValueKey('simple-page-${g.first.id}'),
+                              controller: controller,
+                              index: i,
+                              child: _SimpleVersePage(group: g, today: today),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Divider(height: 1, thickness: 1, color: Palette.line),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _BigButton(
+                            label: l10n.previousVerse,
+                            border: Palette.line,
+                            onTap: prev == null ? null : goPrev,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _BigButton(
+                            label: l10n.nextVerse,
+                            border: Palette.saffron,
+                            primary: true,
+                            onTap: next == null ? null : goNext,
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  // Same round buttons as Full view, no captions (8 Dec 2026).
-                  const LanguageButton(),
-                  const SizedBox(width: 8),
-                  const TextSizeButton(),
-                  const SizedBox(width: 8),
-                  SettingsButton(
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                    const SizedBox(height: 10),
+                    // Quiet until audio works; it does not count as reading.
+                    QuietListenButton(
+                      big: true,
+                      onPressed: () => showAudioSoon(context),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: NotificationListener<ScrollEndNotification>(
-                onNotification: (n) {
-                  // Only the pager itself (depth 0), not the verse scrolling.
-                  if (n.depth != 0 || !controller.hasClients) return false;
-                  final page = (controller.page ?? centre.toDouble()).round();
-                  _moving = false;
-                  if (page < centre) commitPrev();
-                  if (page > centre) commitNext();
-                  return false;
-                },
-                child: SwipeHint(
-                  key: ValueKey('simple-hint-${group.first.id}'),
-                  controller: controller,
-                  hasNext: next != null,
-                  child: PageView(
-                    key: ValueKey('simple-pager-${group.first.id}'),
-                    controller: controller,
-                    physics: const VersePagePhysics(),
-                    children: [
-                      for (final (i, g) in pages.indexed)
-                        SwipePageEffect(
-                          key: ValueKey('simple-page-${g.first.id}'),
-                          controller: controller,
-                          index: i,
-                          child: _SimpleVersePage(group: g, today: today),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Divider(height: 1, thickness: 1, color: Palette.line),
-            const SizedBox(height: 12),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _BigButton(
-                          label: l10n.previousVerse,
-                          border: Palette.line,
-                          onTap: prev == null ? null : goPrev,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _BigButton(
-                          label: l10n.nextVerse,
-                          border: Palette.saffron,
-                          primary: true,
-                          onTap: next == null ? null : goNext,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  // Quiet until audio works; it does not count as reading.
-                  QuietListenButton(
-                    big: true,
-                    onPressed: () => showAudioSoon(context),
-                  ),
-                  // Chapters and Full view, one tap each (D23).
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextButton.icon(
-                          key: const ValueKey('simple-chapters'),
-                          style: TextButton.styleFrom(
-                            foregroundColor: Palette.teal,
-                            minimumSize: const Size.fromHeight(48),
-                            textStyle: TextStyle(
-                              fontFamily: bodyFontOf(context),
-                              fontSize: 17,
-                            ),
-                          ),
-                          onPressed: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => Scaffold(
-                                appBar: AppBar(
-                                  title: Text(l10n.chaptersButton),
-                                ),
-                                body: const ReadTab(),
+                    // Chapters and Full view, one tap each (D23).
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextButton.icon(
+                            key: const ValueKey('simple-chapters'),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Palette.teal,
+                              minimumSize: const Size.fromHeight(48),
+                              textStyle: TextStyle(
+                                fontFamily: bodyFontOf(context),
+                                fontSize: 17,
                               ),
                             ),
-                          ),
-                          icon: const Icon(Icons.list_alt, size: 22),
-                          label: Text(l10n.chaptersButton),
-                        ),
-                      ),
-                      Expanded(
-                        child: TextButton.icon(
-                          style: TextButton.styleFrom(
-                            foregroundColor: Palette.muted,
-                            minimumSize: const Size.fromHeight(48),
-                            textStyle: TextStyle(
-                              fontFamily: bodyFontOf(context),
-                              fontSize: 17,
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => Scaffold(
+                                  appBar: AppBar(
+                                    title: Text(l10n.chaptersButton),
+                                  ),
+                                  body: const ReadTab(),
+                                ),
+                              ),
                             ),
+                            icon: const Icon(Icons.list_alt, size: 22),
+                            label: Text(l10n.chaptersButton),
                           ),
-                          onPressed: () => state.mode = AppMode.full,
-                          icon: const Icon(
-                            Icons.auto_stories_outlined,
-                            size: 20,
-                          ),
-                          label: Text(l10n.switchToFull),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        Expanded(
+                          child: TextButton.icon(
+                            style: TextButton.styleFrom(
+                              foregroundColor: Palette.muted,
+                              minimumSize: const Size.fromHeight(48),
+                              textStyle: TextStyle(
+                                fontFamily: bodyFontOf(context),
+                                fontSize: 17,
+                              ),
+                            ),
+                            onPressed: () => state.mode = AppMode.full,
+                            icon: const Icon(
+                              Icons.auto_stories_outlined,
+                              size: 20,
+                            ),
+                            label: Text(l10n.switchToFull),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
