@@ -11,6 +11,10 @@ Copies in the repo (open in a browser): [design/screen-map.html](design/screen-m
 (screenshots in `docs/design/img/`) and the Listen audio plan
 [design/audio-plan.html](design/audio-plan.html).
 
+How the flows behind the screens work (app architecture, content and data,
+Listen audio, picture cards, release pipeline, UI guard):
+[architecture/README.md](architecture/README.md).
+
 **Keep this file current.** Any PR that changes a screen, a control, a
 route or a locked size updates the matching section here in the same PR.
 
