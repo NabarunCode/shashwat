@@ -572,5 +572,18 @@ listened to audio. From now on:
   pictures): check it objectively before showing it.
 - All 2,103 rendered files (sa, en, hi) re-normalised on 10 Dec.
 
+### D39. Spoken Sanskrit by default, chant as an option (10 Dec 2026)
+Nabarun found the Vagdhenu chant too much like a South Indian puja
+recitation. Vagdhenu cannot change style (slower, more even and plain
+versions measured the same). He compared spoken Sanskrit samples and chose
+Aryan (Indic Parler-TTS, Apache-2.0): "Aryan recites slowly and steadily in
+a deep, calm, devotional voice", seed 7. Decided on his card:
+- Listen plays Aryan's spoken Sanskrit by default (`v1/sa-spoken/`).
+- Settings offers the Vagdhenu chant instead (`v1/sa/`, kept).
+- Every spoken verse must last 0.17 to 0.45 s per syllable, so a verse cut
+  short is re-rendered with another seed; then the D38 loudness gate.
+- Render of all 701 on Hugging Face, about $3. Pronunciation to be checked
+  by ear (Nabarun, and the Sanskrit reviewer when possible).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

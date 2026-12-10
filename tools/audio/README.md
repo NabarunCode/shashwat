@@ -8,6 +8,7 @@ Renders run as Hugging Face Jobs; outputs go to the private dataset
 | `loudness.py` | Loudness normaliser and **gate** (D38). Every file must be -16 LUFS ±1 with true peak at or below -1.5 dBTP, and at least 1 s long. |
 | `common.py` | Shared job helpers. `opus()` normalises every file on encode; `push()` runs the gate on the whole batch and refuses to upload if any file fails. |
 | `chant.py` | Sanskrit chant, Vagdhenu. Run from a vagdhenu checkout. |
+| `parler_sa.py` | Spoken Sanskrit, Indic Parler voice Aryan (default Listen voice, D39), with a length check per verse. |
 | `parler.py` | Meanings, Indic Parler-TTS (`en` Mary, `hi` Divya, seed 7). |
 
 ## The gate (D38, never skip)
