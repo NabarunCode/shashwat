@@ -649,7 +649,7 @@ of 100,000 requests. Checked against Cloudflare's docs on 10 Dec:
   (10 GB, 1 million writes, 10 million reads a month), so nothing reaches it
   except through the Worker.
 - Cloudflare Worker `shashwat-audio` on the free workers.dev address
-  (`cloudflare/audio-worker`). Workers Free plan: 100,000 requests a day;
+  (`cloudflare/audio-worker`, design in its README.md). Workers Free plan: 100,000 requests a day;
   past that Cloudflare answers error 1027 instead of billing. Each request
   reads R2 at most once, so reads stay under 3.1 million a month, below
   the 10 million free. No paid plan, no Pro plan, no custom domain.
