@@ -1,0 +1,58 @@
+// Local check of the Worker's signature gate with a fake R2 bucket.
+// Run: node test.mjs
+import worker from "./src/index.js";
+import { createHmac } from "node:crypto";
+
+const KEY = "test-key";
+const files = { "v1/en/02/2.47.opus": new Uint8Array([1, 2, 3]) };
+const env = {
+  AUDIO_KEY: KEY,
+  ADMIN_KEY: "admin",
+  AUDIO: {
+    async put(k, b) {
+      files[k] = new Uint8Array(b);
+    },
+    async get(k) {
+      const b = files[k];
+      return b ? { body: b, size: b.length, httpEtag: '"x"' } : null;
+    },
+  },
+};
+const sign = (p, t) => createHmac("sha256", KEY).update(`${p}\n${t}`).digest("hex");
+const now = Math.floor(Date.now() / 1000);
+const u = (p, t = now, s = sign(p, t)) => `https://x.workers.dev${p}?t=${t}&s=${s}`;
+const cases = [
+  [u("/v1/en/02/2.47.opus"), 200],
+  [u("/v1/en/02/2.48.opus"), 404],
+  [`https://x.workers.dev/v1/en/02/2.47.opus`, 403],
+  [u("/v1/en/02/2.47.opus", now, "0".repeat(64)), 403],
+  [u("/v1/en/02/2.47.opus", now - 4 * 86400), 403],
+  [u("/v1/../secret"), 404],
+  [u("/v1/xx/02/2.47.opus"), 404],
+  [u("/v1/en/19/19.1.opus"), 404],
+  [u("/v1/manifest.json"), 404],
+];
+let bad = 0;
+for (const [url, want] of cases) {
+  const r = await worker.fetch(new Request(url), env);
+  const ok = r.status === want;
+  if (!ok) bad++;
+  console.log(ok ? "ok  " : "FAIL", want, r.status, url.slice(0, 70));
+}
+const p = await worker.fetch(new Request(u("/v1/en/02/2.47.opus"), { method: "POST" }), env);
+console.log(p.status === 405 ? "ok  " : "FAIL", 405, p.status, "POST");
+const put = (p, auth, body = new Uint8Array([9])) =>
+  worker.fetch(new Request(`https://x.workers.dev${p}`, { method: "PUT", headers: { authorization: auth }, body }), env);
+for (const [p, auth, want] of [
+  ["/v1/hi/18/18.66.opus", "Bearer admin", 200],
+  ["/v1/hi/18/18.66.opus", "Bearer nope", 403],
+  ["/v1/hi/../x", "Bearer admin", 404],
+]) {
+  const r = await put(p, auth);
+  if (r.status !== want) bad++;
+  console.log(r.status === want ? "ok  " : "FAIL", want, r.status, "PUT", p);
+}
+const got = await worker.fetch(new Request(u("/v1/hi/18/18.66.opus")), env);
+console.log(got.status === 200 ? "ok  " : "FAIL", 200, got.status, "GET after PUT");
+if (got.status !== 200) bad++;
+process.exit(bad || p.status !== 405 ? 1 : 0);

@@ -108,6 +108,9 @@ First-use hints and pinch (D41, 10 Dec): pulse + one-line bubble on the
 language and A+ buttons, one per open, never in the first 10 s or during
 Listen, "Show tips again" in Settings; no fake taps. Pinch steps the text
 size 1× to 1.75×, no wrap.
+Listen built (D42, 10 Dec): private R2 bucket `shashwat-audio` behind a free
+Worker on workers.dev that serves only app-signed requests; free plans only,
+never anything that can bill Nabarun's card (100k requests/day cap accepted).
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

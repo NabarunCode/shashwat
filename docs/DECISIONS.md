@@ -640,13 +640,41 @@ elders may think the app is acting on its own). Instead:
 - Built in PR #33 (first logged there as D38). The visual change waits for
   Nabarun's OK on the before/after pictures before merging.
 
+### D42. Listen works: private audio behind a free Worker (10 Dec 2026)
+Nabarun approved building Listen and the Cloudflare side on 10 Dec, with one
+hard rule: nothing may ever be charged to his card. He accepted a daily cap
+of 100,000 requests. Checked against Cloudflare's docs on 10 Dec:
+- R2 bucket `shashwat-audio` (created 10 Dec), Standard class, private: no
+  r2.dev public URL, no custom domain. R2 itself bills past its free tier
+  (10 GB, 1 million writes, 10 million reads a month), so nothing reaches it
+  except through the Worker.
+- Cloudflare Worker `shashwat-audio` on the free workers.dev address
+  (`cloudflare/audio-worker`). Workers Free plan: 100,000 requests a day;
+  past that Cloudflare answers error 1027 instead of billing. Each request
+  reads R2 at most once, so reads stay under 3.1 million a month, below
+  the 10 million free. No paid plan, no Pro plan, no custom domain.
+- The Worker serves a file only with the app's signature (HMAC-SHA256 of
+  path and time, accepted for 3 days either side of the phone's clock).
+  The key ships in the app, so this stops casual link sharing and bulk
+  copying, not a determined person (accepted). Uploads use a separate
+  admin key that never leaves Nabarun's PC and the render jobs.
+- Folder layout (settles the pending R2 layout): `v1/{sa-spoken,sa-chant,
+  en,hi,bn}/CC/C.V.opus`, `v1/bed/<name>.opus`, `v1/manifest.json` (each
+  file's size and the first 16 hex digits of its SHA-256). The chant
+  folder is `sa-chant` on R2 (`sa` in the render dataset). Same paths in
+  the app's private storage under `audio/v1/`.
+- In the app: Listen is a teal button in the same place and size as the
+  old quiet one (48 dp, 52 in Simple). Tap: volume check (gentle note),
+  that page's files (about 70 KB a verse), play Sanskrit then meaning with
+  half a second between, then the rest of the chapter downloads in the
+  background. Tap again to stop; a new page stops it. Grouped pages play
+  verse by verse and mark the verse being read. Heard to the end counts
+  as read. Settings: Sanskrit reading Spoken (default) or Chanted, Download
+  all audio (Wi-Fi only), Delete downloaded audio (shows space used), and
+  the background sound switch and volume once a bed exists in the manifest.
+- The app now asks for internet and network-state permissions, used only
+  for audio. Nothing about the person is sent; Listen works offline once
+  files are on the phone.
+
 ## Pending (not locked)
-- Cloudflare R2 folder layout (proposed 10 Dec, shown to Nabarun, not yet
-  confirmed): one Standard-class bucket `shashwat-audio`;
-  `v1/{sa-spoken,sa-chant,en,hi,bn}/CC/C.V.opus` (CC = two-digit chapter);
-  `v1/bed/<name>.opus` for a background track; `v1/manifest.json` (every
-  file's path, size and SHA-256) read by the app. The version prefix lets a
-  full re-render replace everything without breaking files already on
-  phones. Note: the chant folder is `sa-chant` here but `sa` in D31 and
-  D39; this layout renames it. Details in docs/DESIGN.md section 8.
 - On-device build route (how test APKs are built on the PC).

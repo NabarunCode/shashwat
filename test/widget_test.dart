@@ -8,6 +8,7 @@ import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
+import 'package:shashwat/widgets/listen_button.dart';
 
 void main() {
   final library = VerseLibrary.parse(
@@ -44,7 +45,7 @@ void main() {
     await tester.tap(find.text('Simple'));
     await tester.pumpAndSettle();
     expect(state.mode, AppMode.simple);
-    expect(find.text('Listen · coming soon'), findsOneWidget);
+    expect(find.text('Listen'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
     // Simple mode shows no translation switch.
     expect(find.text('Translation mode'), findsNothing);
@@ -200,12 +201,12 @@ void main() {
     expect(find.textContaining('14416'), findsOneWidget);
   });
 
-  testWidgets('Today has a quiet Listen, a main Read button and Hard day', (
+  testWidgets('Today has a Listen, a main Read button and Hard day', (
     tester,
   ) async {
     await pump(tester, {'mode': 'full'});
     expect(find.widgetWithText(FilledButton, 'Read the verse'), findsOneWidget);
-    expect(find.byType(QuietListenButton), findsOneWidget);
+    expect(find.byType(ListenButton), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('hard-day')),
       200,
@@ -228,6 +229,8 @@ void main() {
       find.byKey(const ValueKey('about-texts')),
       200,
     );
+    await tester.ensureVisible(find.byKey(const ValueKey('about-texts')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('about-texts')));
     await tester.pumpAndSettle();
     expect(find.text('1922 translation'), findsOneWidget);

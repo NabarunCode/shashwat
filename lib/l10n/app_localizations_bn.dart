@@ -501,4 +501,70 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tipsWillShow => 'টিপসগুলো আবার দেখা যাবে।';
+
+  @override
+  String get listenLoading => 'অডিও আসছে';
+
+  @override
+  String get listenStop => 'থামান';
+
+  @override
+  String get lowVolume => 'আওয়াজ খুব কম। শুনতে হলে ভলিউম বাড়ান।';
+
+  @override
+  String get audioOffline =>
+      'এই অধ্যায়ের অডিও পেতে একবার ইন্টারনেটে যুক্ত হন। পড়া এখনও চলবে।';
+
+  @override
+  String get audioFailed => 'এখন অডিও আনা গেল না। একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get sanskritAudio => 'সংস্কৃত শ্লোক';
+
+  @override
+  String get sanskritSpoken => 'সাধারণ পাঠ';
+
+  @override
+  String get sanskritChant => 'সুরে পাঠ';
+
+  @override
+  String get bedOn => 'হালকা পিছনের সুর';
+
+  @override
+  String get bedOnHint => 'গলার নিচে আস্তে বাজে।';
+
+  @override
+  String get bedVolume => 'পিছনের সুরের আওয়াজ';
+
+  @override
+  String get downloadAll => 'সব অডিও ডাউনলোড করুন';
+
+  @override
+  String get downloadAllHint => 'ইন্টারনেট ছাড়া শোনার জন্য। শুধু ওয়াই-ফাইতে।';
+
+  @override
+  String get downloadNeedsWifi => 'সব অডিও ডাউনলোড করতে ওয়াই-ফাইতে যুক্ত হন।';
+
+  @override
+  String get deleteAudio => 'ডাউনলোড করা অডিও মুছুন';
+
+  @override
+  String get audioDeleted => 'ডাউনলোড করা অডিও মুছে ফেলা হল।';
+
+  @override
+  String downloadingAudio(String percent) {
+    return 'অডিও ডাউনলোড হচ্ছে: $percent%';
+  }
+
+  @override
+  String audioSpaceUsed(String size) {
+    return 'এই ফোনে $size জায়গা নিয়েছে';
+  }
+
+  @override
+  String get aboutAudioTitle => 'অডিও';
+
+  @override
+  String get aboutAudioBody =>
+      'এই গলাগুলো আমাদের নিজেদের লেখা থেকে কম্পিউটারে তৈরি, তারপর কানে শুনে যাচাই করা। বলা সংস্কৃত, ইংরেজি আর হিন্দি: AI4Bharat-এর Indic Parler-TTS (Apache 2.0)। সুরে সংস্কৃত পাঠ: IISc-র অধ্যাপক প্রথোষ এ পি-র Vagdhenu, ওঁর নিজের গলায় (Apache 2.0)। বাংলা: অ্যাপ যিনি বানিয়েছেন তাঁর নিজের গলা, AI4Bharat-এর IndicF5 দিয়ে (MIT)।';
 }

@@ -5,6 +5,7 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'about_texts_screen.dart';
+import '../widgets/audio_settings.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
@@ -64,6 +65,9 @@ class SettingsScreen extends StatelessWidget {
             selected: state.themeChoice,
             onChanged: (c) => state.themeChoice = c,
           ),
+          const SizedBox(height: 24),
+          // Listen (D31, D39): Sanskrit reading, download all, delete.
+          const AudioSettings(),
           const SizedBox(height: 16),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,

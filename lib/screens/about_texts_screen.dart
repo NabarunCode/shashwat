@@ -38,6 +38,8 @@ class AboutTextsScreen extends StatelessWidget {
           item(l10n.aboutOursTitle, l10n.aboutOursBody),
           item(l10n.aboutClassicTitle, l10n.aboutClassicBody),
           item(l10n.aboutPicturesTitle, l10n.aboutPicturesBody),
+          // Voices and their licences (D31, D39, D40).
+          item(l10n.aboutAudioTitle, l10n.aboutAudioBody),
           const Divider(),
           const SizedBox(height: 12),
           Text(

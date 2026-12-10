@@ -503,4 +503,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipsWillShow => 'Tips will show again.';
+
+  @override
+  String get listenLoading => 'Getting audio';
+
+  @override
+  String get listenStop => 'Stop';
+
+  @override
+  String get lowVolume => 'Your volume is low. Turn it up to listen.';
+
+  @override
+  String get audioOffline =>
+      'Connect once to get this chapter\'s audio. Reading still works.';
+
+  @override
+  String get audioFailed =>
+      'Audio could not load just now. Please try again later.';
+
+  @override
+  String get sanskritAudio => 'Sanskrit reading';
+
+  @override
+  String get sanskritSpoken => 'Spoken';
+
+  @override
+  String get sanskritChant => 'Chanted';
+
+  @override
+  String get bedOn => 'Soft background sound';
+
+  @override
+  String get bedOnHint => 'Plays quietly under the voice.';
+
+  @override
+  String get bedVolume => 'Background volume';
+
+  @override
+  String get downloadAll => 'Download all audio';
+
+  @override
+  String get downloadAllHint => 'For listening offline. Wi-Fi only.';
+
+  @override
+  String get downloadNeedsWifi => 'Connect to Wi-Fi to download all audio.';
+
+  @override
+  String get deleteAudio => 'Delete downloaded audio';
+
+  @override
+  String get audioDeleted => 'Downloaded audio deleted.';
+
+  @override
+  String downloadingAudio(String percent) {
+    return 'Downloading audio: $percent%';
+  }
+
+  @override
+  String audioSpaceUsed(String size) {
+    return 'Using $size on this phone';
+  }
+
+  @override
+  String get aboutAudioTitle => 'Audio';
+
+  @override
+  String get aboutAudioBody =>
+      'The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker\'s own voice, through IndicF5 by AI4Bharat (MIT).';
 }

@@ -1,5 +1,38 @@
 package `in`.shashwat.gita
 
+import android.content.Context
+import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity()
+/// Two small phone checks for Listen (D31, D42), without extra libraries:
+/// the media volume (for the "your volume is low" note) and whether the
+/// connection is Wi-Fi or another unmetered network ("Download all audio").
+class MainActivity : FlutterActivity() {
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "in.shashwat.gita/device")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "mediaVolume" -> {
+                        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                        val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+                        val now = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+                        result.success(if (max > 0) now.toDouble() / max else 1.0)
+                    }
+                    "unmetered" -> {
+                        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+                        val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+                        result.success(
+                            caps != null &&
+                                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                        )
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+}

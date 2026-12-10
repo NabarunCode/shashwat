@@ -1,0 +1,12 @@
+# Shashwat audio gate (D42). Free plan only: workers.dev address, no routes,
+# no custom domain. Deploy: npx wrangler deploy (from this folder).
+# The signing key is a secret, set once with: npx wrangler secret put AUDIO_KEY
+name = "shashwat-audio"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "shashwat-audio"

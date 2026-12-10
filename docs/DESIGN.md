@@ -39,9 +39,9 @@ phone font 1.0; locked sizes are minimums (D27).
 | O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
 | O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
 | O5 | First-use hints | `widgets/first_use_hints.dart` | Language or A+ button on S2, S3, S9, one per open (D41) | Built (D41) |
-| O4 | "Audio is coming soon" snackbar | `showAudioSoon` | Any Listen button today | Built, goes away with audio |
-| P1 | Listen player states | not yet | Listen buttons | *Planned* (D31, D33) |
-| P2 | Audio settings rows | not yet | Settings | *Planned* (D31) |
+| O4 | Listen notes (low volume, offline, could not load) | `ListenButton` | Listen | Built (D42) |
+| P1 | Listen player states (Listen, Getting audio, Stop) | `ListenButton` | Listen buttons | Built (D42) |
+| P2 | Audio settings rows | `AudioSettings` | Settings | Built (D42) |
 
 `ComingSoon` (`screens/coming_soon.dart`) is a spare placeholder, not used by
 any route now.
@@ -133,9 +133,10 @@ Settings (S10), top to bottom
 ├── Promise line ("Free forever. No ads, no account, no tracking...")
 ├── About the texts  → S11
 ├── Show tips again  → swipe, language and text size hints show again (D41)
-├── Sanskrit audio: Spoken · Chant       Planned (D39, Spoken default)
-├── Download all audio (Wi-Fi only)      Planned (D31)
-└── Delete downloaded audio              Planned (D31, shows space used)
+├── Sanskrit reading: Spoken · Chanted   Built (D39, D42; Spoken default)
+├── Background sound + volume           Built, shows once a bed exists
+├── Download all audio (Wi-Fi only)      Built (D42)
+└── Delete downloaded audio              Built (D42, shows space used)
 
 Read (S4) and Chapters (S6)
 ├── Reading path switch: Full reading · Wisdom path
@@ -157,7 +158,7 @@ Verse screen (S9) app bar: Back · Verse number · Star · Simple view · A+
 | Picture card | always 2:1, at most 280 dp high, at most 20% of screen height; on short screens (<720 dp) divided by text size; dimmed 15% in dark | none (decorative, has a spoken label) | D26, D29 |
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
 | Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
-| Quiet Listen | outlined, muted, headphones icon, "Listen · coming soon" | shows O4 snackbar; does not count as reading | 48 dp (52 in Simple); never the main button until audio works (D23) |
+| Listen | outlined teal, headphones icon, "Listen"; spinner and "Getting audio" while fetching; stop icon, "Stop" and a light teal fill while playing | plays Sanskrit then meaning; tap again stops; heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
 | Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
 | Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
 | Tap targets / text | at least 48 x 48 dp; supporting text at least 14 px | | D23 (40 older breaks listed in the lock test) |
@@ -333,9 +334,9 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | Missing translation | "The translation of this verse is being prepared." |
 | Fallback | Note under the text: shown in English for now, or another mode shown. |
 | Sample data build | "Test build: only a few sample verses..." under the header and in Settings. |
-| Offline | Everything works: text, pictures, progress are on the phone. The update banner just doesn't appear. *Planned*: Listen offline plays downloaded verses; otherwise "Connect once to get this chapter's audio. Reading still works." |
-| Loading | No loading screens: text is bundled. *Planned*: first Listen in a chapter shows a short progress bar while one verse (about 70 KB) downloads. |
-| Low volume | *Planned*: gentle note "Your volume is low. Turn it up to listen." Audio still plays. |
+| Offline | Everything works: text, pictures, progress are on the phone. The update banner just doesn't appear. Listen plays downloaded verses; otherwise "Connect once to get this chapter's audio. Reading still works." (D42) |
+| Loading | No loading screens: text is bundled. First Listen in a chapter shows a spinner and "Getting audio" on the button while one verse (about 70 KB) downloads (D42). |
+| Low volume | Gentle note "Your volume is low. Turn it up to listen." below 15% media volume. Audio still plays (D42). |
 | Dark / light | Follows the phone by default; picture dimmed 15% in dark. |
 | Big text | 4 steps; picture shrinks on short screens so the meaning starts above the fold (D29). |
 | Remove animations | Swipes and buttons jump instead of sliding; hint shows without motion. |
@@ -369,7 +370,7 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 
 ## 8. Planned additions
 
-**Listen** (D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS,
+**Listen** (built in D42; D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS,
 copy in `docs/design/audio-plan.html`)
 - Same in Simple and Full. The quiet Listen buttons become real buttons.
 - Tap: check volume (gentle note if low) → if the verse is on the phone,
@@ -382,7 +383,8 @@ copy in `docs/design/audio-plan.html`)
   audio. Reading still works."
 - Settings: "Download all audio" (Wi-Fi only), "Delete downloaded audio".
 - Listen and Cards return to the Full bottom bar when they work (D23).
-- Storage on Cloudflare R2 (planned, 10 Dec; not built yet). One bucket,
+- Storage on Cloudflare R2 (D42, bucket created 10 Dec). One private bucket,
+  behind the free Worker `shashwat-audio` on workers.dev (signed requests only),
   `shashwat-audio`, Standard class only (free tier, D36):
   ```
   shashwat-audio/

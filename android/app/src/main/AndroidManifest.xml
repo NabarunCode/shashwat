@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Listen downloads audio from our own Worker (D31, D42); nothing else
+         goes online. Network state tells Wi-Fi apart for "Download all". -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
         android:label="Shashwat"
         android:name="${applicationName}"

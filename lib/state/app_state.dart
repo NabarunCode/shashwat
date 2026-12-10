@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../audio/audio_store.dart';
+import '../audio/listen_controller.dart';
 import '../data/models.dart';
 
 enum AppMode { simple, full }
@@ -17,7 +19,7 @@ enum HintKind { language, textSize }
 
 /// Settings and reading progress. Everything lives on the phone in
 /// SharedPreferences: no account, no server, nothing leaves the device.
-class AppState extends ChangeNotifier {
+class AppState extends ChangeNotifier implements ListenSettings {
   AppState(this._prefs, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now {
     final first = _prefs.getString(_kFirstLaunch);
@@ -56,6 +58,9 @@ class AppState extends ChangeNotifier {
   static const _kSwipeHintSeen = 'swipe_hint_seen';
   static const _kHintsSeen = 'hints_seen';
   static const _kOpens = 'opens';
+  static const _kSanskritVoice = 'sanskrit_voice';
+  static const _kBedOn = 'bed_on';
+  static const _kBedVolume = 'bed_volume';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -207,6 +212,31 @@ class AppState extends ChangeNotifier {
   bool get showRoman => _prefs.getBool(_kShowRoman) ?? true;
   set showRoman(bool v) {
     _prefs.setBool(_kShowRoman, v);
+    notifyListeners();
+  }
+
+  // Listen (D31, D39) -----------------------------------------------------
+
+  /// Aryan's spoken Sanskrit by default; the chant if chosen in Settings.
+  @override
+  SanskritVoice get sanskritVoice =>
+      _enum(SanskritVoice.values, _prefs.getString(_kSanskritVoice)) ??
+      SanskritVoice.spoken;
+  set sanskritVoice(SanskritVoice v) => _set(_kSanskritVoice, v.name);
+
+  /// The quiet background track under the voice, once one is chosen (D31).
+  @override
+  bool get bedOn => _prefs.getBool(_kBedOn) ?? true;
+  set bedOn(bool v) {
+    _prefs.setBool(_kBedOn, v);
+    notifyListeners();
+  }
+
+  /// Background volume, 0.1 to 1 (1 = as mixed, about 20 dB under the voice).
+  @override
+  double get bedVolume => _prefs.getDouble(_kBedVolume) ?? 1.0;
+  set bedVolume(double v) {
+    _prefs.setDouble(_kBedVolume, v.clamp(0.1, 1.0));
     notifyListeners();
   }
 

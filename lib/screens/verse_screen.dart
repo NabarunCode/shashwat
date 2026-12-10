@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../audio/listen_controller.dart';
 import '../data/models.dart';
 import '../data/verse_library.dart';
 import '../data/verse_text.dart';
@@ -10,6 +11,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/listen_button.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
@@ -34,50 +36,9 @@ void openVerse(
   );
 }
 
-/// Listen, quiet until audio works: outlined, muted, never the main button
-/// (D23). Tapping it says audio is coming; it does not count as reading.
-class QuietListenButton extends StatelessWidget {
-  const QuietListenButton({
-    super.key,
-    required this.onPressed,
-    this.big = false,
-  });
-  final VoidCallback onPressed;
-  final bool big;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    style: OutlinedButton.styleFrom(
-      minimumSize: Size.fromHeight(big ? 52 : 48),
-      foregroundColor: Palette.muted,
-      side: BorderSide(color: Palette.line),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(big ? 16 : 14),
-      ),
-      textStyle: TextStyle(
-        fontFamily: bodyFontOf(context),
-        fontSize: big ? 18 : 15,
-        fontWeight: FontWeight.w600,
-      ),
-    ),
-    onPressed: onPressed,
-    icon: Icon(Icons.headphones_outlined, size: big ? 24 : 20),
-    label: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(context.l10n.listenSoon, maxLines: 1),
-    ),
-  );
-}
-
 /// "Arjuna said: ..." at the start of a translation, when the speaker label
 /// above already says it.
 final _speakerPrefix = RegExp(r'^[A-Z][A-Za-z ]{2,30} (said|asked|replied): ');
-
-void showAudioSoon(BuildContext context) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(context.l10n.audioSoon)));
-}
 
 String? speakerLabel(BuildContext context, String? speaker) =>
     switch (speaker) {
@@ -127,6 +88,7 @@ class _VerseScreenState extends State<VerseScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _listen = ListenScope.of(context);
     if (_ready) return;
     final library = AppScope.library(context);
     _pages = groupPages(
@@ -177,9 +139,12 @@ class _VerseScreenState extends State<VerseScreen> {
     Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
+  ListenController? _listen;
+
   @override
   void dispose() {
     _readTimer?.cancel();
+    _listen?.stop();
     _controller.dispose();
     super.dispose();
   }
@@ -248,6 +213,8 @@ class _VerseScreenState extends State<VerseScreen> {
                 // Moving forward counts the verses just left as read.
                 if (i > _page) _markGroupRead(_pages[_page]);
                 AppScope.state(context).swipeHintSeen = true;
+                // Listen belongs to its page: a new page stops it.
+                ListenScope.of(context)?.stop();
                 setState(() => _page = i);
                 _markRead();
               },
@@ -275,11 +242,7 @@ class _VerseScreenState extends State<VerseScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              Expanded(
-                child: QuietListenButton(
-                  onPressed: () => showAudioSoon(context),
-                ),
-              ),
+              Expanded(child: ListenButton(group: group)),
               const SizedBox(width: 10),
               IconButton.outlined(
                 tooltip: l10n.nextVerse,
@@ -370,7 +333,11 @@ class _VersePage extends StatelessWidget {
           GroupTextView(
             parts: [
               for (final v in group)
-                (label: context.digits(v.id), text: textFor(v, mode, lang)),
+                (
+                  id: v.id,
+                  label: context.digits(v.id),
+                  text: textFor(v, mode, lang),
+                ),
             ],
             dropSpeaker: speaker != null && verse.speakerLine != null,
           ),
@@ -524,7 +491,7 @@ class GroupTextView extends StatelessWidget {
     this.dropSpeaker = false,
   });
 
-  final List<({String label, VerseText text})> parts;
+  final List<({String id, String label, VerseText text})> parts;
 
   /// Leave out "Arjuna said: " at the start when the label above shows it.
   final bool dropSpeaker;
@@ -548,6 +515,14 @@ class GroupTextView extends StatelessWidget {
       fontWeight: FontWeight.w700,
       fontStyle: FontStyle.normal,
       color: Palette.teal,
+    );
+    // While Listen reads this group, the verse being read is marked (D31).
+    final listen = ListenScope.of(context);
+    final reading = listen != null && listen.status == ListenStatus.playing
+        ? listen.currentVerseId
+        : null;
+    final readingStyle = TextStyle(
+      backgroundColor: Palette.teal.withValues(alpha: 0.14),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -573,6 +548,7 @@ class GroupTextView extends StatelessWidget {
                   text: i == 0 && dropSpeaker
                       ? p.text.text!.replaceFirst(_speakerPrefix, '')
                       : p.text.text!,
+                  style: p.id == reading ? readingStyle : null,
                 ),
               ],
             ],

@@ -199,7 +199,11 @@
   "verseRangeEnd": "to {end}",
   "@verseRangeEnd": {
     "description": "Second line of a linked group's number in verse lists, under the first verse, e.g. \"to 1.30\".",
-    "placeholders": {"end": {"type": "String"}}
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
   },
   "groupNote": "Read together: {range}",
   "@verseRange": {
@@ -256,7 +260,7 @@
   "removeFavourite": "Remove from favourites",
   "favouritesEmpty": "Tap the star on any verse to keep it here.",
   "browseVerses": "All chapters and verses",
-  "swipeHint": "Swipe left or right for the next or previous verse.",
+  "swipeHint": "Swipe to see the next verse",
   "@textSizeLevel": {
     "placeholders": {
       "level": {
@@ -326,16 +330,61 @@
   "chaptersButton": "Chapters",
   "feelExam": "Before an exam",
   "feelHurt": "Hurt by someone close",
-  "swipeHint": "Swipe to see the next verse",
-  "@swipeHint": {"description": "One-time hint on the verse screen that verses can be swiped (D30)."},
+  "@swipeHint": {
+    "description": "One-time hint on the verse screen that verses can be swiped (D30)."
+  },
   "hintLanguage": "Tap here to change the language: English, বাংলা, हिन्दी",
-  "@hintLanguage": {"description": "First-use hint bubble under the language button (D41). Language names stay in their own script."},
+  "@hintLanguage": {
+    "description": "First-use hint bubble under the language button (D41). Language names stay in their own script."
+  },
   "hintTextSize": "Tap here for bigger text, or spread two fingers on the verse",
-  "@hintTextSize": {"description": "First-use hint bubble under the A+ text size button; mentions pinch (D41)."},
+  "@hintTextSize": {
+    "description": "First-use hint bubble under the A+ text size button; mentions pinch (D41)."
+  },
   "showTipsAgain": "Show tips again",
-  "@showTipsAgain": {"description": "Settings row that replays the first-use hints (D41)."},
+  "@showTipsAgain": {
+    "description": "Settings row that replays the first-use hints (D41)."
+  },
   "showTipsAgainHint": "The small hints for swiping, language and text size.",
-  "@showTipsAgainHint": {"description": "Subtitle of the Show tips again row."},
+  "@showTipsAgainHint": {
+    "description": "Subtitle of the Show tips again row."
+  },
   "tipsWillShow": "Tips will show again.",
-  "@tipsWillShow": {"description": "Snack bar after Show tips again."}
+  "@tipsWillShow": {
+    "description": "Snack bar after Show tips again."
+  },
+  "listenLoading": "Getting audio",
+  "listenStop": "Stop",
+  "lowVolume": "Your volume is low. Turn it up to listen.",
+  "audioOffline": "Connect once to get this chapter's audio. Reading still works.",
+  "audioFailed": "Audio could not load just now. Please try again later.",
+  "sanskritAudio": "Sanskrit reading",
+  "sanskritSpoken": "Spoken",
+  "sanskritChant": "Chanted",
+  "bedOn": "Soft background sound",
+  "bedOnHint": "Plays quietly under the voice.",
+  "bedVolume": "Background volume",
+  "downloadAll": "Download all audio",
+  "downloadAllHint": "For listening offline. Wi-Fi only.",
+  "downloadNeedsWifi": "Connect to Wi-Fi to download all audio.",
+  "deleteAudio": "Delete downloaded audio",
+  "audioDeleted": "Downloaded audio deleted.",
+  "downloadingAudio": "Downloading audio: {percent}%",
+  "@downloadingAudio": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "audioSpaceUsed": "Using {size} on this phone",
+  "@audioSpaceUsed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutAudioTitle": "Audio",
+  "aboutAudioBody": "The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker's own voice, through IndicF5 by AI4Bharat (MIT)."
 }

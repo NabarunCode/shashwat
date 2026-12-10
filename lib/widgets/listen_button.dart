@@ -1,0 +1,99 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../audio/listen_controller.dart';
+import '../data/models.dart';
+import '../state/scope.dart';
+import '../theme.dart';
+import 'l10n_ext.dart';
+
+/// Listen for one page (a verse, or a linked group played verse by verse).
+/// Same size and place as the old quiet button (D23: 48 dp, 52 in Simple);
+/// now teal because it works (teal = tappable). Tap again to stop.
+class ListenButton extends StatelessWidget {
+  const ListenButton({super.key, required this.group, this.big = false});
+
+  final List<Verse> group;
+  final bool big;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final listen = ListenScope.of(context);
+    final active = listen != null && listen.isActive(group);
+    final loading = active && listen.status == ListenStatus.loading;
+    final playing = active && listen.status == ListenStatus.playing;
+    final iconSize = big ? 24.0 : 20.0;
+    return OutlinedButton.icon(
+      key: const ValueKey('listen-button'),
+      style: OutlinedButton.styleFrom(
+        minimumSize: Size.fromHeight(big ? 52 : 48),
+        foregroundColor: Palette.teal,
+        backgroundColor: playing ? Palette.teal.withValues(alpha: 0.12) : null,
+        side: BorderSide(color: Palette.teal, width: playing ? 2 : 1.5),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(big ? 16 : 14),
+        ),
+        textStyle: TextStyle(
+          fontFamily: bodyFontOf(context),
+          fontSize: big ? 18 : 15,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      onPressed: () => _tap(context, listen),
+      icon: loading
+          ? SizedBox.square(
+              dimension: iconSize - 4,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Palette.teal,
+              ),
+            )
+          : Icon(
+              playing ? Icons.stop_rounded : Icons.headphones_outlined,
+              size: iconSize,
+            ),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          loading
+              ? l10n.listenLoading
+              : playing
+              ? l10n.listenStop
+              : l10n.listen,
+          maxLines: 1,
+        ),
+      ),
+    );
+  }
+
+  void _tap(BuildContext context, ListenController? listen) {
+    if (listen == null) return;
+    final state = AppScope.state(context);
+    final lang = AppScope.language(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    listen.toggle(
+      group,
+      lang: lang,
+      settings: state,
+      onNote: (note) {
+        final text = switch (note) {
+          ListenNote.none => null,
+          ListenNote.lowVolume => l10n.lowVolume,
+          ListenNote.offline => l10n.audioOffline,
+          ListenNote.failed => l10n.audioFailed,
+        };
+        if (text == null) return;
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(text)));
+      },
+      // Listening to the end counts as reading (DESIGN.md 8).
+      onListened: (heard) {
+        for (final v in heard) {
+          state.markRead(v.id);
+        }
+      },
+    );
+  }
+}
