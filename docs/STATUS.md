@@ -68,10 +68,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   701 on Hugging Face (about $3).
   Grouped pages play chant then meaning, verse by verse (D31).
   Background sound: tanpura drone, about 20 dB under the voice (D43).
-  Listen in the app and the Cloudflare side (D42): pull request open.
-  Private R2 bucket `shashwat-audio` created 10 Dec; Worker on workers.dev
-  written and tested, to be deployed from Nabarun's PC; then the audio
-  upload. Bengali and spoken Sanskrit uploads follow their renders.
+  Listen in the app and the Cloudflare side (D42): live in code 21.
+  On R2 (10 Dec, 18:00 UTC): spoken and chanted Sanskrit, English, Hindi
+  701 each, Bengali 686 (15 being re-rendered), tanpura background.
+  Fix after code 21 (pull request open): tapped verse first, plays as soon
+  as ready, retries, real progress on the Listen button. Server timed from
+  Kolkata: 0.4 to 0.9 s per file, Worker CPU under 2 ms.
 - PR #33: first-use tips for the language and text size buttons, and pinch
   to change text size (D41). Waiting for Nabarun's OK on the before/after
   pictures.

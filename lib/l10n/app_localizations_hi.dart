@@ -507,6 +507,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listenLoading => 'ऑडियो आ रहा है';
 
   @override
+  String listenLoadingPercent(String percent) {
+    return 'ऑडियो आ रहा है $percent%';
+  }
+
+  @override
   String get listenStop => 'रोकें';
 
   @override
@@ -519,6 +524,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get audioFailed =>
       'अभी ऑडियो नहीं आ सका। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get audioPartial =>
+      'इस श्लोक का कुछ ऑडियो अभी तैयार नहीं है। बाकी सुनाई देगा।';
 
   @override
   String get sanskritAudio => 'संस्कृत श्लोक';

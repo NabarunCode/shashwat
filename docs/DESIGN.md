@@ -162,7 +162,7 @@ Verse screen (S9) app bar: Back · Verse number · Star · Simple view · A+
 | Picture card | always 2:1, at most 280 dp high, at most 20% of screen height; on short screens (<720 dp) divided by text size; dimmed 15% in dark | none (decorative, has a spoken label) | D26, D29 |
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
 | Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
-| Listen | outlined teal, headphones icon, "Listen"; spinner and "Getting audio" while fetching; stop icon, "Stop" and a light teal fill while playing | plays Sanskrit then meaning; tap again stops; heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
+| Listen | outlined teal, headphones icon, "Listen"; a ring that fills with real download progress and "Getting audio 45%" while fetching; stop icon, "Stop" and a light teal fill while playing | plays Sanskrit then meaning; tap again stops; heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
 | Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
 | Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
 | Tap targets / text | at least 48 x 48 dp; supporting text at least 14 px | | D23 (40 older breaks listed in the lock test) |
@@ -339,7 +339,7 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | Fallback | Note under the text: shown in English for now, or another mode shown. |
 | Sample data build | "Test build: only a few sample verses..." under the header and in Settings. |
 | Offline | Everything works: text, pictures, progress are on the phone. The update banner just doesn't appear. Listen plays downloaded verses; otherwise "Connect once to get this chapter's audio. Reading still works." (D42) |
-| Loading | No loading screens: text is bundled. First Listen in a chapter shows a spinner and "Getting audio" on the button while one verse (about 70 KB) downloads (D42). |
+| Loading | No loading screens: text is bundled. First Listen in a chapter shows a ring filling with real progress and "Getting audio NN%" on the button while that verse (about 140 KB for Sanskrit and meaning) downloads, usually 1 to 2 s; the tapped verse goes ahead of the background chapter download, each verse of a group plays as soon as its two files arrive, and a stalled download (5 s with no data) is retried on a fresh connection, three tries in all (D42, fix after code 21). |
 | Low volume | Gentle note "Your volume is low. Turn it up to listen." below 15% media volume. Audio still plays (D42). |
 | Dark / light | Follows the phone by default; picture dimmed 15% in dark. |
 | Big text | 4 steps; picture shrinks on short screens so the meaning starts above the fold (D29). |

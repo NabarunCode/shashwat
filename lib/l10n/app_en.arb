@@ -354,10 +354,19 @@
     "description": "Snack bar after Show tips again."
   },
   "listenLoading": "Getting audio",
+  "listenLoadingPercent": "Getting audio {percent}%",
+  "@listenLoadingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "listenStop": "Stop",
   "lowVolume": "Your volume is low. Turn it up to listen.",
   "audioOffline": "Connect once to get this chapter's audio. Reading still works.",
   "audioFailed": "Audio could not load just now. Please try again later.",
+  "audioPartial": "Part of this verse's audio isn't ready yet. The rest will play.",
   "sanskritAudio": "Sanskrit reading",
   "sanskritSpoken": "Spoken",
   "sanskritChant": "Chanted",

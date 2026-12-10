@@ -508,6 +508,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listenLoading => 'Getting audio';
 
   @override
+  String listenLoadingPercent(String percent) {
+    return 'Getting audio $percent%';
+  }
+
+  @override
   String get listenStop => 'Stop';
 
   @override
@@ -520,6 +525,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioFailed =>
       'Audio could not load just now. Please try again later.';
+
+  @override
+  String get audioPartial =>
+      'Part of this verse\'s audio isn\'t ready yet. The rest will play.';
 
   @override
   String get sanskritAudio => 'Sanskrit reading';

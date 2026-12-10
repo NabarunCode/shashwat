@@ -127,6 +127,9 @@ enum ListenNote {
 
   /// The server could not give the files.
   failed,
+
+  /// Part of this page's audio isn't on the server yet; the rest plays.
+  partial,
 }
 
 /// Settings that Listen reads. [AppState] provides them in the app.
@@ -187,9 +190,17 @@ class ListenController extends ChangeNotifier {
     ],
   ];
 
+  /// Download progress of the page being fetched, 0 to 1, while loading.
+  double? get loadProgress => _loadProgress;
+  double? _loadProgress;
+
   /// Starts Listen for [group], or stops it when it is already playing.
-  /// [onNote] is called with anything worth telling the person;
-  /// [onListened] with the verses heard to the end.
+  ///
+  /// Verse by verse: the tapped page's files download first, three at a
+  /// time in reading order, while the background chapter download waits.
+  /// Each verse plays as soon as its Sanskrit and meaning are on the phone:
+  /// always the Sanskrit first, then the meaning. A file the server doesn't
+  /// have yet is skipped with a note; a failed download is retried.
   Future<void> toggle(
     List<Verse> group, {
     required ContentLanguage lang,
@@ -203,9 +214,12 @@ class ListenController extends ChangeNotifier {
     }
     await stop();
     final run = ++_run;
+    final sw = Stopwatch()..start();
     _activeKey = group.first.id;
     _currentVerseId = group.first.id;
+    _loadProgress = 0;
     _setStatus(ListenStatus.loading);
+    _foreground++;
 
     unawaited(
       device.mediaVolume().then((v) {
@@ -213,77 +227,197 @@ class ListenController extends ChangeNotifier {
       }),
     );
 
-    final manifest = await store.manifest();
-    var paths = filesFor(group, lang, settings.sanskritVoice);
-    // A set still being uploaded (for example Bengali) plays what exists.
-    if (manifest != null) {
-      paths = paths.where(manifest.files.containsKey).toList();
+    final voice = settings.sanskritVoice;
+    List<String> wanted(AudioManifest? m) => [
+      for (final p in filesFor(group, lang, voice))
+        if (m == null || m.files.containsKey(p)) p,
+    ];
+    var manifest = await store.manifest();
+    // Files uploaded after the app opened: look again, at most once a minute.
+    if (manifest != null &&
+        wanted(manifest).length < group.length * 2 &&
+        DateTime.now().difference(store.manifestFetched ?? DateTime(2000)) >
+            const Duration(minutes: 1)) {
+      manifest = await store.manifest(refresh: true);
     }
-    final files = <String, File>{};
-    ListenNote? problem;
-    if (paths.isEmpty) problem = ListenNote.failed;
-    try {
-      final got = await Future.wait(paths.map(store.ensure));
-      for (final (i, p) in paths.indexed) {
-        files[p] = got[i];
-      }
-    } on AudioFetchError catch (e) {
-      problem = e.offline ? ListenNote.offline : ListenNote.failed;
-    }
-    if (run != _run) return;
-    if (problem != null) {
+    if (run != _run) return _endForeground();
+    debugLog('listen: manifest ready at ${sw.elapsedMilliseconds} ms');
+    final paths = wanted(manifest);
+    final partial = paths.length < group.length * 2;
+    if (paths.isEmpty) {
+      _endForeground();
       _reset();
-      onNote?.call(problem);
+      onNote?.call(ListenNote.failed);
       return;
     }
 
-    // The rest of each chapter on this page, in the background.
-    unawaited(_prefetchChapters(group, lang, settings.sanskritVoice));
-
-    final items = <QueueItem>[];
-    for (final v in group) {
-      for (final p in [
-        verseFile(sanskritSet(settings.sanskritVoice), v.id),
-        verseFile(lang.name, v.id),
-      ]) {
-        final f = files[p];
-        if (f == null) continue;
-        if (items.isNotEmpty) items.add(PauseItem(v.id, gap));
-        items.add(FileItem(v.id, f));
-      }
+    // Downloads in reading order, three at a time; each verse waits only
+    // for its own two files.
+    final futures = <String, Future<File?>>{};
+    AudioFetchError? error;
+    final pool = _Pool(3);
+    for (final p in paths) {
+      futures[p] = pool
+          .run(() => store.ensure(p))
+          .then<File?>(
+            (f) => f,
+            onError: (Object e) {
+              if (e is AudioFetchError) {
+                error ??= e;
+                return null;
+              }
+              throw e;
+            },
+          );
     }
+    final firstVerse = [
+      for (final p in paths)
+        if (p.endsWith('/${group.first.id}.opus')) p,
+    ];
+    final ticker = Timer.periodic(const Duration(milliseconds: 150), (_) async {
+      await _updateProgress(firstVerse, manifest);
+    });
+    unawaited(Future.wait(futures.values).whenComplete(_endForeground));
 
-    _setStatus(ListenStatus.playing);
-    final bed = manifest?.bed;
-    if (bed != null && settings.bedOn) {
-      try {
-        await backend.startBed(await store.ensure(bed), settings.bedVolume);
-      } on AudioFetchError {
-        // Plays without the background track.
-      }
-    }
+    var started = false;
     var finished = false;
+    var missing = partial;
     try {
-      await backend.play(items, (i) {
-        if (run != _run || i >= items.length) return;
-        if (_currentVerseId != items[i].verseId) {
-          _currentVerseId = items[i].verseId;
+      for (final v in group) {
+        final mine = [
+          verseFile(sanskritSet(voice), v.id),
+          verseFile(lang.name, v.id),
+        ].where(futures.containsKey).toList();
+        final files = <File>[];
+        for (final p in mine) {
+          final f = await futures[p]!;
+          if (f != null) {
+            files.add(f);
+          } else {
+            missing = true;
+          }
+        }
+        if (run != _run) return;
+        if (files.isEmpty) continue;
+        final items = <QueueItem>[
+          if (started) PauseItem(v.id, gap),
+          for (final (i, f) in files.indexed) ...[
+            if (i > 0) PauseItem(v.id, gap),
+            FileItem(v.id, f),
+          ],
+        ];
+        if (!started) {
+          started = true;
+          ticker.cancel();
+          _loadProgress = null;
+          _setStatus(ListenStatus.playing);
+          debugLog('listen: first sound at ${sw.elapsedMilliseconds} ms');
+          unawaited(_startBed(manifest, settings, run));
+          // The rest of each chapter on this page, in the background; it
+          // waits while this page's own files download.
+          unawaited(_prefetchChapters(group, lang, voice));
+          if (missing) {
+            onNote?.call(
+              error == null ? ListenNote.partial : ListenNote.failed,
+            );
+          }
+        }
+        if (_currentVerseId != v.id) {
+          _currentVerseId = v.id;
           notifyListeners();
         }
-      });
-      finished = run == _run;
+        await backend.play(items, (_) {});
+        if (run != _run) return;
+      }
+      finished = started;
     } catch (e) {
-      debugPrint('Listen: $e');
+      debugLog('listen: $e');
       if (run == _run) onNote?.call(ListenNote.failed);
+    } finally {
+      ticker.cancel();
     }
-    await backend.stopBed();
     if (run != _run) return;
+    await backend.stopBed();
     _reset();
+    if (!started) {
+      onNote?.call(
+        error?.offline ?? false ? ListenNote.offline : ListenNote.failed,
+      );
+      return;
+    }
     if (finished) onListened?.call(group);
+  }
+
+  Future<void> _updateProgress(
+    List<String> paths,
+    AudioManifest? manifest,
+  ) async {
+    if (_status != ListenStatus.loading || paths.isEmpty) return;
+    var got = 0;
+    var total = 0;
+    for (final p in paths) {
+      final size = manifest?.files[p]?.size ?? 1;
+      total += size;
+      got += (await store.progressBytes(p)).clamp(0, size);
+    }
+    final v = total == 0 ? 0.0 : got / total;
+    if (_status == ListenStatus.loading && v != _loadProgress) {
+      _loadProgress = v;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _startBed(
+    AudioManifest? manifest,
+    ListenSettings settings,
+    int run,
+  ) async {
+    final bed = manifest?.bed;
+    if (bed == null || !settings.bedOn) return;
+    try {
+      final f = await store.ensure(bed);
+      if (run != _run || _status != ListenStatus.playing) return;
+      await backend.startBed(f, settings.bedVolume);
+    } on AudioFetchError {
+      // Plays without the background track.
+    }
+  }
+
+  /// Listen taps in progress; the background chapter download waits for 0.
+  int _foreground = 0;
+  Completer<void>? _foregroundDone;
+
+  void _endForeground() {
+    if (_foreground > 0) _foreground--;
+    if (_foreground == 0) {
+      _foregroundDone?.complete();
+      _foregroundDone = null;
+    }
+  }
+
+  Future<void> _waitTurn() async {
+    while (_foreground > 0) {
+      await (_foregroundDone ??= Completer<void>()).future;
+    }
+  }
+
+  /// Opening the app: get the file list and the background track ready,
+  /// so the first tap only waits for its own verse.
+  Future<void> warmUp() async {
+    final m = await store.manifest();
+    final bed = m?.bed;
+    if (bed != null) {
+      try {
+        await store.ensure(bed);
+      } on AudioFetchError {
+        // Tried again on the first Listen.
+      }
+    }
   }
 
   Future<void> stop() async {
     _run++;
+    _loadProgress = null;
     if (_status == ListenStatus.idle) return;
     _reset();
     await backend.stop();
@@ -293,21 +427,37 @@ class ListenController extends ChangeNotifier {
   /// Settings: the background volume changes while it plays.
   Future<void> setBedVolume(double v) => backend.setBedVolume(v);
 
+  /// The one background chapter download. A new Listen replaces its list.
+  List<String> _prefetchList = const [];
+  int _prefetchGen = 0;
+
   Future<void> _prefetchChapters(
     List<Verse> group,
     ContentLanguage lang,
     SanskritVoice voice,
   ) async {
     final manifest = await store.manifest();
+    final gen = ++_prefetchGen;
+    // Start from the page and read forward, then wrap to the chapter start.
+    final paths = <String>[];
     for (final ch in {for (final v in group) v.chapter}) {
-      final paths = [
-        for (final id in chapterVerseIds(ch)) ...[
-          verseFile(sanskritSet(voice), id),
-          verseFile(lang.name, id),
-        ],
-      ].where((p) => manifest == null || manifest.files.containsKey(p));
-      await store.fetchMissing(paths);
+      final ids = chapterVerseIds(ch);
+      final at = ids.indexOf(group.last.id) + 1;
+      for (final id in [...ids.skip(at), ...ids.take(at)]) {
+        paths.add(verseFile(sanskritSet(voice), id));
+        paths.add(verseFile(lang.name, id));
+      }
     }
+    _prefetchList = [
+      for (final p in paths)
+        if (manifest == null || manifest.files.containsKey(p)) p,
+    ];
+    await store.fetchMissing(
+      _prefetchList,
+      workers: 2,
+      waitTurn: _waitTurn,
+      cancelled: () => gen != _prefetchGen,
+    );
   }
 
   // Settings: download all and delete ----------------------------------------
@@ -338,6 +488,8 @@ class ListenController extends ChangeNotifier {
     ].where((p) => manifest == null || manifest.files.containsKey(p)).toList();
     await store.fetchMissing(
       paths,
+      workers: 4,
+      waitTurn: _waitTurn,
       cancelled: () => _cancelDownload,
       onProgress: (done, total) {
         _downloadProgress = done / total;
@@ -361,6 +513,7 @@ class ListenController extends ChangeNotifier {
 
   void _reset() {
     _status = ListenStatus.idle;
+    _loadProgress = null;
     _activeKey = null;
     _currentVerseId = null;
     notifyListeners();
@@ -389,4 +542,27 @@ class ListenScope extends InheritedNotifier<ListenController> {
 
   static ListenController? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ListenScope>()?.notifier;
+}
+
+/// Runs at most [size] jobs at once, in the order they were added.
+class _Pool {
+  _Pool(this.size);
+  final int size;
+  int _running = 0;
+  final _waiting = <Completer<void>>[];
+
+  Future<T> run<T>(Future<T> Function() job) async {
+    if (_running >= size) {
+      final c = Completer<void>();
+      _waiting.add(c);
+      await c.future;
+    }
+    _running++;
+    try {
+      return await job();
+    } finally {
+      _running--;
+      if (_waiting.isNotEmpty) _waiting.removeAt(0).complete();
+    }
+  }
 }

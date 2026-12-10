@@ -17,6 +17,9 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Listen starts in a second or two: your verse downloads first, and the Listen button shows how much has arrived.
+- Each verse always plays its Sanskrit first, then the meaning. A dropped connection is retried by itself.
+- New: a soft tanpura plays quietly under the voice. Turn it off or change its volume in Settings.
 
 ## 1.1.8 (code 21), 10 Dec 2026
 - Listen works: hear each verse in Sanskrit, then its meaning in your language. Audio downloads by chapter and plays offline.
