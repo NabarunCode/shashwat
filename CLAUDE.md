@@ -84,6 +84,13 @@ Picture cards (D26): muted halftone style, prompt pack in `design/picture-cards/
 pictures always 2:1 in the app (height capped on tablets and short phones).
 Swipe hint (D30): first verse peeks a third toward the next and back, one
 line "Swipe to see the next verse", gone after the first swipe, button or tap.
+Audio (D31, D33, 10 Dec): Sanskrit by Vagdhenu, meanings by Indic Parler;
+Bengali voice under evaluation (Arjun). Audio on Cloudflare R2 Standard
+class only, never bundled; first Listen fetches one verse, then the chapter
+in the background, kept offline; Settings "Download all audio" / "Delete
+downloaded audio"; low-volume note. All 700 verses rendered on Hugging Face
+(about $8). Build 18 skipped; next Play upload is the first audio build.
+Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 
 ## UI changes (D27, never skip)

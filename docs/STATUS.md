@@ -1,9 +1,9 @@
 # Status: where things stand
 
-Updated 9 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 10 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 
-## Where we are (9 Dec 2026)
+## Where we are (10 Dec 2026)
 The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D27) on main.
+- Planning docs, design mockups and the decisions log (D1 to D31 and D33; D32 is on PR #28) on main.
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
   and IAST; our own Faithful and Plain English; Besant 1922 as the credited
   classic; Wisdom path tags; reading groups.
@@ -49,6 +49,13 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Listen audio (D31, D33): all 700 verses to be rendered on Hugging Face
+  (about $8), stored on Cloudflare R2 (Standard class, free tier), fetched
+  per verse then per chapter, kept offline. Settings gets "Download all
+  audio" and "Delete downloaded audio"; a gentle note when volume is low.
+  Bengali voice: Arjun (voice A) under evaluation, Parler default rejected.
+- Build 18 is skipped for Play; the next upload is the first audio build.
+- PR #28: release notes with every build (D32).
 - One-time swipe hint on the verse screen (D30), waiting for Nabarun's OK.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
   picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).
