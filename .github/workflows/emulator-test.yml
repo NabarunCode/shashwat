@@ -18,19 +18,8 @@
 name: Emulator test
 
 on:
+  # D37: run by hand only (Nabarun, 9 Dec: skip emulator tests).
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'lib/**'
-      - 'assets/**'
-      - 'data/gita.json'
-      - 'android/**'
-      - 'integration_test/**'
-      - 'test_driver/**'
-      - 'pubspec.*'
-      - 'tools/emulator_test.sh'
-      - 'tools/log_screens.py'
-      - '.github/workflows/emulator-test.yml'
 
 concurrency:
   group: emulator-${{ github.ref }}

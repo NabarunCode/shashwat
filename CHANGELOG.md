@@ -1,4 +1,7 @@
-# Changelog
+# Changelog (old)
+
+Release notes now live in `docs/CHANGELOG.md` (D32). This file keeps the
+notes for builds before code 16.
 
 Every build uploaded to Google Play has its own version name (D28). From
 1.1.0 on, each version is tagged `vX.Y.Z` and its GitHub release lists what

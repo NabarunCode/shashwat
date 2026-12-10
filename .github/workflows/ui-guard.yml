@@ -21,7 +21,7 @@ name: UI guard
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened]   # no label events (D37)
     paths:
       - 'lib/**'
       - 'assets/**'

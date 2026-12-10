@@ -12,6 +12,10 @@ on:
       - 'pubspec.yaml'
       - 'pubspec.lock'
 
+concurrency:
+  group: notes-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   notes:
     runs-on: ubuntu-latest

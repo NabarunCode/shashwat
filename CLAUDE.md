@@ -55,7 +55,7 @@ with our upload key held in repo secrets (D13); Play setup and declarations
 done (D14); closed test live 8 Dec 2026, app not public yet (D15); phone-test fixes
 (D17); meaning-first verse layout, Sanskrit collapsed but never hidden (D18).
 In-app update banner via Play (D19); F-Droid postponed until after Play launch.
-Merges to main that change the app upload to the closed test by themselves (D20).
+Play bundles are built by hand on main when an upload is wanted; PR checks run only for app changes, emulator tests by hand (D37, saves Actions minutes; replaces D20's build on every merge).
 Second phone test (D21): reopen at the last verse, swipe, one text size 1× to
 1.75× shown on the A+ button, verse lists meaning-first, favourites (star).
 Hindi and Bengali Plain meanings written by Claude, scholar-reviewed (D22).

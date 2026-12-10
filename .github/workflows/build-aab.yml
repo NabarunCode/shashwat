@@ -1,12 +1,9 @@
-# Builds the signed app bundle (.aab) for Google Play and, from main, uploads
-# it to the closed test by itself (D20).
+# Builds the signed app bundle (.aab) for Google Play (D13, D20).
 #
-# When it runs:
-# - on every merge to main that changes the app (lib, android, assets, data,
-#   pubspec), then the bundle goes straight to "Closed testing - Alpha";
-# - by hand: Actions tab > "Build Play bundle" > Run workflow. Run on main it
-#   also uploads; run on any other branch it only builds (a check), and the
-#   .aab is under the run's "Artifacts".
+# When it runs (D37, to save Actions minutes): by hand only. Actions tab >
+# "Build Play bundle" > Run workflow on main, when a Play upload is wanted.
+# No tests here: they already ran on the pull request. The .aab is under the
+# run's "Artifacts" (and uploads itself if the Play secret is ever set).
 #
 # Upload (D20): Google's Play Developer API through r0adkll/upload-google-play,
 # signed in as a Google Cloud service account whose JSON key is the
@@ -36,16 +33,9 @@
 name: Build Play bundle
 
 on:
+  # D37: run by hand only (Actions > Build Play bundle > Run workflow, on
+  # main). Tests and goldens already ran on the pull request.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'lib/**'
-      - 'android/**'
-      - 'assets/**'
-      - 'data/gita.json'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
 
 concurrency:
   group: aab
@@ -124,9 +114,6 @@ jobs:
           } > android/key.properties
 
       - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
-
       - name: Build the app bundle
         run: flutter build appbundle --release --build-name=${{ steps.ver.outputs.name }} --build-number=${{ github.run_number }}
 
