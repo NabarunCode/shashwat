@@ -56,7 +56,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   (about $8), stored on Cloudflare R2 (Standard class, free tier), fetched
   per verse then per chapter, kept offline. Settings gets "Download all
   audio" and "Delete downloaded audio"; a gentle note when volume is low.
-  Bengali voice: Arjun (voice A) under evaluation, Parler default rejected.
+  Render of all 700 verses (chant, English, Hindi) running on Hugging Face.
+  Bengali voice (D35): cloning a consenting Kolkata male voice with
+  IndicF5; needs the speaker's written consent and 4 reference clips.
 - Build 18 is skipped for Play; the next upload is the first audio build.
 - Release notes with every build (D32): `docs/CHANGELOG.md`, PR check, build files notes per code. Play has code 17.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards

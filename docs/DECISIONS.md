@@ -473,7 +473,7 @@ Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
 - English and Hindi meanings: AI4Bharat Indic Parler-TTS (Apache-2.0),
   read from our own Plain text. Approved.
 - Bengali meaning: Parler's default voice (Aditi) rejected as too
-  artificial. Arjun (voice A) is under evaluation (10 Dec).
+  artificial. Bengali voice replaced by D35.
 - His mother checks the Sanskrit pronunciation, a chapter at a time.
 - Delivery: no audio inside the app (install stays about 20 MB). One Opus
   32 kbps file per verse and language on Cloudflare R2, Standard storage
@@ -525,6 +525,21 @@ structure.
   https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk
 - Any PR that changes a screen, a route, a control or a locked size updates
   DESIGN.md in the same PR; the visual map is refreshed after it merges.
+
+### D35. Bengali voice: a cloned Kolkata voice (10 Dec 2026)
+- All Indic Parler Bengali voices (Aditi, Arjun and the rest) rejected.
+  Nabarun liked Arjun's deep style but not the voice itself.
+- Chosen: clone a real Kolkata male voice with IndicF5 (MIT), from a
+  person who agrees in writing. Reference clips come from the 4-clip
+  phonetic script; no clips are used without that written consent.
+- Fallback: Google Chirp 3 HD bn-IN male voices.
+- Rejected: Gemini voices (Bangladeshi accent only). Rule: Bengali audio
+  is Kolkata accent only, never Bangladeshi.
+
+### D36. Audio hosting limits checked (10 Dec 2026)
+- Cloudflare R2 free tier checked against Cloudflare's docs on 10 Dec:
+  10 GB storage, 10 million reads a month, free egress, Standard class
+  only. Our audio (about 125 MB) fits well inside it.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
