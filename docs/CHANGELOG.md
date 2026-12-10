@@ -18,6 +18,9 @@ this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
 
+- Open the app the next morning and Today shows the new day's verse at once.
+- About the texts now describes the picture cards correctly.
+
 ## 1.1.10 (code 22), 10 Dec 2026
 - Listen starts in a second or two: your verse downloads first, and the Listen button shows how much has arrived.
 - Each verse always plays its Sanskrit first, then the meaning. A dropped connection is retried by itself.

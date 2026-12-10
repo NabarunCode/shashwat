@@ -438,7 +438,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aboutPicturesBody =>
-      'इस ऐप के लिए बनाए गए सादे चित्र। हर श्लोक के चित्र-कार्ड बाद में आएँगे।';
+      'प्रसिद्ध श्लोकों के चित्र-कार्ड, और बाकी श्लोकों पर उस अध्याय के वक्ता का चित्र। खुले इमेज मॉडल (Apache 2.0) से बनाए गए, हर चित्र हाथ से जाँचा गया। कृष्ण केवल प्रतीकों से दिखाए गए हैं, जैसे बाँसुरी।';
 
   @override
   String get readToday => 'आज पढ़ लिया';

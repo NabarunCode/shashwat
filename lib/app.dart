@@ -59,7 +59,9 @@ class ShashwatApp extends StatelessWidget {
                   MediaQuery.platformBrightnessOf(context) == Brightness.dark,
               };
               // The key rebuilds every screen when light and dark flip, so
-              // no widget keeps a colour from the other mode.
+              // no widget keeps a colour from the other mode. The navigator
+              // has a global key, so the open screen survives the flip
+              // (tested in widget_test.dart).
               return Theme(
                 data: buildTheme(lang, dark: dark),
                 child: KeyedSubtree(
@@ -81,6 +83,41 @@ class ShashwatApp extends StatelessWidget {
       ),
     );
     final listen = this.listen;
-    return listen == null ? app : ListenScope(controller: listen, child: app);
+    final scoped = listen == null
+        ? app
+        : ListenScope(controller: listen, child: app);
+    return _RefreshOnResume(state: state, child: scoped);
   }
+}
+
+/// Tells [AppState] when the app returns to the front, so a new day shows.
+class _RefreshOnResume extends StatefulWidget {
+  const _RefreshOnResume({required this.state, required this.child});
+
+  final AppState state;
+  final Widget child;
+
+  @override
+  State<_RefreshOnResume> createState() => _RefreshOnResumeState();
+}
+
+class _RefreshOnResumeState extends State<_RefreshOnResume> {
+  late final AppLifecycleListener _listener;
+
+  @override
+  void initState() {
+    super.initState();
+    _listener = AppLifecycleListener(
+      onResume: () => widget.state.refreshIfNewDay(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _listener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

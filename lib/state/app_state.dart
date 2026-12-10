@@ -22,11 +22,30 @@ enum HintKind { language, textSize }
 class AppState extends ChangeNotifier implements ListenSettings {
   AppState(this._prefs, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now {
+    // A damaged or future date must never stop the app opening, or give
+    // negative day counts: fall back to today and save that.
     final first = _prefs.getString(_kFirstLaunch);
-    _firstLaunch = first == null ? _today() : DateTime.parse(first);
-    if (first == null) {
+    final parsed = first == null ? null : DateTime.tryParse(first);
+    final today = _today();
+    _firstLaunch = parsed == null || parsed.isAfter(today)
+        ? today
+        : DateTime(parsed.year, parsed.month, parsed.day);
+    if (parsed == null || parsed.isAfter(today)) {
       _prefs.setString(_kFirstLaunch, _dateKey(_firstLaunch));
     }
+    _shownDay = today;
+  }
+
+  late DateTime _shownDay;
+
+  /// Called when the app comes back to the front. If the date changed while
+  /// it sat in the background (opened from recents next morning), screens
+  /// rebuild so Today shows today's verse and date, not yesterday's.
+  void refreshIfNewDay() {
+    final today = _today();
+    if (today == _shownDay) return;
+    _shownDay = today;
+    notifyListeners();
   }
 
   /// The app's own start: counts the open, for hints spread over the first
