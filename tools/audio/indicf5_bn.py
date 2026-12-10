@@ -20,7 +20,7 @@ norm = lambda t: re.sub(r'[^ঀ-৿]', '', t)
 ROM = dict(zip(list('অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহৎংঃ'),
     'a a i i u u ri e oi o ou k kh g gh ng ch chh j jh n t th d dh n t th d dh n p ph b bh m j r l sh sh s h t ng h'.split()))
 ROM.update({'\u09dc': 'r', '\u09dd': 'rh', '\u09df': 'y', '\u09bc': ''})  # precomposed and nukta forms
-assert len(ROM) == 49
+assert len(ROM) == 50
 VOW = dict(zip('ািীুূৃেৈোৌ', 'a i i u u ri e oi o ou'.split()))
 def roman(t):
     return re.sub(r'[^a-z]', '', ''.join(ROM.get(c) or VOW.get(c) or (c.lower() if c.isascii() else '') for c in t))
