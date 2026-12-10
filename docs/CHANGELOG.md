@@ -18,6 +18,7 @@ this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
 - A one-time hint shows that you can swipe left or right to move between verses.
+- Clearer pictures for verses 7.16, 9.34 and 11.33.
 
 ## 1.1.5 (code 18), 9 Dec 2026
 - A one-time hint shows that you can swipe left or right to move between verses.
