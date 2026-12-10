@@ -89,9 +89,16 @@ Picture cards (D26): muted halftone style, prompt pack in `design/picture-cards/
 pictures always 2:1 in the app (height capped on tablets and short phones).
 Swipe hint (D30): first verse peeks a third toward the next and back, one
 line "Swipe to see the next verse", gone after the first swipe, button or tap.
-Audio (D31, D33, 10 Dec): Sanskrit by Vagdhenu, meanings by Indic Parler;
-Bengali voice cloned from a consenting
-Kolkata male speaker with IndicF5, Kolkata accent only, Chirp 3 HD fallback (D35). Audio on Cloudflare R2 Standard
+Audio (D31, D33, 10 Dec): meanings by Indic Parler (EN, HI);
+Bengali in Nabarun's own voice
+cloned with IndicF5, Kolkata accent only (D35, D40).
+Spoken Sanskrit by Aryan (Indic Parler) is the default; Vagdhenu chant is an
+option in Settings (D39). Every audio file -16 LUFS, peak -1.5 dBTP, checked
+by `tools/audio/loudness.py` before any hand-off; never let Nabarun find a
+measurable fault (D38). Grouped pages play chant then meaning per verse;
+files keep `audio/v1/{lang}/{ch}/{verse}.opus` with a checksum index (D31).
+First-use tips (pulse + one-line bubble, one at a time, "Show tips again")
+and pinch to resize text (D41, PR #33). Audio on Cloudflare R2 Standard
 class only, never bundled; first Listen fetches one verse, then the chapter
 in the background, kept offline; Settings "Download all audio" / "Delete
 downloaded audio"; low-volume note. All 700 verses rendered on Hugging Face

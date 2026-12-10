@@ -1,6 +1,6 @@
 # Status: where things stand
 
-Updated 10 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 10 Dec 2026 evening (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 
 ## Where we are (10 Dec 2026)
@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D36) on main.
+- Planning docs, design mockups and the decisions log (D1 to D41) on main.
 - UI design document (D34): `docs/DESIGN.md` and a clickable screen map
   (https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk).
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
@@ -57,11 +57,18 @@ https://play.google.com/apps/testing/in.shashwat.gita
   per verse then per chapter, kept offline. Settings gets "Download all
   audio" and "Delete downloaded audio"; a gentle note when volume is low.
   Render of all 700 verses (chant, English, Hindi) done 10 Dec (2,103
-  files, about $8.60), then re-normalised to -16 LUFS after Hindi was found
-  too quiet; every batch now passes a loudness gate (D38, `tools/audio/`).
-  Bengali voice (D35): Nabarun's own voice cloned with IndicF5 (vs
-  BanglaBox); waiting for his 4 reference clips. Other Sanskrit chant
-  styles being sampled on 2.47.
+  files, about $8.60). Hindi was found far too quiet, so every file was
+  re-normalised to -16 LUFS and every batch now passes a loudness gate
+  (D38, PR #32). Hindi fix done.
+  Sanskrit (D39): Aryan's spoken Sanskrit is the default, the Vagdhenu
+  chant an option in Settings; render of all 701 on Hugging Face (about $3).
+  Bengali (D40): Nabarun's own voice cloned with IndicF5; render of all
+  701 on Hugging Face (about $3).
+  Grouped pages play chant then meaning, verse by verse (D31).
+  A soft background bed (flute or drone) is being sampled; not decided.
+- PR #33: first-use tips for the language and text size buttons, and pinch
+  to change text size (D41). Waiting for Nabarun's OK on the before/after
+  pictures.
 - Build 18 is skipped for Play; the next upload is the first audio build.
 - Release notes with every build (D32): `docs/CHANGELOG.md`, PR check, build files notes per code. Play has code 17.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
