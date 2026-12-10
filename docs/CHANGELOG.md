@@ -13,10 +13,12 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code uploaded to Play: **17** (on testers' phones, 10 Dec 2026). Update
+Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+
+## 1.1.8 (code 21), 10 Dec 2026
 - Listen works: hear each verse in Sanskrit, then its meaning in your language. Audio downloads by chapter and plays offline.
 - Settings: spoken or chanted Sanskrit, download all audio on Wi-Fi, or delete it.
 - Pinch with two fingers to resize the text, or use A+.
