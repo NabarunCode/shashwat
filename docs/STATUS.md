@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D31, D33 and D34; D32 is on PR #28) on main.
+- Planning docs, design mockups and the decisions log (D1 to D36) on main.
 - UI design document (D34): `docs/DESIGN.md` and a clickable screen map
   (https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk).
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
