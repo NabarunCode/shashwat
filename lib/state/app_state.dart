@@ -26,10 +26,11 @@ class AppState extends ChangeNotifier implements ListenSettings {
     _firstLaunch = first == null ? _today() : DateTime.parse(first);
     if (first == null) {
       _prefs.setString(_kFirstLaunch, _dateKey(_firstLaunch));
-    } else if (_prefs.getString(_kPath) == null) {
-      // Installed before the Wisdom path became the default (D45): keep
-      // the full reading they have had all along.
-      _prefs.setString(_kPath, ReadingPath.full.name);
+      // A new install starts on the Wisdom path (D45), written out so the
+      // getter's default (full) never flips anyone who installed earlier.
+      if (_prefs.getString(_kPath) == null) {
+        _prefs.setString(_kPath, ReadingPath.wisdom.name);
+      }
     }
   }
 
@@ -79,7 +80,7 @@ class AppState extends ChangeNotifier implements ListenSettings {
   set language(ContentLanguage? l) => _set(_kLanguage, l?.name);
 
   ReadingPath get readingPath =>
-      _enum(ReadingPath.values, _prefs.getString(_kPath)) ?? ReadingPath.wisdom;
+      _enum(ReadingPath.values, _prefs.getString(_kPath)) ?? ReadingPath.full;
   set readingPath(ReadingPath p) => _set(_kPath, p.name);
   bool get wisdomOnly => readingPath == ReadingPath.wisdom;
 

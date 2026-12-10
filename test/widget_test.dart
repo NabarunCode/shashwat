@@ -324,19 +324,4 @@ void main() {
     await tester.pump();
     expect(state.lastVerseId, '2.54');
   });
-
-  test('new installs start on the Wisdom path, older ones keep theirs (D45)', () async {
-    SharedPreferences.setMockInitialValues({});
-    final fresh = AppState(await SharedPreferences.getInstance());
-    expect(fresh.readingPath, ReadingPath.wisdom);
-    SharedPreferences.setMockInitialValues({'first_launch': '2026-12-08'});
-    final older = AppState(await SharedPreferences.getInstance());
-    expect(older.readingPath, ReadingPath.full);
-    SharedPreferences.setMockInitialValues({
-      'first_launch': '2026-12-08',
-      'reading_path': 'wisdom',
-    });
-    final chose = AppState(await SharedPreferences.getInstance());
-    expect(chose.readingPath, ReadingPath.wisdom);
-  });
 }

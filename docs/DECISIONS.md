@@ -720,8 +720,12 @@ then chose the Wisdom path as the default (decision card, 10 Dec).
 - Wisdom path renamed where it clashed with chapter 2's name: Bengali
   "মূল শিক্ষা" (was "জ্ঞানের পথ", chapter 2's name), Hindi "मूल सीख"
   (was "ज्ञान-पथ", close to chapter 2's "ज्ञान का मार्ग"). English stays.
-- New installs start on the Wisdom path (changes D9's default). Phones
-  that already had the app keep the full reading unless they chose.
+- New installs start on the Wisdom path (changes D9's default): the
+  first launch writes it out; phones that already had the app keep the
+  full reading unless they chose.
+- The Today chapter wheel follows the reading path: on the Wisdom path a
+  chapter is done when its Wisdom verses are read (else 1, 2, 11 and 18
+  could never fill).
 - Design lock: a list row half hidden under the bottom bar is not judged
   as a small tap target (it is a full-size row, cut by the list's edge).
 
