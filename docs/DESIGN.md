@@ -375,12 +375,30 @@ copy in `docs/design/audio-plan.html`)
 - Tap: check volume (gentle note if low) → if the verse is on the phone,
   play at once → else fetch that verse (about 70 KB) and play → then fetch
   the rest of the chapter in the background (2 to 8 MB).
-- Plays the Sanskrit chant (Vagdhenu) then the meaning (Indic Parler,
-  English and Hindi; Bengali voice still being chosen).
+- Plays the Sanskrit (Aryan's spoken reading by default, Vagdhenu chant
+  if chosen in Settings, D39) then the meaning (Indic Parler for English and
+  Hindi; Nabarun's own cloned voice for Bengali, D40).
 - Offline with nothing downloaded: "Connect once to get this chapter's
   audio. Reading still works."
 - Settings: "Download all audio" (Wi-Fi only), "Delete downloaded audio".
 - Listen and Cards return to the Full bottom bar when they work (D23).
+- Storage on Cloudflare R2 (planned, 10 Dec; not built yet). One bucket,
+  `shashwat-audio`, Standard class only (free tier, D36):
+  ```
+  shashwat-audio/
+  └── v1/
+      ├── manifest.json            every file: path, size, SHA-256
+      ├── sa-spoken/CC/C.V.opus    Aryan, spoken Sanskrit (default)
+      ├── sa-chant/CC/C.V.opus     Vagdhenu chant (Settings option)
+      ├── en/CC/C.V.opus           English meaning
+      ├── hi/CC/C.V.opus           Hindi meaning
+      ├── bn/CC/C.V.opus           Bengali meaning
+      └── bed/<name>.opus          background track, if one is chosen
+  ```
+  CC is the two-digit chapter, C.V the verse id: `v1/en/02/2.47.opus`.
+  The app reads `manifest.json` first, checks every download against it,
+  and keeps the same paths on the phone (D31). A full re-render goes under
+  `v2/`, so files already on phones never break.
 - Listening does not count as reading until audio exists; then it does.
 
 **Other planned UI** (from the plan, not yet decided in detail): daily

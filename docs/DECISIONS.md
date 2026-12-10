@@ -641,4 +641,12 @@ elders may think the app is acting on its own). Instead:
   Nabarun's OK on the before/after pictures before merging.
 
 ## Pending (not locked)
+- Cloudflare R2 folder layout (proposed 10 Dec, shown to Nabarun, not yet
+  confirmed): one Standard-class bucket `shashwat-audio`;
+  `v1/{sa-spoken,sa-chant,en,hi,bn}/CC/C.V.opus` (CC = two-digit chapter);
+  `v1/bed/<name>.opus` for a background track; `v1/manifest.json` (every
+  file's path, size and SHA-256) read by the app. The version prefix lets a
+  full re-render replace everything without breaking files already on
+  phones. Note: the chant folder is `sa-chant` here but `sa` in D31 and
+  D39; this layout renames it. Details in docs/DESIGN.md section 8.
 - On-device build route (how test APKs are built on the PC).
