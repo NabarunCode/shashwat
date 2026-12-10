@@ -58,6 +58,29 @@ def normalise_to_opus(src, out, bitrate="32k"):
             gain += TARGET_LUFS - m["lufs"]
         if not problems:
             return m0
+    # Fallback for spiky voices where Opus overshoot is erratic: sweep gain
+    # in small steps per ceiling and keep the passing file closest to target.
+    best = None
+    for limit in LIMITS:
+        base = TARGET_LUFS - m0["lufs"]
+        for step in range(-4, 9):
+            gain = base + 0.25 * step
+            tmp = out + ".try.opus"
+            f = f"volume={gain:.2f}dB,alimiter=limit={limit}:level=false:attack=2:release=60"
+            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src, "-af", f,
+                            "-ar", "48000", "-ac", "1", "-c:a", "libopus", "-b:a", bitrate, tmp], check=True)
+            m = measure(tmp)
+            if not check_one(tmp, m) and (best is None or abs(m["lufs"] - TARGET_LUFS) < best[0]):
+                best = (abs(m["lufs"] - TARGET_LUFS), tmp + ".best")
+                os.replace(tmp, best[1])
+        if best and best[0] <= 0.5:
+            break
+    for leftover in (out + ".try.opus",):
+        if os.path.exists(leftover):
+            os.remove(leftover)
+    if best:
+        os.replace(best[1], out)
+        return m0
     raise RuntimeError(f"{out}: {'; '.join(problems)}")
 
 
