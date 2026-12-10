@@ -17,6 +17,7 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Reinstalling the app now starts fresh, without old settings or reading place.
 
 ## 1.1.10 (code 22), 10 Dec 2026
 - Listen starts in a second or two: your verse downloads first, and the Listen button shows how much has arrived.
