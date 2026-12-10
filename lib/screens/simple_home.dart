@@ -396,7 +396,9 @@ class _SimpleVersePage extends StatelessWidget {
               ),
             ),
           ],
-          if (verse.hasPassage) ...[
+          // Goes to the passage's first verse (D44), so not shown on it.
+          if (verse.hasPassage &&
+              !group.any((v) => v.id == verse.passageStart)) ...[
             const SizedBox(height: 8),
             TextButton(
               style: TextButton.styleFrom(

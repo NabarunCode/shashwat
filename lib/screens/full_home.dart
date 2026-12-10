@@ -586,9 +586,12 @@ class TodayVerseCard extends StatelessWidget {
     // Asked for the full passage, so every verse in it shows, on the Wisdom
     // path too (D29). Back returns to where the reader was.
     final list = library.passageOf(verse);
+    // Simple view (D44) goes to the first verse of the passage in Simple
+    // view itself; Next then reads on through it.
+    final simple = AppScope.state(context).mode == AppMode.simple;
     openVerse(
       context,
-      verse,
+      simple ? list.first : verse,
       within: list,
       title: context.l10n.passageTitle(
         context.digits(verse.passageStart!),

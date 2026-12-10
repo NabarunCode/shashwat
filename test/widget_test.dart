@@ -246,6 +246,33 @@ void main() {
     expect(find.text('Full reading'), findsOneWidget);
   });
 
+  testWidgets('a verse picked in Simple view opens in Simple view (D44)', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'simple'});
+    await tester.ensureVisible(find.byKey(const ValueKey('simple-chapters')));
+    await tester.tap(find.byKey(const ValueKey('simple-chapters')));
+    await tester.pumpAndSettle();
+    // The Wisdom path, then chapter 2, then a verse.
+    await tester.tap(find.text('Wisdom path'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('chapter-2')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.byKey(const ValueKey('chapter-2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(ListTile).at(2));
+    await tester.pumpAndSettle();
+    expect(state.mode, AppMode.simple);
+    expect(state.lastVerseId, isNotNull);
+    // Back on the one Simple screen: big Previous and Next, no app bar.
+    expect(find.byType(VerseScreen), findsNothing);
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.byKey(const ValueKey('simple-chapters')), findsOneWidget);
+  });
+
   testWidgets('the 1922 chip shows the classic translation', (tester) async {
     final state = await pump(tester, {'mode': 'full'});
     await tester.tap(find.text('1922'));

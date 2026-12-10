@@ -17,6 +17,8 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- In Simple view, a verse you pick from Chapters or the Wisdom path now opens in Simple view, with the same big buttons.
+- The verse page in Full view has the same Language and text size buttons as the home screen.
 
 ## 1.1.8 (code 21), 10 Dec 2026
 - Listen works: hear each verse in Sanskrit, then its meaning in your language. Audio downloads by chapter and plays offline.

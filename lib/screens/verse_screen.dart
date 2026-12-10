@@ -11,6 +11,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/language_picker.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
@@ -20,15 +21,28 @@ import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/swipe_effect.dart';
 
-/// Opens the verse screen at [verse]. Swiping moves through [within] (a
-/// passage or chapter), or the whole library when it is null. Linked verses
-/// (D10) are one page, with their own numbers inside the text (D29).
+/// Opens [verse] for reading. There are two views only, Simple and Full (D44):
+///
+/// - In Simple view a picked verse opens in Simple view itself (big text,
+///   Previous, Listen, Next), so Simple never shows a second kind of verse
+///   page. Lists pushed on top (Chapters, a chapter, Favourites) close.
+/// - In Full view it opens the verse screen. Swiping moves through [within]
+///   (a passage or chapter), or the whole reading path when it is null.
+///   Linked verses (D10) are one page, with their own numbers inside the
+///   text (D29).
 void openVerse(
   BuildContext context,
   Verse verse, {
   List<Verse>? within,
   String? title,
 }) {
+  final state = AppScope.state(context);
+  if (state.mode == AppMode.simple) {
+    ListenScope.of(context)?.stop();
+    state.lastVerseId = verse.id;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => VerseScreen(initial: verse, within: within, title: title),
@@ -131,14 +145,6 @@ class _VerseScreenState extends State<VerseScreen> {
     }
   }
 
-  /// Opens this verse in Simple view (big text, Listen, Previous, Next).
-  void _openSimple() {
-    final state = AppScope.state(context);
-    state.lastVerseId = _pages[_page].first.id;
-    state.mode = AppMode.simple;
-    Navigator.of(context).popUntil((r) => r.isFirst);
-  }
-
   ListenController? _listen;
 
   @override
@@ -169,10 +175,15 @@ class _VerseScreenState extends State<VerseScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              l10n.verseTitle(context.verseLabel(group)),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            // A long group number (1.26 to 1.30) shrinks to fit beside the
+            // header buttons instead of being cut off, as in Simple view.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                l10n.verseTitle(context.verseLabel(group)),
+                maxLines: 1,
+              ),
             ),
             if (widget.title != null)
               Text(
@@ -183,16 +194,18 @@ class _VerseScreenState extends State<VerseScreen> {
               ),
           ],
         ),
+        // Same round header buttons as the home screens (D25, D44):
+        // language and text size. Switching view lives on the home
+        // screens, where it is labelled, never as a bare icon here.
+        toolbarHeight: 72,
         actions: [
           // A group is starred on its first verse, as in Simple view.
           FavouriteButton(verseId: group.first.id),
-          IconButton(
-            tooltip: l10n.switchToSimple,
-            onPressed: _openSimple,
-            icon: const Icon(Icons.text_fields),
-          ),
+          const SizedBox(width: 4),
+          const LanguageButton(),
+          const SizedBox(width: 8),
           const Padding(
-            padding: EdgeInsets.only(right: 8),
+            padding: EdgeInsets.only(right: 12),
             child: TextSizeButton(),
           ),
         ],
