@@ -232,7 +232,7 @@ class _VerseScreenState extends State<VerseScreen> {
           ),
         ],
       ),
-      // Text size hint after 30 s on one verse (D38); pinch to resize.
+      // Text size hint after 30 s on one verse (D41); pinch to resize.
       body: FirstUseHints(
         place: HintPlace.verse,
         pageKey: _page,

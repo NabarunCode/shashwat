@@ -120,7 +120,7 @@ class _SimpleHomeState extends State<SimpleHome> {
     void goPrev() => slideTo(centre - 1, commitPrev);
     void goNext() => slideTo(centre + 1, commitNext);
 
-    // Hints (D38) wait 10 s; the swipe hint (D30) always comes first.
+    // Hints (D41) wait 10 s; the swipe hint (D30) always comes first.
     return FirstUseHints(
       place: HintPlace.simpleHome,
       child: Scaffold(
@@ -193,7 +193,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                     key: ValueKey('simple-hint-${group.first.id}'),
                     controller: controller,
                     hasNext: next != null,
-                    // Two fingers change the text size (D38); one swipes.
+                    // Two fingers change the text size (D41); one swipes.
                     child: PinchTextSize(
                       child: PageView(
                         key: ValueKey('simple-pager-${group.first.id}'),

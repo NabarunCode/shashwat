@@ -100,7 +100,7 @@ class TextSizeButton extends StatelessWidget {
         ],
       ),
     );
-    // A pulse and a one-line bubble the first time (D38).
+    // A pulse and a one-line bubble the first time (D41).
     return HintTarget(kind: HintKind.textSize, child: button);
   }
 }

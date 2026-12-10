@@ -103,7 +103,7 @@ Map<String, Object> readerPrefs({
   'reveal_all': true,
   'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
   'favourites': ['2.47'],
-  // First-use hints (D38) off unless a test asks for them.
+  // First-use hints (D41) off unless a test asks for them.
   'hints_seen': ['language', 'textSize'],
 };
 

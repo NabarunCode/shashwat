@@ -901,19 +901,19 @@ abstract class AppLocalizations {
   /// **'Hurt by someone close'**
   String get feelHurt;
 
-  /// First-use hint bubble under the language button (D38). Language names stay in their own script.
+  /// First-use hint bubble under the language button (D41). Language names stay in their own script.
   ///
   /// In en, this message translates to:
   /// **'Tap here to change the language: English, বাংলা, हिन्दी'**
   String get hintLanguage;
 
-  /// First-use hint bubble under the A+ text size button; mentions pinch (D38).
+  /// First-use hint bubble under the A+ text size button; mentions pinch (D41).
   ///
   /// In en, this message translates to:
   /// **'Tap here for bigger text, or spread two fingers on the verse'**
   String get hintTextSize;
 
-  /// Settings row that replays the first-use hints (D38).
+  /// Settings row that replays the first-use hints (D41).
   ///
   /// In en, this message translates to:
   /// **'Show tips again'**

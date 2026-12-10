@@ -124,7 +124,7 @@ class SettingsScreen extends StatelessWidget {
               context,
             ).push(MaterialPageRoute(builder: (_) => const AboutTextsScreen())),
           ),
-          // Last row: replays the swipe, language and text size hints (D38).
+          // Last row: replays the swipe, language and text size hints (D41).
           ListTile(
             key: const ValueKey('show-tips-again'),
             contentPadding: EdgeInsets.zero,

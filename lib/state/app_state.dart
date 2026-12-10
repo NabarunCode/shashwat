@@ -11,7 +11,7 @@ enum ReadingPath { full, wisdom }
 /// Light or dark: follow the phone (default), or fixed.
 enum ThemeChoice { phone, dark, light }
 
-/// First-use hints on header buttons (D38). The swipe hint (D30) keeps its
+/// First-use hints on header buttons (D41). The swipe hint (D30) keeps its
 /// own flag.
 enum HintKind { language, textSize }
 
@@ -28,7 +28,7 @@ class AppState extends ChangeNotifier {
   }
 
   /// The app's own start: counts the open, for hints spread over the first
-  /// days (D38). Tests build [AppState] directly, so their count stays 0.
+  /// days (D41). Tests build [AppState] directly, so their count stays 0.
   static Future<AppState> load() async {
     final state = AppState(await SharedPreferences.getInstance());
     state._prefs.setInt(_kOpens, state.opens + 1);
@@ -114,7 +114,7 @@ class AppState extends ChangeNotifier {
   /// The A+ button: one step bigger, and from the biggest back to 1×.
   void cycleTextSize() => _setTextStep((textStep + 1) % textScales.length);
 
-  /// Pinch (D38): one step bigger or smaller, stopping at 1× and 1.75×
+  /// Pinch (D41): one step bigger or smaller, stopping at 1× and 1.75×
   /// (never wrapping). Returns false when already at that end.
   bool stepTextSize(int delta) {
     final next = (textStep + delta).clamp(0, textScales.length - 1);
@@ -218,7 +218,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // First-use hints (D38) -------------------------------------------------
+  // First-use hints (D41) -------------------------------------------------
 
   /// How many times the app has been opened on this phone.
   int get opens => _prefs.getInt(_kOpens) ?? 0;

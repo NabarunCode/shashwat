@@ -133,7 +133,7 @@ class TodayTab extends StatelessWidget {
         library.chapter(current)?.displayName(lang) ??
         l10n.chapterTitle(context.digits(current));
 
-    // Hints (D38) and pinch for text size (D38) on the Today screen.
+    // Hints (D41) and pinch for text size (D41) on the Today screen.
     return FirstUseHints(
       place: HintPlace.fullHome,
       child: PinchTextSize(

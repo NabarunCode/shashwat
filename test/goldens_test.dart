@@ -203,7 +203,7 @@ void main() {
     await _snap(t, 'hint-verse-bn-light-normal');
   });
 
-  // First-use hints (D38): bubble and ring under the header button. Taken
+  // First-use hints (D41): bubble and ring under the header button. Taken
   // mid-pulse (fixed time), then the hint is left to time out.
   Future<void> hintSnap(WidgetTester t, String name) async {
     for (var i = 0; i < 11; i++) {

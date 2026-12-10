@@ -181,7 +181,7 @@ class LanguageButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => HintTarget(
-    // A pulse and a one-line bubble on a later open (D38); never opens the
+    // A pulse and a one-line bubble on a later open (D41); never opens the
     // sheet by itself.
     kind: HintKind.language,
     child: HeaderButton(

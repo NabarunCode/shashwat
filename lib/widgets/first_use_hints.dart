@@ -9,10 +9,10 @@ import '../theme.dart';
 import 'l10n_ext.dart';
 import 'swipe_effect.dart';
 
-/// Where a first-use hint can be asked for (D38).
+/// Where a first-use hint can be asked for (D41).
 enum HintPlace { simpleHome, fullHome, verse }
 
-/// Which hint [place] should ask for now, or null (D38).
+/// Which hint [place] should ask for now, or null (D41).
 ///
 /// - One hint at a time and one per open of the app, so they spread over
 ///   the first days. Never while the swipe hint (D30) is still on screen.

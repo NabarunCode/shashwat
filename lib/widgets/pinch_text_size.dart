@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/scope.dart';
 
-/// Pinch with two fingers to change the reading text size (D38), next to
+/// Pinch with two fingers to change the reading text size (D41), next to
 /// the A+ button. It moves through the same steps as the button (1× to
 /// 1.75×) and stops at either end instead of wrapping, so the button's
 /// level always matches. One finger still swipes and scrolls as before.
