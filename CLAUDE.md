@@ -113,6 +113,8 @@ Listen backend (D42): private R2 bucket `shashwat-audio` behind a free
 workers.dev Worker (100,000 requests a day cap, never billed), app-signed
 URLs; layout `v1/{sa-spoken,sa-chant,en,hi,bn}/CC/C.V.opus`, `v1/bed/`,
 `v1/manifest.json`. Nothing may ever be charged to Nabarun's card.
+Background sound (D43): tanpura drone from our own code, looped about 20 dB
+under the voice, Settings switch and volume, served from `v1/bed/`.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

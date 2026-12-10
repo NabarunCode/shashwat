@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D42) on main.
+- Planning docs, design mockups and the decisions log (D1 to D43) on main.
 - UI design document (D34): `docs/DESIGN.md` and a clickable screen map
   (https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk).
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
@@ -67,7 +67,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Bengali (D40): Nabarun's own voice cloned with IndicF5; render of all
   701 on Hugging Face (about $3).
   Grouped pages play chant then meaning, verse by verse (D31).
-  A soft background bed (flute or drone) is being sampled; not decided.
+  Background sound: tanpura drone, about 20 dB under the voice (D43).
   Listen in the app and the Cloudflare side (D42): pull request open.
   Private R2 bucket `shashwat-audio` created 10 Dec; Worker on workers.dev
   written and tested, to be deployed from Nabarun's PC; then the audio
