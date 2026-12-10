@@ -557,5 +557,20 @@ re-run on every push to main. From now on:
 - Doc-only pull requests run nothing.
 - Expected cost: about 10 minutes per app-PR push, about 8 per Play build.
 
+### D38. Audio loudness gate (10 Dec 2026)
+Nabarun heard that the Hindi audio was far too quiet. Measured: Hindi -33 to
+-38 LUFS, English -15 to -19 (peaks up to 0 dBTP), Sanskrit -16 to -17. The
+full render had only been checked for file counts, and no review step
+listened to audio. From now on:
+- Every audio file in every language and voice is normalised to -16 LUFS
+  integrated, true peak at or below -1.5 dBTP, Opus 32 kbps mono.
+- An automatic gate (`tools/audio/loudness.py`) measures every file before a
+  batch is uploaded or handed off: outside -16 LUFS ±1, a peak above
+  -1.5 dBTP, or shorter than 1 s fails the whole batch.
+- Hand-offs quote the gate numbers. Nabarun must never be the one to find a
+  measurable fault; the same rule applies to any generated batch (audio,
+  pictures): check it objectively before showing it.
+- All 2,103 rendered files (sa, en, hi) re-normalised on 10 Dec.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
