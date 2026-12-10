@@ -7,6 +7,9 @@ locked values in `test/design_lock_test.dart` (D27).
 
 Visual version (clickable flow map with screenshots):
 https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk
+Copies in the repo (open in a browser): [design/screen-map.html](design/screen-map.html)
+(screenshots in `docs/design/img/`) and the Listen audio plan
+[design/audio-plan.html](design/audio-plan.html).
 
 **Keep this file current.** Any PR that changes a screen, a control, a
 route or a locked size updates the matching section here in the same PR.
@@ -338,7 +341,8 @@ first swipe, Previous, Next or a tap on it. Not on the last verse. With
 
 ## 8. Planned additions
 
-**Listen** (D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS)
+**Listen** (D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS,
+copy in `docs/design/audio-plan.html`)
 - Same in Simple and Full. The quiet Listen buttons become real buttons.
 - Tap: check volume (gentle note if low) → if the verse is on the phone,
   play at once → else fetch that verse (about 70 KB) and play → then fetch
