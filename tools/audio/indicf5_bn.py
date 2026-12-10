@@ -11,10 +11,21 @@ from transformers import AutoModel, pipeline
 REF = hf_hub_download(R, 'input/bn-ref/track37.wav', repo_type='dataset')
 REF_TEXT = ('বৃষ্টির দিনে ঝালমুড়ি আর ভাঁড়ের চা, এর চেয়ে ভালো আর কী হতে পারে? '
             'পাড়ার রকে বসে আড্ডা, হাসিঠাট্টা, পুরোনো গল্প।')
-TEXT = json.load(open(hf_hub_download(R, 'input/bn.json', repo_type='dataset')))
+TEXT = {k: v.replace('"', '') for k, v in json.load(open(hf_hub_download(R, 'input/bn.json', repo_type='dataset'))).items()}  # quote marks confused 11.21
 SEEDS = (7, 23, 11, 42)
 letters = lambda t: len(re.findall(r'[ঀ-৿]', t))
 norm = lambda t: re.sub(r'[^ঀ-৿]', '', t)
+# Whisper often writes this voice's Bengali in Roman letters (10 Dec: 15 verses
+# scored 0 though the audio was right), so also compare a rough romanisation.
+ROM = dict(zip('অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহড়ঢ়য়ৎংঃ',
+    'a a i i u u ri e oi o ou k kh g gh ng ch chh j jh n t th d dh n t th d dh n p ph b bh m j r l sh sh s h r rh y t ng h'.split()))
+VOW = dict(zip('ািীুূৃেৈোৌ', 'a i i u u ri e oi o ou'.split()))
+def roman(t):
+    return re.sub(r'[^a-z]', '', ''.join(ROM.get(c) or VOW.get(c) or (c.lower() if c.isascii() else '') for c in t))
+def similar(text, heard):
+    a = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+    b = difflib.SequenceMatcher(None, roman(text), roman(heard)).ratio()
+    return max(a, b)
 model = AutoModel.from_pretrained('ai4bharat/IndicF5', trust_remote_code=True).to('cuda')
 asr = pipeline('automatic-speech-recognition', model='openai/whisper-large-v3', torch_dtype=torch.float16, device='cuda')
 def render(text, seed):
@@ -32,7 +43,7 @@ for vid, text in TEXT.items():
             if not 0.09 <= per <= 0.20:
                 print('retry', vid, 'seed', s, f'{per:.3f} s/letter', flush=True); continue
             heard = asr({'raw': a, 'sampling_rate': 24000}, generate_kwargs={'language': 'bengali', 'task': 'transcribe'})['text']
-            sim = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+            sim = similar(text, heard)
             if sim < 0.45:
                 print('retry', vid, 'seed', s, f'sim {sim:.2f}', flush=True); continue
             sf.write('/tmp/t.wav', a, 24000); opus('/tmp/t.wav', 'out/' + f); n += 1; ok = True
