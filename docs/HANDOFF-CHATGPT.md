@@ -34,7 +34,8 @@ in Kolkata, India.
   images first (2.22 clothes, 2.58 tortoise, 2.70 ocean, 6.19 lamp, 15.1
   inverted tree), each card visually distinct, Krishna only symbolically
   (flute, chariot, feather, silhouette), never a generated face. Made with
-  FLUX.1 [schnell] only (Apache 2.0), checked by hand.
+  Qwen-Image on Hugging Face (Apache 2.0; D26) or FLUX.1 [schnell], never
+  FLUX.1 [dev], checked by hand.
 - Gamification: weekly rhythm (5 of 7 days keeps the week), 18-spoke chapter
   wheel, card collection, recall game. Never: streaks that reset to 0,
   leaderboards, paid streak repair, guilt wording.

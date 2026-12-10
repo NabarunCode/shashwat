@@ -27,7 +27,8 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 - Today = one verse (~1 min audio) + "Continue the reading" for the passage.
 - Translation mode per verse: Sanskrit / Word / Faithful / Plain / Everyday.
 - Picture card per verse: Gita's own images first, each card distinct, Krishna
-  shown symbolically, made with FLUX.1 [schnell] only, checked by hand.
+  shown symbolically, made with Qwen-Image or
+  FLUX.1 [schnell] (Apache 2.0; never FLUX.1 [dev]), checked by hand (D26).
 - Gamification: weekly rhythm (5 of 7 days), chapter wheel, card collection,
   recall game. No resetting streaks, leaderboards, paid repairs or guilt.
 - One reminder a day, inexact alarm, backs off after 3 ignored days, stops at 7.

@@ -58,8 +58,7 @@ The cards were planned for FLUX.1 [schnell] on the home GPU, and
 rendered with **Qwen-Image (Apache 2.0)** on Hugging Face, because the home
 RTX 4070's 12 GB is too small for it (D26, 9 Dec). Both licences allow
 commercial use. FLUX.1 [dev] and downloaded LoRAs trained on it are never
-used (non-commercial licence). CLAUDE.md's product rules still say "FLUX.1
-[schnell] only" and should be updated to match D26.
+used (non-commercial licence).
 
 ## Why it is built this way
 
