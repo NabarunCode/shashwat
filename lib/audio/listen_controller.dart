@@ -47,6 +47,7 @@ class JustAudioBackend implements AudioBackend {
   Completer<void>? _done;
   StreamSubscription<int?>? _indexSub;
   StreamSubscription<PlayerState>? _stateSub;
+  StreamSubscription<PlaybackEvent>? _errorSub;
 
   @override
   Future<void> play(
@@ -70,16 +71,29 @@ class JustAudioBackend implements AudioBackend {
         done.complete();
       }
     });
+    // A file the player can't decode ends this verse with an error instead
+    // of leaving Listen waiting forever.
+    _errorSub = _voice.playbackEventStream.listen(
+      (_) {},
+      onError: (Object e, StackTrace st) {
+        if (!done.isCompleted) done.completeError(e, st);
+      },
+    );
     unawaited(_voice.play());
-    await done.future;
-    await _cleanUp();
+    try {
+      await done.future;
+    } finally {
+      await _cleanUp();
+    }
   }
 
   Future<void> _cleanUp() async {
     await _indexSub?.cancel();
     await _stateSub?.cancel();
+    await _errorSub?.cancel();
     _indexSub = null;
     _stateSub = null;
+    _errorSub = null;
   }
 
   @override
@@ -214,12 +228,43 @@ class ListenController extends ChangeNotifier {
     }
     await stop();
     final run = ++_run;
+    try {
+      await _listen(run, group, lang, settings, onNote, onListened);
+    } catch (e) {
+      // Anything unexpected (a full disk, a player fault): never leave the
+      // button stuck on "Getting audio".
+      debugLog('listen: $e');
+      if (run == _run) {
+        await backend.stopBed();
+        _reset();
+        onNote?.call(ListenNote.failed);
+      }
+    }
+  }
+
+  /// Longest a page waits for one file before playing what it has.
+  static const fileDeadline = Duration(seconds: 25);
+
+  Future<void> _listen(
+    int run,
+    List<Verse> group,
+    ContentLanguage lang,
+    ListenSettings settings,
+    void Function(ListenNote note)? onNote,
+    void Function(List<Verse> heard)? onListened,
+  ) async {
     final sw = Stopwatch()..start();
     _activeKey = group.first.id;
     _currentVerseId = group.first.id;
     _loadProgress = 0;
     _setStatus(ListenStatus.loading);
     _foreground++;
+    var foregroundEnded = false;
+    void endForeground() {
+      if (foregroundEnded) return;
+      foregroundEnded = true;
+      _endForeground();
+    }
 
     unawaited(
       device.mediaVolume().then((v) {
@@ -232,22 +277,26 @@ class ListenController extends ChangeNotifier {
       for (final p in filesFor(group, lang, voice))
         if (m == null || m.files.containsKey(p)) p,
     ];
+    // The copy on the phone, at once; the server is asked in the background.
     var manifest = await store.manifest();
-    // Files uploaded after the app opened: look again, at most once a minute.
+    // Files uploaded since: ask the server again, at most once a minute, and
+    // never wait more than 4 s for it.
     if (manifest != null &&
         wanted(manifest).length < group.length * 2 &&
-        DateTime.now().difference(store.manifestFetched ?? DateTime(2000)) >
+        DateTime.now().difference(store.manifestTried ?? DateTime(2000)) >
             const Duration(minutes: 1)) {
-      manifest = await store.manifest(refresh: true);
+      final before = manifest;
+      manifest = await store
+          .manifest(refresh: true)
+          .timeout(const Duration(seconds: 4), onTimeout: () => before);
     }
-    if (run != _run) return _endForeground();
+    if (run != _run) return endForeground();
     debugLog('listen: manifest ready at ${sw.elapsedMilliseconds} ms');
     final paths = wanted(manifest);
-    final partial = paths.length < group.length * 2;
     if (paths.isEmpty) {
-      _endForeground();
+      endForeground();
       _reset();
-      onNote?.call(ListenNote.failed);
+      onNote?.call(ListenNote.partial);
       return;
     }
 
@@ -259,11 +308,15 @@ class ListenController extends ChangeNotifier {
     for (final p in paths) {
       futures[p] = pool
           .run(() => store.ensure(p))
+          .timeout(
+            fileDeadline,
+            onTimeout: () => throw AudioFetchError('deadline', offline: true),
+          )
           .then<File?>(
             (f) => f,
             onError: (Object e) {
               if (e is AudioFetchError) {
-                error ??= e;
+                if (!e.notFound) error ??= e;
                 return null;
               }
               throw e;
@@ -277,11 +330,13 @@ class ListenController extends ChangeNotifier {
     final ticker = Timer.periodic(const Duration(milliseconds: 150), (_) async {
       await _updateProgress(firstVerse, manifest);
     });
-    unawaited(Future.wait(futures.values).whenComplete(_endForeground));
+    unawaited(
+      Future.wait(futures.values.map((f) => f.catchError((_) => null)))
+          .whenComplete(endForeground),
+    );
 
     var started = false;
     var finished = false;
-    var missing = partial;
     try {
       for (final v in group) {
         final mine = [
@@ -291,11 +346,7 @@ class ListenController extends ChangeNotifier {
         final files = <File>[];
         for (final p in mine) {
           final f = await futures[p]!;
-          if (f != null) {
-            files.add(f);
-          } else {
-            missing = true;
-          }
+          if (f != null) files.add(f);
         }
         if (run != _run) return;
         if (files.isEmpty) continue;
@@ -316,7 +367,12 @@ class ListenController extends ChangeNotifier {
           // The rest of each chapter on this page, in the background; it
           // waits while this page's own files download.
           unawaited(_prefetchChapters(group, lang, voice));
-          if (missing) {
+        }
+        if (files.length < mine.length || mine.length < 2) {
+          // Part of this verse is missing: say so once, keep playing.
+          if (!_noted) {
+            _noted = true;
+            // Not on the server yet, or it failed to download.
             onNote?.call(
               error == null ? ListenNote.partial : ListenNote.failed,
             );
@@ -330,23 +386,27 @@ class ListenController extends ChangeNotifier {
         if (run != _run) return;
       }
       finished = started;
-    } catch (e) {
-      debugLog('listen: $e');
-      if (run == _run) onNote?.call(ListenNote.failed);
     } finally {
       ticker.cancel();
+      _noted = false;
     }
     if (run != _run) return;
     await backend.stopBed();
     _reset();
     if (!started) {
       onNote?.call(
-        error?.offline ?? false ? ListenNote.offline : ListenNote.failed,
+        error == null
+            ? ListenNote.partial
+            : error!.offline
+            ? ListenNote.offline
+            : ListenNote.failed,
       );
       return;
     }
     if (finished) onListened?.call(group);
   }
+
+  bool _noted = false;
 
   Future<void> _updateProgress(
     List<String> paths,
@@ -378,6 +438,10 @@ class ListenController extends ChangeNotifier {
       final f = await store.ensure(bed);
       if (run != _run || _status != ListenStatus.playing) return;
       await backend.startBed(f, settings.bedVolume);
+      // Stopped while the track was loading: don't leave it playing.
+      if (run != _run || _status != ListenStatus.playing) {
+        await backend.stopBed();
+      }
     } on AudioFetchError {
       // Plays without the background track.
     }
@@ -423,6 +487,9 @@ class ListenController extends ChangeNotifier {
     await backend.stop();
     await backend.stopBed();
   }
+
+  /// Settings: background sound switched off while it plays.
+  Future<void> stopBed() => backend.stopBed();
 
   /// Settings: the background volume changes while it plays.
   Future<void> setBedVolume(double v) => backend.setBedVolume(v);
@@ -506,6 +573,7 @@ class ListenController extends ChangeNotifier {
 
   Future<void> deleteAll() async {
     _cancelDownload = true;
+    _prefetchGen++; // stops the background chapter download too
     await stop();
     await store.deleteAll();
     notifyListeners();

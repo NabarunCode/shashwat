@@ -1,0 +1,26 @@
+// A fresh install starts clean (Nabarun, 10 Dec 2026): Android must not
+// restore settings, the reading place or audio from a Google backup.
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('Android backup and device transfer are off', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(manifest, contains('android:allowBackup="false"'));
+    expect(manifest, contains('android:fullBackupContent="false"'));
+    expect(
+      manifest,
+      contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+    );
+    final rules = File('android/app/src/main/res/xml/data_extraction_rules.xml')
+        .readAsStringSync();
+    for (final part in ['cloud-backup', 'device-transfer']) {
+      final block = rules.split('<$part>')[1].split('</$part>')[0];
+      for (final domain in ['root', 'file', 'database', 'sharedpref']) {
+        expect(block, contains('domain="$domain" path="."'), reason: part);
+      }
+    }
+  });
+}
