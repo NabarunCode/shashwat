@@ -25,7 +25,8 @@ String verseFile(String set, String verseId) {
 
 /// Gets one file from the server. Throws [AudioFetchError] when it can't.
 abstract class AudioFetcher {
-  Future<List<int>> get(String path);
+  /// [onBytes] is told the bytes received so far, for progress.
+  Future<List<int>> get(String path, {void Function(int received)? onBytes});
 }
 
 class AudioFetchError implements Exception {
@@ -39,16 +40,36 @@ class AudioFetchError implements Exception {
 }
 
 /// The real fetcher: a signed GET to the Worker (D42).
+///
+/// Phone networks often drop a kept-alive connection without telling the
+/// phone; a request sent on it then hangs. So every attempt has short
+/// limits (connect, first byte, and any pause in the data), and a retry
+/// starts on a fresh connection. Three attempts in all.
 class WorkerFetcher implements AudioFetcher {
-  WorkerFetcher({String? baseUrl, String? key, DateTime Function()? clock})
-    : _base = baseUrl ?? audioBaseUrl,
-      _key = key ?? audioSigningKey(),
-      _clock = clock ?? DateTime.now;
+  WorkerFetcher({
+    String? baseUrl,
+    String? key,
+    DateTime Function()? clock,
+    this.connectTimeout = const Duration(seconds: 5),
+    this.stallTimeout = const Duration(seconds: 5),
+    this.attempts = 3,
+  }) : _base = baseUrl ?? audioBaseUrl,
+       _key = key ?? audioSigningKey(),
+       _clock = clock ?? DateTime.now;
 
   final String _base;
   final String _key;
   final DateTime Function() _clock;
-  final _client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+  final Duration connectTimeout;
+
+  /// Longest wait for the first byte, or between two pieces of data.
+  final Duration stallTimeout;
+  final int attempts;
+
+  HttpClient? _client;
+  HttpClient _newClient() => HttpClient()
+    ..connectionTimeout = connectTimeout
+    ..idleTimeout = const Duration(seconds: 5);
 
   /// `?t=<seconds>&s=<HMAC-SHA256 of "/v1/<path>\n<t>">`, as the Worker checks.
   Uri signedUri(String path) {
@@ -59,17 +80,55 @@ class WorkerFetcher implements AudioFetcher {
   }
 
   @override
-  Future<List<int>> get(String path) async {
+  Future<List<int>> get(
+    String path, {
+    void Function(int received)? onBytes,
+  }) async {
+    AudioFetchError? last;
+    for (var i = 0; i < attempts; i++) {
+      if (i > 0) {
+        // Drop pooled connections: the last one may have been dead.
+        _client?.close(force: true);
+        _client = null;
+        await Future<void>.delayed(Duration(milliseconds: 300 * i));
+      }
+      final sw = Stopwatch()..start();
+      try {
+        final bytes = await _once(path, onBytes);
+        debugLog(
+          'audio: $path ${bytes.length} B in '
+          '${sw.elapsedMilliseconds} ms (attempt ${i + 1})',
+        );
+        return bytes;
+      } on AudioFetchError catch (e) {
+        debugLog(
+          'audio: $path failed after ${sw.elapsedMilliseconds} ms '
+          '(attempt ${i + 1}): ${e.message}',
+        );
+        last = e;
+        // A clear answer from the server (403, 404) won't change on retry.
+        if (!e.offline) break;
+      }
+    }
+    throw last!;
+  }
+
+  Future<List<int>> _once(
+    String path,
+    void Function(int received)? onBytes,
+  ) async {
+    final client = _client ??= _newClient();
     try {
-      final req = await _client.getUrl(signedUri(path));
-      final res = await req.close().timeout(const Duration(seconds: 30));
+      final req = await client.getUrl(signedUri(path));
+      final res = await req.close().timeout(stallTimeout);
       if (res.statusCode != 200) {
         await res.drain<void>();
         throw AudioFetchError('HTTP ${res.statusCode} for $path');
       }
       final out = BytesBuilder(copy: false);
-      await for (final chunk in res.timeout(const Duration(seconds: 30))) {
+      await for (final chunk in res.timeout(stallTimeout)) {
         out.add(chunk);
+        onBytes?.call(out.length);
       }
       return out.takeBytes();
     } on SocketException catch (e) {
@@ -82,6 +141,15 @@ class WorkerFetcher implements AudioFetcher {
       throw AudioFetchError(e.message, offline: true);
     }
   }
+}
+
+/// Timing lines for development (adb logcat); nothing is stored or sent.
+void debugLog(String line) {
+  assert(() {
+    // ignore: avoid_print
+    print(line);
+    return true;
+  }());
 }
 
 /// One entry of `v1/manifest.json`: size in bytes and the first 16 hex
@@ -152,13 +220,29 @@ class AudioStore {
 
   Future<void> _saving = Future.value();
 
-  /// The manifest: the copy on the phone, refreshed from the server at most
-  /// once per open of the app (or when [refresh] is set). Null when there is
-  /// no copy and the server can't be reached.
-  Future<AudioManifest?> manifest({bool refresh = false}) async {
-    if (_manifest != null && !refresh && _manifestFetched != null) {
-      return _manifest;
+  /// When the manifest was last fetched from the server, if ever.
+  DateTime? get manifestFetched => _manifestFetched;
+
+  /// The manifest: the copy on the phone, refreshed from the server once per
+  /// open of the app, when [refresh] is set, or when the last fetch is older
+  /// than [maxAge]. Null when there is no copy and the server can't be
+  /// reached. Calls at the same time share one fetch.
+  Future<AudioManifest?> manifest({bool refresh = false, Duration? maxAge}) {
+    final fetched = _manifestFetched;
+    final fresh =
+        fetched != null &&
+        (maxAge == null || DateTime.now().difference(fetched) < maxAge);
+    if (_manifest != null && !refresh && fresh) {
+      return Future.value(_manifest);
     }
+    return _manifestFetch ??= _fetchManifest().whenComplete(() {
+      _manifestFetch = null;
+    });
+  }
+
+  Future<AudioManifest?>? _manifestFetch;
+
+  Future<AudioManifest?> _fetchManifest() async {
     try {
       final bytes = await _fetcher.get('manifest.json');
       final m = AudioManifest.fromJson(
@@ -208,10 +292,27 @@ class AudioStore {
 
   final _inflight = <String, Future<File>>{};
 
+  /// Bytes received so far for downloads that are running.
+  final _received = <String, int>{};
+
+  /// Bytes of [path] on the phone or received so far, for progress.
+  Future<int> progressBytes(String path) async {
+    final running = _received[path];
+    if (running != null) return running;
+    if (await has(path)) return _manifest?.files[path]?.size ?? 1;
+    return 0;
+  }
+
   Future<File> _ensure(String path) async {
     if (await has(path)) return _file(path);
     final want = _manifest?.files[path];
-    final bytes = await _fetcher.get(path);
+    _received[path] = 0;
+    final List<int> bytes;
+    try {
+      bytes = await _fetcher.get(path, onBytes: (n) => _received[path] = n);
+    } finally {
+      _received.remove(path);
+    }
     final hash = shortHash(bytes);
     if (want != null && (want.size != bytes.length || want.hash != hash)) {
       throw AudioFetchError('checksum mismatch for $path');
@@ -226,25 +327,37 @@ class AudioStore {
     return f;
   }
 
-  /// Fetches every path in [paths] that is missing, one at a time, in the
-  /// background. Stops quietly at the first network failure.
+  /// Fetches every path in [paths] that is missing, in the background,
+  /// [workers] at a time. Before each file it awaits [waitTurn], so a Listen
+  /// tap can go first. Stops quietly when the network is gone.
   Future<int> fetchMissing(
     Iterable<String> paths, {
     void Function(int done, int total)? onProgress,
     bool Function()? cancelled,
+    Future<void> Function()? waitTurn,
+    int workers = 1,
   }) async {
     final list = paths.toList();
+    var next = 0;
     var done = 0;
-    for (final p in list) {
-      if (cancelled?.call() ?? false) break;
-      try {
-        await ensure(p);
-      } on AudioFetchError catch (e) {
-        if (e.offline) break;
+    var stop = false;
+    Future<void> worker() async {
+      while (!stop && next < list.length) {
+        if (cancelled?.call() ?? false) return;
+        await waitTurn?.call();
+        if (stop || (cancelled?.call() ?? false)) return;
+        final p = list[next++];
+        try {
+          await ensure(p);
+        } on AudioFetchError catch (e) {
+          if (e.offline) stop = true;
+        }
+        done++;
+        onProgress?.call(done, list.length);
       }
-      done++;
-      onProgress?.call(done, list.length);
     }
+
+    await Future.wait([for (var i = 0; i < workers; i++) worker()]);
     return done;
   }
 

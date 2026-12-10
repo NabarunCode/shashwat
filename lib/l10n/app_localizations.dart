@@ -937,6 +937,12 @@ abstract class AppLocalizations {
   /// **'Getting audio'**
   String get listenLoading;
 
+  /// No description provided for @listenLoadingPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting audio {percent}%'**
+  String listenLoadingPercent(String percent);
+
   /// No description provided for @listenStop.
   ///
   /// In en, this message translates to:
@@ -960,6 +966,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audio could not load just now. Please try again later.'**
   String get audioFailed;
+
+  /// No description provided for @audioPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this verse\'s audio isn\'t ready yet. The rest will play.'**
+  String get audioPartial;
 
   /// No description provided for @sanskritAudio.
   ///

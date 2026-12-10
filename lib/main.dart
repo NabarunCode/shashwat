@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +33,8 @@ Future<void> main() async {
         if (v.chapter == ch) v.id,
     ],
   );
+  // The audio file list and background track, ready before the first tap.
+  unawaited(listen.warmUp());
   // First-use hints wait while audio plays (D41).
   listen.addListener(
     () => state.listening = listen.status != ListenStatus.idle,
