@@ -486,11 +486,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get feelHurt => 'কাছের কেউ কষ্ট দিয়েছে';
 
   @override
-  String get hintLanguage => 'ভাষা এখানে বদলান: বাংলা, English, हिन्दी';
+  String get hintLanguage =>
+      'ভাষা বদলাতে এখানে ছুঁয়ে দিন: বাংলা, English, हिन्दी';
 
   @override
   String get hintTextSize =>
-      'লেখা বড় করুন: এখানে ছুঁয়ে দিন, বা শ্লোকের ওপর দু আঙুল ছড়িয়ে দিন';
+      'লেখা বড় করতে এখানে ছুঁয়ে দিন, বা দুই আঙুলে টেনে বড় করুন';
 
   @override
   String get showTipsAgain => 'টিপসগুলো আবার দেখান';

@@ -487,11 +487,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feelHurt => 'Hurt by someone close';
 
   @override
-  String get hintLanguage => 'Change the language here: English, বাংলা, हिन्दी';
+  String get hintLanguage =>
+      'Tap here to change the language: English, বাংলা, हिन्दी';
 
   @override
   String get hintTextSize =>
-      'Make the text bigger: tap here, or spread two fingers on the verse';
+      'Tap here for bigger text, or spread two fingers on the verse';
 
   @override
   String get showTipsAgain => 'Show tips again';

@@ -306,8 +306,8 @@ a screen, never while audio plays, never while the swipe hint is up.
   animations"), and a bubble with a small pointer sits under the header:
   surface fill, teal 1.5 dp edge, 16 px (19 px in Simple) semi-bold, at
   least 48 dp high, at most 340 dp wide, inside 16 dp screen margins.
-- Copy: "Change the language here: English, বাংলা, हिन्दी" and "Make the
-  text bigger: tap here, or spread two fingers on the verse" (Hindi and
+- Copy: "Tap here to change the language: English, বাংলা, हिन्दी" and "Tap
+  here for bigger text, or spread two fingers on the verse" (Hindi and
   Bengali in the app strings).
 - Goes on: using the button, a tap on the bubble, or after 12 s. It never
   opens the language sheet or changes the size by itself. Counts as seen

@@ -904,13 +904,13 @@ abstract class AppLocalizations {
   /// First-use hint bubble under the language button (D38). Language names stay in their own script.
   ///
   /// In en, this message translates to:
-  /// **'Change the language here: English, বাংলা, हिन्दी'**
+  /// **'Tap here to change the language: English, বাংলা, हिन्दी'**
   String get hintLanguage;
 
   /// First-use hint bubble under the A+ text size button; mentions pinch (D38).
   ///
   /// In en, this message translates to:
-  /// **'Make the text bigger: tap here, or spread two fingers on the verse'**
+  /// **'Tap here for bigger text, or spread two fingers on the verse'**
   String get hintTextSize;
 
   /// Settings row that replays the first-use hints (D38).
