@@ -541,5 +541,21 @@ structure.
   10 GB storage, 10 million reads a month, free egress, Standard class
   only. Our audio (about 125 MB) fits well inside it.
 
+### D37. Spend fewer GitHub Actions minutes (10 Dec 2026)
+GitHub warned on 10 Dec: 1,807 of the 2,000 free minutes used this billing
+cycle (private repo). Most went to emulator tests (about half) and to builds
+re-run on every push to main. From now on:
+- Emulator tests run by hand only (Nabarun already skipped them, 9 Dec).
+- "Build test APK" runs analyze and tests only on pull requests that touch
+  the app or its tests; it builds APKs only when run by hand. Nothing runs
+  again on main after a merge.
+- "Build Play bundle" runs by hand only, on main, when a Play upload is
+  wanted; no tests in it (they ran on the PR). This replaces the automatic
+  build on every merge (D20) and keeps D32 release notes.
+- UI guard (design lock and goldens) runs once per PR push, no longer on
+  label changes. Every PR workflow cancels a run when a newer push arrives.
+- Doc-only pull requests run nothing.
+- Expected cost: about 10 minutes per app-PR push, about 8 per Play build.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

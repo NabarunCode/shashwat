@@ -1,5 +1,5 @@
-# Builds a test APK on every push to main (and on demand), after the checks
-# pass. Download it from the run's "Artifacts" section and install on a phone.
+# Pull requests: analyze + tests (no goldens). Run by hand: also builds test
+# APKs (D37). Download it from the run's "Artifacts" section and install on a phone.
 #
 # Cost: GitHub Free includes about 2,000 Linux minutes a month for private
 # repos; one run takes roughly 10 minutes. Artifacts are kept 14 days to stay
@@ -11,9 +11,17 @@
 name: Build test APK
 
 on:
-  push:
-    branches: [main]
+  # D37: checks only on pull requests that touch the app (docs-only PRs run
+  # nothing), never again on main; APKs only when run by hand.
   pull_request:
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'data/gita.json'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
   workflow_dispatch:
 
 concurrency:
