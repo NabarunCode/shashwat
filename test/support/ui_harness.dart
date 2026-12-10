@@ -103,6 +103,8 @@ Map<String, Object> readerPrefs({
   'reveal_all': true,
   'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
   'favourites': ['2.47'],
+  // First-use hints (D38) off unless a test asks for them.
+  'hints_seen': ['language', 'textSize'],
 };
 
 /// Starts the app on [phone] with [prefs] and waits for it to settle.
@@ -117,7 +119,11 @@ Future<AppState> startApp(
   t.platformDispatcher.textScaleFactorTestValue = phone.fontScale;
   addTearDown(t.view.reset);
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-  SharedPreferences.setMockInitialValues({'swipe_hint_seen': true, ...prefs});
+  SharedPreferences.setMockInitialValues({
+    'swipe_hint_seen': true,
+    'hints_seen': ['language', 'textSize'],
+    ...prefs,
+  });
   final state = AppState(
     await SharedPreferences.getInstance(),
     clock: () => DateTime(2026, 12, 13, 9),

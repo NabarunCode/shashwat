@@ -71,7 +71,11 @@ void main() {
     t.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-    SharedPreferences.setMockInitialValues({'swipe_hint_seen': true, ...prefs});
+    SharedPreferences.setMockInitialValues({
+      'swipe_hint_seen': true,
+      'hints_seen': ['language', 'textSize'],
+      ...prefs,
+    });
     final state = AppState(
       await SharedPreferences.getInstance(),
       clock: () => DateTime(2026, 12, 13, 9),

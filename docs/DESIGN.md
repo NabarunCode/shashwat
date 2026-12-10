@@ -38,6 +38,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
 | O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
 | O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
+| O5 | First-use hints | `widgets/first_use_hints.dart` | Language or A+ button on S2, S3, S9, one per open (D38) | Built (D38) |
 | O4 | "Audio is coming soon" snackbar | `showAudioSoon` | Any Listen button today | Built, goes away with audio |
 | P1 | Listen player states | not yet | Listen buttons | *Planned* (D31, D33) |
 | P2 | Audio settings rows | not yet | Settings | *Planned* (D31) |
@@ -114,6 +115,8 @@ Rules:
 Header buttons (S2 and S3, same three, 56 dp circles, D25)
 ├── Language  (অ A अ fan)  → O1 sheet: English / हिन्दी / বাংলা
 ├── Text size (A+ with "1×")  → cycles 1× → 1.25× → 1.5× → 1.75× → 1×
+│     also: pinch the verse area with two fingers, one step per pinch,
+│     stops at 1× and 1.75× (D38)
 └── Settings (gear)  → S10
 
 Full home bottom bar (D23): Today · Read · Feelings
@@ -129,6 +132,7 @@ Settings (S10), top to bottom
 ├── Show all features now  [switch, debug builds only]
 ├── Promise line ("Free forever. No ads, no account, no tracking...")
 ├── About the texts  → S11
+├── Show tips again  → swipe, language and text size hints show again (D38)
 ├── Download all audio (Wi-Fi only)      Planned (D31)
 └── Delete downloaded audio              Planned (D31)
 
@@ -147,7 +151,7 @@ Verse screen (S9) app bar: Back · Verse number · Star · Simple view · A+
 | Part | Look | Action | Locked |
 |---|---|---|---|
 | Header button | 56 dp circle, surface fill, thin line edge | see tree above; tooltip and screen-reader label | 56 dp, round (D25) |
-| A+ button | glyph by language (A+, अ+, অ+) 20 px over level "1×" 13 px saffron | next text size | 4 steps 1 to 1.75 (D21) |
+| A+ button | glyph by language (A+, अ+, অ+) 20 px over level "1×" 13 px saffron | next text size; pinch on S2, S3 Today, S9 steps up or down (D38) | 4 steps 1 to 1.75 (D21) |
 | Translation mode switch | label "Translation mode" + "Tap to switch"; segmented bar Sanskrit · Faithful · Plain · 1922, chosen = teal | sets the mode for every verse, remembered | Word and Everyday hidden until their text exists (D23) |
 | Picture card | always 2:1, at most 280 dp high, at most 20% of screen height; on short screens (<720 dp) divided by text size; dimmed 15% in dark | none (decorative, has a spoken label) | D26, D29 |
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
@@ -291,6 +295,29 @@ verse and springs back, and a pill at the bottom of the verse area says
 "Swipe to see the next verse" (hand icon, 48 dp). Gone for good after the
 first swipe, Previous, Next or a tap on it. Not on the last verse. With
 "Remove animations" on, the line shows without the motion.
+
+### O5 First-use hints (D38)
+One hint at a time, one per open of the app, never in the first 10 s on
+a screen, never while audio plays, never while the swipe hint is up.
+- **Text size** (A+): Simple view on the first open, once the swipe hint is
+  gone. Full view after 30 s on one verse (S9), or from the third open (S3).
+- **Language** (অ A अ): from the second open, S2 or S3.
+- Look: a teal ring pulses around the button (still ring with "Remove
+  animations"), and a bubble with a small pointer sits under the header:
+  surface fill, teal 1.5 dp edge, 16 px (19 px in Simple) semi-bold, at
+  least 48 dp high, at most 340 dp wide, inside 16 dp screen margins.
+- Copy: "Change the language here: English, বাংলা, हिन्दी" and "Make the
+  text bigger: tap here, or spread two fingers on the verse" (Hindi and
+  Bengali in the app strings).
+- Goes on: using the button, a tap on the bubble, or after 12 s. It never
+  opens the language sheet or changes the size by itself. Counts as seen
+  once shown. Settings, "Show tips again" (last row) brings all three back.
+
+### Pinch to resize (D38)
+Two fingers on the verse area of S2, S3 Today and S9: spreading by a
+quarter steps the text one size up, closing by as much one step down, with a
+light tick. Same four steps as A+ (whose label updates), but stops at the
+ends instead of wrapping. One finger still swipes, scrolls and taps.
 
 ---
 

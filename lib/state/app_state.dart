@@ -11,6 +11,10 @@ enum ReadingPath { full, wisdom }
 /// Light or dark: follow the phone (default), or fixed.
 enum ThemeChoice { phone, dark, light }
 
+/// First-use hints on header buttons (D38). The swipe hint (D30) keeps its
+/// own flag.
+enum HintKind { language, textSize }
+
 /// Settings and reading progress. Everything lives on the phone in
 /// SharedPreferences: no account, no server, nothing leaves the device.
 class AppState extends ChangeNotifier {
@@ -23,8 +27,13 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  static Future<AppState> load() async =>
-      AppState(await SharedPreferences.getInstance());
+  /// The app's own start: counts the open, for hints spread over the first
+  /// days (D38). Tests build [AppState] directly, so their count stays 0.
+  static Future<AppState> load() async {
+    final state = AppState(await SharedPreferences.getInstance());
+    state._prefs.setInt(_kOpens, state.opens + 1);
+    return state;
+  }
 
   final SharedPreferences _prefs;
   final DateTime Function() _clock;
@@ -45,6 +54,8 @@ class AppState extends ChangeNotifier {
   static const _kPath = 'reading_path';
   static const _kShowRoman = 'show_roman';
   static const _kSwipeHintSeen = 'swipe_hint_seen';
+  static const _kHintsSeen = 'hints_seen';
+  static const _kOpens = 'opens';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -99,8 +110,24 @@ class AppState extends ChangeNotifier {
 
   /// Simple mode body text: 20 px at 1×, up to 35 px.
   double get simpleTextSize => 20 * textScale;
-  void cycleTextSize() {
-    _prefs.setInt(_kTextStep, (textStep + 1) % textScales.length);
+
+  /// The A+ button: one step bigger, and from the biggest back to 1×.
+  void cycleTextSize() => _setTextStep((textStep + 1) % textScales.length);
+
+  /// Pinch (D38): one step bigger or smaller, stopping at 1× and 1.75×
+  /// (never wrapping). Returns false when already at that end.
+  bool stepTextSize(int delta) {
+    final next = (textStep + delta).clamp(0, textScales.length - 1);
+    if (next == textStep) return false;
+    _setTextStep(next);
+    return true;
+  }
+
+  void _setTextStep(int step) {
+    _prefs.setInt(_kTextStep, step);
+    // Someone who changes the size already knows how: no hint needed.
+    _hintSeen(HintKind.textSize);
+    if (_activeHint == HintKind.textSize) _activeHint = null;
     notifyListeners();
   }
 
@@ -189,6 +216,75 @@ class AppState extends ChangeNotifier {
     if (v == swipeHintSeen) return;
     _prefs.setBool(_kSwipeHintSeen, v);
     notifyListeners();
+  }
+
+  // First-use hints (D38) -------------------------------------------------
+
+  /// How many times the app has been opened on this phone.
+  int get opens => _prefs.getInt(_kOpens) ?? 0;
+
+  final DateTime _sessionStart = DateTime.now();
+
+  /// Time since this open of the app. No hint shows in the first 10 s.
+  Duration get sessionAge => DateTime.now().difference(_sessionStart);
+  static const hintQuietStart = Duration(seconds: 10);
+
+  /// The hint showing now, if any. Only one at a time.
+  HintKind? get activeHint => _activeHint;
+  HintKind? _activeHint;
+
+  /// Set once a hint has shown in this open of the app: one per open, so
+  /// they spread over the first days.
+  bool _hintShownThisOpen = false;
+
+  /// True while audio plays (set by the player). Hints wait.
+  bool get listening => _listening;
+  bool _listening = false;
+  set listening(bool v) {
+    if (v == _listening) return;
+    _listening = v;
+    if (v) _activeHint = null;
+    notifyListeners();
+  }
+
+  bool hintSeen(HintKind k) =>
+      (_prefs.getStringList(_kHintsSeen) ?? const []).contains(k.name);
+
+  /// Shows [k] if it was never shown, nothing else is showing, no other hint
+  /// showed in this open, and audio is not playing. It counts as seen from
+  /// the moment it shows, so it shows once.
+  bool showHint(HintKind k) {
+    if (_activeHint != null || _hintShownThisOpen || _listening) return false;
+    if (hintSeen(k)) return false;
+    _activeHint = k;
+    _hintShownThisOpen = true;
+    _hintSeen(k);
+    notifyListeners();
+    return true;
+  }
+
+  /// Hides [k] (the control was used, the bubble tapped, or time ran out).
+  void dismissHint(HintKind k) {
+    final wasActive = _activeHint == k;
+    if (wasActive) _activeHint = null;
+    if (_hintSeen(k) || wasActive) notifyListeners();
+  }
+
+  /// Settings, "Show tips again": every hint, swipe included, shows again.
+  void resetHints() {
+    _prefs.remove(_kHintsSeen);
+    _prefs.setBool(_kSwipeHintSeen, false);
+    _activeHint = null;
+    _hintShownThisOpen = false;
+    notifyListeners();
+  }
+
+  /// Marks [k] seen; true if it was not before.
+  bool _hintSeen(HintKind k) {
+    final seen = _prefs.getStringList(_kHintsSeen) ?? const [];
+    if (seen.contains(k.name)) return false;
+    _prefs.setStringList(_kHintsSeen, [...seen, k.name]);
+    return true;
   }
 
   /// Testers' switch (Settings, debug builds) to see every feature at once.

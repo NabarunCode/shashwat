@@ -8,10 +8,12 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/chapter_wheel.dart';
+import '../widgets/first_use_hints.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
+import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/weekly_rhythm.dart';
@@ -131,211 +133,220 @@ class TodayTab extends StatelessWidget {
         library.chapter(current)?.displayName(lang) ??
         l10n.chapterTitle(context.digits(current));
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-      children: [
-        Row(
+    // Hints (D38) and pinch for text size (D38) on the Today screen.
+    return FirstUseHints(
+      place: HintPlace.fullHome,
+      child: PinchTextSize(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Never wraps: shrinks to fit beside the header buttons.
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      l10n.appName,
-                      maxLines: 1,
-                      style: TextStyle(
-                        // Gotu has no Bengali letters.
-                        fontFamily: lang == ContentLanguage.bn
-                            ? bodyFontFor(lang)
-                            : titleFont,
-                        fontSize: 24,
-                        height: 1.2,
-                        color: Palette.saffron,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    date,
-                    style: TextStyle(fontSize: 14, color: Palette.muted),
-                  ),
-                ],
-              ),
-            ),
-            const LanguageButton(),
-            const SizedBox(width: 8),
-            const TextSizeButton(),
-            const SizedBox(width: 8),
-            SettingsButton(
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        // One tap to the big-text view, right on the home screen.
-        Align(
-          alignment: Alignment.centerLeft,
-          child: OutlinedButton.icon(
-            onPressed: () => state.mode = AppMode.simple,
-            icon: const Icon(Icons.text_fields, size: 18),
-            label: Text(l10n.switchToSimple),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 48),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              backgroundColor: Palette.surface,
-              foregroundColor: Palette.teal,
-              side: BorderSide(color: Palette.line),
-              shape: const StadiumBorder(),
-            ),
-          ),
-        ),
-        if (library.isSample) ...[
-          const SizedBox(height: 8),
-          Text(
-            l10n.sampleNotice,
-            style: TextStyle(fontSize: 12, color: Palette.muted),
-          ),
-        ],
-        if (lastVerse != null) ...[
-          const SizedBox(height: 10),
-          _ContinueCard(verse: lastVerse),
-        ],
-        const SizedBox(height: 10),
-        TodayVerseCard(verse: verse),
-        const SizedBox(height: 12),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    key: const ValueKey('browse'),
-                    onTap: onBrowse,
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        children: [
-                          ChapterWheel(
-                            finished: finished,
-                            current: current,
-                            progress: progress,
-                            semanticLabel: l10n.chapterWheelLabel(
-                              finished.length,
-                            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Never wraps: shrinks to fit beside the header buttons.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l10n.appName,
+                          maxLines: 1,
+                          style: TextStyle(
+                            // Gotu has no Bengali letters.
+                            fontFamily: lang == ContentLanguage.bn
+                                ? bodyFontFor(lang)
+                                : titleFont,
+                            fontSize: 24,
+                            height: 1.2,
+                            color: Palette.saffron,
                           ),
-                          const SizedBox(height: 6),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: l10n.chaptersDone(
-                                    context.digits(finished.length),
-                                    context.digits(18),
-                                  ),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                TextSpan(text: ' ${l10n.chaptersWord}\n'),
-                                TextSpan(
-                                  text: l10n.nowChapter(chapterName),
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Palette.muted,
-                                  ),
-                                ),
-                                if (currentInfo != null &&
-                                    currentInfo.verseCount > 0)
-                                  TextSpan(
-                                    text:
-                                        '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(currentInfo.verseCount))}',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Palette.teal,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 14, height: 1.3),
-                          ),
-                          if (onBrowse != null) ...[
-                            const SizedBox(height: 4),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    l10n.browseVerses,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
-                                      color: Palette.teal,
-                                    ),
-                                  ),
-                                ),
-                                Icon(
-                                  Icons.chevron_right,
-                                  size: 18,
-                                  color: Palette.teal,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ],
+                        ),
                       ),
-                    ),
+                      Text(
+                        date,
+                        style: TextStyle(fontSize: 14, color: Palette.muted),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              if (state.showRhythm) ...[
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
-                      child: WeeklyRhythm(
-                        days: state.thisWeek(),
-                        todayIndex: state.todayIndex,
-                        startWeekday: state.weekStart.weekday,
-                      ),
-                    ),
+                const LanguageButton(),
+                const SizedBox(width: 8),
+                const TextSizeButton(),
+                const SizedBox(width: 8),
+                SettingsButton(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const SettingsScreen()),
                   ),
                 ),
               ],
-            ],
-          ),
-        ),
-        // Picture cards join on the build where real cards exist (D23).
-        if (onFeelings != null) ...[
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              key: const ValueKey('hard-day'),
-              minTileHeight: 56,
-              leading: Icon(Icons.favorite_border, color: Palette.teal),
-              title: Text(
-                l10n.hardDay,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Palette.teal,
+            ),
+            const SizedBox(height: 10),
+            // One tap to the big-text view, right on the home screen.
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: () => state.mode = AppMode.simple,
+                icon: const Icon(Icons.text_fields, size: 18),
+                label: Text(l10n.switchToSimple),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  backgroundColor: Palette.surface,
+                  foregroundColor: Palette.teal,
+                  side: BorderSide(color: Palette.line),
+                  shape: const StadiumBorder(),
                 ),
               ),
-              trailing: Icon(Icons.chevron_right, color: Palette.teal),
-              onTap: onFeelings,
             ),
-          ),
-        ],
-      ],
+            if (library.isSample) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.sampleNotice,
+                style: TextStyle(fontSize: 12, color: Palette.muted),
+              ),
+            ],
+            if (lastVerse != null) ...[
+              const SizedBox(height: 10),
+              _ContinueCard(verse: lastVerse),
+            ],
+            const SizedBox(height: 10),
+            TodayVerseCard(verse: verse),
+            const SizedBox(height: 12),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        key: const ValueKey('browse'),
+                        onTap: onBrowse,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            children: [
+                              ChapterWheel(
+                                finished: finished,
+                                current: current,
+                                progress: progress,
+                                semanticLabel: l10n.chapterWheelLabel(
+                                  finished.length,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: l10n.chaptersDone(
+                                        context.digits(finished.length),
+                                        context.digits(18),
+                                      ),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    TextSpan(text: ' ${l10n.chaptersWord}\n'),
+                                    TextSpan(
+                                      text: l10n.nowChapter(chapterName),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: Palette.muted,
+                                      ),
+                                    ),
+                                    if (currentInfo != null &&
+                                        currentInfo.verseCount > 0)
+                                      TextSpan(
+                                        text:
+                                            '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(currentInfo.verseCount))}',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Palette.teal,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  height: 1.3,
+                                ),
+                              ),
+                              if (onBrowse != null) ...[
+                                const SizedBox(height: 4),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        l10n.browseVerses,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
+                                          color: Palette.teal,
+                                        ),
+                                      ),
+                                    ),
+                                    Icon(
+                                      Icons.chevron_right,
+                                      size: 18,
+                                      color: Palette.teal,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (state.showRhythm) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+                          child: WeeklyRhythm(
+                            days: state.thisWeek(),
+                            todayIndex: state.todayIndex,
+                            startWeekday: state.weekStart.weekday,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            // Picture cards join on the build where real cards exist (D23).
+            if (onFeelings != null) ...[
+              const SizedBox(height: 10),
+              Card(
+                child: ListTile(
+                  key: const ValueKey('hard-day'),
+                  minTileHeight: 56,
+                  leading: Icon(Icons.favorite_border, color: Palette.teal),
+                  title: Text(
+                    l10n.hardDay,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Palette.teal,
+                    ),
+                  ),
+                  trailing: Icon(Icons.chevron_right, color: Palette.teal),
+                  onTap: onFeelings,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

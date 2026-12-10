@@ -17,6 +17,8 @@ Last code uploaded to Play: **17** (on testers' phones, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Pinch the verse with two fingers to make the text bigger or smaller, as well as with the A+ button.
+- Small one-time tips point out the language and text size buttons. Settings has "Show tips again".
 - A one-time hint shows that you can swipe left or right to move between verses.
 - Clearer pictures for verses 7.16, 9.34 and 11.33.
 

@@ -557,5 +557,24 @@ re-run on every push to main. From now on:
 - Doc-only pull requests run nothing.
 - Expected cost: about 10 minutes per app-PR push, about 8 per Play build.
 
+### D38. First-use hints and pinch to resize (10 Dec 2026)
+Nabarun asked whether the app should act out a tap on the language and
+text size buttons, like the swipe peek (D30). Recommendation, approved by
+him on 10 Dec: no fake taps (several demos in a row feel like an ad, and
+elders may think the app is acting on its own). Instead:
+- One hint at a time, spread over the first days: the swipe peek on day
+  1 as now; then a soft pulse on the button with a one-line bubble. The
+  hint never opens the menu or changes the size itself.
+- Text size hint: Simple view on the first open (after the swipe hint);
+  Full view after 30 s on one verse, or from the third open. Language
+  hint: from the second open.
+- Each hint shows once, goes the moment the control is used (or on a tap,
+  or after 12 s), and Settings "Show tips again" replays all of them.
+- No hint during Listen and none in the first 10 s.
+- Also approved: pinch with two fingers to change the text size, next to
+  the A+ button. Same steps (1× to 1.75×, D21), stops at the ends instead
+  of wrapping; the button shows the same level.
+- No approved size or colour changes. Hint goldens added (3 screens).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

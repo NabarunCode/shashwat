@@ -16,7 +16,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
-- Planning docs, design mockups and the decisions log (D1 to D36) on main.
+- Planning docs, design mockups and the decisions log (D1 to D38) on main.
 - UI design document (D34): `docs/DESIGN.md` and a clickable screen map
   (https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk).
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
@@ -52,6 +52,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- First-use hints and pinch to resize text (D38): pull request open,
+  waiting for Nabarun's OK on the before/after pictures.
 - Listen audio (D31, D33): all 700 verses to be rendered on Hugging Face
   (about $8), stored on Cloudflare R2 (Standard class, free tier), fetched
   per verse then per chapter, kept offline. Settings gets "Download all

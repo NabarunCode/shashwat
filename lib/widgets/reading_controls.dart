@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import 'first_use_hints.dart';
 import 'l10n_ext.dart';
 
 /// Header button shape shared by Language, Text size and Settings, so the
@@ -68,7 +70,7 @@ class TextSizeButton extends StatelessWidget {
       ContentLanguage.bn => 'অ+',
     };
     final level = state.textScaleLabel;
-    return HeaderButton(
+    final button = HeaderButton(
       tooltip: context.l10n.textSizeLevel(level),
       onTap: state.cycleTextSize,
       child: Column(
@@ -98,6 +100,8 @@ class TextSizeButton extends StatelessWidget {
         ],
       ),
     );
+    // A pulse and a one-line bubble the first time (D38).
+    return HintTarget(kind: HintKind.textSize, child: button);
   }
 }
 

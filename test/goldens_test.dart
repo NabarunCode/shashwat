@@ -202,4 +202,49 @@ void main() {
     await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
     await _snap(t, 'hint-verse-bn-light-normal');
   });
+
+  // First-use hints (D38): bubble and ring under the header button. Taken
+  // mid-pulse (fixed time), then the hint is left to time out.
+  Future<void> hintSnap(WidgetTester t, String name) async {
+    for (var i = 0; i < 11; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+    await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
+    for (var i = 0; i < 4; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    // The bubble lives in the app's overlay, above the page boundary.
+    await expectLater(
+      find.byType(Overlay).first,
+      matchesGoldenFile('goldens/$name.png'),
+    );
+    for (var i = 0; i < 13; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+  }
+
+  testWidgets('text size hint simple bn dark small', (t) async {
+    await startApp(t, Phone.small, {
+      ...readerPrefs(mode: 'simple', lang: 'bn', dark: true),
+      'hints_seen': <String>[],
+      'opens': 1,
+    });
+    await hintSnap(t, 'hint-size-simple-bn-dark-small');
+  });
+  testWidgets('language hint full en light normal', (t) async {
+    await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'full', lang: 'en', dark: false),
+      'hints_seen': <String>[],
+      'opens': 2,
+    });
+    await hintSnap(t, 'hint-language-full-en-light-normal');
+  });
+  testWidgets('language hint simple hi light tiny', (t) async {
+    await startApp(t, Phone.tiny, {
+      ...readerPrefs(mode: 'simple', lang: 'hi', dark: false),
+      'hints_seen': <String>['textSize'],
+      'opens': 2,
+    });
+    await hintSnap(t, 'hint-language-simple-hi-light-tiny');
+  });
 }
