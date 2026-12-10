@@ -506,6 +506,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get listenLoading => 'অডিও আসছে';
 
   @override
+  String listenLoadingPercent(String percent) {
+    return 'অডিও আসছে $percent%';
+  }
+
+  @override
   String get listenStop => 'থামান';
 
   @override
@@ -517,6 +522,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get audioFailed => 'এখন অডিও আনা গেল না। একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get audioPartial =>
+      'এই শ্লোকের কিছু অডিও এখনও তৈরি হয়নি। বাকিটা শোনা যাবে।';
 
   @override
   String get sanskritAudio => 'সংস্কৃত শ্লোক';

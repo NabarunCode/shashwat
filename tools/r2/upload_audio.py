@@ -52,7 +52,7 @@ def main():
         for n in names:
             full = os.path.join(dp, n)
             rel = os.path.relpath(full, root).replace(os.sep, "/")
-            if rel in ("manifest.json",) or rel.endswith(".part"):
+            if rel in ("manifest.json", "manifest.previous.json") or rel.endswith(".part"):
                 continue
             if not PATH.match(rel):
                 bad.append(f"bad path {rel}")

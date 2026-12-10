@@ -44,8 +44,11 @@ class ListenButton extends StatelessWidget {
           ? SizedBox.square(
               dimension: iconSize - 4,
               child: CircularProgressIndicator(
+                // Real progress once bytes arrive (an empty ring until then).
+                value: listen.loadProgress,
                 strokeWidth: 2.5,
                 color: Palette.teal,
+                backgroundColor: Palette.teal.withValues(alpha: 0.2),
               ),
             )
           : Icon(
@@ -56,7 +59,11 @@ class ListenButton extends StatelessWidget {
         fit: BoxFit.scaleDown,
         child: Text(
           loading
-              ? l10n.listenLoading
+              ? l10n.listenLoadingPercent(
+                  context.digits(
+                    '${((listen.loadProgress ?? 0) * 100).floor()}',
+                  ),
+                )
               : playing
               ? l10n.listenStop
               : l10n.listen,
@@ -82,6 +89,7 @@ class ListenButton extends StatelessWidget {
           ListenNote.lowVolume => l10n.lowVolume,
           ListenNote.offline => l10n.audioOffline,
           ListenNote.failed => l10n.audioFailed,
+          ListenNote.partial => l10n.audioPartial,
         };
         if (text == null) return;
         messenger

@@ -11,14 +11,19 @@ import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/data/models.dart';
 
 class FakeFetcher implements AudioFetcher {
-  FakeFetcher(this.files);
+  FakeFetcher(this.files, {this.delay = Duration.zero});
   final Map<String, List<int>> files;
+  final Duration delay;
   bool offline = false;
   final asked = <String>[];
 
   @override
-  Future<List<int>> get(String path) async {
+  Future<List<int>> get(
+    String path, {
+    void Function(int received)? onBytes,
+  }) async {
     asked.add(path);
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
     if (offline) throw AudioFetchError('no network', offline: true);
     final f = files[path];
     if (f == null) throw AudioFetchError('404');
@@ -27,14 +32,20 @@ class FakeFetcher implements AudioFetcher {
 }
 
 class FakeBackend implements AudioBackend {
+  FakeBackend({this.verseLength = const Duration(milliseconds: 20)});
+
+  /// How long each verse "plays".
+  final Duration verseLength;
   List<QueueItem>? played;
   File? bed;
   @override
   Future<void> play(List<QueueItem> items, void Function(int) onItem) async {
-    played = items;
+    (played ??= []).addAll(items);
     for (var i = 0; i < items.length; i++) {
       onItem(i);
     }
+    // Real playback takes time; let other work (the background track) run.
+    await Future<void>.delayed(verseLength);
   }
 
   @override
