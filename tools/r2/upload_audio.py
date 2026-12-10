@@ -17,7 +17,7 @@ import hashlib, json, os, re, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 PATH = re.compile(
-    r"^(?:(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])/(?:[1-9]|1[0-8])\.[1-9]\d?\.opus"
+    r"^(?:(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])/(?:[1-9]|1[0-8])\.(?:0|[1-9]\d?)\.opus"
     r"|bed/[a-z0-9-]{1,24}\.opus)$")
 
 

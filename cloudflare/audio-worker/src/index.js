@@ -19,7 +19,7 @@
 
 const PATH = new RegExp(
   "^/v1/(?:(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])/" +
-    "(?:[1-9]|1[0-8])\\.[1-9]\\d?\\.opus" +
+    "(?:[1-9]|1[0-8])\\.(?:0|[1-9]\\d?)\\.opus" +
     "|bed/[a-z0-9-]{1,24}\\.opus|manifest\\.json)$",
 );
 

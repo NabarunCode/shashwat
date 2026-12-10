@@ -45,6 +45,7 @@ const put = (p, auth, body = new Uint8Array([9])) =>
   worker.fetch(new Request(`https://x.workers.dev${p}`, { method: "PUT", headers: { authorization: auth }, body }), env);
 for (const [p, auth, want] of [
   ["/v1/hi/18/18.66.opus", "Bearer admin", 200],
+  ["/v1/en/13/13.0.opus", "Bearer admin", 200],
   ["/v1/hi/18/18.66.opus", "Bearer nope", 403],
   ["/v1/hi/../x", "Bearer admin", 404],
 ]) {
