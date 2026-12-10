@@ -585,5 +585,18 @@ a deep, calm, devotional voice", seed 7. Decided on his card:
 - Render of all 701 on Hugging Face, about $3. Pronunciation to be checked
   by ear (Nabarun, and the Sanskrit reviewer when possible).
 
+### D40. Bengali voice: Nabarun's own voice with IndicF5 (10 Dec 2026)
+Nabarun recorded four clips of his own voice (no consent form needed). Both
+cloning models read 2.47, 2.20 and 18.66 from each clip. He chose IndicF5
+(ai4bharat, MIT): "Indic it is", because BanglaBox sounds Bangladeshi. This
+settles D35 (no Chirp 3 HD fallback needed).
+- Reference: his Track 37 recording of script clip 4, declipped and trimmed
+  (`input/bn-ref/track37.wav`), about 0.14 s per Bengali letter.
+- Text: our Plain Bengali meaning (D22) for all 701 verses -> `v1/bn/`.
+- Checks per verse: 0.09 to 0.20 s per letter, Whisper transcript at least
+  0.45 similar to the text (below 0.65 listed for review), else another
+  seed; then the D38 loudness gate on every batch.
+- Render of all 701 on Hugging Face (a10g-small), about $3.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
