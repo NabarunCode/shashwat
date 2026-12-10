@@ -464,6 +464,32 @@ instead of pressing Previous and Next.
 - With "Remove animations" on, the line shows but the page does not move.
 - Checked by `test/swipe_hint_test.dart` and two goldens (`hint-*`).
 
+### D31. Listen-mode audio: voices and delivery (10 Dec 2026)
+Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
+`audio-samples/`).
+- Sanskrit: chanted in its metre by Vagdhenu (IISc, Prof. Prathosh A P;
+  code Apache-2.0, built on AI4Bharat IndicF5 MIT and NVIDIA BigVGAN MIT).
+  The voice is the author's own: credit him in About the texts. Approved.
+- English and Hindi meanings: AI4Bharat Indic Parler-TTS (Apache-2.0),
+  read from our own Plain text. Approved.
+- Bengali meaning: Parler's default voice (Aditi) rejected as too
+  artificial. Arjun (voice A) is under evaluation (10 Dec).
+- His mother checks the Sanskrit pronunciation, a chapter at a time.
+- Delivery: no audio inside the app (install stays about 20 MB). One Opus
+  32 kbps file per verse and language on Cloudflare R2, Standard storage
+  class only so it stays in the free tier (about 125 MB in all, about
+  70 KB per verse). Never bundled in the app. Listen fetches that verse
+  first and plays it, then the rest of the chapter downloads in the background and stays on the phone
+  for offline use. A listener downloads only Sanskrit plus their one
+  language (at most about 65 MB). Same in Simple and Full. Settings:
+  "Download all audio" (Wi-Fi only) and "Delete downloaded audio".
+- If media volume is muted or very low when Listen is tapped, a gentle
+  note shows and audio still plays: "Your volume is low. Turn it up to
+  listen." / "आवाज़ बहुत धीमी है। सुनने के लिए वॉल्यूम बढ़ाएँ।" /
+  "আওয়াজ খুব কম। শুনতে হলে ভলিউম বাড়ান।"
+- Design reference: infographic at
+  https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS
+
 ### D32. Release notes with every build (10 Dec 2026)
 Nabarun: every build hand-off must come with release notes, kept in the repo,
 without him having to ask.
@@ -477,6 +503,28 @@ without him having to ask.
   files them under the new version and code and commits the changelog.
 - Every hand-off message carries the notes ready to paste. When Nabarun
   skips builds, he gets every entry since the last code he uploaded.
+
+### D33. First audio release: all 700 verses, rendered on Hugging Face (10 Dec 2026)
+- The first audio release covers all 700 verses at once, not a sample.
+- Rendered on Hugging Face paid compute (about $8 one-time), not on
+  Nabarun's PC.
+- Build 18 is skipped for Play. The next Play upload is the first build
+  with audio.
+- D32 is reserved for release notes (PR #28).
+
+### D34. UI design document (10 Dec 2026)
+Nabarun asked for a design document for the whole app: where everything
+sits, how screens lead to each other, what each control does, and the menu
+structure.
+- `docs/DESIGN.md` is the written UI spec: screen inventory, navigation
+  map, menu and settings tree, per-screen layout with approved sizes, every
+  control and its action, states, Simple vs Full and the gradual reveal,
+  and planned parts (Listen) marked as planned. It describes the app on
+  main; it does not change any locked value.
+- Visual version: a clickable screen-flow map with golden-test screenshots,
+  https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk
+- Any PR that changes a screen, a route, a control or a locked size updates
+  DESIGN.md in the same PR; the visual map is refreshed after it merges.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

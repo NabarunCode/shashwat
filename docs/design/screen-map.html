@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shashwat screen map</title>
+<meta name="claude:search" content="An interactive UI design map of a Bhagavad Gita reading app. Click any phone screen in the flow map to see its layout, approved sizes, every control and where it leads, then browse the menu tree, Simple and Full mode differences, screen states and planned Listen audio. Dark teal and saffron, like the app itself; a clickable screen-flow diagram and design spec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gotu&family=Hind:wght@400;600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a design spec a builder and the owner both read, calm and exact
+   IDEA   the app's own night palette; the page behaves like a wall of pinned phone screens joined by string
+   PICTURE a clickable flow map of real screenshots, arrows labelled tap / swipe / mode, detail beside it
+   COLOUR app ground #071C1F, surface #0C2A2E, saffron #F5A83A main, teal #63C6CB for what you can tap, violet for mode changes
+   TYPE   Gotu (the app's title face) + Hind (its body face)
+   LAYOUT laptop: map left, detail right; 720px and phone: map scrolls sideways in its band, detail below */
+:root{color-scheme:dark;--bg:#071C1F;--sf:#0C2A2E;--sf2:#0A2326;--ln:#2F5C62;--ink:#E7F0EE;--mu:#9DB5B5;--sa:#F5A83A;--te:#63C6CB;--vi:#B99CFF;--ro:#F08AA6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gotu,Hind,serif;font-weight:400;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);color:var(--sa)}
+h2{font-size:clamp(26px,3vw,34px);color:var(--sa)}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:auto}
+.lead{color:var(--mu);font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nav a{color:var(--te);text-decoration:none;border:1px solid var(--ln);border-radius:99px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.nav a:hover{background:var(--sf)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mu);font-size:14px;margin:12px 0 0}
+.key i{display:inline-block;width:28px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:24px;align-items:start}
+@media(max-width:1180px){.top{grid-template-columns:minmax(0,1fr)}}
+.mapbox{overflow-x:auto;background:var(--sf2);border:1px solid var(--ln);border-radius:20px}
+.map{position:relative;width:900px;height:830px;margin:0 auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;z-index:1;width:104px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:center;font:inherit}
+.node .th{display:block;width:104px;height:212px;border-radius:12px;overflow:hidden;border:2px solid var(--ln);background:#F6F1E7;transition:border-color .2s,transform .2s}
+.node img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.node b{display:block;font-size:13px;line-height:1.25;margin-top:5px;font-weight:600}
+.node small{display:block;font-size:13px;color:var(--mu)}
+.node:hover .th{border-color:var(--te)}
+.node.on .th{border-color:var(--sa);transform:translateY(-3px);box-shadow:0 10px 24px #0008}
+.node.dim{opacity:.45}
+.node:focus-visible{outline:3px solid var(--te);outline-offset:4px;border-radius:12px}
+.pl{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:0 8px;background:var(--vi);color:#1b1235}
+.group{position:absolute;border:1px dashed var(--ln);border-radius:18px}
+.group span{position:absolute;top:-11px;left:14px;background:var(--sf2);padding:0 8px;font-size:13px;color:var(--mu)}
+.el{fill:none;stroke-width:2.2}
+.el.dim{opacity:.12}
+.lab{font:600 13px Hind,sans-serif;paint-order:stroke;stroke:var(--sf2);stroke-width:5px}
+.det{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px;position:sticky;top:12px}
+@media(max-width:1180px){.det{position:static}}
+.dhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dhead h3{margin:0;color:var(--sa);font-size:24px}
+.st{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;background:#163f44;color:var(--te)}
+.st.p{background:var(--vi);color:#1b1235}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.vars button,.ctl button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 14px Hind,sans-serif;cursor:pointer}
+.vars button[aria-pressed=true]{background:var(--te);color:#071C1F;border-color:var(--te)}
+.shot{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:520px){.shot{grid-template-columns:minmax(0,1fr)}.shot .big{max-width:240px}}
+.big{border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:#F6F1E7}
+.big img{display:block;width:100%}
+.cap{font-size:13px;color:var(--mu);margin-top:4px}
+ol.lay{margin:0;padding-left:20px;font-size:15px}
+ol.lay li{margin-bottom:5px}
+ol.lay em{font-style:normal;color:var(--sa);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;color:var(--mu);font-weight:600;font-size:14px;border-bottom:1px solid var(--ln);padding:6px 8px 6px 0}
+td{border-bottom:1px solid #1b3f44;padding:7px 8px 7px 0;vertical-align:top}
+td a,.go{color:var(--te);cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;font:inherit;padding:0}
+.lk{font-size:13px;color:var(--sa);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:20px;border-left:1px solid var(--ln);margin-left:9px}
+.tree li{padding:4px 0}
+.tree summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;gap:8px}
+.tree summary::marker{color:var(--sa)}
+.tree .a{color:var(--mu);font-size:14px}
+.tree .t{color:var(--te)}
+.rev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+@media(max-width:700px){.rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rev div{border-top:4px solid var(--ln);padding:10px 12px 0 0}
+.rev div.on{border-color:var(--sa)}
+.rev b{display:block;font-family:Gotu,serif;font-weight:400;font-size:22px;color:var(--sa)}
+.rev span{font-size:14px;color:var(--mu)}
+.scroll{overflow-x:auto}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);opacity:.55;transition:opacity .3s,border-color .3s}
+.steps li.on{opacity:1;border-color:var(--sa)}
+.steps li.skip{opacity:.25;text-decoration:line-through}
+.steps b.n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sa);color:#071C1F}
+.steps span{display:block;color:var(--mu);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ctl button[aria-pressed=true]{background:var(--vi);color:#1b1235;border-color:var(--vi)}
+.lock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.lock div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.lock b{display:block;font-family:Gotu,serif;font-weight:400;font-size:26px;color:var(--sa);white-space:nowrap}
+.lock span{font-size:14px;color:var(--mu)}
+footer{color:var(--mu);font-size:14px}
+footer a{color:var(--te)}
+/* drawn screens (no screenshot test exists for these) */
+.mk{width:21em;height:43em;background:#F6F1E7;color:#12302F;font-family:Hind,sans-serif;font-size:1em;position:relative;overflow:hidden;text-align:left;line-height:1.35}
+.mk .ab{display:flex;align-items:center;gap:.8em;padding:1.1em 1em .8em;font-size:1.05em;font-weight:600}
+.mk .ab i{font-style:normal;font-size:1.3em}
+.mk .row{display:grid;grid-template-columns:3em minmax(0,1fr);gap:.6em;padding:.7em 1em;border-bottom:1px solid #d9d0bd}
+.mk .row b{color:#0B6E72}.mk .row b.r{color:#9A5000}
+.mk .row p{margin:0;font-size:.85em}.mk .row s{text-decoration:none;display:block;color:#4A6564;font-size:.75em;font-family:Gotu,serif}
+.mk .h{color:#9A5000;font-weight:700;padding:0 1em;margin-top:.9em}
+.mk .bd{padding:.2em 1em;font-size:.85em}
+.mk .empty{position:absolute;top:45%;left:2em;right:2em;text-align:center;color:#4A6564}
+.mk .shade{position:absolute;inset:0;background:#0a1f1e88}
+.mk .sheet{position:absolute;left:0;right:0;bottom:0;background:#F6F1E7;border-radius:1.4em 1.4em 0 0;padding:.8em 1em 1.4em}
+.mk .handle{width:3em;height:.3em;border-radius:1em;background:#9db5b5;margin:0 auto 1em}
+.mk .lb{border:2px solid #C9BFA9;border-radius:1em;height:3.4em;display:grid;place-items:center;font-size:1.25em;font-weight:600;margin-bottom:.6em;background:#fff}
+.mk .lb.on{background:#0B6E72;color:#F6F1E7;border-color:#0B6E72}
+.mk .bar{background:#0B6E72;color:#fff;font-size:.8em;padding:.8em 1em;display:flex;gap:.6em;align-items:center}
+.mk .bar span{flex:1}.mk .bar u{text-decoration:none;font-weight:700;color:#F5A83A}
+.mk .ghost{opacity:.35;padding:1em}
+.mk .ghost div{height:1em;background:#c9bfa9;border-radius:.4em;margin:.7em 0}
+.mk .bot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.6em;padding:1em;border-top:1px solid #d9d0bd;background:#F6F1E7}
+.mk .bot .c{width:3.2em;height:3em;border:1.5px solid #C9BFA9;border-radius:50%;display:grid;place-items:center}
+.mk .bot .c.n{border:2px solid #0B6E72;color:#0B6E72}
+.mk .bot .ls{flex:1;border:1.5px solid #C9BFA9;border-radius:.9em;display:grid;place-items:center;font-weight:600;font-size:.85em;color:#4A6564}
+.mk .bot .ls.live{background:#9A5000;color:#fff;border-color:#9A5000}
+.mk .prog{height:.35em;background:#e4dccb;border-radius:1em;margin:.4em 1em}.mk .prog i{display:block;height:100%;background:#0B6E72;border-radius:1em}
+.mk .toast{position:absolute;left:1em;right:1em;bottom:5.4em;background:#12302F;color:#fff;border-radius:.8em;padding:.7em .9em;font-size:.8em}
+.mk .pic{margin:.2em 1em;height:7.5em;border-radius:1em;background:linear-gradient(#f3d9a4,#9fd0c9)}
+.mk .vt{padding:.6em 1em;font-size:.95em}.mk .sk{padding:0 1em;font-family:Gotu,serif;color:#24504E;font-size:.9em}
+.node .mk{font-size:4.95px}
+.big .mk{font-size:min(8.1px,2.2vw)}
+@media(min-width:521px){.big .mk{font-size:7.95px}}
+@media(min-width:960px){#sw{display:none}}
+@media(prefers-reduced-motion:reduce){.node .th,.steps li{transition:none}}
+</style></head><body>
+
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>Shashwat screen map</h1>
+<p class="lead">Every screen of the app, how each one leads to the next, and what every control does. Click a screen in the map to see its layout, approved sizes and actions. Screenshots come from the app's golden tests on main (10 Dec 2026); a few screens without a test are drawn and say so. The written spec is <code>docs/DESIGN.md</code>.</p>
+<nav class="nav"><a href="#map">Flow map</a><a href="#menus">Menus and settings</a><a href="#modes">Simple vs Full</a><a href="#states">States</a><a href="#planned">Planned: Listen</a><a href="#locked">Locked sizes</a></nav>
+</div></header>
+
+<section class="band" id="map" style="padding-top:12px"><div class="wrap top">
+<div>
+<div class="mapbox"><div class="map" id="mapEl"><svg id="edges" aria-hidden="true"></svg><svg id="labs" aria-hidden="true" style="z-index:2;pointer-events:none"></svg></div></div>
+<p class="cap" id="sw" style="margin:8px 0 0">On a narrow screen, scroll the map sideways.</p><div class="key"><span><i style="border-color:var(--te)"></i>Tap opens</span><span><i style="border-color:var(--sa);border-top-style:dashed"></i>Swipe or Previous / Next</span><span><i style="border-color:var(--mu)"></i>Bottom bar tab</span><span><i style="border-color:var(--vi);border-top-style:dotted"></i>Mode change (clears pages above)</span><span>Back returns along any tap arrow. Back on a home screen leaves the app.</span></div>
+</div>
+<aside class="det" id="det" aria-live="polite"></aside>
+</div></section>
+
+<section class="band" id="menus" style="background:var(--sf2)"><div class="wrap">
+<h2>Menus and settings</h2>
+<p class="lead">There is no hamburger menu. Three round header buttons sit on both home screens; Full adds a bottom bar. Everything else is one tap from those.</p>
+<div class="cols">
+<div class="card"><ul class="tree" id="tree1"></ul></div>
+<div class="card"><ul class="tree" id="tree2"></ul></div>
+</div></div></section>
+
+<section class="band" id="modes"><div class="wrap">
+<h2>Simple and Full are two homes for the same verses</h2>
+<p class="lead">Chosen at first launch, switchable in one tap from either home and in Settings. Text size, language, favourites and progress are shared.</p>
+<div class="cols">
+<div class="card scroll"><table><thead><tr><th></th><th>Simple</th><th>Full</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<div class="card"><h3>Full mode reveals itself slowly</h3>
+<p style="color:var(--mu);font-size:15px">So a new reader is not met with everything at once. Testers can see all of it with "Show all features now" (debug builds).</p>
+<div class="rev">
+<div class="on"><b>Day 1</b><span>Today card, chapter wheel, Hard day row, bottom bar Today · Read · Feelings</span></div>
+<div class="on"><b>3 days</b><span>"This week" rhythm card joins the wheel: 5 of 7 days keeps the week, never resets</span></div>
+<div><b>7 days</b><span><span class="pl">Planned</span> picture-card collection row, once the collection exists</span></div>
+<div><b>Audio</b><span><span class="pl">Planned</span> Listen and Cards return to the bottom bar when they work</span></div>
+</div></div>
+</div></div></section>
+
+<section class="band" id="states" style="background:var(--sf2)"><div class="wrap">
+<h2>States a screen can be in</h2>
+<div class="card scroll"><table><thead><tr><th style="width:22%">State</th><th>What the reader sees</th></tr></thead><tbody id="stt"></tbody></table></div>
+</div></section>
+
+<section class="band" id="planned"><div class="wrap cols" style="align-items:start">
+<div><h2>Planned: Listen</h2>
+<p class="lead">Decided on 10 Dec (D31, D33), not built yet. Same in Simple and Full: the quiet "Listen · coming soon" buttons become real. Pick a situation, then press Listen.</p>
+<div class="ctl" role="group" aria-label="Situation">
+<button data-s="first" aria-pressed="true">First time in this chapter</button><button data-s="cached" aria-pressed="false">Already downloaded</button><button data-s="quiet" aria-pressed="false">Volume is low</button><button data-s="offline" aria-pressed="false">No internet yet</button></div>
+<ol class="steps" id="steps">
+<li data-k="vol"><b class="n">1</b><div>Check the volume<span>Muted or very low: a gentle note. Audio still starts.</span></div></li>
+<li data-k="have"><b class="n">2</b><div>Is this verse on the phone?<span>Yes: it plays at once, even offline.</span></div></li>
+<li data-k="get"><b class="n">3</b><div>Fetch just this verse<span>About 70 KB from Cloudflare R2.</span></div></li>
+<li data-k="play"><b class="n">4</b><div>Play<span>Sanskrit chant (Vagdhenu), then the meaning (Indic Parler).</span></div></li>
+<li data-k="rest"><b class="n">5</b><div>Fetch the rest of the chapter quietly<span>2 to 8 MB in the background, so Next plays at once.</span></div></li>
+</ol>
+<p style="color:var(--mu);font-size:15px;margin-top:12px">Settings gains "Download all audio" (Wi-Fi only) and "Delete downloaded audio". About the texts credits the chant voice. Nothing audio is bundled; the install stays about 20 MB.</p>
+</div>
+<div style="display:grid;justify-items:center;gap:10px"><div class="big" style="width:min(100%,300px)"><div class="mk" id="lmk" style="font-size:min(14.2px,4.2vw)"></div></div><button id="lgo" style="min-height:48px;padding:0 28px;border:0;border-radius:14px;background:var(--sa);color:#071C1F;font:700 17px Hind,sans-serif;cursor:pointer">Press Listen</button><div class="cap">Drawn, not a screenshot: the verse screen's bottom bar once audio works.</div></div>
+</div></section>
+
+<section class="band" id="locked" style="background:var(--sf2)"><div class="wrap">
+<h2>Locked sizes the app can't lose by accident</h2>
+<p class="lead">Checked on every pull request by <code>test/design_lock_test.dart</code> and 85 golden screenshots (D27). They are minimums in dp; changing one needs Nabarun's OK.</p>
+<div class="lock" id="lockEl"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Source: the app code on main, docs/DECISIONS.md (D18 to D31) and docs/DESIGN.md, 10 Dec 2026. Audio plan: <a href="https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS">how the verse audio reaches a phone</a>.</div></footer>
+
+<script>{
+const IMG=n=>`img/${n}.webp`;
+const MK={
+chapter:()=>`<div class="ab"><i>←</i>Knowing the Self</div>`+[['2.1','r','Sanjaya said: Arjuna sat, his eyes full of tears…','तं तथा कृपयाविष्टम्'],['2.2','r','Krishna said: Where does this weakness come from…','कुतस्त्वा कश्मलमिदं'],['2.3','','Do not give in to weakness. It is not worthy of you…','क्लैब्यं मा स्म गमः ★'],['2.4','','Arjuna said: How can I fight Bhishma and Drona…','कथं भीष्ममहं संख्ये'],['2.5','','Better to live on alms than to kill my teachers…','गुरूनहत्वा हि'],['2.7','','I am confused about my duty. Teach me…','कार्पण्यदोषोपहत']].map(r=>`<div class="row"><b class="${r[1]}">${r[0]}</b><div><p>${r[2]}</p><s>${r[3]}</s></div></div>`).join(''),
+fav:()=>`<div class="ab"><i>←</i>Favourites</div>`+[['2.47','You have a right to your work, never to its results…','कर्मण्येवाधिकारस्ते'],['18.66','Let go of every duty and come to me alone…','सर्वधर्मान्परित्यज्य']].map(r=>`<div class="row"><b>${r[0]}</b><div><p>${r[1]}</p><s>${r[2]}</s></div></div>`).join('')+`<div class="empty" style="top:62%">Empty list says:<br>"Tap the star on any verse to keep it here."</div>`,
+about:()=>`<div class="ab"><i>←</i>About the texts</div>`+[['Sanskrit','From the Gita Supersite, IIT Kanpur, checked against a second edition. Free for everyone.'],['Faithful and Plain','Our own translation, written from the Sanskrit. A draft, being reviewed by a Sanskrit scholar.'],['1922 translation',"Annie Besant's English translation, Madras, 1922. Public domain."],['Pictures','Made for this app.']].map(r=>`<div class="h">${r[0]}</div><div class="bd">${r[1]}</div>`).join('')+`<div class="bd" style="color:#4A6564;margin-top:1em;border-top:1px solid #d9d0bd;padding-top:.8em">Free forever. No ads, no account, no tracking. Works offline.</div>`,
+sheet:()=>`<div class="ghost"><div style="width:50%;height:1.6em;background:#9A5000"></div><div></div><div style="height:9em"></div><div></div><div style="width:70%"></div></div><div class="shade"></div><div class="sheet"><div class="handle"></div><div class="lb on">English</div><div class="lb">हिन्दी</div><div class="lb" style="font-family:'Hind Siliguri'">বাংলা</div></div>`,
+update:s=>`<div class="bar"><span>${s==2?'Update downloaded. Restart to use it.':s==1?'Downloading the update. Keep reading.':'A new version of Shashwat is ready.'}</span>${s==1?'':`<span style="flex:0">Later</span><u>${s==2?'Restart':'Update'}</u>`}</div><div class="ghost"><div style="width:50%;height:1.6em;background:#9A5000"></div><div style="height:2.6em"></div><div style="height:12em"></div><div></div><div style="width:70%"></div><div style="height:3em;background:#9A5000"></div></div>`,
+listen:s=>`<div class="ab"><i>←</i>Verse 2.47<span style="flex:1"></span>☆ A+</div><div class="pic"></div><div class="vt">You have a right to your work, never to its results.</div><div class="sk">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥</div><div class="bd" style="font-style:italic;color:#4A6564">karmaṇy evādhikāras te mā phaleṣu kadācana</div><div class="h" style="font-size:.85em">Word meanings</div><div class="bd" style="color:#0B6E72;font-size:.75em">karmaṇi <span style="color:#12302F">in work</span> · eva <span style="color:#12302F">only</span> · adhikāraḥ <span style="color:#12302F">right</span> · phaleṣu <span style="color:#12302F">in results</span></div>${s=='get'?'<div class="prog"><i style="width:60%"></i></div><div class="bd" style="color:#4A6564">Getting this verse…</div>':s=='play'||s=='rest'?'<div class="prog"><i style="width:35%;background:#9A5000"></i></div><div class="bd" style="color:#4A6564">Playing · Sanskrit'+(s=='rest'?' · rest of chapter 2 downloading':'')+'</div>':''}${s=='quiet'?'<div class="toast">Your volume is low. Turn it up to listen.</div>':''}${s=='offline'?'<div class="toast">Connect once to get this chapter\'s audio. Reading still works.</div>':''}<div class="bot"><div class="c">‹</div><div class="ls ${s&&s!='offline'&&s!='idle'?'live':''}">${s=='play'||s=='rest'?'❚❚ Pause':'🎧 Listen'}</div><div class="c n">›</div></div>`
+};
+const mk=(k,a)=>`<div class="mk">${MK[k](a)}</div>`;
+const S=[
+{id:'O2',x:16,y:20,n:'Update banner',s:'Play builds',v:[{l:'Ready',m:['update',0]},{l:'Downloading',m:['update',1]},{l:'Restart',m:['update',2]}],sum:'A slim bar above every screen when Google Play has a newer version. Never blocks reading.',lay:['Bar across the top of whatever screen is open, then the screen below it','Text, then <em>Later</em> and <em>Update</em> (or <em>Restart</em>)'],c:[['Update','Background download; bar says "Downloading the update. Keep reading."',null],['Restart','Installs; the app restarts',null],['Later','Hides the bar until the next launch',null]]},
+{id:'S1',x:16,y:270,n:'Welcome',s:'first launch',v:[{l:'Light',i:'welcome'},{l:'Dark, small phone',i:'welcome-dark'}],sum:'One question, two big choices. Shown once, when no mode is saved.',lay:['"Shashwat" <em>32 px</em> saffron, promise line 15 px','Language chips English · हिन्दी · বাংলা, 17 px; every word changes at once','"How would you like to read?" <em>24 px</em> bold','Simple card: saffron 2 dp edge, icon 44, title <em>26 px</em>, body 19 px','Full card: teal edge, icon 36, title 22 px, body 16 px','"Not sure? Start with Simple." and "You can change this any time in Settings."'],c:[['Language chip','Changes the language now','O1'],['Simple card','Saves Simple, opens Simple home','S2'],['Full card','Saves Full, opens Today','S3']]},
+{id:'O1',x:16,y:530,n:'Language sheet',s:'bottom sheet',v:[{l:'Drawn',m:['sheet']}],sum:'Opened by the অ A अ header button on either home.',lay:['Drag handle','Three buttons, <em>60 dp</em> high, each name in its own script, <em>21 px</em>','Current language filled teal'],c:[['A language','Switches every label, meaning and script; sheet closes',null],['Drag down or back','Closes without change',null]]},
+{id:'S2',x:196,y:20,n:'Simple home',s:'S2',v:[{l:'English',i:'simple'},{l:'Dark',i:'simple-dark'},{l:'हिन्दी',i:'simple-hi'},{l:'বাংলা',i:'simple-bn'},{l:'First visit hint',i:'hint-simple'}],sum:'Big text, one language, Previous and Next. Opens on the last verse read, else today\'s.',lay:['<b>Header, fixed:</b> "Shashwat" <em>28 px</em> bold saffron, date 16 px; Language, A+, Settings as <em>56 dp</em> circles','<b>Verse pager, swipes like a page:</b> "Today\'s verse" or "Verse" 17 px with a teal Today button (48 dp) on other days','Verse number <em>26 px</em> bold, star 30 dp','Picture, always <em>2:1</em>, radius 20','Meaning (Plain) <em>22 px</em> at 1x, up to 37 px','Sanskrit 20 px, in Bengali script for Bengali readers','"Read the full passage (2.39 to 2.53)" teal link, 48 dp','<b>Controls, fixed:</b> Previous outlined and <em>Next filled saffron, 56 dp</em>, 19 px','Listen, quiet outlined, <em>52 dp</em>','Chapters (teal) and Full view (muted), 48 dp each'],c:[['Swipe left / Next','Next verse; marks this one read and saves the place','S2'],['Swipe right / Previous','Previous verse; not marked read','S2'],['Today','Back to today\'s verse','S2'],['Star','Adds to Favourites',null],['Passage link','Verse screen over the whole passage','S9'],['Listen','"Audio is coming soon" note (until audio)','P1'],['Chapters','The chapter list','S6'],['Full view','Switches to Full','S3'],['Language button','Language sheet','O1'],['A+','Text 1× → 1.25× → 1.5× → 1.75× → 1×',null],['Settings','Settings','S10']]},
+{id:'S3',x:196,y:290,n:'Today',s:'Full home',v:[{l:'English',i:'full'},{l:'Dark',i:'full-dark'},{l:'हिन्दी',i:'full-hi'},{l:'বাংলা',i:'full-bn'}],sum:'Full mode\'s home: today\'s verse card, progress and a way in for hard days.',lay:['Header: "Shashwat" <em>24 px</em>, date 14 px, the same three <em>56 dp</em> buttons','"Simple view" chip, 48 dp','"Continue where you left off · 2.47" card, only when the last verse is not today\'s','Today card: picture <em>2:1</em> with "Today · 2.17" badge; translation mode bar; chapter note 14 px italic; meaning 16 px × text size; Sanskrit first line','<em>Read the verse</em>, filled saffron, full width, <em>48 dp</em>; Listen quiet below','After reading: "Read today · Tomorrow: 2.18"; "Read the full passage" link','Chapter wheel card (18 spokes) beside "This week" (after 3 days)','"Hard day? Find a verse" row, 56 dp','Bottom bar: <em>Today · Read · Feelings</em>'],c:[['Simple view','Switches to Simple','S2'],['Continue card','Verse screen at the last verse','S9'],['Translation mode','Sanskrit · Faithful · Plain · 1922, remembered for every verse',null],['Show full verse','Opens all Sanskrit lines, remembered',null],['Read the verse','Verse screen, swiping through the reading path','S9'],['Passage link','Verse screen over that passage','S9'],['Chapter wheel card','Read tab','S4'],['Hard day? row','Feelings tab','S5'],['Header buttons','Language sheet, text size, Settings','S10']]},
+{id:'S10',x:376,y:560,n:'Settings',s:'S10',v:[{l:'English',i:'settings'}],sum:'One scrolling page. Language first, because it changes every other label.',lay:['Language: Phone\'s language · English · हिन्दी · বাংলা','Reading mode: Simple · Full','Reading path: Full reading · Wisdom path, with a hint line','Light or dark: Phone · Dark · Light','Always show the full Sanskrit (off)','Show the verse in roman letters too (on)','Show all features now (debug builds only)','Promise line, then About the texts (56 dp)'],c:[['Reading mode','Returns straight to the new home','S2'],['Reading path','Wisdom path: 655 teaching verses',null],['About the texts','Sources in plain words','S11'],['Download all audio','Planned (D31), Wi-Fi only','P1'],['Delete downloaded audio','Planned (D31)','P1']]},
+{id:'S6',x:376,y:20,n:'Chapters',s:'from Simple',v:[{l:'Same list as Read',i:'read'}],sum:'Simple\'s Chapters button opens the Read list on its own page, with a "Chapters" bar and a back arrow instead of the bottom bar.',lay:['App bar: back, "Chapters"','Then exactly the Read tab: path switch, Favourites, 18 chapters'],c:[['Chapter','Its verse list','S7'],['Favourites','Starred verses','S8'],['Back','Simple home','S2']]},
+{id:'S4',x:376,y:290,n:'Read',s:'Full tab',v:[{l:'English',i:'read'}],sum:'All 18 chapters, the reading path and Favourites.',lay:['"Read" <em>24 px</em> saffron','Path switch: Full reading · Wisdom path, hint 13 px','Favourites card with count','Chapter rows: number in a circle, name (traditional in Hindi and Bengali, roman name in English), verse count, one-line chapter note'],c:[['Path switch','Full: 700 verses. Wisdom: 655, counts read "40 of 72"',null],['Favourites','Starred verses','S8'],['Chapter row','Its verse list','S7']]},
+{id:'S5',x:196,y:560,n:'Feelings',s:'Full tab',v:[{l:'English',i:'feelings'}],sum:'For a hard day: eight feelings, three hand-picked verses each. Static, nothing typed or sent.',lay:['"Feelings" title, intro 16 px','Eight rows, <em>64 dp</em>, icon, label 18 px, the three verse numbers','Boxed note: Tele-MANAS 14416 or 1800-891-4416 (selectable text)'],c:[['A feeling','Verse screen over its three verses','S9']]},
+{id:'S7',x:556,y:20,n:'Chapter',s:'verse list',v:[{l:'Drawn',m:['chapter']}],sum:'One row per verse, or per linked group (1.26 to 1.30 is one row). Meaning first, Sanskrit small under it.',lay:['App bar: back, chapter name','Number 15 px bold: teal, saffron once read; "to 1.30" under a group','Meaning 16 px, two lines','First Sanskrit line 13 px','Star at right if a favourite'],c:[['A row','Verse screen, swiping within this chapter','S9']]},
+{id:'S8',x:556,y:290,n:'Favourites',s:'starred',v:[{l:'Drawn',m:['fav']}],sum:'Verses the reader starred, in book order. Same rows as a chapter.',lay:['App bar: back, "Favourites"','Same rows as the chapter list','Empty: "Tap the star on any verse to keep it here."'],c:[['A row','Verse screen, swiping within Favourites','S9']]},
+{id:'S11',x:556,y:560,n:'About the texts',s:'from Settings',v:[{l:'Drawn',m:['about']}],sum:'Where every text comes from, in plain words. No file paths.',lay:['Sanskrit, Faithful and Plain, 1922 translation, Pictures: heading 16 px saffron, body 16 px','Promise line','<span class="pl">Planned</span> credit for the Vagdhenu chant voice'],c:[['Back','Settings','S10']]},
+{id:'O3',x:766,y:20,n:'Swipe hint',s:'once only',v:[{l:'বাংলা verse',i:'hint'},{l:'Simple, dark',i:'hint-simple'}],sum:'The first verse peeks a third toward the next and springs back; a pill says "Swipe to see the next verse" (D30).',lay:['Pill at the bottom of the verse area, hand icon, <em>48 dp</em>','Never covers Listen, Previous or Next','Not on the last verse; no motion with "Remove animations"'],c:[['First swipe, Previous, Next or a tap on it','Gone for good',null]]},
+{id:'S9',x:766,y:290,n:'Verse',s:'pager',v:[{l:'English',i:'verse'},{l:'Dark',i:'verse-dark'},{l:'हिन्दी',i:'verse-hi'},{l:'বাংলা',i:'verse-bn'}],sum:'The full reading page. Swipes within the list it came from: a chapter, a passage, Favourites, a feeling, or the whole reading path.',lay:['App bar: back, "Verse 2.17" with the list name under it (13 px), star, Simple view icon, A+ (<em>56 dp</em>)','Picture <em>2:1</em>, radius 18','"Read together: 1.26 to 1.30" for groups, 13 px teal','Speaker, "Krishna said", 14 px saffron','Translation mode bar','Meaning <em>19 px</em> × text size; groups keep each verse\'s small teal number','Sanskrit 19 px × size, selectable; first line + "Show full verse"','Roman line 15 px italic (if on)','Word meanings chips','Bottom: ‹ <em>56 × 48</em> · Listen (fills the middle) · › teal edge'],c:[['Swipe / ‹ ›','Next or previous in this list; moving forward marks read','S9'],['After 8 seconds','The verse counts as read',null],['Star','Adds or removes a favourite',null],['Simple view icon','Simple home at this verse','S2'],['A+','Text size, shared with Simple',null],['Listen','"Audio is coming soon" (until audio)','P1'],['Back','Where it was opened from',null]]},
+{id:'P1',x:766,y:560,n:'Listen',s:'planned',p:1,v:[{l:'Today',m:['listen','idle']},{l:'Fetching',m:['listen','get']},{l:'Playing',m:['listen','rest']},{l:'Low volume',m:['listen','quiet']},{l:'Offline',m:['listen','offline']}],sum:'Planned (D31, D33). One verse fetched first, then the chapter in the background, kept for offline. Same in Simple and Full.',lay:['The quiet Listen buttons become real buttons','Short progress line while one verse (~70 KB) arrives','Sanskrit chant, then the meaning in the reader\'s language','Gentle note when volume is low; audio still plays','Offline with nothing saved: "Connect once to get this chapter\'s audio. Reading still works."'],c:[['Listen','Plays this verse','P1'],['Settings, Download all audio','Whole Gita on Wi-Fi','S10']]}
+];
+const E=[['S1','S2','tap','Simple'],['S1','S3','tap','Full'],['S2','S6','tap','Chapters'],['S2','S9','tap','passage'],['S2','S3','mode','Full view'],['S3','S2','mode','Simple view'],['S3','S4','tab','Read / wheel'],['S3','S5','tab','Hard day? / Feelings'],['S4','S5','tab','tab'],['S3','S9','tap','Read the verse'],['S3','S10','tap','gear'],['S2','S10','tap','gear'],['S10','S11','tap','About'],['S6','S7','tap','chapter'],['S6','S8','tap','Favourites'],['S4','S7','tap','chapter'],['S4','S8','tap','Favourites'],['S7','S9','tap','verse'],['S8','S9','tap','verse'],['S5','S9','tap','feeling'],['S9','S9','swipe','swipe'],['S2','S2','swipe','swipe'],['S9','S2','mode','Simple view'],['S10','S2','mode','Reading mode'],['S2','O1','tap','language'],['S3','O1','tap','language'],['S9','O3','tap','first time'],['S9','P1','tap','Listen']];
+const col={tap:'var(--te)',swipe:'var(--sa)',tab:'var(--mu)',mode:'var(--vi)'},dash={tap:'',swipe:'7 6',tab:'',mode:'2 5'};
+const map=document.getElementById('mapEl'),svg=document.getElementById('edges'),labs=document.getElementById('labs'),det=document.getElementById('det');
+const by=Object.fromEntries(S.map(s=>[s.id,s]));
+const thumb=s=>{const v=s.v[0];return v.i?`<img src="${IMG(v.i)}" alt="" loading="lazy">`:mk(...v.m)};
+map.insertAdjacentHTML('beforeend',S.map(s=>`<button class="node" id="n-${s.id}" style="left:${s.x}px;top:${s.y}px" aria-label="${s.n}"><span class="th">${thumb(s)}</span><b>${s.n}</b><small>${s.p?'<span class="pl">Planned</span>':s.s}</small></button>`).join(''));
+const W=104,H=212,mid=s=>({x:s.x+W/2,y:s.y+H/2});
+function path(a,b,k){
+ if(a===b){const x=a.x+W,y=a.y+40;return [`M${x} ${y} C${x+46} ${y-30},${x+46} ${y+70},${x} ${y+60}`,x+40,y+28]}
+ const A=mid(a),B=mid(b),dx=B.x-A.x,dy=B.y-A.y;let p,q,c1,c2;
+ if(Math.abs(dx)>60){const sx=Math.sign(dx);p={x:A.x+sx*W/2,y:A.y+(k=='mode'?50:-10)};q={x:B.x-sx*W/2,y:B.y+(k=='mode'?50:-10)};const o=Math.max(40,Math.abs(q.x-p.x)/2);c1={x:p.x+sx*o,y:p.y};c2={x:q.x-sx*o,y:q.y}}
+ else{const sy=Math.sign(dy),off=k=='mode'?-30:30;p={x:A.x+off,y:A.y+sy*(H/2+(sy>0?36:0))};q={x:B.x+off,y:B.y-sy*(H/2+(sy<0?36:0))};c1={x:p.x,y:p.y+sy*40};c2={x:q.x,y:q.y-sy*40}}
+ return [`M${p.x} ${p.y} C${c1.x} ${c1.y},${c2.x} ${c2.y},${q.x} ${q.y}`,(p.x+3*c1.x+3*c2.x+q.x)/8,(p.y+3*c1.y+3*c2.y+q.y)/8]}
+let cur='S3',vi=0;
+function drawEdges(){
+ svg.innerHTML=`<defs>${Object.keys(col).map(k=>`<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col[k]}"/></marker>`).join('')}</defs>`+
+ E.map(([f,t,k])=>{const on=f==cur||t==cur,[d]=path(by[f],by[t],k);return `<path class="el ${on?'':'dim'}" d="${d}" stroke="${col[k]}" stroke-dasharray="${dash[k]}" marker-end="url(#ar-${k})"/>`}).join('');
+ labs.innerHTML=E.filter(e=>e[0]==cur||e[1]==cur).map(([f,t,k,l])=>{const [,lx,ly]=path(by[f],by[t],k);return `<text class="lab" x="${lx}" y="${ly}" text-anchor="middle" fill="${col[k]}">${l}</text>`}).join('');
+ const near=new Set(E.filter(e=>e[0]==cur||e[1]==cur).flat());
+ S.forEach(s=>{const n=document.getElementById('n-'+s.id);n.classList.toggle('on',s.id==cur);n.classList.toggle('dim',!near.has(s.id));n.setAttribute('aria-pressed',s.id==cur)})}
+function show(){const s=by[cur],v=s.v[vi]||s.v[0];
+ det.innerHTML=`<div class="dhead"><h3>${s.n}</h3><span class="st ${s.p?'p':''}">${s.p?'Planned':'Built'}</span></div><p style="margin-top:6px;font-size:15px">${s.sum}</p>`+
+ (s.v.length>1?`<div class="vars">${s.v.map((x,i)=>`<button data-v="${i}" aria-pressed="${i==vi}">${x.l}</button>`).join('')}</div>`:'')+
+ `<div class="shot"><div><div class="big">${v.i?`<img src="${IMG(v.i)}" alt="${s.n} screen, ${v.l}">`:mk(...v.m)}</div><div class="cap">${v.i?'Golden test screenshot':'Drawn, not a screenshot'}</div></div><div><h3 style="font-size:16px;color:var(--mu);font-family:Hind;font-weight:600">What sits where, top to bottom</h3><ol class="lay">${s.lay.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`+
+ `<h3 style="font-size:16px;color:var(--mu);font-family:Hind;font-weight:600;margin-top:16px">Controls and what they do</h3><div class="scroll"><table><tbody>${s.c.map(([a,b,t])=>`<tr><td style="font-weight:600;width:34%">${a}</td><td>${b}${t&&t!=cur?` <button class="go lk" data-go="${t}">→ ${by[t].n}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+ drawEdges()}
+function pick(id,scroll){cur=id;vi=0;show();if(scroll&&innerWidth<1180)det.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+map.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)pick(n.id.slice(2),true)});
+det.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vi=+b.dataset.v;show();return}const g=e.target.closest('[data-go]');if(g){pick(g.dataset.go,false);document.getElementById('n-'+g.dataset.go).focus({preventScroll:true})}});
+show();
+
+const T1=[['Header buttons, both homes, 56 dp circles',[['Language (অ A अ)','Language sheet: English, हिन्दी, বাংলা'],['Text size (A+ and "1×")','1× → 1.25× → 1.5× → 1.75× → 1×, both views'],['Settings (gear)','Settings page']]],
+['Full bottom bar',[['Today','Today card, wheel, week, Hard day'],['Read','Path, Favourites, 18 chapters'],['Feelings','8 feelings, helpline'],['Listen and Cards','<span class="pl">Planned</span> when they work']]],
+['Simple bottom row',[['Previous · Next','Move one verse'],['Listen','<span class="pl">Planned</span> real audio'],['Chapters','Same list as Read'],['Full view','Switch mode']]],
+['Verse screen app bar',[['Star','Favourite'],['Simple view icon','Simple home at this verse'],['A+','Text size']]]];
+const T2=[['Settings, top to bottom',[['Language','Phone\'s language · English · हिन्दी · বাংলা'],['Reading mode','Simple · Full'],['Reading path','Full reading · Wisdom path'],['Light or dark','Phone · Dark · Light'],['Always show the full Sanskrit','switch, off'],['Show the verse in roman letters too','switch, on'],['Show all features now','switch, debug builds only'],['About the texts','page'],['Download all audio','<span class="pl">Planned</span> Wi-Fi only'],['Delete downloaded audio','<span class="pl">Planned</span>']]],
+['Read and Chapters',[['Reading path switch','Full reading · Wisdom path'],['Favourites','starred verses'],['Chapters 1 to 18','→ verse list → verse']]]];
+const tr=T=>T.map(([h,k])=>`<li><details open><summary>${h}</summary><ul>${k.map(([a,b])=>`<li><span class="t">${a}</span> <span class="a">· ${b}</span></li>`).join('')}</ul></details></li>`).join('');
+document.getElementById('tree1').innerHTML=tr(T1);document.getElementById('tree2').innerHTML=tr(T2);
+
+document.getElementById('cmp').innerHTML=[['For','Elders, casual readers','Students, daily readers'],['Opens on','Last verse read, else today\'s','Today, with a Continue card'],['Translation','Plain only','Sanskrit · Faithful · Plain · 1922'],['Body text at 1×','20 px (meaning 22)','16 to 19 px'],['Main button','Next, filled saffron, 56 dp','Read the verse, filled saffron, 48 dp'],['Moving','Swipe, Previous, Next on the home','Open a verse, then swipe'],['Extras','Chapters, Full view','Wheel, week, Feelings, Read, Favourites'],['Header','Same three 56 dp buttons','Same'],['Switch','"Full view" button','"Simple view" chip, verse screen icon']].map(r=>`<tr><td style="color:var(--mu)">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+document.getElementById('stt').innerHTML=[['First launch','Welcome. Today\'s verse starts at 2.11, where the teaching begins. The rhythm week starts on the install day.'],['First days in Full','No "This week" card until 3 active days.'],['Empty Favourites','"Tap the star on any verse to keep it here."'],['Translation missing','"The translation of this verse is being prepared."'],['Fallback','A note under the text: shown in English for now, or another mode shown.'],['Offline','Everything works: text, pictures and progress are on the phone. <span class="pl">Planned</span> Listen plays saved verses, else asks to connect once.'],['Loading','None: the text is bundled. <span class="pl">Planned</span> a short progress line while the first verse\'s audio arrives.'],['Big text','Four steps. On short phones the picture shrinks so the meaning starts on the first screen (D29).'],['Dark','Follows the phone by default; pictures dimmed 15%.'],['Remove animations','Swipes and buttons jump instead of sliding; the swipe hint shows without motion.'],['Tablet or sideways','Content 600 dp wide, centred; picture at most 280 dp high.'],['Update waiting','Slim banner on top; Later hides it until next launch.']].map(r=>`<tr><td style="font-weight:600">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+document.getElementById('lockEl').innerHTML=[['56 dp','Header buttons, round, both views (D25)'],['48 dp','Smallest tap target (D23)'],['14 px','Smallest supporting text (D23)'],['20 px','Simple body at 1×, within 19 to 24 (D21)'],['1 to 1.75×','Four text sizes, shared by both views (D21)'],['56 dp','Simple Next: the one filled saffron button (D23)'],['48 dp','Full "Read the verse", filled saffron (D23)'],['2:1','Pictures everywhere; max 280 dp, max 20% of screen (D26)'],['600 dp','Widest the app gets on tablets (D27)'],['3 items','Bottom bar: Today, Read, Feelings (D23)'],['4.5:1','Text contrast; light teal #0B6E72, saffron #9A5000 (D23)'],['15%','Picture dim in dark mode (D29)']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+
+const lmk=document.getElementById('lmk'),lgo=document.getElementById('lgo'),items=[...document.querySelectorAll('#steps li')],sb=[...document.querySelectorAll('.ctl button')];
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,red?0:ms));
+let sc='first',busy=false;
+const setL=s=>{lmk.innerHTML=MK.listen(s)};setL('idle');
+const on=k=>items.find(i=>i.dataset.k==k).classList.add('on'),skip=k=>items.find(i=>i.dataset.k==k).classList.add('skip');
+sb.forEach(b=>b.addEventListener('click',()=>{if(busy)return;sc=b.dataset.s;sb.forEach(x=>x.setAttribute('aria-pressed',x===b));items.forEach(i=>i.className='');setL('idle')}));
+lgo.addEventListener('click',async()=>{if(busy)return;busy=true;items.forEach(i=>i.className='');setL('idle');
+ on('vol');await wait(500);if(sc=='quiet'){setL('quiet');await wait(1400)}
+ on('have');await wait(600);
+ if(sc=='offline'){skip('get');skip('play');skip('rest');setL('offline');busy=false;return}
+ if(sc=='cached'){skip('get');skip('rest');on('play');setL('play');busy=false;return}
+ on('get');setL('get');await wait(900);on('play');setL('play');await wait(900);on('rest');setL('rest');busy=false});
+}</script>
+</body></html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shashwat audio plan</title>
+<meta name="claude:search" content="An animated infographic showing how verse audio for a Bhagavad Gita app is made, hosted on cloud storage and delivered to phones. Viewers watch audio packets travel from a GPU render to storage to a phone, and can tap a simulated Listen button to see each step. Saffron and deep indigo, like an illuminated flow map.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, devotional, clear as a temple notice board
+   IDEA: an illuminated route map, audio travels like lamp light along a path
+   PICTURE: animated three-stop map: render studio, cloud store, phone
+   COLOUR and TYPE: deep indigo night, saffron lamp light, tulsi green accent; Yatra One + Hind
+   LAYOUT: full-width map band, then a live Listen simulator, then size and cost rows */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#120f24);--ink:light-dark(#1d1733,#f6eedc);--sub:light-dark(#5b5470,#b9b0cc);--saf:#f08a1c;--saf2:#ffc24a;--ind:light-dark(#2b2360,#2b2360);--card:light-dark(#fff,#1c1836);--line:light-dark(#e6dcc7,#332d55);--grn:#2f9e6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yatra One",serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,34px)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
+.hero{background:#17123a;color:#f6eedc}.hero p{color:#cfc6e6;max-width:62ch;margin:0 0 18px;font-size:17px}
+.fig{position:relative;height:clamp(300px,42vw,430px)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.lbl{font:600 15px Hind,sans-serif;fill:#f6eedc}.sl{font:13px Hind,sans-serif;fill:#b9b0cc}
+.path{fill:none;stroke:#4b417f;stroke-width:3;stroke-dasharray:6 8}
+.glow{fill:none;stroke:var(--saf);stroke-width:3;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;color:#cfc6e6;font-size:14px}
+.key b{color:var(--saf2)}
+.no{display:inline-block;background:#3a1420;color:#ffb3b3;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.phone{width:min(300px,100%);margin:auto;aspect-ratio:9/17;border-radius:36px;background:#0d0b1c;padding:14px;box-shadow:0 20px 50px #0004}
+.scr{height:100%;border-radius:24px;background:#fbf6ec;color:#1d1733;padding:18px 16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.v{font-family:"Yatra One",serif;font-size:19px;line-height:1.3}.m{font-size:15px;color:#5b5470}
+.btn{min-height:48px;border:0;border-radius:14px;background:var(--saf);color:#1d1100;font:600 18px Hind,sans-serif;cursor:pointer;margin-top:auto}
+.btn:focus-visible,.ctl button:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+.bar{height:8px;border-radius:9px;background:#eadfca;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grn);transition:width .25s}
+.toast{position:absolute;left:12px;right:12px;top:12px;background:#2b2360;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;transform:translateY(-130%);transition:transform .3s}
+.toast.on{transform:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Hind,sans-serif;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ol.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);opacity:.5;transition:opacity .3s,border-color .3s}
+ol.steps li.on{opacity:1;border-color:var(--saf)}ol.steps li.skip{opacity:.25;text-decoration:line-through}
+ol.steps b.n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--saf);color:#1d1100}
+ol.steps span{color:var(--sub);font-size:14px;display:block}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.big{font:400 clamp(28px,4vw,38px) "Yatra One",serif;color:var(--saf)}.cell p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.meter{display:grid;gap:8px;margin-top:10px}.meter div{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.meter i{display:block;height:14px;border-radius:7px;background:var(--saf)}.meter em{font-style:normal;text-align:right;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}.pk{display:none}}
+</style></head><body>
+<header class="band hero"><div class="wrap">
+<h1>How the verse audio reaches a phone</h1>
+<p>The audio is made once, stored in the cloud, and each phone downloads only what its listener plays. The app itself stays small.</p>
+<div class="fig"><svg id="map" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Audio flows from Hugging Face render to Cloudflare R2 storage to the phone">
+<defs><radialGradient id="lamp"><stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#ffc24a" stop-opacity="0"/></radialGradient></defs>
+<path id="p1" class="path" d="M190 190 C300 90 380 90 470 170"/><path class="glow" d="M190 190 C300 90 380 90 470 170"/>
+<path id="p2" class="path" d="M560 190 C650 290 720 290 800 200"/><path class="glow" d="M560 190 C650 290 720 290 800 200"/>
+<g><circle cx="120" cy="200" r="95" fill="url(#lamp)" opacity=".25"/><rect x="55" y="150" width="130" height="95" rx="14" fill="#2b2360" stroke="#f08a1c"/>
+<rect x="70" y="165" width="100" height="10" rx="4" fill="#f08a1c"/><rect x="70" y="183" width="70" height="8" rx="4" fill="#6a5fb0"/><rect x="70" y="199" width="85" height="8" rx="4" fill="#6a5fb0"/>
+<g fill="#ffc24a"><rect x="76" y="218" width="5" height="16"/><rect x="85" y="212" width="5" height="22"/><rect x="94" y="222" width="5" height="12"/><rect x="103" y="208" width="5" height="26"/><rect x="112" y="216" width="5" height="18"/></g>
+<text class="lbl" x="120" y="280" text-anchor="middle">1. Made once</text><text class="sl" x="120" y="300" text-anchor="middle">Hugging Face GPU, about $8</text><text class="sl" x="120" y="318" text-anchor="middle">700 verses, chant + meanings</text></g>
+<g><circle cx="515" cy="180" r="105" fill="url(#lamp)" opacity=".25"/><path d="M450 200 a40 40 0 0 1 20 -70 a55 55 0 0 1 100 10 a35 35 0 0 1 10 60 z" fill="#3a3178" stroke="#f08a1c"/>
+<rect x="485" y="165" width="60" height="12" rx="4" fill="#f08a1c"/><rect x="485" y="182" width="60" height="12" rx="4" fill="#6a5fb0"/>
+<text class="lbl" x="515" y="255" text-anchor="middle">2. Stored in the cloud</text><text class="sl" x="515" y="275" text-anchor="middle">Cloudflare R2, about 125 MB</text><text class="sl" x="515" y="293" text-anchor="middle">Free tier 10 GB, downloads free</text></g>
+<g><circle cx="870" cy="190" r="100" fill="url(#lamp)" opacity=".25"/><rect x="830" y="110" width="80" height="150" rx="16" fill="#0d0b1c" stroke="#f08a1c"/>
+<rect x="840" y="125" width="60" height="105" rx="8" fill="#fbf6ec"/><rect x="848" y="140" width="44" height="7" rx="3" fill="#2b2360"/><rect x="848" y="153" width="34" height="6" rx="3" fill="#9a90b8"/>
+<rect x="848" y="205" width="44" height="16" rx="6" fill="#f08a1c"/>
+<text class="lbl" x="870" y="290" text-anchor="middle">3. On the phone</text><text class="sl" x="870" y="310" text-anchor="middle">Kept after first play</text><text class="sl" x="870" y="328" text-anchor="middle">Then works offline</text></g>
+<g id="pk"></g>
+<g transform="translate(330 40)"><rect width="340" height="34" rx="17" fill="#3a1420"/><text x="170" y="22" text-anchor="middle" style="font:600 14px Hind,sans-serif;fill:#ffb3b3">Not inside the app: install stays about 20 MB</text></g>
+</svg></div>
+<div class="key"><span><b>Sanskrit chant</b> Vagdhenu voice</span><span><b>English, Hindi</b> Indic Parler voices</span><span><b>Bengali</b> voice still being chosen</span></div>
+</div></header>
+
+<section class="band"><div class="wrap grid">
+<div><h2>Try a Listen tap</h2>
+<p style="color:var(--sub);margin:0">Pick a situation, then tap Listen on the phone. Simple and Full mode behave exactly the same.</p>
+<div class="ctl" role="group" aria-label="Situation">
+<button data-s="first" aria-pressed="true">First time in this chapter</button>
+<button data-s="cached">Already downloaded</button>
+<button data-s="quiet">Volume is low</button>
+<button data-s="offline">No internet yet</button></div>
+<ol class="steps" id="steps">
+<li data-k="vol"><b class="n">1</b><div>Check the volume<span>If it is muted or very low, a gentle note appears. Audio still starts.</span></div></li>
+<li data-k="have"><b class="n">2</b><div>Is this verse on the phone?<span>If yes, it plays at once, even offline.</span></div></li>
+<li data-k="get"><b class="n">3</b><div>Fetch just this verse<span>About 70 KB from R2, under a second.</span></div></li>
+<li data-k="play"><b class="n">4</b><div>Play<span>Line by line, Sanskrit then the meaning.</span></div></li>
+<li data-k="rest"><b class="n">5</b><div>Quietly fetch the rest of the chapter<span>2 to 8 MB in the background, so Next plays instantly.</span></div></li>
+</ol></div>
+<div class="phone"><div class="scr">
+<div class="toast" id="toast"></div>
+<div style="font-size:13px;color:#5b5470">Chapter 2 · Verse 47</div>
+<div class="v">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</div>
+<div class="m">You have a right to your work, never to its fruits.</div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<div id="st" style="font-size:14px;color:#5b5470;min-height:1.5em"></div>
+<button class="btn" id="listen">Listen</button>
+</div></div>
+</div></section>
+
+<section class="band" style="background:light-dark(#f3ead6,#18143000)"><div class="wrap">
+<h2>Sizes and costs</h2>
+<div class="rows">
+<div class="cell"><div class="big">₹0</div><p>A month for hosting. 125 MB is 1% of the free 10 GB, and 10 million plays a month are free.</p></div>
+<div class="cell"><div class="big">0 MB</div><p>Audio added to the install. New users download nothing until they tap Listen.</p></div>
+<div class="cell"><div class="big">≤ 65 MB</div><p>The most one listener ever downloads: Sanskrit plus their own language only.</p></div>
+<div class="cell"><div class="big">~$8</div><p>One-time render of all 700 verses on Hugging Face.</p></div>
+</div>
+<div class="meter" aria-label="Size comparison">
+<div><span>App install</span><i style="width:16%"></i><em>20 MB</em></div>
+<div><span>One chapter</span><i style="width:6.4%"></i><em>2–8 MB</em></div>
+<div><span>One listener, all</span><i style="width:52%"></i><em>≤ 65 MB</em></div>
+<div><span>Everything on R2</span><i style="width:100%"></i><em>125 MB</em></div>
+</div>
+<p style="color:var(--sub);margin-top:18px">Settings will offer “Download all audio” on Wi-Fi, and “Delete audio” to free space.</p>
+</div></section>
+
+<script>{
+const svg=document.getElementById('map'),g=document.getElementById('pk'),NS='http://www.w3.org/2000/svg';
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const p1=document.getElementById('p1'),p2=document.getElementById('p2');
+const dots=[];for(let i=0;i<6;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','7');c.setAttribute('fill','#ffc24a');c.setAttribute('class','pk');g.appendChild(c);dots.push({c,t:i/6})}
+function tick(){for(const d of dots){d.t=(d.t+0.004)%1;const two=d.t>=.5,p=two?p2:p1,u=two?(d.t-.5)*2:d.t*2,pt=p.getPointAtLength(u*p.getTotalLength());d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y);d.c.setAttribute('opacity',Math.sin(u*Math.PI).toFixed(2))}requestAnimationFrame(tick)}
+if(!red)tick();
+let sc='first',busy=false;
+const btns=[...document.querySelectorAll('.ctl button')],items=[...document.querySelectorAll('#steps li')];
+const bar=document.getElementById('bar'),st=document.getElementById('st'),toast=document.getElementById('toast'),L=document.getElementById('listen');
+btns.forEach(b=>b.addEventListener('click',()=>{if(busy)return;sc=b.dataset.s;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));reset()}));
+function reset(){items.forEach(i=>i.className='');bar.style.width='0';st.textContent='';toast.classList.remove('on');L.textContent='Listen'}
+const wait=ms=>new Promise(r=>setTimeout(r,red?0:ms));
+const on=k=>items.find(i=>i.dataset.k===k).classList.add('on'),skip=k=>items.find(i=>i.dataset.k===k).classList.add('skip');
+L.addEventListener('click',async()=>{if(busy)return;busy=true;reset();
+on('vol');await wait(600);
+if(sc==='quiet'){toast.textContent='Your volume is low. Turn it up to listen.';toast.classList.add('on');await wait(1400)}
+on('have');await wait(700);
+if(sc==='cached'){skip('get');skip('rest');st.textContent='Already on the phone, playing now';}
+else if(sc==='offline'){st.textContent='Connect once to get this chapter’s audio. Reading still works.';skip('get');skip('play');skip('rest');busy=false;return}
+else{on('get');st.textContent='Getting this verse…';for(let w=0;w<=100;w+=20){bar.style.width=w+'%';await wait(120)}}
+on('play');L.textContent='Playing ▸';if(!st.textContent.startsWith('Already'))st.textContent='Playing';
+if(sc!=='cached'){await wait(700);on('rest');st.textContent='Playing · rest of chapter 2 downloading in background'}
+busy=false});
+}</script>
+</body></html>
