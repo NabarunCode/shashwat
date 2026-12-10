@@ -489,6 +489,18 @@ Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
   "আওয়াজ খুব কম। শুনতে হলে ভলিউম বাড়ান।"
 - Design reference: infographic at
   https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS
+- Grouped pages (reading groups, "Read the full passage", Wisdom path)
+  have one Listen that plays a playlist, chant then meaning, verse by verse
+  (2.20 chant, 2.20 meaning, 2.21 chant, ...), about half a second apart.
+  The verse being read is highlighted. The whole group is fetched before
+  it plays. Nabarun chose this order (A) on 10 Dec over all chants first.
+- On the phone, files keep the server layout in the app's private storage:
+  `audio/v1/{sa,en,hi,bn}/{chapter}/{verse}.opus` (for example
+  `audio/v1/sa/02/2.47.opus`). A small index file lists every file's size
+  and SHA-256 checksum. Downloads are checked against it (a bad or partial
+  file is discarded and fetched again), and a re-recorded verse replaces
+  only that file. `v1` allows a later full voice set without mixing.
+  Settings shows the space used.
 
 ### D32. Release notes with every build (10 Dec 2026)
 Nabarun: every build hand-off must come with release notes, kept in the repo,
@@ -529,9 +541,19 @@ structure.
 ### D35. Bengali voice: a cloned Kolkata voice (10 Dec 2026)
 - All Indic Parler Bengali voices (Aditi, Arjun and the rest) rejected.
   Nabarun liked Arjun's deep style but not the voice itself.
-- Chosen: clone a real Kolkata male voice with IndicF5 (MIT), from a
-  person who agrees in writing. Reference clips come from the 4-clip
-  phonetic script; no clips are used without that written consent.
+- Chosen: clone a real Kolkata male voice. Nabarun records his own voice
+  (10 Dec), so no separate consent form is needed. Reference clips: the
+  4-clip script in project files `audio-samples/bengali-voice-clone-script.md`,
+  8 to 11 seconds each (these models cut the reference at about 12 s),
+  1 second of silence at the end, 2 or 3 takes per clip. Clip 3 (calm Gita
+  advice) is the closest match to the real job.
+- Model bake-off before the full render: the same clip and the same 3 verses
+  through IndicF5 (AI4Bharat, MIT, trained partly on Indian Bengali) and
+  BanglaBox `Banglabox/chatterbox-bangla-tts` (MIT; scores higher than
+  IndicF5 in its own paper, arXiv 2610.09211, but trained on Bangladeshi
+  speech). Nabarun picks by ear, judging the Kolkata pronunciation most.
+  Not usable: DhVaani (non-commercial licence), svara-TTS (no clear
+  licence), Vachana (not open).
 - Fallback: Google Chirp 3 HD bn-IN male voices.
 - Rejected: Gemini voices (Bangladeshi accent only). Rule: Bengali audio
   is Kolkata accent only, never Bangladeshi.
