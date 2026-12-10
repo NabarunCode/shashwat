@@ -27,9 +27,10 @@
 #   release with new features; set the patch there to 0.
 # - The patch counts up automatically: the number of app changes merged
 #   since the version line changed (so 1.1.0, 1.1.1, 1.1.2 ...). Every build
-#   from main is tagged vX.Y.Z with a GitHub release listing what changed
-#   (the merged PR titles since the last version), uploaded or not.
-# - The same list goes to Play as "What's new" for testers.
+#   from main is tagged vX.Y.Z with a GitHub release carrying its notes.
+# - Notes (D32) come from docs/CHANGELOG.md "Unreleased"; the build stops if
+#   there are none, then files them under the new version and code. The same
+#   notes go to Play as "What's new" and into the job summary to paste.
 # - The version code is this workflow's run number, always higher than the
 #   last, as Play needs.
 name: Build Play bundle
@@ -74,19 +75,20 @@ jobs:
           PATCH=$(( ${BASE##*.} + $(git rev-list --count "$SINCE"..HEAD -- \
             lib android assets data/gita.json pubspec.yaml pubspec.lock) ))
           NAME="$MM.$PATCH"
-          PREV=$(git tag -l 'v*' --sort=-v:refname | head -1)
-          # Before the first tag: the last 1.0.1 build (code 12, PR 17).
-          PREV=${PREV:-f7dc72f7b15160828d32dde0ab1904eebf482f65}
-          RANGE=${PREV:+$PREV..HEAD}
-          # Merged PR titles since the last version, without PR numbers.
-          git log --no-merges --format='%s' ${RANGE:--15} \
-            | sed -E 's/ \(#[0-9]+\)$//; s/ \(D[0-9]+\)//g' | grep -viE '^(merge|status|docs?:)' \
-            | sed 's/^/- /' > notes.md || true
-          [ -s notes.md ] || echo "- Small fixes" > notes.md
+          # What's new comes from docs/CHANGELOG.md "Unreleased" (D32).
+          awk '/^## Unreleased/{f=1;next} /^## /{f=0} f && /^- /' docs/CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::docs/CHANGELOG.md has nothing under '## Unreleased'. Add reader-facing notes for this build (D32)."
+            exit 1
+          fi
+          if [ "$(wc -c < notes.md)" -gt 500 ]; then
+            echo "::error::Release notes are over Play's 500 characters. Shorten them in docs/CHANGELOG.md."
+            exit 1
+          fi
           mkdir -p whatsnew
-          head -c 490 notes.md > whatsnew/whatsnew-en-GB
+          cp notes.md whatsnew/whatsnew-en-IN
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
-          echo "Version $NAME (code ${{ github.run_number }}). What's new:" >> "$GITHUB_STEP_SUMMARY"
+          echo "Version $NAME (code ${{ github.run_number }}). Play release notes to paste (en-IN):" >> "$GITHUB_STEP_SUMMARY"
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-java@v5
@@ -194,6 +196,16 @@ jobs:
           gh api "repos/${{ github.repository }}/releases" -f tag_name="v$NAME" \
             -f name="$NAME (code ${{ github.run_number }})" -F prerelease=true \
             -F body=@notes.md > /dev/null
+          # File the notes under this version in the changelog (D32).
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DATE=$(date -u +'%-d %b %Y')
+          awk -v h="## $NAME (code ${{ github.run_number }}), $DATE" '
+            /^## Unreleased/ {print; print ""; print h; next} {print}' docs/CHANGELOG.md \
+            | cat -s > c.md && mv c.md docs/CHANGELOG.md
+          git add docs/CHANGELOG.md
+          git commit -m "Changelog: $NAME (code ${{ github.run_number }}) [skip ci]"
+          git push origin HEAD:main || echo "::warning::Could not push the changelog; file it by hand."
 
       - name: Say where it went
         if: steps.play.outputs.upload == 'true'

@@ -64,6 +64,9 @@ Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
 UI guard (D27): design lock test + 85 golden screenshots on every PR, with
 before/after pictures; Nabarun approves visual changes in chat, no label.
+Release notes (D32): each app PR adds reader-facing lines under "Unreleased"
+in `docs/CHANGELOG.md`; the build files them per code. Every .aab hand-off
+includes the notes to paste (cumulative since the last uploaded code).
 Versions (D28): every Play build gets a new version name automatically
 (MAJOR.MINOR in pubspec, patch from tags); PR titles become "What's new",
 so write them in plain words.

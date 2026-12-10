@@ -49,6 +49,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Release notes with every build (D32): `docs/CHANGELOG.md`, PR check, build files notes per code. Play has code 17; 18 skipped, next upload is the first audio build.
+
 - One-time swipe hint on the verse screen (D30), waiting for Nabarun's OK.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
   picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).

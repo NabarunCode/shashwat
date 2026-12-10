@@ -464,5 +464,19 @@ instead of pressing Previous and Next.
 - With "Remove animations" on, the line shows but the page does not move.
 - Checked by `test/swipe_hint_test.dart` and two goldens (`hint-*`).
 
+### D32. Release notes with every build (10 Dec 2026)
+Nabarun: every build hand-off must come with release notes, kept in the repo,
+without him having to ask.
+- `docs/CHANGELOG.md` holds reader-facing notes, one entry per Play build
+  ("## 1.1.5 (code 18), 9 Dec 2026"), English (India), no em dashes, at most
+  500 characters per build (Play's limit). Codes 16 to 18 backfilled.
+- Every pull request that changes the app adds lines under "## Unreleased";
+  the "Release notes check" workflow fails the PR without them.
+- "Build Play bundle" stops if "Unreleased" is empty, uses those lines for
+  the GitHub release, Play "What's new" (en-IN) and the run summary, then
+  files them under the new version and code and commits the changelog.
+- Every hand-off message carries the notes ready to paste. When Nabarun
+  skips builds, he gets every entry since the last code he uploaded.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
