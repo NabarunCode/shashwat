@@ -647,9 +647,11 @@ of 100,000 requests. Checked against Cloudflare's docs on 10 Dec:
 - R2 bucket `shashwat-audio` (created 10 Dec), Standard class, private: no
   r2.dev public URL, no custom domain. R2 itself bills past its free tier
   (10 GB, 1 million writes, 10 million reads a month), so nothing reaches it
-  except through the Worker.
+  except through the Worker. The dashboard shows "R2 Paid" at $0: normal,
+  R2 is always pay-as-you-go with a free allowance; Workers stays on the
+  Free plan, whose daily cap bounds the reads.
 - Cloudflare Worker `shashwat-audio` on the free workers.dev address
-  (`cloudflare/audio-worker`, design in its README.md). Workers Free plan: 100,000 requests a day;
+  (`cloudflare/audio-worker`, design in its README.md; whole Listen flow in docs/architecture/listen.md). Workers Free plan: 100,000 requests a day;
   past that Cloudflare answers error 1027 instead of billing. Each request
   reads R2 at most once, so reads stay under 3.1 million a month, below
   the 10 million free. No paid plan, no Pro plan, no custom domain.

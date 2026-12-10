@@ -930,6 +930,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tips will show again.'**
   String get tipsWillShow;
+
+  /// No description provided for @listenLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting audio'**
+  String get listenLoading;
+
+  /// No description provided for @listenStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get listenStop;
+
+  /// No description provided for @lowVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Your volume is low. Turn it up to listen.'**
+  String get lowVolume;
+
+  /// No description provided for @audioOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect once to get this chapter\'s audio. Reading still works.'**
+  String get audioOffline;
+
+  /// No description provided for @audioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio could not load just now. Please try again later.'**
+  String get audioFailed;
+
+  /// No description provided for @sanskritAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanskrit reading'**
+  String get sanskritAudio;
+
+  /// No description provided for @sanskritSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken'**
+  String get sanskritSpoken;
+
+  /// No description provided for @sanskritChant.
+  ///
+  /// In en, this message translates to:
+  /// **'Chanted'**
+  String get sanskritChant;
+
+  /// No description provided for @bedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft background sound'**
+  String get bedOn;
+
+  /// No description provided for @bedOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays quietly under the voice.'**
+  String get bedOnHint;
+
+  /// No description provided for @bedVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Background volume'**
+  String get bedVolume;
+
+  /// No description provided for @downloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all audio'**
+  String get downloadAll;
+
+  /// No description provided for @downloadAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For listening offline. Wi-Fi only.'**
+  String get downloadAllHint;
+
+  /// No description provided for @downloadNeedsWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to Wi-Fi to download all audio.'**
+  String get downloadNeedsWifi;
+
+  /// No description provided for @deleteAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete downloaded audio'**
+  String get deleteAudio;
+
+  /// No description provided for @audioDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded audio deleted.'**
+  String get audioDeleted;
+
+  /// No description provided for @downloadingAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading audio: {percent}%'**
+  String downloadingAudio(String percent);
+
+  /// No description provided for @audioSpaceUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Using {size} on this phone'**
+  String audioSpaceUsed(String size);
+
+  /// No description provided for @aboutAudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get aboutAudioTitle;
+
+  /// No description provided for @aboutAudioBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker\'s own voice, through IndicF5 by AI4Bharat (MIT).'**
+  String get aboutAudioBody;
 }
 
 class _AppLocalizationsDelegate

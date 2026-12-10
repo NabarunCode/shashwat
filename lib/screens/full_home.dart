@@ -10,6 +10,7 @@ import '../theme.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/listen_button.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
@@ -508,8 +509,7 @@ class TodayVerseCard extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 8),
-                // Read the verse is the main button. Listen stays quiet
-                // until audio works (D23).
+                // Read the verse is the main button; Listen sits under it.
                 FilledButton(
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
@@ -526,7 +526,7 @@ class TodayVerseCard extends StatelessWidget {
                   child: Text(l10n.readTheVerse, textAlign: TextAlign.center),
                 ),
                 const SizedBox(height: 8),
-                QuietListenButton(onPressed: () => showAudioSoon(context)),
+                ListenButton(group: group),
                 if (readToday) ...[
                   const SizedBox(height: 10),
                   Row(

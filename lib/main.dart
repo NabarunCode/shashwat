@@ -1,18 +1,47 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
+import 'audio/audio_store.dart';
+import 'audio/listen_controller.dart';
 import 'data/verse_library.dart';
 import 'state/app_state.dart';
 import 'update/update_banner.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final results = await Future.wait([AppState.load(), VerseLibrary.load()]);
+  final results = await Future.wait([
+    AppState.load(),
+    VerseLibrary.load(),
+    getApplicationSupportDirectory(),
+  ]);
+  final state = results[0] as AppState;
+  final library = results[1] as VerseLibrary;
+  // Audio lives in the app's private storage, mirroring the server (D31).
+  final store = AudioStore(
+    root: Directory('${(results[2] as Directory).path}/audio'),
+    fetcher: WorkerFetcher(),
+  );
+  final listen = ListenController(
+    store: store,
+    backend: JustAudioBackend(),
+    chapterVerseIds: (ch) => [
+      for (final v in library.verses)
+        if (v.chapter == ch) v.id,
+    ],
+  );
+  // First-use hints wait while audio plays (D41).
+  listen.addListener(
+    () => state.listening = listen.status != ListenStatus.idle,
+  );
   runApp(
     ShashwatApp(
-      state: results[0] as AppState,
-      library: results[1] as VerseLibrary,
+      state: state,
+      library: library,
       updates: UpdateService.forPlatform(),
+      listen: listen,
     ),
   );
 }

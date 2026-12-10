@@ -502,4 +502,72 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tipsWillShow => 'सुझाव फिर से दिखेंगे।';
+
+  @override
+  String get listenLoading => 'ऑडियो आ रहा है';
+
+  @override
+  String get listenStop => 'रोकें';
+
+  @override
+  String get lowVolume => 'आवाज़ बहुत धीमी है। सुनने के लिए वॉल्यूम बढ़ाएँ।';
+
+  @override
+  String get audioOffline =>
+      'इस अध्याय का ऑडियो पाने के लिए एक बार इंटरनेट से जुड़ें। पढ़ना अब भी चलता है।';
+
+  @override
+  String get audioFailed =>
+      'अभी ऑडियो नहीं आ सका। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get sanskritAudio => 'संस्कृत श्लोक';
+
+  @override
+  String get sanskritSpoken => 'सामान्य पाठ';
+
+  @override
+  String get sanskritChant => 'सस्वर पाठ';
+
+  @override
+  String get bedOn => 'हल्की पृष्ठभूमि ध्वनि';
+
+  @override
+  String get bedOnHint => 'आवाज़ के नीचे धीमे बजती है।';
+
+  @override
+  String get bedVolume => 'पृष्ठभूमि की आवाज़';
+
+  @override
+  String get downloadAll => 'सारा ऑडियो डाउनलोड करें';
+
+  @override
+  String get downloadAllHint => 'बिना इंटरनेट सुनने के लिए। केवल वाई-फ़ाई पर।';
+
+  @override
+  String get downloadNeedsWifi =>
+      'सारा ऑडियो डाउनलोड करने के लिए वाई-फ़ाई से जुड़ें।';
+
+  @override
+  String get deleteAudio => 'डाउनलोड किया ऑडियो हटाएँ';
+
+  @override
+  String get audioDeleted => 'डाउनलोड किया ऑडियो हटा दिया।';
+
+  @override
+  String downloadingAudio(String percent) {
+    return 'ऑडियो डाउनलोड हो रहा है: $percent%';
+  }
+
+  @override
+  String audioSpaceUsed(String size) {
+    return 'इस फ़ोन पर $size जगह';
+  }
+
+  @override
+  String get aboutAudioTitle => 'ऑडियो';
+
+  @override
+  String get aboutAudioBody =>
+      'ये आवाज़ें हमारे अपने पाठ से कंप्यूटर द्वारा बनाई गई हैं और फिर कान से जाँची गई हैं। बोला गया संस्कृत, अंग्रेज़ी और हिंदी: AI4Bharat का Indic Parler-TTS (Apache 2.0)। संस्कृत सस्वर पाठ: IISc के प्रो. प्रथोष ए पी का Vagdhenu, उन्हीं की आवाज़ में (Apache 2.0)। बांग्ला: ऐप बनाने वाले की अपनी आवाज़, AI4Bharat के IndicF5 से (MIT)।';
 }

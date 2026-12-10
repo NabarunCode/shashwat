@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'audio/listen_controller.dart';
 import 'data/models.dart';
 import 'data/verse_library.dart';
 import 'l10n/app_localizations.dart';
@@ -18,6 +19,7 @@ class ShashwatApp extends StatelessWidget {
     required this.state,
     required this.library,
     this.updates,
+    this.listen,
   });
 
   final AppState state;
@@ -26,9 +28,12 @@ class ShashwatApp extends StatelessWidget {
   /// Checks Google Play for a newer version (null in tests and debug runs).
   final UpdateService? updates;
 
+  /// Listen mode (D31, D42). Null in tests: the button shows, does nothing.
+  final ListenController? listen;
+
   @override
   Widget build(BuildContext context) {
-    return AppScope(
+    final app = AppScope(
       state: state,
       verseLibrary: library,
       child: ListenableBuilder(
@@ -75,5 +80,7 @@ class ShashwatApp extends StatelessWidget {
         },
       ),
     );
+    final listen = this.listen;
+    return listen == null ? app : ListenScope(controller: listen, child: app);
   }
 }

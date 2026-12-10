@@ -7,7 +7,9 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/first_use_hints.dart';
+import '../audio/listen_controller.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/listen_button.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
@@ -88,12 +90,14 @@ class _SimpleHomeState extends State<SimpleHome> {
 
     void commitPrev() {
       if (prev == null) return;
+      ListenScope.of(context)?.stop();
       state.swipeHintSeen = true;
       state.lastVerseId = prev.first.id;
     }
 
     void commitNext() {
       if (next == null) return;
+      ListenScope.of(context)?.stop();
       state.swipeHintSeen = true;
       for (final v in group) {
         state.markRead(v.id);
@@ -242,11 +246,8 @@ class _SimpleHomeState extends State<SimpleHome> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    // Quiet until audio works; it does not count as reading.
-                    QuietListenButton(
-                      big: true,
-                      onPressed: () => showAudioSoon(context),
-                    ),
+                    // Sanskrit then the meaning; heard to the end counts as read.
+                    ListenButton(big: true, group: group),
                     // Chapters and Full view, one tap each (D23).
                     Row(
                       children: [
