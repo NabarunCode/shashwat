@@ -26,6 +26,9 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'swipe_hint_seen': true,
       'hints_seen': ['language', 'textSize'],
+      // These tests read the full text; the Wisdom path default (D45) has
+      // its own test below.
+      'reading_path': 'full',
       ...prefs,
     });
     final state = AppState(
@@ -99,7 +102,8 @@ void main() {
     await tester.tap(find.text('Wisdom path'));
     await tester.pumpAndSettle();
     expect(state.readingPath, ReadingPath.wisdom);
-    expect(find.text('1 of 47 verses'), findsNothing);
+    // Each chapter row now shows how many of its verses the path keeps.
+    expect(find.textContaining('of 47 verses'), findsWidgets);
   });
 
   testWidgets('switching translation mode changes the text', (tester) async {
@@ -319,5 +323,20 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pump();
     expect(state.lastVerseId, '2.54');
+  });
+
+  test('new installs start on the Wisdom path, older ones keep theirs (D45)', () async {
+    SharedPreferences.setMockInitialValues({});
+    final fresh = AppState(await SharedPreferences.getInstance());
+    expect(fresh.readingPath, ReadingPath.wisdom);
+    SharedPreferences.setMockInitialValues({'first_launch': '2026-12-08'});
+    final older = AppState(await SharedPreferences.getInstance());
+    expect(older.readingPath, ReadingPath.full);
+    SharedPreferences.setMockInitialValues({
+      'first_launch': '2026-12-08',
+      'reading_path': 'wisdom',
+    });
+    final chose = AppState(await SharedPreferences.getInstance());
+    expect(chose.readingPath, ReadingPath.wisdom);
   });
 }
