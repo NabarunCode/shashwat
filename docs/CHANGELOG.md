@@ -17,6 +17,8 @@ Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+
+## 1.1.19 (code 25), 11 Dec 2026
 - Today is now Verse of the day: one complete verse a day from a hand-picked list. Swipe or use Previous and Next to see others.
 - Settings shows the app version, and tips are now an on/off switch.
 
