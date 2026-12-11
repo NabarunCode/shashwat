@@ -59,6 +59,8 @@ class _SimpleHomeState extends State<SimpleHome> {
   /// A fresh controller whenever the verse in the middle changes, so the
   /// pager always rests on the middle page with its neighbours either side.
   PageController _controllerFor(String id, int centre) {
+    // id also names the next page, so a pager whose neighbours change
+    // (a passage or list scope set or left) gets a fresh controller too.
     if (_controller != null && id == _centreId && centre == _centre) {
       return _controller!;
     }
@@ -81,14 +83,32 @@ class _SimpleHomeState extends State<SimpleHome> {
     final last = state.lastVerseId;
     final verse = (last == null ? null : library.byId(last)) ?? today;
     final group = library.groupOf(verse);
-    final prev = library.previousGroup(verse, wisdomOnly: state.wisdomOnly);
-    final next = library.nextGroup(verse, wisdomOnly: state.wisdomOnly);
+    // Inside a passage or list opened from Simple view, Previous and Next
+    // walk that list (every verse of a passage, D29); past its end, or once
+    // the reader is elsewhere, they follow the reading path again.
+    final scope = state.simpleScope;
+    final scoped = scope == null || !scope.contains(verse.id)
+        ? null
+        : groupPages(library, [for (final id in scope) ?library.byId(id)]);
+    final at = scoped?.indexWhere((g) => g.any((v) => v.id == verse.id));
+    final prev = scoped != null && at! > 0
+        ? scoped[at - 1]
+        : scoped != null
+        ? null
+        : library.previousGroup(verse, wisdomOnly: state.wisdomOnly);
+    final next = scoped != null && at! < scoped.length - 1
+        ? scoped[at + 1]
+        : library.nextGroup(
+            scoped?.last.last ?? verse,
+            wisdomOnly: state.wisdomOnly,
+          );
     final locale = Localizations.localeOf(context).toLanguageTag();
     // Short form so the date always fits on one line ("Tue, 8 Dec").
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
     final pages = [?prev, group, ?next];
     final centre = prev == null ? 0 : 1;
-    final controller = _controllerFor(group.first.id, centre);
+    final pagerId = '${group.first.id}-$centre-${next?.first.id}';
+    final controller = _controllerFor(pagerId, centre);
 
     void commitPrev() {
       if (prev == null) return;
@@ -202,7 +222,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                     // Two fingers change the text size (D41); one swipes.
                     child: PinchTextSize(
                       child: PageView(
-                        key: ValueKey('simple-pager-${group.first.id}'),
+                        key: ValueKey('simple-pager-$pagerId'),
                         controller: controller,
                         physics: const VersePagePhysics(),
                         children: [

@@ -22,7 +22,7 @@ this line after each upload; the next hand-off lists every entry above it.
 - Verses you already have play at once, even offline.
 - A line on the Listen button shows download progress.
 - One verse screen everywhere: big Previous, Next and Listen. Next carries on into the next chapter.
-- Simpler chapter list. New readers start on the Wisdom path.
+- Simpler chapter list. New readers start on the Wisdom path. Passages and Favourites show every verse.
 - Today shows the new day's verse when you reopen the app.
 - Reinstalling starts fresh.
 

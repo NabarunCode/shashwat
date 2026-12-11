@@ -165,7 +165,23 @@ class AppState extends ChangeNotifier implements ListenSettings {
   String? get lastVerseId => _prefs.getString(_kLastVerse);
   set lastVerseId(String? id) {
     if (id == lastVerseId) return;
+    // Leaving the passage or list ends it.
+    if (_simpleScope != null && (id == null || !_simpleScope!.contains(id))) {
+      _simpleScope = null;
+    }
     _set(_kLastVerse, id);
+  }
+
+  /// The passage or list Simple view is walking (D29, D46): a passage,
+  /// Favourites or a feeling's verses, in order. Previous and Next follow
+  /// it instead of the reading path, so a passage shows every verse on the
+  /// Wisdom path too. Kept in memory only; cleared when the reader
+  /// moves to a verse outside it.
+  List<String>? _simpleScope;
+  List<String>? get simpleScope => _simpleScope;
+  set simpleScope(List<String>? ids) {
+    _simpleScope = ids;
+    notifyListeners();
   }
 
   /// Favourite verses, saved on the phone.

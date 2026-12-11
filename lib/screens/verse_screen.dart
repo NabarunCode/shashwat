@@ -41,6 +41,9 @@ void openVerse(
   final state = AppScope.state(context);
   if (state.mode == AppMode.simple) {
     ListenScope.of(context)?.stop();
+    // A passage or list keeps its own order in Simple view too (D29, D46);
+    // a chapter (no list) follows the reading path.
+    state.simpleScope = within?.map((v) => v.id).toList();
     state.lastVerseId = verse.id;
     Navigator.of(context).popUntil((r) => r.isFirst);
     return;

@@ -82,7 +82,7 @@ flowchart LR
   SC -->|chapter row| C
   SC -->|Favourites row| FV
   SH -->|passage link: first verse| SH
-  SH -->|swipe / Previous / Next| SH
+  SH -->|swipe / Previous / Next: the passage or list in order, else the path| SH
 
   V -->|swipe / chevrons| V
   SH -->|Full view| T

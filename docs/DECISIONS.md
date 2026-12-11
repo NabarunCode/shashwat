@@ -751,6 +751,12 @@ on 11 Dec.
 - A new test opens a verse from every entry point (Today, Continue,
   passage, chapter, Favourites, Feelings) in all three languages and
   checks the same header and controls as Simple home.
+- Simple view walks a passage or list too (11 Dec 2026, code 23 review
+  blocker B2): a passage, Favourites or a feeling opened in Simple view
+  keeps its own order, so Previous and Next show every verse of the
+  passage even on the Wisdom path (as D29 already did in Full view).
+  Past the end, or once the reader moves to a verse outside it, the
+  reading path applies again. No visual change.
 
 ### D47. Listen: progress line, and playing on after leaving the app (11 Dec 2026)
 Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
