@@ -46,4 +46,21 @@ void main() {
       contains('com.ryanheise.audioservice.MediaButtonReceiver'),
     );
   });
+
+  // Release builds shrink resources, and the notification icon is looked up
+  // by name, so without a keep rule it can be stripped and the background
+  // Listen notification fails (code 26 review).
+  test('the Listen notification icon is kept in release builds', () {
+    final media = File('lib/audio/media_session.dart').readAsStringSync();
+    final icon = RegExp(r"androidNotificationIcon: 'drawable/(\w+)'")
+        .firstMatch(media)!
+        .group(1)!;
+    expect(
+      File('android/app/src/main/res/drawable/$icon.xml').existsSync(),
+      isTrue,
+    );
+    final keep = File('android/app/src/main/res/raw/keep.xml')
+        .readAsStringSync();
+    expect(keep, contains('@drawable/$icon'));
+  });
 }

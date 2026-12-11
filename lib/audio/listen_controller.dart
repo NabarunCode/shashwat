@@ -572,6 +572,10 @@ class ListenController extends ChangeNotifier {
       }
     } on AudioFetchError {
       // Plays without the background track.
+    } on FileSystemException catch (e) {
+      // Saved audio deleted or the disk full mid-download: carry on
+      // without the track instead of an unhandled error.
+      debugLog('listen: background track not saved: $e');
     }
   }
 
@@ -740,6 +744,12 @@ class ListenScope extends InheritedNotifier<ListenController> {
 
   static ListenController? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ListenScope>()?.notifier;
+
+  /// The controller without following it: for taps and lifecycle code, so
+  /// a whole screen does not rebuild on every Listen progress tick (only
+  /// the Listen button and the reading highlight, which use [of], need that).
+  static ListenController? read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ListenScope>()?.notifier;
 }
 
 /// Runs at most [size] jobs at once, in the order they were added.
