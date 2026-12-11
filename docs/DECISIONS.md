@@ -813,6 +813,20 @@ Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
   verse screen does nothing. The verse screen (S9) pages quietly too
   (6,013 widgets to 963), telling the home tabs when it closes.
 
+### D49. Docs kept current by checks, not memory (11 Dec 2026)
+Nabarun found `docs/STATUS.md` a day out of date ("wat a joke"), after
+asking several times for the repo to reflect every change. From now on:
+- The PR check "Release notes and docs check" also runs
+  `tools/docs/check_docs_fresh.sh`: a PR that changes `lib/` fails unless it
+  also changes `docs/STATUS.md`, and a PR whose code mentions a decision
+  number above the last one in `docs/DECISIONS.md` fails unless it adds
+  that entry.
+- Every Play bundle build writes its code, version, date and whether it
+  was uploaded into the "Latest build" line of `docs/STATUS.md`, in the same
+  bot commit that files the changelog.
+- What only a person can know (which code is live with testers, tester
+  count) is still written by hand, and says "not verified" when unchecked.
+- Cost: a few seconds inside an existing check; no new workflow runs.
 ### D50. Quality standard from Nabarun's skills (11 Dec 2026)
 Nabarun asked (11 Dec) that the repo hold every change to the quality bar
 in his skills nabarun-web-craft and nabarun-game-juice. Written into
@@ -823,7 +837,6 @@ meaning (slide, not fade in place), short and smooth, with a reduced-motion
 fallback; Simple and Full behave alike; test failure and edge paths; use
 the full screen without clutter; check contrast in light and dark; no em
 dashes; measure what can be measured in the pipeline.
-(D49, docs freshness checks, is in PR #52.)
 
 ### D51. Every translation chip follows the chosen language (11 Dec 2026)
 Nabarun found on code 25 that "1922" showed English after switching to
