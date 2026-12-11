@@ -68,7 +68,11 @@ jobs:
       - name: Golden screenshots
         id: golden
         continue-on-error: true
-        run: flutter test --tags golden
+        # Start clean so the before/after only shows failures from this run
+        # (92 stale images were once committed and showed on every PR).
+        run: |
+          rm -rf test/failures
+          flutter test --tags golden
 
       - name: Collect before/after pictures
         id: collect
@@ -79,7 +83,8 @@ jobs:
           set -e
           mkdir -p pairs
           # a) Screens that no longer match their approved picture.
-          if [ -d test/failures ]; then
+          # Only images written by this run's golden step (cleaned above).
+          if [ "${{ steps.golden.outcome }}" != "success" ] && [ -d test/failures ]; then
             for f in test/failures/*_masterImage.png; do
               [ -e "$f" ] || continue
               name=$(basename "$f" _masterImage.png)
