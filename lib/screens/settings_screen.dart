@@ -1,3 +1,4 @@
+import '../widgets/samples_draft.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -72,6 +73,10 @@ class SettingsScreen extends StatelessWidget {
             onChanged: (c) => state.themeChoice = c,
           ),
           const SizedBox(height: 24),
+          if (showDraftSamples) ...[
+            const ReminderSettingsDraft(),
+            const SizedBox(height: 24),
+          ],
           // Listen (D31, D39): Sanskrit reading, download all, delete.
           const AudioSettings(),
           const SizedBox(height: 16),

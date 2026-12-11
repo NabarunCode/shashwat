@@ -1,3 +1,4 @@
+import '../widgets/samples_draft.dart';
 import 'dart:math';
 
 import 'package:intl/intl.dart';
@@ -545,6 +546,7 @@ class VerseHeading extends StatelessWidget {
                   ),
                 ),
               ),
+              if (showDraftSamples) const ShareVerseButtonDraft(),
               FavouriteButton(verseId: favouriteId, size: 30),
             ],
           ),
