@@ -109,7 +109,6 @@ const knownBreaks = <String>{
   'full: text 13 px "Feelings"',
   'full: text 13 px "Read"',
   'full: text 13 px "Today"',
-  'read: text 13 px "Every verse, in order, w"',
   'read: text 13 px "Feelings"',
   'read: text 13 px "Read"',
   'read: text 13 px "Today"',
@@ -217,7 +216,15 @@ List<String> _smallTargets(WidgetTester t, String screen) {
         rect.top >= -1 &&
         rect.right <= view.width + 1 &&
         rect.bottom <= view.height + 1;
-    if (tappable && onScreen && !n.isMergedIntoParent) {
+    // A list row cut off by its list's edge (half scrolled under the bottom
+    // bar) is not judged either: the row itself is full size.
+    final clip = n.parentPaintClipRect;
+    final clippedByList =
+        clip != null &&
+        (n.rect.top <= clip.top + 0.5 || n.rect.bottom >= clip.bottom - 0.5) &&
+        n.rect.height < minTapTargetPx - 0.5 &&
+        n.rect.width >= minTapTargetPx;
+    if (tappable && onScreen && !n.isMergedIntoParent && !clippedByList) {
       // Like Android, a target clipped by the screen edge is not judged.
       if (rect.width < minTapTargetPx - 0.5 ||
           rect.height < minTapTargetPx - 0.5) {

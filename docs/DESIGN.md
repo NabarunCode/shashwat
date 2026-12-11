@@ -132,7 +132,7 @@ Full home bottom bar (D23): Today · Read · Feelings
 Settings (S10), top to bottom
 ├── Language: Phone's language · English · हिन्दी · বাংলা
 ├── Reading mode: Simple · Full            (returns to the new home)
-├── Reading path: Full reading · Wisdom path  (+ one-line hint)
+├── Reading path: Full reading · Wisdom path  (+ one-line hint; Wisdom path is the default for new installs, D45)
 ├── Light or dark: Phone · Dark · Light
 ├── Always show the full Sanskrit  [switch, off]
 ├── Show the verse in roman letters too  [switch, on]
@@ -246,15 +246,17 @@ Scrolls, 16 dp padding:
 Bottom bar: Today · Read · Feelings (3 items, locked D23).
 
 ### S4 Read tab / S6 Chapters
-1. "Read" title 24 px saffron (S4 only; S6 has an app bar "Chapters").
-2. Reading path switch: Full reading · Wisdom path, with its hint line.
+1. "Chapters" title 24 px saffron (S4 only; S6 has an app bar "Chapters").
+2. Reading path switch: Full reading · Wisdom path, in both views, no hint
+   line (the hint stays in Settings) (D45).
 3. Favourites card: star, count → S8.
-4. Chapters 1 to 18: number in a circle, name in the chosen language
-   (traditional names in Hindi and Bengali), roman name in English, verse
-   count (on the Wisdom path "40 of 72 verses"), chapter note. Tap → S7.
+4. Chapters 1 to 18, two lines each (D45): number in a circle, name 18 px
+   in the chosen language, verse count 15 px (on the Wisdom path "40 of 72
+   verses"). Tap → S7.
 
 ### S7 Chapter verse list / S8 Favourites
-App bar with back and the chapter name (or "Favourites"). One row per verse
+App bar with back and the chapter name (or "Favourites"). S7 opens with the
+chapter note and verse count, 16 px muted (D45). One row per verse
 or linked group (D10): number (teal, saffron once read; "to 1.30" under a
 group), two lines of meaning 16 px, first Sanskrit line 13 px, star if
 favourite. Tap → S9, swiping within this list.

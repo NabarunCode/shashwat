@@ -706,5 +706,28 @@ confused"). He asked to keep it uniform with Simple and Full.
   cut off. Small and tiny phone goldens now really open the verse page
   (before, the tap missed below the fold and they showed the home screen).
 
+### D45. Simpler Chapters list; Wisdom path is the default (10 Dec 2026)
+Nabarun found the Chapters list too busy and saw 16 before/after pairs.
+He rejected hiding the reading path switch in Simple view: "that's most
+popular option after simple view as no one wants the full reading". He
+then chose the Wisdom path as the default (decision card, 10 Dec).
+- Chapter rows are two lines: name (18 px) and verse count. The roman
+  name and the chapter note leave the list; the note heads the chapter's
+  own page (S7) with the verse count.
+- One title: S4 says "Chapters"; S6 keeps only its "Chapters" app bar.
+- The Full reading / Wisdom path switch stays in both views; its
+  explanation line moves to Settings only.
+- Wisdom path renamed where it clashed with chapter 2's name: Bengali
+  "মূল শিক্ষা" (was "জ্ঞানের পথ", chapter 2's name), Hindi "मूल सीख"
+  (was "ज्ञान-पथ", close to chapter 2's "ज्ञान का मार्ग"). English stays.
+- New installs start on the Wisdom path (changes D9's default): the
+  first launch writes it out; phones that already had the app keep the
+  full reading unless they chose.
+- The Today chapter wheel follows the reading path: on the Wisdom path a
+  chapter is done when its Wisdom verses are read (else 1, 2, 11 and 18
+  could never fill).
+- Design lock: a list row half hidden under the bottom bar is not judged
+  as a small tap target (it is a full-size row, cut by the list's edge).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

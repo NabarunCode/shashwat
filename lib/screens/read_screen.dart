@@ -20,6 +20,8 @@ class ReadTab extends StatelessWidget {
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
     final wisdomOnly = AppScope.state(context).wisdomOnly;
+    // Simple's Chapters page has its own "Chapters" app bar: no second title.
+    final simple = AppScope.state(context).mode == AppMode.simple;
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: 8),
       itemCount: library.chapters.length + 1,
@@ -32,20 +34,22 @@ class ReadTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  l10n.navRead,
-                  style: TextStyle(
-                    // Gotu has no Bengali letters.
-                    fontFamily: lang == ContentLanguage.bn
-                        ? bodyFontFor(lang)
-                        : titleFont,
-                    fontSize: 24,
-                    color: Palette.saffron,
+                if (!simple)
+                  Text(
+                    l10n.chaptersButton,
+                    style: TextStyle(
+                      // Gotu has no Bengali letters.
+                      fontFamily: lang == ContentLanguage.bn
+                          ? bodyFontFor(lang)
+                          : titleFont,
+                      fontSize: 24,
+                      color: Palette.saffron,
+                    ),
                   ),
-                ),
+                if (!simple) const SizedBox(height: 10),
+                // Both views (D45); the one-line explanation is in Settings.
+                const ReadingPathSwitch(showHint: false),
                 const SizedBox(height: 10),
-                const ReadingPathSwitch(),
-                const SizedBox(height: 8),
                 Card(
                   margin: EdgeInsets.zero,
                   child: ListTile(
@@ -79,30 +83,27 @@ class ReadTab extends StatelessWidget {
           ),
           title: Text(
             c.displayName(lang),
-            style: const TextStyle(fontSize: 17),
+            style: const TextStyle(fontSize: 18),
           ),
+          // Two lines only (D45): the name and the verse count. The chapter
+          // summary is at the top of the chapter's own page.
           subtitle: Text(
             [
-                  if (c.nameIast != null && lang == ContentLanguage.en)
-                    c.nameIast!,
-                  wisdomOnly
-                      ? l10n.chapterVersesOf(
-                          context.digits(
-                            c.wisdomCount ??
-                                library
-                                    .inChapter(c.number, wisdomOnly: true)
-                                    .length,
-                          ),
-                          context.digits(c.verseCount),
-                        )
-                      : l10n.chapterVerses(context.digits(c.verseCount)),
-                ].join(' · ') +
-                (chapterNote(c.number, lang) == null
-                    ? ''
-                    : '\n${chapterNote(c.number, lang)}'),
-            style: TextStyle(color: Palette.muted, height: 1.35),
+              wisdomOnly
+                  ? l10n.chapterVersesOf(
+                      context.digits(
+                        c.wisdomCount ??
+                            library
+                                .inChapter(c.number, wisdomOnly: true)
+                                .length,
+                      ),
+                      context.digits(c.verseCount),
+                    )
+                  : l10n.chapterVerses(context.digits(c.verseCount)),
+            ].join(' · '),
+            style: TextStyle(color: Palette.muted, height: 1.35, fontSize: 15),
           ),
-          isThreeLine: true,
+          minVerticalPadding: 12,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => ChapterScreen(chapter: c))),
@@ -142,18 +143,40 @@ class ChapterScreen extends StatelessWidget {
               ),
             )
           : ListView.separated(
-              itemCount: rows.length,
-              separatorBuilder: (_, _) => const Divider(),
-              itemBuilder: (context, i) => VerseListTile(
-                verse: rows[i],
-                read: read.contains(rows[i].id),
-                onTap: () => openVerse(
-                  context,
-                  rows[i],
-                  within: verses,
-                  title: chapter.displayName(lang),
-                ),
-              ),
+              itemCount: rows.length + 1,
+              separatorBuilder: (_, i) =>
+                  i == 0 ? const SizedBox.shrink() : const Divider(),
+              itemBuilder: (context, j) {
+                // The chapter summary and verse count head the list (D45).
+                if (j == 0) {
+                  final note = chapterNote(chapter.number, lang);
+                  return Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: Text(
+                      [
+                        ?note,
+                        l10n.chapterVerses(context.digits(chapter.verseCount)),
+                      ].join('\n'),
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.4,
+                        color: Palette.muted,
+                      ),
+                    ),
+                  );
+                }
+                final i = j - 1;
+                return VerseListTile(
+                  verse: rows[i],
+                  read: read.contains(rows[i].id),
+                  onTap: () => openVerse(
+                    context,
+                    rows[i],
+                    within: verses,
+                    title: chapter.displayName(lang),
+                  ),
+                );
+              },
             ),
     );
   }
@@ -292,7 +315,10 @@ class FavouritesScreen extends StatelessWidget {
 
 /// Full reading or Wisdom path, with a one-line explanation of the choice.
 class ReadingPathSwitch extends StatelessWidget {
-  const ReadingPathSwitch({super.key});
+  const ReadingPathSwitch({super.key, this.showHint = true});
+
+  /// The one-line explanation under the switch; Settings keeps it.
+  final bool showHint;
 
   @override
   Widget build(BuildContext context) {
@@ -317,11 +343,12 @@ class ReadingPathSwitch extends StatelessWidget {
           selected: state.readingPath,
           onChanged: (p) => state.readingPath = p,
         ),
-        const SizedBox(height: 6),
-        Text(
-          state.wisdomOnly ? l10n.pathWisdomHint : l10n.pathFullHint,
-          style: TextStyle(fontSize: 13, color: Palette.muted),
-        ),
+        if (showHint) const SizedBox(height: 6),
+        if (showHint)
+          Text(
+            state.wisdomOnly ? l10n.pathWisdomHint : l10n.pathFullHint,
+            style: TextStyle(fontSize: 13, color: Palette.muted),
+          ),
       ],
     );
   }
