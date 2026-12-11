@@ -512,7 +512,7 @@ class VerseHeading extends StatelessWidget {
                     onPressed: backToToday,
                     icon: const Icon(Icons.today_outlined, size: 18),
                     label: Text(
-                      context.l10n.navToday,
+                      context.l10n.simpleToday,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

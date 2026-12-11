@@ -357,6 +357,29 @@ class AppState extends ChangeNotifier implements ListenSettings {
     return true;
   }
 
+  /// Settings, "Show tips" switch: on while any tip is still to come.
+  /// Turning it on shows every tip again; off marks them all seen.
+  bool get tipsOn => !swipeHintSeen || HintKind.values.any((k) => !hintSeen(k));
+  set tipsOn(bool v) {
+    if (v) return resetHints();
+    _prefs.setStringList(_kHintsSeen, [
+      for (final k in HintKind.values) k.name,
+    ]);
+    _prefs.setBool(_kSwipeHintSeen, true);
+    _activeHint = null;
+    notifyListeners();
+  }
+
+  /// Verse of the day (D48): how far Previous, Next or a swipe has moved
+  /// from today's item in the daily list. Memory only.
+  int get todayOffset => _todayOffset;
+  int _todayOffset = 0;
+  set todayOffset(int v) {
+    if (v == _todayOffset) return;
+    _todayOffset = v;
+    notifyListeners();
+  }
+
   /// Testers' switch (Settings, debug builds) to see every feature at once.
   bool get revealAll => _prefs.getBool(_kRevealAll) ?? false;
   set revealAll(bool v) {

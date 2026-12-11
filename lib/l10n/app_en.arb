@@ -8,12 +8,12 @@
   "welcomeFullBody": "Translation modes, the chapter wheel and more, shown a little at a time.",
   "welcomeChangeLater": "You can change this any time in Settings.",
   "languageLabel": "Language",
-  "navToday": "Today",
+  "navToday": "Verse of the day",
   "navRead": "Read",
   "navListen": "Listen",
   "navCards": "Cards",
   "navFeelings": "Feelings",
-  "todayBadge": "Today · {id}",
+  "todayBadge": "Verse of the day · {id}",
   "@todayBadge": {
     "placeholders": {
       "id": {
@@ -341,11 +341,11 @@
   "@hintTextSize": {
     "description": "First-use hint bubble under the A+ text size button; mentions pinch (D41)."
   },
-  "showTipsAgain": "Show tips again",
+  "showTipsAgain": "Show tips",
   "@showTipsAgain": {
     "description": "Settings row that replays the first-use hints (D41)."
   },
-  "showTipsAgainHint": "The small hints for swiping, language and text size.",
+  "showTipsAgainHint": "Small hints for swiping, language and text size. Turns off by itself once you have seen them all.",
   "@showTipsAgainHint": {
     "description": "Subtitle of the Show tips again row."
   },
@@ -399,5 +399,12 @@
     }
   },
   "aboutAudioTitle": "Audio",
-  "aboutAudioBody": "The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker's own voice, through IndicF5 by AI4Bharat (MIT)."
+  "aboutAudioBody": "The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker's own voice, through IndicF5 by AI4Bharat (MIT).",
+  "appVersion": "Version {name} (code {code})",
+  "@appVersion": {
+    "description": "Bottom of Settings (D48): version name and Play version code.",
+    "placeholders": {"name": {"type": "String"}, "code": {"type": "String"}}
+  },
+  "simpleToday": "Today",
+  "@simpleToday": {"description": "Simple view chip back to today's verse (unchanged by D48)."}
 }

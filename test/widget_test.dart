@@ -62,7 +62,7 @@ void main() {
     await pump(tester, {'mode': 'full'});
     expect(find.text('Translation mode'), findsOneWidget);
     expect(find.text('Read the verse'), findsOneWidget);
-    for (final tab in ['Today', 'Read', 'Feelings']) {
+    for (final tab in ['Verse of the day', 'Read', 'Feelings']) {
       expect(find.text(tab), findsOneWidget);
     }
     // Listen and Cards join the bar when they work (D23).
@@ -207,22 +207,14 @@ void main() {
     expect(find.textContaining('14416'), findsOneWidget);
   });
 
-  testWidgets('Today has a Listen, a main Read button and Hard day', (
+  testWidgets('Verse of the day has Listen, Read, and no Hard day card', (
     tester,
   ) async {
     await pump(tester, {'mode': 'full'});
     expect(find.widgetWithText(FilledButton, 'Read the verse'), findsOneWidget);
     expect(find.byType(ListenButton), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('hard-day')),
-      200,
-    );
-    // Clear of the bottom bar before tapping.
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('hard-day')));
-    await tester.pumpAndSettle();
-    expect(find.text('Anxious or worried'), findsOneWidget);
+    // D48: the Feelings tab is the one way in; the card was a duplicate.
+    expect(find.byKey(const ValueKey('hard-day')), findsNothing);
   });
 
   testWidgets('Settings opens About the texts, with no file paths', (

@@ -30,7 +30,7 @@ phone font 1.0; locked sizes are minimums (D27).
 |---|---|---|---|---|
 | S1 | Welcome (first launch) | `screens/welcome_screen.dart` | App start when no mode is saved | Built |
 | S2 | Simple home | `screens/simple_home.dart` | Welcome "Simple", Settings, "Simple view" buttons | Built |
-| S3 | Full home, Today tab | `screens/full_home.dart` (`TodayTab`) | Welcome "Full", Settings, "Full view" | Built |
+| S3 | Full home, Verse of the day tab (D48) | `screens/full_home.dart` (`TodayTab`) | Welcome "Full", Settings, "Full view" | Built |
 | S4 | Full home, Read tab | `screens/read_screen.dart` (`ReadTab`) | Bottom bar "Read", chapter wheel card | Built |
 | S5 | Full home, Feelings tab | `screens/feelings_screen.dart` | Bottom bar "Feelings", "Hard day?" row | Built |
 | S6 | Chapters (Simple) | `ReadTab` inside its own page | Simple "Chapters" button | Built |
@@ -126,7 +126,7 @@ Header buttons (S2 and S3, same three, 56 dp circles, D25)
 │     stops at 1× and 1.75× (D41)
 └── Settings (gear)  → S10
 
-Full home bottom bar (D23): Today · Read · Feelings
+Full home bottom bar (D23, D48): Verse of the day · Read · Feelings
    (Listen and Cards join the bar on the build where they work: Planned)
 
 Settings (S10), top to bottom
@@ -217,7 +217,7 @@ last verse. Previous does not mark it read.
 Locked: header 56 dp; body 20 px at 1x within 19 to 24 px; Next 56 dp and
 the only filled saffron button; Sanskrit present.
 
-### S3 Full home: Today tab
+### S3 Full home: Verse of the day tab (D48)
 Scrolls, 16 dp padding:
 1. Header: "Shashwat" 24 px saffron, date 14 px; Language, A+, Settings.
 2. "Simple view" chip (outlined, stadium, 48 dp) → S2.
@@ -225,7 +225,9 @@ Scrolls, 16 dp padding:
    is not today's): bookmark icon, two lines of the meaning, chevron →
    S9 at that verse.
 4. **Today card** (radius 20):
-   - Picture with a saffron "Today · 2.17" badge.
+   - Picture with a saffron "Verse of the day · 2.17" badge. One
+     self-contained item a day from `lib/data/daily_verses.dart`; a
+     horizontal swipe on the card steps through that list (D48).
    - Translation mode switch.
    - Chapter note, 14 px italic muted (where we are in the story).
    - Verse text in the chosen mode, 16 px x text size.
@@ -241,9 +243,11 @@ Scrolls, 16 dp padding:
      tab.
    - **This week** (gradual reveal): 7 day pills, "4 of 5 days. One more
      keeps the week." Never resets, never scolds.
-6. "Hard day? Find a verse" row (56 dp) → Feelings tab.
+   Under the card: Previous (outlined) and Next (teal border), 56 dp
+   BigButtons, stepping through the daily list (D48).
+6. No "Hard day?" row (removed D48: the Feelings tab is the way in).
 
-Bottom bar: Today · Read · Feelings (3 items, locked D23).
+Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23).
 
 ### S4 Read tab / S6 Chapters
 1. "Chapters" title 24 px saffron (S4 only; S6 has an app bar "Chapters").
@@ -331,7 +335,7 @@ a screen, never while audio plays, never while the swipe hint is up.
   Bengali in the app strings).
 - Goes on: using the button, a tap on the bubble, or after 12 s. It never
   opens the language sheet or changes the size by itself. Counts as seen
-  once shown. Settings, "Show tips again" (last row) brings all three back.
+  once shown. Settings, "Show tips" switch (D48) is on while any is still to come; switching it on brings all three back. The version ("Version 1.1.x (code NN)") sits under it.
 
 ### Pinch to resize (D41)
 Two fingers on the verse area of S2, S3 Today and S9: spreading by a

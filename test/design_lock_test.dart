@@ -80,7 +80,7 @@ const pictureDarkDim = 0.15;
 /// centred, so lines stay readable. No phone is that wide.
 const maxReadingWidthPx = 600.0;
 
-/// D23: bottom bar is Today, Read, Feelings.
+/// D23: bottom bar is Verse of the day (D48), Read, Feelings.
 const bottomBarItems = 3;
 
 // ---------------------------------------------------------------------------
@@ -93,7 +93,7 @@ const bottomBarItems = 3;
 const knownBreaks = <String>{
   'feelings: text 13 px "Feelings"',
   'feelings: text 13 px "Read"',
-  'feelings: text 13 px "Today"',
+  'feelings: text 13 px "Verse of the day"',
   'full: target 101x40 "Faithful"',
   'full: target 101x40 "Sanskrit"',
   'full: target 129x40 "Show full verse"',
@@ -104,14 +104,14 @@ const knownBreaks = <String>{
   'full: text 12 px "Plain"',
   'full: text 12 px "Sanskrit"',
   'full: text 12 px "Tap to switch"',
-  'full: text 12 px "Today · 2.17"',
+  'full: text 12 px "Verse of the day · 2.17"',
   'full: text 13 px "1×"',
   'full: text 13 px "Feelings"',
   'full: text 13 px "Read"',
-  'full: text 13 px "Today"',
+  'full: text 13 px "Verse of the day"',
   'read: text 13 px "Feelings"',
   'read: text 13 px "Read"',
-  'read: text 13 px "Today"',
+  'read: text 13 px "Verse of the day"',
   'settings: text 13 px "Every verse, in order, w"',
   'simple: target 129x40 "Show full verse"',
   'simple: target 48x35 "Remove from favourites"',

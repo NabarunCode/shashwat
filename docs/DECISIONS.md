@@ -779,5 +779,26 @@ Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
   "Resume" ("आगे सुनें"/"চালিয়ে শুনুন"), outlined like Listen. Audio session
   set to speech; the volume keys change media volume.
 
+### D48. Verse of the day, tips switch, version in Settings (11 Dec 2026)
+Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
+- Full view's "Today" tab is now "Verse of the day" (bn আজকের শ্লোক,
+  hi आज का श्लोक), on the tab and the card's badge. Simple view's "Today"
+  chip keeps its name.
+- It shows only self-contained items: one verse that is a complete
+  thought, or a linked group of 2 or 3 verses shown together. Never half a
+  passage, no chapter 1 battlefield verses. One item a day in a fixed
+  order from a hand-picked list (`lib/data/daily_verses.dart`, 150 items,
+  drafted by Claude, pending the scholar's review), counted from first
+  launch. Replaces D21's walk along the Wisdom path.
+- Previous and Next under the card, and a swipe on the card, step through
+  that daily list (not to the neighbouring verse number).
+- The "Hard day? Find a verse" card is gone: it duplicated the Feelings
+  tab, which stays in the bottom bar.
+- Settings: "Show tips again" becomes a "Show tips" switch like the other
+  rows: on while any tip is still to come, turns itself off once all are
+  seen; switching it on shows them again, off marks them all seen.
+- Settings shows "Version 1.1.x (code NN)" at the bottom
+  (package_info_plus, BSD), as there was no other easy way to check it.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

@@ -37,7 +37,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get languageLabel => 'ভাষা';
 
   @override
-  String get navToday => 'আজ';
+  String get navToday => 'আজকের শ্লোক';
 
   @override
   String get navRead => 'পড়ুন';
@@ -53,7 +53,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String todayBadge(String id) {
-    return 'আজ · $id';
+    return 'আজকের শ্লোক · $id';
   }
 
   @override
@@ -494,10 +494,11 @@ class AppLocalizationsBn extends AppLocalizations {
       'লেখা বড় করতে এখানে ছুঁয়ে দিন, বা দুই আঙুলে টেনে বড় করুন';
 
   @override
-  String get showTipsAgain => 'টিপসগুলো আবার দেখান';
+  String get showTipsAgain => 'টিপস দেখান';
 
   @override
-  String get showTipsAgainHint => 'সোয়াইপ, ভাষা আর লেখার মাপের ছোট ছোট টিপস।';
+  String get showTipsAgainHint =>
+      'সোয়াইপ, ভাষা আর লেখার মাপের ছোট ছোট টিপস। সব দেখা হয়ে গেলে নিজে থেকেই বন্ধ হয়ে যাবে।';
 
   @override
   String get tipsWillShow => 'টিপসগুলো আবার দেখা যাবে।';
@@ -579,4 +580,12 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get aboutAudioBody =>
       'এই গলাগুলো আমাদের নিজেদের লেখা থেকে কম্পিউটারে তৈরি, তারপর কানে শুনে যাচাই করা। বলা সংস্কৃত, ইংরেজি আর হিন্দি: AI4Bharat-এর Indic Parler-TTS (Apache 2.0)। সুরে সংস্কৃত পাঠ: IISc-র অধ্যাপক প্রথোষ এ পি-র Vagdhenu, ওঁর নিজের গলায় (Apache 2.0)। বাংলা: অ্যাপ যিনি বানিয়েছেন তাঁর নিজের গলা, AI4Bharat-এর IndicF5 দিয়ে (MIT)।';
+
+  @override
+  String appVersion(String name, String code) {
+    return 'সংস্করণ $name (কোড $code)';
+  }
+
+  @override
+  String get simpleToday => 'আজ';
 }

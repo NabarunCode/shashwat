@@ -17,10 +17,12 @@ import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
+import '../widgets/swipe_effect.dart';
 import '../widgets/weekly_rhythm.dart';
 import 'feelings_screen.dart';
 import 'read_screen.dart';
 import 'settings_screen.dart';
+import 'simple_home.dart';
 import 'verse_screen.dart';
 
 /// Full mode: bottom bar with Today, Read and Feelings. Listen and Cards
@@ -39,10 +41,7 @@ class _FullHomeState extends State<FullHome> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final pages = [
-      TodayTab(
-        onBrowse: () => setState(() => _tab = 1),
-        onFeelings: () => setState(() => _tab = 2),
-      ),
+      TodayTab(onBrowse: () => setState(() => _tab = 1)),
       const ReadTab(),
       const FeelingsScreen(),
     ];
@@ -79,13 +78,10 @@ class _FullHomeState extends State<FullHome> {
 
 /// The Today screen from design/Main.dc.html.
 class TodayTab extends StatelessWidget {
-  const TodayTab({super.key, this.onBrowse, this.onFeelings});
+  const TodayTab({super.key, this.onBrowse});
 
   /// Opens the Read tab (all chapters and verses).
   final VoidCallback? onBrowse;
-
-  /// Opens the Feelings tab ("Hard day? Find a verse").
-  final VoidCallback? onFeelings;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +89,11 @@ class TodayTab extends StatelessWidget {
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
-    final verse = library.today(state.now, state.firstLaunch);
+    final verse = library.today(
+      state.now,
+      state.firstLaunch,
+      offset: state.todayOffset,
+    );
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
 
@@ -223,7 +223,47 @@ class TodayTab extends StatelessWidget {
               _ContinueCard(verse: lastVerse),
             ],
             const SizedBox(height: 10),
-            TodayVerseCard(verse: verse),
+            // Verse of the day (D48): swipe or Previous / Next move through
+            // the daily list, one self-contained item at a time.
+            GestureDetector(
+              key: const ValueKey('daily-swipe'),
+              onHorizontalDragEnd: (d) {
+                final v = d.primaryVelocity ?? 0;
+                if (v < -200) state.todayOffset += 1;
+                if (v > 200) state.todayOffset -= 1;
+              },
+              child: AnimatedSwitcher(
+                duration: reduceMotion(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 220),
+                child: TodayVerseCard(
+                  key: ValueKey('daily-${verse.id}'),
+                  verse: verse,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: BigButton(
+                    key: const ValueKey('daily-previous'),
+                    label: l10n.previousVerse,
+                    border: Palette.line,
+                    onTap: () => state.todayOffset -= 1,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BigButton(
+                    key: const ValueKey('daily-next'),
+                    label: l10n.nextVerse,
+                    border: Palette.teal,
+                    onTap: () => state.todayOffset += 1,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             IntrinsicHeight(
               child: Row(
@@ -334,27 +374,6 @@ class TodayTab extends StatelessWidget {
                 ],
               ),
             ),
-            // Picture cards join on the build where real cards exist (D23).
-            if (onFeelings != null) ...[
-              const SizedBox(height: 10),
-              Card(
-                child: ListTile(
-                  key: const ValueKey('hard-day'),
-                  minTileHeight: 56,
-                  leading: Icon(Icons.favorite_border, color: Palette.teal),
-                  title: Text(
-                    l10n.hardDay,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Palette.teal,
-                    ),
-                  ),
-                  trailing: Icon(Icons.chevron_right, color: Palette.teal),
-                  onTap: onFeelings,
-                ),
-              ),
-            ],
           ],
         ),
       ),
