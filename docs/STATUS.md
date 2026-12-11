@@ -17,6 +17,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## Done
+- D52 (11 Dec): Full view's bar on every reading screen; screen-map test
+  walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
 - Planning docs, design mockups and the decisions log (D1 to D48) on main.

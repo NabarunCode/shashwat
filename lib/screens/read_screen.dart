@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/choice_row.dart';
+import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
 import 'verse_screen.dart';
 
@@ -131,6 +132,10 @@ class ChapterScreen extends StatelessWidget {
     final read = AppScope.state(context).readVerses;
     return Scaffold(
       appBar: AppBar(title: Text(chapter.displayName(lang))),
+      // Full view keeps its bar on every reading screen (D52).
+      bottomNavigationBar: AppScope.state(context).mode == AppMode.full
+          ? const FullNavBar(closesRoute: true)
+          : null,
       body: verses.isEmpty
           ? Center(
               child: Padding(
@@ -281,6 +286,10 @@ class FavouritesScreen extends StatelessWidget {
     ).map((g) => g.first).toList();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.favourites)),
+      // Full view keeps its bar on every reading screen (D52).
+      bottomNavigationBar: AppScope.state(context).mode == AppMode.full
+          ? const FullNavBar(closesRoute: true)
+          : null,
       body: verses.isEmpty
           ? Center(
               child: Padding(
