@@ -133,6 +133,35 @@ instead); Settings has a "Show tips" switch and the version number.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 
+## Quality standard (D50, never skip)
+Every UI or audio change is held to Nabarun's own standards, from his skills
+nabarun-web-craft and nabarun-game-juice (and nabarun-review-board for big
+reviews). In short:
+- **Right on the first pass.** He should never be the one to find a flaw.
+  Run every check below yourself before showing him anything.
+- **Judge by pixels and real use, not code.** Look at screenshots and the
+  real interaction (swipe, tap, scroll, speed, sound), not the widget tree or
+  `textContent`. Screenshot the exact frame that matters, including the
+  first frame after a transition.
+- **Motion with meaning.** Movement mirrors what happens (a verse slides in
+  from the side it comes from; it does not fade in place). Short and smooth,
+  never jumpy, and always a "Remove animations" (reduced-motion) fallback.
+  Volunteer one or two tasteful motion ideas with any UI work.
+- **Siblings behave the same.** Simple and Full view, every language, every
+  similar control: same behaviour, same animation, same sizes.
+- **Test the failure and edge paths**, not just the happy path: offline, no
+  audio yet, first launch, last verse of a chapter, longest Bengali label,
+  biggest text size, small phone with big system text, tablet.
+- **Use the full screen, uncluttered.** No dead voids or cramped corners;
+  feedback lives on the element that acted, not as permanent decoration.
+- **Contrast in light and dark.** Check every element on the surface it
+  actually sits on, in both themes. Green and red mean only right and wrong.
+- **Copy:** plain, humble, no em dashes; Bengali in Kolkata style.
+- **Give real opinions.** His suggestions are hypotheses: push back with
+  reasons when something better exists.
+- **Measure what can be measured** (loudness, sizes, contrast, overflow)
+  with a check in the pipeline, never by eye alone (D27, D38).
+
 ## UI changes (D27, never skip)
 - Before any UI change, read the decisions it touches in docs/DECISIONS.md
   and the approved sizes in `test/design_lock_test.dart`. Never shrink, move,
