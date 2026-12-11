@@ -20,6 +20,8 @@ import '../widgets/reading_controls.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/swipe_effect.dart';
+import 'settings_screen.dart';
+import 'simple_home.dart';
 
 /// Opens [verse] for reading. There are two views only, Simple and Full (D44):
 ///
@@ -112,8 +114,13 @@ class _VerseScreenState extends State<VerseScreen> {
     );
     _page = _pages.indexWhere((g) => g.any((v) => v.id == widget.initial.id));
     if (_page < 0) {
-      _pages = [library.groupOf(widget.initial), ..._pages];
-      _page = 0;
+      // A verse off the reading path (a Wisdom path reader opening a
+      // full-reading verse) goes in its place by order, so Previous and
+      // Next carry on from there instead of jumping to the start.
+      final g = library.groupOf(widget.initial);
+      final at = _pages.indexWhere((p) => p.first.order > g.first.order);
+      _page = at < 0 ? _pages.length : at;
+      _pages = [..._pages]..insert(_page, g);
     }
     _controller = PageController(initialPage: _page);
     _ready = true;
@@ -172,41 +179,34 @@ class _VerseScreenState extends State<VerseScreen> {
         // The verse number on top (it changes as you swipe), the chapter or
         // passage under it, small.
         titleSpacing: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // A long group number (1.26 to 1.30) shrinks to fit beside the
-            // header buttons instead of being cut off, as in Simple view.
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                l10n.verseTitle(context.verseLabel(group)),
-                maxLines: 1,
-              ),
-            ),
-            if (widget.title != null)
-              Text(
-                widget.title!,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13, color: Palette.muted),
-              ),
-          ],
+        // The same header as the home screens: the list it came from, then
+        // Language, A+ and Settings (D44, D46). The verse number and star
+        // sit in the page, as in Simple view.
+        title: Text(
+          // A list's own name (passage, feeling, Favourites), else the
+          // chapter of the verse on screen, which changes as you swipe.
+          widget.title ??
+              AppScope.library(context)
+                  .chapter(group.first.chapter)
+                  ?.displayName(AppScope.language(context)) ??
+              l10n.chapterTitle(context.digits(group.first.chapter)),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 17, color: Palette.saffron),
         ),
-        // Same round header buttons as the home screens (D25, D44):
-        // language and text size. Switching view lives on the home
-        // screens, where it is labelled, never as a bare icon here.
         toolbarHeight: 72,
         actions: [
-          // A group is starred on its first verse, as in Simple view.
-          FavouriteButton(verseId: group.first.id),
-          const SizedBox(width: 4),
           const LanguageButton(),
           const SizedBox(width: 8),
-          const Padding(
-            padding: EdgeInsets.only(right: 12),
-            child: TextSizeButton(),
+          const TextSizeButton(),
+          const SizedBox(width: 8),
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: SettingsButton(
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
+            ),
           ),
         ],
       ),
@@ -240,33 +240,36 @@ class _VerseScreenState extends State<VerseScreen> {
           ),
         ),
       ),
+      // The same controls as Simple view: big Previous and Next, Listen.
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              IconButton.outlined(
-                tooltip: l10n.previousVerse,
-                onPressed: _page > 0 ? () => _go(-1) : null,
-                icon: const Icon(Icons.chevron_left),
-                style: IconButton.styleFrom(
-                  minimumSize: const Size(56, 48),
-                  side: BorderSide(color: Palette.line),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: BigButton(
+                      label: l10n.previousVerse,
+                      border: Palette.line,
+                      onTap: _page > 0 ? () => _go(-1) : null,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: BigButton(
+                      label: l10n.nextVerse,
+                      border: Palette.saffron,
+                      primary: true,
+                      onTap: _page < _pages.length - 1 ? () => _go(1) : null,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              Expanded(child: ListenButton(group: group)),
-              const SizedBox(width: 10),
-              IconButton.outlined(
-                tooltip: l10n.nextVerse,
-                onPressed: _page < _pages.length - 1 ? () => _go(1) : null,
-                icon: const Icon(Icons.chevron_right),
-                style: IconButton.styleFrom(
-                  minimumSize: const Size(56, 48),
-                  side: BorderSide(color: Palette.teal, width: 2),
-                  foregroundColor: Palette.teal,
-                ),
-              ),
+              const SizedBox(height: 10),
+              ListenButton(big: true, group: group),
             ],
           ),
         ),
@@ -301,6 +304,14 @@ class _VersePage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
+        VerseHeading(
+          label: l10n.verseLabel,
+          number: id,
+          size: state.simpleTextSize,
+          favouriteId: group.first.id,
+          minNumberRow: 48,
+        ),
+        const SizedBox(height: 14),
         PictureCard(
           motif: verse.pictureMotif,
           seed: verse.id,

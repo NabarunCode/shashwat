@@ -82,7 +82,8 @@ class PictureCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if ((cardImageAsset(seed) ?? muralAsset(seed)) case final asset?)
+                if ((cardImageAsset(seed) ?? muralAsset(seed))
+                    case final asset?)
                   Image.asset(
                     asset,
                     fit: BoxFit.cover,
