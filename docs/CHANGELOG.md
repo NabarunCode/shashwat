@@ -18,6 +18,8 @@ Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Swipe from verse to verse as fast as you like: a quick second swipe now
+  moves on straight away, in both views.
 
 ## 1.1.23 (code 28), 11 Dec 2026
 - In Full view, the verse page, chapter page and Favourites keep the Verse of the day, Read and Feelings bar.

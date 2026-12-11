@@ -178,13 +178,25 @@ class _VerseScreenState extends State<VerseScreen> {
     super.dispose();
   }
 
-  void _go(int delta) => reduceMotion(context)
-      ? _controller.jumpToPage(_page + delta)
-      : _controller.animateToPage(
-          _page + delta,
-          duration: swipeDuration,
-          curve: swipeCurve,
-        );
+  // Lets a quick second flick carry on past the page still settling.
+  final _chain = SwipeChain();
+
+  // Buttons go on from where the pager is heading, so taps chain too.
+  void _go(int delta) {
+    if (!_controller.hasClients) return;
+    final to = ((_controller.page ?? _page.toDouble()).round() + delta).clamp(
+      0,
+      _pages.length - 1,
+    );
+    _chain.lastTarget = to;
+    reduceMotion(context)
+        ? _controller.jumpToPage(to)
+        : _controller.animateToPage(
+            to,
+            duration: swipeDuration,
+            curve: swipeCurve,
+          );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -268,23 +280,28 @@ class _VerseScreenState extends State<VerseScreen> {
           controller: _controller,
           hasNext: _page < _pages.length - 1,
           child: PinchTextSize(
-            child: PageView.builder(
-              controller: _controller,
-              physics: const VersePagePhysics(),
-              itemCount: _pages.length,
-              onPageChanged: (i) {
-                // Moving forward counts the verses just left as read.
-                if (i > _page) _markGroupRead(_pages[_page]);
-                AppScope.state(context).swipeHintSeen = true;
-                // Listen belongs to its page: a new page stops it.
-                ListenScope.read(context)?.stop();
-                setState(() => _page = i);
-                _markRead();
-              },
-              itemBuilder: (context, i) => SwipePageEffect(
+            child: _chain.listen(
+              child: PageView.builder(
                 controller: _controller,
-                index: i,
-                child: _VersePage(group: _pages[i]),
+                // Our physics snaps (PageView's would lose a quick second
+                // flick by rounding from where the page is in flight).
+                pageSnapping: false,
+                physics: VersePagePhysics(chain: _chain),
+                itemCount: _pages.length,
+                onPageChanged: (i) {
+                  // Moving forward counts the verses just left as read.
+                  if (i > _page) _markGroupRead(_pages[_page]);
+                  AppScope.state(context).swipeHintSeen = true;
+                  // Listen belongs to its page: a new page stops it.
+                  ListenScope.read(context)?.stop();
+                  setState(() => _page = i);
+                  _markRead();
+                },
+                itemBuilder: (context, i) => SwipePageEffect(
+                  controller: _controller,
+                  index: i,
+                  child: _VersePage(group: _pages[i]),
+                ),
               ),
             ),
           ),

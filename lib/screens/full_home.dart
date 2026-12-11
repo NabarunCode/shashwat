@@ -84,7 +84,11 @@ class _TodayTabState extends State<TodayTab>
   /// through the daily list, and the card's sideways slide in pixels.
   final _offset = ValueNotifier<int>(0);
   late final _slide = AnimationController.unbounded(vsync: this);
-  bool _busy = false;
+
+  /// A step still owed while the card slides out, and a counter that lets
+  /// a newer swipe or tap cut an older slide short.
+  int _owed = 0;
+  int _gen = 0;
 
   @override
   void dispose() {
@@ -95,57 +99,84 @@ class _TodayTabState extends State<TodayTab>
 
   double get _width => context.size?.width ?? 400;
 
+  /// Finishes any slide at once, so a new flick or tap is never ignored
+  /// while the last one settles (swipes chain like a gallery).
+  void _settleNow() {
+    _gen++;
+    _slide.stop();
+    if (_owed != 0) {
+      _offset.value += _owed;
+      _owed = 0;
+    }
+    _slide.value = 0;
+  }
+
   /// Slides the card out, steps, and slides the next one in from the other
   /// side, like Simple view's pages (D25). "Remove animations" just steps.
-  Future<void> _go(int dir) async {
-    if (_busy) return;
+  Future<void> _go(int dir, {bool fromDrag = false}) async {
+    if (!fromDrag) _settleNow();
     // Listen belongs to the verse on screen, as in Simple view: a step
     // stops it, so the old verse never plays under a new card.
     ListenScope.read(context)?.stop();
     if (reduceMotion(context)) {
-      _slide.value = 0;
+      _settleNow();
       _offset.value += dir;
       return;
     }
-    _busy = true;
+    final gen = ++_gen;
+    _owed = dir;
     try {
-      await _slide.animateTo(
-        -dir * _width,
-        duration: const Duration(milliseconds: 150),
-        curve: Curves.easeIn,
-      );
-      _offset.value += dir;
-      _slide.value = dir * _width;
-      await _slide.animateTo(
-        0,
-        duration: const Duration(milliseconds: 240),
-        curve: Curves.easeOutCubic,
-      );
+      await _slide
+          .animateTo(
+            -dir * _width,
+            duration: const Duration(milliseconds: 120),
+            curve: Curves.easeIn,
+          )
+          .orCancel;
     } on TickerCanceled {
-      // The tab went away mid-slide.
-    } finally {
-      _busy = false;
+      return; // a newer swipe settled this one
+    }
+    if (gen != _gen) return;
+    _owed = 0;
+    _offset.value += dir;
+    _slide.value = dir * _width;
+    try {
+      await _slide
+          .animateTo(
+            0,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+          )
+          .orCancel;
+    } on TickerCanceled {
+      // A newer swipe took over; it already put the card in place.
     }
   }
 
   /// The Today button: back to today's item, stopping Listen like a step.
   void _backToToday() {
+    _settleNow();
     if (_offset.value == 0) return;
     ListenScope.read(context)?.stop();
     _offset.value = 0;
   }
 
+  void _dragStart(DragStartDetails d) => _settleNow();
+
   void _dragUpdate(DragUpdateDetails d) {
-    if (_busy || reduceMotion(context)) return;
+    if (reduceMotion(context)) return;
     _slide.value += d.delta.dx;
   }
 
   void _dragEnd(DragEndDetails d) {
-    if (_busy) return;
     final v = d.primaryVelocity ?? 0;
     final x = _slide.value;
-    if (v < -300 || x < -_width / 4) return unawaited(_go(1));
-    if (v > 300 || x > _width / 4) return unawaited(_go(-1));
+    if (v < -300 || x < -_width / 4) {
+      return unawaited(_go(1, fromDrag: true));
+    }
+    if (v > 300 || x > _width / 4) {
+      return unawaited(_go(-1, fromDrag: true));
+    }
     _slide.animateTo(
       0,
       duration: const Duration(milliseconds: 200),
@@ -219,6 +250,7 @@ class _TodayTabState extends State<TodayTab>
         child: GestureDetector(
           key: const ValueKey('daily-swipe'),
           behavior: HitTestBehavior.translucent,
+          onHorizontalDragStart: _dragStart,
           onHorizontalDragUpdate: _dragUpdate,
           onHorizontalDragEnd: _dragEnd,
           child: ListView(
