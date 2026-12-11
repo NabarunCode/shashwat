@@ -21,18 +21,22 @@ class ListenButton extends StatelessWidget {
     final listen = ListenScope.of(context);
     final active = listen != null && listen.isActive(group);
     final loading = active && listen.status == ListenStatus.loading;
-    final playing = active && listen.status == ListenStatus.playing;
+    // Paused from the phone controls: looks like Listen; a tap carries on.
+    final playing =
+        active && listen.status == ListenStatus.playing && !listen.paused;
     final iconSize = big ? 24.0 : 20.0;
-    return OutlinedButton.icon(
+    final radius = BorderRadius.circular(big ? 16 : 14);
+    final button = OutlinedButton.icon(
       key: const ValueKey('listen-button'),
       style: OutlinedButton.styleFrom(
         minimumSize: Size.fromHeight(big ? 52 : 48),
-        foregroundColor: Palette.teal,
-        backgroundColor: playing ? Palette.teal.withValues(alpha: 0.12) : null,
+        // Solid teal while playing (D47, his pick B on 11 Dec).
+        foregroundColor: playing
+            ? Theme.of(context).colorScheme.surface
+            : Palette.teal,
+        backgroundColor: playing ? Palette.teal : null,
         side: BorderSide(color: Palette.teal, width: playing ? 2 : 1.5),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(big ? 16 : 14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: radius),
         textStyle: TextStyle(
           fontFamily: bodyFontOf(context),
           fontSize: big ? 18 : 15,
@@ -40,21 +44,10 @@ class ListenButton extends StatelessWidget {
         ),
       ),
       onPressed: () => _tap(context, listen),
-      icon: loading
-          ? SizedBox.square(
-              dimension: iconSize - 4,
-              child: CircularProgressIndicator(
-                // Real progress once bytes arrive (an empty ring until then).
-                value: listen.loadProgress,
-                strokeWidth: 2.5,
-                color: Palette.teal,
-                backgroundColor: Palette.teal.withValues(alpha: 0.2),
-              ),
-            )
-          : Icon(
-              playing ? Icons.stop_rounded : Icons.headphones_outlined,
-              size: iconSize,
-            ),
+      icon: Icon(
+        playing ? Icons.stop_rounded : Icons.headphones_outlined,
+        size: iconSize,
+      ),
       label: FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
@@ -70,6 +63,32 @@ class ListenButton extends StatelessWidget {
           maxLines: 1,
         ),
       ),
+    );
+    if (!loading) return button;
+    // While audio downloads, a line fills along the bottom edge (his pick,
+    // 11 Dec 2026, option B): the text and icon stay clear of it.
+    return Stack(
+      children: [
+        button,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: LinearProgressIndicator(
+                  key: const ValueKey('listen-progress-line'),
+                  // Real progress once bytes arrive (empty until then).
+                  value: listen.loadProgress ?? 0,
+                  minHeight: 4,
+                  color: Palette.teal,
+                  backgroundColor: Palette.teal.withValues(alpha: 0.2),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

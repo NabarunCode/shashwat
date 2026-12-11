@@ -50,6 +50,12 @@ class FakeBackend implements AudioBackend {
 
   @override
   Future<void> stop() async {}
+  int pauses = 0;
+  int resumes = 0;
+  @override
+  Future<void> pause() async => pauses++;
+  @override
+  Future<void> resume() async => resumes++;
   @override
   Future<void> startBed(File file, double volume) async => bed = file;
   @override
@@ -247,6 +253,78 @@ void main() {
       expect(offline.status, ListenStatus.idle);
     },
   );
+
+  test(
+    'pause from the phone controls holds before the next verse; Listen resumes',
+    () async {
+      final paths = [
+        for (final id in ['2.20', '2.21']) ...[
+          'sa-spoken/02/$id.opus',
+          'hi/02/$id.opus',
+        ],
+      ];
+      final backend = FakeBackend(
+        verseLength: const Duration(milliseconds: 200),
+      );
+      final listen = ListenController(
+        store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
+        backend: backend,
+        chapterVerseIds: (_) => ['2.20', '2.21'],
+      );
+      final group = [verse('2.20'), verse('2.21')];
+      List<Verse>? heard;
+      final run = listen.toggle(
+        group,
+        lang: ContentLanguage.hi,
+        settings: Settings()..bedOn = false,
+        onListened: (v) => heard = v,
+      );
+      while (listen.status != ListenStatus.playing) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      await listen.pause();
+      expect(listen.paused, isTrue);
+      expect(backend.pauses, 1);
+      // The first verse ends; the second must wait while paused.
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      expect(backend.played!.whereType<FileItem>().length, 2);
+      expect(listen.status, ListenStatus.playing);
+      // Tapping Listen again on the same page carries on, not stop.
+      await listen.toggle(
+        group,
+        lang: ContentLanguage.hi,
+        settings: Settings(),
+      );
+      expect(listen.paused, isFalse);
+      expect(backend.resumes, 1);
+      await run;
+      expect(backend.played!.whereType<FileItem>().length, 4);
+      expect(heard!.length, 2);
+      expect(listen.status, ListenStatus.idle);
+    },
+  );
+
+  test('stop while paused ends Listen cleanly', () async {
+    final paths = ['sa-spoken/02/2.47.opus', 'en/02/2.47.opus'];
+    final listen = ListenController(
+      store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
+      backend: FakeBackend(verseLength: const Duration(milliseconds: 200)),
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    await listen.pause();
+    await listen.stop();
+    await run.timeout(const Duration(seconds: 2));
+    expect(listen.paused, isFalse);
+    expect(listen.status, ListenStatus.idle);
+  });
 
   test('the signed address matches what the Worker checks', () {
     final f = WorkerFetcher(

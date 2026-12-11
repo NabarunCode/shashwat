@@ -123,6 +123,9 @@ Wisdom path is the default for new installs; bn "মূল শিক্ষা", 
 One verse screen (D46): Full view's verse page uses Simple's frame (header
 Language, A+, Settings; verse heading; big Previous/Next + Listen); from a
 chapter, Next runs on into the next chapter.
+Listen (D47): a line fills along the Listen button's bottom while audio
+downloads; Listen plays on after leaving the app, with Pause and Stop in the
+notification and lock screen (Play foreground-service declaration needed).
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

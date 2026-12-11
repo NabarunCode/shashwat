@@ -7,7 +7,9 @@ import 'package:path_provider/path_provider.dart';
 import 'app.dart';
 import 'audio/audio_store.dart';
 import 'audio/listen_controller.dart';
+import 'audio/media_session.dart';
 import 'data/verse_library.dart';
+import 'l10n/app_localizations.dart';
 import 'state/app_state.dart';
 import 'update/update_banner.dart';
 
@@ -52,6 +54,24 @@ Future<void> main() async {
       if (!lastBed) unawaited(listen.stopBed());
     }
   });
+  // Pause and Stop in the notification and on the lock screen; Listen
+  // keeps playing after leaving the app (11 Dec 2026).
+  unawaited(
+    ListenMediaSession.start(
+      listen,
+      titleFor: (id) {
+        final code = state.language?.name ?? 'en';
+        const bn = '০১২৩৪৫৬৭৮৯';
+        final shown = code == 'bn'
+            ? id.replaceAllMapped(
+                RegExp(r'[0-9]'),
+                (m) => bn[int.parse(m.group(0)!)],
+              )
+            : id;
+        return lookupAppLocalizations(Locale(code)).verseTitle(shown);
+      },
+    ),
+  );
   // First-use hints wait while audio plays (D41).
   listen.addListener(
     () => state.listening = listen.status != ListenStatus.idle,
