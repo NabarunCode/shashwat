@@ -97,10 +97,13 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Keep Gradle's downloads between runs: run 3 (11 Dec) failed when
+      # Maven Central answered "429 Too Many Requests" mid-build.
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - uses: subosito/flutter-action@v2
         with:
@@ -131,7 +134,14 @@ jobs:
       # and GitHub shut the job down after the tests had passed.
       - name: Build the app for the cold-start screenshot
         run: |
-          flutter build apk --debug --no-pub
+          # A download refused by Maven Central (429) clears in a minute or
+          # two; try again after a pause instead of failing the run.
+          for wait in 0 60 180; do
+            sleep "$wait"
+            flutter build apk --debug --no-pub && break
+            echo "Build attempt failed; retrying after a pause"
+          done
+          test -f build/app/outputs/flutter-apk/app-debug.apk
           cp build/app/outputs/flutter-apk/app-debug.apk build/cold-start.apk
           (cd android && ./gradlew --stop) || true
           df -h /
