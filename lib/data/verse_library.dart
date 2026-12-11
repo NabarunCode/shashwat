@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import 'daily_verses.dart';
 import 'models.dart';
 
 /// All verses and chapters, loaded once from a bundled JSON asset.
@@ -154,16 +155,22 @@ class VerseLibrary {
     return list.isEmpty ? [v] : list;
   }
 
-  /// Today's verse: walk through the Wisdom-path verses (else all standard
-  /// verses) one a day, counted from the first launch. The walk starts at
-  /// 2.11, where Krishna's teaching begins, so nobody's first days land on
-  /// the battlefield scene of chapter 1 (D21); chapter 1 comes at the end.
-  Verse today(DateTime now, DateTime firstLaunch) {
+  /// Verse of the day (D48): one self-contained item a day from
+  /// [dailyVerseIds], in order, counted from the first launch; [offset]
+  /// steps back or forward through the same list (Previous, Next, swipe).
+  /// Falls back to the old walk when the data lacks the list's verses (the
+  /// bundled sample).
+  Verse today(DateTime now, DateTime firstLaunch, {int offset = 0}) {
     final days = DateTime(now.year, now.month, now.day)
         .difference(
           DateTime(firstLaunch.year, firstLaunch.month, firstLaunch.day),
         )
         .inDays;
+    final daily = _daily ??= [for (final id in dailyVerseIds) ?byId(id)];
+    if (daily.length == dailyVerseIds.length) {
+      final n = daily.length;
+      return daily[((days.abs() + offset) % n + n) % n];
+    }
     // Never start in the middle of a group.
     final standard = verses
         .where((v) => !v.extra && (!v.isGrouped || v.groupStart == v.id))
@@ -176,8 +183,11 @@ class VerseLibrary {
     final start = list.indexWhere(
       (v) => v.chapter > 2 || (v.chapter == 2 && v.verse >= 11),
     );
-    return list[(days.abs() + (start < 0 ? 0 : start)) % list.length];
+    final n = list.length;
+    return list[((days.abs() + offset + (start < 0 ? 0 : start)) % n + n) % n];
   }
+
+  List<Verse>? _daily;
 
   static int? _parseOrder(String? id) {
     if (id == null) return null;

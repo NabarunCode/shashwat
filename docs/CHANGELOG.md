@@ -17,6 +17,8 @@ Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Today is now Verse of the day: one complete verse a day from a hand-picked list. Swipe or use Previous and Next to see others.
+- Settings shows the app version, and tips are now an on/off switch.
 
 ## 1.1.18 (code 24), 11 Dec 2026
 - Listen keeps playing when you leave the app, with Pause and Stop on the lock screen. After a call it shows Resume.

@@ -126,6 +126,10 @@ chapter, Next runs on into the next chapter.
 Listen (D47): a line fills along the Listen button's bottom while audio
 downloads; Listen plays on after leaving the app, with Pause and Stop in the
 notification and lock screen (Play foreground-service declaration needed).
+Verse of the day (D48): Full view's Today tab is "Verse of the day", one
+self-contained item a day from a hand-picked list (`lib/data/daily_verses.dart`),
+Previous/Next and swipe through that list; no "Hard day?" card (Feelings tab
+instead); Settings has a "Show tips" switch and the version number.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

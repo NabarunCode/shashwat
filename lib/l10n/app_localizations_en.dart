@@ -36,7 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageLabel => 'Language';
 
   @override
-  String get navToday => 'Today';
+  String get navToday => 'Verse of the day';
 
   @override
   String get navRead => 'Read';
@@ -52,7 +52,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String todayBadge(String id) {
-    return 'Today · $id';
+    return 'Verse of the day · $id';
   }
 
   @override
@@ -495,11 +495,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap here for bigger text, or spread two fingers on the verse';
 
   @override
-  String get showTipsAgain => 'Show tips again';
+  String get showTipsAgain => 'Show tips';
 
   @override
   String get showTipsAgainHint =>
-      'The small hints for swiping, language and text size.';
+      'Small hints for swiping, language and text size. Turns off by itself once you have seen them all.';
 
   @override
   String get tipsWillShow => 'Tips will show again.';
@@ -582,4 +582,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutAudioBody =>
       'The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker\'s own voice, through IndicF5 by AI4Bharat (MIT).';
+
+  @override
+  String appVersion(String name, String code) {
+    return 'Version $name (code $code)';
+  }
+
+  @override
+  String get simpleToday => 'Today';
 }

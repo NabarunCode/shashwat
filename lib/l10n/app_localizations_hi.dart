@@ -36,7 +36,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get languageLabel => 'भाषा';
 
   @override
-  String get navToday => 'आज';
+  String get navToday => 'आज का श्लोक';
 
   @override
   String get navRead => 'पढ़ें';
@@ -52,7 +52,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String todayBadge(String id) {
-    return 'आज · $id';
+    return 'आज का श्लोक · $id';
   }
 
   @override
@@ -494,11 +494,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'अक्षर बड़े करने के लिए यहाँ छुएँ, या दो उँगलियों से फैलाएँ';
 
   @override
-  String get showTipsAgain => 'सुझाव फिर से दिखाएँ';
+  String get showTipsAgain => 'सुझाव दिखाएँ';
 
   @override
   String get showTipsAgainHint =>
-      'स्वाइप, भाषा और अक्षरों के आकार के छोटे संकेत।';
+      'स्वाइप, भाषा और अक्षरों के आकार के छोटे संकेत। सब देख लेने पर अपने-आप बंद हो जाएगा।';
 
   @override
   String get tipsWillShow => 'सुझाव फिर से दिखेंगे।';
@@ -582,4 +582,12 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get aboutAudioBody =>
       'ये आवाज़ें हमारे अपने पाठ से कंप्यूटर द्वारा बनाई गई हैं और फिर कान से जाँची गई हैं। बोला गया संस्कृत, अंग्रेज़ी और हिंदी: AI4Bharat का Indic Parler-TTS (Apache 2.0)। संस्कृत सस्वर पाठ: IISc के प्रो. प्रथोष ए पी का Vagdhenu, उन्हीं की आवाज़ में (Apache 2.0)। बांग्ला: ऐप बनाने वाले की अपनी आवाज़, AI4Bharat के IndicF5 से (MIT)।';
+
+  @override
+  String appVersion(String name, String code) {
+    return 'संस्करण $name (कोड $code)';
+  }
+
+  @override
+  String get simpleToday => 'आज';
 }

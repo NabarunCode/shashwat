@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
 import 'package:shashwat/data/verse_library.dart';
@@ -119,6 +120,13 @@ Future<AppState> startApp(
   t.platformDispatcher.textScaleFactorTestValue = phone.fontScale;
   addTearDown(t.view.reset);
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+  PackageInfo.setMockInitialValues(
+    appName: 'Shashwat',
+    packageName: 'in.shashwat.gita',
+    version: '1.1.0',
+    buildNumber: '23',
+    buildSignature: '',
+  );
   SharedPreferences.setMockInitialValues({
     'swipe_hint_seen': true,
     'hints_seen': ['language', 'textSize'],

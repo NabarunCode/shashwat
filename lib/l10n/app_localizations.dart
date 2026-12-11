@@ -148,7 +148,7 @@ abstract class AppLocalizations {
   /// No description provided for @navToday.
   ///
   /// In en, this message translates to:
-  /// **'Today'**
+  /// **'Verse of the day'**
   String get navToday;
 
   /// No description provided for @navRead.
@@ -178,7 +178,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayBadge.
   ///
   /// In en, this message translates to:
-  /// **'Today · {id}'**
+  /// **'Verse of the day · {id}'**
   String todayBadge(String id);
 
   /// No description provided for @translationMode.
@@ -916,13 +916,13 @@ abstract class AppLocalizations {
   /// Settings row that replays the first-use hints (D41).
   ///
   /// In en, this message translates to:
-  /// **'Show tips again'**
+  /// **'Show tips'**
   String get showTipsAgain;
 
   /// Subtitle of the Show tips again row.
   ///
   /// In en, this message translates to:
-  /// **'The small hints for swiping, language and text size.'**
+  /// **'Small hints for swiping, language and text size. Turns off by itself once you have seen them all.'**
   String get showTipsAgainHint;
 
   /// Snack bar after Show tips again.
@@ -1068,6 +1068,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The voices are made by computer from our own text, then checked by ear. Spoken Sanskrit, English and Hindi: Indic Parler-TTS by AI4Bharat (Apache 2.0). Sanskrit chant: Vagdhenu by Prof. Prathosh A P, IISc, in his own voice (Apache 2.0). Bengali: the app maker\'s own voice, through IndicF5 by AI4Bharat (MIT).'**
   String get aboutAudioBody;
+
+  /// Bottom of Settings (D48): version name and Play version code.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {name} (code {code})'**
+  String appVersion(String name, String code);
+
+  /// Simple view chip back to today's verse (unchanged by D48).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get simpleToday;
 }
 
 class _AppLocalizationsDelegate

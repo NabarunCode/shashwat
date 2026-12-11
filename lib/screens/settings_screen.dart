@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../state/app_state.dart';
 import '../state/scope.dart';
@@ -10,6 +11,11 @@ import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import 'read_screen.dart';
+
+/// Read once; null where the platform has no answer (plain widget tests).
+final Future<PackageInfo?> _packageInfo = PackageInfo.fromPlatform()
+    .then<PackageInfo?>((i) => i)
+    .catchError((Object _) => null);
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -128,22 +134,35 @@ class SettingsScreen extends StatelessWidget {
               context,
             ).push(MaterialPageRoute(builder: (_) => const AboutTextsScreen())),
           ),
-          // Last row: replays the swipe, language and text size hints (D41).
-          ListTile(
-            key: const ValueKey('show-tips-again'),
+          // Tips (D41) as a switch like the rows above (D48): on while any
+          // tip is still to come; turning it on shows them all again.
+          SwitchListTile(
+            key: const ValueKey('show-tips'),
             contentPadding: EdgeInsets.zero,
-            minTileHeight: 56,
-            leading: Icon(Icons.lightbulb_outline, color: Palette.teal),
             title: Text(l10n.showTipsAgain),
             subtitle: Text(
               l10n.showTipsAgainHint,
               style: TextStyle(color: Palette.muted),
             ),
-            onTap: () {
-              state.resetHints();
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(l10n.tipsWillShow)));
+            value: state.tipsOn,
+            onChanged: (v) => state.tipsOn = v,
+          ),
+          // The version, so readers and testers can tell which build they
+          // have (D48).
+          FutureBuilder<PackageInfo?>(
+            future: _packageInfo,
+            builder: (context, snap) {
+              final info = snap.data;
+              if (info == null) return const SizedBox(height: 16);
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Center(
+                  child: Text(
+                    l10n.appVersion(info.version, info.buildNumber),
+                    style: TextStyle(fontSize: 15, color: Palette.muted),
+                  ),
+                ),
+              );
             },
           ),
           if (library.isSample)

@@ -115,21 +115,30 @@ void main() {
     await _wait(t, 13);
   });
 
-  testWidgets('Settings "Show tips again" brings every hint back', (t) async {
+  testWidgets('Settings "Show tips" switch brings every hint back (D48)', (
+    t,
+  ) async {
     final state = await startApp(t, Phone.normal, {
       ...readerPrefs(mode: 'full', lang: 'en', dark: true),
       'opens': 4,
     });
     await t.tap(find.byType(SettingsButton));
     await t.pumpAndSettle();
-    final row = find.byKey(const ValueKey('show-tips-again'));
+    final row = find.byKey(const ValueKey('show-tips'));
     await t.scrollUntilVisible(row, 200);
+    expect(state.tipsOn, isFalse);
     await t.tap(row);
     await t.pumpAndSettle();
     expect(state.swipeHintSeen, isFalse);
     expect(state.hintSeen(HintKind.language), isFalse);
     expect(state.hintSeen(HintKind.textSize), isFalse);
+    expect(state.tipsOn, isTrue);
     expect(find.byType(SettingsScreen), findsOneWidget);
+    // Off again marks every tip seen.
+    await t.tap(row);
+    await t.pumpAndSettle();
+    expect(state.swipeHintSeen, isTrue);
+    expect(state.tipsOn, isFalse);
   });
 
   group('pinch to resize', () {
