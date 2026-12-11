@@ -132,6 +132,10 @@ Previous/Next and swipe through that list; no "Hard day?" card (Feelings tab
 instead); Settings has a "Show tips" switch and the version number.
 Translation chips follow the language (D51): Hindi and Bengali show Sanskrit
 and Plain only (no own Faithful yet; 1922 is English); English keeps all four.
+Emulator robot (D52): before a release, a robot on two emulators taps every
+button in Simple and Full view (en, hi, bn) and reports crashes, dead ends and
+Full screens without the bottom bar; report-only (no failure emails) until
+several green runs in a row, then a gate.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

@@ -72,6 +72,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - PR #32: audio loudness tools (`tools/audio/`, D38), open.
 - PR #8: store listing text, privacy policy and graphics into the repo, open.
 - Recruiting testers: need 12+ opted in for 14 days.
+- Emulator robot (D52): taps every button in Simple and Full view on two
+  emulators; report-only while it collects green runs, then a release gate.
 
 ## Audio (Listen) so far
 - Listen and the Cloudflare side (D42) first shipped in code 21 (10 Dec).

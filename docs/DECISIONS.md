@@ -837,5 +837,29 @@ returns in a language once every entry has its own text there
 (test/modes_follow_language_test.dart). Standing review rule 5 in
 docs/RELEASE-REVIEW.md: every mode and label follows the chosen language.
 
+### D52. The emulator robot: tap every button before a release (11 Dec 2026)
+Nabarun found on 11 Dec that Full view "Continue where you left off" opens
+a screen without Full view's bottom bar. He approved (11 Dec) bringing the
+emulator test back as a robot, on two conditions: it becomes a gate only
+after several green runs in a row, and he gets no failure emails while it
+is being stabilised.
+- `integration_test/robot.dart`: starts the app in Simple and Full view, in
+  English, Hindi and Bengali; finds every tappable thing on each screen
+  (scrolling down to see all of it), taps it, follows it, screenshots each
+  new screen, and goes back with the back arrow or the phone's Back.
+- Fails on: any Flutter error (including text overflow), a dead end (Back
+  does not return), a Full view screen without the Today / Read / Feelings
+  bar (his decision on 11 Dec: the bar on every Full view screen; Settings
+  follows whatever that PR does), a button that cannot be reached. Lists as
+  warnings: no back arrow on a pushed screen, an unlabelled button, an
+  animation that never stops.
+- Runs on the two D16 emulators (`emulator-test.yml`), by hand and per
+  release build, never per PR. Gate off until stable: findings go to the
+  run summary, and a broken job does not fail the run, so no email. Repo is
+  public, so the minutes are free.
+- The same walk runs on the computer in about 2 minutes
+  (`flutter test --tags robot test/robot_test.dart`), for checking the
+  robot itself; PR checks skip it.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
