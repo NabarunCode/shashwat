@@ -758,8 +758,8 @@ Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
   "Getting audio NN%", and a 4 dp teal line fills along its bottom edge
   (option B). The old ring next to the text is gone (he found it the same
   colour as the text, with no gap).
-- Once audio plays the button turns light teal with a stop icon and
-  "Stop", as before (option A of the colour question, pending his reply).
+- Once audio plays the button turns solid teal with a stop icon and
+  "Stop" in the page colour (his pick B, 11 Dec, over a light teal tint).
 - Listen keeps playing after leaving the app or locking the phone. The
   notification and lock screen show the verse ("Verse 2.47") with Pause
   or Play and Stop; a headset button pauses too. Pausing holds the verse
