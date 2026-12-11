@@ -127,6 +127,9 @@ Header buttons (S2 and S3, same three, 56 dp circles, D25)
 └── Settings (gear)  → S10
 
 Full home bottom bar (D23, D48): Verse of the day · Read · Feelings
+   Shown on every Full reading screen too (D52): the verse screen (S9), a
+   chapter page and Favourites. A tab tap there closes the page and lands
+   on that tab; Back returns to where the reader came from.
    (Listen and Cards join the bar on the build where they work: Planned)
 
 Settings (S10), top to bottom
@@ -284,6 +287,7 @@ favourite. Tap → S9, swiping within this list.
   (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
 - **Bottom bar**: same as S2 (D46): Previous (outlined) and Next (filled
   saffron), 56 dp high, 19 px, side by side; Listen full width under them.
+  Under them, Full view's own bar: Verse of the day · Read · Feelings (D52).
 - **Swipe range**: from a chapter, Next runs on into the next chapter, as
   on S2 (D46). From a passage, a feeling or Favourites it stays in that
   list. A verse off the reading path is placed by order, so Next carries on
@@ -449,3 +453,11 @@ on the page, a step rebuilds only the verse (no app-wide rebuild), and
 "Remove animations" makes every step a jump. `test/simple_full_parity_test.dart`
 checks the cost and the swipe on Simple home, Full Verse of the day and the
 verse screen; add any new verse-stepping screen to its list.
+
+## Screen map (D52, after code 27)
+Every way into a verse is listed in `test/screen_map_test.dart` and walked
+in both views and all three languages. In Full view each one must open the
+verse screen with the bar, Previous/Next, Listen and the header, Back must
+land on the screen it came from (with the bar), and a tab tap must close the
+verse. In Simple view each one must land on Simple home with its Chapters
+row. Add any new entry point or screen to that registry.

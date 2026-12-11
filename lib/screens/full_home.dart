@@ -13,6 +13,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
+import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/language_picker.dart';
@@ -39,43 +40,29 @@ class FullHome extends StatefulWidget {
 }
 
 class _FullHomeState extends State<FullHome> {
-  int _tab = 0;
+  @override
+  void initState() {
+    super.initState();
+    // Full view opens on Today.
+    fullTab.value = 0;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final pages = [
-      TodayTab(onBrowse: () => setState(() => _tab = 1)),
+      TodayTab(onBrowse: () => fullTab.value = 1),
       const ReadTab(),
       const FeelingsScreen(),
     ];
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(index: _tab, children: pages),
-      ),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: Palette.line)),
-        ),
-        child: NavigationBar(
-          selectedIndex: _tab,
-          onDestinationSelected: (i) => setState(() => _tab = i),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.wb_sunny_outlined),
-              label: l10n.navToday,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              label: l10n.navRead,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.favorite_border),
-              label: l10n.navFeelings,
-            ),
-          ],
+        child: ValueListenableBuilder<int>(
+          valueListenable: fullTab,
+          builder: (context, tab, _) =>
+              IndexedStack(index: tab, children: pages),
         ),
       ),
+      bottomNavigationBar: const FullNavBar(),
     );
   }
 }

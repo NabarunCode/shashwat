@@ -21,7 +21,11 @@ Nabarun must never be the one who finds these.
    Hindi or Bengali) is hidden in that language or clearly labelled, never
    shown silently in English or as a copy of another mode. Added 11 Dec 2026
    after Nabarun found "1922" showing English in Bengali.
-6. Each of Nabarun's past finds re-checked with the test that proves it
+6. Every screen keeps its view's way around: Full view's bar, Simple's
+   Chapters row, Back to where the reader came from
+   (test/screen_map_test.dart, D52). Added after Nabarun found "Continue"
+   opening a page with no Full view bar.
+7. Each of Nabarun's past finds re-checked with the test that proves it
    (docs/review-2026-12-code23/round2-final/OWNER_FINDS.md).
-7. Release notes under "Unreleased" fit Play's 500 characters and start
+8. Release notes under "Unreleased" fit Play's 500 characters and start
    after the last code uploaded.

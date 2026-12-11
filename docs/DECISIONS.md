@@ -837,5 +837,16 @@ returns in a language once every entry has its own text there
 (test/modes_follow_language_test.dart). Standing review rule 5 in
 docs/RELEASE-REVIEW.md: every mode and label follows the chosen language.
 
+### D52. Full view keeps its bar on every reading screen (11 Dec 2026)
+Nabarun found on code 27 that "Continue where you left off" opened a verse
+screen with no Full view bar, which felt like Simple view. It was the D46
+verse screen, which every Full entry point opens, and the chapter page and
+Favourites had no bar either. He chose (decision card): Verse of the day ·
+Read · Feelings on every Full reading screen; a tab tap closes the page
+and lands on that tab; about 80 dp less reading space on small phones with
+big text, accepted. Guard: `test/screen_map_test.dart`, one registry of
+every entry point x Simple/Full x en/hi/bn. The bar keeps its 13 px labels
+(a known D23 break, listed for the verse screen like the home tabs).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

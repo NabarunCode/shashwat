@@ -10,6 +10,7 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/first_use_hints.dart';
+import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/listen_button.dart';
@@ -189,6 +190,40 @@ class _VerseScreenState extends State<VerseScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final group = _pages[_page];
+    final full = AppScope.state(context).mode == AppMode.full;
+    final controls = SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: BigButton(
+                    label: l10n.previousVerse,
+                    border: Palette.line,
+                    onTap: _page > 0 ? () => _go(-1) : null,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BigButton(
+                    label: l10n.nextVerse,
+                    border: Palette.saffron,
+                    primary: true,
+                    onTap: _page < _pages.length - 1 ? () => _go(1) : null,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ListenButton(big: true, group: group),
+          ],
+        ),
+      ),
+    );
     return Scaffold(
       appBar: AppBar(
         // The verse number on top (it changes as you swipe), the chapter or
@@ -256,39 +291,21 @@ class _VerseScreenState extends State<VerseScreen> {
         ),
       ),
       // The same controls as Simple view: big Previous and Next, Listen.
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: BigButton(
-                      label: l10n.previousVerse,
-                      border: Palette.line,
-                      onTap: _page > 0 ? () => _go(-1) : null,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: BigButton(
-                      label: l10n.nextVerse,
-                      border: Palette.saffron,
-                      primary: true,
-                      onTap: _page < _pages.length - 1 ? () => _go(1) : null,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              ListenButton(big: true, group: group),
-            ],
-          ),
-        ),
-      ),
+      // Full view keeps its own bar under them (D52), so every Full screen
+      // has Today, Read and Feelings one tap away.
+      bottomNavigationBar: full
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                MediaQuery.removePadding(
+                  context: context,
+                  removeBottom: true,
+                  child: controls,
+                ),
+                const FullNavBar(closesRoute: true),
+              ],
+            )
+          : controls,
     );
   }
 }
