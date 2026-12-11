@@ -10,9 +10,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 
 - **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
   Nabarun confirmed it on 11 Dec.
-- **Built, not yet live: code 26** (1.1.20, PR #51 merged 11 Dec: Verse of
-  the day slides like Simple view, swipe anywhere, today's verse first).
-  Waiting on a review before it reaches testers.
+- **Built, ready to upload: code 28** (1.1.23, 11 Dec): PRs #51, #53, #54
+  and #55 (smooth Verse of the day, Listen stops on a new verse, Hindi and
+  Bengali chips Sanskrit + Plain, Full view bar on every reading screen).
+  Codes 26 and 27 were skipped.
 - Tester count: 6 on the list when last checked (8 Dec); not verified since.
   Production access needs 12 or more opted in for 14 days in a row.
 
