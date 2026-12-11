@@ -37,7 +37,7 @@ void main() {
   testWidgets('Previous, Next and swipe move through the daily list', (
     t,
   ) async {
-    final state = await startApp(t, Phone.normal, {
+    await startApp(t, Phone.normal, {
       ...readerPrefs(mode: 'full', lang: 'en', dark: false),
     });
     final lib = realLibrary;
@@ -62,7 +62,87 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(shown(), dailyVerseIds[(i + 1) % dailyVerseIds.length]);
-    expect(state.todayOffset, 1);
     expect(lib.byId(shown()), isNotNull);
+  });
+
+  String shownId(WidgetTester t) =>
+      (t.widget(find.byType(TodayVerseCard)) as TodayVerseCard).verse.id;
+
+  testWidgets('a short drag springs back to the same verse', (t) async {
+    await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'full', lang: 'en', dark: false),
+    });
+    final start = shownId(t);
+    final g = await t.startGesture(const Offset(300, 400));
+    await g.moveBy(const Offset(-20, 0));
+    await g.moveBy(const Offset(-30, 0));
+    await t.pump(const Duration(milliseconds: 400));
+    await g.up();
+    await t.pumpAndSettle();
+    expect(shownId(t), start);
+    // The card is back in place, not left half off the screen.
+    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+  });
+
+  testWidgets(
+    'fast double Next steps twice, never leaves the card off screen',
+    (t) async {
+      await startApp(t, Phone.normal, {
+        ...readerPrefs(mode: 'full', lang: 'en', dark: false),
+      });
+      final i = dailyVerseIds.indexOf(shownId(t));
+      final next = find.byKey(const ValueKey('daily-next'));
+      await t.scrollUntilVisible(next, 200);
+      await t.pumpAndSettle();
+      await t.tap(next);
+      await t.pump(const Duration(milliseconds: 50));
+      await t.tap(next); // mid-slide: ignored, not half applied
+      await t.pumpAndSettle();
+      await t.tap(next);
+      await t.pumpAndSettle();
+      expect(shownId(t), dailyVerseIds[(i + 2) % dailyVerseIds.length]);
+      expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+    },
+  );
+
+  testWidgets('after a step: plain verse number, Today button goes back', (
+    t,
+  ) async {
+    await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'full', lang: 'en', dark: false),
+    });
+    final start = shownId(t);
+    expect(find.byKey(const ValueKey('daily-today')), findsNothing);
+    await t.fling(
+      find.byKey(const ValueKey('daily-swipe')),
+      const Offset(-250, 0),
+      1200,
+    );
+    await t.pumpAndSettle();
+    expect(find.textContaining('Verse of the day ·'), findsNothing);
+    await t.ensureVisible(find.byKey(const ValueKey('daily-today')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('daily-today')));
+    await t.pumpAndSettle();
+    expect(shownId(t), start);
+    expect(find.textContaining('Verse of the day ·'), findsOneWidget);
+  });
+
+  testWidgets('Remove animations: a step jumps, nothing slides', (t) async {
+    await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'full', lang: 'en', dark: false),
+    });
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await t.pump();
+    final i = dailyVerseIds.indexOf(shownId(t));
+    final next = find.byKey(const ValueKey('daily-next'));
+    await t.scrollUntilVisible(next, 200);
+    await t.pumpAndSettle();
+    await t.tap(next);
+    await t.pump();
+    expect(shownId(t), dailyVerseIds[(i + 1) % dailyVerseIds.length]);
+    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
   });
 }

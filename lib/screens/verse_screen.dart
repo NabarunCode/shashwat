@@ -107,6 +107,7 @@ class _VerseScreenState extends State<VerseScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _state = AppScope.state(context);
     _listen = ListenScope.of(context);
     if (_ready) return;
     final library = AppScope.library(context);
@@ -131,6 +132,7 @@ class _VerseScreenState extends State<VerseScreen> {
   }
 
   Timer? _readTimer;
+  AppState? _state;
 
   /// Remembers the verse, so the app reopens here. It counts as read after
   /// 8 seconds on it, or when the reader moves on with Next (D23).
@@ -140,7 +142,9 @@ class _VerseScreenState extends State<VerseScreen> {
     // After this frame, so marking progress never rebuilds during a build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      AppScope.state(context).lastVerseId = id;
+      final state = AppScope.state(context);
+      // Quiet: the home tabs underneath learn it when this screen closes.
+      state.quietly(() => state.lastVerseId = id);
     });
     _readTimer?.cancel();
     _readTimer = Timer(const Duration(seconds: 8), () {
@@ -150,9 +154,11 @@ class _VerseScreenState extends State<VerseScreen> {
 
   void _markGroupRead(List<Verse> group) {
     final state = AppScope.state(context);
-    for (final v in group) {
-      state.markRead(v.id);
-    }
+    state.quietly(() {
+      for (final v in group) {
+        state.markRead(v.id);
+      }
+    });
   }
 
   ListenController? _listen;
@@ -160,6 +166,12 @@ class _VerseScreenState extends State<VerseScreen> {
   @override
   void dispose() {
     _readTimer?.cancel();
+    // Tell the screens underneath about the verses read here.
+    final state = _state;
+    if (state != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => state.flush());
+      WidgetsBinding.instance.scheduleFrame();
+    }
     _listen?.stop();
     _controller.dispose();
     super.dispose();
@@ -461,6 +473,7 @@ class VerseTextView extends StatelessWidget {
     required this.text,
     this.compact = false,
     this.dropSpeaker = false,
+    this.ownCredit = true,
   });
 
   final VerseText text;
@@ -468,6 +481,11 @@ class VerseTextView extends StatelessWidget {
 
   /// Leave out "Arjuna said: " when the speaker label above shows it.
   final bool dropSpeaker;
+
+  /// False on the Verse of the day card (D48): no "Translation: Shashwat
+  /// translation" line there. Other sources (the 1922 one) keep their
+  /// licence credit.
+  final bool ownCredit;
 
   @override
   Widget build(BuildContext context) {
@@ -502,7 +520,7 @@ class VerseTextView extends StatelessWidget {
           const SizedBox(height: 6),
           Text(note, style: TextStyle(fontSize: 14, color: Palette.muted)),
         ],
-        TranslationCredit(text: text),
+        TranslationCredit(text: text, ownCredit: ownCredit),
       ],
     );
   }
@@ -593,15 +611,24 @@ class GroupTextView extends StatelessWidget {
 
 /// "Translation: Annie Besant, 1922" under a translation that names its source.
 class TranslationCredit extends StatelessWidget {
-  const TranslationCredit({super.key, required this.text, this.fontSize = 14});
+  const TranslationCredit({
+    super.key,
+    required this.text,
+    this.fontSize = 14,
+    this.ownCredit = true,
+  });
 
   final VerseText text;
   final double fontSize;
+  final bool ownCredit;
 
   @override
   Widget build(BuildContext context) {
     final source = AppScope.library(context).source(text.sourceId);
     if (source == null || text.isEmpty) return const SizedBox.shrink();
+    if (!ownCredit && source.id.endsWith('-shashwat')) {
+      return const SizedBox.shrink();
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Text(

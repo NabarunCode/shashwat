@@ -482,6 +482,8 @@ void main() {
           readerPrefs(mode: 'full', lang: 'en', dark: false),
         );
         checkPicture(t, 'full ${phone.name}');
+        await t.ensureVisible(find.byType(FilledButton).first);
+        await t.pumpAndSettle();
         await t.tap(find.byType(FilledButton).first);
         await t.pumpAndSettle();
         checkPicture(t, 'verse ${phone.name}');

@@ -799,6 +799,19 @@ Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
   seen; switching it on shows them again, off marks them all seen.
 - Settings shows "Version 1.1.x (code NN)" at the bottom
   (package_info_plus, BSD), as there was no other easy way to check it.
+- Fix after code 25 (11 Dec, his phone test, review board UI/UX,
+  Experience, Technical; his pick on the card): the step slides like
+  Simple's pages (follows the finger, springs back on a short drag, next
+  card already decoded) instead of fading in place, and a swipe works
+  anywhere on the tab. The step no longer rebuilds the whole app (2,019
+  widgets to about 340). The Continue card moves below Previous/Next, the
+  card drops the chapter note and the own-translation credit line (the
+  1922 licence credit stays), and after a step the badge shows "Verse
+  2.18" with a "Today" button back. Parity guard:
+  test/simple_full_parity_test.dart fails if a step in Full costs far more
+  than in Simple, or if a swipe at the top, middle, bottom or side of any
+  verse screen does nothing. The verse screen (S9) pages quietly too
+  (6,013 widgets to 963), telling the home tabs when it closes.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
