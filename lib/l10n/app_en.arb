@@ -286,7 +286,7 @@
   "aboutClassicTitle": "1922 translation",
   "aboutClassicBody": "Annie Besant's English translation, Madras, 1922. It is in the public domain.",
   "aboutPicturesTitle": "Pictures",
-  "aboutPicturesBody": "Simple drawings made for this app. Picture cards for each verse come later.",
+  "aboutPicturesBody": "Picture cards for the best-known verses, and a picture of each chapter's speaker for the rest. Made with open image models (Apache 2.0) and checked by hand. Krishna is shown only through symbols, such as the flute.",
   "readToday": "Read today",
   "tomorrowVerse": "Tomorrow: {id}",
   "@tomorrowVerse": {

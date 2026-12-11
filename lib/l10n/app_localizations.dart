@@ -826,7 +826,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutPicturesBody.
   ///
   /// In en, this message translates to:
-  /// **'Simple drawings made for this app. Picture cards for each verse come later.'**
+  /// **'Picture cards for the best-known verses, and a picture of each chapter\'s speaker for the rest. Made with open image models (Apache 2.0) and checked by hand. Krishna is shown only through symbols, such as the flute.'**
   String get aboutPicturesBody;
 
   /// No description provided for @readToday.
