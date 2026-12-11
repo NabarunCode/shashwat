@@ -269,6 +269,7 @@ void main() {
     final first = controller(backend);
     await timeToSound(first, '2.47', ContentLanguage.hi, SanskritVoice.spoken);
     await first.stop();
+    await first.store.flushIndex();
     // A new open of the app; every request now hangs.
     worker.hang = 1000;
     final again = controller(

@@ -313,8 +313,12 @@ class AppState extends ChangeNotifier implements ListenSettings {
   set listening(bool v) {
     if (v == _listening) return;
     _listening = v;
+    final hiding = v && _activeHint != null;
     if (v) _activeHint = null;
-    notifyListeners();
+    // Only the first-use hints care. Once every hint is seen, Listen
+    // starting or stopping changes nothing on screen, so it no longer
+    // rebuilds the app (perf audit, 11 Dec 2026).
+    if (hiding || HintKind.values.any((k) => !hintSeen(k))) notifyListeners();
   }
 
   bool hintSeen(HintKind k) =>

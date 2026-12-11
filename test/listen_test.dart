@@ -127,6 +127,7 @@ void main() {
       final f = await store.ensure('en/02/2.47.opus');
       expect(f.path, endsWith('/v1/en/02/2.47.opus'));
       expect(await f.readAsString(), 'audio of en/02/2.47.opus');
+      await store.flushIndex();
 
       // A new open of the app, offline: plays from the phone.
       final offline = FakeFetcher(files)..offline = true;
