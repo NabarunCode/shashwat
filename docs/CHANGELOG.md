@@ -23,6 +23,7 @@ this line after each upload; the next hand-off lists every entry above it.
 - Reinstalling the app now starts fresh, without old settings or reading place.
 - One verse screen everywhere: in Full view a verse has the same header, big Previous and Next, and Listen as Simple view.
 - From a chapter, Next carries on into the next chapter.
+- In Simple view, a passage or your Favourites now go through every verse in order, on the Wisdom path too.
 - Simpler chapter list: each chapter shows its name and verse count; its summary is at the top of the chapter.
 - New readers start on the Wisdom path, the Gita's core teaching. Full reading is one tap away.
 

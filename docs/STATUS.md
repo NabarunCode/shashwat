@@ -52,8 +52,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- One verse screen (D46): pull request for code 23. D45 (simpler Chapters,
-  Wisdom path default) merged for code 23; D44 shipped in code 22.
+- One verse screen (D46) and D45 (simpler Chapters, Wisdom path default)
+  merged for code 23; D44 shipped in code 22. Code 23 review blocker B2
+  (Simple view walks a whole passage or Favourites): pull request open.
 - First-use hints and pinch to resize text (D41): pull request open,
   waiting for Nabarun's OK on the before/after pictures.
 - Listen audio (D31, D33): all 700 verses to be rendered on Hugging Face
