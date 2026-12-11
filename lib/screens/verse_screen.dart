@@ -302,7 +302,7 @@ class _VersePage extends StatelessWidget {
     final l10n = context.l10n;
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
-    final mode = state.translationMode;
+    final mode = modeIn(state.translationMode, lang);
     final verse = group.first;
     final id = context.verseLabel(group);
     final useBengali = lang == ContentLanguage.bn && verse.bengali != null;

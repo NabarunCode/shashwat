@@ -130,6 +130,8 @@ Verse of the day (D48): Full view's Today tab is "Verse of the day", one
 self-contained item a day from a hand-picked list (`lib/data/daily_verses.dart`),
 Previous/Next and swipe through that list; no "Hard day?" card (Feelings tab
 instead); Settings has a "Show tips" switch and the version number.
+Translation chips follow the language (D51): Hindi and Bengali show Sanskrit
+and Plain only (no own Faithful yet; 1922 is English); English keeps all four.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

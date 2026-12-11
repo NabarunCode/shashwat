@@ -593,7 +593,7 @@ class TodayVerseCard extends StatelessWidget {
     final l10n = context.l10n;
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
-    final mode = state.translationMode;
+    final mode = modeIn(state.translationMode, lang);
     final library = AppScope.library(context);
     final group = library.groupOf(verse);
     final readToday = group.every((v) => state.readVerses.contains(v.id));

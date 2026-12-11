@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../state/scope.dart';
 import '../theme.dart';
 import 'l10n_ext.dart';
 
@@ -11,6 +12,24 @@ const shownModes = [
   TranslationMode.plain,
   TranslationMode.classic,
 ];
+
+/// Every chip must follow the chosen language. Hindi and Bengali have our
+/// own Plain only (D22): their Faithful is not written yet, and 1922 is
+/// Annie Besant's English (D8). So there they show Sanskrit and Plain; the
+/// guard test/modes_follow_language_test.dart checks every chip has real
+/// text in its language for all 701 entries.
+List<TranslationMode> modesFor(ContentLanguage lang) => [
+  for (final m in shownModes)
+    if (lang == ContentLanguage.en ||
+        m == TranslationMode.sanskrit ||
+        m == TranslationMode.plain)
+      m,
+];
+
+/// The mode to show in [lang]: a saved Faithful or 1922 choice reads as
+/// Plain in Hindi and Bengali, and comes back on returning to English.
+TranslationMode modeIn(TranslationMode m, ContentLanguage lang) =>
+    modesFor(lang).contains(m) ? m : TranslationMode.plain;
 
 /// The translation mode switch from the mockup.
 class TranslationModeSwitch extends StatelessWidget {
@@ -69,7 +88,7 @@ class TranslationModeSwitch extends StatelessWidget {
             children: [
               // Each segment is as wide as its label needs, so a long one
               // like "Everyday" is never squeezed or clipped.
-              for (final m in shownModes)
+              for (final m in modesFor(AppScope.language(context)))
                 Expanded(
                   flex: _label(context, m).length + 3,
                   child: Semantics(
