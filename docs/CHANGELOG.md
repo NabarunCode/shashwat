@@ -17,14 +17,11 @@ Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
-- Listen keeps playing when you leave the app, with Pause and Stop on the lock screen.
-- After a phone call, Listen shows Resume.
-- Verses you already have play at once, even offline.
-- A line on the Listen button shows download progress.
-- One verse screen everywhere: big Previous, Next and Listen. Next carries on into the next chapter.
+- Listen keeps playing when you leave the app, with Pause and Stop on the lock screen. After a call it shows Resume.
+- Verses you already have play at once, even offline. A line on Listen shows download progress.
+- One verse screen everywhere. Next carries on into the next chapter.
 - Simpler chapter list. New readers start on the Wisdom path. Passages and Favourites show every verse.
-- Today shows the new day's verse when you reopen the app.
-- Reinstalling starts fresh.
+- Today shows the new day's verse when you reopen the app. Reinstalling starts fresh.
 
 ## 1.1.10 (code 22), 10 Dec 2026
 - Listen starts in a second or two: your verse downloads first, and the Listen button shows how much has arrived.
