@@ -17,6 +17,8 @@ Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+
+## 1.1.20 (code 26), 11 Dec 2026
 - Verse of the day slides smoothly like Simple view, and you can swipe anywhere on the page. Today's verse comes first, with a Today button after you move.
 
 ## 1.1.19 (code 25), 11 Dec 2026
