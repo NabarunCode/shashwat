@@ -729,5 +729,28 @@ then chose the Wisdom path as the default (decision card, 10 Dec).
 - Design lock: a list row half hidden under the bottom bar is not judged
   as a small tap target (it is a full-size row, cut by the list's edge).
 
+### D46. One verse screen: Full view's verse page uses Simple's frame (11 Dec 2026)
+On code 22 Nabarun still saw three verse screens ("simple, full and the
+extra screen" from the Wisdom path or the reading paths). He saw before/
+after pairs (Wisdom path verse, Today > Read the verse in Bengali dark,
+small phone big text in Hindi, Simple and Full side by side) and said OK
+on 11 Dec.
+- Full view's verse page (S9) has Simple's frame: header Language, A+,
+  Settings (back arrow and list or chapter name on the left); the verse
+  heading with number and star; big Previous and Next with Listen under
+  them. Only the body's Full extras differ (translation mode, roman line,
+  word meanings).
+- From a chapter, Next runs on into the next chapter as in Simple; the
+  header shows the chapter of the verse on screen. Passages, feelings and
+  Favourites stay bounded lists.
+- A verse off the reading path is placed by order in the swipe list, so
+  Next carries on from it instead of jumping to 1.1 (review DAT-03).
+- The star's number row is at least 48 dp on S9, so the star stays a full
+  tap target (it was 48 dp in the old app bar).
+- Full view's Today tab stays a dashboard: "Read the verse" opens S9.
+- A new test opens a verse from every entry point (Today, Continue,
+  passage, chapter, Favourites, Feelings) in all three languages and
+  checks the same header and controls as Simple home.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

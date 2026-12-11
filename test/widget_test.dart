@@ -129,7 +129,7 @@ void main() {
     expect(state.readVerses, isEmpty);
     await tester.pump(const Duration(seconds: 9));
     expect(state.readVerses, hasLength(1));
-    await tester.tap(find.byTooltip('Next'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(state.readVerses, hasLength(1));
     await tester.pump(const Duration(seconds: 9));

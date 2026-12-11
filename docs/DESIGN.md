@@ -150,7 +150,7 @@ Read (S4) and Chapters (S6)
 ├── Favourites (count)  → S8
 └── Chapters 1 to 18  → S7 → verse rows → S9
 
-Verse screen (S9, Full view only) app bar: Back · Verse number · Star · Language · A+
+Verse screen (S9, Full view only) app bar: Back · List or chapter name · Language · A+ · Settings (D46)
 ```
 
 ---
@@ -263,18 +263,24 @@ favourite. Tap → S9, swiping within this list.
 
 ### S9 Verse screen
 - Full view only (D44); in Simple view a picked verse opens on S2.
-- **App bar** (72 dp high): back; "Verse 2.17" with the list name under
-  it (chapter, "Reading 2.11 to 2.30", feeling, Favourites), a long number
-  shrinks to fit; star; Language and A+ as 56 dp round header buttons,
-  same as S2 and S3 (D25, D44). No view-switch icon.
-- **Body** (swipes like S2, each page scrolls):
+- Same frame as Simple home (D46): only the body's Full extras differ.
+- **App bar** (72 dp high): back; the list name in saffron 17 px (passage,
+  feeling, Favourites), else the chapter of the verse on screen, changing
+  as you swipe; Language, A+ and Settings as 56 dp round header buttons,
+  same as S2 and S3 (D25, D44, D46). No view-switch icon.
+- **Body** (swipes like S2, each page scrolls): verse heading as on S2
+  ("Verse" label, number 26 px x size, star; number row at least 48 dp) →
   picture (radius 18) → "Read together: 1.26 to 1.30" for groups →
   speaker ("Krishna said", saffron) → translation mode switch → text
   19 px x size (group verses carry their own small teal numbers) →
   credit → Sanskrit 19 px x size (selectable) → roman line 15 px italic
   (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
-- **Bottom bar**: ‹ Previous (56 x 48, outlined) · Listen (quiet, fills
-  the middle) · Next › (56 x 48, teal 2 dp edge).
+- **Bottom bar**: same as S2 (D46): Previous (outlined) and Next (filled
+  saffron), 56 dp high, 19 px, side by side; Listen full width under them.
+- **Swipe range**: from a chapter, Next runs on into the next chapter, as
+  on S2 (D46). From a passage, a feeling or Favourites it stays in that
+  list. A verse off the reading path is placed by order, so Next carries on
+  from it.
 - A verse counts as read after 8 seconds on it or when moving forward.
 
 ### S5 Feelings

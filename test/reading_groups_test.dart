@@ -28,7 +28,7 @@ void main() {
     t,
   ) async {
     await openFrom(t, '1.26');
-    expect(find.text('Verse 1.26 to 1.30'), findsOneWidget);
+    expect(find.text('1.26 to 1.30'), findsOneWidget);
     final text = t
         .widget<RichText>(
           find.descendant(
@@ -41,9 +41,9 @@ void main() {
     for (final n in ['1.26', '1.27', '1.28', '1.29', '1.30']) {
       expect(text, contains(n), reason: 'verse number $n in the passage');
     }
-    await t.tap(find.byIcon(Icons.chevron_right).last);
+    await t.tap(find.text('Next'));
     await t.pumpAndSettle();
-    expect(find.text('Verse 1.31'), findsOneWidget);
+    expect(find.text('1.31'), findsOneWidget);
   });
 
   testWidgets('chapter list shows a linked group once', (t) async {
@@ -78,12 +78,12 @@ void main() {
     expect(library.passageOf(library.byId('1.1')!, wisdomOnly: true).length, 1);
     TodayVerseCard.openPassage(ctx, library.byId('1.1')!);
     await t.pumpAndSettle();
-    expect(find.text('Verse 1.1'), findsOneWidget);
+    expect(find.text('1.1'), findsOneWidget);
     // 1.1 to 1.11, with 1.2 to 1.3 and others read as groups: Next walks on
     // past 1.1 even though 1.2 is not on the Wisdom path.
-    await t.tap(find.byIcon(Icons.chevron_right).last);
+    await t.tap(find.text('Next'));
     await t.pumpAndSettle();
-    expect(find.textContaining('Verse 1.2'), findsOneWidget);
+    expect(find.text('1.2 to 1.3'), findsOneWidget);
   });
 
   testWidgets('18.66 says do not grieve in English, Hindi and Bengali', (
