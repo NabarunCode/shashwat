@@ -130,6 +130,9 @@ Verse of the day (D48): Full view's Today tab is "Verse of the day", one
 self-contained item a day from a hand-picked list (`lib/data/daily_verses.dart`),
 Previous/Next and swipe through that list; no "Hard day?" card (Feelings tab
 instead); Settings has a "Show tips" switch and the version number.
+Docs freshness (D49): a PR changing `lib/` must update docs/STATUS.md, and
+new D-numbers in code need their DECISIONS.md entry (PR check); each Play
+bundle build writes its code into STATUS.md's "Latest build" line.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

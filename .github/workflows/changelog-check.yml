@@ -1,6 +1,7 @@
 # D32: every pull request that changes the app must add reader-facing
 # release notes under "## Unreleased" in docs/CHANGELOG.md.
-name: Release notes check
+# D49: it must also keep docs/STATUS.md and docs/DECISIONS.md current.
+name: Release notes and docs check
 
 on:
   pull_request:
@@ -22,6 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # the docs check diffs against the PR base
+      - name: Status and decisions are current (D49)
+        run: tools/docs/check_docs_fresh.sh "${{ github.event.pull_request.base.sha }}"
       - name: Unreleased has notes
         run: |
           awk '/^## Unreleased/{f=1;next} /^## /{f=0} f && /^- /' docs/CHANGELOG.md > notes.md

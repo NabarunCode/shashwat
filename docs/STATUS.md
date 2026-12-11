@@ -3,11 +3,18 @@
 Updated 11 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
+Kept current by checks, not memory (D49): a PR that changes `lib/` fails
+unless it updates this file, and every Play bundle build writes its code
+and version into the "Latest build" line below.
 
 ## Where we are (11 Dec 2026)
 The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
+<!-- build:latest -->
+- **Latest build: code 26** (1.1.20, 11 Dec 2026). Filled in by the Play
+  bundle build (D49).
+<!-- /build:latest -->
 - **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
   Nabarun confirmed it on 11 Dec.
 - **Built, not yet live: code 26** (1.1.20, PR #51 merged 11 Dec: Verse of
@@ -63,6 +70,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.
 - PR #32: audio loudness tools (`tools/audio/`, D38), open.
+- PR for D49: docs freshness check (this rule), open.
 - PR #8: store listing text, privacy policy and graphics into the repo, open.
 - Recruiting testers: need 12+ opted in for 14 days.
 

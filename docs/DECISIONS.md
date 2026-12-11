@@ -813,5 +813,20 @@ Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
   verse screen does nothing. The verse screen (S9) pages quietly too
   (6,013 widgets to 963), telling the home tabs when it closes.
 
+### D49. Docs kept current by checks, not memory (11 Dec 2026)
+Nabarun found `docs/STATUS.md` a day out of date ("wat a joke"), after
+asking several times for the repo to reflect every change. From now on:
+- The PR check "Release notes and docs check" also runs
+  `tools/docs/check_docs_fresh.sh`: a PR that changes `lib/` fails unless it
+  also changes `docs/STATUS.md`, and a PR whose code mentions a decision
+  number above the last one in `docs/DECISIONS.md` fails unless it adds
+  that entry.
+- Every Play bundle build writes its code, version, date and whether it
+  was uploaded into the "Latest build" line of `docs/STATUS.md`, in the same
+  bot commit that files the changelog.
+- What only a person can know (which code is live with testers, tester
+  count) is still written by hand, and says "not verified" when unchecked.
+- Cost: a few seconds inside an existing check; no new workflow runs.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
