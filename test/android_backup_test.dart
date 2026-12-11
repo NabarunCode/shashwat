@@ -23,4 +23,27 @@ void main() {
       }
     }
   });
+
+  // Background Listen (D47): Android 14+ crashes a foreground service that
+  // has no type or lacks its permission, so Listen would die in the
+  // background. Media-session notifications need no POST_NOTIFICATIONS.
+  test('background Listen has its media playback service and permissions', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    for (final p in [
+      'FOREGROUND_SERVICE',
+      'FOREGROUND_SERVICE_MEDIA_PLAYBACK',
+      'WAKE_LOCK',
+    ]) {
+      expect(manifest, contains('android.permission.$p"'), reason: p);
+    }
+    final service = manifest
+        .split('com.ryanheise.audioservice.AudioService')[1]
+        .split('</service>')[0];
+    expect(service, contains('android:foregroundServiceType="mediaPlayback"'));
+    expect(
+      manifest,
+      contains('com.ryanheise.audioservice.MediaButtonReceiver'),
+    );
+  });
 }

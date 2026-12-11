@@ -11,6 +11,7 @@ on:
       - 'data/gita.json'
       - 'pubspec.yaml'
       - 'pubspec.lock'
+      - 'docs/CHANGELOG.md'
 
 concurrency:
   group: notes-${{ github.ref }}
@@ -30,6 +31,11 @@ jobs:
           fi
           if grep -q '—' notes.md; then
             echo "::error file=docs/CHANGELOG.md::No em dashes in release notes."
+            exit 1
+          fi
+          # The Play bundle build stops above 500 (Play's limit), so catch it here.
+          if [ "$(wc -c < notes.md)" -gt 500 ]; then
+            echo "::error file=docs/CHANGELOG.md::Unreleased notes are $(wc -c < notes.md) characters; Play allows 500. Shorten them."
             exit 1
           fi
           echo "Notes for the next build:"; cat notes.md
