@@ -52,8 +52,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- Verse of the day, Show tips switch, version in Settings (D48): pull request
-  for code 25. Daily list of 150 items awaits the scholar's review.
+- Verse of the day (D48) shipped in code 25; smooth slide, swipe anywhere
+  and lighter layout: pull request for code 26. Daily list of 150 items awaits the scholar's review.
 - One verse screen (D46) and D45 (simpler Chapters, Wisdom path default)
   merged for code 23; D44 shipped in code 22. Code 23 review blocker B2
   (Simple view walks a whole passage or Favourites): pull request open.

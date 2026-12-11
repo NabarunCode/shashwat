@@ -221,13 +221,16 @@ the only filled saffron button; Sanskrit present.
 Scrolls, 16 dp padding:
 1. Header: "Shashwat" 24 px saffron, date 14 px; Language, A+, Settings.
 2. "Simple view" chip (outlined, stadium, 48 dp) → S2.
-3. **Continue where you left off · 2.47** card (only when the last verse
+3. (moved below Previous/Next, D48) **Continue where you left off · 2.47** card (only when the last verse
    is not today's): bookmark icon, two lines of the meaning, chevron →
    S9 at that verse.
 4. **Today card** (radius 20):
-   - Picture with a saffron "Verse of the day · 2.17" badge. One
+   - Picture with a saffron "Verse of the day · 2.17" badge ("Verse 2.18"
+     after a step, with a teal "Today" button top right, 48 dp). One
      self-contained item a day from `lib/data/daily_verses.dart`; a
-     horizontal swipe on the card steps through that list (D48).
+     horizontal swipe anywhere on the tab slides the card to the next or
+     previous item, following the finger (D48). No chapter note line and no
+     own-translation credit on this card.
    - Translation mode switch.
    - Chapter note, 14 px italic muted (where we are in the story).
    - Verse text in the chosen mode, 16 px x text size.
@@ -438,3 +441,11 @@ once audio works.
 - New screen → add a row to section 1 and a node to the map.
 - Then refresh the visual flow map (link at the top; D34). Its pictures
   are the light, normal-phone goldens from `test/goldens/`.
+
+## Simple / Full parity (D48, after code 25)
+Every interaction that exists in Simple view behaves the same in Full view:
+Previous / Next slide the page (never fade in place), a swipe works anywhere
+on the page, a step rebuilds only the verse (no app-wide rebuild), and
+"Remove animations" makes every step a jump. `test/simple_full_parity_test.dart`
+checks the cost and the swipe on Simple home, Full Verse of the day and the
+verse screen; add any new verse-stepping screen to its list.

@@ -370,14 +370,37 @@ class AppState extends ChangeNotifier implements ListenSettings {
     notifyListeners();
   }
 
-  /// Verse of the day (D48): how far Previous, Next or a swipe has moved
-  /// from today's item in the daily list. Memory only.
-  int get todayOffset => _todayOffset;
-  int _todayOffset = 0;
-  set todayOffset(int v) {
-    if (v == _todayOffset) return;
-    _todayOffset = v;
+  // Quiet updates -----------------------------------------------------------
+
+  bool _quiet = false;
+  bool _pending = false;
+
+  /// Runs [change] without rebuilding every screen; [flush] tells them
+  /// later. The verse screen uses it while the reader pages, so a step
+  /// rebuilds that screen only, not the home tabs underneath (parity guard,
+  /// test/simple_full_parity_test.dart).
+  void quietly(void Function() change) {
+    _quiet = true;
+    try {
+      change();
+    } finally {
+      _quiet = false;
+    }
+    _pending = true;
+  }
+
+  /// Sends any change held back by [quietly].
+  void flush() {
+    if (!_pending) return;
+    _pending = false;
     notifyListeners();
+  }
+
+  @override
+  void notifyListeners() {
+    if (_quiet) return;
+    _pending = false;
+    super.notifyListeners();
   }
 
   /// Testers' switch (Settings, debug builds) to see every feature at once.
