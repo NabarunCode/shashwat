@@ -1,7 +1,7 @@
 # Test tags. "golden" = screenshot comparisons (test/goldens_test.dart, D27),
 # run by the UI guard workflow; the APK workflow skips them to save minutes.
 # "robot" = the tap-every-button walk on the computer (test/robot_test.dart,
-# D52), run by hand only; the APK workflow skips it too.
+# D53), run by hand only; the APK workflow skips it too.
 tags:
   golden:
   robot:

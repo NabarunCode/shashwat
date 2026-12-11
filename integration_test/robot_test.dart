@@ -1,4 +1,4 @@
-// The robot (D52) on an Android emulator: taps every reachable button in
+// The robot (D53) on an Android emulator: taps every reachable button in
 // Simple and Full view, in English, Hindi and Bengali, and screenshots each
 // new screen. Run by .github/workflows/emulator-test.yml, or by hand:
 //

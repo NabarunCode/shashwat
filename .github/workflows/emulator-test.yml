@@ -1,4 +1,4 @@
-# Tests the app on Android emulators before a release build (D16, D52).
+# Tests the app on Android emulators before a release build (D16, D53).
 #
 # Default: the robot (integration_test/robot.dart). It starts the app in
 # Simple and Full view, in English, Hindi and Bengali, taps every button and
@@ -26,7 +26,7 @@
 name: Emulator test
 
 on:
-  # D37, D52: by hand or from a release build, never on every PR.
+  # D37, D53: by hand or from a release build, never on every PR.
   workflow_dispatch:
     inputs:
       suite:

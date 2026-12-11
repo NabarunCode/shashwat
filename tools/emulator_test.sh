@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs inside the Android emulator job (.github/workflows/emulator-test.yml).
 # Usage: tools/emulator_test.sh <device-name> <font-scale> [robot|scenarios] [gate]
-# robot (default): integration_test/robot_test.dart, taps every button (D52).
+# robot (default): integration_test/robot_test.dart, taps every button (D53).
 # scenarios: integration_test/app_test.dart, the fixed walk-through (D16).
 # gate "true" makes robot problems fail the run; otherwise they are printed.
 # Leaves everything for the run's artifact in build/emulator/<device-name>/.

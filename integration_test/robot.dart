@@ -1,4 +1,4 @@
-// The robot (D52): taps every reachable button and menu of the app, follows
+// The robot (D53): taps every reachable button and menu of the app, follows
 // each one, and reports what went wrong. Shared so the same walk runs on an
 // Android emulator (integration_test/robot_test.dart, by the "Emulator test"
 // workflow) and on the computer as a plain widget test (test/robot_test.dart,
@@ -17,8 +17,8 @@
 // It records, and fails on:
 // - crash: any Flutter error, including text overflowing its box;
 // - dead end: Back does not return to the screen the robot came from;
-// - no bar: a Full view screen without the Today / Read / Feelings bar
-//   (Nabarun, 11 Dec 2026: the bar on every Full view screen);
+// - no bar: a Full view reading screen without the Verse of the day / Read /
+//   Feelings bar (D52; Settings and About the texts keep their own frame);
 // - stuck: a button the robot found but could not reach to tap.
 // Warnings (listed, never fail): a pushed screen with no back arrow on it,
 // a tappable thing with no label for screen readers, a screen whose
@@ -43,11 +43,10 @@ import 'package:shashwat/state/app_state.dart';
 typedef Shoot = Future<void> Function(WidgetTester tester, String name);
 typedef Prepare = Future<void> Function(WidgetTester tester);
 
-/// Full view screens allowed to lack the bottom bar. Nabarun decided on
-/// 11 Dec 2026 that every Full view screen has it; anything listed here is
-/// a known gap waiting for that change, reported as "known gap" instead of
-/// failing. Empty this list once the bar lands everywhere.
-const knownNoBar = <String>{};
+/// Full view screens that keep their own frame without the bottom bar: D52
+/// puts the bar on every Full *reading* screen; Settings and About the
+/// texts are not reading screens. Anything else without the bar fails.
+const noBarByDesign = <String>{'SettingsScreen', 'AboutTextsScreen'};
 
 /// Set with --dart-define=ROBOT_GATE=true to make problems fail the test.
 /// Off while the robot is being stabilised: problems are printed only, so a
@@ -615,17 +614,20 @@ class _Robot {
     if (s.state.mode?.name == 'full' && !name.contains('Welcome') && !modal) {
       final bar = find.byType(NavigationBar).hitTestable();
       if (bar.evaluate().isEmpty) {
-        final known = knownNoBar.contains(name);
+        if (noBarByDesign.contains(name)) return _shoot(s);
         findings.add(
           Finding(
-            known ? 'known gap' : 'no bar',
+            'no bar',
             where,
             'Full view screen $name has no Today / Read / Feelings bar',
-            fails: !known,
           ),
         );
       }
     }
+    await _shoot(s);
+  }
+
+  Future<void> _shoot(_Screen s) async {
     if (_shot.add(s.sig)) {
       final name =
           '$tag-${_shot.length.toString().padLeft(2, '0')}-'

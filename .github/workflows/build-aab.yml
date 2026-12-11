@@ -174,6 +174,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.ver.outputs.name }}
+          UPLOADED: ${{ steps.play.outputs.upload == 'true' && 'uploaded to Closed testing - Alpha' || 'not uploaded yet (upload the .aab by hand)' }}
         run: |
           if git ls-remote --exit-code --tags origin "v$NAME" > /dev/null; then
             echo "v$NAME already tagged (a re-run)."; exit 0
@@ -190,8 +191,13 @@ jobs:
           awk -v h="## $NAME (code ${{ github.run_number }}), $DATE" '
             /^## Unreleased/ {print; print ""; print h; next} {print}' docs/CHANGELOG.md \
             | cat -s > c.md && mv c.md docs/CHANGELOG.md
-          git add docs/CHANGELOG.md
-          git commit -m "Changelog: $NAME (code ${{ github.run_number }}) [skip ci]"
+          # Record the new build on the status page (D49).
+          awk -v l="- **Latest build: code ${{ github.run_number }}** ($NAME, $DATE). Built and $UPLOADED; testers get it after Google's review." '
+            /<!-- build:latest -->/ {print; print l; skip=1; next}
+            /<!-- \/build:latest -->/ {skip=0}
+            !skip {print}' docs/STATUS.md > s.md && mv s.md docs/STATUS.md
+          git add docs/CHANGELOG.md docs/STATUS.md
+          git commit -m "Changelog and status: $NAME (code ${{ github.run_number }}) [skip ci]"
           git push origin HEAD:main || echo "::warning::Could not push the changelog; file it by hand."
 
       - name: Say where it went

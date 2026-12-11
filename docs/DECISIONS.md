@@ -813,6 +813,20 @@ Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
   verse screen does nothing. The verse screen (S9) pages quietly too
   (6,013 widgets to 963), telling the home tabs when it closes.
 
+### D49. Docs kept current by checks, not memory (11 Dec 2026)
+Nabarun found `docs/STATUS.md` a day out of date ("wat a joke"), after
+asking several times for the repo to reflect every change. From now on:
+- The PR check "Release notes and docs check" also runs
+  `tools/docs/check_docs_fresh.sh`: a PR that changes `lib/` fails unless it
+  also changes `docs/STATUS.md`, and a PR whose code mentions a decision
+  number above the last one in `docs/DECISIONS.md` fails unless it adds
+  that entry.
+- Every Play bundle build writes its code, version, date and whether it
+  was uploaded into the "Latest build" line of `docs/STATUS.md`, in the same
+  bot commit that files the changelog.
+- What only a person can know (which code is live with testers, tester
+  count) is still written by hand, and says "not verified" when unchecked.
+- Cost: a few seconds inside an existing check; no new workflow runs.
 ### D50. Quality standard from Nabarun's skills (11 Dec 2026)
 Nabarun asked (11 Dec) that the repo hold every change to the quality bar
 in his skills nabarun-web-craft and nabarun-game-juice. Written into
@@ -823,7 +837,6 @@ meaning (slide, not fade in place), short and smooth, with a reduced-motion
 fallback; Simple and Full behave alike; test failure and edge paths; use
 the full screen without clutter; check contrast in light and dark; no em
 dashes; measure what can be measured in the pipeline.
-(D49, docs freshness checks, is in PR #52.)
 
 ### D51. Every translation chip follows the chosen language (11 Dec 2026)
 Nabarun found on code 25 that "1922" showed English after switching to
@@ -837,7 +850,18 @@ returns in a language once every entry has its own text there
 (test/modes_follow_language_test.dart). Standing review rule 5 in
 docs/RELEASE-REVIEW.md: every mode and label follows the chosen language.
 
-### D52. The emulator robot: tap every button before a release (11 Dec 2026)
+### D52. Full view keeps its bar on every reading screen (11 Dec 2026)
+Nabarun found on code 27 that "Continue where you left off" opened a verse
+screen with no Full view bar, which felt like Simple view. It was the D46
+verse screen, which every Full entry point opens, and the chapter page and
+Favourites had no bar either. He chose (decision card): Verse of the day ·
+Read · Feelings on every Full reading screen; a tab tap closes the page
+and lands on that tab; about 80 dp less reading space on small phones with
+big text, accepted. Guard: `test/screen_map_test.dart`, one registry of
+every entry point x Simple/Full x en/hi/bn. The bar keeps its 13 px labels
+(a known D23 break, listed for the verse screen like the home tabs).
+
+### D53. The emulator robot: tap every button before a release (11 Dec 2026)
 Nabarun found on 11 Dec that Full view "Continue where you left off" opens
 a screen without Full view's bottom bar. He approved (11 Dec) bringing the
 emulator test back as a robot, on two conditions: it becomes a gate only
@@ -849,8 +873,9 @@ is being stabilised.
   new screen, and goes back with the back arrow or the phone's Back.
 - Fails on: any Flutter error (including text overflow), a dead end (Back
   does not return), a Full view screen without the Today / Read / Feelings
-  bar (his decision on 11 Dec: the bar on every Full view screen; Settings
-  follows whatever that PR does), a button that cannot be reached. Lists as
+  bar on a reading screen (D52; Settings and About the texts are not
+  reading screens and keep their own frame), a button that cannot be
+  reached. Lists as
   warnings: no back arrow on a pushed screen, an unlabelled button, an
   animation that never stops.
 - Runs on the two D16 emulators (`emulator-test.yml`), by hand and per

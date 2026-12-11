@@ -130,11 +130,16 @@ Verse of the day (D48): Full view's Today tab is "Verse of the day", one
 self-contained item a day from a hand-picked list (`lib/data/daily_verses.dart`),
 Previous/Next and swipe through that list; no "Hard day?" card (Feelings tab
 instead); Settings has a "Show tips" switch and the version number.
+Docs freshness (D49): a PR changing `lib/` must update docs/STATUS.md, and
+new D-numbers in code need their DECISIONS.md entry (PR check); each Play
+bundle build writes its code into STATUS.md's "Latest build" line.
 Translation chips follow the language (D51): Hindi and Bengali show Sanskrit
 and Plain only (no own Faithful yet; 1922 is English); English keeps all four.
-Emulator robot (D52): before a release, a robot on two emulators taps every
+Full view's bar on every Full reading screen, verse screen included (D52);
+every entry point is in test/screen_map_test.dart.
+Emulator robot (D53): before a release, a robot on two emulators taps every
 button in Simple and Full view (en, hi, bn) and reports crashes, dead ends and
-Full screens without the bottom bar; report-only (no failure emails) until
+Full reading screens without the bar; report-only (no failure emails) until
 several green runs in a row, then a gate.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.

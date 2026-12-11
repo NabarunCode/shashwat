@@ -1,4 +1,4 @@
-// The robot (D52) on the computer: the same walk as on the emulator
+// The robot (D53) on the computer: the same walk as on the emulator
 // (integration_test/robot.dart), on a normal phone size with the real data.
 // Quick way to check the robot itself. Not part of the PR checks (tag
 // "robot"); run with: flutter test --tags robot test/robot_test.dart
