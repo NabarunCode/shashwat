@@ -18,6 +18,8 @@ Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+
+## 1.1.21 (code 27), 11 Dec 2026
 - Listen stops when you move to another Verse of the day, so you never hear one verse under another.
 - The Listen notification keeps its icon in every build.
 
