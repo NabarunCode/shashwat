@@ -572,6 +572,10 @@ class ListenController extends ChangeNotifier {
       }
     } on AudioFetchError {
       // Plays without the background track.
+    } on FileSystemException catch (e) {
+      // Saved audio deleted or the disk full mid-download: carry on
+      // without the track instead of an unhandled error.
+      debugLog('listen: background track not saved: $e');
     }
   }
 

@@ -182,7 +182,11 @@ void main() {
           'hi/02/$id.opus',
         ],
       ];
-      final backend = FakeBackend();
+      // Verses play long enough for the background track to arrive and
+      // start, as on a phone (a 20 ms "verse" raced the track on CI).
+      final backend = FakeBackend(
+        verseLength: const Duration(milliseconds: 300),
+      );
       final listen = ListenController(
         store: AudioStore(
           root: tmp,
