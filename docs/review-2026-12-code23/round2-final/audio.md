@@ -1,0 +1,66 @@
+# Audio and media, final check (11 Dec 2026)
+
+Read: lib/audio/* (all five), main.dart wiring, AndroidManifest.xml, MainActivity.kt, pubspec, listen_button, audio_settings,
+verse_screen / simple_home stop calls, D47, tests. Ran once: `test/media_session_test.dart test/listen_test.dart
+test/listen_timing_test.dart` -> 21 passed. Goldens not run. The real `JustAudioBackend` and `ListenMediaSession` on a phone
+are not covered by any test; everything below marked "device" needs a real Android 13+ phone before release.
+
+## Owner finds
+
+| Find | Status | Where | Proof |
+|---|---|---|---|
+| F15 Listen took 20-60 s | FIXED in code, PARTLY proven | manifest from disk at once `audio_store.dart:261-282`; 3 parallel, per-verse start `listen_controller.dart:253-300`; 5 s stall limits `audio_store.dart:64-65` | `listen_timing_test.dart` :: 'first Listen, en/hi/bn, spoken/chant: Sanskrit then meaning under 2.5 s' (6 tests), 'a verse on the phone plays at once with a dead network', 'a dead connection is dropped and retried', 'a second tap goes ahead of the chapter download'. All against a fake local server with 400 ms first byte; no real-network number exists. Residual hold-up: see AUD2-05, AUD2-06. |
+| F16 Sanskrit or meaning silent | PARTLY | missing file skipped with note `listen_controller.dart:355-366`; player error ends the run `listen_controller.dart:84-90`; 15 Bengali verses still absent from server (not checkable here) | `listen_timing_test.dart` :: 'a meaning not on the server yet: Sanskrit plays, with a note', 'a file the server lacks (404) plays the rest with a note'. No test for a file that downloads fine but will not decode (then the whole page stops with "failed"). |
+| F17 No progress shown | FIXED | 4 dp line + "Getting audio NN%" `listen_button.dart:48-100`, ticker `listen_controller.dart:312` | `listen_timing_test.dart` :: 'progress climbs from 0 to 1 while loading'; `listen_goldens_test.dart` (listen-loading-bn-light, listen-playing-en-dark; not re-run). Progress is not shown in the notification (fine, it is not playing yet). |
+| F18 No tanpura | PARTLY | `startBed` `listen_controller.dart:453-468`, `JustAudioBackend.startBed` `:112-119` (loop one, volume), Settings switch `audio_settings.dart:~92`, `main.dart:44-56` | `listen_timing_test.dart` :: first-Listen tests assert `backend.bed` path only; `listen_test.dart` group test asserts `bed` path. `FakeBackend.stopBed/setBedVolume` are empty (`listen_test.dart:62,64`), so "tanpura stops when voice ends / on Stop / on pause / volume" is unproven. Real bugs: AUD2-04. |
+| F26 Audio kept playing after leaving app | PARTLY (built, not safe) | `media_session.dart` (whole), `main.dart:58-76`, manifest service/receiver/permissions, `MainActivity : AudioServiceActivity` | `media_session_test.dart` :: 'phone controls show the verse with Pause/Play and Stop' (fake backend, no real service, no interruption, no task removal). Gaps: AUD2-01, -02, -03, -07. |
+| F27 Every tap waited on network manifest | FIXED, one leftover | `audio_store.dart:261-282` (disk copy returned, refresh unawaited); leftover `listen_controller.dart:236-243` | `listen_timing_test.dart` :: 'a verse on the phone plays at once with a dead network'. Leftover: when any file is not in the manifest (the 15 bn verses, or a page with a new verse) the tap still awaits a refresh up to 4 s if the last try is over a minute old. |
+
+Questions you asked, answered from code:
+- Stop in the notification: `ListenMediaSession.stop` -> `listen.stop()` (voice and tanpura stopped, status idle) -> `super.stop()` ends the service and removes the notification. Correct on paper, `media_session_test` checks status and playback state only. Device check needed.
+- Tanpura after the voice ends in the background: no. `_listen` calls `backend.stopBed()` when the last verse finishes (`listen_controller.dart:~392`), same as in the foreground. Leak case: AUD2-04 (pause then late bed start).
+- Swipe or Next while playing: `verse_screen.dart:229` and `_go` -> onPageChanged, `simple_home.dart:95,102` call `stop()`; Full verse dispose stops. Fine. In the background there is nothing to swipe.
+- App swiped from recents: `onTaskRemoved` -> `stop()` (`media_session.dart:95`). If the app is paused (foreground stopped by `androidStopForegroundOnPause`) Android may already have killed the process; then the notification goes with the service. Device check.
+- Delete downloaded audio while playing: `deleteAll` -> `stop()` first, then deletes. Playback stops, notification goes (status idle). Leaves the prefetch race (round-1 item 6).
+- Language or view change mid-Listen: stops (`main.dart:46-52`). Sanskrit voice switch stops. Bed off stops; bed on waits for next Listen (D47-consistent).
+
+## Round-1 items (CPM_DECISIONS 1-10, my AUD ids)
+
+| Item | Status | Where | Proof |
+|---|---|---|---|
+| 1 manifest wait (AUD-01) | FIXED (leftover in F27) | `audio_store.dart:261-282` | listen_timing_test 'a verse on the phone plays at once with a dead network'. Per-file deadline exists (25 s) but see AUD2-06. |
+| 2 audio after leaving app (AUD-02) | DECIDED-OTHERWISE: background play with controls, PR 44 / D47 | see F26 | media_session_test (partial) |
+| 3 error leaves "Getting audio" (AUD-03) | FIXED | catch in `toggle` `listen_controller.dart:223-233`; `_fetchManifest` catches everything `audio_store.dart:292-308` | no test (propose: backend that throws in `play`, expect idle + `failed` note + prefetch resumes) |
+| 4 client force-closed on retry (AUD-05) | FIXED | `_client?.close()` without force `audio_store.dart:95-98` | 'a dead connection is dropped and retried' (checks time, not that other downloads survive) |
+| 5 mid-Listen changes + tanpura leak (AUD-07) | PARTLY | stop on language/mode/voice, bed off; post-load check `listen_controller.dart:464-467` | no test (FakeBackend.stopBed is a no-op). Bed still starts while paused (AUD2-04); no fade. |
+| 6 Delete audio vs prefetch (AUD-06) | PARTLY | `_prefetchGen++` in `deleteAll` `listen_controller.dart:~609`; store still does not await `_inflight`, `fetchMissing` catches only AudioFetchError `audio_store.dart:395` | no test. An in-flight file can still land after delete and recreate the folder; a FileSystemException escapes the unawaited prefetch. |
+| 7 player errors / call / headphones (AUD-04) | PARTLY | error stream `listen_controller.dart:84-90` done; no `playingStream` sync, no `AudioSession.configure(speech)`, no `volumeControlStream` in `MainActivity.kt` | no test. See AUD2-02. |
+| 8 5xx/429 retry, "not recorded yet" (NET-03/UX-09) | PARTLY | retry flag `audio_store.dart:144`; missing files only get the generic `partial` snackbar | no test for 5xx; 404 test exists |
+| 9 ring colour (UX-01) | FIXED (decided otherwise: line, D47) | `listen_button.dart:48-100` | listen_goldens_test (goldens exist; not re-run) |
+| 10 settings survive reinstall | FIXED | `allowBackup="false"`, `data_extraction_rules.xml` | `test/android_backup_test.dart` (not re-run) |
+| AUD-08 prefetch on mobile data, warmUp every open | NOT FIXED | `listen_controller.dart:~436`, `main.dart:39`; `unmetered()` used only for Download all | no test. Still waiting for your decision (CPM open question 1). |
+| AUD-09 index memoise / failed save poisons `_saving` | NOT FIXED | `audio_store.dart:226-246` (`_saving.then` with no catchError) | no test |
+| AUD-10 15 missing bn verses | PARTLY | still snackbar, still up to 4 s refresh wait before playing | listen_timing 404 test only |
+| AUD-11 second tap cancels loading | NOT FIXED | `listen_controller.dart:193-199`, `listen_button.dart` | no test |
+| AUD-12 uploader manifest foot-gun | not checked (tools/, outside the app) | | |
+
+## New findings (ranked)
+
+[AUD2-01] P0, effort S. `AndroidManifest.xml:7-12`, `build.gradle:38` (targetSdk 36). No `POST_NOTIFICATIONS` permission is declared and nothing asks for it. On Android 13+ a target-36 app shows no notification until the permission is granted, so the "Pause and Stop in the notification" PR 44 promises may not appear at all (the foreground service still runs, audio plays on, and the reader cannot see or stop it outside the app). Not verified on a device; this is the first thing to test. Fix: add the permission, and ask once, in plain words, the first time Listen starts on Android 13+ (a one-line "Show Pause and Stop when the phone is locked?" before the system dialog); if refused, Listen still works in the app. Test on a Pixel-class Android 13/14/15 phone: play, lock, look for the card; deny, repeat. Needs a small plugin or a MethodChannel call (no new Google libs; F-Droid safe).
+
+[AUD2-02] P1, effort M. `media_session.dart:49-66`, `listen_controller.dart` (no `playingStream`). The notification and in-app button show "playing" from the controller's own flag, not the player. A phone call, another app taking audio focus, or unplugged headphones (just_audio pauses by default) leave the player silent while the notification shows Pause and the button shows Stop (round-1 AUD-04b, still open). The reader taps Pause (no-op), then Play, two taps for one problem. Worse in the background: lock screen shows "playing" over silence. Fix: in `JustAudioBackend` listen to `_voice.playingStream`; when it turns false without our own call, call `listen.pause()` state (set `_paused`, notify) and back to resume on true. Also `AudioSession.instance.configure(AudioSessionConfiguration.speech())` in main, and `volumeControlStream = STREAM_MUSIC` in `MainActivity.onCreate`. Test: fake backend that emits an external pause, expect `paused` true and notification controls [play, stop].
+
+[AUD2-03] P1, effort S. `media_session.dart:49-52`, `listen_controller.dart:253` loading phase. The foreground service only starts when `playing` becomes true. If the reader taps Listen and locks the phone or leaves while "Getting audio" is still downloading (the usual case on a slow phone, tens of seconds), Android 12+ may refuse to start a foreground service from the background, and the process can be frozen before the first verse plays. Result: Listen goes silent or the first verse never starts. Fix: while loading, publish `playing: true, processingState: loading` so the service is started while the app is still in front, or hold a short WAKE_LOCK; test by tapping Listen and pressing Home at once on a throttled network.
+
+[AUD2-04] P2, effort S. `listen_controller.dart:453-468`, `JustAudioBackend.startBed:112-119`. Pausing in the first seconds (while the tanpura downloads or loads) lets `startBed` call `bed.play()` anyway: the tanpura starts alone while the voice is paused, and in the background nothing tells the reader why there is a drone. Also `resume()` of the voice when the pause came between two verses calls `_voice.play()` on an already completed player (may replay the end of the last verse; unverified on a device), and a pause that lands inside `setAudioSources` is lost (`play()` then starts anyway). Fix: `_startBed` and `startBed` skip `play()` while `_paused`; `resume()` only plays what was actually paused (track `_voicePaused`); in `JustAudioBackend.play` check a `_pausedFlag` after `setAudioSources`. Add a test with a FakeBackend that records `bedPlaying`, pause at 50 ms, bed arrives at 200 ms.
+
+[AUD2-05] P2, effort S. `listen_controller.dart:282-287`. `fileDeadline` (25 s) wraps `pool.run(...)`, so the clock includes the time a file waits in the pool. On a slow connection with a grouped page (up to about 12 files, 3 at a time) the later verses can time out while queued although nothing is wrong, are reported as "offline", and are skipped. Fix: start the 25 s timer when the job leaves the queue (inside `pool.run`). Test: 12 files, 3 slots, each 10 s, expect all 12 play.
+
+[AUD2-06] P2, effort S. `listen_controller.dart:236-243`. Left-over network wait in F27: a page with a file missing from the manifest (15 Bengali verses incl. 18.66, the second most opened verse) still awaits a refresh up to 4 s every minute before sound. Make the refresh `unawaited` whenever a copy is on the phone. Test: manifest cached, one file missing, dead network, first sound under 1.5 s.
+
+[AUD2-07] P2, effort S. `media_session.dart:40-49`. Natural end of Listen sets state idle with empty controls but never calls `super.stop()`, so the Android service stays started with no notification until the process dies (battery and "app running in background" entries); on Android 14+ Task Manager may still list it. Also `album: 'Bhagavad Gita'` and the channel name 'Listen' are English in hi/bn. Fix: call `super.stop()` when status becomes idle after a run; localise album and channel name. Device check.
+
+[AUD2-08] P3, effort M. No test touches the real backend or the real service. Add one integration test on the emulator (D16 route): start Listen with a bundled 1 s opus, press Home, assert the media session is active with Pause and Stop, send Stop, assert it is gone; add `POST_NOTIFICATIONS` denied/granted cases. Until then every F26 line is "built, not seen".
+
+## Keep
+Disk-first manifest, three-at-a-time ordered downloads, `.part` rename with checksum, stop on page change/language/voice, partial-audio note, headset pause, onTaskRemoved stop, and the foreground-service declaration step noted in D47 (must be filed in Play Console before upload).

@@ -359,6 +359,9 @@ class ListenController extends ChangeNotifier {
   /// Longest a page waits for one file before playing what it has.
   static const fileDeadline = Duration(seconds: 25);
 
+  /// Longest wait for the server's file list when the phone has none.
+  static const firstListWait = Duration(seconds: 4);
+
   Future<void> _listen(
     int run,
     List<Verse> group,
@@ -392,7 +395,13 @@ class ListenController extends ChangeNotifier {
         if (m == null || m.files.containsKey(p)) p,
     ];
     // The copy on the phone, at once; the server is asked in the background.
-    var manifest = await store.manifest();
+    // With no copy yet (first use, or after "Delete downloaded audio"), wait
+    // at most 4 s for the list, then fetch the files without it: a file the
+    // server lacks answers 404 and plays the rest with a note.
+    var manifest = await store.manifest().timeout(
+      firstListWait,
+      onTimeout: () => null,
+    );
     // Files uploaded since: ask the server again, at most once a minute, and
     // never wait more than 4 s for it.
     if (manifest != null &&

@@ -23,6 +23,9 @@ class FakeWorker {
   final Duration firstByte;
   final int kbps;
   int hang = 0;
+
+  /// The file list never answers (a first open on a bad connection).
+  bool hangManifest = false;
   final asked = <String>[];
   late HttpServer _server;
   String get url => 'http://127.0.0.1:${_server.port}';
@@ -36,6 +39,7 @@ class FakeWorker {
         hang--;
         return; // never answers
       }
+      if (hangManifest && path == 'manifest.json') return;
       await Future<void>.delayed(firstByte);
       final body = files[path];
       if (body == null) {
@@ -299,4 +303,24 @@ void main() {
     expect(notes, contains(ListenNote.partial));
     await listen.stop();
   });
+
+  test(
+    'first ever Listen: a file list that never comes costs at most 4 s',
+    () async {
+      // Production timeouts (5 s connect and stall, 3 tries) would make the
+      // list alone take about 31 s; Listen must go ahead without it.
+      worker.hangManifest = true;
+      final listen = controller(FakeBackend());
+      final ms = await timeToSound(
+        listen,
+        '2.47',
+        ContentLanguage.en,
+        SanskritVoice.spoken,
+      );
+      // ignore: avoid_print
+      print('TIMING first ever, file list hangs: $ms ms');
+      expect(ms, lessThan(5000));
+      await listen.stop();
+    },
+  );
 }
