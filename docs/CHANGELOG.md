@@ -14,7 +14,7 @@ new", English, India). Rules (D32):
   the last code uploaded.
 
 Last code live with testers on Play: **25** (closed test, confirmed by
-Nabarun 11 Dec 2026). Codes 26 and 27 skipped; code 28 is next. Update
+Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
