@@ -515,6 +515,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listenStop => 'रोकें';
 
   @override
+  String get listenResume => 'आगे सुनें';
+
+  @override
   String get lowVolume => 'आवाज़ बहुत धीमी है। सुनने के लिए वॉल्यूम बढ़ाएँ।';
 
   @override

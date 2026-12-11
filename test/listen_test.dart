@@ -50,6 +50,14 @@ class FakeBackend implements AudioBackend {
 
   @override
   Future<void> stop() async {}
+  void Function(bool playing)? _external;
+  @override
+  set onExternalChange(void Function(bool playing)? callback) =>
+      _external = callback;
+
+  /// The phone pauses (a call) or resumes the voice by itself.
+  void external(bool playing) => _external?.call(playing);
+
   int pauses = 0;
   int resumes = 0;
   @override
@@ -303,6 +311,55 @@ void main() {
       expect(listen.status, ListenStatus.idle);
     },
   );
+
+  test('a phone call pauses the player: Listen shows paused, then follows the resume', () async {
+    final paths = [
+      for (final id in ['2.20', '2.21']) ...[
+        'sa-spoken/02/$id.opus',
+        'hi/02/$id.opus',
+      ],
+    ];
+    final backend = FakeBackend(verseLength: const Duration(milliseconds: 200));
+    final listen = ListenController(
+      store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
+      backend: backend,
+      chapterVerseIds: (_) => ['2.20', '2.21'],
+    );
+    final run = listen.toggle(
+      [verse('2.20'), verse('2.21')],
+      lang: ContentLanguage.hi,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    backend.external(false);
+    expect(listen.paused, isTrue);
+    expect(listen.status, ListenStatus.playing);
+    // We never asked the player to pause: the phone did.
+    expect(backend.pauses, 0);
+    // The next verse waits while the phone has the player paused.
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    expect(backend.played!.whereType<FileItem>().length, 2);
+    // The call ends and the player carries on by itself.
+    backend.external(true);
+    expect(listen.paused, isFalse);
+    expect(backend.resumes, 0);
+    await run;
+    expect(backend.played!.whereType<FileItem>().length, 4);
+  });
+
+  test('a phone pause before or after Listen is ignored', () async {
+    final backend = FakeBackend();
+    final listen = ListenController(
+      store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles([]))),
+      backend: backend,
+      chapterVerseIds: (_) => [],
+    );
+    backend.external(false);
+    expect(listen.paused, isFalse);
+    expect(listen.status, ListenStatus.idle);
+  });
 
   test('stop while paused ends Listen cleanly', () async {
     final paths = ['sa-spoken/02/2.47.opus', 'en/02/2.47.opus'];

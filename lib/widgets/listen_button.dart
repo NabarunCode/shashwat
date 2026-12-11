@@ -21,9 +21,12 @@ class ListenButton extends StatelessWidget {
     final listen = ListenScope.of(context);
     final active = listen != null && listen.isActive(group);
     final loading = active && listen.status == ListenStatus.loading;
-    // Paused from the phone controls: looks like Listen; a tap carries on.
     final playing =
         active && listen.status == ListenStatus.playing && !listen.paused;
+    // Paused from the notification or by a call: play icon and "Resume";
+    // a tap carries on.
+    final paused =
+        active && listen.status == ListenStatus.playing && listen.paused;
     final iconSize = big ? 24.0 : 20.0;
     final radius = BorderRadius.circular(big ? 16 : 14);
     final button = OutlinedButton.icon(
@@ -45,7 +48,11 @@ class ListenButton extends StatelessWidget {
       ),
       onPressed: () => _tap(context, listen),
       icon: Icon(
-        playing ? Icons.stop_rounded : Icons.headphones_outlined,
+        playing
+            ? Icons.stop_rounded
+            : paused
+            ? Icons.play_arrow_rounded
+            : Icons.headphones_outlined,
         size: iconSize,
       ),
       label: FittedBox(
@@ -59,6 +66,8 @@ class ListenButton extends StatelessWidget {
                 )
               : playing
               ? l10n.listenStop
+              : paused
+              ? l10n.listenResume
               : l10n.listen,
           maxLines: 1,
         ),

@@ -62,17 +62,20 @@ class ListenMediaSession extends BaseAudioHandler {
         MediaItem(id: id, title: titleFor(id), album: 'Bhagavad Gita'),
       );
     }
-    final playing = s == ListenStatus.playing && !listen.paused;
+    final loading = s == ListenStatus.loading;
+    // While "Getting audio" the service already counts as playing, so it
+    // starts while the app is in front (review AUD2-03).
+    final playing = loading || (s == ListenStatus.playing && !listen.paused);
     playbackState.add(
       playbackState.value.copyWith(
         controls: [
-          if (playing) MediaControl.pause else MediaControl.play,
+          if (!loading) playing ? MediaControl.pause : MediaControl.play,
           MediaControl.stop,
         ],
-        androidCompactActionIndices: const [0, 1],
+        androidCompactActionIndices: loading ? const [0] : const [0, 1],
         systemActions: const {},
         playing: playing,
-        processingState: s == ListenStatus.loading
+        processingState: loading
             ? AudioProcessingState.loading
             : AudioProcessingState.ready,
       ),

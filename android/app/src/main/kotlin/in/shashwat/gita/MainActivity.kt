@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Bundle
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -13,6 +14,12 @@ import io.flutter.plugin.common.MethodChannel
 /// connection is Wi-Fi or another unmetered network ("Download all audio").
 /// AudioServiceActivity lets Listen keep playing, with notification controls.
 class MainActivity : AudioServiceActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // The volume keys change the media volume, even before Listen starts.
+        volumeControlStream = AudioManager.STREAM_MUSIC
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "in.shashwat.gita/device")

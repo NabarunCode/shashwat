@@ -42,6 +42,7 @@ void main() {
   for (final (phase, lang, dark) in [
     ('loading', 'bn', false),
     ('playing', 'en', true),
+    ('paused', 'bn', false),
   ]) {
     final name = 'listen-$phase-$lang-${dark ? 'dark' : 'light'}-normal';
     testWidgets(name, (t) async {
@@ -84,12 +85,15 @@ void main() {
         final ready = phase == 'loading'
             ? (listen.loadProgress ?? 0) > 0.6
             : listen.status == ListenStatus.playing;
+        if (ready && phase == 'paused') await listen.pause();
         if (ready) break;
         await t.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 200)),
         );
       }
+      // Let colour changes on the button finish.
       await t.pump(const Duration(milliseconds: 200));
+      await t.pump(const Duration(milliseconds: 400));
       await expectLater(
         find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/$name.png'),

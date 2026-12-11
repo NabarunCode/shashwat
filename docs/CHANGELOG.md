@@ -17,6 +17,7 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- After a phone call or unplugging headphones, the Listen button shows "Resume" so you can carry on with one tap.
 - Listen keeps playing when you leave the app or lock the phone, with Pause and Stop in the notification and on the lock screen.
 - While audio downloads, a line fills along the bottom of the Listen button; once it plays, the button turns solid teal.
 - Listen plays a verse you already have straight away, even with a weak or no connection.
