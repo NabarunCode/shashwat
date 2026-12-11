@@ -150,6 +150,8 @@ Pending: on-device build route.
   label or GitHub click. Never merge with the UI guard red.
 
 ## How to work with Nabarun
+- HARD RULE (11 Dec 2026): never state anything that has not been verified.
+  If it was not checked, say "not verified" instead of guessing.
 - Verify facts (Play policy, prices, licences, dates) with a web search before
   stating them; say what could not be verified.
 - Answer every question in his message explicitly.

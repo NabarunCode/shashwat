@@ -13,7 +13,8 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
+Last code live with testers on Play: **25** (closed test, confirmed by
+Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
