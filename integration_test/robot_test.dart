@@ -4,6 +4,8 @@
 //
 //   flutter drive --driver=test_driver/integration_test.dart \
 //     --target=integration_test/robot_test.dart
+import 'package:flutter/foundation.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shashwat/data/verse_library.dart';
 
@@ -19,6 +21,24 @@ void main() {
       // swaps it for an image so screenshots work.
       await binding.convertFlutterSurfaceToImage();
     },
-    shoot: (tester, name) => binding.takeScreenshot(name),
+    shoot: (tester, name) async {
+      // On a phone the last drawn frame can lag behind the widget tree (a
+      // page still sliding in, a picture still decoding): let real time pass
+      // and draw again before taking the picture.
+      for (var i = 0; i < 3; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+      try {
+        await tester.pumpAndSettle(
+          const Duration(milliseconds: 100),
+          EnginePhase.sendSemanticsUpdate,
+          const Duration(seconds: 3),
+        );
+      } on FlutterError {
+        // A screen that animates for ever; the robot notes it separately.
+      }
+      await binding.takeScreenshot(name);
+    },
   );
 }

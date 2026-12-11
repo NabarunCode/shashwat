@@ -638,8 +638,9 @@ class _Robot {
     final here = _here();
     await _check(here, path);
     if (!_seen.add(here.sig)) return;
-    if (here.state.mode?.name != _mode || here.state.language?.name != _lang)
-      return;
+    final other =
+        here.state.mode?.name != _mode || here.state.language?.name != _lang;
+    if (other) return;
     final actions = await _actions();
     if (const bool.fromEnvironment('ROBOT_DEBUG')) {
       // ignore: avoid_print
