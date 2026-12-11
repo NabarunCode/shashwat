@@ -35,6 +35,23 @@ Future<void> main() async {
   );
   // The audio file list and background track, ready before the first tap.
   unawaited(listen.warmUp());
+  // Changing the language or the view stops Listen (it was reading the old
+  // one); turning the background sound off stops it at once, and on starts
+  // it with the next Listen.
+  var lastLang = state.language;
+  var lastMode = state.mode;
+  var lastBed = state.bedOn;
+  state.addListener(() {
+    if (state.language != lastLang || state.mode != lastMode) {
+      lastLang = state.language;
+      lastMode = state.mode;
+      unawaited(listen.stop());
+    }
+    if (state.bedOn != lastBed) {
+      lastBed = state.bedOn;
+      if (!lastBed) unawaited(listen.stopBed());
+    }
+  });
   // First-use hints wait while audio plays (D41).
   listen.addListener(
     () => state.listening = listen.status != ListenStatus.idle,

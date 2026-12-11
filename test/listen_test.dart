@@ -136,7 +136,9 @@ void main() {
         }),
       );
       final third = AudioStore(root: tmp, fetcher: FakeFetcher(changed));
-      await third.manifest();
+      // A saved copy is returned at once and refreshed in the background;
+      // wait for the server copy so the check below is not a race.
+      await third.manifest(refresh: true);
       expect(await third.has('en/02/2.47.opus'), isFalse);
       expect(
         await (await third.ensure('en/02/2.47.opus')).readAsString(),

@@ -30,11 +30,22 @@ abstract class AudioFetcher {
 }
 
 class AudioFetchError implements Exception {
-  AudioFetchError(this.message, {this.offline = false});
+  AudioFetchError(
+    this.message, {
+    this.offline = false,
+    this.retry = false,
+    this.notFound = false,
+  });
   final String message;
 
   /// No connection at all (as opposed to a server answer).
   final bool offline;
+
+  /// A busy or failing server (5xx, 429): worth another try.
+  final bool retry;
+
+  /// The server has no such file (404): not recorded or uploaded yet.
+  final bool notFound;
   @override
   String toString() => 'AudioFetchError($message)';
 }
@@ -87,8 +98,9 @@ class WorkerFetcher implements AudioFetcher {
     AudioFetchError? last;
     for (var i = 0; i < attempts; i++) {
       if (i > 0) {
-        // Drop pooled connections: the last one may have been dead.
-        _client?.close(force: true);
+        // New connections from here on: the last one may have been dead.
+        // Downloads already running on the old client finish normally.
+        _client?.close();
         _client = null;
         await Future<void>.delayed(Duration(milliseconds: 300 * i));
       }
@@ -107,7 +119,7 @@ class WorkerFetcher implements AudioFetcher {
         );
         last = e;
         // A clear answer from the server (403, 404) won't change on retry.
-        if (!e.offline) break;
+        if (!e.offline && !e.retry) break;
       }
     }
     throw last!;
@@ -120,10 +132,18 @@ class WorkerFetcher implements AudioFetcher {
     final client = _client ??= _newClient();
     try {
       final req = await client.getUrl(signedUri(path));
-      final res = await req.close().timeout(stallTimeout);
+      // After a timeout the request may still fail later (connection reset):
+      // that late error is expected and must not crash the app.
+      final answer = req.close()..ignore();
+      final res = await answer.timeout(stallTimeout);
       if (res.statusCode != 200) {
         await res.drain<void>();
-        throw AudioFetchError('HTTP ${res.statusCode} for $path');
+        final code = res.statusCode;
+        throw AudioFetchError(
+          'HTTP $code for $path',
+          retry: code >= 500 || code == 429,
+          notFound: code == 404,
+        );
       }
       final out = BytesBuilder(copy: false);
       await for (final chunk in res.timeout(stallTimeout)) {
@@ -139,6 +159,11 @@ class WorkerFetcher implements AudioFetcher {
       throw AudioFetchError('timeout', offline: true);
     } on HttpException catch (e) {
       throw AudioFetchError(e.message, offline: true);
+    } on AudioFetchError {
+      rethrow;
+    } catch (e) {
+      // Any other network fault (for example a reset connection).
+      throw AudioFetchError('$e', offline: true);
     }
   }
 }
@@ -223,26 +248,51 @@ class AudioStore {
   /// When the manifest was last fetched from the server, if ever.
   DateTime? get manifestFetched => _manifestFetched;
 
-  /// The manifest: the copy on the phone, refreshed from the server once per
-  /// open of the app, when [refresh] is set, or when the last fetch is older
-  /// than [maxAge]. Null when there is no copy and the server can't be
-  /// reached. Calls at the same time share one fetch.
-  Future<AudioManifest?> manifest({bool refresh = false, Duration? maxAge}) {
-    final fetched = _manifestFetched;
-    final fresh =
-        fetched != null &&
-        (maxAge == null || DateTime.now().difference(fetched) < maxAge);
-    if (_manifest != null && !refresh && fresh) {
-      return Future.value(_manifest);
-    }
-    return _manifestFetch ??= _fetchManifest().whenComplete(() {
+  /// When the server was last asked for the manifest, answered or not.
+  DateTime? get manifestTried => _manifestTried;
+  DateTime? _manifestTried;
+
+  /// The manifest. The copy on the phone is used at once; the server is
+  /// asked once per open of the app (or when [refresh] is set, or when the
+  /// last try is older than [maxAge]) and, when a copy is already on the
+  /// phone, in the background, so a tap never waits on the network for it.
+  /// A failed try counts as a try. Only a first use with no copy at all
+  /// waits for the server. Null when there is no copy and no answer.
+  Future<AudioManifest?> manifest({
+    bool refresh = false,
+    Duration? maxAge,
+  }) async {
+    _manifest ??= await _diskManifest();
+    final tried = _manifestTried;
+    final due =
+        refresh ||
+        tried == null ||
+        (maxAge != null && DateTime.now().difference(tried) >= maxAge);
+    if (!due) return _manifest;
+    final fetch = _manifestFetch ??= _fetchManifest().whenComplete(() {
       _manifestFetch = null;
     });
+    if (_manifest != null && !refresh) {
+      unawaited(fetch);
+      return _manifest;
+    }
+    return fetch;
   }
 
   Future<AudioManifest?>? _manifestFetch;
 
+  Future<AudioManifest?> _diskManifest() async {
+    try {
+      return AudioManifest.fromJson(
+        jsonDecode(await _manifestFile.readAsString()) as Map<String, dynamic>,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<AudioManifest?> _fetchManifest() async {
+    _manifestTried = DateTime.now();
     try {
       final bytes = await _fetcher.get('manifest.json');
       final m = AudioManifest.fromJson(
@@ -252,17 +302,9 @@ class AudioStore {
       await _manifestFile.writeAsBytes(bytes);
       _manifestFetched = DateTime.now();
       return _manifest = m;
-    } on AudioFetchError {
-      if (_manifest != null) return _manifest;
-      try {
-        return _manifest = AudioManifest.fromJson(
-          jsonDecode(await _manifestFile.readAsString())
-              as Map<String, dynamic>,
-        );
-      } catch (_) {
-        return null;
-      }
-    } on FormatException {
+    } catch (e) {
+      // Offline, a bad answer or a full disk: keep what the phone has.
+      debugLog('audio: manifest refresh failed: $e');
       return _manifest;
     }
   }
@@ -376,6 +418,7 @@ class AudioStore {
     _index = {};
     if (await _dir.exists()) await _dir.delete(recursive: true);
     _manifestFetched = null;
+    _manifestTried = null;
   }
 
   static String shortHash(List<int> bytes) =>

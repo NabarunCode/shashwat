@@ -17,6 +17,8 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Listen plays a verse you already have straight away, even with a weak or no connection.
+- Reinstalling the app now starts fresh, without old settings or reading place.
 - One verse screen everywhere: in Full view a verse has the same header, big Previous and Next, and Listen as Simple view.
 - From a chapter, Next carries on into the next chapter.
 - Simpler chapter list: each chapter shows its name and verse count; its summary is at the top of the chapter.

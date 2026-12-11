@@ -259,4 +259,44 @@ void main() {
     expect(seen.where((p) => p > 0 && p < 1), isNotEmpty);
     await listen.stop();
   });
+
+  test('a verse on the phone plays at once with a dead network', () async {
+    final backend = FakeBackend(verseLength: const Duration(seconds: 1));
+    final first = controller(backend);
+    await timeToSound(first, '2.47', ContentLanguage.hi, SanskritVoice.spoken);
+    await first.stop();
+    // A new open of the app; every request now hangs.
+    worker.hang = 1000;
+    final again = controller(
+      FakeBackend(verseLength: const Duration(seconds: 1)),
+    );
+    final ms = await timeToSound(
+      again,
+      '2.47',
+      ContentLanguage.hi,
+      SanskritVoice.spoken,
+    );
+    // ignore: avoid_print
+    print('TIMING saved verse, dead network: $ms ms');
+    expect(ms, lessThan(500));
+    await again.stop();
+  });
+
+  test('a file the server lacks (404) plays the rest with a note', () async {
+    worker.files.remove('hi/02/2.47.opus'); // still in the manifest
+    final backend = FakeBackend();
+    final listen = controller(backend);
+    final notes = <ListenNote>[];
+    await timeToSound(
+      listen,
+      '2.47',
+      ContentLanguage.hi,
+      SanskritVoice.spoken,
+      notes: notes,
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    expect(order(backend), ['sa-spoken/02/2.47.opus']);
+    expect(notes, contains(ListenNote.partial));
+    await listen.stop();
+  });
 }
