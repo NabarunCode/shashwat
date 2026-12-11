@@ -17,6 +17,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## Done
+- D51 (11 Dec): translation chips follow the language; Hindi and Bengali
+  show Sanskrit and Plain only.
 - Planning docs, design mockups and the decisions log (D1 to D48) on main.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
