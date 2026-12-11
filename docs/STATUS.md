@@ -12,12 +12,15 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 28** (1.1.23, 11 Dec 2026), from docs/CHANGELOG.md.
-  From the next build on, the Play bundle build fills this line (D49).
+- **Latest build: code 28** (1.1.23, 11 Dec 2026), ready to upload. From the
+  next build on, the Play bundle build fills this line (D49).
 <!-- /build:latest -->
-- **Live with closed testers: code 25** (1.1.19), confirmed by Nabarun on
-  11 Dec. Codes 26, 27 and 28 were built on 11 Dec; whether any is live
-  with testers yet: not verified.
+- **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
+  Nabarun confirmed it on 11 Dec.
+- **Built, ready to upload: code 28** (1.1.23, 11 Dec): PRs #51, #53, #54
+  and #55 (smooth Verse of the day, Listen stops on a new verse, Hindi and
+  Bengali chips Sanskrit + Plain, Full view bar on every reading screen).
+  Codes 26 and 27 were skipped.
 - Tester count: 6 on the list when last checked (8 Dec); not verified since.
   Production access needs 12 or more opted in for 14 days in a row.
 
@@ -26,7 +29,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
-- Planning docs, design mockups and the decisions log (D1 to D48) on main.
+- Planning docs, design mockups and the decisions log (D1 to D52) on main.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
   Verse of the day kept playing the old verse after Next, Previous, a swipe
