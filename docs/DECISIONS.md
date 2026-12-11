@@ -827,6 +827,16 @@ asking several times for the repo to reflect every change. From now on:
 - What only a person can know (which code is live with testers, tester
   count) is still written by hand, and says "not verified" when unchecked.
 - Cost: a few seconds inside an existing check; no new workflow runs.
+### D50. Quality standard from Nabarun's skills (11 Dec 2026)
+Nabarun asked (11 Dec) that the repo hold every change to the quality bar
+in his skills nabarun-web-craft and nabarun-game-juice. Written into
+CLAUDE.md as "Quality standard" and into the ChatGPT brief:
+right on the first pass so he never finds a flaw himself; judge by pixels
+and real interaction (swipe, tap, speed, sound), not code; motion with
+meaning (slide, not fade in place), short and smooth, with a reduced-motion
+fallback; Simple and Full behave alike; test failure and edge paths; use
+the full screen without clutter; check contrast in light and dark; no em
+dashes; measure what can be measured in the pipeline.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
