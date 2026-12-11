@@ -82,7 +82,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   to change text size (D41). Waiting for Nabarun's OK on the before/after
   pictures.
 - Code 21 (1.1.8, first audio build: Listen, tips, pinch) uploaded to the closed test 10 Dec 2026. Codes 18 to 20 never went to Play.
-- Release notes with every build (D32): `docs/CHANGELOG.md`, PR check, build files notes per code. Play has code 21; next notes are cumulative from 21.
+- Release notes with every build (D32): `docs/CHANGELOG.md`, PR check, build files notes per code. Play has code 22 (1.1.10, 11 Dec); next notes are cumulative from 22.
 - Picture cards (D26): 2:1 slots merged (PR #18). All 108 launch cards
   picked by hand and bundled in the app (PR #22, assets/cards, 4.9 MB WebP).
   Gallery: https://claude.ai/artifact/WUHWsFXRywYTEHT4MTm5y1 . Chapter
