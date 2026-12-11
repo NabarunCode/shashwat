@@ -752,5 +752,21 @@ on 11 Dec.
   passage, chapter, Favourites, Feelings) in all three languages and
   checks the same header and controls as Simple home.
 
+### D47. Listen: progress line, and playing on after leaving the app (11 Dec 2026)
+Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
+- While audio downloads, the Listen button keeps its headphones icon and
+  "Getting audio NN%", and a 4 dp teal line fills along its bottom edge
+  (option B). The old ring next to the text is gone (he found it the same
+  colour as the text, with no gap).
+- Once audio plays the button turns light teal with a stop icon and
+  "Stop", as before (option A of the colour question, pending his reply).
+- Listen keeps playing after leaving the app or locking the phone. The
+  notification and lock screen show the verse ("Verse 2.47") with Pause
+  or Play and Stop; a headset button pauses too. Pausing holds the verse
+  where it is; tapping Listen in the app carries on. Swiping the app away
+  stops it. Built with audio_service (MIT) as a media playback
+  foreground service, which needs the Play Console foreground-service
+  declaration (description + short screen recording) before upload.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

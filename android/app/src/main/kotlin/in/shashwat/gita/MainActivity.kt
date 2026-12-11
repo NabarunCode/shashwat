@@ -4,14 +4,15 @@ import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /// Two small phone checks for Listen (D31, D42), without extra libraries:
 /// the media volume (for the "your volume is low" note) and whether the
 /// connection is Wi-Fi or another unmetered network ("Download all audio").
-class MainActivity : FlutterActivity() {
+/// AudioServiceActivity lets Listen keep playing, with notification controls.
+class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "in.shashwat.gita/device")

@@ -33,6 +33,11 @@ abstract class AudioBackend {
   Future<void> play(List<QueueItem> items, void Function(int index) onItem);
   Future<void> stop();
 
+  /// Holds the voice and the background where they are, from the
+  /// notification or lock screen; [resume] carries on.
+  Future<void> pause();
+  Future<void> resume();
+
   /// The background track (D31), looped quietly under the voice.
   Future<void> startBed(File file, double volume);
   Future<void> stopBed();
@@ -102,6 +107,22 @@ class JustAudioBackend implements AudioBackend {
     final d = _done;
     if (d != null && !d.isCompleted) d.complete();
     await _cleanUp();
+  }
+
+  @override
+  Future<void> pause() async {
+    await _voice.pause();
+    await _bed?.pause();
+  }
+
+  @override
+  Future<void> resume() async {
+    // play() completes only when paused again: never await it here.
+    unawaited(_voice.play());
+    final bed = _bed;
+    if (bed != null && bed.processingState == ProcessingState.ready) {
+      unawaited(bed.play());
+    }
   }
 
   @override
@@ -189,6 +210,35 @@ class ListenController extends ChangeNotifier {
 
   int _run = 0;
 
+  /// Paused from the notification or lock screen (status stays playing).
+  bool get paused => _paused;
+  bool _paused = false;
+  Completer<void>? _resumed;
+
+  /// Pause from the notification, lock screen or a headset button.
+  Future<void> pause() async {
+    if (_status != ListenStatus.playing || _paused) return;
+    _paused = true;
+    _resumed = Completer<void>();
+    notifyListeners();
+    await backend.pause();
+  }
+
+  /// Carries on after [pause].
+  Future<void> resume() async {
+    if (!_paused) return;
+    _clearPause();
+    notifyListeners();
+    await backend.resume();
+  }
+
+  void _clearPause() {
+    _paused = false;
+    final r = _resumed;
+    _resumed = null;
+    if (r != null && !r.isCompleted) r.complete();
+  }
+
   bool isActive(List<Verse> group) =>
       _activeKey == group.first.id && _status != ListenStatus.idle;
 
@@ -223,6 +273,8 @@ class ListenController extends ChangeNotifier {
     void Function(List<Verse> heard)? onListened,
   }) async {
     if (isActive(group)) {
+      // Paused from the notification: the button carries on.
+      if (_paused) return resume();
       await stop();
       return;
     }
@@ -382,6 +434,11 @@ class ListenController extends ChangeNotifier {
           _currentVerseId = v.id;
           notifyListeners();
         }
+        // Paused between verses: wait here, not in the middle of a file.
+        while (_paused) {
+          await _resumed?.future;
+          if (run != _run) return;
+        }
         await backend.play(items, (_) {});
         if (run != _run) return;
       }
@@ -482,6 +539,7 @@ class ListenController extends ChangeNotifier {
   Future<void> stop() async {
     _run++;
     _loadProgress = null;
+    _clearPause();
     if (_status == ListenStatus.idle) return;
     _reset();
     await backend.stop();
@@ -580,6 +638,7 @@ class ListenController extends ChangeNotifier {
   }
 
   void _reset() {
+    _clearPause();
     _status = ListenStatus.idle;
     _loadProgress = null;
     _activeKey = null;

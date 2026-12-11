@@ -1,0 +1,55 @@
+import 'dart:io';
+
+import 'package:audio_service/audio_service.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_store.dart';
+import 'package:shashwat/audio/listen_controller.dart';
+import 'package:shashwat/audio/media_session.dart';
+import 'package:shashwat/data/models.dart';
+
+import 'listen_test.dart';
+
+void main() {
+  late Directory tmp;
+  setUp(() => tmp = Directory.systemTemp.createTempSync('media'));
+  tearDown(() => tmp.deleteSync(recursive: true));
+
+  test('phone controls show the verse with Pause/Play and Stop', () async {
+    final paths = ['sa-spoken/02/2.47.opus', 'en/02/2.47.opus'];
+    final backend = FakeBackend(verseLength: const Duration(milliseconds: 300));
+    final listen = ListenController(
+      store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
+      backend: backend,
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final session = ListenMediaSession(listen, titleFor: (id) => 'Verse $id');
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(session.mediaItem.value!.title, 'Verse 2.47');
+    var s = session.playbackState.value;
+    expect(s.playing, isTrue);
+    expect(s.controls, [MediaControl.pause, MediaControl.stop]);
+
+    await session.pause();
+    s = session.playbackState.value;
+    expect(s.playing, isFalse);
+    expect(s.controls, [MediaControl.play, MediaControl.stop]);
+    expect(backend.pauses, 1);
+
+    await session.play();
+    expect(session.playbackState.value.playing, isTrue);
+    expect(backend.resumes, 1);
+
+    await session.stop();
+    await run;
+    s = session.playbackState.value;
+    expect(s.processingState, AudioProcessingState.idle);
+    expect(listen.status, ListenStatus.idle);
+  });
+}
