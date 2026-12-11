@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../data/verse_library.dart';
 import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
@@ -42,13 +43,23 @@ class SimpleHome extends StatefulWidget {
 }
 
 class _SimpleHomeState extends State<SimpleHome> {
+  /// One pager over the whole list (the passage or list being walked, else
+  /// the reading path), like a photo gallery: a second flick works the
+  /// moment the first lands, or even while it settles. Code 28 rebuilt a
+  /// three-page pager after every swipe and ignored flicks until then.
   PageController? _controller;
+  String? _listKey;
+  List<List<Verse>> _pages = const [];
 
-  /// The verse the pager is built around, and its page index (0 when there
-  /// is no previous verse, else 1).
-  String? _centreId;
-  int _centre = 0;
-  bool _moving = false;
+  /// Lets a flick during a settle chain on to the next page.
+  final _chain = SwipeChain();
+
+  /// The verse the pager shows; a change to the saved verse from anywhere
+  /// else (Today, a chapter, a list) moves the pager there.
+  String? _shownId;
+
+  /// A step out of a passage, applied once the slide rests.
+  VoidCallback? _afterSettle;
 
   @override
   void dispose() {
@@ -56,22 +67,34 @@ class _SimpleHomeState extends State<SimpleHome> {
     super.dispose();
   }
 
-  /// A fresh controller whenever the verse in the middle changes, so the
-  /// pager always rests on the middle page with its neighbours either side.
-  PageController _controllerFor(String id, int centre) {
-    // id also names the next page, so a pager whose neighbours change
-    // (a passage or list scope set or left) gets a fresh controller too.
-    if (_controller != null && id == _centreId && centre == _centre) {
-      return _controller!;
+  /// The pages for [key], built once: a passage or list keeps its own order
+  /// (D29) with the next path verse after its end; otherwise the reading
+  /// path. A verse off the path goes in its place by order.
+  List<List<Verse>> _pagesFor(
+    String key,
+    VerseLibrary library,
+    List<Verse> Function() source,
+    Verse? afterEnd,
+  ) {
+    if (key == _listKey) return _pages;
+    final pages = groupPages(library, source());
+    if (afterEnd != null && !pages.any((g) => g.contains(afterEnd))) {
+      pages.add(library.groupOf(afterEnd));
     }
-    final old = _controller;
-    if (old != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    return pages;
+  }
+
+  /// The pager for [pages] resting on [index]; a new one only when the list
+  /// changes or the saved verse moved without a swipe.
+  PageController _pagerFor(String key, int index, String shownId) {
+    final c = _controller;
+    if (c != null && key == _listKey && shownId == _shownId) return c;
+    if (c != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => c.dispose());
     }
-    _centreId = id;
-    _centre = centre;
-    _moving = false;
-    return _controller = PageController(initialPage: centre);
+    _listKey = key;
+    _shownId = shownId;
+    return _controller = PageController(initialPage: index);
   }
 
   @override
@@ -82,69 +105,95 @@ class _SimpleHomeState extends State<SimpleHome> {
     final today = library.today(state.now, state.firstLaunch);
     final last = state.lastVerseId;
     final verse = (last == null ? null : library.byId(last)) ?? today;
-    final group = library.groupOf(verse);
-    // Inside a passage or list opened from Simple view, Previous and Next
-    // walk that list (every verse of a passage, D29); past its end, or once
-    // the reader is elsewhere, they follow the reading path again.
     final scope = state.simpleScope;
-    final scoped = scope == null || !scope.contains(verse.id)
-        ? null
-        : groupPages(library, [for (final id in scope) ?library.byId(id)]);
-    final at = scoped?.indexWhere((g) => g.any((v) => v.id == verse.id));
-    final prev = scoped != null && at! > 0
-        ? scoped[at - 1]
-        : scoped != null
-        ? null
-        : library.previousGroup(verse, wisdomOnly: state.wisdomOnly);
-    final next = scoped != null && at! < scoped.length - 1
-        ? scoped[at + 1]
-        : library.nextGroup(
-            scoped?.last.last ?? verse,
-            wisdomOnly: state.wisdomOnly,
-          );
+    final scoped = scope != null && scope.contains(verse.id);
+    // Inside a passage or list opened from Simple view, the pager walks
+    // that list (every verse of a passage, D29); past its end it carries
+    // on with the next path verse, and the reading path applies again.
+    final scopeVerses = scoped
+        ? [for (final id in scope) ?library.byId(id)]
+        : const <Verse>[];
+    final key = scoped
+        ? 'scope|${scope.join(',')}'
+        : 'path|${state.wisdomOnly}';
+    var pages = _pagesFor(
+      key,
+      library,
+      () => scoped
+          ? scopeVerses
+          : library.pathVerses(wisdomOnly: state.wisdomOnly),
+      scoped && scopeVerses.isNotEmpty
+          ? library
+                .nextGroup(scopeVerses.last, wisdomOnly: state.wisdomOnly)
+                ?.first
+          : null,
+    );
+    var index = pages.indexWhere((g) => g.any((v) => v.id == verse.id));
+    if (index < 0) {
+      final g = library.groupOf(verse);
+      final at = pages.indexWhere((p) => p.first.order > g.first.order);
+      index = at < 0 ? pages.length : at;
+      pages = [...pages]..insert(index, g);
+    }
+    final group = pages[index];
+    final shownId = group.first.id;
+    final controller = _pagerFor(key, index, shownId);
+    _pages = pages;
+    final hasPrev = index > 0;
+    final hasNext = index < pages.length - 1;
     final locale = Localizations.localeOf(context).toLanguageTag();
     // Short form so the date always fits on one line ("Tue, 8 Dec").
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
-    final pages = [?prev, group, ?next];
-    final centre = prev == null ? 0 : 1;
-    final pagerId = '${group.first.id}-$centre-${next?.first.id}';
-    final controller = _controllerFor(pagerId, centre);
 
-    void commitPrev() {
-      if (prev == null) return;
-      ListenScope.read(context)?.stop();
-      state.swipeHintSeen = true;
-      state.lastVerseId = prev.first.id;
-    }
-
-    void commitNext() {
-      if (next == null) return;
-      ListenScope.read(context)?.stop();
-      state.swipeHintSeen = true;
-      for (final v in group) {
-        state.markRead(v.id);
-      }
-      state.lastVerseId = next.first.id;
-    }
-
-    // Buttons slide the page the same way a swipe does; the move is saved
-    // when the slide lands (see the ScrollEndNotification below).
-    void slideTo(int page, VoidCallback commit) {
-      if (_moving) return;
-      if (reduceMotion(context) || !controller.hasClients) {
-        commit();
+    /// A swipe or button moved the pager to [i]: save it straight away, so
+    /// the next flick is never waiting for the last one to settle.
+    void landed(int i, {bool settling = false}) {
+      if (i < 0 || i >= _pages.length) return;
+      final from = _pages.indexWhere((g) => g.first.id == _shownId);
+      final to = _pages[i];
+      if (to.first.id == _shownId) return;
+      // Stepping out of a passage swaps the page list; wait until the
+      // slide rests so the swap never cuts it short.
+      final scope = state.simpleScope;
+      if (scope != null && !scope.contains(to.first.id) && !settling) {
+        _afterSettle = () => landed(i, settling: true);
         return;
       }
-      _moving = true;
+      _afterSettle = null;
+      ListenScope.read(context)?.stop();
+      _shownId = to.first.id;
+      state.quietly(() {
+        state.swipeHintSeen = true;
+        // Moving on with Next counts the verse left behind as read (D23).
+        if (from >= 0 && i > from) {
+          for (final v in _pages[from]) {
+            state.markRead(v.id);
+          }
+        }
+        state.lastVerseId = to.first.id;
+      });
+      setState(() {});
+    }
+
+    // Buttons slide the pager the same way a swipe does, and chain too.
+    void slideBy(int by) {
+      if (!controller.hasClients) return;
+      final target = (controller.page ?? index.toDouble()).round() + by;
+      if (target < 0 || target >= _pages.length) return;
+      _chain.lastTarget = target;
+      if (reduceMotion(context)) {
+        controller.jumpToPage(target);
+        return;
+      }
       controller.animateToPage(
-        page,
+        target,
         duration: swipeDuration,
         curve: swipeCurve,
       );
     }
 
-    void goPrev() => slideTo(centre - 1, commitPrev);
-    void goNext() => slideTo(centre + 1, commitNext);
+    void goPrev() => slideBy(-1);
+    void goNext() => slideBy(1);
 
     // Hints (D41) wait 10 s; the swipe hint (D30) always comes first.
     return FirstUseHints(
@@ -207,33 +256,45 @@ class _SimpleHomeState extends State<SimpleHome> {
               Expanded(
                 child: NotificationListener<ScrollEndNotification>(
                   onNotification: (n) {
-                    // Only the pager itself (depth 0), not the verse scrolling.
-                    if (n.depth != 0 || !controller.hasClients) return false;
-                    final page = (controller.page ?? centre.toDouble()).round();
-                    _moving = false;
-                    if (page < centre) commitPrev();
-                    if (page > centre) commitNext();
+                    // Only the pager itself (depth 0): once it rests, tell
+                    // the other screens what changed while it moved.
+                    if (n.depth == 0) {
+                      final after = _afterSettle;
+                      _afterSettle = null;
+                      after?.call();
+                      state.flush();
+                    }
                     return false;
                   },
                   child: SwipeHint(
-                    key: ValueKey('simple-hint-${group.first.id}'),
+                    key: ValueKey('simple-hint-$key'),
                     controller: controller,
-                    hasNext: next != null,
+                    hasNext: hasNext,
                     // Two fingers change the text size (D41); one swipes.
                     child: PinchTextSize(
-                      child: PageView(
-                        key: ValueKey('simple-pager-$pagerId'),
-                        controller: controller,
-                        physics: const VersePagePhysics(),
-                        children: [
-                          for (final (i, g) in pages.indexed)
-                            SwipePageEffect(
-                              key: ValueKey('simple-page-${g.first.id}'),
-                              controller: controller,
-                              index: i,
-                              child: _SimpleVersePage(group: g, today: today),
+                      child: _chain.listen(
+                        child: PageView.builder(
+                          // A new pager (list changed, or Today) needs a new
+                          // scroll position: an old one would keep its place.
+                          key: ObjectKey(controller),
+                          controller: controller,
+                          // PageView's own snapping would override ours and
+                          // round from the in-flight position, so a quick
+                          // second flick was lost (code 28). Ours snaps.
+                          pageSnapping: false,
+                          physics: VersePagePhysics(chain: _chain),
+                          itemCount: _pages.length,
+                          onPageChanged: (i) => landed(i),
+                          itemBuilder: (context, i) => SwipePageEffect(
+                            key: ValueKey('simple-page-${_pages[i].first.id}'),
+                            controller: controller,
+                            index: i,
+                            child: _SimpleVersePage(
+                              group: _pages[i],
+                              today: today,
                             ),
-                        ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -253,7 +314,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                           child: BigButton(
                             label: l10n.previousVerse,
                             border: Palette.line,
-                            onTap: prev == null ? null : goPrev,
+                            onTap: hasPrev ? goPrev : null,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -262,7 +323,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                             label: l10n.nextVerse,
                             border: Palette.saffron,
                             primary: true,
-                            onTap: next == null ? null : goNext,
+                            onTap: hasNext ? goNext : null,
                           ),
                         ),
                       ],

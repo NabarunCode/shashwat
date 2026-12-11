@@ -137,6 +137,8 @@ Translation chips follow the language (D51): Hindi and Bengali show Sanskrit
 and Plain only (no own Faithful yet; 1922 is English); English keeps all four.
 Full view's bar on every Full reading screen, verse screen included (D52);
 every entry point is in test/screen_map_test.dart.
+Swipes chain like a photo gallery (D54): a flick or Next tap during a slide
+moves on one past it, on every verse screen (test/swipe_chain_test.dart).
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 
