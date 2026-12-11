@@ -1,25 +1,51 @@
-# Tests the app on Android emulators before it reaches a phone (D16).
+# Tests the app on Android emulators before a release build (D16, D52).
 #
-# Each job starts an emulator, walks through the app (Welcome, Simple and Full
-# mode, English, Bengali and Hindi, light and dark, grouped verses, biggest
-# text) and takes a screenshot at every step. It fails if any text overflows
-# its box or if the screen jumps when you move between verses. Steps are in
-# integration_test/scenarios.dart.
+# Default: the robot (integration_test/robot.dart). It starts the app in
+# Simple and Full view, in English, Hindi and Bengali, taps every button and
+# menu it can reach, follows each, screenshots each new screen, and reports
+# crashes (including text overflowing its box), dead ends (Back not
+# returning), Full view screens without the Today / Read / Feelings bar, and
+# buttons it could not reach. "scenarios" runs the older fixed walk-through
+# (integration_test/scenarios.dart) instead.
 #
-# Results: open the run, download the "emulator-..." artifacts. Each holds
-# screens/ (one PNG per step), phone-cold-start.png and phone-app-drawer.png
-# (the real phone screen, with status bar and launcher icon), test-log.txt
-# and errors.txt (crashes from the phone's log).
+# Gate: off while the robot is being stabilised (Nabarun, 11 Dec 2026: no
+# failure emails, and a gate only after several green runs in a row). With
+# gate off, problems are printed in the run summary and the log, and a broken
+# job does not fail the run, so GitHub sends no failure email. Turn gate on
+# for release builds once it has been green several times.
 #
-# When: by hand (Actions > "Emulator test" > Run workflow), and on pull
-# requests that change the app. Cost: two jobs of about 15 to 20 minutes, so
-# about 35 Linux minutes a run, or roughly $0.20 of the $12 monthly Actions
-# allowance included with GitHub Free (about 2,000 minutes).
+# Results: the run summary lists the robot's findings per device. Each job's
+# artifact holds screens/ (one PNG per new screen), test-log.txt, robot.txt,
+# phone-cold-start.png, phone-app-drawer.png and errors.txt (phone log
+# crashes). The log also carries small JPEGs as text for Claude sessions
+# (tools/log_screens.py).
+#
+# When: by hand (Actions > "Emulator test" > Run workflow), per release
+# build, never on pull requests (D37). The repo is public, so these minutes
+# are free.
 name: Emulator test
 
 on:
-  # D37: run by hand only (Nabarun, 9 Dec: skip emulator tests).
+  # D37, D52: by hand or from a release build, never on every PR.
   workflow_dispatch:
+    inputs:
+      suite:
+        description: 'robot (tap every button) or scenarios (fixed walk)'
+        type: choice
+        options: [robot, scenarios]
+        default: robot
+      gate:
+        description: 'Fail the run on problems (only once stable)'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      suite:
+        type: string
+        default: robot
+      gate:
+        type: boolean
+        default: false
 
 concurrency:
   group: emulator-${{ github.ref }}
@@ -29,7 +55,9 @@ jobs:
   emulator:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
+    # Gate off: a broken job is reported, not failed, so no failure email.
+    continue-on-error: ${{ !inputs.gate }}
     strategy:
       fail-fast: false
       matrix:
@@ -118,7 +146,23 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           disk-size: 4096M
-          script: tools/emulator_test.sh ${{ matrix.name }} ${{ matrix.font }}
+          script: tools/emulator_test.sh ${{ matrix.name }} ${{ matrix.font }} ${{ inputs.suite || 'robot' }} ${{ inputs.gate && 'true' || 'false' }}
+
+      - name: Robot findings into the run summary
+        if: always()
+        run: |
+          f=build/emulator/${{ matrix.name }}/robot.txt
+          {
+            echo "### Robot on ${{ matrix.name }} (gate: ${{ inputs.gate && 'on' || 'off' }})"
+            if [ -s "$f" ]; then
+              echo '```'
+              grep -v ' screens: ' "$f" | head -200
+              echo '```'
+            else
+              echo "No robot output (the walk did not run or did not finish)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ -s "$f" ] && cat "$f" || true
 
       - name: Print screenshots into the log (for review from Claude sessions)
         if: always()
