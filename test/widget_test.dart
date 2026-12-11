@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/verse_library.dart';
+import 'package:shashwat/screens/settings_screen.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/widgets/listen_button.dart';
@@ -323,5 +324,61 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pump();
     expect(state.lastVerseId, '2.54');
+  });
+
+  testWidgets('light/dark flip repaints in place: the open screen stays', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    final state = await pump(tester, {'mode': 'simple', 'language': 'en'});
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    Color bg() =>
+        Theme.of(tester.element(find.byType(SettingsScreen)))
+            .scaffoldBackgroundColor;
+    final darkBg = bg();
+
+    // Theme "Phone" (the default): the phone goes light at sunrise.
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(bg(), isNot(darkBg));
+
+    // Choosing a theme in Settings keeps Settings open too.
+    state.themeChoice = ThemeChoice.dark;
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(bg(), darkBg);
+  });
+
+  testWidgets('back in the morning: Today moves on without a restart', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 12, 7, 22);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'swipe_hint_seen': true,
+      'hints_seen': ['language', 'textSize'],
+      'mode': 'full',
+      'language': 'en',
+    });
+    final state = AppState(
+      await SharedPreferences.getInstance(),
+      clock: () => now,
+    );
+    await tester.pumpWidget(ShashwatApp(state: state, library: library));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('7 Dec'), findsWidgets);
+
+    now = DateTime(2026, 12, 8, 7);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('8 Dec'), findsWidgets);
+    expect(find.textContaining('7 Dec'), findsNothing);
   });
 }

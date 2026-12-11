@@ -60,4 +60,29 @@ void main() {
     s.toggleFavourite('2.47');
     expect(s.favourites, isEmpty);
   });
+
+  test('a damaged or future install date never breaks the app', () async {
+    final now = DateTime(2026, 12, 10, 9);
+    for (final bad in ['not a date', '2030-01-01']) {
+      SharedPreferences.setMockInitialValues({'first_launch': bad});
+      final prefs = await SharedPreferences.getInstance();
+      final s = AppState(prefs, clock: () => now);
+      expect(s.firstLaunch, DateTime(2026, 12, 10));
+      expect(s.todayIndex, 0);
+      expect(prefs.getString('first_launch'), '2026-12-10');
+    }
+  });
+
+  test('a new day notifies once, the same day does not', () async {
+    var now = DateTime(2026, 12, 10, 23);
+    final s = await make(() => now);
+    var calls = 0;
+    s.addListener(() => calls++);
+    s.refreshIfNewDay();
+    expect(calls, 0);
+    now = DateTime(2026, 12, 11, 6);
+    s.refreshIfNewDay();
+    s.refreshIfNewDay();
+    expect(calls, 1);
+  });
 }
