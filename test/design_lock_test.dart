@@ -91,6 +91,12 @@ const bottomBarItems = 3;
 // looks, so that waits for Nabarun's go-ahead.
 // ---------------------------------------------------------------------------
 const knownBreaks = <String>{
+  // D52 (11 Dec 2026): Full view's own bar, the same one as on its home
+  // tabs (13 px labels, listed below for them), now also on the verse
+  // screen at Nabarun's choice. Not a new size: the same approved bar.
+  'verse: text 13 px "Feelings"',
+  'verse: text 13 px "Read"',
+  'verse: text 13 px "Verse of the day"',
   'feelings: text 13 px "Feelings"',
   'feelings: text 13 px "Read"',
   'feelings: text 13 px "Verse of the day"',
@@ -119,8 +125,6 @@ const knownBreaks = <String>{
   'simple: text 13 px "1×"',
   'verse: target 110x40 "Faithful"',
   'verse: target 110x40 "Sanskrit"',
-  'verse: target 129x40 "Show full verse"',
-  'verse: target 379x46 "?"',
   'verse: target 70x40 "1922"',
   'verse: target 80x40 "Plain"',
   'verse: text 12 px "1922"',

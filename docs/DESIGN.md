@@ -127,6 +127,9 @@ Header buttons (S2 and S3, same three, 56 dp circles, D25)
 └── Settings (gear)  → S10
 
 Full home bottom bar (D23, D48): Verse of the day · Read · Feelings
+   Shown on every Full reading screen too (D52): the verse screen (S9), a
+   chapter page and Favourites. A tab tap there closes the page and lands
+   on that tab; Back returns to where the reader came from.
    (Listen and Cards join the bar on the build where they work: Planned)
 
 Settings (S10), top to bottom
@@ -161,7 +164,7 @@ Verse screen (S9, Full view only) app bar: Back · List or chapter name · Langu
 |---|---|---|---|
 | Header button | 56 dp circle, surface fill, thin line edge | see tree above; tooltip and screen-reader label | 56 dp, round (D25) |
 | A+ button | glyph by language (A+, अ+, অ+) 20 px over level "1×" 13 px saffron | next text size; pinch on S2, S3 Today, S9 steps up or down (D41) | 4 steps 1 to 1.75 (D21) |
-| Translation mode switch | label "Translation mode" + "Tap to switch"; segmented bar Sanskrit · Faithful · Plain · 1922, chosen = teal | sets the mode for every verse, remembered | Word and Everyday hidden until their text exists (D23) |
+| Translation mode switch | label "Translation mode" + "Tap to switch"; segmented bar Sanskrit · Faithful · Plain · 1922 in English; Sanskrit · Plain in Hindi and Bengali (D51); chosen = teal | sets the mode for every verse, remembered | Word and Everyday hidden until their text exists (D23); a chip shows in a language only when that language has its own text (D51) |
 | Picture card | always 2:1, at most 280 dp high, at most 20% of screen height; on short screens (<720 dp) divided by text size; dimmed 15% in dark | none (decorative, has a spoken label) | D26, D29 |
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
 | Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
@@ -284,6 +287,7 @@ favourite. Tap → S9, swiping within this list.
   (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
 - **Bottom bar**: same as S2 (D46): Previous (outlined) and Next (filled
   saffron), 56 dp high, 19 px, side by side; Listen full width under them.
+  Under them, Full view's own bar: Verse of the day · Read · Feelings (D52).
 - **Swipe range**: from a chapter, Next runs on into the next chapter, as
   on S2 (D46). From a passage, a feeling or Favourites it stays in that
   list. A verse off the reading path is placed by order, so Next carries on
@@ -376,7 +380,7 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | For | Elders, casual listeners | Students, daily readers |
 | Opens on | Last verse read, else today's | Today tab with Continue card |
 | Language | One, the chosen one | Same, plus the 1922 English chip |
-| Translation | Plain only | Sanskrit / Faithful / Plain / 1922 |
+| Translation | Plain only | Sanskrit / Faithful / Plain / 1922 in English; Sanskrit / Plain in Hindi and Bengali (D51) |
 | Text | 20 px body at 1x, up to 35 px | 16 to 19 px at 1x |
 | Main button | Next (filled saffron, 56 dp) | Read the verse (filled saffron, 48 dp) |
 | Move | Swipe, Previous, Next on the home | Open a verse, then swipe |
@@ -449,3 +453,11 @@ on the page, a step rebuilds only the verse (no app-wide rebuild), and
 "Remove animations" makes every step a jump. `test/simple_full_parity_test.dart`
 checks the cost and the swipe on Simple home, Full Verse of the day and the
 verse screen; add any new verse-stepping screen to its list.
+
+## Screen map (D52, after code 27)
+Every way into a verse is listed in `test/screen_map_test.dart` and walked
+in both views and all three languages. In Full view each one must open the
+verse screen with the bar, Previous/Next, Listen and the header, Back must
+land on the screen it came from (with the bar), and a tab tap must close the
+verse. In Simple view each one must land on Simple home with its Chapters
+row. Add any new entry point or screen to that registry.

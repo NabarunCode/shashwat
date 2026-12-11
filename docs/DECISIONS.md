@@ -838,5 +838,28 @@ fallback; Simple and Full behave alike; test failure and edge paths; use
 the full screen without clutter; check contrast in light and dark; no em
 dashes; measure what can be measured in the pipeline.
 
+### D51. Every translation chip follows the chosen language (11 Dec 2026)
+Nabarun found on code 25 that "1922" showed English after switching to
+Bengali. Checked: Hindi and Bengali have our own Plain for all 701 entries
+and nothing else; 1922 is Annie Besant's English (D8), and Faithful in
+Hindi and Bengali only repeated Plain with a "not ready" note. He chose
+(11 Dec, decision card): in Hindi and Bengali the switch shows Sanskrit and
+Plain only; English keeps Sanskrit, Faithful, Plain, 1922. A saved Faithful
+or 1922 choice reads as Plain there and comes back in English. A chip
+returns in a language once every entry has its own text there
+(test/modes_follow_language_test.dart). Standing review rule 5 in
+docs/RELEASE-REVIEW.md: every mode and label follows the chosen language.
+
+### D52. Full view keeps its bar on every reading screen (11 Dec 2026)
+Nabarun found on code 27 that "Continue where you left off" opened a verse
+screen with no Full view bar, which felt like Simple view. It was the D46
+verse screen, which every Full entry point opens, and the chapter page and
+Favourites had no bar either. He chose (decision card): Verse of the day ·
+Read · Feelings on every Full reading screen; a tab tap closes the page
+and lands on that tab; about 80 dp less reading space on small phones with
+big text, accepted. Guard: `test/screen_map_test.dart`, one registry of
+every entry point x Simple/Full x en/hi/bn. The bar keeps its 13 px labels
+(a known D23 break, listed for the verse screen like the home tabs).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

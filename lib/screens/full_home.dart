@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../audio/listen_controller.dart';
 import '../data/card_images.dart';
 import '../data/models.dart';
 import '../data/mural_images.dart';
@@ -12,6 +13,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
+import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/language_picker.dart';
@@ -38,43 +40,29 @@ class FullHome extends StatefulWidget {
 }
 
 class _FullHomeState extends State<FullHome> {
-  int _tab = 0;
+  @override
+  void initState() {
+    super.initState();
+    // Full view opens on Today.
+    fullTab.value = 0;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final pages = [
-      TodayTab(onBrowse: () => setState(() => _tab = 1)),
+      TodayTab(onBrowse: () => fullTab.value = 1),
       const ReadTab(),
       const FeelingsScreen(),
     ];
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(index: _tab, children: pages),
-      ),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: Palette.line)),
-        ),
-        child: NavigationBar(
-          selectedIndex: _tab,
-          onDestinationSelected: (i) => setState(() => _tab = i),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.wb_sunny_outlined),
-              label: l10n.navToday,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              label: l10n.navRead,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.favorite_border),
-              label: l10n.navFeelings,
-            ),
-          ],
+        child: ValueListenableBuilder<int>(
+          valueListenable: fullTab,
+          builder: (context, tab, _) =>
+              IndexedStack(index: tab, children: pages),
         ),
       ),
+      bottomNavigationBar: const FullNavBar(),
     );
   }
 }
@@ -111,6 +99,9 @@ class _TodayTabState extends State<TodayTab>
   /// side, like Simple view's pages (D25). "Remove animations" just steps.
   Future<void> _go(int dir) async {
     if (_busy) return;
+    // Listen belongs to the verse on screen, as in Simple view: a step
+    // stops it, so the old verse never plays under a new card.
+    ListenScope.read(context)?.stop();
     if (reduceMotion(context)) {
       _slide.value = 0;
       _offset.value += dir;
@@ -135,6 +126,13 @@ class _TodayTabState extends State<TodayTab>
     } finally {
       _busy = false;
     }
+  }
+
+  /// The Today button: back to today's item, stopping Listen like a step.
+  void _backToToday() {
+    if (_offset.value == 0) return;
+    ListenScope.read(context)?.stop();
+    _offset.value = 0;
   }
 
   void _dragUpdate(DragUpdateDetails d) {
@@ -294,7 +292,12 @@ class _TodayTabState extends State<TodayTab>
                 ),
               ],
               const SizedBox(height: 10),
-              DailyVerse(offset: _offset, slide: _slide, onStep: _go),
+              DailyVerse(
+                offset: _offset,
+                slide: _slide,
+                onStep: _go,
+                onToday: _backToToday,
+              ),
               // Below the verse, so the verse of the day comes first (D48).
               if (lastVerse != null) ...[
                 const SizedBox(height: 10),
@@ -428,11 +431,15 @@ class DailyVerse extends StatelessWidget {
     required this.offset,
     required this.slide,
     required this.onStep,
+    this.onToday,
   });
 
   final ValueNotifier<int> offset;
   final Animation<double> slide;
   final void Function(int dir) onStep;
+
+  /// Back to today's item; null resets the step only.
+  final VoidCallback? onToday;
 
   @override
   Widget build(BuildContext context) {
@@ -467,7 +474,7 @@ class DailyVerse extends StatelessWidget {
                       key: ValueKey('daily-${verse.id}'),
                       verse: verse,
                       stepped: step != 0,
-                      onToday: () => offset.value = 0,
+                      onToday: onToday ?? () => offset.value = 0,
                     ),
                   ),
                 );
@@ -573,7 +580,7 @@ class TodayVerseCard extends StatelessWidget {
     final l10n = context.l10n;
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
-    final mode = state.translationMode;
+    final mode = modeIn(state.translationMode, lang);
     final library = AppScope.library(context);
     final group = library.groupOf(verse);
     final readToday = group.every((v) => state.readVerses.contains(v.id));
