@@ -453,6 +453,8 @@ on the page, a step rebuilds only the verse (no app-wide rebuild), and
 "Remove animations" makes every step a jump. `test/simple_full_parity_test.dart`
 checks the cost and the swipe on Simple home, Full Verse of the day and the
 verse screen; add any new verse-stepping screen to its list.
+Swipes chain (D54): a flick or Next tap during a slide moves on one past
+it, like a photo gallery, on all three screens (`test/swipe_chain_test.dart`).
 
 ## Screen map (D52, after code 27)
 Every way into a verse is listed in `test/screen_map_test.dart` and walked

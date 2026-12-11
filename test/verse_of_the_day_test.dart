@@ -84,26 +84,25 @@ void main() {
     expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
   });
 
-  testWidgets(
-    'fast double Next steps twice, never leaves the card off screen',
-    (t) async {
-      await startApp(t, Phone.normal, {
-        ...readerPrefs(mode: 'full', lang: 'en', dark: false),
-      });
-      final i = dailyVerseIds.indexOf(shownId(t));
-      final next = find.byKey(const ValueKey('daily-next'));
-      await t.scrollUntilVisible(next, 200);
-      await t.pumpAndSettle();
-      await t.tap(next);
-      await t.pump(const Duration(milliseconds: 50));
-      await t.tap(next); // mid-slide: ignored, not half applied
-      await t.pumpAndSettle();
-      await t.tap(next);
-      await t.pumpAndSettle();
-      expect(shownId(t), dailyVerseIds[(i + 2) % dailyVerseIds.length]);
-      expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
-    },
-  );
+  testWidgets('fast taps chain like swipes, never leave the card off screen', (
+    t,
+  ) async {
+    await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'full', lang: 'en', dark: false),
+    });
+    final i = dailyVerseIds.indexOf(shownId(t));
+    final next = find.byKey(const ValueKey('daily-next'));
+    await t.scrollUntilVisible(next, 200);
+    await t.pumpAndSettle();
+    await t.tap(next);
+    await t.pump(const Duration(milliseconds: 50));
+    await t.tap(next); // mid-slide: finishes the first, then moves on
+    await t.pumpAndSettle();
+    await t.tap(next);
+    await t.pumpAndSettle();
+    expect(shownId(t), dailyVerseIds[(i + 3) % dailyVerseIds.length]);
+    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+  });
 
   testWidgets('after a step: plain verse number, Today button goes back', (
     t,

@@ -15,6 +15,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - **Latest build: code 28** (1.1.23, 11 Dec 2026), ready to upload. From the
   next build on, the Play bundle build fills this line (D49).
 <!-- /build:latest -->
+- **In progress: swipes chain like a gallery (D54)**: a quick second swipe
+  moves on at once in Simple, Full and the verse screen (after code 28).
 - **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
   Nabarun confirmed it on 11 Dec.
 - **Built, ready to upload: code 28** (1.1.23, 11 Dec): PRs #51, #53, #54
