@@ -17,6 +17,8 @@ Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+
+## 1.1.18 (code 24), 11 Dec 2026
 - Listen keeps playing when you leave the app, with Pause and Stop on the lock screen. After a call it shows Resume.
 - Verses you already have play at once, even offline. A line on Listen shows download progress.
 - One verse screen everywhere. Next carries on into the next chapter.
