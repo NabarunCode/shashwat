@@ -9,6 +9,7 @@ import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/screens/settings_screen.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
+import 'package:shashwat/theme.dart';
 import 'package:shashwat/widgets/listen_button.dart';
 
 void main() {
@@ -345,6 +346,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(bg(), isNot(darkBg));
+    // Colours read straight from Palette (not from Theme) repaint too.
+    Color? muted() => tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byType(SettingsScreen),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((t) => t.style?.color)
+        .firstWhere((c) => c == Palette.muted, orElse: () => null);
+    expect(muted(), isNotNull, reason: 'a Palette.muted text after the flip');
 
     // Choosing a theme in Settings keeps Settings open too.
     state.themeChoice = ThemeChoice.dark;

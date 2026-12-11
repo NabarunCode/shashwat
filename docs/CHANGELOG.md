@@ -13,21 +13,17 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). Update
+Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
-- Listen keeps playing when you leave the app or lock the phone, with Pause and Stop in the notification and on the lock screen.
-- While audio downloads, a line fills along the bottom of the Listen button; once it plays, the button turns solid teal.
-- Listen plays a verse you already have straight away, even with a weak or no connection.
-- Reinstalling the app now starts fresh, without old settings or reading place.
-- One verse screen everywhere: in Full view a verse has the same header, big Previous and Next, and Listen as Simple view.
-- From a chapter, Next carries on into the next chapter.
-- Simpler chapter list: each chapter shows its name and verse count; its summary is at the top of the chapter.
-- New readers start on the Wisdom path, the Gita's core teaching. Full reading is one tap away.
-
-- Open the app the next morning and Today shows the new day's verse at once.
-- About the texts now describes the picture cards correctly.
+- Listen keeps playing when you leave the app, with Pause and Stop on the lock screen.
+- Verses you already have play at once, even offline.
+- A line on the Listen button shows download progress.
+- One verse screen everywhere: big Previous, Next and Listen. Next carries on into the next chapter.
+- Simpler chapter list. New readers start on the Wisdom path.
+- Today shows the new day's verse when you reopen the app.
+- Reinstalling starts fresh.
 
 ## 1.1.10 (code 22), 10 Dec 2026
 - Listen starts in a second or two: your verse downloads first, and the Listen button shows how much has arrived.
