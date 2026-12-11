@@ -31,7 +31,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
-- Planning docs, design mockups and the decisions log (D1 to D53) on main.
+- Planning docs, design mockups and the decisions log (D1 to D54) on main.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
   Verse of the day kept playing the old verse after Next, Previous, a swipe
