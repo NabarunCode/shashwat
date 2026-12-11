@@ -886,5 +886,18 @@ is being stabilised.
   (`flutter test --tags robot test/robot_test.dart`), for checking the
   robot itself; PR checks skip it.
 
+### D54. Swipes chain like a photo gallery (11 Dec 2026)
+Nabarun found on code 28 that a second swipe right after the first did
+nothing until the new verse had settled. Measured with real frames: Simple
+view dropped a flick that came within about 450 ms of the last, Full Verse
+of the day within about 250 ms, the verse screen within about 40 ms.
+Causes: Simple view rebuilt a three-page pager after every verse and saved
+it only once the slide rested; Full view ignored input while a step ran;
+Flutter's own page snapping rounded a mid-slide flick back to the page it
+was already heading to. Now a flick or a Next tap during a slide carries on
+one past it, on all three screens, with the same spring as before. Guard:
+`test/swipe_chain_test.dart` (three flicks 40 to 450 ms apart must move
+three verses on each screen).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
