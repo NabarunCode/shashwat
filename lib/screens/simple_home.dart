@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -228,7 +230,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                     Row(
                       children: [
                         Expanded(
-                          child: _BigButton(
+                          child: BigButton(
                             label: l10n.previousVerse,
                             border: Palette.line,
                             onTap: prev == null ? null : goPrev,
@@ -236,7 +238,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: _BigButton(
+                          child: BigButton(
                             label: l10n.nextVerse,
                             border: Palette.saffron,
                             primary: true,
@@ -347,7 +349,7 @@ class _SimpleVersePage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
         children: [
-          _VerseHeading(
+          VerseHeading(
             label: [
               isToday ? l10n.todayLabel : l10n.verseLabel,
               if (state.wisdomOnly) l10n.pathWisdom,
@@ -429,15 +431,21 @@ class _SimpleVersePage extends StatelessWidget {
 /// The verse heading always takes the same two lines, a small label and the
 /// verse number, so moving between a single verse and a long group like
 /// 1.26 to 1.30 never pushes the screen down. A long number shrinks to fit.
-class _VerseHeading extends StatelessWidget {
-  const _VerseHeading({
+class VerseHeading extends StatelessWidget {
+  const VerseHeading({
+    super.key,
     required this.label,
     required this.number,
     required this.size,
     required this.favouriteId,
     this.backToToday,
+    this.minNumberRow = 0,
   });
   final String label;
+
+  /// The number row's least height. The Full verse page asks for 48, so its
+  /// star stays a full tap target (it was 48 in that page's app bar, D23).
+  final double minNumberRow;
   final String number;
   final double size;
   final String favouriteId;
@@ -494,7 +502,7 @@ class _VerseHeading extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: (size + 6) * 1.35,
+          height: max((size + 6) * 1.35, minNumberRow),
           child: Row(
             children: [
               Expanded(
@@ -526,8 +534,9 @@ class _VerseHeading extends StatelessWidget {
   }
 }
 
-class _BigButton extends StatelessWidget {
-  const _BigButton({
+class BigButton extends StatelessWidget {
+  const BigButton({
+    super.key,
     required this.label,
     required this.border,
     required this.onTap,

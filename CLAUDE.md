@@ -120,6 +120,9 @@ Simple view; the Full verse page has the same round Language and A+
 buttons as the home screens, no "Tt" icon.
 Simpler Chapters (D45): two-line chapter rows, path switch in both views,
 Wisdom path is the default for new installs; bn "মূল শিক্ষা", hi "मूल सीख".
+One verse screen (D46): Full view's verse page uses Simple's frame (header
+Language, A+, Settings; verse heading; big Previous/Next + Listen); from a
+chapter, Next runs on into the next chapter.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

@@ -76,7 +76,7 @@ void main() {
       if (mode == 'simple') {
         await t.tap(find.text('Next'));
       } else {
-        await t.tap(find.byTooltip('Next'));
+        await t.tap(find.text('Next'));
       }
       await t.pumpAndSettle();
       expect(_hint, findsNothing);

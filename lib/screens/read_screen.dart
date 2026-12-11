@@ -169,12 +169,9 @@ class ChapterScreen extends StatelessWidget {
                 return VerseListTile(
                   verse: rows[i],
                   read: read.contains(rows[i].id),
-                  onTap: () => openVerse(
-                    context,
-                    rows[i],
-                    within: verses,
-                    title: chapter.displayName(lang),
-                  ),
+                  // Next runs on into the next chapter, as in Simple view (D46);
+                  // the header names the chapter of the verse on screen.
+                  onTap: () => openVerse(context, rows[i]),
                 );
               },
             ),
