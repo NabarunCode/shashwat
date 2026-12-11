@@ -78,7 +78,7 @@ ChatGPT review fixes (D29): reading groups are one page in Full view too,
 picture at big text on short screens, dimmer picture in dark mode, 18.66
 and 16.5 "do not grieve" in Hindi and Bengali.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
-Reading paths: full text (default) and a Wisdom path of 655 verses (D9).
+Reading paths: full text and a Wisdom path of 655 verses (D9); Wisdom path default for new installs (D45).
 Reading groups: linked verses shown as one card, numbers kept (D10).
 Emulator tests run on GitHub Actions for every app PR (D16).
 Phone-test fixes (D17, 8 Dec 2026): steady verse heading, pada line breaks,
@@ -118,6 +118,8 @@ under the voice, Settings switch and volume, served from `v1/bed/`.
 Two views only (D44): in Simple view a verse picked from any list opens in
 Simple view; the Full verse page has the same round Language and A+
 buttons as the home screens, no "Tt" icon.
+Simpler Chapters (D45): two-line chapter rows, path switch in both views,
+Wisdom path is the default for new installs; bn "মূল শিক্ষা", hi "मूल सीख".
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

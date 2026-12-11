@@ -98,28 +98,38 @@ class TodayTab extends StatelessWidget {
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
 
     final read = state.readVerses;
+    // The wheel follows the reading path (D45): on the Wisdom path a
+    // chapter is done when its Wisdom verses are read.
+    final wisdom = state.wisdomOnly;
+    int total(Chapter c) => wisdom
+        ? (c.wisdomCount ??
+              library.inChapter(c.number, wisdomOnly: true).length)
+        : c.verseCount;
     final finished = <int>{
       for (final c in library.chapters)
-        if (c.verseCount > 0 &&
-            library.inChapter(c.number).length >= c.verseCount &&
-            library.inChapter(c.number).every((v) => read.contains(v.id)))
+        if (total(c) > 0 &&
+            library.inChapter(c.number, wisdomOnly: wisdom).length >=
+                total(c) &&
+            library
+                .inChapter(c.number, wisdomOnly: wisdom)
+                .every((v) => read.contains(v.id)))
           c.number,
     };
     final current = verse.chapter;
     // Share of each chapter read, so the wheel moves from the first day.
     final progress = <int, double>{
       for (final c in library.chapters)
-        if (c.verseCount > 0)
+        if (total(c) > 0)
           c.number:
               library
-                  .inChapter(c.number)
+                  .inChapter(c.number, wisdomOnly: wisdom)
                   .where((v) => read.contains(v.id))
                   .length /
-              c.verseCount,
+              total(c),
     };
     final currentInfo = library.chapter(current);
     final currentRead = library
-        .inChapter(current)
+        .inChapter(current, wisdomOnly: wisdom)
         .where((v) => read.contains(v.id))
         .length;
     final lastId = state.lastVerseId;
@@ -262,7 +272,7 @@ class TodayTab extends StatelessWidget {
                                         currentInfo.verseCount > 0)
                                       TextSpan(
                                         text:
-                                            '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(currentInfo.verseCount))}',
+                                            '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
                                         style: TextStyle(
                                           fontSize: 14,
                                           color: Palette.teal,

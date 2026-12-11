@@ -17,6 +17,8 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Simpler chapter list: each chapter shows its name and verse count; its summary is at the top of the chapter.
+- New readers start on the Wisdom path, the Gita's core teaching. Full reading is one tap away.
 
 ## 1.1.10 (code 22), 10 Dec 2026
 - Listen starts in a second or two: your verse downloads first, and the Listen button shows how much has arrived.

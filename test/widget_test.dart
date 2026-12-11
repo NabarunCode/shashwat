@@ -26,6 +26,9 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'swipe_hint_seen': true,
       'hints_seen': ['language', 'textSize'],
+      // These tests read the full text; the Wisdom path default (D45) has
+      // its own test below.
+      'reading_path': 'full',
       ...prefs,
     });
     final state = AppState(
@@ -99,7 +102,8 @@ void main() {
     await tester.tap(find.text('Wisdom path'));
     await tester.pumpAndSettle();
     expect(state.readingPath, ReadingPath.wisdom);
-    expect(find.text('1 of 47 verses'), findsNothing);
+    // Each chapter row now shows how many of its verses the path keeps.
+    expect(find.textContaining('of 47 verses'), findsWidgets);
   });
 
   testWidgets('switching translation mode changes the text', (tester) async {
