@@ -38,6 +38,10 @@ abstract class AudioBackend {
   Future<void> pause();
   Future<void> resume();
 
+  /// Called when the phone pauses or resumes the voice by itself: a call,
+  /// another app's sound, or headphones unplugged (review B3).
+  set onExternalChange(void Function(bool playing)? callback);
+
   /// The background track (D31), looped quietly under the voice.
   Future<void> startBed(File file, double volume);
   Future<void> stopBed();
@@ -53,13 +57,34 @@ class JustAudioBackend implements AudioBackend {
   StreamSubscription<int?>? _indexSub;
   StreamSubscription<PlayerState>? _stateSub;
   StreamSubscription<PlaybackEvent>? _errorSub;
+  StreamSubscription<bool>? _playingSub;
+
+  /// Whether we asked the voice to play; anything else is the phone.
+  bool _want = false;
+
+  /// Paused by us or by the phone: nothing starts until resumed.
+  bool _held = false;
+
+  void Function(bool playing)? _onExternal;
+
+  @override
+  set onExternalChange(void Function(bool playing)? callback) {
+    _onExternal = callback;
+    _playingSub ??= _voice.playingStream.listen((playing) {
+      final d = _done;
+      if (d == null || d.isCompleted || playing == _want) return;
+      _want = playing;
+      _held = !playing;
+      _onExternal?.call(playing);
+    });
+  }
 
   @override
   Future<void> play(
     List<QueueItem> items,
     void Function(int index) onItem,
   ) async {
-    await stop();
+    await _endVerse();
     final done = _done = Completer<void>();
     await _voice.setAudioSources([
       for (final i in items)
@@ -84,7 +109,11 @@ class JustAudioBackend implements AudioBackend {
         if (!done.isCompleted) done.completeError(e, st);
       },
     );
-    unawaited(_voice.play());
+    // Paused while the files were being set: wait for resume().
+    if (!_held) {
+      _want = true;
+      unawaited(_voice.play());
+    }
     try {
       await done.future;
     } finally {
@@ -103,6 +132,13 @@ class JustAudioBackend implements AudioBackend {
 
   @override
   Future<void> stop() async {
+    _held = false;
+    await _endVerse();
+  }
+
+  /// Ends the current verse; a pause stays held for the next one.
+  Future<void> _endVerse() async {
+    _want = false;
     await _voice.stop();
     final d = _done;
     if (d != null && !d.isCompleted) d.complete();
@@ -111,14 +147,22 @@ class JustAudioBackend implements AudioBackend {
 
   @override
   Future<void> pause() async {
+    _held = true;
+    _want = false;
     await _voice.pause();
     await _bed?.pause();
   }
 
   @override
   Future<void> resume() async {
-    // play() completes only when paused again: never await it here.
-    unawaited(_voice.play());
+    _held = false;
+    // Only a verse that is under way; between verses the next one starts
+    // by itself. play() completes only when paused again: never await it.
+    final d = _done;
+    if (d != null && !d.isCompleted) {
+      _want = true;
+      unawaited(_voice.play());
+    }
     final bed = _bed;
     if (bed != null && bed.processingState == ProcessingState.ready) {
       unawaited(bed.play());
@@ -131,7 +175,8 @@ class JustAudioBackend implements AudioBackend {
     await bed.setFilePath(file.path);
     await bed.setLoopMode(LoopMode.one);
     await bed.setVolume(volume);
-    unawaited(bed.play());
+    // Paused while the track was loading: resume() starts it.
+    if (!_held) unawaited(bed.play());
   }
 
   @override
@@ -142,6 +187,7 @@ class JustAudioBackend implements AudioBackend {
 
   @override
   Future<void> dispose() async {
+    await _playingSub?.cancel();
     await _voice.dispose();
     await _bed?.dispose();
   }
@@ -184,7 +230,9 @@ class ListenController extends ChangeNotifier {
     required this.backend,
     required this.chapterVerseIds,
     this.device = const DeviceChecks(),
-  });
+  }) {
+    backend.onExternalChange = _onExternal;
+  }
 
   final AudioStore store;
   final AudioBackend backend;
@@ -230,6 +278,20 @@ class ListenController extends ChangeNotifier {
     _clearPause();
     notifyListeners();
     await backend.resume();
+  }
+
+  /// The phone paused or resumed the voice by itself (a call, another
+  /// app's sound, headphones out): the button and notification follow.
+  void _onExternal(bool playing) {
+    if (_status != ListenStatus.playing) return;
+    if (!playing && !_paused) {
+      _paused = true;
+      _resumed = Completer<void>();
+      notifyListeners();
+    } else if (playing && _paused) {
+      _clearPause();
+      notifyListeners();
+    }
   }
 
   void _clearPause() {

@@ -363,6 +363,10 @@
     }
   },
   "listenStop": "Stop",
+  "listenResume": "Resume",
+  "@listenResume": {
+    "description": "Listen button while paused from the notification or by a phone call; a tap carries on."
+  },
   "lowVolume": "Your volume is low. Turn it up to listen.",
   "audioOffline": "Connect once to get this chapter's audio. Reading still works.",
   "audioFailed": "Audio could not load just now. Please try again later.",

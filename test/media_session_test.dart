@@ -46,10 +46,45 @@ void main() {
     expect(session.playbackState.value.playing, isTrue);
     expect(backend.resumes, 1);
 
+    // A phone call pauses the player: the notification offers Play.
+    backend.external(false);
+    s = session.playbackState.value;
+    expect(s.playing, isFalse);
+    expect(s.controls, [MediaControl.play, MediaControl.stop]);
+    backend.external(true);
+    expect(session.playbackState.value.playing, isTrue);
+
     await session.stop();
     await run;
     s = session.playbackState.value;
     expect(s.processingState, AudioProcessingState.idle);
     expect(listen.status, ListenStatus.idle);
+  });
+
+  test('while audio downloads the service already counts as playing', () async {
+    final listen = ListenController(
+      store: AudioStore(
+        root: tmp,
+        fetcher: FakeFetcher(
+          serverFiles(['sa-spoken/02/2.47.opus', 'en/02/2.47.opus']),
+          delay: const Duration(milliseconds: 300),
+        ),
+      ),
+      backend: FakeBackend(),
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final session = ListenMediaSession(listen, titleFor: (id) => 'Verse $id');
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(listen.status, ListenStatus.loading);
+    final s = session.playbackState.value;
+    expect(s.playing, isTrue);
+    expect(s.processingState, AudioProcessingState.loading);
+    expect(s.controls, [MediaControl.stop]);
+    await run;
   });
 }

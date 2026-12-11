@@ -767,6 +767,11 @@ Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
   stops it. Built with audio_service (MIT) as a media playback
   foreground service, which needs the Play Console foreground-service
   declaration (description + short screen recording) before upload.
+- A phone call, another app's sound or unplugged headphones pause the
+  player; the button and notification follow the player, not our own
+  flag (review B3). While paused the button shows a play icon and
+  "Resume" ("आगे सुनें"/"চালিয়ে শুনুন"), outlined like Listen. Audio session
+  set to speech; the volume keys change media volume.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

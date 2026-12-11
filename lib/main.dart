@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:audio_session/audio_session.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -54,6 +55,13 @@ Future<void> main() async {
       if (!lastBed) unawaited(listen.stopBed());
     }
   });
+  // Spoken word: the phone ducks or pauses it properly for calls and other
+  // apps, and headphones out pauses it (review B3).
+  unawaited(
+    AudioSession.instance.then(
+      (s) => s.configure(const AudioSessionConfiguration.speech()),
+    ),
+  );
   // Pause and Stop in the notification and on the lock screen; Listen
   // keeps playing after leaving the app (11 Dec 2026).
   unawaited(

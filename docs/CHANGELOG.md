@@ -18,6 +18,7 @@ this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
 - Listen keeps playing when you leave the app, with Pause and Stop on the lock screen.
+- After a phone call, Listen shows Resume.
 - Verses you already have play at once, even offline.
 - A line on the Listen button shows download progress.
 - One verse screen everywhere: big Previous, Next and Listen. Next carries on into the next chapter.

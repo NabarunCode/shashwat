@@ -949,6 +949,12 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get listenStop;
 
+  /// Listen button while paused from the notification or by a phone call; a tap carries on.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get listenResume;
+
   /// No description provided for @lowVolume.
   ///
   /// In en, this message translates to:

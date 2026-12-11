@@ -514,6 +514,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get listenStop => 'থামান';
 
   @override
+  String get listenResume => 'চালিয়ে শুনুন';
+
+  @override
   String get lowVolume => 'আওয়াজ খুব কম। শুনতে হলে ভলিউম বাড়ান।';
 
   @override
