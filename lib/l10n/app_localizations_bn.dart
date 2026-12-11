@@ -306,7 +306,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pathFull => 'পুরো পাঠ';
 
   @override
-  String get pathWisdom => 'জ্ঞানের পথ';
+  String get pathWisdom => 'মূল শিক্ষা';
 
   @override
   String get pathFullHint => 'প্রতিটা শ্লোক, পরপর, প্রসঙ্গসহ।';

@@ -17,6 +17,8 @@ Last code uploaded to Play: **21** (sent for closed-test review, 10 Dec 2026). U
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Simpler chapter list: each chapter shows its name and verse count; its summary is at the top of the chapter.
+- New readers start on the Wisdom path, the Gita's core teaching. Full reading is one tap away.
 
 - Open the app the next morning and Today shows the new day's verse at once.
 - About the texts now describes the picture cards correctly.

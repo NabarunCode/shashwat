@@ -305,7 +305,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pathFull => 'पूरा पाठ';
 
   @override
-  String get pathWisdom => 'ज्ञान-पथ';
+  String get pathWisdom => 'मूल सीख';
 
   @override
   String get pathFullHint => 'हर श्लोक, क्रम से, कथा के साथ।';

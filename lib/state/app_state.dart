@@ -32,6 +32,11 @@ class AppState extends ChangeNotifier implements ListenSettings {
         : DateTime(parsed.year, parsed.month, parsed.day);
     if (parsed == null || parsed.isAfter(today)) {
       _prefs.setString(_kFirstLaunch, _dateKey(_firstLaunch));
+      // A new install starts on the Wisdom path (D45), written out so the
+      // getter's default (full) never flips anyone who installed earlier.
+      if (_prefs.getString(_kPath) == null) {
+        _prefs.setString(_kPath, ReadingPath.wisdom.name);
+      }
     }
     _shownDay = today;
   }

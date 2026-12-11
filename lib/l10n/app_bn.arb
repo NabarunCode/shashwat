@@ -81,7 +81,7 @@
   "themeLight": "হালকা",
   "pathLabel": "পড়ার পথ",
   "pathFull": "পুরো পাঠ",
-  "pathWisdom": "জ্ঞানের পথ",
+  "pathWisdom": "মূল শিক্ষা",
   "pathFullHint": "প্রতিটা শ্লোক, পরপর, প্রসঙ্গসহ।",
   "pathWisdomHint": "গীতার মূল শিক্ষা, যুদ্ধের দৃশ্যের বর্ণনা বাদ দিয়ে। ছোট পাঠ।",
   "chapterVersesOf": "{total}-র মধ্যে {shown}টা শ্লোক",
