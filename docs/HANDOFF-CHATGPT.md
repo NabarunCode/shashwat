@@ -169,6 +169,14 @@ See `docs/STATUS.md` for the current picture.
 - Reminder (inexact alarm with back-off) and weekly rhythm logic.
 - F-Droid build flavour without Google libraries.
 
+## 8b. Quality standard (D50)
+Read the "Quality standard" section of CLAUDE.md before any UI or audio
+work. The owner expects it right on the first pass: judge by screenshots
+and real interaction, motion with meaning (slide, not fade) with a
+reduced-motion fallback, Simple and Full alike, failure and edge paths
+tested, full screen without clutter, contrast checked in light and dark,
+no em dashes, and anything measurable checked in the pipeline.
+
 ## 9. Working rules for two AIs on one repo
 1. Never commit to `main` directly with code. Make a branch named
    `chatgpt/<short-topic>` from the latest `main`, and open a pull request.

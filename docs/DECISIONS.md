@@ -813,5 +813,17 @@ Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
   verse screen does nothing. The verse screen (S9) pages quietly too
   (6,013 widgets to 963), telling the home tabs when it closes.
 
+### D50. Quality standard from Nabarun's skills (11 Dec 2026)
+Nabarun asked (11 Dec) that the repo hold every change to the quality bar
+in his skills nabarun-web-craft and nabarun-game-juice. Written into
+CLAUDE.md as "Quality standard" and into the ChatGPT brief:
+right on the first pass so he never finds a flaw himself; judge by pixels
+and real interaction (swipe, tap, speed, sound), not code; motion with
+meaning (slide, not fade in place), short and smooth, with a reduced-motion
+fallback; Simple and Full behave alike; test failure and edge paths; use
+the full screen without clutter; check contrast in light and dark; no em
+dashes; measure what can be measured in the pipeline.
+(D49, docs freshness checks, is in PR #52.)
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
