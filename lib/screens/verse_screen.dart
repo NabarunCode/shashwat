@@ -40,7 +40,7 @@ void openVerse(
 }) {
   final state = AppScope.state(context);
   if (state.mode == AppMode.simple) {
-    ListenScope.of(context)?.stop();
+    ListenScope.read(context)?.stop();
     // A passage or list keeps its own order in Simple view too (D29, D46);
     // a chapter (no list) follows the reading path.
     state.simpleScope = within?.map((v) => v.id).toList();
@@ -108,7 +108,7 @@ class _VerseScreenState extends State<VerseScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _state = AppScope.state(context);
-    _listen = ListenScope.of(context);
+    _listen = ListenScope.read(context);
     if (_ready) return;
     final library = AppScope.library(context);
     _pages = groupPages(
@@ -242,7 +242,7 @@ class _VerseScreenState extends State<VerseScreen> {
                 if (i > _page) _markGroupRead(_pages[_page]);
                 AppScope.state(context).swipeHintSeen = true;
                 // Listen belongs to its page: a new page stops it.
-                ListenScope.of(context)?.stop();
+                ListenScope.read(context)?.stop();
                 setState(() => _page = i);
                 _markRead();
               },

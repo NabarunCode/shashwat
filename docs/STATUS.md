@@ -16,6 +16,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
   for 14 days in a row, so the 14-day clock matters most now.
 
 ## Done
+- Code 26 main-paths review (11 Dec): 36 view, language, theme and size
+  combinations stepped through with no layout errors. Fixed: Full view's
+  Verse of the day kept playing the old verse after Next, Previous, a swipe
+  or Today (`test/listen_follows_verse_test.dart`); the Listen notification
+  icon is now kept in shrunk release builds (`res/raw/keep.xml`).
 - Planning docs, design mockups and the decisions log (D1 to D43) on main.
 - UI design document (D34): `docs/DESIGN.md` and a clickable screen map
   (https://claude.ai/artifact/TZ9n9tUExirqfCYSTGBWRk).

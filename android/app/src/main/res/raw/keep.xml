@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release builds shrink unused resources. The Listen notification icon is
+     looked up by name at run time (audio_service, androidNotificationIcon),
+     so the shrinker cannot see it is used: keep it, as audio_service's
+     setup guide asks for custom notification icons. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_listen" />

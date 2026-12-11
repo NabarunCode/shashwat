@@ -112,14 +112,14 @@ class _SimpleHomeState extends State<SimpleHome> {
 
     void commitPrev() {
       if (prev == null) return;
-      ListenScope.of(context)?.stop();
+      ListenScope.read(context)?.stop();
       state.swipeHintSeen = true;
       state.lastVerseId = prev.first.id;
     }
 
     void commitNext() {
       if (next == null) return;
-      ListenScope.of(context)?.stop();
+      ListenScope.read(context)?.stop();
       state.swipeHintSeen = true;
       for (final v in group) {
         state.markRead(v.id);

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../audio/listen_controller.dart';
 import '../data/card_images.dart';
 import '../data/models.dart';
 import '../data/mural_images.dart';
@@ -111,6 +112,9 @@ class _TodayTabState extends State<TodayTab>
   /// side, like Simple view's pages (D25). "Remove animations" just steps.
   Future<void> _go(int dir) async {
     if (_busy) return;
+    // Listen belongs to the verse on screen, as in Simple view: a step
+    // stops it, so the old verse never plays under a new card.
+    ListenScope.read(context)?.stop();
     if (reduceMotion(context)) {
       _slide.value = 0;
       _offset.value += dir;
@@ -135,6 +139,13 @@ class _TodayTabState extends State<TodayTab>
     } finally {
       _busy = false;
     }
+  }
+
+  /// The Today button: back to today's item, stopping Listen like a step.
+  void _backToToday() {
+    if (_offset.value == 0) return;
+    ListenScope.read(context)?.stop();
+    _offset.value = 0;
   }
 
   void _dragUpdate(DragUpdateDetails d) {
@@ -294,7 +305,12 @@ class _TodayTabState extends State<TodayTab>
                 ),
               ],
               const SizedBox(height: 10),
-              DailyVerse(offset: _offset, slide: _slide, onStep: _go),
+              DailyVerse(
+                offset: _offset,
+                slide: _slide,
+                onStep: _go,
+                onToday: _backToToday,
+              ),
               // Below the verse, so the verse of the day comes first (D48).
               if (lastVerse != null) ...[
                 const SizedBox(height: 10),
@@ -428,11 +444,15 @@ class DailyVerse extends StatelessWidget {
     required this.offset,
     required this.slide,
     required this.onStep,
+    this.onToday,
   });
 
   final ValueNotifier<int> offset;
   final Animation<double> slide;
   final void Function(int dir) onStep;
+
+  /// Back to today's item; null resets the step only.
+  final VoidCallback? onToday;
 
   @override
   Widget build(BuildContext context) {
@@ -467,7 +487,7 @@ class DailyVerse extends StatelessWidget {
                       key: ValueKey('daily-${verse.id}'),
                       verse: verse,
                       stepped: step != 0,
-                      onToday: () => offset.value = 0,
+                      onToday: onToday ?? () => offset.value = 0,
                     ),
                   ),
                 );

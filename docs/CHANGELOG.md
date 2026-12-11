@@ -13,10 +13,12 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code uploaded to Play: **22** (closed test, 10 Dec 2026). Update
+Last code uploaded to Play: **25** (closed test, 11 Dec 2026). Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- Listen stops when you move to another Verse of the day, so you never hear one verse under another.
+- The Listen notification keeps its icon in every build.
 
 ## 1.1.20 (code 26), 11 Dec 2026
 - Verse of the day slides smoothly like Simple view, and you can swipe anywhere on the page. Today's verse comes first, with a Today button after you move.
