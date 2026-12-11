@@ -12,14 +12,12 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 26** (1.1.20, 11 Dec 2026). Filled in by the Play
-  bundle build (D49).
+- **Latest build: code 28** (1.1.23, 11 Dec 2026), from docs/CHANGELOG.md.
+  From the next build on, the Play bundle build fills this line (D49).
 <!-- /build:latest -->
-- **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
-  Nabarun confirmed it on 11 Dec.
-- **Built, not yet live: code 26** (1.1.20, PR #51 merged 11 Dec: Verse of
-  the day slides like Simple view, swipe anywhere, today's verse first).
-  Waiting on a review before it reaches testers.
+- **Live with closed testers: code 25** (1.1.19), confirmed by Nabarun on
+  11 Dec. Codes 26, 27 and 28 were built on 11 Dec; whether any is live
+  with testers yet: not verified.
 - Tester count: 6 on the list when last checked (8 Dec); not verified since.
   Production access needs 12 or more opted in for 14 days in a row.
 
