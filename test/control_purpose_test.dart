@@ -186,8 +186,9 @@ void main() {
         final outcomes = <String, String>{};
         for (final b in buttons) {
           final f = await repeatsShown(t, open, b);
-          if (f != null && !ok.any((a) => RegExp(a.pattern).hasMatch(f)))
+          if (f != null && !ok.any((a) => RegExp(a.pattern).hasMatch(f))) {
             bad.add(f);
+          }
           outcomes[b.label] = outcome(t);
         }
         // D52: on a Full page opened from a tab, that tab in the bar closes

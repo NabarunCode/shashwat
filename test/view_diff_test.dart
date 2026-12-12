@@ -17,7 +17,6 @@
 // and a DECISIONS.md entry, like a locked size (D27).
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/l10n/app_localizations.dart';
