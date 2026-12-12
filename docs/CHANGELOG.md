@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.26 (code 30), 12 Dec 2026
 - Verse of the day now works like Simple view: no extra Read or Today buttons, Previous, Next and Listen at the bottom, the number and star above the picture.
 - Today's verse counts as read after a few seconds, so your week stays right.
 - More of the meaning on small phones, a bigger star, and tidier Feelings and chapter screens.
