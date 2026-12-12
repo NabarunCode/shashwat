@@ -2,7 +2,6 @@
 // switching views resets a 1.75x choice. It must not: the size is one
 // setting, shown on the A+ button in both views, kept across switches.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/state/app_state.dart';
 
 import 'support/ui_harness.dart';
