@@ -156,5 +156,14 @@
   "audioSpaceUsed": "এই ফোনে {size} জায়গা নিয়েছে",
   "aboutAudioTitle": "অডিও",
   "aboutAudioBody": "এই গলাগুলো আমাদের নিজেদের লেখা থেকে কম্পিউটারে তৈরি, তারপর কানে শুনে যাচাই করা। বলা সংস্কৃত, ইংরেজি আর হিন্দি: AI4Bharat-এর Indic Parler-TTS (Apache 2.0)। সুরে সংস্কৃত পাঠ: IISc-র অধ্যাপক প্রথোষ এ পি-র Vagdhenu, ওঁর নিজের গলায় (Apache 2.0)। বাংলা: অ্যাপ যিনি বানিয়েছেন তাঁর নিজের গলা, AI4Bharat-এর IndicF5 দিয়ে (MIT)।",
-  "appVersion": "সংস্করণ {name} (কোড {code})"
+  "appVersion": "সংস্করণ {name} (কোড {code})",
+  "reminderLabel": "রোজের রিমাইন্ডার",
+  "reminderSwitch": "দিনে একবার মনে করিয়ে দিন",
+  "reminderHint": "আজকের শ্লোক নোটিফিকেশনে আসবে।",
+  "reminderTime": "সময়",
+  "reminderRule": "৩ দিন না খুললে একদিন অন্তর আসবে, ৭ দিন পরে থেমে যাবে।",
+  "reminderAction": "পড়ুন",
+  "reminderBlocked": "শাশ্বতের নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংসে চালু করুন।",
+  "shareVerse": "শেয়ার করুন",
+  "shareTitle": "গীতা {id}"
 }

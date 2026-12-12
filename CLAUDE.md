@@ -153,6 +153,12 @@ one header and every size from `lib/widgets/verse_frame.dart` (28 px title,
 20 dp margins, no card around the verse, 22 px meaning); the parity test
 measures them against Simple. Views differ only in features shown, never
 in text size or legibility; the A+ step survives a view switch.
+Daily reminder (D59): Settings switch + time, notification carries the verse
+of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
+Share (D60): share icon beside the star on every verse heading sends a
+1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
+Wheel motion (D61): a newly finished chapter's spoke draws itself once when
+the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

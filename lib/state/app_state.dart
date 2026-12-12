@@ -85,6 +85,8 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kSanskritVoice = 'sanskrit_voice';
   static const _kBedOn = 'bed_on';
   static const _kBedVolume = 'bed_volume';
+  static const _kReminderOn = 'reminder_on';
+  static const _kReminderMinutes = 'reminder_minutes';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -263,6 +265,34 @@ class AppState extends ChangeNotifier implements ListenSettings {
       _enum(SanskritVoice.values, _prefs.getString(_kSanskritVoice)) ??
       SanskritVoice.spoken;
   set sanskritVoice(SanskritVoice v) => _set(_kSanskritVoice, v.name);
+
+  // Chapter wheel (D61): finished chapters whose spoke the reader has seen
+  // drawn, per reading path. Null until the wheel first shows, so chapters
+  // finished before this build never replay.
+  Set<int>? get wheelSeen {
+    final list = _prefs.getStringList('wheel_seen_${readingPath.name}');
+    return list?.map(int.parse).toSet();
+  }
+
+  /// Saved quietly: the wheel animates on its own, nothing else rebuilds.
+  set wheelSeen(Set<int>? v) => _prefs.setStringList(
+    'wheel_seen_${readingPath.name}',
+    [for (final c in (v ?? const <int>{}).toList()..sort()) '$c'],
+  );
+
+  // Daily reminder (D59): off until the reader turns it on; 7:30 AM default.
+  bool get reminderOn => _prefs.getBool(_kReminderOn) ?? false;
+  set reminderOn(bool v) {
+    _prefs.setBool(_kReminderOn, v);
+    notifyListeners();
+  }
+
+  /// Minutes after midnight, local time.
+  int get reminderMinutes => _prefs.getInt(_kReminderMinutes) ?? 7 * 60 + 30;
+  set reminderMinutes(int v) {
+    _prefs.setInt(_kReminderMinutes, v);
+    notifyListeners();
+  }
 
   /// The quiet background track under the voice, once one is chosen (D31).
   @override

@@ -1038,6 +1038,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {name} (code {code})'**
   String appVersion(String name, String code);
+
+  /// No description provided for @reminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderLabel;
+
+  /// No description provided for @reminderSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me once a day'**
+  String get reminderSwitch;
+
+  /// No description provided for @reminderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s verse arrives as a notification.'**
+  String get reminderHint;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reminderTime;
+
+  /// No description provided for @reminderRule.
+  ///
+  /// In en, this message translates to:
+  /// **'If you skip 3 days, it comes every other day. After 7 days, it stops.'**
+  String get reminderRule;
+
+  /// No description provided for @reminderAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get reminderAction;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Shashwat. Turn them on in your phone\'s settings.'**
+  String get reminderBlocked;
+
+  /// No description provided for @shareVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareVerse;
+
+  /// Top line of the share picture and its caption (D60).
+  ///
+  /// In en, this message translates to:
+  /// **'Bhagavad Gita {id}'**
+  String shareTitle(String id);
 }
 
 class _AppLocalizationsDelegate

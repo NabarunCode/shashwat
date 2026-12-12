@@ -538,6 +538,8 @@ class VerseHeading extends StatelessWidget {
                   ),
                 ),
               ),
+              // Share as a picture (D60), then the star.
+              ShareVerseButton(verseId: favouriteId),
               FavouriteButton(verseId: favouriteId, size: 30),
             ],
           ),

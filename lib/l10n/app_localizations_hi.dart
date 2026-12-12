@@ -565,4 +565,35 @@ class AppLocalizationsHi extends AppLocalizations {
   String appVersion(String name, String code) {
     return 'संस्करण $name (कोड $code)';
   }
+
+  @override
+  String get reminderLabel => 'रोज़ का रिमाइंडर';
+
+  @override
+  String get reminderSwitch => 'दिन में एक बार याद दिलाएँ';
+
+  @override
+  String get reminderHint => 'आज का श्लोक नोटिफ़िकेशन में आएगा।';
+
+  @override
+  String get reminderTime => 'समय';
+
+  @override
+  String get reminderRule =>
+      '3 दिन न खोलें तो एक दिन छोड़कर आएगा, 7 दिन बाद बंद हो जाएगा।';
+
+  @override
+  String get reminderAction => 'पढ़ें';
+
+  @override
+  String get reminderBlocked =>
+      'शाश्वत के नोटिफ़िकेशन बंद हैं। फ़ोन की सेटिंग में चालू करें।';
+
+  @override
+  String get shareVerse => 'शेयर करें';
+
+  @override
+  String shareTitle(String id) {
+    return 'भगवद्गीता $id';
+  }
 }
