@@ -118,7 +118,8 @@ void main() {
       1200,
     );
     await t.pumpAndSettle();
-    expect(find.textContaining('Verse of the day ·'), findsNothing);
+    expect(find.text("Today's verse"), findsNothing);
+    expect(find.text('Verse'), findsOneWidget);
     expect(find.byKey(const ValueKey('daily-today')), findsNothing);
     expect(find.text('Today'), findsNothing);
     // Previous is the way back.
@@ -128,7 +129,7 @@ void main() {
     await t.tap(previous);
     await t.pumpAndSettle();
     expect(shownId(t), start);
-    expect(find.textContaining('Verse of the day ·'), findsOneWidget);
+    expect(find.text("Today's verse"), findsOneWidget);
   });
 
   testWidgets('Remove animations: a step jumps, nothing slides', (t) async {

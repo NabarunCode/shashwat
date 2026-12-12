@@ -895,9 +895,29 @@ Guards: `test/screen_map_test.dart` taps every card button and fails if one
 opens the verse already shown; `test/simple_full_parity_test.dart` fails if
 Previous, Next and Listen sit differently from Simple home on Full's Verse
 of the day or the verse screen. Design lock: no filled button on the card,
-Next 56 dp and filled, Listen at least 48 dp. Removing "Read the verse" and
-"Today" decided in chat 12 Dec; the pinned layout shown as before/after
-pictures, awaiting his OK.
+Next 56 dp and filled, Listen at least 48 dp.
+Same day, the screen sweep's 12 finds, all approved by Nabarun ("Agree with
+all", 12 Dec, after before/after pictures):
+1. Full verse screens show the meaning right after the picture; the
+   translation switch sits under it (more meaning on small phones).
+2. Simple's bottom fade shows only while there is more to scroll, and is
+   shorter (the passage link looked switched off).
+3. Full bar label "Daily verse" in English (did not fit on small phones).
+4. "Roman letters" switch hidden in Simple view (Simple never shows it).
+5. No tag on the Verse of the day picture; Simple's heading (label, number,
+   star) above it instead.
+6. One view switch: Full's "Simple view" is a muted link under Listen,
+   where Simple keeps "Full view"; no Tt icon; Settings calls it "View".
+7. Simple's star row 48 dp, like the verse screen.
+8. The verse screen has Simple's "Read the full passage (a to b)" link, not
+   inside a passage already.
+9. The chapter wheel opens the current chapter; "All chapters and verses"
+   removed (the Read tab is in the bar).
+10. Tester switch: already debug-only, no change.
+11. "Tap to switch" removed.
+12. Full title bold like Simple; no stars on Favourites rows; Feelings rows
+    say "3 verses" instead of verse numbers.
+Approved by Nabarun in chat 12 Dec (removals, layout and the 12 finds).
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

@@ -224,25 +224,25 @@ The card and the cards under it scroll (16 dp padding); Previous, Next and
 Listen are pinned under a line above the bar, same order, sizes and colours
 as S2's controls (D55):
 1. Header: "Shashwat" 24 px saffron, date 14 px; Language, A+, Settings.
-2. "Simple view" chip (outlined, stadium, 48 dp) → S2.
+2. (D55) No "Simple view" chip here: a muted "Simple view" link sits under
+   Listen in the pinned controls, where Simple keeps "Full view".
 3. (moved below Previous/Next, D48) **Continue where you left off · 2.47** card (only when the last verse
    is not today's): bookmark icon, two lines of the meaning, chevron →
    S9 at that verse.
 4. **Today card** (radius 20):
-   - Picture with a saffron "Verse of the day · 2.17" badge ("Verse 2.18"
-     after a step; no "Today" button, D55). One
+   - Simple's heading (D55): "Today's verse" (or "Verse" after a step), the
+     number and a 48 dp star; then the picture, no tag on it. One
      self-contained item a day from `lib/data/daily_verses.dart`; a
      horizontal swipe anywhere on the tab slides the card to the next or
      previous item, following the finger (D48). No chapter note line and no
      own-translation credit on this card.
-   - Translation mode switch.
-   - Chapter note, 14 px italic muted (where we are in the story).
    - Verse text in the chosen mode, 16 px x text size.
+   - Translation mode switch under the text, no "Tap to switch" (D55).
    - Sanskrit block, 16 px x text size.
    - No "Read the verse" button (D55): the verse is already here.
    - After reading: "✓ Read today · Tomorrow: 2.18" (teal). The verse
      counts as read after 8 seconds on the card (D23, D55).
-   - "Read the full passage (2.11 to 2.30)" teal link, 17 px, centred,
+   - "Read the full passage (2.11 to 2.30)" teal link, 17 px, centred (also on S9, D55),
      48 dp, as on S2 → S9 at this verse within the passage (word meanings
      and the star live there).
    - **Pinned controls** (under a line): Previous (outlined) and **Next**

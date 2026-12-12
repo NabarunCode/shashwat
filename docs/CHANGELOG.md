@@ -18,10 +18,10 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Swipe from verse to verse as fast as you like: a quick second swipe now moves on straight away, in both views.
-- Faster taps: starring a verse or starting Listen no longer redraws the whole app, and downloading all audio does far less work on the phone.
-- Verse of the day is simpler: the extra "Read the verse" and "Today" buttons are gone, and Previous, Next and Listen sit at the bottom just like in Simple view.
-- Today's verse now counts as read after a few seconds on screen, so your week and chapter wheel stay right.
+- Swipe from verse to verse as fast as you like, and taps feel quicker.
+- Verse of the day now works like Simple view: no extra Read or Today buttons, Previous, Next and Listen at the bottom, the number and star above the picture.
+- Today's verse counts as read after a few seconds, so your week stays right.
+- More of the meaning on small phones, a bigger star, and tidier Feelings and chapter screens.
 
 ## 1.1.23 (code 28), 11 Dec 2026
 - In Full view, the verse page, chapter page and Favourites keep the Verse of the day, Read and Feelings bar.

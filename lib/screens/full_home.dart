@@ -264,12 +264,10 @@ class _TodayTabState extends State<TodayTab>
                                 child: Text(
                                   l10n.appName,
                                   maxLines: 1,
+                                  // The same bold title as Simple view (D55).
                                   style: TextStyle(
-                                    // Gotu has no Bengali letters.
-                                    fontFamily: lang == ContentLanguage.bn
-                                        ? bodyFontFor(lang)
-                                        : titleFont,
                                     fontSize: 24,
+                                    fontWeight: FontWeight.w700,
                                     height: 1.2,
                                     color: Palette.saffron,
                                   ),
@@ -298,24 +296,6 @@ class _TodayTabState extends State<TodayTab>
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    // One tap to the big-text view, right on the home screen.
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: OutlinedButton.icon(
-                        onPressed: () => state.mode = AppMode.simple,
-                        icon: const Icon(Icons.text_fields, size: 18),
-                        label: Text(l10n.switchToSimple),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          backgroundColor: Palette.surface,
-                          foregroundColor: Palette.teal,
-                          side: BorderSide(color: Palette.line),
-                          shape: const StadiumBorder(),
-                        ),
-                      ),
-                    ),
                     if (library.isSample) ...[
                       const SizedBox(height: 8),
                       Text(
@@ -340,7 +320,17 @@ class _TodayTabState extends State<TodayTab>
                               clipBehavior: Clip.antiAlias,
                               child: InkWell(
                                 key: const ValueKey('browse'),
-                                onTap: onBrowse,
+                                // The wheel opens the chapter you are in; the
+                                // Read tab is already in the bar (D55).
+                                onTap: currentInfo == null
+                                    ? onBrowse
+                                    : () => Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => ChapterScreen(
+                                            chapter: currentInfo,
+                                          ),
+                                        ),
+                                      ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(12),
                                   child: Column(
@@ -396,31 +386,6 @@ class _TodayTabState extends State<TodayTab>
                                           height: 1.3,
                                         ),
                                       ),
-                                      if (onBrowse != null) ...[
-                                        const SizedBox(height: 4),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                l10n.browseVerses,
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: Palette.teal,
-                                                ),
-                                              ),
-                                            ),
-                                            Icon(
-                                              Icons.chevron_right,
-                                              size: 18,
-                                              color: Palette.teal,
-                                            ),
-                                          ],
-                                        ),
-                                      ],
                                     ],
                                   ),
                                 ),
@@ -480,7 +445,7 @@ class DailyControls extends StatelessWidget {
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -518,6 +483,22 @@ class DailyControls extends StatelessWidget {
               );
               return ListenButton(big: true, group: library.groupOf(verse));
             },
+          ),
+          // The switch to Simple view, where Simple keeps its "Full view"
+          // link: under Listen, muted, one tap (D55).
+          TextButton.icon(
+            key: const ValueKey('full-to-simple'),
+            style: TextButton.styleFrom(
+              foregroundColor: Palette.muted,
+              minimumSize: const Size.fromHeight(48),
+              textStyle: TextStyle(
+                fontFamily: bodyFontOf(context),
+                fontSize: 17,
+              ),
+            ),
+            onPressed: () => state.mode = AppMode.simple,
+            icon: const Icon(Icons.chrome_reader_mode_outlined, size: 20),
+            label: Text(l10n.switchToSimple),
           ),
         ],
       ),
@@ -729,55 +710,37 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Stack(
-            children: [
-              PictureCard(
-                motif: verse.pictureMotif,
-                seed: verse.id,
-                semanticLabel: l10n.pictureLabel(id),
-                chapter: verse.chapter,
-              ),
-              Positioned(
-                left: 14,
-                top: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Palette.saffron,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                  child: Text(
-                    stepped ? '${l10n.verseLabel} $id' : l10n.todayBadge(id),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: Palette.ground,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          // The same heading as Simple view (D55): label, number and star.
+          // No tag on the picture: it looked like a button and repeated the
+          // bar's label.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 8, 4),
+            child: VerseHeading(
+              label: stepped ? l10n.verseLabel : l10n.todayLabel,
+              number: id,
+              size: state.simpleTextSize,
+              favouriteId: group.first.id,
+              minNumberRow: 48,
+            ),
+          ),
+          PictureCard(
+            motif: verse.pictureMotif,
+            seed: verse.id,
+            semanticLabel: l10n.pictureLabel(id),
+            chapter: verse.chapter,
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // The meaning first, right under the picture as in Simple;
+                // the translation switch under it (D55).
+                VerseTextView(text: shown, compact: true, ownCredit: false),
+                const SizedBox(height: 12),
                 TranslationModeSwitch(
                   value: mode,
                   onChanged: (m) => state.translationMode = m,
-                ),
-                const SizedBox(height: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 90),
-                  child: VerseTextView(
-                    text: shown,
-                    compact: true,
-                    ownCredit: false,
-                  ),
                 ),
                 if (devanagari != null || bengali != null) ...[
                   const SizedBox(height: 10),

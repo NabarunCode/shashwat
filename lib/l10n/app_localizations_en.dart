@@ -36,7 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageLabel => 'Language';
 
   @override
-  String get navToday => 'Verse of the day';
+  String get navToday => 'Daily verse';
 
   @override
   String get navRead => 'Read';
@@ -51,15 +51,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navFeelings => 'Feelings';
 
   @override
-  String todayBadge(String id) {
-    return 'Verse of the day · $id';
-  }
-
-  @override
   String get translationMode => 'Translation mode';
-
-  @override
-  String get tapToSwitch => 'Tap to switch';
 
   @override
   String get modeSanskrit => 'Sanskrit';
@@ -211,7 +203,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get settingsMode => 'Reading mode';
+  String get settingsMode => 'View';
 
   @override
   String get phoneLanguage => 'Phone\'s language';
@@ -360,9 +352,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favouritesEmpty => 'Tap the star on any verse to keep it here.';
-
-  @override
-  String get browseVerses => 'All chapters and verses';
 
   @override
   String get swipeHint => 'Swipe to see the next verse';

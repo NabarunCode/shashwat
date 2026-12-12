@@ -52,15 +52,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navFeelings => 'মনের কথা';
 
   @override
-  String todayBadge(String id) {
-    return 'আজকের শ্লোক · $id';
-  }
-
-  @override
   String get translationMode => 'অনুবাদের ধরন';
-
-  @override
-  String get tapToSwitch => 'বদলাতে ছুঁয়ে দিন';
 
   @override
   String get modeSanskrit => 'সংস্কৃত';
@@ -210,7 +202,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settings => 'সেটিংস';
 
   @override
-  String get settingsMode => 'পড়ার ধরন';
+  String get settingsMode => 'দেখার ধরন';
 
   @override
   String get phoneLanguage => 'ফোনের ভাষা';
@@ -360,9 +352,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get favouritesEmpty => 'যে কোনও শ্লোকে তারাটা ছুঁলে সেটা এখানে থাকবে।';
-
-  @override
-  String get browseVerses => 'সব অধ্যায় আর শ্লোক';
 
   @override
   String get swipeHint => 'পরের শ্লোক দেখতে সোয়াইপ করুন';

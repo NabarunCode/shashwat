@@ -8,21 +8,12 @@
   "welcomeFullBody": "Translation modes, the chapter wheel and more, shown a little at a time.",
   "welcomeChangeLater": "You can change this any time in Settings.",
   "languageLabel": "Language",
-  "navToday": "Verse of the day",
+  "navToday": "Daily verse",
   "navRead": "Read",
   "navListen": "Listen",
   "navCards": "Cards",
   "navFeelings": "Feelings",
-  "todayBadge": "Verse of the day · {id}",
-  "@todayBadge": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "translationMode": "Translation mode",
-  "tapToSwitch": "Tap to switch",
   "modeSanskrit": "Sanskrit",
   "modeWord": "Word",
   "modeFaithful": "Faithful",
@@ -153,7 +144,7 @@
   "todayLabel": "Today's verse",
   "verseLabel": "Verse",
   "settings": "Settings",
-  "settingsMode": "Reading mode",
+  "settingsMode": "View",
   "phoneLanguage": "Phone's language",
   "revealAll": "Show all features now",
   "revealAllHint": "For testers. Normally the rhythm appears after 3 days and cards after a week.",
@@ -246,7 +237,6 @@
   "addFavourite": "Add to favourites",
   "removeFavourite": "Remove from favourites",
   "favouritesEmpty": "Tap the star on any verse to keep it here.",
-  "browseVerses": "All chapters and verses",
   "swipeHint": "Swipe to see the next verse",
   "@textSizeLevel": {
     "placeholders": {

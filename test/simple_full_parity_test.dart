@@ -153,7 +153,6 @@ void main() {
     });
   }
 
-
   testWidgets('a step in Full costs about what it costs in Simple', (t) async {
     final cost = <String, int>{};
     for (final sc in _screens) {

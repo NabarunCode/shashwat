@@ -99,7 +99,8 @@ class FeelingsScreen extends StatelessWidget {
                       ),
                     ),
                     subtitle: Text(
-                      verses.map((v) => context.digits(v.id)).join(' · '),
+                      // A count reads better than bare numbers (D55).
+                      l10n.chapterVerses(context.digits(verses.length)),
                       style: TextStyle(fontSize: 14, color: Palette.muted),
                     ),
                     trailing: Icon(Icons.chevron_right, color: Palette.teal),

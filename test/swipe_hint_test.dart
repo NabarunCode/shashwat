@@ -88,6 +88,8 @@ void main() {
     t,
   ) async {
     await startApp(t, Phone.normal, _fresh('full', 'en'));
+    await t.ensureVisible(find.byKey(const ValueKey('daily-passage')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('daily-passage')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));

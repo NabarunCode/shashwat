@@ -70,10 +70,6 @@ class TranslationModeSwitch extends StatelessWidget {
                 ),
               ),
             ),
-            Text(
-              context.l10n.tapToSwitch,
-              style: TextStyle(fontSize: 12, color: Palette.muted),
-            ),
           ],
         ),
         const SizedBox(height: 6),

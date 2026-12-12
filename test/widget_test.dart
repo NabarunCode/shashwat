@@ -63,7 +63,7 @@ void main() {
     expect(find.text('Translation mode'), findsOneWidget);
     // D55: the verse is already on the card, so no "Read the verse".
     expect(find.text('Read the verse'), findsNothing);
-    for (final tab in ['Verse of the day', 'Read', 'Feelings']) {
+    for (final tab in ['Daily verse', 'Read', 'Feelings']) {
       expect(find.text(tab), findsOneWidget);
     }
     // Listen and Cards join the bar when they work (D23).
@@ -113,6 +113,8 @@ void main() {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
     final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
     expect(find.text(verse.translations['en']!['faithful']!), findsOneWidget);
+    await tester.ensureVisible(find.text('Plain'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Plain'));
     await tester.pumpAndSettle();
     expect(find.text(verse.translations['en']!['plain']!), findsOneWidget);
@@ -284,6 +286,8 @@ void main() {
 
   testWidgets('the 1922 chip shows the classic translation', (tester) async {
     final state = await pump(tester, {'mode': 'full'});
+    await tester.ensureVisible(find.text('1922'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('1922'));
     await tester.pumpAndSettle();
     expect(state.translationMode, TranslationMode.classic);
