@@ -13,7 +13,6 @@ import '../widgets/first_use_hints.dart';
 import '../audio/listen_controller.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/listen_button.dart';
-import '../widgets/language_picker.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
@@ -21,9 +20,9 @@ import '../widgets/scroll_fade.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_effect.dart';
 import '../widgets/swipe_hint.dart';
+import '../widgets/verse_frame.dart';
 import 'full_home.dart';
 import 'read_screen.dart';
-import 'settings_screen.dart';
 import 'verse_screen.dart';
 
 /// Simple mode (design/Simple.dc.html): today's verse, its picture, the
@@ -203,57 +202,8 @@ class _SimpleHomeState extends State<SimpleHome> {
         body: SafeArea(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Never wraps: shrinks to fit beside the header buttons.
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              l10n.appName,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w700,
-                                height: 1.1,
-                                color: Palette.saffron,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            date,
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Palette.mutedSoft,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    // Same round buttons as Full view, no captions (8 Dec 2026).
-                    const LanguageButton(),
-                    const SizedBox(width: 8),
-                    const TextSizeButton(),
-                    const SizedBox(width: 8),
-                    SettingsButton(
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const SettingsScreen(),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              // One header for both views (D56).
+              HomeHeader(date: date),
               Expanded(
                 child: NotificationListener<ScrollEndNotification>(
                   onNotification: (n) {
@@ -302,13 +252,17 @@ class _SimpleHomeState extends State<SimpleHome> {
                 ),
               ),
               Divider(height: 1, thickness: 1, color: Palette.line),
-              const SizedBox(height: 12),
+              // The same spacing as every verse screen (D56).
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                padding: const EdgeInsets.fromLTRB(
+                  VerseFrame.side,
+                  VerseFrame.controlsTop,
+                  VerseFrame.side,
+                  VerseFrame.controlsBottom,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 12),
                     Row(
                       children: [
                         Expanded(
@@ -423,7 +377,12 @@ class _SimpleVersePage extends StatelessWidget {
     // Only while there is more below (D55).
     return ScrollFade(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+        padding: const EdgeInsets.fromLTRB(
+          VerseFrame.side,
+          VerseFrame.gap,
+          VerseFrame.side,
+          12,
+        ),
         children: [
           VerseHeading(
             label: [
@@ -436,38 +395,41 @@ class _SimpleVersePage extends StatelessWidget {
             // A full 48 dp star for elders, as on the verse screen (D55).
             minNumberRow: 48,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: VerseFrame.gap),
           PictureCard(
             motif: verse.pictureMotif,
             seed: verse.id,
             semanticLabel: l10n.pictureLabel(id),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
             chapter: verse.chapter,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: VerseFrame.gap),
           if (fallbackNote != null) ...[
             Text(
               fallbackNote,
-              style: TextStyle(fontSize: 17, color: Palette.mutedSoft),
+              style: TextStyle(
+                fontSize: VerseFrame.noteSize,
+                color: Palette.mutedSoft,
+              ),
             ),
             const SizedBox(height: 6),
           ],
           Text(
             meaning.text ?? l10n.noTranslationYet,
             style: TextStyle(
-              fontSize: size + 2,
-              height: 1.5,
+              fontSize: VerseFrame.meaning(state),
+              height: VerseFrame.meaningHeight,
               color: meaning.isEmpty ? Palette.muted : Palette.textBright,
             ),
           ),
-          TranslationCredit(text: meaning, fontSize: 17),
+          TranslationCredit(text: meaning, fontSize: VerseFrame.noteSize),
           if (sanskrit != null) ...[
             const SizedBox(height: 16),
             SanskritBlock(
               sanskrit,
               style: TextStyle(
-                fontSize: size,
-                height: 1.5,
+                fontSize: VerseFrame.sanskrit(state),
+                height: VerseFrame.sanskritHeight,
                 color: Palette.sanskrit,
                 fontFamily: lang == ContentLanguage.bn
                     ? bodyFontFor(lang)

@@ -58,14 +58,14 @@ void main() {
       expectSameControls(t, 'today $lang');
       await back(t);
       // Today: the Continue card (last verse 2.47).
-      await t.scrollUntilVisible(
-        find.byType(Card).first,
-        -200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await t.tap(find.byType(InkWell).first);
-      await t.pumpAndSettle();
-      if (find.byType(VerseScreen).evaluate().isNotEmpty) {
+      // The header sits above the scroll now (D56), so find the card itself.
+      final cont = find.byIcon(Icons.bookmark_outline, skipOffstage: false);
+      if (cont.evaluate().isNotEmpty) {
+        await t.ensureVisible(cont);
+        await t.pumpAndSettle();
+        await t.tap(cont);
+        await t.pumpAndSettle();
+        expect(find.byType(VerseScreen), findsOneWidget);
         expectSameControls(t, 'continue $lang');
         await back(t);
       }

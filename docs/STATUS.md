@@ -85,6 +85,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- D56 (12 Dec): one frame for every verse screen: shared header (28 px title,
+  pinned in Full), no card around Full's Daily verse, the same margins,
+  picture corners and text sizes from `lib/widgets/verse_frame.dart`.
+  Guard: parity test measures header, margins, picture, text size, card.
+  Branch claude/project-thread-hpf5f1, waiting on Nabarun's OK on pictures.
 - D55 (12 Dec): Verse of the day loses "Read the verse" and "Today" (both
   views); Full's Previous, Next and Listen pinned like Simple; the card
   counts as read after 8 s. Tests: no card button repeats the card
