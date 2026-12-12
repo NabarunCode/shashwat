@@ -8,7 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/screens/simple_home.dart';
 import 'package:shashwat/screens/verse_screen.dart';
+import 'package:shashwat/widgets/language_picker.dart';
 import 'package:shashwat/widgets/listen_button.dart';
+import 'package:shashwat/widgets/picture_card.dart';
+import 'package:shashwat/widgets/reading_controls.dart';
 import 'package:shashwat/state/app_state.dart';
 
 import 'support/ui_harness.dart';
@@ -117,6 +120,97 @@ class _Controls {
   }
 }
 
+/// What a person sees of a verse screen's frame (D56): header buttons, title,
+/// margins, picture, reading text size, and whether the verse sits in a card.
+class _Frame {
+  _Frame(WidgetTester t) {
+    Rect r(Type type) => t.getRect(find.byType(type).first);
+    language = r(LanguageButton);
+    textSize = r(TextSizeButton);
+    settings = r(SettingsButton);
+    final title = find.byKey(const ValueKey('home-title'));
+    titleRect = title.evaluate().isEmpty ? null : t.getRect(title);
+    final heading = find.byType(VerseHeading).first;
+    headingRect = t.getRect(heading);
+    inCard = find
+        .ancestor(of: heading, matching: find.byType(Card))
+        .evaluate()
+        .isNotEmpty;
+    final pic = find.byType(PictureCard).first;
+    picture = t.getRect(pic);
+    pictureRadius = t.widget<PictureCard>(pic).borderRadius;
+    // The meaning: the first long paragraph under the picture.
+    final paragraphs = find
+        .descendant(
+          of: find.ancestor(of: pic, matching: find.byType(Scrollable)).first,
+          matching: find.byType(RichText),
+        )
+        .evaluate()
+        .map((e) => e.widget as RichText)
+        .where((w) => w.text.toPlainText().length > 60);
+    meaningSize =
+        paragraphs.first.text.style?.fontSize ??
+        (paragraphs.first.text as TextSpan).children!.first.style!.fontSize;
+  }
+  late final Rect language, textSize, settings, headingRect, picture;
+  late final Rect? titleRect;
+  late final bool inCard;
+  late final BorderRadiusGeometry? pictureRadius;
+  late final double? meaningSize;
+
+  void expectLike(_Frame ref, String where, {bool home = true}) {
+    for (final (name, a, b) in [
+      ('Language', language, ref.language),
+      ('A+', textSize, ref.textSize),
+      ('Settings', settings, ref.settings),
+    ]) {
+      expect(a.size, b.size, reason: '$where: $name button size');
+      expect(
+        a.center.dy,
+        closeTo(b.center.dy, 0.5),
+        reason: '$where: $name button height on screen',
+      );
+      expect(a.right, closeTo(b.right, 0.5), reason: '$where: $name position');
+    }
+    if (home) {
+      expect(titleRect, isNotNull, reason: '$where: header title');
+      expect(
+        titleRect!.size.height,
+        closeTo(ref.titleRect!.height, 0.5),
+        reason: '$where: title size like Simple',
+      );
+      expect(
+        titleRect!.left,
+        closeTo(ref.titleRect!.left, 0.5),
+        reason: '$where: title margin',
+      );
+      expect(
+        headingRect.top,
+        closeTo(ref.headingRect.top, 0.5),
+        reason: '$where: verse heading starts where Simple\'s does',
+      );
+    }
+    expect(inCard, isFalse, reason: '$where: the verse sits in a card');
+    expect(
+      headingRect.left,
+      closeTo(ref.headingRect.left, 0.5),
+      reason: '$where: verse margin',
+    );
+    expect(
+      picture.left,
+      closeTo(ref.picture.left, 0.5),
+      reason: '$where: picture margin',
+    );
+    expect(
+      picture.width,
+      closeTo(ref.picture.width, 0.5),
+      reason: '$where: picture width',
+    );
+    expect(pictureRadius, ref.pictureRadius, reason: '$where: picture corners');
+    expect(meaningSize, ref.meaningSize, reason: '$where: reading text size');
+  }
+}
+
 void main() {
   setUpAll(loadAppFonts);
 
@@ -151,6 +245,41 @@ void main() {
       expect(find.byType(VerseScreen), findsOneWidget);
       _Controls(t).expectLike(ref, 'Full verse screen');
     });
+  }
+
+  // D56 (12 Dec 2026): on code 30 Full's Daily verse had a smaller title, the
+  // verse in a bordered card and smaller text than Simple. Nabarun found it.
+  // Every frame measure must match Simple home, on a normal phone and on a
+  // small phone with the biggest text, in every language.
+  for (final lang in ['en', 'hi', 'bn']) {
+    for (final (phone, step) in [(Phone.normal, 0), (Phone.small, 3)]) {
+      testWidgets('$lang ${phone.name}: one frame in every view (D56)', (
+        t,
+      ) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'simple', lang: lang, dark: true, textStep: step),
+        );
+        final ref = _Frame(t);
+        expect(ref.inCard, isFalse);
+
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'full', lang: lang, dark: true, textStep: step),
+        );
+        _Frame(t).expectLike(ref, 'Full Daily verse');
+
+        final link = find.byKey(const ValueKey('daily-passage'));
+        await t.ensureVisible(link);
+        await t.pumpAndSettle();
+        await t.tap(link);
+        await t.pumpAndSettle();
+        expect(find.byType(VerseScreen), findsOneWidget);
+        _Frame(t).expectLike(ref, 'Full verse screen', home: false);
+      });
+    }
   }
 
   testWidgets('a step in Full costs about what it costs in Simple', (t) async {

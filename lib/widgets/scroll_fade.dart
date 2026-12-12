@@ -1,3 +1,4 @@
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Fades the bottom edge of a scroll view only while there is more below,
@@ -16,7 +17,17 @@ class _ScrollFadeState extends State<ScrollFade> {
 
   bool _update(ScrollMetrics m) {
     final more = m.extentAfter > 1;
-    if (more != _more) setState(() => _more = more);
+    if (more == _more) return false;
+    // A scroll can start during layout (content grew under a resting list):
+    // set the fade after that frame, never in the middle of it.
+    final binding = SchedulerBinding.instance;
+    if (binding.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      binding.addPostFrameCallback((_) {
+        if (mounted && _more != more) setState(() => _more = more);
+      });
+    } else {
+      setState(() => _more = more);
+    }
     return false;
   }
 
