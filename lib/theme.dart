@@ -51,8 +51,17 @@ String bodyFontFor(ContentLanguage lang) =>
 String bodyFontOf(BuildContext context) =>
     Theme.of(context).textTheme.bodyMedium?.fontFamily ?? 'Hind';
 
+/// The same ThemeData object for the same language and mode, so a rebuild
+/// of the app shell does not hand every widget a "new" theme and rebuild the
+/// whole app (perf audit, 11 Dec 2026: a star tap rebuilt ~2,000 widgets).
 ThemeData buildTheme(ContentLanguage lang, {required bool dark}) {
   Palette.isDark = dark;
+  return _themes[(lang, dark)] ??= _buildTheme(lang, dark: dark);
+}
+
+final _themes = <(ContentLanguage, bool), ThemeData>{};
+
+ThemeData _buildTheme(ContentLanguage lang, {required bool dark}) {
   final body = bodyFontFor(lang);
   final scheme = (dark ? ColorScheme.dark : ColorScheme.light)(
     primary: Palette.saffron,

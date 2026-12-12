@@ -12,11 +12,14 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 28** (1.1.23, 11 Dec 2026), ready to upload. From the
-  next build on, the Play bundle build fills this line (D49).
+- **Latest build: code 29** (1.1.25, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
+- **UI guard false alarms fixed**: 92 stale failure images in
+  `test/failures/` (committed with PR 22) made every PR comment show the
+  same 23 "changed without approval" Simple pairs. Removed, ignored in git,
+  and the guard now reads only images from its own run.
 - **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
   Nabarun confirmed it on 11 Dec.
 - **Built, ready to upload: code 28** (1.1.23, 11 Dec): PRs #51, #53, #54
@@ -78,6 +81,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Speed audit (11 Dec): small changes (star, verse marked read, Listen
+  start) no longer rebuild the whole app; audio index written once per
+  burst of downloads. Guard: `test/perf_test.dart`. PR open.
 - Code 26 (1.1.20): built, waiting on review (see above).
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.

@@ -20,7 +20,9 @@ fi
 max=$(git show "$base:docs/DECISIONS.md" | grep -oE '^### D[0-9]+\.' | grep -oE '[0-9]+' | sort -n | tail -1)
 new=$(git diff "$base" HEAD -- . ':(exclude)docs/**' \
   | grep -E '^\+[^+]' | grep -oE '\bD[0-9]+\b' | grep -oE '[0-9]+' | sort -nu \
-  | awk -v m="$max" '$1 > m')
+  | awk -v m="$max" '$1 > m' || true)
+# (|| true: a diff that adds no D-number makes grep exit 1, which pipefail
+# and set -e turned into a failed check.)
 for n in $new; do
   if ! grep -qE "^### D$n\." docs/DECISIONS.md; then
     echo "::error file=docs/DECISIONS.md::The code mentions D$n but docs/DECISIONS.md has no '### D$n.' entry. Log the decision (check open PRs for the next free number)."

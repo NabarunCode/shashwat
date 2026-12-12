@@ -36,19 +36,16 @@ class ShashwatApp extends StatelessWidget {
     final app = AppScope(
       state: state,
       verseLibrary: library,
-      child: ListenableBuilder(
-        listenable: state,
-        builder: (context, _) {
+      child: _AppShell(
+        state: state,
+        builder: (context) {
           final chosen = state.language;
           return MaterialApp(
             onGenerateTitle: (c) => AppLocalizations.of(c).appName,
             debugShowCheckedModeBanner: false,
             locale: chosen == null ? null : Locale(chosen.name),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: [
-              AppLocalizations.delegate,
-              ...GlobalMaterialLocalizations.delegates,
-            ],
+            localizationsDelegates: _delegates,
             builder: (context, child) {
               // Theme follows the language so Bengali gets Hind Siliguri.
               final lang = AppScope.language(context);
@@ -73,11 +70,7 @@ class ShashwatApp extends StatelessWidget {
               );
             },
             theme: buildTheme(ContentLanguage.en, dark: true),
-            home: switch (state.mode) {
-              null => const WelcomeScreen(),
-              AppMode.simple => const SimpleHome(),
-              AppMode.full => const FullHome(),
-            },
+            home: const _Home(),
           );
         },
       ),
@@ -88,6 +81,79 @@ class ShashwatApp extends StatelessWidget {
         : ListenScope(controller: listen, child: app);
     return _RefreshOnResume(state: state, child: scoped);
   }
+}
+
+/// The home screen for the chosen view. It follows [AppScope] itself:
+/// the navigator keeps its first page, so a new `home` on MaterialApp
+/// alone would not swap it.
+class _Home extends StatelessWidget {
+  const _Home();
+
+  @override
+  Widget build(BuildContext context) => switch (AppScope.state(context).mode) {
+    null => const WelcomeScreen(),
+    AppMode.simple => const SimpleHome(),
+    AppMode.full => const FullHome(),
+  };
+}
+
+const _delegates = [
+  AppLocalizations.delegate,
+  ...GlobalMaterialLocalizations.delegates,
+];
+
+/// Rebuilds the app shell (MaterialApp, theme, home screen) only when the
+/// language, view or theme changes. A star, a verse marked read or Listen
+/// starting used to rebuild every widget in the app (perf audit, 11 Dec
+/// 2026); screens that show such state follow [AppScope] themselves.
+class _AppShell extends StatefulWidget {
+  const _AppShell({required this.state, required this.builder});
+
+  final AppState state;
+  final WidgetBuilder builder;
+
+  @override
+  State<_AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<_AppShell> {
+  late Object _key;
+
+  Object _shellKey() {
+    final s = widget.state;
+    return (s.language, s.mode, s.themeChoice);
+  }
+
+  void _changed() {
+    final k = _shellKey();
+    if (k != _key) setState(() => _key = k);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _key = _shellKey();
+    widget.state.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(_AppShell old) {
+    super.didUpdateWidget(old);
+    if (old.state != widget.state) {
+      old.state.removeListener(_changed);
+      widget.state.addListener(_changed);
+      _key = _shellKey();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.state.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context);
 }
 
 /// Tells [AppState] when the app returns to the front, so a new day shows.
