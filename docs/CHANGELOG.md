@@ -24,6 +24,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 - Chapter 6 pictures show a clay lamp.
 - Full view's Daily verse now looks exactly like Simple view.
 - Verse pages line up with the home screen and fade at the bottom when there is more.
+- The Chapters page has the same big title in Simple and Full view.
 
 ## 1.1.26 (code 30), 12 Dec 2026
 - Verse of the day now works like Simple view: no extra Read or Today buttons, Previous, Next and Listen at the bottom, the number and star above the picture.

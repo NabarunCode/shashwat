@@ -21,8 +21,8 @@ class ReadTab extends StatelessWidget {
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
     final wisdomOnly = AppScope.state(context).wisdomOnly;
-    // Simple's Chapters page has its own "Chapters" app bar: no second title.
-    final simple = AppScope.state(context).mode == AppMode.simple;
+    // One title in both views, the same size, colour and place (D62):
+    // Simple's Chapters page keeps only Back in its bar.
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: 8),
       itemCount: library.chapters.length + 1,
@@ -35,19 +35,18 @@ class ReadTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (!simple)
-                  Text(
-                    l10n.chaptersButton,
-                    style: TextStyle(
-                      // Gotu has no Bengali letters.
-                      fontFamily: lang == ContentLanguage.bn
-                          ? bodyFontFor(lang)
-                          : titleFont,
-                      fontSize: 24,
-                      color: Palette.saffron,
-                    ),
+                Text(
+                  l10n.chaptersButton,
+                  style: TextStyle(
+                    // Gotu has no Bengali letters.
+                    fontFamily: lang == ContentLanguage.bn
+                        ? bodyFontFor(lang)
+                        : titleFont,
+                    fontSize: 24,
+                    color: Palette.saffron,
                   ),
-                if (!simple) const SizedBox(height: 10),
+                ),
+                const SizedBox(height: 10),
                 // Both views (D45); the one-line explanation is in Settings.
                 const ReadingPathSwitch(showHint: false),
                 const SizedBox(height: 10),
