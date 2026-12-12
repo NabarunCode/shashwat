@@ -11,8 +11,9 @@
 # Gate: off while the robot is being stabilised (Nabarun, 11 Dec 2026: no
 # failure emails, and a gate only after several green runs in a row). With
 # gate off, problems are printed in the run summary and the log, and a broken
-# job does not fail the run, so GitHub sends no failure email. Turn gate on
-# for release builds once it has been green several times.
+# job does not fail the run, so GitHub sends no failure email. It stays
+# manual, not a release gate (Nabarun, 12 Dec 2026): run it by hand before
+# a release with many visual changes.
 #
 # Results: the run summary lists the robot's findings per device. Each job's
 # artifact holds screens/ (one PNG per new screen), test-log.txt, robot.txt,
@@ -20,8 +21,8 @@
 # crashes). The log also carries small JPEGs as text for Claude sessions
 # (tools/log_screens.py).
 #
-# When: by hand (Actions > "Emulator test" > Run workflow), per release
-# build, never on pull requests (D37). The repo is public, so these minutes
+# When: by hand (Actions > "Emulator test" > Run workflow), never on pull
+# requests (D37). The repo is public, so these minutes
 # are free.
 name: Emulator test
 
