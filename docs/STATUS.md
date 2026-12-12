@@ -12,8 +12,7 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 28** (1.1.23, 11 Dec 2026), ready to upload. From the
-  next build on, the Play bundle build fills this line (D49).
+- **Latest build: code 29** (1.1.25, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
@@ -35,7 +34,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
-- Planning docs, design mockups and the decisions log (D1 to D52) on main.
+- Planning docs, design mockups and the decisions log (D1 to D54) on main.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
   Verse of the day kept playing the old verse after Next, Previous, a swipe
@@ -98,6 +97,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - PR for D49: docs freshness check (this rule), open.
 - PR #8: store listing text, privacy policy and graphics into the repo, open.
 - Recruiting testers: need 12+ opted in for 14 days.
+- Emulator robot (D53): taps every button in Simple and Full view on two
+  emulators; manual, report-only, run before releases with many visual changes.
 
 ## Audio (Listen) so far
 - Listen and the Cloudflare side (D42) first shipped in code 21 (10 Dec).
