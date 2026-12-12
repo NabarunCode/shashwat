@@ -9,6 +9,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import 'full_home.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
@@ -300,7 +301,10 @@ class _VerseScreenState extends State<VerseScreen> {
                 itemBuilder: (context, i) => SwipePageEffect(
                   controller: _controller,
                   index: i,
-                  child: _VersePage(group: _pages[i]),
+                  child: _VersePage(
+                    group: _pages[i],
+                    inList: widget.within != null,
+                  ),
                 ),
               ),
             ),
@@ -328,8 +332,11 @@ class _VerseScreenState extends State<VerseScreen> {
 }
 
 class _VersePage extends StatelessWidget {
-  const _VersePage({required this.group});
+  const _VersePage({required this.group, this.inList = false});
   final List<Verse> group;
+
+  /// Opened inside a passage or list: no link to a passage then (D55).
+  final bool inList;
 
   @override
   Widget build(BuildContext context) {
@@ -392,11 +399,7 @@ class _VersePage extends StatelessWidget {
           ),
           const SizedBox(height: 6),
         ],
-        TranslationModeSwitch(
-          value: mode,
-          onChanged: (m) => state.translationMode = m,
-        ),
-        const SizedBox(height: 12),
+        // The meaning first, as in Simple view; the switch under it (D55).
         if (group.length == 1)
           VerseTextView(
             text: textFor(verse, mode, lang),
@@ -414,6 +417,11 @@ class _VersePage extends StatelessWidget {
             ],
             dropSpeaker: speaker != null && verse.speakerLine != null,
           ),
+        const SizedBox(height: 14),
+        TranslationModeSwitch(
+          value: mode,
+          onChanged: (m) => state.translationMode = m,
+        ),
         if (script != null) ...[
           const SizedBox(height: 16),
           SanskritBlock(
@@ -439,6 +447,32 @@ class _VersePage extends StatelessWidget {
               height: 1.5,
               fontStyle: FontStyle.italic,
               color: Palette.muted,
+            ),
+          ),
+        ],
+        // The same link and words as Simple view (D55), shown where Simple
+        // shows it, and not inside a passage already.
+        if (!inList &&
+            verse.hasPassage &&
+            !group.any((v) => v.id == verse.passageStart)) ...[
+          const SizedBox(height: 8),
+          TextButton(
+            key: const ValueKey('verse-passage'),
+            style: TextButton.styleFrom(
+              foregroundColor: Palette.teal,
+              minimumSize: const Size.fromHeight(48),
+              textStyle: TextStyle(
+                fontFamily: bodyFontOf(context),
+                fontSize: 17,
+              ),
+            ),
+            onPressed: () => TodayVerseCard.openPassage(context, verse),
+            child: Text(
+              l10n.readFullPassage(
+                context.digits(verse.passageStart!),
+                context.digits(verse.passageEnd!),
+              ),
+              textAlign: TextAlign.center,
             ),
           ),
         ],

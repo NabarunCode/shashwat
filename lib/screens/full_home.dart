@@ -153,14 +153,6 @@ class _TodayTabState extends State<TodayTab>
     }
   }
 
-  /// The Today button: back to today's item, stopping Listen like a step.
-  void _backToToday() {
-    _settleNow();
-    if (_offset.value == 0) return;
-    ListenScope.read(context)?.stop();
-    _offset.value = 0;
-  }
-
   void _dragStart(DragStartDetails d) => _settleNow();
 
   void _dragUpdate(DragUpdateDetails d) {
@@ -253,198 +245,184 @@ class _TodayTabState extends State<TodayTab>
           onHorizontalDragStart: _dragStart,
           onHorizontalDragUpdate: _dragUpdate,
           onHorizontalDragEnd: _dragEnd,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+          child: Column(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                  children: [
+                    Row(
                       children: [
-                        // Never wraps: shrinks to fit beside the header buttons.
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            l10n.appName,
-                            maxLines: 1,
-                            style: TextStyle(
-                              // Gotu has no Bengali letters.
-                              fontFamily: lang == ContentLanguage.bn
-                                  ? bodyFontFor(lang)
-                                  : titleFont,
-                              fontSize: 24,
-                              height: 1.2,
-                              color: Palette.saffron,
-                            ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Never wraps: shrinks to fit beside the header buttons.
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  l10n.appName,
+                                  maxLines: 1,
+                                  // The same bold title as Simple view (D55).
+                                  style: TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.2,
+                                    color: Palette.saffron,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                date,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Palette.muted,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Text(
-                          date,
-                          style: TextStyle(fontSize: 14, color: Palette.muted),
+                        const LanguageButton(),
+                        const SizedBox(width: 8),
+                        const TextSizeButton(),
+                        const SizedBox(width: 8),
+                        SettingsButton(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const SettingsScreen(),
+                            ),
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                  const LanguageButton(),
-                  const SizedBox(width: 8),
-                  const TextSizeButton(),
-                  const SizedBox(width: 8),
-                  SettingsButton(
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              // One tap to the big-text view, right on the home screen.
-              Align(
-                alignment: Alignment.centerLeft,
-                child: OutlinedButton.icon(
-                  onPressed: () => state.mode = AppMode.simple,
-                  icon: const Icon(Icons.text_fields, size: 18),
-                  label: Text(l10n.switchToSimple),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    backgroundColor: Palette.surface,
-                    foregroundColor: Palette.teal,
-                    side: BorderSide(color: Palette.line),
-                    shape: const StadiumBorder(),
-                  ),
-                ),
-              ),
-              if (library.isSample) ...[
-                const SizedBox(height: 8),
-                Text(
-                  l10n.sampleNotice,
-                  style: TextStyle(fontSize: 12, color: Palette.muted),
-                ),
-              ],
-              const SizedBox(height: 10),
-              DailyVerse(
-                offset: _offset,
-                slide: _slide,
-                onStep: _go,
-                onToday: _backToToday,
-              ),
-              // Below the verse, so the verse of the day comes first (D48).
-              if (lastVerse != null) ...[
-                const SizedBox(height: 10),
-                _ContinueCard(verse: lastVerse),
-              ],
-              const SizedBox(height: 12),
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: Card(
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          key: const ValueKey('browse'),
-                          onTap: onBrowse,
-                          child: Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Column(
-                              children: [
-                                ChapterWheel(
-                                  finished: finished,
-                                  current: current,
-                                  progress: progress,
-                                  semanticLabel: l10n.chapterWheelLabel(
-                                    finished.length,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(
-                                        text: l10n.chaptersDone(
-                                          context.digits(finished.length),
-                                          context.digits(18),
-                                        ),
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      TextSpan(text: ' ${l10n.chaptersWord}\n'),
-                                      TextSpan(
-                                        text: l10n.nowChapter(chapterName),
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          color: Palette.muted,
-                                        ),
-                                      ),
-                                      if (currentInfo != null &&
-                                          currentInfo.verseCount > 0)
-                                        TextSpan(
-                                          text:
-                                              '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            color: Palette.teal,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    height: 1.3,
-                                  ),
-                                ),
-                                if (onBrowse != null) ...[
-                                  const SizedBox(height: 4),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          l10n.browseVerses,
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                            color: Palette.teal,
-                                          ),
-                                        ),
-                                      ),
-                                      Icon(
-                                        Icons.chevron_right,
-                                        size: 18,
-                                        color: Palette.teal,
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (state.showRhythm) ...[
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Card(
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
-                            child: WeeklyRhythm(
-                              days: state.thisWeek(),
-                              todayIndex: state.todayIndex,
-                              startWeekday: state.weekStart.weekday,
-                            ),
-                          ),
-                        ),
+                    if (library.isSample) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.sampleNotice,
+                        style: TextStyle(fontSize: 12, color: Palette.muted),
                       ),
                     ],
+                    const SizedBox(height: 10),
+                    DailyVerse(offset: _offset, slide: _slide, onStep: _go),
+                    // Below the verse, so the verse of the day comes first (D48).
+                    if (lastVerse != null) ...[
+                      const SizedBox(height: 10),
+                      _ContinueCard(verse: lastVerse),
+                    ],
+                    const SizedBox(height: 12),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: Card(
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                key: const ValueKey('browse'),
+                                // The wheel opens the chapter you are in; the
+                                // Read tab is already in the bar (D55).
+                                onTap: currentInfo == null
+                                    ? onBrowse
+                                    : () => Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => ChapterScreen(
+                                            chapter: currentInfo,
+                                          ),
+                                        ),
+                                      ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12),
+                                  child: Column(
+                                    children: [
+                                      ChapterWheel(
+                                        finished: finished,
+                                        current: current,
+                                        progress: progress,
+                                        semanticLabel: l10n.chapterWheelLabel(
+                                          finished.length,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: l10n.chaptersDone(
+                                                context.digits(finished.length),
+                                                context.digits(18),
+                                              ),
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            TextSpan(
+                                              text: ' ${l10n.chaptersWord}\n',
+                                            ),
+                                            TextSpan(
+                                              text: l10n.nowChapter(
+                                                chapterName,
+                                              ),
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                color: Palette.muted,
+                                              ),
+                                            ),
+                                            if (currentInfo != null &&
+                                                currentInfo.verseCount > 0)
+                                              TextSpan(
+                                                text:
+                                                    '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  color: Palette.teal,
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          height: 1.3,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (state.showRhythm) ...[
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Card(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    14,
+                                    12,
+                                    14,
+                                  ),
+                                  child: WeeklyRhythm(
+                                    days: state.thisWeek(),
+                                    todayIndex: state.todayIndex,
+                                    startWeekday: state.weekStart.weekday,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
+              // Previous, Next and Listen stay put under the scroll, in the
+              // same order and sizes as Simple view and the verse screen
+              // (D55), so the three verse screens work the same way.
+              Divider(height: 1, thickness: 1, color: Palette.line),
+              DailyControls(offset: _offset, onStep: _go),
             ],
           ),
         ),
@@ -453,7 +431,82 @@ class _TodayTabState extends State<TodayTab>
   }
 }
 
-/// Verse of the day (D48): the card plus Previous / Next. The step and the
+/// Verse of the day's Previous, Next and Listen, pinned above the bar like
+/// Simple view's (D55). Listen follows the card on screen.
+class DailyControls extends StatelessWidget {
+  const DailyControls({super.key, required this.offset, required this.onStep});
+
+  final ValueNotifier<int> offset;
+  final void Function(int dir) onStep;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = AppScope.state(context);
+    final library = AppScope.library(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: BigButton(
+                  key: const ValueKey('daily-previous'),
+                  label: l10n.previousVerse,
+                  border: Palette.line,
+                  onTap: () => onStep(-1),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: BigButton(
+                  key: const ValueKey('daily-next'),
+                  label: l10n.nextVerse,
+                  border: Palette.saffron,
+                  primary: true,
+                  onTap: () => onStep(1),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ValueListenableBuilder<int>(
+            valueListenable: offset,
+            builder: (context, step, _) {
+              final verse = library.today(
+                state.now,
+                state.firstLaunch,
+                offset: step,
+              );
+              return ListenButton(big: true, group: library.groupOf(verse));
+            },
+          ),
+          // The switch to Simple view, where Simple keeps its "Full view"
+          // link: under Listen, muted, one tap (D55).
+          TextButton.icon(
+            key: const ValueKey('full-to-simple'),
+            style: TextButton.styleFrom(
+              foregroundColor: Palette.muted,
+              minimumSize: const Size.fromHeight(48),
+              textStyle: TextStyle(
+                fontFamily: bodyFontOf(context),
+                fontSize: 17,
+              ),
+            ),
+            onPressed: () => state.mode = AppMode.simple,
+            icon: const Icon(Icons.chrome_reader_mode_outlined, size: 20),
+            label: Text(l10n.switchToSimple),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Verse of the day (D48): the card (Previous / Next sit in [DailyControls]). The step and the
 /// slide live in [TodayTab]'s notifiers, so a step rebuilds only this card
 /// (not every screen) and a drag moves it without rebuilding at all. The
 /// pictures either side are decoded ahead so the next card shows at once.
@@ -463,19 +516,14 @@ class DailyVerse extends StatelessWidget {
     required this.offset,
     required this.slide,
     required this.onStep,
-    this.onToday,
   });
 
   final ValueNotifier<int> offset;
   final Animation<double> slide;
   final void Function(int dir) onStep;
 
-  /// Back to today's item; null resets the step only.
-  final VoidCallback? onToday;
-
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     return ValueListenableBuilder<int>(
@@ -506,7 +554,6 @@ class DailyVerse extends StatelessWidget {
                       key: ValueKey('daily-${verse.id}'),
                       verse: verse,
                       stepped: step != 0,
-                      onToday: onToday ?? () => offset.value = 0,
                     ),
                   ),
                 );
@@ -520,28 +567,6 @@ class DailyVerse extends StatelessWidget {
                         child: card,
                       );
               },
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: BigButton(
-                    key: const ValueKey('daily-previous'),
-                    label: l10n.previousVerse,
-                    border: Palette.line,
-                    onTap: () => onStep(-1),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: BigButton(
-                    key: const ValueKey('daily-next'),
-                    label: l10n.nextVerse,
-                    border: Palette.teal,
-                    onTap: () => onStep(1),
-                  ),
-                ),
-              ],
             ),
           ],
         );
@@ -591,24 +616,70 @@ class _ContinueCard extends StatelessWidget {
 }
 
 /// Today's verse card: picture, Sanskrit, translation mode switch, Listen,
-/// Read the verse, and Continue the reading.
-class TodayVerseCard extends StatelessWidget {
-  const TodayVerseCard({
-    super.key,
-    required this.verse,
-    this.stepped = false,
-    this.onToday,
-  });
+/// and Continue the reading. The verse counts as read after 8 seconds on
+/// screen, as on every verse screen (D23, D55).
+class TodayVerseCard extends StatefulWidget {
+  const TodayVerseCard({super.key, required this.verse, this.stepped = false});
 
   final Verse verse;
 
   /// True once Previous, Next or a swipe moved off today's item (D48): the
-  /// badge then shows the plain verse number and a Today button goes back.
+  /// badge then shows the plain verse number. There is no button back to
+  /// today: Previous does that, and the item is self-contained (D55).
   final bool stepped;
-  final VoidCallback? onToday;
+
+  @override
+  State<TodayVerseCard> createState() => _TodayVerseCardState();
+
+  static void openPassage(BuildContext context, Verse verse) {
+    final library = AppScope.library(context);
+    // Asked for the full passage, so every verse in it shows, on the Wisdom
+    // path too (D29). Back returns to where the reader was.
+    final list = library.passageOf(verse);
+    // Simple view (D44) goes to the first verse of the passage in Simple
+    // view itself; Next then reads on through it.
+    final simple = AppScope.state(context).mode == AppMode.simple;
+    openVerse(
+      context,
+      simple ? list.first : verse,
+      within: list,
+      title: context.l10n.passageTitle(
+        context.digits(verse.passageStart!),
+        context.digits(verse.passageEnd!),
+      ),
+    );
+  }
+}
+
+class _TodayVerseCardState extends State<TodayVerseCard> {
+  Timer? _readTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    // Same rule as the verse screen (D23): 8 seconds on the verse is a read.
+    // The card is keyed per verse, so a step starts a fresh count.
+    _readTimer = Timer(const Duration(seconds: 8), () {
+      if (!mounted) return;
+      final state = AppScope.state(context);
+      final group = AppScope.library(context).groupOf(widget.verse);
+      if (group.every((v) => state.readVerses.contains(v.id))) return;
+      for (final v in group) {
+        state.markRead(v.id);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _readTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final verse = widget.verse;
+    final stepped = widget.stepped;
     final l10n = context.l10n;
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
@@ -639,80 +710,37 @@ class TodayVerseCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Stack(
-            children: [
-              PictureCard(
-                motif: verse.pictureMotif,
-                seed: verse.id,
-                semanticLabel: l10n.pictureLabel(id),
-                chapter: verse.chapter,
-              ),
-              Positioned(
-                left: 14,
-                top: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Palette.saffron,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                  child: Text(
-                    stepped ? '${l10n.verseLabel} $id' : l10n.todayBadge(id),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: Palette.ground,
-                    ),
-                  ),
-                ),
-              ),
-              // Back to today's item once the reader has stepped (D48),
-              // like Simple view's "Today" button.
-              if (stepped && onToday != null)
-                Positioned(
-                  right: 8,
-                  top: 6,
-                  child: OutlinedButton(
-                    key: const ValueKey('daily-today'),
-                    onPressed: onToday,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(0, 48),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      backgroundColor: Palette.surface,
-                      foregroundColor: Palette.teal,
-                      side: BorderSide(color: Palette.teal),
-                      shape: const StadiumBorder(),
-                      textStyle: TextStyle(
-                        fontFamily: bodyFontOf(context),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    child: Text(l10n.simpleToday),
-                  ),
-                ),
-            ],
+          // The same heading as Simple view (D55): label, number and star.
+          // No tag on the picture: it looked like a button and repeated the
+          // bar's label.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 8, 4),
+            child: VerseHeading(
+              label: stepped ? l10n.verseLabel : l10n.todayLabel,
+              number: id,
+              size: state.simpleTextSize,
+              favouriteId: group.first.id,
+              minNumberRow: 48,
+            ),
+          ),
+          PictureCard(
+            motif: verse.pictureMotif,
+            seed: verse.id,
+            semanticLabel: l10n.pictureLabel(id),
+            chapter: verse.chapter,
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // The meaning first, right under the picture as in Simple;
+                // the translation switch under it (D55).
+                VerseTextView(text: shown, compact: true, ownCredit: false),
+                const SizedBox(height: 12),
                 TranslationModeSwitch(
                   value: mode,
                   onChanged: (m) => state.translationMode = m,
-                ),
-                const SizedBox(height: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 90),
-                  child: VerseTextView(
-                    text: shown,
-                    compact: true,
-                    ownCredit: false,
-                  ),
                 ),
                 if (devanagari != null || bengali != null) ...[
                   const SizedBox(height: 10),
@@ -730,25 +758,10 @@ class TodayVerseCard extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 8),
-                // Read the verse is the main button; Listen sits under it.
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    textStyle: TextStyle(
-                      fontFamily: bodyFontOf(context),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  onPressed: () => openVerse(context, group.first),
-                  child: Text(l10n.readTheVerse, textAlign: TextAlign.center),
-                ),
-                const SizedBox(height: 8),
-                ListenButton(group: group),
+                // No "Read the verse" (D55): the verse is already here. Listen
+                // sits with Previous and Next under the scroll, as in Simple.
+                // Word meanings and the star are one tap away on the verse
+                // screen, through "Read the full passage".
                 if (readToday && !stepped) ...[
                   const SizedBox(height: 10),
                   Row(
@@ -769,29 +782,26 @@ class TodayVerseCard extends StatelessWidget {
                     ],
                   ),
                 ],
+                // Same look and words as Simple view's link (D55).
                 if (verse.hasPassage) ...[
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        minimumSize: const Size(0, 48),
-                        foregroundColor: Palette.teal,
-                        textStyle: TextStyle(
-                          fontFamily: bodyFontOf(context),
-                          fontSize: 15,
-                        ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    key: const ValueKey('daily-passage'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Palette.teal,
+                      minimumSize: const Size.fromHeight(48),
+                      textStyle: TextStyle(
+                        fontFamily: bodyFontOf(context),
+                        fontSize: 17,
                       ),
-                      iconAlignment: IconAlignment.end,
-                      onPressed: () => openPassage(context, verse),
-                      icon: const Icon(Icons.chevron_right, size: 18),
-                      label: Text(
-                        l10n.continueReading(
-                          context.digits(verse.passageStart!),
-                          context.digits(verse.passageEnd!),
-                        ),
+                    ),
+                    onPressed: () => TodayVerseCard.openPassage(context, verse),
+                    child: Text(
+                      l10n.readFullPassage(
+                        context.digits(verse.passageStart!),
+                        context.digits(verse.passageEnd!),
                       ),
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ],
@@ -799,25 +809,6 @@ class TodayVerseCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  static void openPassage(BuildContext context, Verse verse) {
-    final library = AppScope.library(context);
-    // Asked for the full passage, so every verse in it shows, on the Wisdom
-    // path too (D29). Back returns to where the reader was.
-    final list = library.passageOf(verse);
-    // Simple view (D44) goes to the first verse of the passage in Simple
-    // view itself; Next then reads on through it.
-    final simple = AppScope.state(context).mode == AppMode.simple;
-    openVerse(
-      context,
-      simple ? list.first : verse,
-      within: list,
-      title: context.l10n.passageTitle(
-        context.digits(verse.passageStart!),
-        context.digits(verse.passageEnd!),
       ),
     );
   }

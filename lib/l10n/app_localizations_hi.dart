@@ -51,15 +51,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navFeelings => 'भाव';
 
   @override
-  String todayBadge(String id) {
-    return 'आज का श्लोक · $id';
-  }
-
-  @override
   String get translationMode => 'अनुवाद का तरीका';
-
-  @override
-  String get tapToSwitch => 'बदलने के लिए छुएँ';
 
   @override
   String get modeSanskrit => 'संस्कृत';
@@ -81,14 +73,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get listen => 'सुनें';
-
-  @override
-  String get readTheVerse => 'श्लोक पढ़ें';
-
-  @override
-  String continueReading(String start, String end) {
-    return 'पूरा पाठ पढ़ें: $start से $end';
-  }
 
   @override
   String chaptersDone(String done, String total) {
@@ -214,13 +198,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get verseLabel => 'श्लोक';
 
   @override
-  String get backToToday => 'आज के श्लोक पर लौटें';
-
-  @override
   String get settings => 'सेटिंग्स';
 
   @override
-  String get settingsMode => 'पढ़ने का तरीका';
+  String get settingsMode => 'रूप';
 
   @override
   String get phoneLanguage => 'फ़ोन की भाषा';
@@ -370,9 +351,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get favouritesEmpty => 'किसी भी श्लोक पर तारा छूकर उसे यहाँ रखें।';
-
-  @override
-  String get browseVerses => 'सभी अध्याय और श्लोक';
 
   @override
   String get swipeHint => 'अगला श्लोक देखने के लिए स्वाइप करें';
@@ -587,7 +565,4 @@ class AppLocalizationsHi extends AppLocalizations {
   String appVersion(String name, String code) {
     return 'संस्करण $name (कोड $code)';
   }
-
-  @override
-  String get simpleToday => 'आज';
 }

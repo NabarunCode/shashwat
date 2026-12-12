@@ -42,7 +42,11 @@ void defineScenarios({
     Map<String, Object> prefs,
   ) async {
     if (prepare != null) await prepare(tester);
-    SharedPreferences.setMockInitialValues({'swipe_hint_seen': true, 'hints_seen': ['language', 'textSize'], ...prefs});
+    SharedPreferences.setMockInitialValues({
+      'swipe_hint_seen': true,
+      'hints_seen': ['language', 'textSize'],
+      ...prefs,
+    });
     final state = AppState(
       await SharedPreferences.getInstance(),
       clock: () => testNow,
@@ -198,7 +202,7 @@ void defineScenarios({
         await shoot(tester, '$tag-2-home-scrolled');
 
         // Open today's verse, then walk to the next ones.
-        final read = find.text(l10n.readTheVerse);
+        final read = find.byKey(const ValueKey('daily-passage'));
         await scrollToTop(tester);
         await tapVisible(tester, read);
         final watch = {
@@ -245,7 +249,7 @@ void defineScenarios({
   for (final open in [false, true]) {
     final tag = 'full-bn-group${open ? '-sanskrit-open' : ''}';
     testWidgets(tag, (tester) async {
-      final l10n = await start(tester, {
+      await start(tester, {
         'first_launch': day1,
         'mode': 'full',
         'language': 'bn',
@@ -254,7 +258,7 @@ void defineScenarios({
         'full_sanskrit': open,
       });
       await shoot(tester, '$tag-1-home');
-      final read = find.text(l10n.readTheVerse);
+      final read = find.byKey(const ValueKey('daily-passage'));
       await tapVisible(tester, read);
       await shoot(tester, '$tag-2-verse');
       await scrollToEnd(tester);

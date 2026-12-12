@@ -23,6 +23,9 @@ void expectSameControls(WidgetTester t, String where) {
 Future<void> tapScrolled(WidgetTester t, Finder f) async {
   await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
   await t.pumpAndSettle();
+  // Built ahead is not on show: bring it into the scroll's view too.
+  await t.ensureVisible(f);
+  await t.pumpAndSettle();
   await t.tap(f);
   await t.pumpAndSettle();
 }
@@ -49,8 +52,8 @@ void main() {
         ...readerPrefs(mode: 'full', lang: lang, dark: false),
         'reading_path': 'wisdom',
       });
-      // Today: Read the verse.
-      await tapScrolled(t, find.byType(FilledButton).first);
+      // Today: the passage link opens this verse on the verse screen (D55).
+      await tapScrolled(t, find.byKey(const ValueKey('daily-passage')));
       expect(find.byType(VerseScreen), findsOneWidget);
       expectSameControls(t, 'today $lang');
       await back(t);
@@ -67,7 +70,7 @@ void main() {
         await back(t);
       }
       // Today: Read the full passage.
-      final passage = find.byIcon(Icons.chevron_right).first;
+      final passage = find.byKey(const ValueKey('daily-passage'));
       await tapScrolled(t, passage);
       expect(find.byType(VerseScreen), findsOneWidget);
       expectSameControls(t, 'passage $lang');

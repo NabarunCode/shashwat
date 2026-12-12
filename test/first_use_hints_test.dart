@@ -149,7 +149,7 @@ void main() {
           'text_step': 1,
         });
         if (mode == 'full') {
-          final open = find.byType(FilledButton).first;
+          final open = find.byKey(const ValueKey('daily-passage'));
           await t.ensureVisible(open);
           await t.pumpAndSettle();
           await t.tap(open);

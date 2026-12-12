@@ -148,21 +148,15 @@ void main() {
             'reveal_all': true,
           });
           await save(t, 'full-today-$tag');
-          // The chapter progress card opens the Read tab.
+          // The chapter wheel card opens the current chapter (D55).
           await t.scrollUntilVisible(
             find.byKey(const ValueKey('browse')),
             200,
             scrollable: find.byType(Scrollable).first,
           );
           await save(t, 'full-today-progress-$tag');
+          // The wheel opens the chapter you are in (D55).
           await t.tap(find.byKey(const ValueKey('browse')));
-          await t.pumpAndSettle();
-          await t.scrollUntilVisible(
-            find.byKey(const ValueKey('chapter-2')),
-            200,
-            scrollable: find.byType(Scrollable).first,
-          );
-          await t.tap(find.byKey(const ValueKey('chapter-2')));
           await save(t, 'chapter-$tag');
           await t.tap(find.byType(ListTile).at(2));
           await save(t, 'verse-$tag');

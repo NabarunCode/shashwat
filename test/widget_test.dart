@@ -61,8 +61,9 @@ void main() {
   ) async {
     await pump(tester, {'mode': 'full'});
     expect(find.text('Translation mode'), findsOneWidget);
-    expect(find.text('Read the verse'), findsOneWidget);
-    for (final tab in ['Verse of the day', 'Read', 'Feelings']) {
+    // D55: the verse is already on the card, so no "Read the verse".
+    expect(find.text('Read the verse'), findsNothing);
+    for (final tab in ['Daily verse', 'Read', 'Feelings']) {
       expect(find.text(tab), findsOneWidget);
     }
     // Listen and Cards join the bar when they work (D23).
@@ -112,29 +113,39 @@ void main() {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
     final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
     expect(find.text(verse.translations['en']!['faithful']!), findsOneWidget);
+    await tester.ensureVisible(find.text('Plain'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Plain'));
     await tester.pumpAndSettle();
     expect(find.text(verse.translations['en']!['plain']!), findsOneWidget);
   });
 
-  testWidgets('Read the verse opens the verse screen and marks progress', (
+  testWidgets('Verse of the day counts as read after 8 seconds (D23, D55)', (
     tester,
   ) async {
     final state = await pump(tester, {'mode': 'full'});
-    await tester.ensureVisible(find.text('Read the verse'));
+    expect(state.readVerses, isEmpty);
+    await tester.pump(const Duration(seconds: 7));
+    expect(state.readVerses, isEmpty, reason: 'a glance is not a read');
+    await tester.pump(const Duration(seconds: 2));
+    expect(state.readVerses, isNotEmpty);
+    expect(state.activeDays, isNotEmpty, reason: 'the week counts today');
+  });
+
+  testWidgets('The passage link opens the verse screen and marks progress', (
+    tester,
+  ) async {
+    final state = await pump(tester, {'mode': 'full'});
+    final link = find.byKey(const ValueKey('daily-passage'));
+    await tester.ensureVisible(link);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Read the verse'));
+    await tester.tap(link);
     await tester.pumpAndSettle();
     expect(find.byType(VerseScreen), findsOneWidget);
     // Opening alone is not reading: it counts after 8 seconds (D23).
     expect(state.readVerses, isEmpty);
     await tester.pump(const Duration(seconds: 9));
     expect(state.readVerses, hasLength(1));
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    expect(state.readVerses, hasLength(1));
-    await tester.pump(const Duration(seconds: 9));
-    expect(state.readVerses, hasLength(2));
   });
 
   testWidgets('Bengali Simple mode uses Bengali digits and script', (
@@ -151,8 +162,8 @@ void main() {
     );
   });
 
-  testWidgets('Simple mode: after Next the heading says Verse, with a way '
-      'back to today', (tester) async {
+  testWidgets('Simple mode: after Next the heading says Verse, no Today '
+      'button (D55), Previous goes back', (tester) async {
     await pump(tester, {'mode': 'simple'});
     expect(find.text("Today's verse"), findsOneWidget);
     expect(find.byIcon(Icons.today_outlined), findsNothing);
@@ -160,7 +171,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsNothing);
     expect(find.text('Verse'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.today_outlined));
+    expect(find.byIcon(Icons.today_outlined), findsNothing);
+    expect(find.text('Today'), findsNothing);
+    await tester.tap(find.text('Previous'));
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsOneWidget);
   });
@@ -207,11 +220,11 @@ void main() {
     expect(find.textContaining('14416'), findsOneWidget);
   });
 
-  testWidgets('Verse of the day has Listen, Read, and no Hard day card', (
+  testWidgets('Verse of the day has Listen, no Read button, no Hard day', (
     tester,
   ) async {
     await pump(tester, {'mode': 'full'});
-    expect(find.widgetWithText(FilledButton, 'Read the verse'), findsOneWidget);
+    expect(find.text('Read the verse'), findsNothing);
     expect(find.byType(ListenButton), findsOneWidget);
     // D48: the Feelings tab is the one way in; the card was a duplicate.
     expect(find.byKey(const ValueKey('hard-day')), findsNothing);
@@ -273,6 +286,8 @@ void main() {
 
   testWidgets('the 1922 chip shows the classic translation', (tester) async {
     final state = await pump(tester, {'mode': 'full'});
+    await tester.ensureVisible(find.text('1922'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('1922'));
     await tester.pumpAndSettle();
     expect(state.translationMode, TranslationMode.classic);

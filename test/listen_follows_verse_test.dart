@@ -105,14 +105,6 @@ void main() {
     });
   }
 
-  testWidgets('Full Verse of the day: Today button stops Listen', (t) async {
-    final listen = await _start(t, 'full');
-    await _tap(t, find.byKey(const ValueKey('daily-next')));
-    await _play(t, listen);
-    await _tap(t, find.byKey(const ValueKey('daily-today')));
-    expect(listen.status, ListenStatus.idle);
-  });
-
   testWidgets('Simple home: Next stops Listen (the reference)', (t) async {
     final listen = await _start(t, 'simple');
     await _play(t, listen);

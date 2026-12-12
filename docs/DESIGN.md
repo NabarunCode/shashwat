@@ -36,7 +36,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | S6 | Chapters (Simple) | `ReadTab` inside its own page | Simple "Chapters" button | Built |
 | S7 | Chapter verse list | `ChapterScreen` | Tap a chapter in S4 or S6 | Built |
 | S8 | Favourites | `FavouritesScreen` | "Favourites" row at top of S4 / S6 | Built |
-| S9 | Verse screen (pager), Full view only (D44) | `screens/verse_screen.dart` | "Read the verse", Continue card, any verse row, passage link, a feeling (in Simple view these open S2 instead) | Built |
+| S9 | Verse screen (pager), Full view only (D44) | `screens/verse_screen.dart` | Continue card, any verse row, passage link, a feeling (in Simple view these open S2 instead) | Built |
 | S10 | Settings | `screens/settings_screen.dart` | Gear button on S2 or S3 | Built |
 | S11 | About the texts | `screens/about_texts_screen.dart` | Settings, last row | Built |
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
@@ -69,7 +69,7 @@ flowchart LR
   end
   T -->|chapter wheel card| R
   T -->|Hard day? row| F
-  T -->|Read the verse / Continue card / passage link| V[S9 Verse]
+  T -->|Continue card / passage link| V[S9 Verse]
   R -->|chapter row| C[S7 Chapter]
   R -->|Favourites row| FV[S8 Favourites]
   C -->|verse row, Full view| V
@@ -198,8 +198,7 @@ Three fixed bands; only the middle one moves.
 2. **Verse pager** (swipe left/right like a page, D25). Each page scrolls
    on its own and fades out at the bottom:
    - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
-     17 px saffron; on any other verse a teal "Today" button (48 dp) jumps
-     back to today's verse.
+     17 px saffron. No "Today" button (D55): Previous goes back.
    - Verse number, body size + 6 (26 px at 1x), bold; star 30 dp at right.
    - Picture card, radius 20.
    - Meaning (Plain, chosen language) body size + 2 = 22 px at 1x, up to
@@ -221,27 +220,34 @@ Locked: header 56 dp; body 20 px at 1x within 19 to 24 px; Next 56 dp and
 the only filled saffron button; Sanskrit present.
 
 ### S3 Full home: Verse of the day tab (D48)
-Scrolls, 16 dp padding:
+The card and the cards under it scroll (16 dp padding); Previous, Next and
+Listen are pinned under a line above the bar, same order, sizes and colours
+as S2's controls (D55):
 1. Header: "Shashwat" 24 px saffron, date 14 px; Language, A+, Settings.
-2. "Simple view" chip (outlined, stadium, 48 dp) → S2.
+2. (D55) No "Simple view" chip here: a muted "Simple view" link sits under
+   Listen in the pinned controls, where Simple keeps "Full view".
 3. (moved below Previous/Next, D48) **Continue where you left off · 2.47** card (only when the last verse
    is not today's): bookmark icon, two lines of the meaning, chevron →
    S9 at that verse.
 4. **Today card** (radius 20):
-   - Picture with a saffron "Verse of the day · 2.17" badge ("Verse 2.18"
-     after a step, with a teal "Today" button top right, 48 dp). One
+   - Simple's heading (D55): "Today's verse" (or "Verse" after a step), the
+     number and a 48 dp star; then the picture, no tag on it. One
      self-contained item a day from `lib/data/daily_verses.dart`; a
      horizontal swipe anywhere on the tab slides the card to the next or
      previous item, following the finger (D48). No chapter note line and no
      own-translation credit on this card.
-   - Translation mode switch.
-   - Chapter note, 14 px italic muted (where we are in the story).
    - Verse text in the chosen mode, 16 px x text size.
+   - Translation mode switch under the text, no "Tap to switch" (D55).
    - Sanskrit block, 16 px x text size.
-   - **Read the verse**: filled saffron, full width, 48 dp → S9.
-   - Listen (quiet).
-   - After reading: "✓ Read today · Tomorrow: 2.18" (teal).
-   - "Read the full passage: 2.11 to 2.30 ›" → S9 over that passage.
+   - No "Read the verse" button (D55): the verse is already here.
+   - After reading: "✓ Read today · Tomorrow: 2.18" (teal). The verse
+     counts as read after 8 seconds on the card (D23, D55).
+   - "Read the full passage (2.11 to 2.30)" teal link, 17 px, centred (also on S9, D55),
+     48 dp, as on S2 → S9 at this verse within the passage (word meanings
+     and the star live there).
+   - **Pinned controls** (under a line): Previous (outlined) and **Next**
+     (filled saffron), 56 dp, then Listen (big, 52 dp). They step through
+     the daily list; Listen plays the card on screen.
 5. Two cards side by side:
    - **Chapter wheel**: 18 spokes, finished = saffron, each spoke fills
      teal as its verses are read; "3 of 18 chapters", "Now: Knowing the
@@ -382,8 +388,8 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | Language | One, the chosen one | Same, plus the 1922 English chip |
 | Translation | Plain only | Sanskrit / Faithful / Plain / 1922 in English; Sanskrit / Plain in Hindi and Bengali (D51) |
 | Text | 20 px body at 1x, up to 35 px | 16 to 19 px at 1x |
-| Main button | Next (filled saffron, 56 dp) | Read the verse (filled saffron, 48 dp) |
-| Move | Swipe, Previous, Next on the home | Open a verse, then swipe |
+| Main button | Next (filled saffron, 56 dp) | Same on Verse of the day and S9 (D55) |
+| Move | Swipe, Previous, Next on the home | Same on Verse of the day; swipe, Previous, Next on S9 |
 | Extra | Chapters, Full view | Wheel, week, Feelings, Read, Favourites |
 | Header | Same three 56 dp round buttons | Same |
 | Switch | "Full view" button | "Simple view" chip, verse Simple icon |
