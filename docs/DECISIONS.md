@@ -949,5 +949,33 @@ all", 12 Dec, after before/after pictures):
     say "3 verses" instead of verse numbers.
 Approved by Nabarun in chat 12 Dec (removals, layout and the 12 finds).
 
+### D56. One frame for every verse screen (12 Dec 2026)
+On code 30 Nabarun found Full's Daily verse still unlike Simple: a smaller
+title ("Shashwat" 24 px against 28), buttons at a different height, the
+verse inside a bordered card, smaller text (16 px against 22) and Sanskrit.
+Decided (in this change, pending his OK on the pictures):
+1. One header widget for both homes (`HomeHeader`): 28 px title, 16 px
+   date, 56 dp buttons top-aligned so big phone text never moves them;
+   pinned above the scroll in Full too (it scrolled away before).
+2. No card or border around Full's Daily verse; it sits on the page.
+3. Every size of the verse frame lives in `lib/widgets/verse_frame.dart`
+   (`VerseFrame`): 20 dp margins, picture radius 20, 14 dp gaps, meaning
+   body + 2 (22 px at 1x) at line height 1.5, Sanskrit body size, notes and
+   credit 17 px, controls 12 dp under the line. Simple home, Full's Daily
+   verse and the verse screen all read it.
+4. The verse screen's buttons sit exactly where the home's do; it gets the
+   same line over its controls and the same "more below" fade.
+5. The own-translation credit line shows on Full's Daily verse too, as in
+   Simple (D48 had left it out there).
+Side effects, intended: Simple's controls sit 12 dp under the line (was
+24), so Simple shows a little more text. On a small phone at the biggest
+text, Full shows fewer meaning lines than before (same size as Simple now;
+Full also has its bar).
+Guard: `test/simple_full_parity_test.dart` "one frame in every view"
+compares, against Simple home, the three header buttons (size, height,
+position), the title, heading and picture positions, picture corners,
+reading text size and whether the verse sits in a card, on a normal phone
+and a small phone at 1.75x, in en, hi and bn.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

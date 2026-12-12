@@ -63,7 +63,8 @@ void main() {
       }
       await t.pumpAndSettle();
       expect(shown(), dailyVerseIds[(i + 3) % dailyVerseIds.length]);
-      expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+      // The page margin, as in Simple view (D56).
+      expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(20, 1));
     });
 
     testWidgets('Verse screen: three flicks $gap ms apart', (t) async {
