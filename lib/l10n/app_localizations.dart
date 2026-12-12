@@ -1092,12 +1092,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bhagavad Gita {id}'**
   String shareTitle(String id);
-
-  /// No description provided for @shareFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Free, no ads'**
-  String get shareFree;
 }
 
 class _AppLocalizationsDelegate

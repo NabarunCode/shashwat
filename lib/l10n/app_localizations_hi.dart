@@ -596,7 +596,4 @@ class AppLocalizationsHi extends AppLocalizations {
   String shareTitle(String id) {
     return 'भगवद्गीता $id';
   }
-
-  @override
-  String get shareFree => 'मुफ़्त, कोई विज्ञापन नहीं';
 }

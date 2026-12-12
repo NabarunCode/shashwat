@@ -594,7 +594,4 @@ class AppLocalizationsBn extends AppLocalizations {
   String shareTitle(String id) {
     return 'গীতা $id';
   }
-
-  @override
-  String get shareFree => 'বিনামূল্যে, বিজ্ঞাপন নেই';
 }

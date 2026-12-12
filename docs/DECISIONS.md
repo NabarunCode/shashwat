@@ -972,8 +972,8 @@ star), so it is in the same place on Simple home, Full's Daily verse card
 and the verse screen. It sends a PNG 1080 px wide to the phone's share
 sheet with a short caption ("Bhagavad Gita 2.47"): the verse's own picture
 (card, else chapter mural), the Plain meaning in the reader's language, the
-Sanskrit in the reader's script, and "Shashwat · Free, no ads" with the
-diya. Always dark so it looks the same in every chat; the height follows
+Sanskrit in the reader's script, and the diya and "Shashwat" (no "Free, no ads"
+line, his call 12 Dec). Always dark so it looks the same in every chat; the height follows
 the text, so no empty band. Grouped verses share the whole group. While the
 picture is made the icon turns into a small spinner (feedback on the
 element that acted, no double share). Painted off screen, nothing leaves

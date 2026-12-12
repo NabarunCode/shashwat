@@ -14,7 +14,7 @@ import '../l10n/app_localizations.dart';
 
 /// Share a verse as a picture (D57): the verse's own picture (card or
 /// chapter mural), the Plain meaning in the reader's language, the Sanskrit
-/// in the reader's script and a small "Shashwat · Free, no ads" line.
+/// in the reader's script and a small "Shashwat" line with the diya.
 /// 1080 px wide; the height follows the text, so there is no empty band.
 /// Always dark, whatever the app theme, so it looks the same in every chat.
 class ShareCard extends StatelessWidget {
@@ -25,11 +25,10 @@ class ShareCard extends StatelessWidget {
     required this.sanskrit,
     required this.picture,
     required this.appName,
-    required this.free,
     required this.bengali,
   });
 
-  final String title, meaning, appName, free;
+  final String title, meaning, appName;
   final String? sanskrit, picture;
   final bool bengali;
 
@@ -116,8 +115,6 @@ class ShareCard extends StatelessWidget {
                       weight: FontWeight.w700,
                     ),
                   ),
-                  const Spacer(),
-                  Text(free, style: style(14, const Color(0xFF9DB5B5))),
                 ],
               ),
             ],
@@ -154,7 +151,6 @@ ShareCard shareCardFor(List<Verse> group, ContentLanguage lang) {
     sanskrit: sanskrit.isEmpty ? null : sanskrit,
     picture: cardImageAsset(first.id) ?? muralAsset(first.id),
     appName: l10n.appName,
-    free: l10n.shareFree,
     bengali: bn,
   );
 }
