@@ -861,6 +861,36 @@ big text, accepted. Guard: `test/screen_map_test.dart`, one registry of
 every entry point x Simple/Full x en/hi/bn. The bar keeps its 13 px labels
 (a known D23 break, listed for the verse screen like the home tabs).
 
+### D53. The emulator robot: tap every button before a release (11 Dec 2026)
+Nabarun found on 11 Dec that Full view "Continue where you left off" opens
+a screen without Full view's bottom bar. He approved (11 Dec) bringing the
+emulator test back as a robot, on two conditions: it becomes a gate only
+after several green runs in a row, and he gets no failure emails while it
+is being stabilised.
+- `integration_test/robot.dart`: starts the app in Simple and Full view, in
+  English, Hindi and Bengali; finds every tappable thing on each screen
+  (scrolling down to see all of it), taps it, follows it, screenshots each
+  new screen, and goes back with the back arrow or the phone's Back.
+- Fails on: any Flutter error (including text overflow), a dead end (Back
+  does not return), a Full view screen without the Today / Read / Feelings
+  bar on a reading screen (D52; Settings and About the texts are not
+  reading screens and keep their own frame), a button that cannot be
+  reached. Lists as
+  warnings: no back arrow on a pushed screen, an unlabelled button, an
+  animation that never stops.
+- Runs on the two D16 emulators (`emulator-test.yml`), by hand and per
+  release build, never per PR. Gate off until stable: findings go to the
+  run summary, and a broken job does not fail the run, so no email. Repo is
+  public, so the minutes are free.
+- The same walk runs on the computer in about 2 minutes
+  (`flutter test --tags robot test/robot_test.dart`), for checking the
+  robot itself; PR checks skip it.
+- 11 Dec: 3 clean runs in a row on both emulators (after a Gradle cache
+  and retry fixed a Maven Central "429" build failure).
+- 12 Dec, Nabarun: keep it manual, not a release gate. Run it by hand
+  (Actions > Emulator test) before a release with many visual changes,
+  and ask him when an emulator check is worth it. Gate stays off.
+
 ### D54. Swipes chain like a photo gallery (11 Dec 2026)
 Nabarun found on code 28 that a second swipe right after the first did
 nothing until the new verse had settled. Measured with real frames: Simple
