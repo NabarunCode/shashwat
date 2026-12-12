@@ -18,11 +18,14 @@ https://play.google.com/apps/testing/in.shashwat.gita
   that diffs every visible element of Simple and Full, a check that every
   control earns its place, and a replay of both on the commits before his
   past finds (`tools/review/replay_finds.sh`). Test-only, no visual change.
-- **In progress: chapter wheel spoke draws itself (D61)** when a chapter
+- **In progress: Settings ordered by need (D62)**: Language, reminder,
+  theme, Listen group, then view and path; a test checks every row with
+  audio on.
+- **Merged, next build: chapter wheel spoke draws itself (D61)** when a chapter
   is finished.
-- **In progress: share a verse as a picture (D60)**, from the share icon
+- **Merged, next build: share a verse as a picture (D60)**, from the share icon
   beside the star on every verse heading.
-- **In progress: daily reminder (D59)**: one notification a day with the
+- **Merged, next build: daily reminder (D59)**: one notification a day with the
   verse of the day, set in Settings; backs off after 3 days, stops after 7.
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).

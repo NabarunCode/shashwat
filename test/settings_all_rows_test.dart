@@ -97,6 +97,30 @@ void main() {
         expect(find.textContaining('1.1.0'), findsOneWidget, reason: 'version');
       }
 
+      // The approved order (D62, 12 Dec 2026).
+      final byTop = rows.entries.toList()
+        ..sort(
+          (a, b) =>
+              t.getTopLeft(a.value).dy.compareTo(t.getTopLeft(b.value).dy),
+        );
+      expect(byTop.map((e) => e.key).toList(), [
+        'language',
+        'daily reminder',
+        'light or dark',
+        'Sanskrit reading',
+        'background sound',
+        'background volume',
+        'download all audio',
+        'delete downloaded audio',
+        'view',
+        'reading path',
+        'full Sanskrit',
+        'roman letters',
+        'show tips',
+        'promise line',
+        'about the texts',
+      ]);
+
       if (shots) {
         final order = rows.entries.toList()
           ..sort(
