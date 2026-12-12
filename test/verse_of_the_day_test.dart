@@ -81,7 +81,8 @@ void main() {
     await t.pumpAndSettle();
     expect(shownId(t), start);
     // The card is back in place, not left half off the screen.
-    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+    // The page margin, as in Simple view (D56).
+    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(20, 1));
   });
 
   testWidgets('fast taps chain like swipes, never leave the card off screen', (
@@ -101,7 +102,8 @@ void main() {
     await t.tap(next);
     await t.pumpAndSettle();
     expect(shownId(t), dailyVerseIds[(i + 3) % dailyVerseIds.length]);
-    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+    // The page margin, as in Simple view (D56).
+    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(20, 1));
   });
 
   testWidgets('after a step: plain verse number, no Today button (D55)', (
@@ -147,6 +149,7 @@ void main() {
     await t.tap(next);
     await t.pump();
     expect(shownId(t), dailyVerseIds[(i + 1) % dailyVerseIds.length]);
-    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
+    // The page margin, as in Simple view (D56).
+    expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(20, 1));
   });
 }

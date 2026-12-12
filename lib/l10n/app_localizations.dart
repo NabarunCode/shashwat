@@ -1087,7 +1087,7 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get shareVerse;
 
-  /// Top line of the share picture and its caption (D57).
+  /// Top line of the share picture and its caption (D60).
   ///
   /// In en, this message translates to:
   /// **'Bhagavad Gita {id}'**

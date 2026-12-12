@@ -10,7 +10,7 @@ import 'swipe_effect.dart';
 /// A chapter's spoke fills outward in teal as its verses are read, so the
 /// wheel moves from the first day, not only when a chapter is finished.
 ///
-/// When a chapter is newly finished (D58), its spoke draws itself once:
+/// When a chapter is newly finished (D61), its spoke draws itself once:
 /// saffron grows out from the hub over the teal, then the outer ring glows
 /// once. Under a second, played the next time the wheel is on screen; with
 /// "Remove animations" the spoke is simply there.
@@ -184,7 +184,7 @@ class _WheelPainter extends CustomPainter {
         ..color = Color.lerp(
           Palette.saffron,
           // Brighter, never paler than the cream page in light mode.
-          Palette.isDark ? const Color(0xFFFFD58A) : const Color(0xFFE08A2C),
+          Palette.isDark ? const Color(0xFFFFD61A) : const Color(0xFFE08A2C),
           glow,
         )!
         ..strokeWidth = 4 + 2 * glow,

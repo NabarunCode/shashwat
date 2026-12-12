@@ -148,11 +148,16 @@ Verse of the day pins Previous/Next then Listen like Simple; a test fails if
 a button opens what is already on screen. Same day, 12 sweep fixes: meaning
 before the translation switch, Simple's heading on the Full card, "Daily
 verse" bar label, one muted view link under Listen, 48 dp stars.
-Daily reminder (D56): Settings switch + time, notification carries the verse
+One frame (D56): Simple home, Full's Daily verse and the verse screen share
+one header and every size from `lib/widgets/verse_frame.dart` (28 px title,
+20 dp margins, no card around the verse, 22 px meaning); the parity test
+measures them against Simple. Views differ only in features shown, never
+in text size or legibility; the A+ step survives a view switch.
+Daily reminder (D59): Settings switch + time, notification carries the verse
 of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
-Share (D57): share icon beside the star on every verse heading sends a
+Share (D60): share icon beside the star on every verse heading sends a
 1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
-Wheel motion (D58): a newly finished chapter's spoke draws itself once when
+Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.

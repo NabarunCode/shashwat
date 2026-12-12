@@ -14,11 +14,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 <!-- build:latest -->
 - **Latest build: code 30** (1.1.26, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
-- **In progress: chapter wheel spoke draws itself (D58)** when a chapter
+- **In progress: chapter wheel spoke draws itself (D61)** when a chapter
   is finished.
-- **In progress: share a verse as a picture (D57)**, from the share icon
+- **In progress: share a verse as a picture (D60)**, from the share icon
   beside the star on every verse heading.
-- **In progress: daily reminder (D56)**: one notification a day with the
+- **In progress: daily reminder (D59)**: one notification a day with the
   verse of the day, set in Settings; backs off after 3 days, stops after 7.
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
@@ -87,6 +87,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- D56 (12 Dec): one frame for every verse screen: shared header (28 px title,
+  pinned in Full), no card around Full's Daily verse, the same margins,
+  picture corners and text sizes from `lib/widgets/verse_frame.dart`.
+  Guard: parity test measures header, margins, picture, text size, card.
+  Branch claude/project-thread-hpf5f1, waiting on Nabarun's OK on pictures.
 - D55 (12 Dec): Verse of the day loses "Read the verse" and "Today" (both
   views); Full's Previous, Next and Listen pinned like Simple; the card
   counts as read after 8 s. Tests: no card button repeats the card

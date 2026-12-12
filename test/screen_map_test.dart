@@ -123,7 +123,7 @@ List<Finder> _cardButtons(WidgetTester t) {
     of: find.byType(ListenButton),
     matching: find.bySubtype<ButtonStyleButton>(),
   );
-  // Share (D57) opens the phone's share sheet, never a screen.
+  // Share (D60) opens the phone's share sheet, never a screen.
   final share = find.descendant(
     of: find.byType(ShareVerseButton),
     matching: find.bySubtype<ButtonStyleButton>(),

@@ -1,4 +1,4 @@
-// Chapter wheel (D58): a newly finished chapter's spoke draws itself once,
+// Chapter wheel (D61): a newly finished chapter's spoke draws itself once,
 // only when the wheel is on screen; never for chapters finished before;
 // never with "Remove animations".
 import 'dart:io';

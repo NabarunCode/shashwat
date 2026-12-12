@@ -130,7 +130,7 @@ class FavouriteButton extends StatelessWidget {
   }
 }
 
-/// Shares the verse as a picture (D57), beside the star on every verse
+/// Shares the verse as a picture (D60), beside the star on every verse
 /// heading. While the picture is made the icon becomes a small spinner, so
 /// the tap shows on the button itself and a second tap does nothing.
 class ShareVerseButton extends StatefulWidget {

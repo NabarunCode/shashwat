@@ -11,7 +11,7 @@ import '../data/verse_library.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 
-/// Daily reminder (D56). One gentle notification a day at the reader's time,
+/// Daily reminder (D59). One gentle notification a day at the reader's time,
 /// carrying the verse of the day itself. Every open of the app plans the
 /// next week afresh: the next 3 days, then every other day (days 5 and 7),
 /// then nothing. So after 3 days without opening it comes less often, and

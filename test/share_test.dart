@@ -1,4 +1,4 @@
-// Share as a picture (D57): the button sits beside the star on the verse
+// Share as a picture (D60): the button sits beside the star on the verse
 // heading in both views, and makes a 1080 px wide PNG with the picture.
 import 'dart:io';
 import 'dart:ui' as ui;

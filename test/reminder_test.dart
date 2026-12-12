@@ -1,4 +1,4 @@
-// Daily reminder (D56): the plan backs off and stops, follows the settings,
+// Daily reminder (D59): the plan backs off and stops, follows the settings,
 // never cancels other notifications, and the Settings switch handles a
 // refused permission.
 import 'dart:io';

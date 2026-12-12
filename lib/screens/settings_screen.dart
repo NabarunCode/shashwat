@@ -73,7 +73,7 @@ class SettingsScreen extends StatelessWidget {
             onChanged: (c) => state.themeChoice = c,
           ),
           const SizedBox(height: 24),
-          // Daily reminder (D56).
+          // Daily reminder (D59).
           const ReminderSettings(),
           const SizedBox(height: 24),
           // Listen (D31, D39): Sanskrit reading, download all, delete.

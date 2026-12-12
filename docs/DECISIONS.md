@@ -949,7 +949,41 @@ all", 12 Dec, after before/after pictures):
     say "3 verses" instead of verse numbers.
 Approved by Nabarun in chat 12 Dec (removals, layout and the 12 finds).
 
-### D56. Daily reminder (12 Dec 2026)
+### D56. One frame for every verse screen (12 Dec 2026)
+On code 30 Nabarun found Full's Daily verse still unlike Simple: a smaller
+title ("Shashwat" 24 px against 28), buttons at a different height, the
+verse inside a bordered card, smaller text (16 px against 22) and Sanskrit.
+Rule (Nabarun, 12 Dec 11:34 UTC): the two views differ only in which
+features they show, never in text size or legibility. A senior may use
+Full view and a young reader may prefer Simple, so the meaning and
+Sanskrit are exactly the same size in both at every A+ step, and the A+
+step (1x to 1.75x) is one setting that survives a view switch
+(`test/text_size_survives_view_switch_test.dart`).
+Decided (in this change, pending his OK on the pictures):
+1. One header widget for both homes (`HomeHeader`): 28 px title, 16 px
+   date, 56 dp buttons top-aligned so big phone text never moves them;
+   pinned above the scroll in Full too (it scrolled away before).
+2. No card or border around Full's Daily verse; it sits on the page.
+3. Every size of the verse frame lives in `lib/widgets/verse_frame.dart`
+   (`VerseFrame`): 20 dp margins, picture radius 20, 14 dp gaps, meaning
+   body + 2 (22 px at 1x) at line height 1.5, Sanskrit body size, notes and
+   credit 17 px, controls 12 dp under the line. Simple home, Full's Daily
+   verse and the verse screen all read it.
+4. The verse screen's buttons sit exactly where the home's do; it gets the
+   same line over its controls and the same "more below" fade.
+5. The own-translation credit line shows on Full's Daily verse too, as in
+   Simple (D48 had left it out there).
+Side effects, intended: Simple's controls sit 12 dp under the line (was
+24), so Simple shows a little more text. On a small phone at the biggest
+text, Full shows fewer meaning lines than before (same size as Simple now;
+Full also has its bar).
+Guard: `test/simple_full_parity_test.dart` "one frame in every view"
+compares, against Simple home, the three header buttons (size, height,
+position), the title, heading and picture positions, picture corners,
+reading text size and whether the verse sits in a card, on a normal phone
+and a small phone at 1.75x, in en, hi and bn.
+
+### D59. Daily reminder (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("Agree with all"). Settings, after
 Light or dark: "Daily reminder" with one switch (off by default), a time
 row (7:30 AM default, the phone's time picker) and one line on how it
@@ -965,7 +999,7 @@ Reminder ids 7001 to 7005 only: never cancel all notifications (Listen's
 media notification). `lib/reminder/reminder.dart`,
 `lib/widgets/reminder_settings.dart`, `test/reminder_test.dart`.
 
-### D57. Share a verse as a picture (12 Dec 2026)
+### D60. Share a verse as a picture (12 Dec 2026)
 Nabarun approved the sample on 12 Dec. A share icon sits beside the star
 on the verse heading (same row, same 48 dp tap target, muted like the
 star), so it is in the same place on Simple home, Full's Daily verse card
@@ -981,7 +1015,7 @@ the phone except what the reader sends. `lib/share/share_card.dart`,
 `ShareVerseButton` in `lib/widgets/reading_controls.dart`,
 `test/share_test.dart`.
 
-### D58. A finished chapter's spoke draws itself (12 Dec 2026)
+### D61. A finished chapter's spoke draws itself (12 Dec 2026)
 Nabarun approved the sample on 12 Dec. When a chapter becomes finished,
 the next time the wheel is wholly on screen (it can sit below the fold, so
 it waits rather than playing unseen) its spoke draws itself once: saffron

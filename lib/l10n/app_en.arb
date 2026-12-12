@@ -391,5 +391,5 @@
   "reminderBlocked": "Notifications are off for Shashwat. Turn them on in your phone's settings.",
   "shareVerse": "Share",
   "shareTitle": "Bhagavad Gita {id}",
-  "@shareTitle": {"description": "Top line of the share picture and its caption (D57).", "placeholders": {"id": {"type": "String"}}}
+  "@shareTitle": {"description": "Top line of the share picture and its caption (D60).", "placeholders": {"id": {"type": "String"}}}
 }

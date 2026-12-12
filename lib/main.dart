@@ -81,7 +81,7 @@ Future<void> main() async {
       },
     ),
   );
-  // Daily reminder (D56): re-planned on every open.
+  // Daily reminder (D59): re-planned on every open.
   ReminderController.instance = ReminderController(
     state: state,
     library: library,

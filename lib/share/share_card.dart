@@ -12,7 +12,7 @@ import '../data/models.dart';
 import '../data/mural_images.dart';
 import '../l10n/app_localizations.dart';
 
-/// Share a verse as a picture (D57): the verse's own picture (card or
+/// Share a verse as a picture (D60): the verse's own picture (card or
 /// chapter mural), the Plain meaning in the reader's language, the Sanskrit
 /// in the reader's script and a small "Shashwat" line with the diya.
 /// 1080 px wide; the height follows the text, so there is no empty band.

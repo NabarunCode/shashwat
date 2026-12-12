@@ -5,7 +5,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import 'l10n_ext.dart';
 
-/// Settings: daily reminder (D56). One switch, one time row, one plain line
+/// Settings: daily reminder (D59). One switch, one time row, one plain line
 /// on how it backs off. Turning it on asks for notification permission
 /// (Android 13 and newer); if the phone says no, the switch stays off and
 /// one line says where to turn notifications on.

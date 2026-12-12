@@ -1,0 +1,115 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../screens/settings_screen.dart';
+import '../state/app_state.dart';
+import '../theme.dart';
+import 'l10n_ext.dart';
+import 'language_picker.dart';
+import 'reading_controls.dart';
+
+/// One frame for every verse screen (D56, 12 Dec 2026): Simple home, Full's
+/// Daily verse and the verse screen take their sizes from here, so they
+/// cannot drift apart again. Nabarun found Full's title smaller, its verse
+/// in a bordered card and its text smaller than Simple's on code 30.
+abstract final class VerseFrame {
+  /// Left and right margin of the header, the verse and the controls.
+  static const side = 20.0;
+
+  /// Corner radius of the picture.
+  static const pictureRadius = 20.0;
+
+  /// Space between heading, picture and meaning.
+  static const gap = 14.0;
+
+  /// Space between the divider and Previous / Next.
+  static const controlsTop = 12.0;
+
+  /// Space under Listen (and its links) at the bottom.
+  static const controlsBottom = 12.0;
+
+  /// The meaning: Simple's reading size (20 px at 1x, D21) plus 2.
+  static double meaning(AppState s) => s.simpleTextSize + 2;
+  static const meaningHeight = 1.5;
+
+  /// The Sanskrit under it.
+  static double sanskrit(AppState s) => s.simpleTextSize;
+  static const sanskritHeight = 1.5;
+
+  /// Notes under the meaning (translation credit, fallback note).
+  static const noteSize = 17.0;
+
+  /// The app name and date in the home header.
+  static const titleSize = 28.0;
+  static const dateSize = 16.0;
+}
+
+/// The home header of both views (D56): app name, date, then Language, A+
+/// and Settings. One widget, so Simple and Full can never differ again.
+class HomeHeader extends StatelessWidget {
+  const HomeHeader({super.key, required this.date});
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      key: const ValueKey('home-header'),
+      padding: const EdgeInsets.fromLTRB(
+        VerseFrame.side,
+        14,
+        VerseFrame.side,
+        0,
+      ),
+      child: Row(
+        // Top-aligned: big phone text makes the title taller, but the
+        // buttons stay where they are on every screen (D56).
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Never wraps: shrinks to fit beside the header buttons.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    context.l10n.appName,
+                    key: const ValueKey('home-title'),
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: VerseFrame.titleSize,
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                      color: Palette.saffron,
+                    ),
+                  ),
+                ),
+                Text(
+                  date,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.fade,
+                  style: TextStyle(
+                    fontSize: VerseFrame.dateSize,
+                    color: Palette.mutedSoft,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Keeps the title off the buttons on a small phone with big text.
+          const SizedBox(width: 8),
+          const LanguageButton(),
+          const SizedBox(width: 8),
+          const TextSizeButton(),
+          const SizedBox(width: 8),
+          SettingsButton(
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
+          ),
+        ],
+      ),
+    );
+  }
+}
