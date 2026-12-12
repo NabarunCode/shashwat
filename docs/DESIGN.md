@@ -132,25 +132,28 @@ Full home bottom bar (D23, D48): Verse of the day · Read · Feelings
    on that tab; Back returns to where the reader came from.
    (Listen and Cards join the bar on the build where they work: Planned)
 
-Settings (S10), top to bottom
+Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Language: Phone's language · English · हिन्दी · বাংলা
-├── Reading mode: Simple · Full            (returns to the new home)
-├── Reading path: Full reading · Wisdom path  (+ one-line hint; Wisdom path is the default for new installs, D45)
-├── Light or dark: Phone · Dark · Light
 ├── Daily reminder (D59): Remind me once a day [switch, off]
 │     on: Time row (7:30 AM default, teal, opens the time picker)
 │         + one line: skip 3 days → every other day; after 7 days → stops
 │     permission refused: switch stays off + one saffron line
+├── Light or dark: Phone · Dark · Light
+├── Sanskrit reading: Spoken · Chanted   (D39, D42; Spoken default)
+├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
+├── Download all audio (Wi-Fi only)      (D42)
+├── Delete downloaded audio              (D42, shows space used; only when audio is saved)
+├── Reading mode: Simple · Full            (returns to the new home; also on home)
+├── Reading path: Full reading · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
 ├── Always show the full Sanskrit  [switch, off]
-├── Show the verse in roman letters too  [switch, on]
+├── Show the verse in roman letters too  [switch, on; Full view only]
 ├── Show all features now  [switch, debug builds only]
+├── Show tips  [switch] (D41, D48)
 ├── Promise line ("Free forever. No ads, no account, no tracking...")
 ├── About the texts  → S11
-├── Show tips again  → swipe, language and text size hints show again (D41)
-├── Sanskrit reading: Spoken · Chanted   Built (D39, D42; Spoken default)
-├── Background sound + volume           Built, shows once a bed exists
-├── Download all audio (Wi-Fi only)      Built (D42)
-└── Delete downloaded audio              Built (D42, shows space used)
+└── Version (D48)
+   Guard: test/settings_all_rows_test.dart turns audio on and checks every
+   row and this order in en, hi and bn.
 
 Read (S4) and Chapters (S6)
 ├── Reading path switch: Full reading · Wisdom path
@@ -386,7 +389,7 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | Loading | No loading screens: text is bundled. First Listen in a chapter shows "Getting audio NN%" on the button with a line filling along its bottom edge (D47) while that verse (about 140 KB for Sanskrit and meaning) downloads, usually 1 to 2 s; the tapped verse goes ahead of the background chapter download, each verse of a group plays as soon as its two files arrive, and a stalled download (5 s with no data) is retried on a fresh connection, three tries in all (D42, fix after code 21). |
 | Low volume | Gentle note "Your volume is low. Turn it up to listen." below 15% media volume. Audio still plays (D42). |
 | Dark / light | Follows the phone by default; picture dimmed 15% in dark. |
-| Full-bleed picture (D62) | On every verse screen the picture runs edge to edge from the screen top to its 2:1 slot; a soft copy glows through a see-through reading card (93% light, 86% dark) under the text; scrim behind header and heading. Never above 1.5x the picture's pixels (fades at the top on sharp phones, at the sides on wide tablets). Scroll: picture rises at half speed and fades; Remove animations: plain scroll. |
+| Full-bleed picture (D63) | On every verse screen the picture runs edge to edge from the screen top to its 2:1 slot; a soft copy glows through a see-through reading card (93% light, 86% dark) under the text; scrim behind header and heading. Never above 1.5x the picture's pixels (fades at the top on sharp phones, at the sides on wide tablets). Scroll: picture rises at half speed and fades; Remove animations: plain scroll. |
 | Big text | 4 steps; picture shrinks on short screens so the meaning starts above the fold (D29). |
 | Remove animations | Swipes and buttons jump instead of sliding; hint shows without motion. |
 | Tablet / landscape | Content 600 dp wide, centred; picture at most 280 dp high. |

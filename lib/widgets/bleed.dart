@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import 'swipe_effect.dart';
 
-/// Full-bleed pictures (D62). The verse's own bundled picture runs edge to
+/// Full-bleed pictures (D63). The verse's own bundled picture runs edge to
 /// edge, from the top of the screen down to where its 2:1 slot sits; below
 /// it a tiny, soft copy of the same picture glows through a see-through
 /// reading card. The slot itself ([BleedWindow]) stays the same size, so
@@ -61,7 +61,7 @@ class Bleed {
   /// Soft copy of the picture behind everything, this strong.
   static const glowAlpha = 0.6;
 
-  /// Scroll moves the picture at this share of the scroll speed (D62).
+  /// Scroll moves the picture at this share of the scroll speed (D63).
   static const parallax = 0.5;
 
   static BleedController? maybeOf(BuildContext context) =>

@@ -256,7 +256,7 @@ class _VerseScreenState extends State<VerseScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          // See-through: the picture runs behind the header (D62).
+          // See-through: the picture runs behind the header (D63).
           backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
           scrolledUnderElevation: 0,

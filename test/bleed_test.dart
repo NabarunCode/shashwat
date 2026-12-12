@@ -1,4 +1,4 @@
-// Full-bleed pictures (D62): never pixelated, text always readable.
+// Full-bleed pictures (D63): never pixelated, text always readable.
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
@@ -12,7 +12,7 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
-  test('the sharp picture is never enlarged past 1.5x (D62)', () {
+  test('the sharp picture is never enlarged past 1.5x (D63)', () {
     // dpr, width and slot bottom (dp) of real screens: small, FHD+, 1440 px
     // Galaxy Ultra, 7 and 10 inch tablets, a 2560 px wide tablet.
     const screens = [
@@ -42,7 +42,7 @@ void main() {
     expect(Bleed.maxUpscale, 1.5);
   });
 
-  test('text over the picture keeps its contrast (D62)', () {
+  test('text over the picture keeps its contrast (D63)', () {
     for (final dark in [true, false]) {
       Palette.isDark = dark;
       final ground = Palette.ground;

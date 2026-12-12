@@ -153,13 +153,23 @@ one header and every size from `lib/widgets/verse_frame.dart` (28 px title,
 20 dp margins, no card around the verse, 22 px meaning); the parity test
 measures them against Simple. Views differ only in features shown, never
 in text size or legibility; the A+ step survives a view switch.
+Reviews catch what Nabarun catches (D57): test/view_diff_test.dart diffs
+every visible element of Simple vs Full (allow-list = features only);
+test/control_purpose_test.dart fails on buttons that repeat what is shown
+or do what another does, pills that do nothing, tags on the picture;
+tools/review/replay_finds.sh proves both on the commits before his past
+finds (add each new find of his to tools/review/past_finds.tsv). Release
+review adds a fresh-eyes reviewer with no build context
+(docs/review-fresh-eyes.md). Allow-list lines need his OK.
 Daily reminder (D59): Settings switch + time, notification carries the verse
 of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
 Share (D60): share icon beside the star on every verse heading sends a
 1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
 Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
-Full-bleed pictures (D62): the verse picture runs edge to edge from the
+Settings order (D62): Language, reminder, theme, Listen group, view, path,
+Sanskrit switches, tips, then promise, About, version (test/settings_all_rows_test.dart).
+Full-bleed pictures (D63): the verse picture runs edge to edge from the
 screen top to its slot, soft copy behind a see-through reading card, never
 enlarged past 1.5x, parallax and fade on scroll; no decorations.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.

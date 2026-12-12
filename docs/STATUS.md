@@ -1,6 +1,6 @@
 # Status: where things stand
 
-Updated 11 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 12 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
@@ -14,11 +14,18 @@ https://play.google.com/apps/testing/in.shashwat.gita
 <!-- build:latest -->
 - **Latest build: code 30** (1.1.26, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
-- **In progress: chapter wheel spoke draws itself (D61)** when a chapter
+- **In progress: reviews that catch what Nabarun catches (D57)**: a test
+  that diffs every visible element of Simple and Full, a check that every
+  control earns its place, and a replay of both on the commits before his
+  past finds (`tools/review/replay_finds.sh`). Test-only, no visual change.
+- **In progress: Settings ordered by need (D62)**: Language, reminder,
+  theme, Listen group, then view and path; a test checks every row with
+  audio on.
+- **Merged, next build: chapter wheel spoke draws itself (D61)** when a chapter
   is finished.
-- **In progress: share a verse as a picture (D60)**, from the share icon
+- **Merged, next build: share a verse as a picture (D60)**, from the share icon
   beside the star on every verse heading.
-- **In progress: daily reminder (D59)**: one notification a day with the
+- **Merged, next build: daily reminder (D59)**: one notification a day with the
   verse of the day, set in Settings; backs off after 3 days, stops after 7.
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
@@ -87,7 +94,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- D62 (12 Dec): full-bleed pictures on every verse screen, picture never
+- D63 (12 Dec): full-bleed pictures on every verse screen, picture never
   above 1.5x, parallax and fade on scroll, text contrast tested. Branch
   claude/full-bleed-179709601019393, PR waiting on Nabarun's OK on pictures.
 - D56 (12 Dec): one frame for every verse screen: shared header (28 px title,

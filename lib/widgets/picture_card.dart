@@ -82,7 +82,7 @@ class PictureCard extends StatelessWidget {
             ),
             width: double.infinity,
             child: switch ((bleed, cardImageAsset(seed) ?? muralAsset(seed))) {
-              // Full bleed (D62): the slot stays, the screen paints the picture.
+              // Full bleed (D63): the slot stays, the screen paints the picture.
               (_?, final asset?) => BleedWindow(asset: asset),
               _ => Stack(
                 fit: StackFit.expand,

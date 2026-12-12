@@ -525,7 +525,7 @@ class DailyVerse extends StatelessWidget {
                 final card = AnimatedBuilder(
                   animation: slide,
                   builder: (context, child) {
-                    // The full-bleed picture follows the slide (D62).
+                    // The full-bleed picture follows the slide (D63).
                     Bleed.maybeOf(context)?.repaint();
                     return Transform.translate(
                       offset: Offset(slide.value, 0),

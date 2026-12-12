@@ -34,6 +34,30 @@ class SettingsScreen extends StatelessWidget {
           // Language first: it changes every other label here (D23).
           const LanguagePicker(showPhoneOption: true),
           const SizedBox(height: 24),
+          // Order by how often readers need it (D62): reminder, theme,
+          // Listen, then view and path (also on home and Chapters), then
+          // Sanskrit display.
+          // Daily reminder (D59).
+          const ReminderSettings(),
+          const SizedBox(height: 24),
+          Text(
+            l10n.themeLabel,
+            style: TextStyle(fontSize: 15, color: Palette.muted),
+          ),
+          const SizedBox(height: 8),
+          ChoiceRow<ThemeChoice>(
+            choices: [
+              Choice(ThemeChoice.phone, l10n.themePhone),
+              Choice(ThemeChoice.dark, l10n.themeDark),
+              Choice(ThemeChoice.light, l10n.themeLight),
+            ],
+            selected: state.themeChoice,
+            onChanged: (c) => state.themeChoice = c,
+          ),
+          const SizedBox(height: 24),
+          // Listen (D31, D39): Sanskrit reading, download all, delete.
+          const AudioSettings(),
+          const SizedBox(height: 24),
           Text(
             l10n.settingsMode,
             style: TextStyle(fontSize: 15, color: Palette.muted),
@@ -58,27 +82,6 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const ReadingPathSwitch(),
           const SizedBox(height: 24),
-          Text(
-            l10n.themeLabel,
-            style: TextStyle(fontSize: 15, color: Palette.muted),
-          ),
-          const SizedBox(height: 8),
-          ChoiceRow<ThemeChoice>(
-            choices: [
-              Choice(ThemeChoice.phone, l10n.themePhone),
-              Choice(ThemeChoice.dark, l10n.themeDark),
-              Choice(ThemeChoice.light, l10n.themeLight),
-            ],
-            selected: state.themeChoice,
-            onChanged: (c) => state.themeChoice = c,
-          ),
-          const SizedBox(height: 24),
-          // Daily reminder (D59).
-          const ReminderSettings(),
-          const SizedBox(height: 24),
-          // Listen (D31, D39): Sanskrit reading, download all, delete.
-          const AudioSettings(),
-          const SizedBox(height: 16),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.alwaysFullSanskrit),
@@ -114,6 +117,19 @@ class SettingsScreen extends StatelessWidget {
               onChanged: (v) => state.revealAll = v,
             ),
           ],
+          // Tips (D41) as a switch like the rows above (D48): on while any
+          // tip is still to come; turning it on shows them all again.
+          SwitchListTile(
+            key: const ValueKey('show-tips'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.showTipsAgain),
+            subtitle: Text(
+              l10n.showTipsAgainHint,
+              style: TextStyle(color: Palette.muted),
+            ),
+            value: state.tipsOn,
+            onChanged: (v) => state.tipsOn = v,
+          ),
           const SizedBox(height: 24),
           const Divider(),
           const SizedBox(height: 16),
@@ -139,19 +155,6 @@ class SettingsScreen extends StatelessWidget {
             onTap: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const AboutTextsScreen())),
-          ),
-          // Tips (D41) as a switch like the rows above (D48): on while any
-          // tip is still to come; turning it on shows them all again.
-          SwitchListTile(
-            key: const ValueKey('show-tips'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.showTipsAgain),
-            subtitle: Text(
-              l10n.showTipsAgainHint,
-              style: TextStyle(color: Palette.muted),
-            ),
-            value: state.tipsOn,
-            onChanged: (v) => state.tipsOn = v,
           ),
           // The version, so readers and testers can tell which build they
           // have (D48).

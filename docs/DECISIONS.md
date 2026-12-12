@@ -983,6 +983,36 @@ position), the title, heading and picture positions, picture corners,
 reading text size and whether the verse sits in a card, on a normal phone
 and a small phone at 1.75x, in en, hi and bn.
 
+### D57. Reviews must catch what Nabarun catches (12 Dec 2026)
+Nabarun, 12 Dec: the review panels and the screen sweep keep missing what
+he finds by eye. Why they missed (checked against his finds): every test
+was written after a find and checked only that one thing; reviewers looked
+at one screen at a time, were the same model that built it and knew why it
+was built that way; nothing asked whether a control earns its place; and
+no review was ever tested against his past finds. What changes:
+- `test/view_diff_test.dart`: reads every visible element (text, icon,
+  picture, button, box: size, place, font, weight, colour, corner, edge,
+  pinned or scrolling, order, gaps) on Simple and Full for the same verse
+  (Verse of the day, the verse screen) and on Chapters, a chapter page and
+  Settings, en/hi/bn, normal phone and small
+  phone with big text at 1.75x. Fails on any difference not in its short
+  allow-list (which features each view has). Differences on main when
+  it was added sit in `test/view_diff_known.txt` (a ratchet: lines may only
+  be removed; PR 63 removes most).
+- `test/control_purpose_test.dart`: on every screen in both views, all
+  languages, both phones, and after one Next: no button that opens what is
+  already on screen, no two buttons that do the same thing, no pill or teal
+  text that does nothing, nothing tappable that looks like plain text, no
+  tag on the picture, no short label said twice.
+- `tools/review/replay_finds.sh` runs both checks on the commit before each
+  of his past finds (`tools/review/past_finds.tsv`) and prints the hit rate.
+  A new check is trusted only after it catches his past finds. Every new
+  find of his gets a line there in the same PR as its fix.
+- Release review adds a fresh-eyes reviewer with no build context
+  (`docs/review-fresh-eyes.md`), scored against the same history.
+- Adding a line to either allow-list is a design decision: his OK in chat
+  and an entry here, like a locked size (D27).
+
 ### D59. Daily reminder (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("Agree with all"). Settings, after
 Light or dark: "Daily reminder" with one switch (off by default), a time
@@ -1028,7 +1058,7 @@ paler than the cream page. `ChapterWheel` in
 `lib/widgets/chapter_wheel.dart`, `test/wheel_motion_test.dart`
 (`WHEEL_FRAMES=1` writes the real frames).
 
-### D62. Full-bleed pictures (12 Dec 2026)
+### D63. Full-bleed pictures (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("full bleed pic, yes... just ensure
 no pixelation"). On every verse screen (Simple home, Full's Daily verse,
 the verse page) the verse's own bundled picture runs edge to edge, from
@@ -1047,3 +1077,20 @@ checks the 1.5x cap and 4.5:1 text contrast over a black or white pixel.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
+
+### D62. Settings ordered by how often readers need them (12 Dec 2026)
+Nabarun asked to re-assess Settings by popularity and need. The app has no
+tracking, so the order is a reasoned ranking, approved by him on labelled
+before/after pictures with every row visible (12 Dec 17:30 UTC):
+Language (it relabels everything below); Daily reminder (new, and the
+setting habit readers change most); Light or dark; the Listen group
+(Sanskrit reading, Soft background sound + volume, Download all audio,
+Delete downloaded audio); View and Reading path (both also one tap away on
+home and Read/Chapters, so here they are a backup); the two Sanskrit display
+switches; Show tips (moved up beside the other switches); then the promise
+line, About the texts and the version. Nothing removed or resized.
+Lesson: the first pictures left out the audio rows, which only appear once
+audio exists, and he caught it. Guard: `test/settings_all_rows_test.dart`
+wires Listen to a fake server with a background sound and one saved file,
+then checks every row and their order in en, hi and bn.
+
