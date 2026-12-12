@@ -1,0 +1,20 @@
+# Nabarun's own finds (by eye, on his phone), the commit just before each fix,
+# and the line in the check output that would have flagged it.
+# Last run 12 Dec 2026: 10 of 14 caught. Missed: F1 (both views shrank alike; the
+# design lock test guards it), F4 F5 (feel and speed; simple_full_parity_test), F6
+# (missing Full bar; screen_map_test). Those guards were written after each find.
+# id	commit	regex over the test output	what he found
+F1	f7dc72f	size: button "(A\+|\[icon f36e\]|অ अ A)[^"]*" (56x56 in \w+, 48x48|48x48 in \w+, 56x56)	9 Dec: PR 17 shrank header buttons 56 to 48 px
+F2	6e522a2	only in Full: (icon|button) "(icon )?\[icon e649\]|only in Full: icon "icon e649"	10 Dec: bare Tt icon on the Full verse screen
+F3	6e522a2	only in Simple: button "(অ अ A|A\+ )	10 Dec: Full verse screen lacked the round Language and A+ buttons
+F4	fc6a464	rebuilt [0-9]+ widgets	11 Dec: Full Verse of the day step rebuilt the app (2,019 widgets)
+F5	fc6a464	swipe at .* did not step	11 Dec: swipe worked only on the card
+F6	91fac24	Verse screen.*\n.*no Full bar	11 Dec: Continue opened a verse screen without the Full bar
+F7	0d79f6a	"Read the verse" opens a page	12 Dec: Read the verse opened the verse already shown
+F8	0d79f6a	"Previous" does the same as "Today"|"Today" does the same as "Previous"|(tag on the picture|looks like a button, does nothing).*"(box\[)?Today"?	12 Dec: Today tag after Next (useless, did what Previous does)
+F9	0d79f6a	(tag on the picture|looks like a button, does nothing).*Verse of the day	12 Dec: orange Verse of the day tag
+F10	0d79f6a	order: "(Previous|Next)" above "\[icon f0ed\] Listen"|order: "\[icon f0ed\] Listen" above|placement: button "\[icon f0ed\] Listen"	12 Dec: Prev, Next and Listen placed differently in Full
+F11	a0bd98b	text size: text "Shashwat" 28 px in Simple, 24 px	12 Dec: Full title 24 vs 28 px
+F12	a0bd98b	(height on screen|placement): button "অ अ A"	12 Dec: Full header buttons at another height
+F13	a0bd98b	only in Full: box "box\[Today.s verse	12 Dec: box round the verse in Full
+F14	a0bd98b	text size: text "Know this.* 22 px in Simple, 16 px	12 Dec: verse text 16 vs 22 px

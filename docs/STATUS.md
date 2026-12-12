@@ -1,6 +1,6 @@
 # Status: where things stand
 
-Updated 11 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 12 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
@@ -14,6 +14,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 <!-- build:latest -->
 - **Latest build: code 30** (1.1.26, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
+- **In progress: reviews that catch what Nabarun catches (D57)**: a test
+  that diffs every visible element of Simple and Full, a check that every
+  control earns its place, and a replay of both on the commits before his
+  past finds (`tools/review/replay_finds.sh`). Test-only, no visual change.
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
 - **UI guard false alarms fixed**: 92 stale failure images in

@@ -29,3 +29,10 @@ Nabarun must never be the one who finds these.
    (docs/review-2026-12-code23/round2-final/OWNER_FINDS.md).
 8. Release notes under "Unreleased" fit Play's 500 characters and start
    after the last code uploaded.
+9. View diff and purpose checks green (`test/view_diff_test.dart`,
+   `test/control_purpose_test.dart`, D57); `tools/review/replay_finds.sh`
+   still catches every past find it caught before.
+10. Fresh-eyes review (`docs/review-fresh-eyes.md`): a reviewer with no
+    build context, given only Nabarun's rules and side-by-side screenshots,
+    answers "what would Nabarun complain about?". Its finds are fixed or
+    put to him before the build.

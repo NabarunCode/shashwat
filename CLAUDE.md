@@ -148,6 +148,14 @@ Verse of the day pins Previous/Next then Listen like Simple; a test fails if
 a button opens what is already on screen. Same day, 12 sweep fixes: meaning
 before the translation switch, Simple's heading on the Full card, "Daily
 verse" bar label, one muted view link under Listen, 48 dp stars.
+Reviews catch what Nabarun catches (D57): test/view_diff_test.dart diffs
+every visible element of Simple vs Full (allow-list = features only);
+test/control_purpose_test.dart fails on buttons that repeat what is shown
+or do what another does, pills that do nothing, tags on the picture;
+tools/review/replay_finds.sh proves both on the commits before his past
+finds (add each new find of his to tools/review/past_finds.tsv). Release
+review adds a fresh-eyes reviewer with no build context
+(docs/review-fresh-eyes.md). Allow-list lines need his OK.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 
