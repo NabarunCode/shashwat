@@ -266,6 +266,20 @@ class AppState extends ChangeNotifier implements ListenSettings {
       SanskritVoice.spoken;
   set sanskritVoice(SanskritVoice v) => _set(_kSanskritVoice, v.name);
 
+  // Chapter wheel (D58): finished chapters whose spoke the reader has seen
+  // drawn, per reading path. Null until the wheel first shows, so chapters
+  // finished before this build never replay.
+  Set<int>? get wheelSeen {
+    final list = _prefs.getStringList('wheel_seen_${readingPath.name}');
+    return list?.map(int.parse).toSet();
+  }
+
+  /// Saved quietly: the wheel animates on its own, nothing else rebuilds.
+  set wheelSeen(Set<int>? v) => _prefs.setStringList(
+    'wheel_seen_${readingPath.name}',
+    [for (final c in (v ?? const <int>{}).toList()..sort()) '$c'],
+  );
+
   // Daily reminder (D56): off until the reader turns it on; 7:30 AM default.
   bool get reminderOn => _prefs.getBool(_kReminderOn) ?? false;
   set reminderOn(bool v) {

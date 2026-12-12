@@ -339,6 +339,10 @@ class _TodayTabState extends State<TodayTab>
                                         finished: finished,
                                         current: current,
                                         progress: progress,
+                                        // A newly finished chapter's spoke
+                                        // draws itself once (D58).
+                                        seen: state.wheelSeen,
+                                        onSeen: (f) => state.wheelSeen = f,
                                         semanticLabel: l10n.chapterWheelLabel(
                                           finished.length,
                                         ),

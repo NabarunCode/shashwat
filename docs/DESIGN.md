@@ -257,7 +257,9 @@ as S2's controls (D55):
    - **Chapter wheel**: 18 spokes, finished = saffron, each spoke fills
      teal as its verses are read; "3 of 18 chapters", "Now: Knowing the
      Self", "4 of 72 verses read", "All chapters and verses ›". Tap → Read
-     tab.
+     tab. A newly finished chapter's spoke draws itself once when the
+     wheel is wholly on screen: saffron grows from the hub (0.6 s), then
+     one ring glow; under 1 s; none with Remove animations (D58).
    - **This week** (gradual reveal): 7 day pills, "4 of 5 days. One more
      keeps the week." Never resets, never scolds.
    Under the card: Previous (outlined) and Next (teal border), 56 dp

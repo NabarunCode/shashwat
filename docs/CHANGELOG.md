@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- When you finish a chapter, its spoke on the chapter wheel fills in with a
+  short glow.
 - Share a verse as a picture: tap the share icon beside the star to send the
   verse, its picture and meaning to WhatsApp or any app.
 - New daily reminder: turn it on in Settings and the verse of the day arrives

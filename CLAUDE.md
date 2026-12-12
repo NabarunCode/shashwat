@@ -152,6 +152,8 @@ Daily reminder (D56): Settings switch + time, notification carries the verse
 of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
 Share (D57): share icon beside the star on every verse heading sends a
 1080 px picture (picture, Plain meaning, Sanskrit, "Shashwat · Free, no ads").
+Wheel motion (D58): a newly finished chapter's spoke draws itself once when
+the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

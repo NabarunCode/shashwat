@@ -981,5 +981,18 @@ the phone except what the reader sends. `lib/share/share_card.dart`,
 `ShareVerseButton` in `lib/widgets/reading_controls.dart`,
 `test/share_test.dart`.
 
+### D58. A finished chapter's spoke draws itself (12 Dec 2026)
+Nabarun approved the sample on 12 Dec. When a chapter becomes finished,
+the next time the wheel is wholly on screen (it can sit below the fold, so
+it waits rather than playing unseen) its spoke draws itself once: saffron
+grows out from the hub over the teal in about 0.6 s, then the outer ring
+glows once, under a second in all. With "Remove animations" the spoke is
+simply there. Seen chapters are kept per reading path; the first time the
+wheel shows after this update, everything already finished counts as seen,
+so nothing replays. In light mode the glow turns a stronger saffron, never
+paler than the cream page. `ChapterWheel` in
+`lib/widgets/chapter_wheel.dart`, `test/wheel_motion_test.dart`
+(`WHEEL_FRAMES=1` writes the real frames).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
