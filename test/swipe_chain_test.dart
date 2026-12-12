@@ -72,7 +72,7 @@ void main() {
         Phone.normal,
         readerPrefs(mode: 'full', lang: 'en', dark: false),
       );
-      final read = find.byType(FilledButton).first;
+      final read = find.byKey(const ValueKey('daily-passage'));
       await t.scrollUntilVisible(
         read,
         200,

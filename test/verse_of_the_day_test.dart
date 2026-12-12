@@ -104,7 +104,7 @@ void main() {
     expect(t.getTopLeft(find.byType(TodayVerseCard)).dx, closeTo(16, 1));
   });
 
-  testWidgets('after a step: plain verse number, Today button goes back', (
+  testWidgets('after a step: plain verse number, no Today button (D55)', (
     t,
   ) async {
     await startApp(t, Phone.normal, {
@@ -118,13 +118,18 @@ void main() {
       1200,
     );
     await t.pumpAndSettle();
-    expect(find.textContaining('Verse of the day ·'), findsNothing);
-    await t.ensureVisible(find.byKey(const ValueKey('daily-today')));
+    expect(find.text("Today's verse"), findsNothing);
+    expect(find.text('Verse'), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-today')), findsNothing);
+    expect(find.text('Today'), findsNothing);
+    // Previous is the way back.
+    final previous = find.byKey(const ValueKey('daily-previous'));
+    await t.ensureVisible(previous);
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('daily-today')));
+    await t.tap(previous);
     await t.pumpAndSettle();
     expect(shownId(t), start);
-    expect(find.textContaining('Verse of the day ·'), findsOneWidget);
+    expect(find.text("Today's verse"), findsOneWidget);
   });
 
   testWidgets('Remove animations: a step jumps, nothing slides', (t) async {

@@ -13,14 +13,19 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code live with testers on Play: **25** (closed test, confirmed by
-Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
-this line after each upload; the next hand-off lists every entry above it.
+Last code live with testers on Play: **28** (closed test). Update this
+line after each upload; the next hand-off lists every entry above it.
+Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
 - New daily reminder: turn it on in Settings and the verse of the day arrives
   once a day at your chosen time. If you skip a few days it reminds you less,
   and after a week it stops.
+
+## 1.1.26 (code 30), 12 Dec 2026
+- Verse of the day now works like Simple view: no extra Read or Today buttons, Previous, Next and Listen at the bottom, the number and star above the picture.
+- Today's verse counts as read after a few seconds, so your week stays right.
+- More of the meaning on small phones, a bigger star, and tidier Feelings and chapter screens.
 
 ## 1.1.25 (code 29), 12 Dec 2026
 - Swipe from verse to verse as fast as you like: a quick second swipe now

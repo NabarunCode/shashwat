@@ -40,8 +40,9 @@ class _ReminderSettingsState extends State<ReminderSettings> {
       context: context,
       initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
     );
-    if (picked != null)
+    if (picked != null) {
       state.reminderMinutes = picked.hour * 60 + picked.minute;
+    }
   }
 
   @override

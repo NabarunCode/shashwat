@@ -251,7 +251,7 @@ class ReminderController {
       await platform.schedule(
         _firstId + i,
         times[i],
-        title: l10n.todayBadge(_digits(verse.id, lang)),
+        title: '${l10n.navToday} · ${_digits(verse.id, lang)}',
         body: body,
         action: l10n.reminderAction,
         channel: l10n.reminderLabel,

@@ -12,6 +12,7 @@ import 'package:shashwat/screens/simple_home.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/widgets/full_nav_bar.dart';
+import 'package:shashwat/widgets/listen_button.dart';
 
 import 'support/ui_harness.dart';
 
@@ -40,7 +41,6 @@ Future<void> _tapVisible(WidgetTester t, Finder f) async {
 }
 
 Finder get _card => find.byType(TodayVerseCard);
-Finder _inCard(Finder f) => find.descendant(of: _card, matching: f);
 
 /// One way into a verse: the tab it starts on (Full), and the taps.
 class Entry {
@@ -54,19 +54,8 @@ final fullEntries = [
   Entry('Continue where you left off', 0, (t) async {
     await _tap(t, find.byIcon(Icons.bookmark_outline));
   }),
-  Entry('Read the verse', 0, (t) async {
-    await _tapVisible(t, _inCard(find.byType(FilledButton)).first);
-  }),
   Entry('Read the full passage', 0, (t) async {
-    await _tapVisible(
-      t,
-      find
-          .ancestor(
-            of: _inCard(find.byIcon(Icons.chevron_right)),
-            matching: find.byType(TextButton),
-          )
-          .first,
-    );
+    await _tapVisible(t, find.byKey(const ValueKey('daily-passage')));
   }),
   Entry('Read > chapter > verse', 1, (t) async {
     await _tapVisible(t, find.byIcon(Icons.menu_book_outlined));
@@ -122,8 +111,68 @@ void expectFullVerseScreen(WidgetTester t, String how) {
   );
 }
 
+/// Every button on the Verse of the day card, except Listen (it plays, it
+/// never opens a screen).
+List<Finder> _cardButtons(WidgetTester t) {
+  final all = find.descendant(
+    of: _card,
+    matching: find.bySubtype<ButtonStyleButton>(),
+  );
+  final listen = find.descendant(
+    of: find.byType(ListenButton),
+    matching: find.bySubtype<ButtonStyleButton>(),
+  );
+  final skip = listen.evaluate().toSet();
+  return [
+    for (var i = 0; i < all.evaluate().length; i++)
+      if (!skip.contains(all.at(i).evaluate().single)) all.at(i),
+  ];
+}
+
 void main() {
   setUpAll(loadAppFonts);
+
+  // D55 (12 Dec 2026): "Read the verse" sat on a card that already showed
+  // the verse, and opened the same verse again. Nabarun found it, not a
+  // test. This taps every button on the card and fails if one opens a page
+  // showing just the verse already on screen. A wider view of it (the
+  // passage, with its own title and list) is fine.
+  for (final lang in ['en', 'hi', 'bn']) {
+    testWidgets('Full $lang: no card button repeats the card (D55)', (t) async {
+      await startApp(
+        t,
+        Phone.normal,
+        readerPrefs(mode: 'full', lang: lang, dark: false),
+      );
+      final shown = t.widget<TodayVerseCard>(_card).verse.id;
+      final count = _cardButtons(t).length;
+      expect(count, greaterThan(0));
+      for (var i = 0; i < count; i++) {
+        await startApp(
+          t,
+          Phone.normal,
+          readerPrefs(mode: 'full', lang: lang, dark: false),
+        );
+        final b = _cardButtons(t)[i];
+        final label = find
+            .descendant(of: b, matching: find.byType(Text))
+            .evaluate()
+            .map((e) => (e.widget as Text).data)
+            .join(' ');
+        await _tapVisible(t, b);
+        final opened = find.byType(VerseScreen);
+        if (opened.evaluate().isEmpty) continue;
+        final v = t.widget<VerseScreen>(opened);
+        final same =
+            v.initial.id == shown && v.within == null && v.title == null;
+        expect(
+          same,
+          isFalse,
+          reason: '"$label" opens the verse already on the card',
+        );
+      }
+    });
+  }
 
   for (final lang in ['en', 'hi', 'bn']) {
     for (final e in fullEntries) {

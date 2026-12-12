@@ -148,7 +148,7 @@ abstract class AppLocalizations {
   /// No description provided for @navToday.
   ///
   /// In en, this message translates to:
-  /// **'Verse of the day'**
+  /// **'Daily verse'**
   String get navToday;
 
   /// No description provided for @navRead.
@@ -175,23 +175,11 @@ abstract class AppLocalizations {
   /// **'Feelings'**
   String get navFeelings;
 
-  /// No description provided for @todayBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse of the day · {id}'**
-  String todayBadge(String id);
-
   /// No description provided for @translationMode.
   ///
   /// In en, this message translates to:
   /// **'Translation mode'**
   String get translationMode;
-
-  /// No description provided for @tapToSwitch.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to switch'**
-  String get tapToSwitch;
 
   /// No description provided for @modeSanskrit.
   ///
@@ -234,18 +222,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Listen'**
   String get listen;
-
-  /// No description provided for @readTheVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the verse'**
-  String get readTheVerse;
-
-  /// No description provided for @continueReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the full passage: {start} to {end}'**
-  String continueReading(String start, String end);
 
   /// No description provided for @chaptersDone.
   ///
@@ -427,12 +403,6 @@ abstract class AppLocalizations {
   /// **'Verse'**
   String get verseLabel;
 
-  /// No description provided for @backToToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to today\'s verse'**
-  String get backToToday;
-
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
@@ -442,7 +412,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMode.
   ///
   /// In en, this message translates to:
-  /// **'Reading mode'**
+  /// **'View'**
   String get settingsMode;
 
   /// No description provided for @phoneLanguage.
@@ -702,12 +672,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the star on any verse to keep it here.'**
   String get favouritesEmpty;
-
-  /// No description provided for @browseVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'All chapters and verses'**
-  String get browseVerses;
 
   /// One-time hint on the verse screen that verses can be swiped (D30).
   ///
@@ -1074,12 +1038,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {name} (code {code})'**
   String appVersion(String name, String code);
-
-  /// Simple view chip back to today's verse (unchanged by D48).
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get simpleToday;
 
   /// No description provided for @reminderLabel.
   ///

@@ -6,6 +6,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/screens/full_home.dart';
+import 'package:shashwat/screens/simple_home.dart';
+import 'package:shashwat/screens/verse_screen.dart';
+import 'package:shashwat/widgets/listen_button.dart';
 import 'package:shashwat/state/app_state.dart';
 
 import 'support/ui_harness.dart';
@@ -42,7 +45,7 @@ Future<AppState> _fullVerse(WidgetTester t) async {
     Phone.normal,
     readerPrefs(mode: 'full', lang: 'en', dark: false),
   );
-  final read = find.byType(FilledButton).first;
+  final read = find.byKey(const ValueKey('daily-passage'));
   await t.ensureVisible(read);
   await t.pumpAndSettle();
   await t.tap(read);
@@ -72,8 +75,83 @@ Future<int> _rebuildsForNext(WidgetTester t) async {
   return n;
 }
 
+/// Where Previous, Next and Listen sit, as a layout a person would see:
+/// Previous and Next side by side, Next the filled one, Listen right under
+/// them, all pinned (outside the scroll) at the bottom.
+class _Controls {
+  _Controls(WidgetTester t) {
+    final buttons = find.byType(BigButton);
+    final listenF = find.byType(ListenButton).last;
+    prev = t.getRect(buttons.at(buttons.evaluate().length - 2));
+    next = t.getRect(buttons.last);
+    listen = t.getRect(listenF);
+    nextFilled = t.widget<BigButton>(buttons.last).primary;
+    pinned = find
+        .ancestor(of: listenF, matching: find.byType(Scrollable))
+        .evaluate()
+        .isEmpty;
+  }
+  late final Rect prev, next, listen;
+  late final bool nextFilled, pinned;
+
+  void expectLike(_Controls ref, String where) {
+    expect(pinned, ref.pinned, reason: '$where: pinned like Simple');
+    expect(nextFilled, ref.nextFilled, reason: '$where: Next filled');
+    expect(
+      prev.center.dy,
+      closeTo(next.center.dy, 1),
+      reason: '$where: Previous and Next on one row',
+    );
+    expect(prev.left, lessThan(next.left), reason: '$where: Previous left');
+    expect(
+      listen.top,
+      greaterThan(next.bottom),
+      reason: '$where: Listen under Previous and Next',
+    );
+    expect(prev.height, closeTo(ref.prev.height, 1), reason: '$where: sizes');
+    expect(
+      listen.height,
+      closeTo(ref.listen.height, 1),
+      reason: '$where: Listen size',
+    );
+  }
+}
+
 void main() {
   setUpAll(loadAppFonts);
+
+  // D55 (12 Dec 2026): Full's Verse of the day had Listen in the card and
+  // Previous / Next under it in the scroll, unlike Simple. Nabarun found it.
+  // Every verse screen must place its controls the way Simple home does.
+  for (final lang in ['en', 'hi', 'bn']) {
+    testWidgets('$lang: verse controls sit the same in every view (D55)', (
+      t,
+    ) async {
+      await startApp(
+        t,
+        Phone.normal,
+        readerPrefs(mode: 'simple', lang: lang, dark: false),
+      );
+      final ref = _Controls(t);
+      expect(ref.pinned, isTrue);
+      expect(ref.nextFilled, isTrue);
+
+      await startApp(
+        t,
+        Phone.normal,
+        readerPrefs(mode: 'full', lang: lang, dark: false),
+      );
+      _Controls(t).expectLike(ref, 'Full Verse of the day');
+
+      final link = find.byKey(const ValueKey('daily-passage'));
+      await t.ensureVisible(link);
+      await t.pumpAndSettle();
+      await t.tap(link);
+      await t.pumpAndSettle();
+      expect(find.byType(VerseScreen), findsOneWidget);
+      _Controls(t).expectLike(ref, 'Full verse screen');
+    });
+  }
 
   testWidgets('a step in Full costs about what it costs in Simple', (t) async {
     final cost = <String, int>{};

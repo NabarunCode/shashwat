@@ -87,7 +87,7 @@ void main() {
     expect(fake.planned.length, 5);
     final first = fake.planned[7001]!;
     final verse = library.today(first.at, s.firstLaunch);
-    expect(first.title, 'Verse of the day · ${verse.id}');
+    expect(first.title, 'Daily verse · ${verse.id}');
     expect(first.body, verse.translations['en']!['plain']);
     // Different days, different verses.
     expect(fake.planned[7002]!.title, isNot(first.title));

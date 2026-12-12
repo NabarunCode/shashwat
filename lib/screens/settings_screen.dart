@@ -89,16 +89,18 @@ class SettingsScreen extends StatelessWidget {
             value: state.fullSanskrit,
             onChanged: (v) => state.fullSanskrit = v,
           ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.showRoman),
-            subtitle: Text(
-              l10n.showRomanHint,
-              style: TextStyle(color: Palette.muted),
+          // Simple view never shows the roman line, so no switch there.
+          if (state.mode != AppMode.simple)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.showRoman),
+              subtitle: Text(
+                l10n.showRomanHint,
+                style: TextStyle(color: Palette.muted),
+              ),
+              value: state.showRoman,
+              onChanged: (v) => state.showRoman = v,
             ),
-            value: state.showRoman,
-            onChanged: (v) => state.showRoman = v,
-          ),
           if (kDebugMode) ...[
             const SizedBox(height: 24),
             SwitchListTile(

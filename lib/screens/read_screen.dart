@@ -193,11 +193,16 @@ class VerseListTile extends StatelessWidget {
     required this.verse,
     required this.onTap,
     this.read = false,
+    this.showStar = true,
   });
 
   final Verse verse;
   final VoidCallback onTap;
   final bool read;
+
+  /// Off in Favourites, where every row is starred: a star there looked
+  /// like a button that unstars (D55).
+  final bool showStar;
 
   @override
   Widget build(BuildContext context) {
@@ -262,7 +267,7 @@ class VerseListTile extends StatelessWidget {
                 color: Palette.muted,
               ),
             ),
-      trailing: fav
+      trailing: fav && showStar
           ? Icon(Icons.star_rounded, size: 20, color: Palette.saffron)
           : null,
     );
@@ -306,6 +311,7 @@ class FavouritesScreen extends StatelessWidget {
               separatorBuilder: (_, _) => const Divider(),
               itemBuilder: (context, i) => VerseListTile(
                 verse: verses[i],
+                showStar: false,
                 read: state.readVerses.contains(verses[i].id),
                 onTap: () => openVerse(
                   context,

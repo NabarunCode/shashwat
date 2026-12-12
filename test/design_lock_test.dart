@@ -20,7 +20,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/theme.dart';
+import 'package:shashwat/screens/full_home.dart';
+import 'package:shashwat/screens/simple_home.dart';
 import 'package:shashwat/widgets/language_picker.dart';
+import 'package:shashwat/widgets/listen_button.dart';
 import 'package:shashwat/widgets/picture_card.dart';
 import 'package:shashwat/widgets/reading_controls.dart';
 import 'package:shashwat/widgets/sanskrit_text.dart';
@@ -50,7 +53,9 @@ const simpleBodyPx = 20.0;
 const textSteps = [1.0, 1.25, 1.5, 1.75];
 
 /// D23: Simple's Next button is the one filled saffron button, 56 px high.
-/// Full's "Read the verse" is a filled saffron button, at least 48 px high.
+/// D55 (12 Dec 2026): Full's Verse of the day card has no "Read the verse"
+/// button (the verse is already on screen); Listen is its one action, at
+/// least 48 px high. It was a filled saffron 48 px button under D23.
 const simpleMainButtonPx = 56.0;
 const fullMainButtonPx = 48.0;
 
@@ -96,10 +101,10 @@ const knownBreaks = <String>{
   // screen at Nabarun's choice. Not a new size: the same approved bar.
   'verse: text 13 px "Feelings"',
   'verse: text 13 px "Read"',
-  'verse: text 13 px "Verse of the day"',
+  'verse: text 13 px "Daily verse"',
   'feelings: text 13 px "Feelings"',
   'feelings: text 13 px "Read"',
-  'feelings: text 13 px "Verse of the day"',
+  'feelings: text 13 px "Daily verse"',
   'full: target 101x40 "Faithful"',
   'full: target 101x40 "Sanskrit"',
   'full: target 129x40 "Show full verse"',
@@ -109,19 +114,15 @@ const knownBreaks = <String>{
   'full: text 12 px "Faithful"',
   'full: text 12 px "Plain"',
   'full: text 12 px "Sanskrit"',
-  'full: text 12 px "Tap to switch"',
-  'full: text 12 px "Verse of the day · 2.17"',
   'full: text 13 px "1×"',
   'full: text 13 px "Feelings"',
   'full: text 13 px "Read"',
-  'full: text 13 px "Verse of the day"',
+  'full: text 13 px "Daily verse"',
   'read: text 13 px "Feelings"',
   'read: text 13 px "Read"',
-  'read: text 13 px "Verse of the day"',
+  'read: text 13 px "Daily verse"',
   'settings: text 13 px "Every verse, in order, w"',
   'simple: target 129x40 "Show full verse"',
-  'simple: target 48x35 "Remove from favourites"',
-  'simple: target 78x36 "Today"',
   'simple: text 13 px "1×"',
   'verse: target 110x40 "Faithful"',
   'verse: target 110x40 "Sanskrit"',
@@ -131,7 +132,6 @@ const knownBreaks = <String>{
   'verse: text 12 px "Faithful"',
   'verse: text 12 px "Plain"',
   'verse: text 12 px "Sanskrit"',
-  'verse: text 12 px "Tap to switch"',
   'verse: text 13 px "1×"',
 };
 
@@ -199,7 +199,19 @@ bool _onScreen(WidgetTester t, RenderBox r) {
     r.getTransformTo(null),
     Offset.zero & r.size,
   );
-  return rect.overlaps(Offset.zero & view);
+  if (!rect.overlaps(Offset.zero & view)) return false;
+  // Laid out ahead inside a scroll view but clipped by it is not on show
+  // (Full's pinned controls, D55, put the scroll's edge above the screen's).
+  for (RenderObject? p = r.parent; p != null; p = p.parent) {
+    if (p is RenderViewportBase && p.hasSize) {
+      final clip = MatrixUtils.transformRect(
+        p.getTransformTo(null),
+        Offset.zero & p.size,
+      );
+      if (!rect.overlaps(clip)) return false;
+    }
+  }
+  return true;
 }
 
 /// Tap targets smaller than 48 x 48 px, from the semantics tree (the same
@@ -309,7 +321,7 @@ void main() {
         Phone.normal,
         readerPrefs(mode: 'full', lang: 'en', dark: true),
       );
-      await t.tap(find.widgetWithText(FilledButton, 'Read the verse'));
+      await t.tap(find.byKey(const ValueKey('daily-passage')));
       await t.pumpAndSettle();
       final f = find.byType(TextSizeButton);
       expect(t.getSize(f).width, greaterThanOrEqualTo(headerButtonPx));
@@ -486,9 +498,9 @@ void main() {
           readerPrefs(mode: 'full', lang: 'en', dark: false),
         );
         checkPicture(t, 'full ${phone.name}');
-        await t.ensureVisible(find.byType(FilledButton).first);
+        await t.ensureVisible(find.byKey(const ValueKey('daily-passage')));
         await t.pumpAndSettle();
-        await t.tap(find.byType(FilledButton).first);
+        await t.tap(find.byKey(const ValueKey('daily-passage')));
         await t.pumpAndSettle();
         checkPicture(t, 'verse ${phone.name}');
       });
@@ -507,11 +519,33 @@ void main() {
           find.byType(NavigationDestination),
           findsNWidgets(bottomBarItems),
         );
-        final read = find.byType(FilledButton).first;
-        expect(t.getSize(read).height, greaterThanOrEqualTo(fullMainButtonPx));
-        final scheme = Theme.of(t.element(read)).colorScheme;
-        expect(scheme.primary, Palette.saffron, reason: 'filled = saffron');
+        final card = find.byType(TodayVerseCard);
+        expect(
+          find.descendant(of: card, matching: find.byType(FilledButton)),
+          findsNothing,
+          reason: 'no Read the verse button on the card (D55)',
+        );
+        // Previous, Next and Listen pinned under the scroll, the same
+        // order and sizes as Simple view (D55).
+        final controls = find.byType(DailyControls);
+        final listen = find.descendant(
+          of: controls,
+          matching: find.byType(ListenButton),
+        );
+        expect(
+          t.getSize(listen).height,
+          greaterThanOrEqualTo(fullMainButtonPx),
+        );
+        final next = find.byKey(const ValueKey('daily-next'));
+        expect(
+          t.getSize(next).height,
+          greaterThanOrEqualTo(simpleMainButtonPx),
+        );
+        expect(t.widget<BigButton>(next).primary, isTrue);
         expect(find.byType(SanskritBlock), findsWidgets);
+        final read = find.byKey(const ValueKey('daily-passage'));
+        await t.ensureVisible(read);
+        await t.pumpAndSettle();
 
         await t.tap(read);
         await t.pumpAndSettle();
@@ -558,7 +592,9 @@ void main() {
       await check('feelings');
       await t.tap(find.byType(NavigationDestination).at(0));
       await t.pumpAndSettle();
-      await t.tap(find.widgetWithText(FilledButton, 'Read the verse'));
+      await t.ensureVisible(find.byKey(const ValueKey('daily-passage')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('daily-passage')));
       await check('verse');
     }
     semantics.dispose();

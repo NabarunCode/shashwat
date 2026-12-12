@@ -12,7 +12,7 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 29** (1.1.25, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
+- **Latest build: code 30** (1.1.26, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **In progress: daily reminder (D56)**: one notification a day with the
   verse of the day, set in Settings; backs off after 3 days, stops after 7.
@@ -36,7 +36,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
-- Planning docs, design mockups and the decisions log (D1 to D52) on main.
+- Planning docs, design mockups and the decisions log (D1 to D54) on main.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
   Verse of the day kept playing the old verse after Next, Previous, a swipe
@@ -83,6 +83,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- D55 (12 Dec): Verse of the day loses "Read the verse" and "Today" (both
+  views); Full's Previous, Next and Listen pinned like Simple; the card
+  counts as read after 8 s. Tests: no card button repeats the card
+  (screen map), Simple/Full control placement (parity). Plus the 12 screen
+  sweep fixes (D55 list). Approved by Nabarun 12 Dec; PR 61 merging. Code
+  29 held; next build bundles all 12 Dec fixes, notes since code 28.
 - Speed audit (11 Dec): small changes (star, verse marked read, Listen
   start) no longer rebuild the whole app; audio index written once per
   burst of downloads. Guard: `test/perf_test.dart`. PR open.
@@ -93,6 +99,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - PR for D49: docs freshness check (this rule), open.
 - PR #8: store listing text, privacy policy and graphics into the repo, open.
 - Recruiting testers: need 12+ opted in for 14 days.
+- Emulator robot (D53): taps every button in Simple and Full view on two
+  emulators; manual, report-only, run before releases with many visual changes.
 
 ## Audio (Listen) so far
 - Listen and the Cloudflare side (D42) first shipped in code 21 (10 Dec).

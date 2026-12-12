@@ -861,6 +861,36 @@ big text, accepted. Guard: `test/screen_map_test.dart`, one registry of
 every entry point x Simple/Full x en/hi/bn. The bar keeps its 13 px labels
 (a known D23 break, listed for the verse screen like the home tabs).
 
+### D53. The emulator robot: tap every button before a release (11 Dec 2026)
+Nabarun found on 11 Dec that Full view "Continue where you left off" opens
+a screen without Full view's bottom bar. He approved (11 Dec) bringing the
+emulator test back as a robot, on two conditions: it becomes a gate only
+after several green runs in a row, and he gets no failure emails while it
+is being stabilised.
+- `integration_test/robot.dart`: starts the app in Simple and Full view, in
+  English, Hindi and Bengali; finds every tappable thing on each screen
+  (scrolling down to see all of it), taps it, follows it, screenshots each
+  new screen, and goes back with the back arrow or the phone's Back.
+- Fails on: any Flutter error (including text overflow), a dead end (Back
+  does not return), a Full view screen without the Today / Read / Feelings
+  bar on a reading screen (D52; Settings and About the texts are not
+  reading screens and keep their own frame), a button that cannot be
+  reached. Lists as
+  warnings: no back arrow on a pushed screen, an unlabelled button, an
+  animation that never stops.
+- Runs on the two D16 emulators (`emulator-test.yml`), by hand and per
+  release build, never per PR. Gate off until stable: findings go to the
+  run summary, and a broken job does not fail the run, so no email. Repo is
+  public, so the minutes are free.
+- The same walk runs on the computer in about 2 minutes
+  (`flutter test --tags robot test/robot_test.dart`), for checking the
+  robot itself; PR checks skip it.
+- 11 Dec: 3 clean runs in a row on both emulators (after a Gradle cache
+  and retry fixed a Maven Central "429" build failure).
+- 12 Dec, Nabarun: keep it manual, not a release gate. Run it by hand
+  (Actions > Emulator test) before a release with many visual changes,
+  and ask him when an emulator check is worth it. Gate stays off.
+
 ### D54. Swipes chain like a photo gallery (11 Dec 2026)
 Nabarun found on code 28 that a second swipe right after the first did
 nothing until the new verse had settled. Measured with real frames: Simple
@@ -874,12 +904,57 @@ one past it, on all three screens, with the same spring as before. Guard:
 `test/swipe_chain_test.dart` (three flicks 40 to 450 ms apart must move
 three verses on each screen).
 
+### D55. One look for every verse screen; no buttons that repeat it (12 Dec 2026)
+Nabarun found on code 28 three things in Full view's Verse of the day that
+review missed:
+- "Read the verse" opened the same verse already on the card. Removed. Word
+  meanings and the star are still one tap away: "Read the full passage"
+  opens the verse screen at this verse. Simple view had no such button.
+- The "Today" button after moving off today's item (D48, kept for Simple)
+  read as a useless tag, and the item is self-contained. His call: removed
+  in both views, no replacement. Previous goes back.
+- Listen sat in the card and Previous / Next under it in the scroll, unlike
+  Simple. Now Previous (outlined) and Next (filled saffron), 56 dp, then
+  Listen, pinned under a line above the bar, the same as Simple home and
+  the verse screen (D46). "Read the full passage" uses Simple's words and
+  look. Pinned controls leave less scroll room on small phones with big
+  text, the same as Simple.
+- The card now counts as read after 8 seconds on screen (D23 rule); before,
+  only the removed button counted it, so the week and wheel missed it.
+Guards: `test/screen_map_test.dart` taps every card button and fails if one
+opens the verse already shown; `test/simple_full_parity_test.dart` fails if
+Previous, Next and Listen sit differently from Simple home on Full's Verse
+of the day or the verse screen. Design lock: no filled button on the card,
+Next 56 dp and filled, Listen at least 48 dp.
+Same day, the screen sweep's 12 finds, all approved by Nabarun ("Agree with
+all", 12 Dec, after before/after pictures):
+1. Full verse screens show the meaning right after the picture; the
+   translation switch sits under it (more meaning on small phones).
+2. Simple's bottom fade shows only while there is more to scroll, and is
+   shorter (the passage link looked switched off).
+3. Full bar label "Daily verse" in English (did not fit on small phones).
+4. "Roman letters" switch hidden in Simple view (Simple never shows it).
+5. No tag on the Verse of the day picture; Simple's heading (label, number,
+   star) above it instead.
+6. One view switch: Full's "Simple view" is a muted link under Listen,
+   where Simple keeps "Full view"; no Tt icon; Settings calls it "View".
+7. Simple's star row 48 dp, like the verse screen.
+8. The verse screen has Simple's "Read the full passage (a to b)" link, not
+   inside a passage already.
+9. The chapter wheel opens the current chapter; "All chapters and verses"
+   removed (the Read tab is in the bar).
+10. Tester switch: already debug-only, no change.
+11. "Tap to switch" removed.
+12. Full title bold like Simple; no stars on Favourites rows; Feelings rows
+    say "3 verses" instead of verse numbers.
+Approved by Nabarun in chat 12 Dec (removals, layout and the 12 finds).
+
 ### D56. Daily reminder (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("Agree with all"). Settings, after
 Light or dark: "Daily reminder" with one switch (off by default), a time
 row (7:30 AM default, the phone's time picker) and one line on how it
 backs off. The notification carries the verse of the day itself: title
-"Verse of the day · 2.47", body the Plain meaning in the reader's language,
+"Daily verse · 2.47" (the tab's own name in each language), body the Plain meaning in the reader's language,
 one "Read" action that opens the app. Every open plans the next week
 afresh: the next 3 days, then days 5 and 7, then nothing, so after 3 days
 without opening it comes every other day and after 7 it stops until the

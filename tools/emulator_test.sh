@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
 # Runs inside the Android emulator job (.github/workflows/emulator-test.yml).
-# Usage: tools/emulator_test.sh <device-name> <font-scale>
+# Usage: tools/emulator_test.sh <device-name> <font-scale> [robot|scenarios] [gate]
+# robot (default): integration_test/robot_test.dart, taps every button (D53).
+# scenarios: integration_test/app_test.dart, the fixed walk-through (D16).
+# gate "true" makes robot problems fail the run; otherwise they are printed.
 # Leaves everything for the run's artifact in build/emulator/<device-name>/.
 set -uo pipefail
 NAME="$1"
 SCALE="${2:-1.0}"
+SUITE="${3:-robot}"
+GATE="${4:-false}"
+TARGET=integration_test/robot_test.dart
+[ "$SUITE" = scenarios ] && TARGET=integration_test/app_test.dart
 OUT="build/emulator/$NAME"
 mkdir -p "$OUT"
 export SCREENSHOT_DIR="$OUT/screens"
@@ -18,9 +25,12 @@ adb logcat -c || true
 
 # 1. Walk through the app and take a screenshot at every step.
 flutter drive --no-pub \
+  --dart-define=ROBOT_GATE="$GATE" \
   --driver=test_driver/integration_test.dart \
-  --target=integration_test/app_test.dart 2>&1 | tee "$OUT/test-log.txt"
+  --target="$TARGET" 2>&1 | tee "$OUT/test-log.txt"
 STATUS=${PIPESTATUS[0]}
+# The robot's findings, one line each, for the run summary.
+grep -aoE 'ROBOT .*' "$OUT/test-log.txt" > "$OUT/robot.txt" || true
 
 # 2. Install the normal app, start it fresh like a new user, and capture the
 #    whole phone screen (status bar, real font size) after a cold start.

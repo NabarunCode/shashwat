@@ -52,15 +52,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navFeelings => 'মনের কথা';
 
   @override
-  String todayBadge(String id) {
-    return 'আজকের শ্লোক · $id';
-  }
-
-  @override
   String get translationMode => 'অনুবাদের ধরন';
-
-  @override
-  String get tapToSwitch => 'বদলাতে ছুঁয়ে দিন';
 
   @override
   String get modeSanskrit => 'সংস্কৃত';
@@ -82,14 +74,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get listen => 'শুনুন';
-
-  @override
-  String get readTheVerse => 'শ্লোকটা পড়ুন';
-
-  @override
-  String continueReading(String start, String end) {
-    return 'পুরো পাঠটা পড়ুন: $start থেকে $end';
-  }
 
   @override
   String chaptersDone(String done, String total) {
@@ -215,13 +199,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get verseLabel => 'শ্লোক';
 
   @override
-  String get backToToday => 'আজকের শ্লোকে ফিরুন';
-
-  @override
   String get settings => 'সেটিংস';
 
   @override
-  String get settingsMode => 'পড়ার ধরন';
+  String get settingsMode => 'দেখার ধরন';
 
   @override
   String get phoneLanguage => 'ফোনের ভাষা';
@@ -371,9 +352,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get favouritesEmpty => 'যে কোনও শ্লোকে তারাটা ছুঁলে সেটা এখানে থাকবে।';
-
-  @override
-  String get browseVerses => 'সব অধ্যায় আর শ্লোক';
 
   @override
   String get swipeHint => 'পরের শ্লোক দেখতে সোয়াইপ করুন';
@@ -585,9 +563,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String appVersion(String name, String code) {
     return 'সংস্করণ $name (কোড $code)';
   }
-
-  @override
-  String get simpleToday => 'আজ';
 
   @override
   String get reminderLabel => 'রোজের রিমাইন্ডার';
