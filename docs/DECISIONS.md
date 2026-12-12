@@ -983,6 +983,36 @@ position), the title, heading and picture positions, picture corners,
 reading text size and whether the verse sits in a card, on a normal phone
 and a small phone at 1.75x, in en, hi and bn.
 
+### D57. Reviews must catch what Nabarun catches (12 Dec 2026)
+Nabarun, 12 Dec: the review panels and the screen sweep keep missing what
+he finds by eye. Why they missed (checked against his finds): every test
+was written after a find and checked only that one thing; reviewers looked
+at one screen at a time, were the same model that built it and knew why it
+was built that way; nothing asked whether a control earns its place; and
+no review was ever tested against his past finds. What changes:
+- `test/view_diff_test.dart`: reads every visible element (text, icon,
+  picture, button, box: size, place, font, weight, colour, corner, edge,
+  pinned or scrolling, order, gaps) on Simple and Full for the same verse
+  (Verse of the day, the verse screen) and on Chapters, a chapter page and
+  Settings, en/hi/bn, normal phone and small
+  phone with big text at 1.75x. Fails on any difference not in its short
+  allow-list (which features each view has). Differences on main when
+  it was added sit in `test/view_diff_known.txt` (a ratchet: lines may only
+  be removed; PR 63 removes most).
+- `test/control_purpose_test.dart`: on every screen in both views, all
+  languages, both phones, and after one Next: no button that opens what is
+  already on screen, no two buttons that do the same thing, no pill or teal
+  text that does nothing, nothing tappable that looks like plain text, no
+  tag on the picture, no short label said twice.
+- `tools/review/replay_finds.sh` runs both checks on the commit before each
+  of his past finds (`tools/review/past_finds.tsv`) and prints the hit rate.
+  A new check is trusted only after it catches his past finds. Every new
+  find of his gets a line there in the same PR as its fix.
+- Release review adds a fresh-eyes reviewer with no build context
+  (`docs/review-fresh-eyes.md`), scored against the same history.
+- Adding a line to either allow-list is a design decision: his OK in chat
+  and an entry here, like a locked size (D27).
+
 ### D59. Daily reminder (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("Agree with all"). Settings, after
 Light or dark: "Daily reminder" with one switch (off by default), a time
