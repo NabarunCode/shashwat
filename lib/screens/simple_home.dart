@@ -438,7 +438,6 @@ class _SimpleVersePage extends StatelessWidget {
             number: id,
             size: size,
             favouriteId: group.first.id,
-            backToToday: isToday ? null : () => state.lastVerseId = null,
           ),
           const SizedBox(height: 14),
           PictureCard(
@@ -519,7 +518,6 @@ class VerseHeading extends StatelessWidget {
     required this.number,
     required this.size,
     required this.favouriteId,
-    this.backToToday,
     this.minNumberRow = 0,
   });
   final String label;
@@ -530,7 +528,6 @@ class VerseHeading extends StatelessWidget {
   final String number;
   final double size;
   final String favouriteId;
-  final VoidCallback? backToToday;
 
   @override
   Widget build(BuildContext context) {
@@ -542,8 +539,7 @@ class VerseHeading extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Flexible(
-                flex: 3,
+              Expanded(
                 child: Text(
                   label,
                   maxLines: 1,
@@ -556,29 +552,6 @@ class VerseHeading extends StatelessWidget {
                   ),
                 ),
               ),
-              if (backToToday != null)
-                Flexible(
-                  flex: 2,
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(
-                      foregroundColor: Palette.teal,
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      minimumSize: const Size(0, 48),
-                      textStyle: TextStyle(
-                        fontFamily: bodyFontOf(context),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    onPressed: backToToday,
-                    icon: const Icon(Icons.today_outlined, size: 18),
-                    label: Text(
-                      context.l10n.simpleToday,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
             ],
           ),
         ),

@@ -235,18 +235,6 @@ abstract class AppLocalizations {
   /// **'Listen'**
   String get listen;
 
-  /// No description provided for @readTheVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the verse'**
-  String get readTheVerse;
-
-  /// No description provided for @continueReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the full passage: {start} to {end}'**
-  String continueReading(String start, String end);
-
   /// No description provided for @chaptersDone.
   ///
   /// In en, this message translates to:
@@ -426,12 +414,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verse'**
   String get verseLabel;
-
-  /// No description provided for @backToToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to today\'s verse'**
-  String get backToToday;
 
   /// No description provided for @settings.
   ///
@@ -1074,12 +1056,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {name} (code {code})'**
   String appVersion(String name, String code);
-
-  /// Simple view chip back to today's verse (unchanged by D48).
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get simpleToday;
 }
 
 class _AppLocalizationsDelegate

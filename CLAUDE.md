@@ -139,6 +139,9 @@ Full view's bar on every Full reading screen, verse screen included (D52);
 every entry point is in test/screen_map_test.dart.
 Swipes chain like a photo gallery (D54): a flick or Next tap during a slide
 moves on one past it, on every verse screen (test/swipe_chain_test.dart).
+Verse screens alike (D55): no "Read the verse" or "Today" buttons; Full's
+Verse of the day pins Previous/Next then Listen like Simple; a test fails if
+a button opens what is already on screen.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

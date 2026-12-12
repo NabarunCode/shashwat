@@ -82,6 +82,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- D55 (12 Dec): Verse of the day loses "Read the verse" and "Today" (both
+  views); Full's Previous, Next and Listen pinned like Simple; the card
+  counts as read after 8 s. Tests: no card button repeats the card
+  (screen map), Simple/Full control placement (parity). PR open, waits for
+  Nabarun's OK on the pictures.
 - Speed audit (11 Dec): small changes (star, verse marked read, Listen
   start) no longer rebuild the whole app; audio index written once per
   burst of downloads. Guard: `test/perf_test.dart`. PR open.

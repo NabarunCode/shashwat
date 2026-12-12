@@ -30,18 +30,6 @@
   "modeEveryday": "Everyday",
   "listenSoon": "Listen · coming soon",
   "listen": "Listen",
-  "readTheVerse": "Read the verse",
-  "continueReading": "Read the full passage: {start} to {end}",
-  "@continueReading": {
-    "placeholders": {
-      "start": {
-        "type": "String"
-      },
-      "end": {
-        "type": "String"
-      }
-    }
-  },
   "chaptersDone": "{done} of {total}",
   "@chaptersDone": {
     "placeholders": {
@@ -164,7 +152,6 @@
   "textBigger": "Change text size",
   "todayLabel": "Today's verse",
   "verseLabel": "Verse",
-  "backToToday": "Back to today's verse",
   "settings": "Settings",
   "settingsMode": "Reading mode",
   "phoneLanguage": "Phone's language",
@@ -404,7 +391,5 @@
   "@appVersion": {
     "description": "Bottom of Settings (D48): version name and Play version code.",
     "placeholders": {"name": {"type": "String"}, "code": {"type": "String"}}
-  },
-  "simpleToday": "Today",
-  "@simpleToday": {"description": "Simple view chip back to today's verse (unchanged by D48)."}
+  }
 }

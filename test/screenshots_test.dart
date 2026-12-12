@@ -114,8 +114,8 @@ void main() {
       '3-verse',
       {...base, 'mode': 'full'},
       then: () async {
-        await t.ensureVisible(find.text('Read the verse'));
-        await t.tap(find.text('Read the verse'));
+        await t.ensureVisible(find.byKey(const ValueKey('daily-passage')));
+        await t.tap(find.byKey(const ValueKey('daily-passage')));
       },
     ),
   );
@@ -153,8 +153,8 @@ void main() {
       '8-verse-light',
       {...base, 'mode': 'full', 'theme': 'light'},
       then: () async {
-        await t.ensureVisible(find.text('Read the verse'));
-        await t.tap(find.text('Read the verse'));
+        await t.ensureVisible(find.byKey(const ValueKey('daily-passage')));
+        await t.tap(find.byKey(const ValueKey('daily-passage')));
       },
     ),
   );

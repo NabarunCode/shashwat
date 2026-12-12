@@ -83,14 +83,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listen => 'सुनें';
 
   @override
-  String get readTheVerse => 'श्लोक पढ़ें';
-
-  @override
-  String continueReading(String start, String end) {
-    return 'पूरा पाठ पढ़ें: $start से $end';
-  }
-
-  @override
   String chaptersDone(String done, String total) {
     return '$total में से $done';
   }
@@ -212,9 +204,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get verseLabel => 'श्लोक';
-
-  @override
-  String get backToToday => 'आज के श्लोक पर लौटें';
 
   @override
   String get settings => 'सेटिंग्स';
@@ -587,7 +576,4 @@ class AppLocalizationsHi extends AppLocalizations {
   String appVersion(String name, String code) {
     return 'संस्करण $name (कोड $code)';
   }
-
-  @override
-  String get simpleToday => 'आज';
 }

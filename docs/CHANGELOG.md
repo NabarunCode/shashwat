@@ -13,14 +13,15 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code live with testers on Play: **25** (closed test, confirmed by
-Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
-this line after each upload; the next hand-off lists every entry above it.
+Last code live with testers on Play: **28** (closed test). Update this
+line after each upload; the next hand-off lists every entry above it.
+Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Swipe from verse to verse as fast as you like: a quick second swipe now
-  moves on straight away, in both views.
+- Swipe from verse to verse as fast as you like: a quick second swipe now moves on straight away, in both views.
 - Faster taps: starring a verse or starting Listen no longer redraws the whole app, and downloading all audio does far less work on the phone.
+- Verse of the day is simpler: the extra "Read the verse" and "Today" buttons are gone, and Previous, Next and Listen sit at the bottom just like in Simple view.
+- Today's verse now counts as read after a few seconds on screen, so your week and chapter wheel stay right.
 
 ## 1.1.23 (code 28), 11 Dec 2026
 - In Full view, the verse page, chapter page and Favourites keep the Verse of the day, Read and Feelings bar.

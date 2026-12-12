@@ -83,14 +83,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listen => 'Listen';
 
   @override
-  String get readTheVerse => 'Read the verse';
-
-  @override
-  String continueReading(String start, String end) {
-    return 'Read the full passage: $start to $end';
-  }
-
-  @override
   String chaptersDone(String done, String total) {
     return '$done of $total';
   }
@@ -214,9 +206,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verseLabel => 'Verse';
-
-  @override
-  String get backToToday => 'Back to today\'s verse';
 
   @override
   String get settings => 'Settings';
@@ -587,7 +576,4 @@ class AppLocalizationsEn extends AppLocalizations {
   String appVersion(String name, String code) {
     return 'Version $name (code $code)';
   }
-
-  @override
-  String get simpleToday => 'Today';
 }

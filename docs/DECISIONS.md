@@ -874,5 +874,30 @@ one past it, on all three screens, with the same spring as before. Guard:
 `test/swipe_chain_test.dart` (three flicks 40 to 450 ms apart must move
 three verses on each screen).
 
+### D55. One look for every verse screen; no buttons that repeat it (12 Dec 2026)
+Nabarun found on code 28 three things in Full view's Verse of the day that
+review missed:
+- "Read the verse" opened the same verse already on the card. Removed. Word
+  meanings and the star are still one tap away: "Read the full passage"
+  opens the verse screen at this verse. Simple view had no such button.
+- The "Today" button after moving off today's item (D48, kept for Simple)
+  read as a useless tag, and the item is self-contained. His call: removed
+  in both views, no replacement. Previous goes back.
+- Listen sat in the card and Previous / Next under it in the scroll, unlike
+  Simple. Now Previous (outlined) and Next (filled saffron), 56 dp, then
+  Listen, pinned under a line above the bar, the same as Simple home and
+  the verse screen (D46). "Read the full passage" uses Simple's words and
+  look. Pinned controls leave less scroll room on small phones with big
+  text, the same as Simple.
+- The card now counts as read after 8 seconds on screen (D23 rule); before,
+  only the removed button counted it, so the week and wheel missed it.
+Guards: `test/screen_map_test.dart` taps every card button and fails if one
+opens the verse already shown; `test/simple_full_parity_test.dart` fails if
+Previous, Next and Listen sit differently from Simple home on Full's Verse
+of the day or the verse screen. Design lock: no filled button on the card,
+Next 56 dp and filled, Listen at least 48 dp. Removing "Read the verse" and
+"Today" decided in chat 12 Dec; the pinned layout shown as before/after
+pictures, awaiting his OK.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

@@ -15,7 +15,7 @@ Map<String, Object> _fresh(String mode, String lang) => {
 };
 
 Future<void> _openVerse(WidgetTester t) async {
-  final open = find.byType(FilledButton).first;
+  final open = find.byKey(const ValueKey('daily-passage'));
   await t.ensureVisible(open);
   await t.pumpAndSettle();
   await t.tap(open);
@@ -88,7 +88,7 @@ void main() {
     t,
   ) async {
     await startApp(t, Phone.normal, _fresh('full', 'en'));
-    await t.tap(find.byType(FilledButton).first);
+    await t.tap(find.byKey(const ValueKey('daily-passage')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     final c = t.widget<PageView>(find.byType(PageView)).controller!;
