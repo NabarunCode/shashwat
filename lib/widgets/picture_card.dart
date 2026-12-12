@@ -6,6 +6,7 @@ import '../data/card_images.dart';
 import '../data/mural_images.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import 'bleed.dart';
 
 /// Picture card. The 108 best-known verses show their hand-checked halftone
 /// picture (D26, bundled in assets/cards). Other verses get a simple drawn
@@ -67,6 +68,7 @@ class PictureCard extends StatelessWidget {
             ?.textScale ??
         1.0;
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final bleed = Bleed.maybeOf(context);
     return Semantics(
       image: true,
       label: semanticLabel,
@@ -79,38 +81,42 @@ class PictureCard extends StatelessWidget {
               math.min(maxHeight, screenH * screenFraction(screenH, textScale)),
             ),
             width: double.infinity,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                if ((cardImageAsset(seed) ?? muralAsset(seed))
-                    case final asset?)
-                  Image.asset(
-                    asset,
-                    fit: BoxFit.cover,
-                    gaplessPlayback: true,
-                    excludeFromSemantics: true,
-                    errorBuilder: (_, _, _) =>
-                        CustomPaint(painter: _ScenePainter(motif, seed)),
-                  )
-                else ...[
-                  CustomPaint(painter: _ScenePainter(motif, seed)),
-                  if (chapter != null)
+            child: switch ((bleed, cardImageAsset(seed) ?? muralAsset(seed))) {
+              // Full bleed (D62): the slot stays, the screen paints the picture.
+              (_?, final asset?) => BleedWindow(asset: asset),
+              _ => Stack(
+                fit: StackFit.expand,
+                children: [
+                  if ((cardImageAsset(seed) ?? muralAsset(seed))
+                      case final asset?)
+                    Image.asset(
+                      asset,
+                      fit: BoxFit.cover,
+                      gaplessPlayback: true,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, _, _) =>
+                          CustomPaint(painter: _ScenePainter(motif, seed)),
+                    )
+                  else ...[
+                    CustomPaint(painter: _ScenePainter(motif, seed)),
+                    if (chapter != null)
+                      ColoredBox(
+                        color: HSLColor.fromAHSL(
+                          0.22,
+                          (chapter! * 37) % 360.0,
+                          0.6,
+                          0.45,
+                        ).toColor(),
+                      ),
+                  ],
+                  if (dark)
                     ColoredBox(
-                      color: HSLColor.fromAHSL(
-                        0.22,
-                        (chapter! * 37) % 360.0,
-                        0.6,
-                        0.45,
-                      ).toColor(),
+                      key: const ValueKey('picture-dark-dim'),
+                      color: Colors.black.withValues(alpha: darkDim),
                     ),
                 ],
-                if (dark)
-                  ColoredBox(
-                    key: const ValueKey('picture-dark-dim'),
-                    color: Colors.black.withValues(alpha: darkDim),
-                  ),
-              ],
-            ),
+              ),
+            },
           ),
         ),
       ),

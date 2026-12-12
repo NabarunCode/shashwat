@@ -87,6 +87,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- D62 (12 Dec): full-bleed pictures on every verse screen, picture never
+  above 1.5x, parallax and fade on scroll, text contrast tested. Branch
+  claude/full-bleed-179709601019393, PR waiting on Nabarun's OK on pictures.
 - D56 (12 Dec): one frame for every verse screen: shared header (28 px title,
   pinned in Full), no card around Full's Daily verse, the same margins,
   picture corners and text sizes from `lib/widgets/verse_frame.dart`.

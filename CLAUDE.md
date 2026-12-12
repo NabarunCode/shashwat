@@ -159,6 +159,9 @@ Share (D60): share icon beside the star on every verse heading sends a
 1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
 Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
+Full-bleed pictures (D62): the verse picture runs edge to edge from the
+screen top to its slot, soft copy behind a see-through reading card, never
+enlarged past 1.5x, parallax and fade on scroll; no decorations.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

@@ -386,6 +386,7 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | Loading | No loading screens: text is bundled. First Listen in a chapter shows "Getting audio NN%" on the button with a line filling along its bottom edge (D47) while that verse (about 140 KB for Sanskrit and meaning) downloads, usually 1 to 2 s; the tapped verse goes ahead of the background chapter download, each verse of a group plays as soon as its two files arrive, and a stalled download (5 s with no data) is retried on a fresh connection, three tries in all (D42, fix after code 21). |
 | Low volume | Gentle note "Your volume is low. Turn it up to listen." below 15% media volume. Audio still plays (D42). |
 | Dark / light | Follows the phone by default; picture dimmed 15% in dark. |
+| Full-bleed picture (D62) | On every verse screen the picture runs edge to edge from the screen top to its 2:1 slot; a soft copy glows through a see-through reading card (93% light, 86% dark) under the text; scrim behind header and heading. Never above 1.5x the picture's pixels (fades at the top on sharp phones, at the sides on wide tablets). Scroll: picture rises at half speed and fades; Remove animations: plain scroll. |
 | Big text | 4 steps; picture shrinks on short screens so the meaning starts above the fold (D29). |
 | Remove animations | Swipes and buttons jump instead of sliding; hint shows without motion. |
 | Tablet / landscape | Content 600 dp wide, centred; picture at most 280 dp high. |
