@@ -21,7 +21,7 @@ class ReadTab extends StatelessWidget {
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
     final wisdomOnly = AppScope.state(context).wisdomOnly;
-    // One title in both views, the same size, colour and place (D62):
+    // One title in both views, the same size, colour and place (D63):
     // Simple's Chapters page keeps only Back in its bar.
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: 8),

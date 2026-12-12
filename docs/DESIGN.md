@@ -132,25 +132,28 @@ Full home bottom bar (D23, D48): Verse of the day · Read · Feelings
    on that tab; Back returns to where the reader came from.
    (Listen and Cards join the bar on the build where they work: Planned)
 
-Settings (S10), top to bottom
+Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Language: Phone's language · English · हिन्दी · বাংলা
-├── Reading mode: Simple · Full            (returns to the new home)
-├── Reading path: Full reading · Wisdom path  (+ one-line hint; Wisdom path is the default for new installs, D45)
-├── Light or dark: Phone · Dark · Light
 ├── Daily reminder (D59): Remind me once a day [switch, off]
 │     on: Time row (7:30 AM default, teal, opens the time picker)
 │         + one line: skip 3 days → every other day; after 7 days → stops
 │     permission refused: switch stays off + one saffron line
+├── Light or dark: Phone · Dark · Light
+├── Sanskrit reading: Spoken · Chanted   (D39, D42; Spoken default)
+├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
+├── Download all audio (Wi-Fi only)      (D42)
+├── Delete downloaded audio              (D42, shows space used; only when audio is saved)
+├── Reading mode: Simple · Full            (returns to the new home; also on home)
+├── Reading path: Full reading · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
 ├── Always show the full Sanskrit  [switch, off]
-├── Show the verse in roman letters too  [switch, on]
+├── Show the verse in roman letters too  [switch, on; Full view only]
 ├── Show all features now  [switch, debug builds only]
+├── Show tips  [switch] (D41, D48)
 ├── Promise line ("Free forever. No ads, no account, no tracking...")
 ├── About the texts  → S11
-├── Show tips again  → swipe, language and text size hints show again (D41)
-├── Sanskrit reading: Spoken · Chanted   Built (D39, D42; Spoken default)
-├── Background sound + volume           Built, shows once a bed exists
-├── Download all audio (Wi-Fi only)      Built (D42)
-└── Delete downloaded audio              Built (D42, shows space used)
+└── Version (D48)
+   Guard: test/settings_all_rows_test.dart turns audio on and checks every
+   row and this order in en, hi and bn.
 
 Read (S4) and Chapters (S6)
 ├── Reading path switch: Full reading · Wisdom path
@@ -273,7 +276,7 @@ bar, same order, sizes and colours as S2's controls (D55):
 Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23).
 
 ### S4 Read tab / S6 Chapters
-1. "Chapters" title 24 px saffron in both (D62); S6's app bar holds only Back.
+1. "Chapters" title 24 px saffron in both (D63); S6's app bar holds only Back.
 2. Reading path switch: Full reading · Wisdom path, in both views, no hint
    line (the hint stays in Settings) (D45).
 3. Favourites card: star, count → S8.

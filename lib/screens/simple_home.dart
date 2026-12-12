@@ -303,7 +303,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                             onPressed: () => Navigator.of(context).push(
                               MaterialPageRoute(
                                 // The page names itself under Back,
-                                // like Full's Read tab (D62).
+                                // like Full's Read tab (D63).
                                 builder: (_) => Scaffold(
                                   appBar: AppBar(),
                                   body: const ReadTab(),

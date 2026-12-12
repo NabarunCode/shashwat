@@ -2,6 +2,7 @@
 // a fixed clock, and the phone sizes we lock the design on.
 import 'dart:io';
 
+import 'package:shashwat/audio/listen_controller.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,6 +115,7 @@ Future<AppState> startApp(
   Phone phone,
   Map<String, Object> prefs, {
   double pixelRatio = 1,
+  ListenController? listen,
 }) async {
   t.view.physicalSize = phone.size * pixelRatio;
   t.view.devicePixelRatio = pixelRatio;
@@ -138,7 +140,9 @@ Future<AppState> startApp(
   );
   // A fresh tree, so a second start in one test never keeps old state.
   await t.pumpWidget(const SizedBox());
-  await t.pumpWidget(ShashwatApp(state: state, library: realLibrary));
+  await t.pumpWidget(
+    ShashwatApp(state: state, library: realLibrary, listen: listen),
+  );
   await t.pumpAndSettle();
   return state;
 }
