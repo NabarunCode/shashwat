@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
 - Each verse's picture now fills the top of the screen.
 - Daily reminder in Settings with the verse of the day; it eases off if you skip days.
