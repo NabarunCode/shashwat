@@ -885,6 +885,11 @@ is being stabilised.
 - The same walk runs on the computer in about 2 minutes
   (`flutter test --tags robot test/robot_test.dart`), for checking the
   robot itself; PR checks skip it.
+- 11 Dec: 3 clean runs in a row on both emulators (after a Gradle cache
+  and retry fixed a Maven Central "429" build failure).
+- 12 Dec, Nabarun: keep it manual, not a release gate. Run it by hand
+  (Actions > Emulator test) before a release with many visual changes,
+  and ask him when an emulator check is worth it. Gate stays off.
 
 ### D54. Swipes chain like a photo gallery (11 Dec 2026)
 Nabarun found on code 28 that a second swipe right after the first did

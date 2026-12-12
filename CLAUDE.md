@@ -139,8 +139,8 @@ Full view's bar on every Full reading screen, verse screen included (D52);
 every entry point is in test/screen_map_test.dart.
 Emulator robot (D53): before a release, a robot on two emulators taps every
 button in Simple and Full view (en, hi, bn) and reports crashes, dead ends and
-Full reading screens without the bar; report-only (no failure emails) until
-several green runs in a row, then a gate.
+Full reading screens without the bar; report-only, no failure emails. Manual,
+not a release gate (12 Dec): run it before releases with many visual changes.
 Swipes chain like a photo gallery (D54): a flick or Next tap during a slide
 moves on one past it, on every verse screen (test/swipe_chain_test.dart).
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
