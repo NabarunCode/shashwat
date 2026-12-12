@@ -18,7 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Each verse's picture now fills the top of the screen, with the text on a soft card below.
+- Each verse's picture now fills the top of the screen.
 - New daily reminder in Settings: the verse of the day at your chosen time. It eases off if you skip days.
 - Share a verse as a picture with the icon beside the star.
 - A finished chapter's spoke on the wheel fills in with a short glow.
