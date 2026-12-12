@@ -1077,3 +1077,16 @@ audio exists, and he caught it. Guard: `test/settings_all_rows_test.dart`
 wires Listen to a fake server with a background sound and one saved file,
 then checks every row and their order in en, hi and bn.
 
+
+### D64. The translation switch stays under the meaning (12 Dec 2026)
+Nabarun asked why Full view's translation switch (Sanskrit / Faithful /
+Plain / 1922) sits under the meaning, where readers find it only by
+scrolling. It moved there in D55 (sweep item 1) so small phones show more
+meaning. He saw before/after pictures of three options, on the full-bleed
+picture (D63) too: the switch above the meaning, the same without its
+"Translation mode" caption, and a "Plain ▾" pill in the verse number row.
+Above the meaning, a small phone at the biggest text shows no meaning on
+the first screen. He confirmed: keep the switch under the meaning, as it is
+("let the translation mode be below text as it is at present ... confirmed",
+12 Dec). Simple view still has no switch. Nothing in the app changes.
+Pictures: project files translation-mode-above/ and translation-mode-bleed/.
