@@ -9,6 +9,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/bleed.dart';
 import 'full_home.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/full_nav_bar.dart';
@@ -237,8 +238,11 @@ class _VerseScreenState extends State<VerseScreen> {
         ),
       ),
     );
-    return Scaffold(
+    return BleedBackdrop(child: Scaffold(
+      backgroundColor: Bleed.on ? Colors.transparent : null,
       appBar: AppBar(
+        backgroundColor: Bleed.on ? Colors.transparent : null,
+        surfaceTintColor: Bleed.on ? Colors.transparent : null,
         // The verse number on top (it changes as you swipe), the chapter or
         // passage under it, small.
         titleSpacing: 0,
@@ -327,7 +331,7 @@ class _VerseScreenState extends State<VerseScreen> {
               ],
             )
           : controls,
-    );
+    ));
   }
 }
 

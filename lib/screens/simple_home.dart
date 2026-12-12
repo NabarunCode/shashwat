@@ -9,6 +9,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/bleed.dart';
 import '../widgets/first_use_hints.dart';
 import '../audio/listen_controller.dart';
 import '../widgets/l10n_ext.dart';
@@ -199,7 +200,8 @@ class _SimpleHomeState extends State<SimpleHome> {
     // Hints (D41) wait 10 s; the swipe hint (D30) always comes first.
     return FirstUseHints(
       place: HintPlace.simpleHome,
-      child: Scaffold(
+      child: BleedBackdrop(child: Scaffold(
+        backgroundColor: Bleed.on ? Colors.transparent : null,
         body: SafeArea(
           child: Column(
             children: [
@@ -386,7 +388,7 @@ class _SimpleHomeState extends State<SimpleHome> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }
