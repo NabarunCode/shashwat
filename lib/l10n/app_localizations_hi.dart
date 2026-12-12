@@ -588,4 +588,15 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get reminderBlocked =>
       'शाश्वत के नोटिफ़िकेशन बंद हैं। फ़ोन की सेटिंग में चालू करें।';
+
+  @override
+  String get shareVerse => 'शेयर करें';
+
+  @override
+  String shareTitle(String id) {
+    return 'भगवद्गीता $id';
+  }
+
+  @override
+  String get shareFree => 'मुफ़्त, कोई विज्ञापन नहीं';
 }

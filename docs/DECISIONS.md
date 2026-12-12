@@ -965,5 +965,21 @@ Reminder ids 7001 to 7005 only: never cancel all notifications (Listen's
 media notification). `lib/reminder/reminder.dart`,
 `lib/widgets/reminder_settings.dart`, `test/reminder_test.dart`.
 
+### D57. Share a verse as a picture (12 Dec 2026)
+Nabarun approved the sample on 12 Dec. A share icon sits beside the star
+on the verse heading (same row, same 48 dp tap target, muted like the
+star), so it is in the same place on Simple home, Full's Daily verse card
+and the verse screen. It sends a PNG 1080 px wide to the phone's share
+sheet with a short caption ("Bhagavad Gita 2.47"): the verse's own picture
+(card, else chapter mural), the Plain meaning in the reader's language, the
+Sanskrit in the reader's script, and "Shashwat · Free, no ads" with the
+diya. Always dark so it looks the same in every chat; the height follows
+the text, so no empty band. Grouped verses share the whole group. While the
+picture is made the icon turns into a small spinner (feedback on the
+element that acted, no double share). Painted off screen, nothing leaves
+the phone except what the reader sends. `lib/share/share_card.dart`,
+`ShareVerseButton` in `lib/widgets/reading_controls.dart`,
+`test/share_test.dart`.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

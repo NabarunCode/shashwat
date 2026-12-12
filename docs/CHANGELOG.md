@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Share a verse as a picture: tap the share icon beside the star to send the
+  verse, its picture and meaning to WhatsApp or any app.
 - New daily reminder: turn it on in Settings and the verse of the day arrives
   once a day at your chosen time. If you skip a few days it reminds you less,
   and after a week it stops.

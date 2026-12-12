@@ -14,6 +14,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 <!-- build:latest -->
 - **Latest build: code 30** (1.1.26, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
+- **In progress: share a verse as a picture (D57)**, from the share icon
+  beside the star on every verse heading.
 - **In progress: daily reminder (D56)**: one notification a day with the
   verse of the day, set in Settings; backs off after 3 days, stops after 7.
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe

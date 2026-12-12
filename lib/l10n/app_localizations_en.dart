@@ -588,4 +588,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderBlocked =>
       'Notifications are off for Shashwat. Turn them on in your phone\'s settings.';
+
+  @override
+  String get shareVerse => 'Share';
+
+  @override
+  String shareTitle(String id) {
+    return 'Bhagavad Gita $id';
+  }
+
+  @override
+  String get shareFree => 'Free, no ads';
 }

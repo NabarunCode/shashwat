@@ -150,6 +150,8 @@ before the translation switch, Simple's heading on the Full card, "Daily
 verse" bar label, one muted view link under Listen, 48 dp stars.
 Daily reminder (D56): Settings switch + time, notification carries the verse
 of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
+Share (D57): share icon beside the star on every verse heading sends a
+1080 px picture (picture, Plain meaning, Sanskrit, "Shashwat · Free, no ads").
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

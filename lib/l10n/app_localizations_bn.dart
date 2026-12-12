@@ -586,4 +586,15 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reminderBlocked =>
       'শাশ্বতের নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংসে চালু করুন।';
+
+  @override
+  String get shareVerse => 'শেয়ার করুন';
+
+  @override
+  String shareTitle(String id) {
+    return 'গীতা $id';
+  }
+
+  @override
+  String get shareFree => 'বিনামূল্যে, বিজ্ঞাপন নেই';
 }

@@ -6,6 +6,7 @@
 // navigation, or behaves differently from its siblings.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shashwat/widgets/reading_controls.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/screens/read_screen.dart';
 import 'package:shashwat/screens/simple_home.dart';
@@ -122,7 +123,12 @@ List<Finder> _cardButtons(WidgetTester t) {
     of: find.byType(ListenButton),
     matching: find.bySubtype<ButtonStyleButton>(),
   );
-  final skip = listen.evaluate().toSet();
+  // Share (D57) opens the phone's share sheet, never a screen.
+  final share = find.descendant(
+    of: find.byType(ShareVerseButton),
+    matching: find.bySubtype<ButtonStyleButton>(),
+  );
+  final skip = {...listen.evaluate(), ...share.evaluate()};
   return [
     for (var i = 0; i < all.evaluate().length; i++)
       if (!skip.contains(all.at(i).evaluate().single)) all.at(i),

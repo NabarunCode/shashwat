@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../share/share_card.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
@@ -127,4 +128,57 @@ class FavouriteButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Shares the verse as a picture (D57), beside the star on every verse
+/// heading. While the picture is made the icon becomes a small spinner, so
+/// the tap shows on the button itself and a second tap does nothing.
+class ShareVerseButton extends StatefulWidget {
+  const ShareVerseButton({super.key, required this.verseId, this.size = 28});
+  final String verseId;
+  final double size;
+
+  /// The share sheet; tests swap in a fake.
+  static ShareSender sender = sharePng;
+
+  @override
+  State<ShareVerseButton> createState() => _ShareVerseButtonState();
+}
+
+class _ShareVerseButtonState extends State<ShareVerseButton> {
+  bool _busy = false;
+
+  Future<void> _share() async {
+    if (_busy) return;
+    final library = AppScope.library(context);
+    final lang = AppScope.language(context);
+    final verse = library.byId(widget.verseId);
+    if (verse == null) return;
+    setState(() => _busy = true);
+    try {
+      final card = shareCardFor(library.groupOf(verse), lang);
+      final png = await renderShareCard(context, card);
+      await ShareVerseButton.sender(png, card.title);
+    } catch (e) {
+      debugPrint('Share failed: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    key: const ValueKey('share-verse'),
+    tooltip: context.l10n.shareVerse,
+    onPressed: _share,
+    icon: _busy
+        ? SizedBox.square(
+            dimension: widget.size - 6,
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: Palette.teal,
+            ),
+          )
+        : Icon(Icons.share_outlined, size: widget.size, color: Palette.muted),
+  );
 }

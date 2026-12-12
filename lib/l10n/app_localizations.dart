@@ -1080,6 +1080,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are off for Shashwat. Turn them on in your phone\'s settings.'**
   String get reminderBlocked;
+
+  /// No description provided for @shareVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareVerse;
+
+  /// Top line of the share picture and its caption (D57).
+  ///
+  /// In en, this message translates to:
+  /// **'Bhagavad Gita {id}'**
+  String shareTitle(String id);
+
+  /// No description provided for @shareFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, no ads'**
+  String get shareFree;
 }
 
 class _AppLocalizationsDelegate
