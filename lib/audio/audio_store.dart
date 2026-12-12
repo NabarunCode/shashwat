@@ -207,9 +207,19 @@ class AudioManifest {
 /// file and then renamed, so a cut-off download never plays. A verse that
 /// is re-recorded on the server has a new checksum and is fetched again.
 class AudioStore {
-  AudioStore({required Directory root, required AudioFetcher fetcher})
-    : _dir = Directory('${root.path}/$audioVersion'),
-      _fetcher = fetcher; // ignore: prefer_initializing_formals
+  AudioStore({
+    required Directory root,
+    required AudioFetcher fetcher,
+    this.indexSaveDelay = const Duration(seconds: 1),
+  }) : _dir = Directory('${root.path}/$audioVersion'),
+       _fetcher = fetcher; // ignore: prefer_initializing_formals
+
+  /// Downloads that finish within this time share one write of the index
+  /// (perf audit, 11 Dec 2026). Writing the whole index after every file
+  /// made "Download all audio" encode and write about 590 MB in total; a
+  /// copy lost to a kill in this window only means those files download
+  /// again.
+  final Duration indexSaveDelay;
 
   final Directory _dir;
   final AudioFetcher _fetcher;
@@ -236,12 +246,37 @@ class AudioStore {
 
   /// Saves the index. Downloads run side by side, so saves queue up and
   /// never write the same temporary file at once.
-  Future<void> _saveIndex() => _saving = _saving.then((_) async {
+  Future<void> _saveIndex() {
+    if (_saveQueued) return _saving;
+    _saveQueued = true;
+    return _saving = _saving.then((_) async {
+      await Future<void>.delayed(indexSaveDelay);
+      _saveQueued = false;
+      try {
+        await _writeIndex();
+      } on FileSystemException {
+        // Not saved: those files are fetched again next time.
+      }
+    });
+  }
+
+  bool _saveQueued = false;
+
+  /// Waits for any queued index write (tests, and a fresh store on the
+  /// same folder).
+  Future<void> flushIndex() => _saving;
+
+  /// How many times the index was written (perf test).
+  int get indexWrites => _indexWrites;
+  int _indexWrites = 0;
+
+  Future<void> _writeIndex() async {
+    _indexWrites++;
     await _dir.create(recursive: true);
     final tmp = File('${_indexFile.path}.tmp');
     await tmp.writeAsString(jsonEncode(_index ?? {}));
     await tmp.rename(_indexFile.path);
-  });
+  }
 
   Future<void> _saving = Future.value();
 
@@ -365,7 +400,9 @@ class AudioStore {
     await tmp.writeAsBytes(bytes, flush: true);
     await tmp.rename(f.path);
     (await _loadIndex())[path] = hash;
-    await _saveIndex();
+    // The file plays now; the index is written shortly, in one go with
+    // other downloads that finish meanwhile.
+    unawaited(_saveIndex());
     return f;
   }
 

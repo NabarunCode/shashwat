@@ -19,8 +19,12 @@ class AppScope extends InheritedNotifier<AppState> {
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
 
   static AppState state(BuildContext context) => _of(context).notifier!;
+
+  /// The library never changes, so reading it does not follow [AppState]:
+  /// a widget that only needs verses does not rebuild on every star or
+  /// verse marked read (perf audit, 11 Dec 2026).
   static VerseLibrary library(BuildContext context) =>
-      _of(context).verseLibrary;
+      context.getInheritedWidgetOfExactType<AppScope>()!.verseLibrary;
 
   /// The content language: the chosen one, else the app's current locale.
   static ContentLanguage language(BuildContext context) {

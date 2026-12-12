@@ -20,6 +20,7 @@ this line after each upload; the next hand-off lists every entry above it.
 ## Unreleased
 - Swipe from verse to verse as fast as you like: a quick second swipe now
   moves on straight away, in both views.
+- Faster taps: starring a verse or starting Listen no longer redraws the whole app, and downloading all audio does far less work on the phone.
 
 ## 1.1.23 (code 28), 11 Dec 2026
 - In Full view, the verse page, chapter page and Favourites keep the Verse of the day, Read and Feelings bar.

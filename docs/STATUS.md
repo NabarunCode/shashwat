@@ -78,6 +78,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Speed audit (11 Dec): small changes (star, verse marked read, Listen
+  start) no longer rebuild the whole app; audio index written once per
+  burst of downloads. Guard: `test/perf_test.dart`. PR open.
 - Code 26 (1.1.20): built, waiting on review (see above).
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.
