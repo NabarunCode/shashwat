@@ -953,6 +953,12 @@ Approved by Nabarun in chat 12 Dec (removals, layout and the 12 finds).
 On code 30 Nabarun found Full's Daily verse still unlike Simple: a smaller
 title ("Shashwat" 24 px against 28), buttons at a different height, the
 verse inside a bordered card, smaller text (16 px against 22) and Sanskrit.
+Rule (Nabarun, 12 Dec 11:34 UTC): the two views differ only in which
+features they show, never in text size or legibility. A senior may use
+Full view and a young reader may prefer Simple, so the meaning and
+Sanskrit are exactly the same size in both at every A+ step, and the A+
+step (1x to 1.75x) is one setting that survives a view switch
+(`test/text_size_survives_view_switch_test.dart`).
 Decided (in this change, pending his OK on the pictures):
 1. One header widget for both homes (`HomeHeader`): 28 px title, 16 px
    date, 56 dp buttons top-aligned so big phone text never moves them;

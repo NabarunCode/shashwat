@@ -151,7 +151,8 @@ verse" bar label, one muted view link under Listen, 48 dp stars.
 One frame (D56): Simple home, Full's Daily verse and the verse screen share
 one header and every size from `lib/widgets/verse_frame.dart` (28 px title,
 20 dp margins, no card around the verse, 22 px meaning); the parity test
-measures them against Simple.
+measures them against Simple. Views differ only in features shown, never
+in text size or legibility; the A+ step survives a view switch.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 
