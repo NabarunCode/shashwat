@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Chapter 6 pictures now show a simple clay lamp instead of a modern one.
 - When you finish a chapter, its spoke on the chapter wheel fills in with a
   short glow.
 - Share a verse as a picture: tap the share icon beside the star to send the
