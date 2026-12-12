@@ -18,12 +18,12 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Chapter 6 pictures now show a simple clay lamp instead of a modern one.
-- When you finish a chapter, its spoke on the chapter wheel fills in with a short glow.
-- Share a verse as a picture: tap the share icon beside the star to send the verse, its picture and meaning to WhatsApp or any app.
-- New daily reminder: turn it on in Settings and the verse of the day arrives once a day at your chosen time. If you skip a few days it reminds you less, and after a week it stops.
-- Full view's Daily verse now looks exactly like Simple view: the same header, no box around the verse, the same text size and picture corners.
-- Verse pages line up with the home screen and fade at the bottom when there is more to read.
+- New daily reminder in Settings: the verse of the day at your chosen time. It eases off if you skip days.
+- Share a verse as a picture with the icon beside the star.
+- A finished chapter's spoke on the wheel fills in with a short glow.
+- Chapter 6 pictures show a clay lamp.
+- Full view's Daily verse now looks exactly like Simple view.
+- Verse pages line up with the home screen and fade at the bottom when there is more.
 
 ## 1.1.26 (code 30), 12 Dec 2026
 - Verse of the day now works like Simple view: no extra Read or Today buttons, Previous, Next and Listen at the bottom, the number and star above the picture.
