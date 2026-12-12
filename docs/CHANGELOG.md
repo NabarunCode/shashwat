@@ -18,6 +18,8 @@ Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+
+## 1.1.25 (code 29), 12 Dec 2026
 - Swipe from verse to verse as fast as you like: a quick second swipe now
   moves on straight away, in both views.
 - Faster taps: starring a verse or starting Listen no longer redraws the whole app, and downloading all audio does far less work on the phone.

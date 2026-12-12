@@ -12,8 +12,7 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 28** (1.1.23, 11 Dec 2026), ready to upload. From the
-  next build on, the Play bundle build fills this line (D49).
+- **Latest build: code 29** (1.1.25, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
