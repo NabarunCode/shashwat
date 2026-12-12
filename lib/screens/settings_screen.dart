@@ -10,6 +10,7 @@ import '../widgets/audio_settings.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/reminder_settings.dart';
 import 'read_screen.dart';
 
 /// Read once; null where the platform has no answer (plain widget tests).
@@ -71,6 +72,9 @@ class SettingsScreen extends StatelessWidget {
             selected: state.themeChoice,
             onChanged: (c) => state.themeChoice = c,
           ),
+          const SizedBox(height: 24),
+          // Daily reminder (D56).
+          const ReminderSettings(),
           const SizedBox(height: 24),
           // Listen (D31, D39): Sanskrit reading, download all, delete.
           const AudioSettings(),

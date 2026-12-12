@@ -163,5 +163,12 @@
   "aboutAudioTitle": "ऑडियो",
   "aboutAudioBody": "ये आवाज़ें हमारे अपने पाठ से कंप्यूटर द्वारा बनाई गई हैं और फिर कान से जाँची गई हैं। बोला गया संस्कृत, अंग्रेज़ी और हिंदी: AI4Bharat का Indic Parler-TTS (Apache 2.0)। संस्कृत सस्वर पाठ: IISc के प्रो. प्रथोष ए पी का Vagdhenu, उन्हीं की आवाज़ में (Apache 2.0)। बांग्ला: ऐप बनाने वाले की अपनी आवाज़, AI4Bharat के IndicF5 से (MIT)।",
   "appVersion": "संस्करण {name} (कोड {code})",
-  "simpleToday": "आज"
+  "simpleToday": "आज",
+  "reminderLabel": "रोज़ का रिमाइंडर",
+  "reminderSwitch": "दिन में एक बार याद दिलाएँ",
+  "reminderHint": "आज का श्लोक नोटिफ़िकेशन में आएगा।",
+  "reminderTime": "समय",
+  "reminderRule": "3 दिन न खोलें तो एक दिन छोड़कर आएगा, 7 दिन बाद बंद हो जाएगा।",
+  "reminderAction": "पढ़ें",
+  "reminderBlocked": "शाश्वत के नोटिफ़िकेशन बंद हैं। फ़ोन की सेटिंग में चालू करें।"
 }

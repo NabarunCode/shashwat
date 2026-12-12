@@ -588,4 +588,27 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get simpleToday => 'আজ';
+
+  @override
+  String get reminderLabel => 'রোজের রিমাইন্ডার';
+
+  @override
+  String get reminderSwitch => 'দিনে একবার মনে করিয়ে দিন';
+
+  @override
+  String get reminderHint => 'আজকের শ্লোক নোটিফিকেশনে আসবে।';
+
+  @override
+  String get reminderTime => 'সময়';
+
+  @override
+  String get reminderRule =>
+      '৩ দিন না খুললে একদিন অন্তর আসবে, ৭ দিন পরে থেমে যাবে।';
+
+  @override
+  String get reminderAction => 'পড়ুন';
+
+  @override
+  String get reminderBlocked =>
+      'শাশ্বতের নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংসে চালু করুন।';
 }

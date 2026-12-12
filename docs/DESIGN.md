@@ -137,6 +137,10 @@ Settings (S10), top to bottom
 ├── Reading mode: Simple · Full            (returns to the new home)
 ├── Reading path: Full reading · Wisdom path  (+ one-line hint; Wisdom path is the default for new installs, D45)
 ├── Light or dark: Phone · Dark · Light
+├── Daily reminder (D56): Remind me once a day [switch, off]
+│     on: Time row (7:30 AM default, teal, opens the time picker)
+│         + one line: skip 3 days → every other day; after 7 days → stops
+│     permission refused: switch stays off + one saffron line
 ├── Always show the full Sanskrit  [switch, off]
 ├── Show the verse in roman letters too  [switch, on]
 ├── Show all features now  [switch, debug builds only]

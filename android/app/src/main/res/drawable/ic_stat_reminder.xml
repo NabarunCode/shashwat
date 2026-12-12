@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon for the daily reminder (D56): a diya, flame over bowl. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2C13.8,4.6 15,6.4 15,8.3C15,10 13.7,11.3 12,11.3C10.3,11.3 9,10 9,8.3C9,6.4 10.2,4.6 12,2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,13h18c0,4.4 -4,8 -9,8s-9,-3.6 -9,-8z" />
+</vector>

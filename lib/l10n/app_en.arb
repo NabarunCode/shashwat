@@ -403,8 +403,24 @@
   "appVersion": "Version {name} (code {code})",
   "@appVersion": {
     "description": "Bottom of Settings (D48): version name and Play version code.",
-    "placeholders": {"name": {"type": "String"}, "code": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
   },
   "simpleToday": "Today",
-  "@simpleToday": {"description": "Simple view chip back to today's verse (unchanged by D48)."}
+  "@simpleToday": {
+    "description": "Simple view chip back to today's verse (unchanged by D48)."
+  },
+  "reminderLabel": "Daily reminder",
+  "reminderSwitch": "Remind me once a day",
+  "reminderHint": "Today's verse arrives as a notification.",
+  "reminderTime": "Time",
+  "reminderRule": "If you skip 3 days, it comes every other day. After 7 days, it stops.",
+  "reminderAction": "Read",
+  "reminderBlocked": "Notifications are off for Shashwat. Turn them on in your phone's settings."
 }

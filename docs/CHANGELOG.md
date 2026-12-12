@@ -18,6 +18,9 @@ Nabarun 11 Dec 2026). Code 26 is built, waiting on review. Update
 this line after each upload; the next hand-off lists every entry above it.
 
 ## Unreleased
+- New daily reminder: turn it on in Settings and the verse of the day arrives
+  once a day at your chosen time. If you skip a few days it reminds you less,
+  and after a week it stops.
 
 ## 1.1.25 (code 29), 12 Dec 2026
 - Swipe from verse to verse as fast as you like: a quick second swipe now

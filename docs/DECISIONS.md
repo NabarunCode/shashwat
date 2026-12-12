@@ -874,5 +874,21 @@ one past it, on all three screens, with the same spring as before. Guard:
 `test/swipe_chain_test.dart` (three flicks 40 to 450 ms apart must move
 three verses on each screen).
 
+### D56. Daily reminder (12 Dec 2026)
+Nabarun approved the sample on 12 Dec ("Agree with all"). Settings, after
+Light or dark: "Daily reminder" with one switch (off by default), a time
+row (7:30 AM default, the phone's time picker) and one line on how it
+backs off. The notification carries the verse of the day itself: title
+"Verse of the day · 2.47", body the Plain meaning in the reader's language,
+one "Read" action that opens the app. Every open plans the next week
+afresh: the next 3 days, then days 5 and 7, then nothing, so after 3 days
+without opening it comes every other day and after 7 it stops until the
+next open. Inexact alarms only (no exact-alarm permission); Android 13 and
+newer ask for notification permission only when the switch is turned on;
+if refused, the switch stays off with one line on where to turn it on.
+Reminder ids 7001 to 7005 only: never cancel all notifications (Listen's
+media notification). `lib/reminder/reminder.dart`,
+`lib/widgets/reminder_settings.dart`, `test/reminder_test.dart`.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

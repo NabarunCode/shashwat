@@ -85,6 +85,8 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kSanskritVoice = 'sanskrit_voice';
   static const _kBedOn = 'bed_on';
   static const _kBedVolume = 'bed_volume';
+  static const _kReminderOn = 'reminder_on';
+  static const _kReminderMinutes = 'reminder_minutes';
 
   DateTime get now => _clock();
   DateTime get firstLaunch => _firstLaunch;
@@ -263,6 +265,20 @@ class AppState extends ChangeNotifier implements ListenSettings {
       _enum(SanskritVoice.values, _prefs.getString(_kSanskritVoice)) ??
       SanskritVoice.spoken;
   set sanskritVoice(SanskritVoice v) => _set(_kSanskritVoice, v.name);
+
+  // Daily reminder (D56): off until the reader turns it on; 7:30 AM default.
+  bool get reminderOn => _prefs.getBool(_kReminderOn) ?? false;
+  set reminderOn(bool v) {
+    _prefs.setBool(_kReminderOn, v);
+    notifyListeners();
+  }
+
+  /// Minutes after midnight, local time.
+  int get reminderMinutes => _prefs.getInt(_kReminderMinutes) ?? 7 * 60 + 30;
+  set reminderMinutes(int v) {
+    _prefs.setInt(_kReminderMinutes, v);
+    notifyListeners();
+  }
 
   /// The quiet background track under the voice, once one is chosen (D31).
   @override

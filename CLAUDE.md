@@ -139,6 +139,8 @@ Full view's bar on every Full reading screen, verse screen included (D52);
 every entry point is in test/screen_map_test.dart.
 Swipes chain like a photo gallery (D54): a flick or Next tap during a slide
 moves on one past it, on every verse screen (test/swipe_chain_test.dart).
+Daily reminder (D56): Settings switch + time, notification carries the verse
+of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

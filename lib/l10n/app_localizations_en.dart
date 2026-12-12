@@ -590,4 +590,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simpleToday => 'Today';
+
+  @override
+  String get reminderLabel => 'Daily reminder';
+
+  @override
+  String get reminderSwitch => 'Remind me once a day';
+
+  @override
+  String get reminderHint => 'Today\'s verse arrives as a notification.';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get reminderRule =>
+      'If you skip 3 days, it comes every other day. After 7 days, it stops.';
+
+  @override
+  String get reminderAction => 'Read';
+
+  @override
+  String get reminderBlocked =>
+      'Notifications are off for Shashwat. Turn them on in your phone\'s settings.';
 }
