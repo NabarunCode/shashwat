@@ -127,6 +127,9 @@ void main() {
     final row = find.byKey(const ValueKey('show-tips'));
     await t.scrollUntilVisible(row, 200);
     expect(state.tipsOn, isFalse);
+    // Settings grew (daily reminder, D56): bring the row fully on screen.
+    await t.ensureVisible(row);
+    await t.pumpAndSettle();
     await t.tap(row);
     await t.pumpAndSettle();
     expect(state.swipeHintSeen, isFalse);

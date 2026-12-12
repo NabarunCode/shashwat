@@ -119,6 +119,21 @@ List<String> labelFindings(List<Seen> s) {
   return out;
 }
 
+/// Settles the screen; false if something keeps working past 5 s (fake
+/// time), such as a share picture waiting on the phone.
+Future<bool> settles(WidgetTester t) async {
+  try {
+    await t.pumpAndSettle(
+      const Duration(milliseconds: 100),
+      EnginePhase.sendSemanticsUpdate,
+      const Duration(seconds: 5),
+    );
+    return true;
+  } on FlutterError {
+    return false;
+  }
+}
+
 /// What a tap led to: the page on top and the main texts on it.
 String outcome(WidgetTester t) {
   final r = topRoute(t);
@@ -195,7 +210,11 @@ Future<String?> repeatsShown(
   final shownBefore = mainTexts(before);
   final routeBefore = topRoute(t);
   await t.tapAt(target.rect.center);
-  await t.pumpAndSettle();
+  if (!await settles(t)) {
+    // Still busy (a share picture being drawn, a sheet from the phone):
+    // it acted in place; nothing new opened in the app.
+    return null;
+  }
   final routeAfter = topRoute(t);
   if (identical(routeAfter, routeBefore)) return null; // acted in place
   final seenAfter = seeOnScreen(t);

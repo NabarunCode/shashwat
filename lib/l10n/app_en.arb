@@ -381,5 +381,15 @@
   "@appVersion": {
     "description": "Bottom of Settings (D48): version name and Play version code.",
     "placeholders": {"name": {"type": "String"}, "code": {"type": "String"}}
-  }
+  },
+  "reminderLabel": "Daily reminder",
+  "reminderSwitch": "Remind me once a day",
+  "reminderHint": "Today's verse arrives as a notification.",
+  "reminderTime": "Time",
+  "reminderRule": "If you skip 3 days, it comes every other day. After 7 days, it stops.",
+  "reminderAction": "Read",
+  "reminderBlocked": "Notifications are off for Shashwat. Turn them on in your phone's settings.",
+  "shareVerse": "Share",
+  "shareTitle": "Bhagavad Gita {id}",
+  "@shareTitle": {"description": "Top line of the share picture and its caption (D60).", "placeholders": {"id": {"type": "String"}}}
 }

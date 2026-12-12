@@ -137,6 +137,10 @@ Settings (S10), top to bottom
 ├── Reading mode: Simple · Full            (returns to the new home)
 ├── Reading path: Full reading · Wisdom path  (+ one-line hint; Wisdom path is the default for new installs, D45)
 ├── Light or dark: Phone · Dark · Light
+├── Daily reminder (D59): Remind me once a day [switch, off]
+│     on: Time row (7:30 AM default, teal, opens the time picker)
+│         + one line: skip 3 days → every other day; after 7 days → stops
+│     permission refused: switch stays off + one saffron line
 ├── Always show the full Sanskrit  [switch, off]
 ├── Show the verse in roman letters too  [switch, on]
 ├── Show all features now  [switch, debug builds only]
@@ -168,6 +172,7 @@ Verse screen (S9, Full view only) app bar: Back · List or chapter name · Langu
 | Picture card | always 2:1, at most 280 dp high, at most 20% of screen height; on short screens (<720 dp) divided by text size; dimmed 15% in dark | none (decorative, has a spoken label) | D26, D29 |
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
 | Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
+| Share (D60) | outline share icon, muted; small teal spinner while the picture is made | share the verse (or group) as a 1080 px picture to the phone's share sheet | left of the star, same row, 48 dp |
 | Listen | outlined teal, headphones icon, "Listen"; "Getting audio 45%" while fetching, with a 4 dp teal line filling along the bottom edge (D47); stop icon and "Stop" on a solid teal fill while playing (D47); play icon and "Resume" while paused (from the notification, a call or headphones out) | plays Sanskrit then meaning; tap again stops (or carries on when paused); keeps playing after leaving the app, with Pause/Play and Stop in the notification and on the lock screen (D47); heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
 | Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
 | Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
@@ -199,7 +204,7 @@ Three fixed bands; only the middle one moves.
    on its own and fades out at the bottom:
    - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
      17 px saffron. No "Today" button (D55): Previous goes back.
-   - Verse number, body size + 6 (26 px at 1x), bold; star 30 dp at right.
+   - Verse number, body size + 6 (26 px at 1x), bold; share icon (D60) then star 30 dp at right.
    - Picture card, radius 20.
    - Meaning (Plain, chosen language) body size + 2 = 22 px at 1x, up to
      38.5 px at 1.75x; translation credit 17 px.
@@ -256,7 +261,9 @@ bar, same order, sizes and colours as S2's controls (D55):
    - **Chapter wheel**: 18 spokes, finished = saffron, each spoke fills
      teal as its verses are read; "3 of 18 chapters", "Now: Knowing the
      Self", "4 of 72 verses read", "All chapters and verses ›". Tap → Read
-     tab.
+     tab. A newly finished chapter's spoke draws itself once when the
+     wheel is wholly on screen: saffron grows from the hub (0.6 s), then
+     one ring glow; under 1 s; none with Remove animations (D61).
    - **This week** (gradual reveal): 7 day pills, "4 of 5 days. One more
      keeps the week." Never resets, never scolds.
    Under the card: Previous (outlined) and Next (teal border), 56 dp

@@ -161,6 +161,12 @@ tools/review/replay_finds.sh proves both on the commits before his past
 finds (add each new find of his to tools/review/past_finds.tsv). Release
 review adds a fresh-eyes reviewer with no build context
 (docs/review-fresh-eyes.md). Allow-list lines need his OK.
+Daily reminder (D59): Settings switch + time, notification carries the verse
+of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
+Share (D60): share icon beside the star on every verse heading sends a
+1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
+Wheel motion (D61): a newly finished chapter's spoke draws itself once when
+the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

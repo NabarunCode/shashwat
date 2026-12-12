@@ -983,9 +983,6 @@ position), the title, heading and picture positions, picture corners,
 reading text size and whether the verse sits in a card, on a normal phone
 and a small phone at 1.75x, in en, hi and bn.
 
-## Pending (not locked)
-- On-device build route (how test APKs are built on the PC).
-
 ### D57. Reviews must catch what Nabarun catches (12 Dec 2026)
 Nabarun, 12 Dec: the review panels and the screen sweep keep missing what
 he finds by eye. Why they missed (checked against his finds): every test
@@ -1015,3 +1012,51 @@ no review was ever tested against his past finds. What changes:
   (`docs/review-fresh-eyes.md`), scored against the same history.
 - Adding a line to either allow-list is a design decision: his OK in chat
   and an entry here, like a locked size (D27).
+
+### D59. Daily reminder (12 Dec 2026)
+Nabarun approved the sample on 12 Dec ("Agree with all"). Settings, after
+Light or dark: "Daily reminder" with one switch (off by default), a time
+row (7:30 AM default, the phone's time picker) and one line on how it
+backs off. The notification carries the verse of the day itself: title
+"Daily verse · 2.47" (the tab's own name in each language), body the Plain meaning in the reader's language,
+one "Read" action that opens the app. Every open plans the next week
+afresh: the next 3 days, then days 5 and 7, then nothing, so after 3 days
+without opening it comes every other day and after 7 it stops until the
+next open. Inexact alarms only (no exact-alarm permission); Android 13 and
+newer ask for notification permission only when the switch is turned on;
+if refused, the switch stays off with one line on where to turn it on.
+Reminder ids 7001 to 7005 only: never cancel all notifications (Listen's
+media notification). `lib/reminder/reminder.dart`,
+`lib/widgets/reminder_settings.dart`, `test/reminder_test.dart`.
+
+### D60. Share a verse as a picture (12 Dec 2026)
+Nabarun approved the sample on 12 Dec. A share icon sits beside the star
+on the verse heading (same row, same 48 dp tap target, muted like the
+star), so it is in the same place on Simple home, Full's Daily verse card
+and the verse screen. It sends a PNG 1080 px wide to the phone's share
+sheet with a short caption ("Bhagavad Gita 2.47"): the verse's own picture
+(card, else chapter mural), the Plain meaning in the reader's language, the
+Sanskrit in the reader's script, and the diya and "Shashwat" (no "Free, no ads"
+line, his call 12 Dec). Always dark so it looks the same in every chat; the height follows
+the text, so no empty band. Grouped verses share the whole group. While the
+picture is made the icon turns into a small spinner (feedback on the
+element that acted, no double share). Painted off screen, nothing leaves
+the phone except what the reader sends. `lib/share/share_card.dart`,
+`ShareVerseButton` in `lib/widgets/reading_controls.dart`,
+`test/share_test.dart`.
+
+### D61. A finished chapter's spoke draws itself (12 Dec 2026)
+Nabarun approved the sample on 12 Dec. When a chapter becomes finished,
+the next time the wheel is wholly on screen (it can sit below the fold, so
+it waits rather than playing unseen) its spoke draws itself once: saffron
+grows out from the hub over the teal in about 0.6 s, then the outer ring
+glows once, under a second in all. With "Remove animations" the spoke is
+simply there. Seen chapters are kept per reading path; the first time the
+wheel shows after this update, everything already finished counts as seen,
+so nothing replays. In light mode the glow turns a stronger saffron, never
+paler than the cream page. `ChapterWheel` in
+`lib/widgets/chapter_wheel.dart`, `test/wheel_motion_test.dart`
+(`WHEEL_FRAMES=1` writes the real frames).
+
+## Pending (not locked)
+- On-device build route (how test APKs are built on the PC).

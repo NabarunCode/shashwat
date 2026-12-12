@@ -11,6 +11,7 @@ import 'audio/listen_controller.dart';
 import 'audio/media_session.dart';
 import 'data/verse_library.dart';
 import 'l10n/app_localizations.dart';
+import 'reminder/reminder.dart';
 import 'state/app_state.dart';
 import 'update/update_banner.dart';
 
@@ -80,6 +81,12 @@ Future<void> main() async {
       },
     ),
   );
+  // Daily reminder (D59): re-planned on every open.
+  ReminderController.instance = ReminderController(
+    state: state,
+    library: library,
+    platform: LocalReminders(),
+  )..start();
   // First-use hints wait while audio plays (D41).
   listen.addListener(
     () => state.listening = listen.status != ListenStatus.idle,
