@@ -172,6 +172,8 @@ Sanskrit switches, tips, then promise, About, version (test/settings_all_rows_te
 Full-bleed pictures (D63): the verse picture runs edge to edge from the
 screen top to its slot, soft copy behind a see-through reading card, never
 enlarged past 1.5x, parallax and fade on scroll; no decorations.
+One Chapters title (D65): Simple and Full both show the 24 px saffron
+"Chapters" heading; Simple's page keeps only Back in its bar.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

@@ -1075,6 +1075,15 @@ lotus and leaves were dropped). Simple and Full identical. `BleedBackdrop`
 and `BleedWindow` in `lib/widgets/bleed.dart`; `test/bleed_test.dart`
 checks the 1.5x cap and 4.5:1 text contrast over a black or white pixel.
 
+### D65. One Chapters title in both views (12 Dec 2026)
+Nabarun's find on 12 Dec (via the view diff, D57): Simple's Chapters page
+named itself in a dark app bar at 18 px while Full's Read tab showed a
+24 px saffron "Chapters" heading under the header. Both views now show the
+same 24 px saffron heading in the same place; Simple's page keeps only Back
+in its bar. Cost: the Back row means about one chapter row fewer fits on a
+Simple screen. `ReadTab` in `lib/screens/read_screen.dart`; the view diff
+known list (`test/view_diff_known.txt`) is now empty.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
 

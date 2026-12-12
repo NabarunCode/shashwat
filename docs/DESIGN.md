@@ -276,7 +276,7 @@ bar, same order, sizes and colours as S2's controls (D55):
 Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23).
 
 ### S4 Read tab / S6 Chapters
-1. "Chapters" title 24 px saffron (S4 only; S6 has an app bar "Chapters").
+1. "Chapters" title 24 px saffron in both (D65); S6's app bar holds only Back.
 2. Reading path switch: Full reading · Wisdom path, in both views, no hint
    line (the hint stays in Settings) (D45).
 3. Favourites card: star, count → S8.

@@ -20,11 +20,11 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 ## Unreleased
 - Settings reordered: reminder and listening first.
 - Each verse's picture now fills the top of the screen.
-- Daily reminder in Settings with the verse of the day. It eases off if you skip days.
+- Daily reminder in Settings with the verse of the day; it eases off if you skip days.
 - Share a verse as a picture with the icon beside the star.
-- A finished chapter's spoke on the wheel fills in with a short glow.
+- A finished chapter's spoke on the wheel fills in with a glow.
 - Chapter 6 pictures show a clay lamp.
-- Full view's Daily verse now looks exactly like Simple view.
+- Full view's Daily verse and Chapters page now match Simple view.
 - Verse pages line up with the home screen and fade at the bottom.
 
 ## 1.1.26 (code 30), 12 Dec 2026

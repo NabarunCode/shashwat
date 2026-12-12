@@ -43,6 +43,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## Done
+- D65 (12 Dec): Chapters title the same in Simple and Full view; the
+  view diff (D57) now finds no Simple/Full differences.
 - D52 (11 Dec): Full view's bar on every reading screen; screen-map test
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
