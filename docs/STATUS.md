@@ -43,7 +43,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## Done
-- D63 (12 Dec): Chapters title the same in Simple and Full view; the
+- D65 (12 Dec): Chapters title the same in Simple and Full view; the
   view diff (D57) now finds no Simple/Full differences.
 - D52 (11 Dec): Full view's bar on every reading screen; screen-map test
   walks every way into a verse in both views and all languages.
@@ -96,6 +96,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- D63 (12 Dec): full-bleed pictures on every verse screen, picture never
+  above 1.5x, parallax and fade on scroll, text contrast tested. Branch
+  claude/full-bleed-179709601019393, PR waiting on Nabarun's OK on pictures.
 - D56 (12 Dec): one frame for every verse screen: shared header (28 px title,
   pinned in Full), no card around Full's Daily verse, the same margins,
   picture corners and text sizes from `lib/widgets/verse_frame.dart`.

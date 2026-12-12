@@ -1058,7 +1058,24 @@ paler than the cream page. `ChapterWheel` in
 `lib/widgets/chapter_wheel.dart`, `test/wheel_motion_test.dart`
 (`WHEEL_FRAMES=1` writes the real frames).
 
-### D63. One Chapters title in both views (12 Dec 2026)
+### D63. Full-bleed pictures (12 Dec 2026)
+Nabarun approved the sample on 12 Dec ("full bleed pic, yes... just ensure
+no pixelation"). On every verse screen (Simple home, Full's Daily verse,
+the verse page) the verse's own bundled picture runs edge to edge, from
+the top of the screen down to its 2:1 slot, which stays the same size and
+place (locked sizes unchanged). Below it a 32 px copy of the same picture,
+stretched, glows through a see-through reading card (ground colour, 93% in
+light, 86% in dark); a ground scrim (93% / 88%) sits behind the header and
+verse heading. No new images, no downloads. The sharp picture is never
+enlarged past 1.5x its pixels: on very sharp phones and wide tablets it
+stops growing and fades into the soft copy. Scrolling moves the picture up
+at half speed and fades it; "Remove animations" just scrolls it. The
+picture follows swipes and slides in the same frame. No decorations (the
+lotus and leaves were dropped). Simple and Full identical. `BleedBackdrop`
+and `BleedWindow` in `lib/widgets/bleed.dart`; `test/bleed_test.dart`
+checks the 1.5x cap and 4.5:1 text contrast over a black or white pixel.
+
+### D65. One Chapters title in both views (12 Dec 2026)
 Nabarun's find on 12 Dec (via the view diff, D57): Simple's Chapters page
 named itself in a dark app bar at 18 px while Full's Read tab showed a
 24 px saffron "Chapters" heading under the header. Both views now show the

@@ -9,6 +9,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/bleed.dart';
 import '../widgets/first_use_hints.dart';
 import '../audio/listen_controller.dart';
 import '../widgets/l10n_ext.dart';
@@ -198,51 +199,56 @@ class _SimpleHomeState extends State<SimpleHome> {
     // Hints (D41) wait 10 s; the swipe hint (D30) always comes first.
     return FirstUseHints(
       place: HintPlace.simpleHome,
-      child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              // One header for both views (D56).
-              HomeHeader(date: date),
-              Expanded(
-                child: NotificationListener<ScrollEndNotification>(
-                  onNotification: (n) {
-                    // Only the pager itself (depth 0): once it rests, tell
-                    // the other screens what changed while it moved.
-                    if (n.depth == 0) {
-                      final after = _afterSettle;
-                      _afterSettle = null;
-                      after?.call();
-                      state.flush();
-                    }
-                    return false;
-                  },
-                  child: SwipeHint(
-                    key: ValueKey('simple-hint-$key'),
-                    controller: controller,
-                    hasNext: hasNext,
-                    // Two fingers change the text size (D41); one swipes.
-                    child: PinchTextSize(
-                      child: _chain.listen(
-                        child: PageView.builder(
-                          // A new pager (list changed, or Today) needs a new
-                          // scroll position: an old one would keep its place.
-                          key: ObjectKey(controller),
-                          controller: controller,
-                          // PageView's own snapping would override ours and
-                          // round from the in-flight position, so a quick
-                          // second flick was lost (code 28). Ours snaps.
-                          pageSnapping: false,
-                          physics: VersePagePhysics(chain: _chain),
-                          itemCount: _pages.length,
-                          onPageChanged: (i) => landed(i),
-                          itemBuilder: (context, i) => SwipePageEffect(
-                            key: ValueKey('simple-page-${_pages[i].first.id}'),
+      child: BleedBackdrop(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: Column(
+              children: [
+                // One header for both views (D56).
+                HomeHeader(date: date),
+                Expanded(
+                  child: NotificationListener<ScrollEndNotification>(
+                    onNotification: (n) {
+                      // Only the pager itself (depth 0): once it rests, tell
+                      // the other screens what changed while it moved.
+                      if (n.depth == 0) {
+                        final after = _afterSettle;
+                        _afterSettle = null;
+                        after?.call();
+                        state.flush();
+                      }
+                      return false;
+                    },
+                    child: SwipeHint(
+                      key: ValueKey('simple-hint-$key'),
+                      controller: controller,
+                      hasNext: hasNext,
+                      // Two fingers change the text size (D41); one swipes.
+                      child: PinchTextSize(
+                        child: _chain.listen(
+                          child: PageView.builder(
+                            // A new pager (list changed, or Today) needs a new
+                            // scroll position: an old one would keep its place.
+                            key: ObjectKey(controller),
                             controller: controller,
-                            index: i,
-                            child: _SimpleVersePage(
-                              group: _pages[i],
-                              today: today,
+                            // PageView's own snapping would override ours and
+                            // round from the in-flight position, so a quick
+                            // second flick was lost (code 28). Ours snaps.
+                            pageSnapping: false,
+                            physics: VersePagePhysics(chain: _chain),
+                            itemCount: _pages.length,
+                            onPageChanged: (i) => landed(i),
+                            itemBuilder: (context, i) => SwipePageEffect(
+                              key: ValueKey(
+                                'simple-page-${_pages[i].first.id}',
+                              ),
+                              controller: controller,
+                              index: i,
+                              child: _SimpleVersePage(
+                                group: _pages[i],
+                                today: today,
+                              ),
                             ),
                           ),
                         ),
@@ -250,94 +256,94 @@ class _SimpleHomeState extends State<SimpleHome> {
                     ),
                   ),
                 ),
-              ),
-              Divider(height: 1, thickness: 1, color: Palette.line),
-              // The same spacing as every verse screen (D56).
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  VerseFrame.side,
-                  VerseFrame.controlsTop,
-                  VerseFrame.side,
-                  VerseFrame.controlsBottom,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: BigButton(
-                            label: l10n.previousVerse,
-                            border: Palette.line,
-                            onTap: hasPrev ? goPrev : null,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: BigButton(
-                            label: l10n.nextVerse,
-                            border: Palette.saffron,
-                            primary: true,
-                            onTap: hasNext ? goNext : null,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    // Sanskrit then the meaning; heard to the end counts as read.
-                    ListenButton(big: true, group: group),
-                    // Chapters and Full view, one tap each (D23).
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextButton.icon(
-                            key: const ValueKey('simple-chapters'),
-                            style: TextButton.styleFrom(
-                              foregroundColor: Palette.teal,
-                              minimumSize: const Size.fromHeight(48),
-                              textStyle: TextStyle(
-                                fontFamily: bodyFontOf(context),
-                                fontSize: 17,
-                              ),
+                Divider(height: 1, thickness: 1, color: Palette.line),
+                // The same spacing as every verse screen (D56).
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    VerseFrame.side,
+                    VerseFrame.controlsTop,
+                    VerseFrame.side,
+                    VerseFrame.controlsBottom,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: BigButton(
+                              label: l10n.previousVerse,
+                              border: Palette.line,
+                              onTap: hasPrev ? goPrev : null,
                             ),
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                // The page names itself under Back,
-                                // like Full's Read tab (D63).
-                                builder: (_) => Scaffold(
-                                  appBar: AppBar(),
-                                  body: const ReadTab(),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: BigButton(
+                              label: l10n.nextVerse,
+                              border: Palette.saffron,
+                              primary: true,
+                              onTap: hasNext ? goNext : null,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      // Sanskrit then the meaning; heard to the end counts as read.
+                      ListenButton(big: true, group: group),
+                      // Chapters and Full view, one tap each (D23).
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextButton.icon(
+                              key: const ValueKey('simple-chapters'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: Palette.teal,
+                                minimumSize: const Size.fromHeight(48),
+                                textStyle: TextStyle(
+                                  fontFamily: bodyFontOf(context),
+                                  fontSize: 17,
                                 ),
                               ),
-                            ),
-                            icon: const Icon(Icons.list_alt, size: 22),
-                            label: Text(l10n.chaptersButton),
-                          ),
-                        ),
-                        Expanded(
-                          child: TextButton.icon(
-                            style: TextButton.styleFrom(
-                              foregroundColor: Palette.muted,
-                              minimumSize: const Size.fromHeight(48),
-                              textStyle: TextStyle(
-                                fontFamily: bodyFontOf(context),
-                                fontSize: 17,
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  // The page names itself under Back,
+                                  // like Full's Read tab (D65).
+                                  builder: (_) => Scaffold(
+                                    appBar: AppBar(),
+                                    body: const ReadTab(),
+                                  ),
+                                ),
                               ),
+                              icon: const Icon(Icons.list_alt, size: 22),
+                              label: Text(l10n.chaptersButton),
                             ),
-                            onPressed: () => state.mode = AppMode.full,
-                            icon: const Icon(
-                              Icons.auto_stories_outlined,
-                              size: 20,
-                            ),
-                            label: Text(l10n.switchToFull),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          Expanded(
+                            child: TextButton.icon(
+                              style: TextButton.styleFrom(
+                                foregroundColor: Palette.muted,
+                                minimumSize: const Size.fromHeight(48),
+                                textStyle: TextStyle(
+                                  fontFamily: bodyFontOf(context),
+                                  fontSize: 17,
+                                ),
+                              ),
+                              onPressed: () => state.mode = AppMode.full,
+                              icon: const Icon(
+                                Icons.auto_stories_outlined,
+                                size: 20,
+                              ),
+                              label: Text(l10n.switchToFull),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

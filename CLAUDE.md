@@ -169,7 +169,10 @@ Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Settings order (D62): Language, reminder, theme, Listen group, view, path,
 Sanskrit switches, tips, then promise, About, version (test/settings_all_rows_test.dart).
-One Chapters title (D63): Simple and Full both show the 24 px saffron
+Full-bleed pictures (D63): the verse picture runs edge to edge from the
+screen top to its slot, soft copy behind a see-through reading card, never
+enlarged past 1.5x, parallax and fade on scroll; no decorations.
+One Chapters title (D65): Simple and Full both show the 24 px saffron
 "Chapters" heading; Simple's page keeps only Back in its bar.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.

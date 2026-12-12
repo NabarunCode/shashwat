@@ -11,6 +11,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/bleed.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/full_nav_bar.dart';
@@ -53,15 +54,19 @@ class _FullHomeState extends State<FullHome> {
       const ReadTab(),
       const FeelingsScreen(),
     ];
-    return Scaffold(
-      body: SafeArea(
-        child: ValueListenableBuilder<int>(
-          valueListenable: fullTab,
-          builder: (context, tab, _) =>
-              IndexedStack(index: tab, children: pages),
+    return ValueListenableBuilder<int>(
+      valueListenable: fullTab,
+      builder: (context, tab, _) => BleedBackdrop(
+        // Only Today shows its picture; the other tabs keep it mounted.
+        enabled: tab == 0,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: IndexedStack(index: tab, children: pages),
+          ),
+          bottomNavigationBar: const FullNavBar(),
         ),
       ),
-      bottomNavigationBar: const FullNavBar(),
     );
   }
 }
@@ -519,10 +524,14 @@ class DailyVerse extends StatelessWidget {
               builder: (context) {
                 final card = AnimatedBuilder(
                   animation: slide,
-                  builder: (context, child) => Transform.translate(
-                    offset: Offset(slide.value, 0),
-                    child: child,
-                  ),
+                  builder: (context, child) {
+                    // The full-bleed picture follows the slide (D63).
+                    Bleed.maybeOf(context)?.repaint();
+                    return Transform.translate(
+                      offset: Offset(slide.value, 0),
+                      child: child,
+                    );
+                  },
                   child: RepaintBoundary(
                     child: TodayVerseCard(
                       key: ValueKey('daily-${verse.id}'),
