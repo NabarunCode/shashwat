@@ -1060,3 +1060,20 @@ paler than the cream page. `ChapterWheel` in
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
+
+### D62. Settings ordered by how often readers need them (12 Dec 2026)
+Nabarun asked to re-assess Settings by popularity and need. The app has no
+tracking, so the order is a reasoned ranking, approved by him on labelled
+before/after pictures with every row visible (12 Dec 17:30 UTC):
+Language (it relabels everything below); Daily reminder (new, and the
+setting habit readers change most); Light or dark; the Listen group
+(Sanskrit reading, Soft background sound + volume, Download all audio,
+Delete downloaded audio); View and Reading path (both also one tap away on
+home and Read/Chapters, so here they are a backup); the two Sanskrit display
+switches; Show tips (moved up beside the other switches); then the promise
+line, About the texts and the version. Nothing removed or resized.
+Lesson: the first pictures left out the audio rows, which only appear once
+audio exists, and he caught it. Guard: `test/settings_all_rows_test.dart`
+wires Listen to a fake server with a background sound and one saved file,
+then checks every row and their order in en, hi and bn.
+

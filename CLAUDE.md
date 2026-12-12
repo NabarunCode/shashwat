@@ -167,6 +167,8 @@ Share (D60): share icon beside the star on every verse heading sends a
 1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
 Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
+Settings order (D62): Language, reminder, theme, Listen group, view, path,
+Sanskrit switches, tips, then promise, About, version (test/settings_all_rows_test.dart).
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 
