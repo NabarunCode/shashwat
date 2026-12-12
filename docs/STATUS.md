@@ -17,6 +17,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 <!-- /build:latest -->
 - **In progress: swipes chain like a gallery (D54)**: a quick second swipe
   moves on at once in Simple, Full and the verse screen (after code 28).
+- **UI guard false alarms fixed**: 92 stale failure images in
+  `test/failures/` (committed with PR 22) made every PR comment show the
+  same 23 "changed without approval" Simple pairs. Removed, ignored in git,
+  and the guard now reads only images from its own run.
 - **Live with closed testers: code 25** (1.1.19, Verse of the day, D48).
   Nabarun confirmed it on 11 Dec.
 - **Built, ready to upload: code 28** (1.1.23, 11 Dec): PRs #51, #53, #54

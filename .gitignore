@@ -46,3 +46,6 @@ comfyui_output/
 __pycache__/
 *.pyc
 test/failures/
+
+# Golden test failure images (flutter test writes them; never commit)
+test/failures/
