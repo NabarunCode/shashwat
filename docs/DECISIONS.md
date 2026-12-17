@@ -2,6 +2,9 @@
 
 Every locked decision, newest at the bottom, with its date and reason.
 Change a locked decision only by adding a new entry that replaces it.
+When an entry is replaced, in whole or in part, a "Now:" line under its
+heading says what replaced it, so no entry reads as current when it is not.
+D58 is not used: the wheel motion was first logged as D58 and became D61.
 Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 
 ## Locked
@@ -41,6 +44,8 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
 - Identity verified; account active (8 Dec 2026).
 
 ### D7. Source of truth: this repo (7 Dec 2026)
+> **Now:** the repo is public since 11 Dec 2026 (D67). It is still the source of truth.
+
 - This private GitHub repo (NabarunCode/shashwat) holds the current docs and
   code. The old folder on the PC is not kept in sync.
 - Every locked decision is recorded in this file.
@@ -128,6 +133,8 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   The app is not public yet.
 
 ### D16. Emulator tests on GitHub Actions (8 Dec 2026)
+> **Now:** emulator tests run by hand only (D37); the tap-every-button robot is D53.
+
 - Nabarun asked (8 Dec) for every build to be installed and tested on our
   side before it reaches his phone. Cloud sessions can't download the Android
   SDK, so the emulators run on GitHub Actions (`emulator-test.yml`, with
@@ -145,6 +152,8 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   minutes a run, within the free monthly Actions allowance.
 
 ### D17. Fixes from the first phone test (8 Dec 2026)
+> **Now:** Listen works (D42), so "Listen · coming soon" is gone; the placeholder motifs were replaced by real picture cards and chapter murals (D26).
+
 Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
 - Simple mode verse heading is always two fixed lines: a small label ("Today's
   verse", or "Verse" after Previous/Next, with "Back to today's verse") and
@@ -159,6 +168,8 @@ Nabarun installed closed-test build 1.0.0 (code 3) on a Samsung phone. Agreed:
 - Launcher icon: the diya (adaptive icon, Android 8+).
 
 ### D18. Meaning-first verse layout (8 Dec 2026)
+> **Now:** meaning first still holds. The picture sizes here are old: pictures are 2:1 (D26) and full-bleed (D63).
+
 Design decision, approved by Nabarun after the first phone test. Most people
 open the app for the meaning, so it comes first without scrolling.
 - Order under the verse number: the translation in the chosen language,
@@ -180,6 +191,8 @@ open the app for the meaning, so it comes first without scrolling.
 - Numbering note: D16 is reserved for emulator tests (PR #9).
 
 ### D19. In-app update banner (8 Dec 2026)
+> **Now:** no F-Droid build at all; Google Play only (D66). The banner itself still stands.
+
 Nabarun asked for the app to say when an update is waiting ("go", 8 Dec).
 - On opening, the Play build asks Google Play (Play Core in-app updates,
   Flutter package `in_app_update`) whether a newer version exists.
@@ -192,6 +205,8 @@ Nabarun asked for the app to say when an update is waiting ("go", 8 Dec).
   since F-Droid accepts no Google libraries.
 
 ### D20. Automatic upload to the closed test (8 Dec 2026)
+> **Now:** replaced by D37. Play bundles are built by hand on main. The build uploads to the closed test only if the service-account secret is set; for code 32 it was not, so the .aab was uploaded by hand.
+
 Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
 - Every merge to main that changes the app builds the signed bundle and
   uploads it to "Closed testing - Alpha" (API track `alpha`) through the Play
@@ -203,6 +218,8 @@ Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
 - Doc-only changes don't trigger a build, so version codes aren't wasted.
 
 ### D21. Second phone test: reading where you left off (8 Dec 2026)
+> **Now, partly replaced:** Full's Today walk is the Verse of the day list (D48); the Simple view button on Full verses is one muted view link under Listen (D55); text sizes follow D56.
+
 Nabarun tested 1.0.1 on his phone and listed 11 issues; the emulator run on a
 small phone with big system text found 5 more. All accepted as one fix.
 - The app reopens at the verse last read, in either view. Simple view shows
@@ -239,6 +256,8 @@ to English. Nabarun chose (decision card, 8 Dec) to have Claude write them.
   modes show the Plain text with the existing "shown in Plain" note.
 
 ### D23. UX review panel changes (8 Dec 2026)
+> **Now, partly replaced:** header buttons are round, 56 px, no captions (D25); the bar reads Verse of the day ("Daily verse" on the bar) · Read · Feelings (D48, D55); Listen works (D42); the "Read the verse" button and the "Hard day?" card are gone (D48, D55); the walk from 2.11 became a hand-picked daily list (D48); the parked daily reminder and share card are built (D59, D60).
+
 Twelve independent reviewers (seven personas and five departments) reviewed
 v1.0.1; the report is in the project files (ux-review-2026-12). Nabarun
 approved every change ("approved all", then "do all changes as mentioned by
@@ -310,6 +329,8 @@ your panel", 8 Dec) and the recommended answer to each open call.
 - Each new verse opens at its top.
 
 ### D26. Picture-card style and prompt pack (9 Dec 2026)
+> **Now:** cards are rendered with Qwen-Image on Hugging Face (see the later bullets); the FLUX.1 [schnell] and home-GPU LoRA plan in the first bullets was not used. Picture slots are full-bleed since D63.
+
 - Nabarun found the placeholder pictures vague and repetitive (the same sun
   and birds every few cards). Real cards will replace them, made in the home
   lab with ComfyUI and FLUX.1 [schnell] only, and checked by hand.
@@ -465,6 +486,8 @@ instead of pressing Previous and Next.
 - Checked by `test/swipe_hint_test.dart` and two goldens (`hint-*`).
 
 ### D31. Listen-mode audio: voices and delivery (10 Dec 2026)
+> **Now:** spoken Sanskrit (Aryan) is the default and the chant an option (D39); the Bengali voice is Nabarun's own (D40).
+
 Nabarun heard the 2.47 samples on 9 Dec 2026 (files in project files
 `audio-samples/`).
 - Sanskrit: chanted in its metre by Vagdhenu (IISc, Prof. Prathosh A P;
@@ -539,6 +562,8 @@ structure.
   DESIGN.md in the same PR; the visual map is refreshed after it merges.
 
 ### D35. Bengali voice: a cloned Kolkata voice (10 Dec 2026)
+> **Now:** replaced by D40 (IndicF5 with Nabarun's own voice; BanglaBox rejected for its Bangladeshi accent).
+
 - All Indic Parler Bengali voices (Aditi, Arjun and the rest) rejected.
   Nabarun liked Arjun's deep style but not the voice itself.
 - Chosen: clone a real Kolkata male voice. Nabarun records his own voice
@@ -564,6 +589,8 @@ structure.
   only. Our audio (about 125 MB) fits well inside it.
 
 ### D37. Spend fewer GitHub Actions minutes (10 Dec 2026)
+> **Now:** the repo is public (D67), so standard Actions runners no longer use paid minutes. The by-hand rules here still stand.
+
 GitHub warned on 10 Dec: 1,807 of the 2,000 free minutes used this billing
 cycle (private repo). Most went to emulator tests (about half) and to builds
 re-run on every push to main. From now on:
@@ -780,6 +807,8 @@ Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
   set to speech; the volume keys change media volume.
 
 ### D48. Verse of the day, tips switch, version in Settings (11 Dec 2026)
+> **Now:** Previous, Next and Listen are pinned at the bottom like Simple view, and the "Today" button is gone (D55).
+
 Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
 - Full view's "Today" tab is now "Verse of the day" (bn আজকের শ্লোক,
   hi आज का श्लोक), on the tab and the card's badge. Simple view's "Today"
@@ -827,6 +856,7 @@ asking several times for the repo to reflect every change. From now on:
 - What only a person can know (which code is live with testers, tester
   count) is still written by hand, and says "not verified" when unchecked.
 - Cost: a few seconds inside an existing check; no new workflow runs.
+
 ### D50. Quality standard from Nabarun's skills (11 Dec 2026)
 Nabarun asked (11 Dec) that the repo hold every change to the quality bar
 in his skills nabarun-web-craft and nabarun-game-juice. Written into
@@ -1058,6 +1088,22 @@ paler than the cream page. `ChapterWheel` in
 `lib/widgets/chapter_wheel.dart`, `test/wheel_motion_test.dart`
 (`WHEEL_FRAMES=1` writes the real frames).
 
+### D62. Settings ordered by how often readers need them (12 Dec 2026)
+Nabarun asked to re-assess Settings by popularity and need. The app has no
+tracking, so the order is a reasoned ranking, approved by him on labelled
+before/after pictures with every row visible (12 Dec 17:30 UTC):
+Language (it relabels everything below); Daily reminder (new, and the
+setting habit readers change most); Light or dark; the Listen group
+(Sanskrit reading, Soft background sound + volume, Download all audio,
+Delete downloaded audio); View and Reading path (both also one tap away on
+home and Read/Chapters, so here they are a backup); the two Sanskrit display
+switches; Show tips (moved up beside the other switches); then the promise
+line, About the texts and the version. Nothing removed or resized.
+Lesson: the first pictures left out the audio rows, which only appear once
+audio exists, and he caught it. Guard: `test/settings_all_rows_test.dart`
+wires Listen to a fake server with a background sound and one saved file,
+then checks every row and their order in en, hi and bn.
+
 ### D63. Full-bleed pictures (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("full bleed pic, yes... just ensure
 no pixelation"). On every verse screen (Simple home, Full's Daily verse,
@@ -1075,35 +1121,6 @@ lotus and leaves were dropped). Simple and Full identical. `BleedBackdrop`
 and `BleedWindow` in `lib/widgets/bleed.dart`; `test/bleed_test.dart`
 checks the 1.5x cap and 4.5:1 text contrast over a black or white pixel.
 
-### D65. One Chapters title in both views (12 Dec 2026)
-Nabarun's find on 12 Dec (via the view diff, D57): Simple's Chapters page
-named itself in a dark app bar at 18 px while Full's Read tab showed a
-24 px saffron "Chapters" heading under the header. Both views now show the
-same 24 px saffron heading in the same place; Simple's page keeps only Back
-in its bar. Cost: the Back row means about one chapter row fewer fits on a
-Simple screen. `ReadTab` in `lib/screens/read_screen.dart`; the view diff
-known list (`test/view_diff_known.txt`) is now empty.
-
-## Pending (not locked)
-- On-device build route (how test APKs are built on the PC).
-
-### D62. Settings ordered by how often readers need them (12 Dec 2026)
-Nabarun asked to re-assess Settings by popularity and need. The app has no
-tracking, so the order is a reasoned ranking, approved by him on labelled
-before/after pictures with every row visible (12 Dec 17:30 UTC):
-Language (it relabels everything below); Daily reminder (new, and the
-setting habit readers change most); Light or dark; the Listen group
-(Sanskrit reading, Soft background sound + volume, Download all audio,
-Delete downloaded audio); View and Reading path (both also one tap away on
-home and Read/Chapters, so here they are a backup); the two Sanskrit display
-switches; Show tips (moved up beside the other switches); then the promise
-line, About the texts and the version. Nothing removed or resized.
-Lesson: the first pictures left out the audio rows, which only appear once
-audio exists, and he caught it. Guard: `test/settings_all_rows_test.dart`
-wires Listen to a fake server with a background sound and one saved file,
-then checks every row and their order in en, hi and bn.
-
-
 ### D64. The translation switch stays under the meaning (12 Dec 2026)
 Nabarun asked why Full view's translation switch (Sanskrit / Faithful /
 Plain / 1922) sits under the meaning, where readers find it only by
@@ -1116,3 +1133,27 @@ the first screen. He confirmed: keep the switch under the meaning, as it is
 ("let the translation mode be below text as it is at present ... confirmed",
 12 Dec). Simple view still has no switch. Nothing in the app changes.
 Pictures: project files translation-mode-above/ and translation-mode-bleed/.
+
+### D65. One Chapters title in both views (12 Dec 2026)
+Nabarun's find on 12 Dec (via the view diff, D57): Simple's Chapters page
+named itself in a dark app bar at 18 px while Full's Read tab showed a
+24 px saffron "Chapters" heading under the header. Both views now show the
+same 24 px saffron heading in the same place; Simple's page keeps only Back
+in its bar. Cost: the Back row means about one chapter row fewer fits on a
+Simple screen. `ReadTab` in `lib/screens/read_screen.dart`; the view diff
+known list (`test/view_diff_known.txt`) is now empty.
+
+### D66. Google Play only; no F-Droid (10 Dec 2026, logged 17 Dec)
+Nabarun, 10 Dec: no F-Droid, Google Play only. Replaces the F-Droid part
+of D19 and the plan's F-Droid launch. There is no F-Droid build or
+flavour, so Google libraries such as `in_app_update` are fine. The "Buy me
+a coffee" link may go only on the website and GitHub, never in the app.
+
+### D67. The repo is public (11 Dec 2026, logged 17 Dec)
+Nabarun made NabarunCode/shashwat public on 11 Dec, after the free GitHub
+Actions minutes for private repos ran out (D37). Standard runners are free
+for public repos. Still no secrets in the repo: keys live only in
+repository secrets and on his PC (D13, D42). Updates D7.
+
+## Pending (not locked)
+- On-device build route (how test APKs are built on the PC).

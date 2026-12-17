@@ -1,8 +1,8 @@
 # Shashwat: handoff brief for a second AI assistant
 
-Written 7 Dec 2026, last updated 9 Dec 2026. Paste this whole file into a new
+Written 7 Dec 2026, last updated 17 Dec 2026. Paste this whole file into a new
 chat. You (the assistant reading this) will work on the app alongside another AI assistant (Claude).
-Both of you commit to the same private GitHub repo, so follow the working
+Both of you commit to the same GitHub repo (public since 11 Dec 2026), so follow the working
 rules at the end exactly.
 
 ## 1. What we are building
@@ -16,9 +16,9 @@ in Kolkata, India.
 - Optional tips only after launch, never in the first release: Google Play
   Billing, one-time consumable ₹100 / ₹500 / ₹1,000, unlock nothing, called
   "tips" (not donations). Shown only in Settings and once after finishing
-  all 18 chapters. A "Buy me a coffee" link only on the website, GitHub and
-  the F-Droid build, never in the Play build.
-- The F-Droid build must contain no Google or Firebase libraries.
+  all 18 chapters. A "Buy me a coffee" link only on the website and GitHub,
+  never in the app.
+- Google Play only. There is no F-Droid build (D66).
 
 ## 3. Product rules
 - All ages. Two modes chosen at first launch, changeable in Settings:
@@ -43,50 +43,41 @@ in Kolkata, India.
   permission), backs off after 3 ignored days, stops after 7.
 - No AI chat in the MVP.
 
-## 4. Locked decisions (7 and 8 Dec 2026; log in docs/DECISIONS.md)
-- D1 Name: Shashwat, store title "Shashwat: Bhagavad Gita Daily".
-- D2 Framework: Flutter.
-- D3 Launch languages: English, Hindi, Bengali (Kolkata-style Bengali).
-- D4 Manusmriti: not in v1.
-- D5 Translations: own work and public domain only. Never use, and never
-  ask permission for, modern copyrighted translations or commentaries.
-  New English is written fresh from the Sanskrit, reading other
-  translations only for understanding, never copying.
-- D6 Google Play developer account created (personal account, developer
-  name "Shashwat App", EU non-trader, no website yet).
-- D7 Source of truth: the private repo NabarunCode/shashwat.
-- D8 English style: our own Faithful and Plain English (written from the
-  Sanskrit, draft until the scholar reviews it); Annie Besant 1922
-  (public domain) kept unchanged as a credited "1922 translation" and
-  fallback.
-- D9 Two reading paths: Full (every verse, default) and Wisdom (655
-  verses: Krishna's teaching, Arjuna's questions, a few key narrated
-  verses; skips battle scenes and warrior lists).
-- D10 Reading groups: verses that only make sense together are shown as
-  one card; standard verse numbers are kept.
-- D11 App id: `in.shashwat.gita` (permanent once uploaded to Play).
-- D12 App created in Play Console (free, default language English UK);
-  Play developer account verified and active.
-- D13 Play builds: signed `.aab` from GitHub Actions (`build-aab.yml`, run
-  by hand), upload key only in repo secrets, never in the repo. Version
-  code = workflow run number.
-- D14 Play setup done: no ads, no sign-in, audience 13+, no data
-  collected, Books & reference, privacy policy, brass diya icon, AI-made
-  assets declared.
-- D15 Closed test live on Play since 8 Dec 2026 (all 178 countries). Not
-  public yet: needs 12+ testers opted in for 14 days.
-- D17 Fixes from the first phone test: steady two-line verse heading,
-  pada line breaks, "Listen · coming soon", fallback note, diya icon.
-- D18 Meaning-first layout: translation first, Sanskrit collapsed to one
-  line with "Show full verse" (remembered; Settings switch), never hidden.
-- D16 Emulator tests on GitHub Actions. D19 In-app update banner. D20
-  Every app change on main is uploaded to the closed test automatically.
-  D21 Second phone test (resume, swipe, text size, favourites). D22 Hindi
-  and Bengali Plain meanings, drafts for scholar review. D23 UX panel
-  changes (bottom bar Today / Read / Feelings, Tele-MANAS helpline).
-  D24 Play Integrity and device checks left off. D25 round header buttons
-  in both views (no captions) and a page-like swipe that follows the finger. Design decisions are
-  logged too; read docs/DECISIONS.md for the details.
+## 4. Locked decisions (D1 to D67; details in docs/DECISIONS.md)
+Read docs/DECISIONS.md itself before changing anything: an entry that was
+later replaced carries a "Now:" line saying what replaced it. In short:
+- Basics: name Shashwat (D1), Flutter (D2), English, Hindi, Bengali (D3), no
+  Manusmriti in v1 (D4), own and public-domain translations only (D5), Play
+  account (D6), this repo is the source of truth and public since 11 Dec
+  (D7, D67), app id `in.shashwat.gita` (D11), Google Play only (D66).
+- Content: our own Faithful and Plain English, Besant 1922 as "1922" (D8);
+  Full and Wisdom reading paths, Wisdom the default for new installs (D9,
+  D45); reading groups (D10); Hindi and Bengali Plain by Claude, scholar
+  review pending (D22); Hindi and Bengali chips show Sanskrit and Plain only
+  (D51).
+- Play: created (D12), signed .aab built by hand on main (D13, D37),
+  declarations (D14), closed test since 8 Dec, not public (D15), update
+  banner (D19), release notes in docs/CHANGELOG.md for every app PR (D32),
+  automatic version names (D28).
+- Screens: meaning first, Sanskrit folded but never hidden (D18); round
+  56 dp header buttons, no captions, swipe that follows the finger (D25);
+  two views only (D44); one verse screen with Simple's frame (D46, D56);
+  Full view's Today tab is Verse of the day from a hand-picked list (D48)
+  with controls pinned like Simple (D55); Full's bar on every reading
+  screen (D52); swipes chain (D54); full-bleed pictures (D63); translation
+  switch under the meaning (D64); one Chapters title (D65); Settings order
+  (D62); tips and pinch (D41); swipe hint (D30).
+- Features: Feelings list with Tele-MANAS (D23); daily reminder (D59); share
+  a verse as a picture (D60); chapter wheel spoke draws itself (D61).
+- Pictures: halftone cards and chapter murals, Qwen-Image on Hugging Face,
+  never FLUX.1 [dev] (D26).
+- Audio (Listen): voices (D31, D39, D40), all 700 verses rendered (D33),
+  loudness gate -16 LUFS (D38), private R2 behind a free Worker, never
+  billed (D36, D42), tanpura background (D43), progress line and playing on
+  after leaving the app (D47).
+- Guards: UI guard with design lock and goldens (D27), docs freshness check
+  (D49), quality standard (D50), screen-map test (D52), emulator robot
+  (D53, by hand), review checks (D57), fewer Actions minutes (D37).
 
 Pending, not locked: how test builds run on the owner's PC (cloud containers
 cannot download the Android SDK; GitHub Actions builds the APKs and the AAB).
@@ -107,20 +98,21 @@ Current progress is in `docs/STATUS.md`: read it first. On `main`:
 - `README.md`, `docs/DECISIONS.md` (decisions log), `docs/STATUS.md`,
   `docs/HANDOFF.md` (full research), `docs/plan.html`, this file.
 - `docs/verse-data-format.md`: the data format the app reads.
-- `design/`: home screen mockups (Full and Simple mode, HTML).
+- `docs/DESIGN.md`: the UI spec for every screen (D34); `docs/architecture/`:
+  one note per flow.
+- `design/`: the first home screen mockups from the 7 Dec plan (historical).
 - `data/gita.json` (700 verses + 13.0), `data/arnold.json`,
   `data/SOURCES.md`, `data/raw/`, `data/translations/`;
   `tools/dataset/` builds and checks the dataset (merged in PR #1).
-- `lib/` the Flutter app (merged in PR #2 and #3): screens welcome,
-  full_home, simple_home, verse, read, settings; widgets chapter_wheel,
-  picture_card, weekly_rhythm, mode_switch, language_picker; `l10n/` ARB
-  files for en, hi, bn. Also `assets/fonts`, `android/`, `test/`.
+- `lib/` the Flutter app: `screens/` (welcome, simple_home, full_home,
+  read, verse, feelings, settings, about_texts), `widgets/`, `audio/`
+  (Listen), `reminder/`, `share/`, `state/`, `data/`, `l10n/` (en, hi, bn).
+  Also `assets/` (fonts, pictures), `android/`, `test/` (goldens, design
+  lock, parity and screen-map tests).
   Package `in.shashwat.gita` (D11). The app bundles `data/gita.json`.
 
-Live: closed test on Play (D15). Every app change merged to main is built,
-signed and uploaded to the closed test (D20). Open items: real picture
-cards. Round header icons and the fluid swipe are in D25.
-See `docs/STATUS.md` for the current picture.
+Live: closed test on Play (D15). Play bundles are built by hand on main
+when an upload is wanted (D37). See `docs/STATUS.md` for the current picture.
 
 ## 7. Data schema (data/gita.json, schema_version 1)
 ```
@@ -141,8 +133,8 @@ See `docs/STATUS.md` for the current picture.
     "translations": {
       "en": { "faithful": "our own", "plain": "our own",
               "everyday": null, "classic": "Besant 1922" },
-      "hi": { "faithful": null, "plain": null, "everyday": null },
-      "bn": { "faithful": null, "plain": null, "everyday": null }
+      "hi": { "faithful": null, "plain": "our own", "everyday": null },
+      "bn": { "faithful": null, "plain": "our own", "everyday": null }
     },
     "translation_sources": { "en": { "faithful": "en-shashwat",
                              "plain": "en-shashwat", "classic": "en-besant" } },
@@ -161,13 +153,11 @@ See `docs/STATUS.md` for the current picture.
 
 ## 8. Open work (good places to help)
 - Word meanings (`words`) for all verses: must be original or public domain.
-- Everyday English, then Hindi and Bengali (Faithful and Plain English are
-  drafted in PR #1). Any Sanskrit wording question goes to the scholar reviewer.
-- Verse screen detail: translation mode switch and card flip.
-- Picture card prompts for the 108 launch verses (owner generates them).
-- Audio pipeline: audio and pictures on Cloudflare R2, downloaded per chapter.
-- Reminder (inexact alarm with back-off) and weekly rhythm logic.
-- F-Droid build flavour without Google libraries.
+- Everyday English, then Faithful and Everyday in Hindi and Bengali. Any
+  Sanskrit wording question goes to the scholar reviewer.
+- Picture-card collection and recall game (planned, not designed yet).
+- Done already, do not redo: Listen audio (D42), daily reminder (D59),
+  share picture (D60), weekly rhythm and chapter wheel.
 
 ## 8b. Quality standard (D50)
 Read the "Quality standard" section of CLAUDE.md before any UI or audio

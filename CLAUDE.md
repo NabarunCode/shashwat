@@ -18,7 +18,7 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 - No account needed. Works offline. No tracking.
 - Optional tips only after launch, via Google Play Billing: one-time consumable
   ₹100 / ₹500 / ₹1,000, unlock nothing, called "tips". "Buy me a coffee" link only
-  on the website, GitHub and the F-Droid build, never in the Play build.
+  on the website and GitHub, never in the app (D66).
 
 ## Product rules
 - All ages. Simple mode (big text, one language, Listen, Previous, Next) and Full
@@ -42,30 +42,32 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
   credited "1922 translation" and fallback.
 
 ## Tech
-- Flutter (decided 7 Dec 2026). Bundled SQLite for text. Audio and pictures on Cloudflare
-  R2, downloaded per chapter. Progress on device. No AI chat in the MVP.
-- F-Droid build must avoid Google and Firebase libraries.
+- Flutter (decided 7 Dec 2026). Text in one bundled JSON file (`data/gita.json`;
+  SQLite was not needed). Pictures bundled in the app. Audio on Cloudflare R2,
+  downloaded per chapter (D42). Progress on device. No AI chat in the MVP.
+- Google Play only; no F-Droid build (D66).
 
 ## Decisions (details in docs/DECISIONS.md)
 Locked 7 Dec 2026: name Shashwat; Flutter; launch in English, Hindi, Bengali;
 no Manusmriti in v1; own and public-domain translations only; Play developer
-account created ("Shashwat App", personal); this private repo is the source
-of truth; app id `in.shashwat.gita` (D11); app created in Play Console
+account created ("Shashwat App", personal); this repo is the source
+of truth (public since 11 Dec, D67); app id `in.shashwat.gita` (D11); app created in Play Console
 8 Dec 2026 (D12); Play builds are .aab bundles from GitHub Actions, signed
 with our upload key held in repo secrets (D13); Play setup and declarations
 done (D14); closed test live 8 Dec 2026, app not public yet (D15); phone-test fixes
 (D17); meaning-first verse layout, Sanskrit collapsed but never hidden (D18).
-In-app update banner via Play (D19); F-Droid postponed until after Play launch.
+In-app update banner via Play (D19). Google Play only, no F-Droid (D66).
 Play bundles are built by hand on main when an upload is wanted; PR checks run only for app changes, emulator tests by hand (D37, saves Actions minutes; replaces D20's build on every merge).
 Second phone test (D21): reopen at the last verse, swipe, one text size 1× to
 1.75× shown on the A+ button, verse lists meaning-first, favourites (star).
 Hindi and Bengali Plain meanings written by Claude, scholar-reviewed (D22).
-UX review panel (D23): Read/Next are the main buttons, Listen quiet until audio;
-bar Today/Read/Feelings; Feelings list + Tele-MANAS; read after 8 s or Next;
-Today starts at 2.11; About the texts; 1922 chip; teal = tappable.
+UX review panel (D23): Next is the main button; Feelings list + Tele-MANAS;
+read after 8 s or Next; About the texts; 1922 chip; teal = tappable. Later
+replaced in part: bar Verse of the day · Read · Feelings (D48), Listen real
+(D42), no "Read the verse" button (D55), daily list instead of 2.11 (D48).
 Header buttons round in both views, no captions, overruling D23; verse swipe
 follows the finger and settles softly, off with "Remove animations" (D25).
-UI guard (D27): design lock test + 85 golden screenshots on every PR, with
+UI guard (D27): design lock test + golden screenshots on every app PR, with
 before/after pictures; Nabarun approves visual changes in chat, no label.
 Release notes (D32): each app PR adds reader-facing lines under "Unreleased"
 in `docs/CHANGELOG.md`; the build files them per code. Every .aab hand-off
@@ -80,14 +82,15 @@ and 16.5 "do not grieve" in Hindi and Bengali.
 English style: own Faithful + Plain, Besant 1922 as classic (D8).
 Reading paths: full text and a Wisdom path of 655 verses (D9); Wisdom path default for new installs (D45).
 Reading groups: linked verses shown as one card, numbers kept (D10).
-Emulator tests run on GitHub Actions for every app PR (D16).
+Emulator tests on GitHub Actions (D16), now by hand only (D37, D53).
 Phone-test fixes (D17, 8 Dec 2026): steady verse heading, pada line breaks,
-"Listen · coming soon", passages for every verse, diya launcher icon.
-Later (D19 to D24): update banner; auto upload to the closed test; second
-phone-test fixes; Hindi and Bengali drafts; UX panel changes; Play
+passages for every verse, diya launcher icon.
+Later (D19 to D24): update banner; auto upload (D20, replaced by D37);
+second phone-test fixes; Hindi and Bengali drafts; UX panel changes; Play
 Integrity left off.
 Picture cards (D26): muted halftone style, prompt pack in `design/picture-cards/`,
-pictures always 2:1 in the app (height capped on tablets and short phones).
+rendered with Qwen-Image on Hugging Face; 108 cards plus 90 chapter murals,
+pictures 2:1 in their slot, full-bleed behind it (D63).
 Swipe hint (D30): first verse peeks a third toward the next and back, one
 line "Swipe to see the next verse", gone after the first swipe, button or tap.
 Audio (D31, D33, 10 Dec): meanings by Indic Parler (EN, HI);
@@ -103,7 +106,7 @@ and pinch to resize text (D41, PR #33). Audio on Cloudflare R2 Standard
 class only, never bundled; first Listen fetches one verse, then the chapter
 in the background, kept offline; Settings "Download all audio" / "Delete
 downloaded audio"; low-volume note. All 700 verses rendered on Hugging Face
-(about $8); R2 free tier checked 10 Dec (D36). Build 18 skipped; next Play upload is the first audio build.
+(about $8); R2 free tier checked 10 Dec (D36). Listen first shipped in code 21.
 UI design document (D34): docs/DESIGN.md plus a clickable screen map.
 First-use hints and pinch (D41, 10 Dec): pulse + one-line bubble on the
 language and A+ buttons, one per open, never in the first 10 s or during
@@ -172,8 +175,12 @@ Sanskrit switches, tips, then promise, About, version (test/settings_all_rows_te
 Full-bleed pictures (D63): the verse picture runs edge to edge from the
 screen top to its slot, soft copy behind a see-through reading card, never
 enlarged past 1.5x, parallax and fade on scroll; no decorations.
+Translation switch stays under the meaning (D64, his confirmation 12 Dec).
 One Chapters title (D65): Simple and Full both show the 24 px saffron
 "Chapters" heading; Simple's page keeps only Back in its bar.
+Repo public since 11 Dec (D67).
+Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what
+replaced them.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
 Pending: on-device build route.
 

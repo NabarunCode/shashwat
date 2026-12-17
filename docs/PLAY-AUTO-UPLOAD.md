@@ -1,5 +1,11 @@
 # Automatic upload to Google Play (D20)
 
+> **Now (17 Dec 2026):** builds no longer run on every merge (D37). The
+> Play bundle build is run by hand on main, and it uploads by itself only
+> once the secret below is set. For code 32 it was not set, so the .aab was
+> uploaded by hand. The setup steps below still apply if you want the
+> upload to be automatic.
+
 After this one-time setup, every merge to `main` that changes the app builds
 a signed bundle and uploads it to **Closed testing - Alpha** by itself.
 Google reviews it as usual, then testers get it, and the app tells them a new

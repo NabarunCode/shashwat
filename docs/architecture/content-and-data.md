@@ -32,7 +32,7 @@ bundled in the app, read once at start-up
 Nobody edits `gita.json` by hand. Every change goes through the build
 script, so it is recorded and repeatable.
 
-## What is in it today (10 Dec 2026)
+## What is in it today (checked 17 Dec 2026)
 
 | Text | English | Hindi | Bengali |
 |---|---|---|---|

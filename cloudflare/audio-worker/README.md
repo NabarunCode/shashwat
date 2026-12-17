@@ -48,11 +48,11 @@ subscription), and that plan's daily cap is what bounds R2 reads.
 
 ## Layout (same on R2 and on the phone, under `audio/`)
 ```
-v1/manifest.json            every file: [size, first 16 hex of SHA-256]; "bed" if chosen
+v1/manifest.json            every file: [size, first 16 hex of SHA-256]; "bed" = background file
 v1/sa-spoken/CC/C.V.opus    Aryan, spoken Sanskrit (default, D39)
 v1/sa-chant/CC/C.V.opus     Vagdhenu chant (Settings option; "sa" in the render dataset)
 v1/en/ hi/ bn/CC/C.V.opus   meanings (D31, D40)
-v1/bed/<name>.opus          background track, once chosen
+v1/bed/tanpura.opus         background drone (D43)
 ```
 CC is the two-digit chapter: `v1/en/02/2.47.opus`, `v1/hi/13/13.0.opus`.
 A full re-render goes under `v2/` so files already on phones never break.
