@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../screens/settings_screen.dart';
 import '../state/app_state.dart';
+import '../state/scope.dart';
 import '../theme.dart';
 import 'l10n_ext.dart';
 import 'language_picker.dart';
@@ -41,6 +42,28 @@ abstract final class VerseFrame {
   /// The app name and date in the home header.
   static const titleSize = 28.0;
   static const dateSize = 16.0;
+
+  /// Big text (D66): the meaning gets the room. Once app and system text
+  /// together reach [compactScale], the view link leaves the pinned
+  /// controls for the end of the page; on a phone shorter than
+  /// [compactHeight] dp the picture slot also folds away (the picture still
+  /// runs behind the header and heading). Previous, Next and Listen stay.
+  static const compactHeight = 720.0;
+  static const compactScale = 1.6;
+
+  static bool _big(BuildContext context, MediaQueryData media) =>
+      AppScope.state(context).textScale * media.textScaler.scale(1) >=
+      compactScale;
+
+  /// The picture slot folds away: big text on a short phone.
+  static bool compact(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return media.size.height < compactHeight && _big(context, media);
+  }
+
+  /// The view link moves to the end of the page: big text on any phone.
+  static bool linkAtEnd(BuildContext context) =>
+      _big(context, MediaQuery.of(context));
 }
 
 /// The home header of both views (D56): app name, date, then Language, A+
@@ -110,6 +133,35 @@ class HomeHeader extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The muted link that switches view: "Simple view" in Full, "Full view" in
+/// Simple (D55). It sits under Listen, or at the end of the page when the
+/// text is big on a short phone (D66).
+class ViewLink extends StatelessWidget {
+  const ViewLink({super.key, required this.toSimple});
+  final bool toSimple;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = AppScope.state(context);
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+        foregroundColor: Palette.muted,
+        minimumSize: const Size.fromHeight(48),
+        textStyle: TextStyle(fontFamily: bodyFontOf(context), fontSize: 17),
+      ),
+      onPressed: () => state.mode = toSimple ? AppMode.simple : AppMode.full,
+      icon: Icon(
+        toSimple
+            ? Icons.chrome_reader_mode_outlined
+            : Icons.auto_stories_outlined,
+        size: 20,
+      ),
+      label: Text(toSimple ? l10n.switchToSimple : l10n.switchToFull),
     );
   }
 }

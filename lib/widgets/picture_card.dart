@@ -7,6 +7,7 @@ import '../data/mural_images.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'bleed.dart';
+import 'verse_frame.dart';
 
 /// Picture card. The 108 best-known verses show their hand-checked halftone
 /// picture (D26, bundled in assets/cards). Other verses get a simple drawn
@@ -76,10 +77,16 @@ class PictureCard extends StatelessWidget {
         borderRadius: borderRadius,
         child: LayoutBuilder(
           builder: (context, box) => SizedBox(
-            height: math.min(
-              box.maxWidth / aspect,
-              math.min(maxHeight, screenH * screenFraction(screenH, textScale)),
-            ),
+            // Big text on a short phone: the slot folds away (D66).
+            height: VerseFrame.compact(context)
+                ? 0
+                : math.min(
+                    box.maxWidth / aspect,
+                    math.min(
+                      maxHeight,
+                      screenH * screenFraction(screenH, textScale),
+                    ),
+                  ),
             width: double.infinity,
             child: switch ((bleed, cardImageAsset(seed) ?? muralAsset(seed))) {
               // Full bleed (D63): the slot stays, the screen paints the picture.
