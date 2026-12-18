@@ -226,14 +226,6 @@ class _TodayTabState extends State<TodayTab>
         .inChapter(current, wisdomOnly: wisdom)
         .where((v) => read.contains(v.id))
         .length;
-    final lastId = state.lastVerseId;
-    final lastOpen = lastId == null ? null : library.byId(lastId);
-    // Only when it differs from today's verse, which is shown anyway.
-    final lastVerse =
-        lastOpen == null ||
-            library.groupOf(verse).any((v) => v.id == lastOpen.id)
-        ? null
-        : lastOpen;
     final chapterName =
         library.chapter(current)?.displayName(lang) ??
         l10n.chapterTitle(context.digits(current));
@@ -272,11 +264,6 @@ class _TodayTabState extends State<TodayTab>
                         const SizedBox(height: 8),
                       ],
                       DailyVerse(offset: _offset, slide: _slide, onStep: _go),
-                      // Below the verse, so the verse of the day comes first (D48).
-                      if (lastVerse != null) ...[
-                        const SizedBox(height: 10),
-                        _ContinueCard(verse: lastVerse),
-                      ],
                       const SizedBox(height: 12),
                       IntrinsicHeight(
                         child: Row(
@@ -464,21 +451,10 @@ class DailyControls extends StatelessWidget {
             },
           ),
           // The switch to Simple view, where Simple keeps its "Full view"
-          // link: under Listen, muted, one tap (D55).
-          TextButton.icon(
-            key: const ValueKey('full-to-simple'),
-            style: TextButton.styleFrom(
-              foregroundColor: Palette.muted,
-              minimumSize: const Size.fromHeight(48),
-              textStyle: TextStyle(
-                fontFamily: bodyFontOf(context),
-                fontSize: 17,
-              ),
-            ),
-            onPressed: () => state.mode = AppMode.simple,
-            icon: const Icon(Icons.chrome_reader_mode_outlined, size: 20),
-            label: Text(l10n.switchToSimple),
-          ),
+          // link: under Listen, muted, one tap (D55). Big text moves it to
+          // the end of the page (D68).
+          if (!VerseFrame.linkAtEnd(context))
+            const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
         ],
       ),
     );
@@ -559,8 +535,10 @@ class DailyVerse extends StatelessWidget {
 }
 
 /// "Continue where you left off": the verse last open, one tap away.
-class _ContinueCard extends StatelessWidget {
-  const _ContinueCard({required this.verse});
+/// "Continue where you left off · 4.5": at the top of Full's Read tab
+/// (D68), so Daily verse stays about today.
+class ContinueCard extends StatelessWidget {
+  const ContinueCard({super.key, required this.verse});
   final Verse verse;
 
   @override
@@ -779,6 +757,11 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
               textAlign: TextAlign.center,
             ),
           ),
+        ],
+        // Big text: the view link moves here (D68).
+        if (VerseFrame.linkAtEnd(context)) ...[
+          const SizedBox(height: 8),
+          const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
         ],
       ],
     );

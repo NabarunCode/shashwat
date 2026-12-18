@@ -550,7 +550,7 @@ abstract class AppLocalizations {
   /// No description provided for @pathFull.
   ///
   /// In en, this message translates to:
-  /// **'Full reading'**
+  /// **'Every verse'**
   String get pathFull;
 
   /// No description provided for @pathWisdom.
@@ -907,11 +907,11 @@ abstract class AppLocalizations {
   /// **'Getting audio {percent}%'**
   String listenLoadingPercent(String percent);
 
-  /// No description provided for @listenStop.
+  /// No description provided for @listenPause.
   ///
   /// In en, this message translates to:
-  /// **'Stop'**
-  String get listenStop;
+  /// **'Pause'**
+  String get listenPause;
 
   /// Listen button while paused from the notification or by a phone call; a tap carries on.
   ///
