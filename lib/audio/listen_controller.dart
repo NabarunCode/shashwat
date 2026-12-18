@@ -335,7 +335,7 @@ class ListenController extends ChangeNotifier {
     void Function(List<Verse> heard)? onListened,
   }) async {
     if (isActive(group)) {
-      // The button pauses and carries on (D66); Stop is in the
+      // The button pauses and carries on (D68); Stop is in the
       // notification and lock screen.
       if (_paused) return resume();
       return pause();

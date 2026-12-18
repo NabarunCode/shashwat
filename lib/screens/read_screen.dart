@@ -53,7 +53,7 @@ class ReadTab extends StatelessWidget {
                   ),
                 ),
                 // Full view: pick up where you left off, with the verse
-                // number (D66). Simple reopens there anyway.
+                // number (D68). Simple reopens there anyway.
                 if (continueAt != null) ...[
                   const SizedBox(height: 10),
                   ContinueCard(verse: continueAt),

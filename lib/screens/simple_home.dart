@@ -320,7 +320,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                             ),
                           ),
                           // Big text: at the end of the
-                          // page instead (D66).
+                          // page instead (D68).
                           if (!compact)
                             const Expanded(child: ViewLink(toSimple: false)),
                         ],

@@ -43,7 +43,7 @@ abstract final class VerseFrame {
   static const titleSize = 28.0;
   static const dateSize = 16.0;
 
-  /// Big text (D66): the meaning gets the room. Once app and system text
+  /// Big text (D68): the meaning gets the room. Once app and system text
   /// together reach [compactScale], the view link leaves the pinned
   /// controls for the end of the page; on a phone shorter than
   /// [compactHeight] dp the picture slot also folds away (the picture still
@@ -139,7 +139,7 @@ class HomeHeader extends StatelessWidget {
 
 /// The muted link that switches view: "Simple view" in Full, "Full view" in
 /// Simple (D55). It sits under Listen, or at the end of the page when the
-/// text is big on a short phone (D66).
+/// text is big on a short phone (D68).
 class ViewLink extends StatelessWidget {
   const ViewLink({super.key, required this.toSimple});
   final bool toSimple;

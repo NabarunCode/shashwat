@@ -77,7 +77,7 @@ class PictureCard extends StatelessWidget {
         borderRadius: borderRadius,
         child: LayoutBuilder(
           builder: (context, box) => SizedBox(
-            // Big text on a short phone: the slot folds away (D66).
+            // Big text on a short phone: the slot folds away (D68).
             height: VerseFrame.compact(context)
                 ? 0
                 : math.min(

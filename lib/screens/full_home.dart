@@ -452,7 +452,7 @@ class DailyControls extends StatelessWidget {
           ),
           // The switch to Simple view, where Simple keeps its "Full view"
           // link: under Listen, muted, one tap (D55). Big text moves it to
-          // the end of the page (D66).
+          // the end of the page (D68).
           if (!VerseFrame.linkAtEnd(context))
             const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
         ],
@@ -536,7 +536,7 @@ class DailyVerse extends StatelessWidget {
 
 /// "Continue where you left off": the verse last open, one tap away.
 /// "Continue where you left off · 4.5": at the top of Full's Read tab
-/// (D66), so Daily verse stays about today.
+/// (D68), so Daily verse stays about today.
 class ContinueCard extends StatelessWidget {
   const ContinueCard({super.key, required this.verse});
   final Verse verse;
@@ -758,7 +758,7 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
             ),
           ),
         ],
-        // Big text: the view link moves here (D66).
+        // Big text: the view link moves here (D68).
         if (VerseFrame.linkAtEnd(context)) ...[
           const SizedBox(height: 8),
           const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
