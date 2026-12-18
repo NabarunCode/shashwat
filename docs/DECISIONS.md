@@ -1173,5 +1173,19 @@ picture band 380 to 270 px) to stay 9:16; on 18 Dec only five groups
 the share sheet sends it where they choose. `test/share_test.dart` checks
 every verse and group in all three languages.
 
+### D70. Bengali digits drawn from Noto Sans Bengali; download resumes its percentage (18 Dec 2026)
+Nabarun, 13 Dec: in Bengali the ১ in "১১%" looked like a smaller, different
+font. Cause: Hind Siliguri draws ১ short and hooked (Regular and SemiBold),
+lower than ২, ৪ and ৮. He approved, 18 Dec, after a now/proposed picture:
+the bundled Hind Siliguri files take the ten Bengali digits (U+09E6 to
+U+09EF) from Noto Sans Bengali (OFL), scaled to Hind Siliguri's digit
+height; every letter is unchanged. This covers every Bengali number in the
+app and the share picture. Hindi and English show Western digits and are
+unaffected. Rebuild: `tools/fonts/patch_bengali_digits.py`.
+Same day, same approval: "Download all audio" counts files already on the
+phone as done from the start, so after the app was closed it shows where it
+got to instead of 0% (it already skipped those files; only the number was
+wrong). A file cut off halfway is fetched again from its start (30 to 60 KB).
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

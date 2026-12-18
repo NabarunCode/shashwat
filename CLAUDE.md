@@ -181,6 +181,8 @@ One Chapters title (D65): Simple and Full both show the 24 px saffron
 Repo public since 11 Dec (D67).
 Shared picture (D69, 18 Dec): full bleed at 9:16, 1080 x 1920, picture
 across the top; long groups step down in size, a few grow slightly taller.
+Bengali digits from Noto Sans Bengali inside the bundled Hind Siliguri
+(tall ১), and "Download all audio" resumes its percentage (D70, 18 Dec).
 Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what
 replaced them.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
