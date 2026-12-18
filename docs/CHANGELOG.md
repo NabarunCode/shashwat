@@ -20,7 +20,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 ## Unreleased
 - A shared verse is now a tall picture that fills the phone.
 - More of the meaning shows with big text on small phones.
-- Listen pauses on a tap and carries on with the next tap.
+- Listen pauses on a tap. Previous and Next are smoother.
 - Continue where you left off is now at the top of Read.
 - The reading path "Full reading" is now called "Every verse".
 - Every verse now has a Simple view link.

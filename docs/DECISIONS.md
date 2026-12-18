@@ -1236,3 +1236,17 @@ before/after pictures, he chose "Yes, every verse screen" (decision card).
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
+
+### D72. Keep the 20 dp side margins; make Previous/Next lighter (18 Dec 2026)
+On 13 Dec Nabarun asked whether the reading card under the full-bleed
+picture (D63) wastes space left and right, and said Previous/Next felt a
+few milliseconds slower. He saw 16 dp and 12 dp margins with the card
+edge to edge (project files side-margins/) and decided on 18 Dec: keep
+the margins as they are, "the margins actually make it look better". D56's
+20 dp stays. For speed: the build work per tap was the same before and
+after D63; the extra cost was drawing the picture's fades (a layer and up
+to four masks) on every frame of a slide. The faded band is now baked
+once per verse and size and copied each frame, pixel for pixel the same
+picture (goldens moved by at most 1/255). Simple's Next no longer rebuilds
+both verses mid-slide (page widgets reused). Guards: `test/perf_test.dart`.
+Device timings not measured (no phone profiling from the cloud).

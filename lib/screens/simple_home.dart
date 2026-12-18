@@ -61,6 +61,12 @@ class _SimpleHomeState extends State<SimpleHome> {
   /// A step out of a passage, applied once the slide rests.
   VoidCallback? _afterSettle;
 
+  /// Built pages, reused while the list, pager and today stay the same: a
+  /// Next or swipe then rebuilds only the buttons, never the verses on
+  /// screen mid-slide (each page still follows the settings it reads).
+  final Map<int, Widget> _pageWidgets = {};
+  Object? _pageWidgetsFor;
+
   @override
   void dispose() {
     _controller?.dispose();
@@ -139,6 +145,11 @@ class _SimpleHomeState extends State<SimpleHome> {
     final shownId = group.first.id;
     final controller = _pagerFor(key, index, shownId);
     _pages = pages;
+    final pagesFor = (controller, pages, today);
+    if (pagesFor != _pageWidgetsFor) {
+      _pageWidgets.clear();
+      _pageWidgetsFor = pagesFor;
+    }
     final hasPrev = index > 0;
     final hasNext = index < pages.length - 1;
     final locale = Localizations.localeOf(context).toLanguageTag();
@@ -239,17 +250,21 @@ class _SimpleHomeState extends State<SimpleHome> {
                             physics: VersePagePhysics(chain: _chain),
                             itemCount: _pages.length,
                             onPageChanged: (i) => landed(i),
-                            itemBuilder: (context, i) => SwipePageEffect(
-                              key: ValueKey(
-                                'simple-page-${_pages[i].first.id}',
-                              ),
-                              controller: controller,
-                              index: i,
-                              child: _SimpleVersePage(
-                                group: _pages[i],
-                                today: today,
-                              ),
-                            ),
+                            itemBuilder: (context, i) =>
+                                _pageWidgets.putIfAbsent(
+                                  i,
+                                  () => SwipePageEffect(
+                                    key: ValueKey(
+                                      'simple-page-${_pages[i].first.id}',
+                                    ),
+                                    controller: controller,
+                                    index: i,
+                                    child: _SimpleVersePage(
+                                      group: _pages[i],
+                                      today: today,
+                                    ),
+                                  ),
+                                ),
                           ),
                         ),
                       ),

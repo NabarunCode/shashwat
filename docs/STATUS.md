@@ -99,6 +99,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Faster Previous/Next (18 Dec, his 13 Dec report): the full-bleed
+  picture's faded band is baked once per verse instead of a layer and
+  fades every frame, and Simple's Next no longer rebuilds both verses
+  mid-slide. Guards in `test/perf_test.dart`. Side margins stay at 20 dp
+  (he preferred them after seeing 16 and 12 dp).
 - Reader changes from ChatGPT's review (D68, 18 Dec): more meaning at big
   text, Pause, Continue on Read, "Every verse" path. PR open.
 - "Simple view" under Listen on every Full verse screen (D71, 18 Dec): PR 75,
