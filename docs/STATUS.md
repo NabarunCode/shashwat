@@ -12,7 +12,7 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 32** (1.1.32, 12 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
+- **Latest build: code 33** (1.1.45, 18 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **Live with testers:** code 28 is the last upload recorded in
   `docs/CHANGELOG.md`. Whether codes 29, 30 or 32 were uploaded since is
