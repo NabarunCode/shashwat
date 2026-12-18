@@ -23,6 +23,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 - Listen pauses on a tap and carries on with the next tap.
 - Continue where you left off is now at the top of Read.
 - The reading path "Full reading" is now called "Every verse".
+- Every verse now has a Simple view link.
 - Bengali numbers are easier to read: ১ is as tall as the other digits.
 - Download all audio shows how much is already saved when you start again.
 

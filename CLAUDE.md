@@ -179,6 +179,9 @@ Translation switch stays under the meaning (D64, his confirmation 12 Dec).
 One Chapters title (D65): Simple and Full both show the 24 px saffron
 "Chapters" heading; Simple's page keeps only Back in its bar.
 Repo public since 11 Dec (D67).
+View link (D71): "Simple view" under Listen on every Full verse screen,
+opening Simple on that verse; on phones under 720 dp or at big text it
+ends the page.
 Reader changes (D68, 18 Dec): at big text the view link moves to the page
 end and, under 720 dp, the picture slot folds away; Listen tap pauses
 (Stop in the notification); Continue card on top of Full's Read tab;

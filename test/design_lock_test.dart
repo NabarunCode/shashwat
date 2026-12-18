@@ -560,6 +560,13 @@ void main() {
 
         await t.tap(read);
         await t.pumpAndSettle();
+        // On the verse screen it may sit below the fold of its lazy list
+        // (the view link under Listen, D71): scroll to it, never hidden.
+        await t.dragUntilVisible(
+          find.byType(SanskritBlock),
+          find.byType(ListView).last,
+          const Offset(0, -150),
+        );
         expect(find.byType(SanskritBlock), findsWidgets);
       });
     }

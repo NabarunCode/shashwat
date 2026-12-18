@@ -99,7 +99,15 @@ List<Ok> allowedFor(String lang) {
       ) as String,
     ).replaceAll('@', '.+');
   } catch (_) {}
+  final toSimple = RegExp.escape(
+    lookupAppLocalizations(Locale(lang)).switchToSimple,
+  );
   return [
+    Ok(
+      '^"(\\[icon [0-9a-f]+\\] )?$toSimple" opens',
+      'D71: the view link shows the same verse in Simple view on purpose, '
+          'so the reader keeps their place',
+    ),
     if (passage != null)
       Ok(
         '^"$passage" opens',

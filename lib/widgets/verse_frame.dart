@@ -61,9 +61,16 @@ abstract final class VerseFrame {
     return media.size.height < compactHeight && _big(context, media);
   }
 
-  /// The view link moves to the end of the page: big text on any phone.
-  static bool linkAtEnd(BuildContext context) =>
-      _big(context, MediaQuery.of(context));
+  /// The view link moves to the end of the page: big text on any phone,
+  /// or any phone shorter than [compactHeight] dp, where one more pinned
+  /// line would leave the meaning a line or none (D71). Simple passes
+  /// [whenShort] false: its link shares a row with Chapters, which stays,
+  /// so moving it there would gain no room.
+  static bool linkAtEnd(BuildContext context, {bool whenShort = true}) {
+    final media = MediaQuery.of(context);
+    return (whenShort && media.size.height < compactHeight) ||
+        _big(context, media);
+  }
 }
 
 /// The home header of both views (D56): app name, date, then Language, A+
@@ -141,8 +148,12 @@ class HomeHeader extends StatelessWidget {
 /// Simple (D55). It sits under Listen, or at the end of the page when the
 /// text is big on a short phone (D68).
 class ViewLink extends StatelessWidget {
-  const ViewLink({super.key, required this.toSimple});
+  const ViewLink({super.key, required this.toSimple, this.before});
   final bool toSimple;
+
+  /// Runs just before the switch, e.g. so Simple opens on the verse that
+  /// was on screen (D71).
+  final VoidCallback? before;
 
   @override
   Widget build(BuildContext context) {
@@ -154,7 +165,10 @@ class ViewLink extends StatelessWidget {
         minimumSize: const Size.fromHeight(48),
         textStyle: TextStyle(fontFamily: bodyFontOf(context), fontSize: 17),
       ),
-      onPressed: () => state.mode = toSimple ? AppMode.simple : AppMode.full,
+      onPressed: () {
+        before?.call();
+        state.mode = toSimple ? AppMode.simple : AppMode.full;
+      },
       icon: Icon(
         toSimple
             ? Icons.chrome_reader_mode_outlined
