@@ -241,150 +241,158 @@ class _TodayTabState extends State<TodayTab>
           onHorizontalDragStart: _dragStart,
           onHorizontalDragUpdate: _dragUpdate,
           onHorizontalDragEnd: _dragEnd,
-          child: Column(
-            children: [
-              // The same header as Simple view, pinned above the scroll
-              // as there (D56).
-              HomeHeader(date: date),
-              Expanded(
-                child: ScrollFade(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(
-                      VerseFrame.side,
-                      VerseFrame.gap,
-                      VerseFrame.side,
-                      16,
-                    ),
-                    children: [
-                      if (library.isSample) ...[
-                        Text(
-                          l10n.sampleNotice,
-                          style: TextStyle(fontSize: 12, color: Palette.muted),
-                        ),
-                        const SizedBox(height: 8),
-                      ],
-                      DailyVerse(offset: _offset, slide: _slide, onStep: _go),
-                      const SizedBox(height: 12),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: Card(
-                                clipBehavior: Clip.antiAlias,
-                                child: InkWell(
-                                  key: const ValueKey('browse'),
-                                  // The wheel opens the chapter you are in; the
-                                  // Read tab is already in the bar (D55).
-                                  onTap: currentInfo == null
-                                      ? onBrowse
-                                      : () => Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                            builder: (_) => ChapterScreen(
-                                              chapter: currentInfo,
-                                            ),
-                                          ),
-                                        ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(12),
-                                    child: Column(
-                                      children: [
-                                        ChapterWheel(
-                                          finished: finished,
-                                          current: current,
-                                          progress: progress,
-                                          // A newly finished chapter's spoke
-                                          // draws itself once (D61).
-                                          seen: state.wheelSeen,
-                                          onSeen: (f) => state.wheelSeen = f,
-                                          semanticLabel: l10n.chapterWheelLabel(
-                                            finished.length,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Text.rich(
-                                          TextSpan(
-                                            children: [
-                                              TextSpan(
-                                                text: l10n.chaptersDone(
-                                                  context.digits(
-                                                    finished.length,
-                                                  ),
-                                                  context.digits(18),
-                                                ),
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                              TextSpan(
-                                                text: ' ${l10n.chaptersWord}\n',
-                                              ),
-                                              TextSpan(
-                                                text: l10n.nowChapter(
-                                                  chapterName,
-                                                ),
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Palette.muted,
-                                                ),
-                                              ),
-                                              if (currentInfo != null &&
-                                                  currentInfo.verseCount > 0)
-                                                TextSpan(
-                                                  text:
-                                                      '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Palette.teal,
-                                                  ),
-                                                ),
-                                            ],
-                                          ),
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            height: 1.3,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
+          // The view link under Listen slides away while reading down (D72).
+          child: AutoHideLinks(
+            child: Column(
+              children: [
+                // The same header as Simple view, pinned above the scroll
+                // as there (D56).
+                HomeHeader(date: date),
+                Expanded(
+                  child: ScrollFade(
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(
+                        VerseFrame.side,
+                        VerseFrame.gap,
+                        VerseFrame.side,
+                        16,
+                      ),
+                      children: [
+                        if (library.isSample) ...[
+                          Text(
+                            l10n.sampleNotice,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Palette.muted,
                             ),
-                            if (state.showRhythm) ...[
-                              const SizedBox(width: 10),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
+                        DailyVerse(offset: _offset, slide: _slide, onStep: _go),
+                        const SizedBox(height: 12),
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
                               Expanded(
                                 child: Card(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      12,
-                                      14,
-                                      12,
-                                      14,
-                                    ),
-                                    child: WeeklyRhythm(
-                                      days: state.thisWeek(),
-                                      todayIndex: state.todayIndex,
-                                      startWeekday: state.weekStart.weekday,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    key: const ValueKey('browse'),
+                                    // The wheel opens the chapter you are in; the
+                                    // Read tab is already in the bar (D55).
+                                    onTap: currentInfo == null
+                                        ? onBrowse
+                                        : () => Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                              builder: (_) => ChapterScreen(
+                                                chapter: currentInfo,
+                                              ),
+                                            ),
+                                          ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(12),
+                                      child: Column(
+                                        children: [
+                                          ChapterWheel(
+                                            finished: finished,
+                                            current: current,
+                                            progress: progress,
+                                            // A newly finished chapter's spoke
+                                            // draws itself once (D61).
+                                            seen: state.wheelSeen,
+                                            onSeen: (f) => state.wheelSeen = f,
+                                            semanticLabel: l10n
+                                                .chapterWheelLabel(
+                                                  finished.length,
+                                                ),
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text.rich(
+                                            TextSpan(
+                                              children: [
+                                                TextSpan(
+                                                  text: l10n.chaptersDone(
+                                                    context.digits(
+                                                      finished.length,
+                                                    ),
+                                                    context.digits(18),
+                                                  ),
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text:
+                                                      ' ${l10n.chaptersWord}\n',
+                                                ),
+                                                TextSpan(
+                                                  text: l10n.nowChapter(
+                                                    chapterName,
+                                                  ),
+                                                  style: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Palette.muted,
+                                                  ),
+                                                ),
+                                                if (currentInfo != null &&
+                                                    currentInfo.verseCount > 0)
+                                                  TextSpan(
+                                                    text:
+                                                        '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: Palette.teal,
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              height: 1.3,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
+                              if (state.showRhythm) ...[
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Card(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        12,
+                                        14,
+                                        12,
+                                        14,
+                                      ),
+                                      child: WeeklyRhythm(
+                                        days: state.thisWeek(),
+                                        todayIndex: state.todayIndex,
+                                        startWeekday: state.weekStart.weekday,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              // Previous, Next and Listen stay put under the scroll, in the
-              // same order and sizes as Simple view and the verse screen
-              // (D55), so the three verse screens work the same way.
-              Divider(height: 1, thickness: 1, color: Palette.line),
-              DailyControls(offset: _offset, onStep: _go),
-            ],
+                // Previous, Next and Listen stay put under the scroll, in the
+                // same order and sizes as Simple view and the verse screen
+                // (D55), so the three verse screens work the same way.
+                Divider(height: 1, thickness: 1, color: Palette.line),
+                DailyControls(offset: _offset, onStep: _go),
+              ],
+            ),
           ),
         ),
       ),
@@ -454,7 +462,9 @@ class DailyControls extends StatelessWidget {
           // link: under Listen, muted, one tap (D55). Big text moves it to
           // the end of the page (D68).
           if (!VerseFrame.linkAtEnd(context))
-            const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+            const HideableLinks(
+              child: ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+            ),
         ],
       ),
     );

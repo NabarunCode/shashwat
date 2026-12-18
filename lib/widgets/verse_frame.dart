@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../screens/settings_screen.dart';
@@ -7,6 +8,7 @@ import '../theme.dart';
 import 'l10n_ext.dart';
 import 'language_picker.dart';
 import 'reading_controls.dart';
+import 'swipe_effect.dart';
 
 /// One frame for every verse screen (D56, 12 Dec 2026): Simple home, Full's
 /// Daily verse and the verse screen take their sizes from here, so they
@@ -176,6 +178,99 @@ class ViewLink extends StatelessWidget {
         size: 20,
       ),
       label: Text(toSimple ? l10n.switchToSimple : l10n.switchToFull),
+    );
+  }
+}
+
+/// The pinned link row (Chapters and the view link) slides away while the
+/// reader scrolls the verse down and comes back on any scroll up, at the
+/// top, or on a new verse (D72). Previous, Next and Listen never hide.
+/// Wraps one verse screen: the scroll and its pinned controls.
+class AutoHideLinks extends StatefulWidget {
+  const AutoHideLinks({super.key, required this.child});
+  final Widget child;
+
+  static ValueNotifier<bool>? _of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_AutoHideScope>()?.shown;
+
+  @override
+  State<AutoHideLinks> createState() => _AutoHideLinksState();
+}
+
+class _AutoHideLinksState extends State<AutoHideLinks> {
+  final shown = ValueNotifier(true);
+
+  bool _on(ScrollNotification n) {
+    final vertical = n.metrics.axis == Axis.vertical;
+    if (!vertical) {
+      // A swipe to another verse: that verse starts at its top.
+      if (n is ScrollEndNotification) shown.value = true;
+      return false;
+    }
+    if (n is UserScrollNotification) {
+      if (n.direction == ScrollDirection.reverse) shown.value = false;
+      if (n.direction == ScrollDirection.forward) shown.value = true;
+    } else if (n is ScrollEndNotification &&
+        n.metrics.pixels <= n.metrics.minScrollExtent) {
+      // Back at the top of the verse.
+      shown.value = true;
+    }
+    return false;
+  }
+
+  @override
+  void dispose() {
+    shown.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _AutoHideScope(
+    shown: shown,
+    child: NotificationListener<ScrollNotification>(
+      onNotification: _on,
+      child: widget.child,
+    ),
+  );
+}
+
+class _AutoHideScope extends InheritedWidget {
+  const _AutoHideScope({required this.shown, required super.child});
+  final ValueNotifier<bool> shown;
+  @override
+  bool updateShouldNotify(_AutoHideScope old) => old.shown != shown;
+}
+
+/// The part of the pinned controls that [AutoHideLinks] may slide away.
+/// Folds to nothing from the bottom up, 220 ms, or at once with "Remove
+/// animations".
+class HideableLinks extends StatelessWidget {
+  const HideableLinks({super.key, required this.child});
+  final Widget child;
+
+  static const duration = Duration(milliseconds: 220);
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = AutoHideLinks._of(context);
+    if (shown == null) return child;
+    final d = reduceMotion(context) ? Duration.zero : duration;
+    return ValueListenableBuilder<bool>(
+      valueListenable: shown,
+      builder: (context, on, child) => ClipRect(
+        child: AnimatedAlign(
+          duration: d,
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          heightFactor: on ? 1 : 0,
+          child: AnimatedOpacity(
+            duration: d,
+            opacity: on ? 1 : 0,
+            child: IgnorePointer(ignoring: !on, child: child),
+          ),
+        ),
+      ),
+      child: child,
     );
   }
 }

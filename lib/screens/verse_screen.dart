@@ -276,10 +276,12 @@ class _VerseScreenState extends State<VerseScreen> {
                   // Daily verse and Simple (D71); big text moves it to the
                   // end of the page (D68).
                   if (full && !VerseFrame.linkAtEnd(context))
-                    ViewLink(
-                      key: const ValueKey('verse-to-simple'),
-                      toSimple: true,
-                      before: _toSimple,
+                    HideableLinks(
+                      child: ViewLink(
+                        key: const ValueKey('verse-to-simple'),
+                        toSimple: true,
+                        before: _toSimple,
+                      ),
                     ),
                 ],
               ),
@@ -288,116 +290,121 @@ class _VerseScreenState extends State<VerseScreen> {
         ),
       ),
     );
+    // The view link slides away while reading down (D72).
     return BleedBackdrop(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          // See-through: the picture runs behind the header (D63).
+      child: AutoHideLinks(
+        child: Scaffold(
           backgroundColor: Colors.transparent,
-          surfaceTintColor: Colors.transparent,
-          scrolledUnderElevation: 0,
-          // The verse number on top (it changes as you swipe), the chapter or
-          // passage under it, small.
-          titleSpacing: 0,
-          // The same header as the home screens: the list it came from, then
-          // Language, A+ and Settings (D44, D46). The verse number and star
-          // sit in the page, as in Simple view.
-          // Each part sits 14 px down, so the buttons line up with the home
-          // header's to the pixel (D56).
-          leading: const Padding(
-            padding: EdgeInsets.only(top: 14),
-            child: BackButton(),
-          ),
-          title: Padding(
-            padding: const EdgeInsets.only(top: 14),
-            child: Text(
-              // A list's own name (passage, feeling, Favourites), else the
-              // chapter of the verse on screen, which changes as you swipe.
-              widget.title ??
-                  AppScope.library(context)
-                      .chapter(group.first.chapter)
-                      ?.displayName(AppScope.language(context)) ??
-                  l10n.chapterTitle(context.digits(group.first.chapter)),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 17, color: Palette.saffron),
+          appBar: AppBar(
+            // See-through: the picture runs behind the header (D63).
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            // The verse number on top (it changes as you swipe), the chapter or
+            // passage under it, small.
+            titleSpacing: 0,
+            // The same header as the home screens: the list it came from, then
+            // Language, A+ and Settings (D44, D46). The verse number and star
+            // sit in the page, as in Simple view.
+            // Each part sits 14 px down, so the buttons line up with the home
+            // header's to the pixel (D56).
+            leading: const Padding(
+              padding: EdgeInsets.only(top: 14),
+              child: BackButton(),
             ),
-          ),
-          toolbarHeight: 70,
-          actions: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 14, VerseFrame.side, 0),
-              child: Row(
-                children: [
-                  const LanguageButton(),
-                  const SizedBox(width: 8),
-                  const TextSizeButton(),
-                  const SizedBox(width: 8),
-                  SettingsButton(
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                    ),
-                  ),
-                ],
+            title: Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Text(
+                // A list's own name (passage, feeling, Favourites), else the
+                // chapter of the verse on screen, which changes as you swipe.
+                widget.title ??
+                    AppScope.library(context)
+                        .chapter(group.first.chapter)
+                        ?.displayName(AppScope.language(context)) ??
+                    l10n.chapterTitle(context.digits(group.first.chapter)),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 17, color: Palette.saffron),
               ),
             ),
-          ],
-        ),
-        // Text size hint after 30 s on one verse (D41); pinch to resize.
-        body: FirstUseHints(
-          place: HintPlace.verse,
-          pageKey: _page,
-          child: SwipeHint(
-            controller: _controller,
-            hasNext: _page < _pages.length - 1,
-            child: PinchTextSize(
-              child: _chain.listen(
-                child: PageView.builder(
-                  controller: _controller,
-                  // Our physics snaps (PageView's would lose a quick second
-                  // flick by rounding from where the page is in flight).
-                  pageSnapping: false,
-                  physics: VersePagePhysics(chain: _chain),
-                  itemCount: _pages.length,
-                  onPageChanged: (i) {
-                    // Moving forward counts the verses just left as read.
-                    if (i > _page) _markGroupRead(_pages[_page]);
-                    AppScope.state(context).swipeHintSeen = true;
-                    // Listen belongs to its page: a new page stops it.
-                    ListenScope.read(context)?.stop();
-                    setState(() => _page = i);
-                    _markRead();
-                  },
-                  itemBuilder: (context, i) => SwipePageEffect(
+            toolbarHeight: 70,
+            actions: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 14, VerseFrame.side, 0),
+                child: Row(
+                  children: [
+                    const LanguageButton(),
+                    const SizedBox(width: 8),
+                    const TextSizeButton(),
+                    const SizedBox(width: 8),
+                    SettingsButton(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const SettingsScreen(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          // Text size hint after 30 s on one verse (D41); pinch to resize.
+          body: FirstUseHints(
+            place: HintPlace.verse,
+            pageKey: _page,
+            child: SwipeHint(
+              controller: _controller,
+              hasNext: _page < _pages.length - 1,
+              child: PinchTextSize(
+                child: _chain.listen(
+                  child: PageView.builder(
                     controller: _controller,
-                    index: i,
-                    child: _VersePage(
-                      group: _pages[i],
-                      inList: widget.within != null,
-                      toSimple: full ? _toSimple : null,
+                    // Our physics snaps (PageView's would lose a quick second
+                    // flick by rounding from where the page is in flight).
+                    pageSnapping: false,
+                    physics: VersePagePhysics(chain: _chain),
+                    itemCount: _pages.length,
+                    onPageChanged: (i) {
+                      // Moving forward counts the verses just left as read.
+                      if (i > _page) _markGroupRead(_pages[_page]);
+                      AppScope.state(context).swipeHintSeen = true;
+                      // Listen belongs to its page: a new page stops it.
+                      ListenScope.read(context)?.stop();
+                      setState(() => _page = i);
+                      _markRead();
+                    },
+                    itemBuilder: (context, i) => SwipePageEffect(
+                      controller: _controller,
+                      index: i,
+                      child: _VersePage(
+                        group: _pages[i],
+                        inList: widget.within != null,
+                        toSimple: full ? _toSimple : null,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
+          // The same controls as Simple view: big Previous and Next, Listen.
+          // Full view keeps its own bar under them (D52), so every Full screen
+          // has Today, Read and Feelings one tap away.
+          bottomNavigationBar: full
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MediaQuery.removePadding(
+                      context: context,
+                      removeBottom: true,
+                      child: controls,
+                    ),
+                    const FullNavBar(closesRoute: true),
+                  ],
+                )
+              : controls,
         ),
-        // The same controls as Simple view: big Previous and Next, Listen.
-        // Full view keeps its own bar under them (D52), so every Full screen
-        // has Today, Read and Feelings one tap away.
-        bottomNavigationBar: full
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  MediaQuery.removePadding(
-                    context: context,
-                    removeBottom: true,
-                    child: controls,
-                  ),
-                  const FullNavBar(closesRoute: true),
-                ],
-              )
-            : controls,
       ),
     );
   }
