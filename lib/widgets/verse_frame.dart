@@ -60,17 +60,6 @@ abstract final class VerseFrame {
     final media = MediaQuery.of(context);
     return media.size.height < compactHeight && _big(context, media);
   }
-
-  /// The view link moves to the end of the page: big text on any phone,
-  /// or any phone shorter than [compactHeight] dp, where one more pinned
-  /// line would leave the meaning a line or none (D71). Simple passes
-  /// [whenShort] false: its link shares a row with Chapters, which stays,
-  /// so moving it there would gain no room.
-  static bool linkAtEnd(BuildContext context, {bool whenShort = true}) {
-    final media = MediaQuery.of(context);
-    return (whenShort && media.size.height < compactHeight) ||
-        _big(context, media);
-  }
 }
 
 /// The home header of both views (D56): app name, date, then Language, A+

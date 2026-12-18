@@ -57,7 +57,7 @@ void main() {
     await tester.pump();
     expect(find.text('Downloading the update. Keep reading.'), findsOneWidget);
     // Reading still works while it downloads.
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.byTooltip('Next'), findsOneWidget);
     updates.downloadDone.complete(true);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));

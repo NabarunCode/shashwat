@@ -27,11 +27,11 @@ void main() {
     TodayVerseCard.openPassage(ctx, library.byId('1.1')!);
     await t.pumpAndSettle();
     expect(state.lastVerseId, '1.1');
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     // 1.2 is not on the Wisdom path, but it is in the passage.
     expect(library.groupOf(library.byId(state.lastVerseId!)!).first.id, '1.2');
-    await t.tap(find.text('Previous'));
+    await t.tap(find.byTooltip('Previous'));
     await t.pumpAndSettle();
     expect(state.lastVerseId, '1.1');
   });
@@ -50,14 +50,14 @@ void main() {
     await t.tap(find.byType(ListTile).first);
     await t.pumpAndSettle();
     expect(state.lastVerseId, '2.47');
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     expect(state.lastVerseId, '6.5');
     // Back to today leaves the list: the reading path applies again.
     state.lastVerseId = null;
     await t.pumpAndSettle();
     expect(state.simpleScope, isNull);
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     expect(state.lastVerseId, isNot('2.47'));
   });

@@ -41,7 +41,7 @@ void main() {
     for (final n in ['1.26', '1.27', '1.28', '1.29', '1.30']) {
       expect(text, contains(n), reason: 'verse number $n in the passage');
     }
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     expect(find.text('1.31'), findsOneWidget);
   });
@@ -81,7 +81,7 @@ void main() {
     expect(find.text('1.1'), findsOneWidget);
     // 1.1 to 1.11, with 1.2 to 1.3 and others read as groups: Next walks on
     // past 1.1 even though 1.2 is not on the Wisdom path.
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     expect(find.text('1.2 to 1.3'), findsOneWidget);
   });

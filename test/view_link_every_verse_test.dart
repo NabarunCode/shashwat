@@ -13,6 +13,16 @@ import 'support/ui_harness.dart';
 
 const _link = ValueKey('verse-to-simple');
 
+/// The link ends the page (D73): scroll the verse on screen down to it.
+Future<void> _reach(WidgetTester t) async {
+  await t.dragUntilVisible(
+    find.byKey(_link),
+    find.byType(ListView).first,
+    const Offset(0, -200),
+  );
+  await t.pumpAndSettle();
+}
+
 Future<void> _open(WidgetTester t, String id, {List<String>? within}) async {
   final lib = realLibrary;
   openVerse(
@@ -28,21 +38,19 @@ void main() {
   setUpAll(loadAppFonts);
 
   for (final lang in ['en', 'hi', 'bn']) {
-    testWidgets('$lang: link sits under Listen and opens Simple on 4.5', (
-      t,
-    ) async {
+    testWidgets('$lang: link ends the page and opens Simple on 4.5', (t) async {
       final s = await startApp(
         t,
         Phone.normal,
         readerPrefs(mode: 'full', lang: lang, dark: true),
       );
       await _open(t, '4.5');
-      final link = find.byKey(_link);
-      expect(link, findsOneWidget);
       final listen = t.getRect(find.byType(ListenButton).last);
-      final at = t.getRect(link);
-      expect(at.top, greaterThanOrEqualTo(listen.bottom - 1));
-      expect(at.bottom, lessThanOrEqualTo(Phone.normal.size.height));
+      final link = find.byKey(_link);
+      await _reach(t);
+      expect(link, findsOneWidget);
+      // It ends the page, above the pinned row (D73).
+      expect(t.getRect(link).bottom, lessThanOrEqualTo(listen.top));
       await t.tap(link);
       await t.pumpAndSettle();
       expect(find.byType(VerseScreen), findsNothing);
@@ -61,10 +69,11 @@ void main() {
       readerPrefs(mode: 'full', lang: 'en', dark: false),
     );
     await _open(t, '2.47');
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     final shown = s.lastVerseId;
     expect(shown, isNot('2.47'));
+    await _reach(t);
     await t.tap(find.byKey(_link));
     await t.pumpAndSettle();
     expect(s.lastVerseId, shown);
@@ -77,6 +86,7 @@ void main() {
       readerPrefs(mode: 'full', lang: 'en', dark: false),
     );
     await _open(t, '4.5', within: ['2.47', '4.5', '18.66']);
+    await _reach(t);
     await t.tap(find.byKey(_link));
     await t.pumpAndSettle();
     expect(s.simpleScope, ['2.47', '4.5', '18.66']);

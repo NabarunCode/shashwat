@@ -244,44 +244,12 @@ class _VerseScreenState extends State<VerseScreen> {
                 VerseFrame.side,
                 VerseFrame.controlsBottom,
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: BigButton(
-                          label: l10n.previousVerse,
-                          border: Palette.line,
-                          onTap: _page > 0 ? () => _go(-1) : null,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: BigButton(
-                          label: l10n.nextVerse,
-                          border: Palette.saffron,
-                          primary: true,
-                          onTap: _page < _pages.length - 1
-                              ? () => _go(1)
-                              : null,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  ListenButton(big: true, group: group),
-                  // Every verse screen has the view link under Listen, like
-                  // Daily verse and Simple (D71); big text moves it to the
-                  // end of the page (D68).
-                  if (full && !VerseFrame.linkAtEnd(context))
-                    ViewLink(
-                      key: const ValueKey('verse-to-simple'),
-                      toSimple: true,
-                      before: _toSimple,
-                    ),
-                ],
+              // Previous, Listen, Next in one row (D73); the view link
+              // ends the page.
+              child: VerseControls(
+                onPrev: _page > 0 ? () => _go(-1) : null,
+                onNext: _page < _pages.length - 1 ? () => _go(1) : null,
+                listen: ListenButton(big: true, group: group),
               ),
             ),
           ],
@@ -308,19 +276,26 @@ class _VerseScreenState extends State<VerseScreen> {
             padding: EdgeInsets.only(top: 14),
             child: BackButton(),
           ),
+          // The app name, as on the home screens (D73); the chapter or list
+          // name moved down to the verse heading, where it has room.
+          // Centred on Back and the round buttons, 14 px down like them.
+          // With no date under it, it would float above them if it sat
+          // where the home header's name sits.
           title: Padding(
             padding: const EdgeInsets.only(top: 14),
-            child: Text(
-              // A list's own name (passage, feeling, Favourites), else the
-              // chapter of the verse on screen, which changes as you swipe.
-              widget.title ??
-                  AppScope.library(context)
-                      .chapter(group.first.chapter)
-                      ?.displayName(AppScope.language(context)) ??
-                  l10n.chapterTitle(context.digits(group.first.chapter)),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 17, color: Palette.saffron),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                l10n.appName,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: VerseFrame.titleSize,
+                  fontWeight: FontWeight.w700,
+                  height: 1.1,
+                  color: Palette.saffron,
+                ),
+              ),
             ),
           ),
           toolbarHeight: 70,
@@ -373,6 +348,16 @@ class _VerseScreenState extends State<VerseScreen> {
                     index: i,
                     child: _VersePage(
                       group: _pages[i],
+                      // A list's own name (passage, feeling, Favourites),
+                      // else the chapter of this verse (D73).
+                      place:
+                          widget.title ??
+                          AppScope.library(context)
+                              .chapter(_pages[i].first.chapter)
+                              ?.displayName(AppScope.language(context)) ??
+                          l10n.chapterTitle(
+                            context.digits(_pages[i].first.chapter),
+                          ),
                       inList: widget.within != null,
                       toSimple: full ? _toSimple : null,
                     ),
@@ -404,8 +389,16 @@ class _VerseScreenState extends State<VerseScreen> {
 }
 
 class _VersePage extends StatelessWidget {
-  const _VersePage({required this.group, this.inList = false, this.toSimple});
+  const _VersePage({
+    required this.group,
+    required this.place,
+    this.inList = false,
+    this.toSimple,
+  });
   final List<Verse> group;
+
+  /// Shown above the verse number, in full width (D73).
+  final String place;
 
   /// Set in Full view: the view link at the end of the page at big text
   /// (D68, D71) switches to Simple on this verse.
@@ -445,7 +438,7 @@ class _VersePage extends StatelessWidget {
         ),
         children: [
           VerseHeading(
-            label: l10n.verseLabel,
+            label: place,
             number: id,
             size: state.simpleTextSize,
             favouriteId: group.first.id,
@@ -584,7 +577,7 @@ class _VersePage extends StatelessWidget {
               ],
             ),
           ],
-          if (toSimple != null && VerseFrame.linkAtEnd(context)) ...[
+          if (toSimple != null) ...[
             const SizedBox(height: 8),
             ViewLink(
               key: const ValueKey('verse-to-simple'),
@@ -633,7 +626,7 @@ class VerseTextView extends StatelessWidget {
     super.key,
     required this.text,
     this.dropSpeaker = false,
-    this.ownCredit = true,
+    this.ownCredit = false,
   });
 
   final VerseText text;
@@ -641,9 +634,9 @@ class VerseTextView extends StatelessWidget {
   /// Leave out "Arjuna said: " when the speaker label above shows it.
   final bool dropSpeaker;
 
-  /// False on the Verse of the day card (D48): no "Translation: Shashwat
-  /// translation" line there. Other sources (the 1922 one) keep their
-  /// licence credit.
+  /// False everywhere since D73: no "Translation: Shashwat translation"
+  /// line (credits are in Settings). Other sources (the 1922 one) keep
+  /// their licence credit.
   final bool ownCredit;
 
   @override
@@ -795,7 +788,7 @@ class TranslationCredit extends StatelessWidget {
     super.key,
     required this.text,
     this.fontSize = 14,
-    this.ownCredit = true,
+    this.ownCredit = false,
   });
 
   final VerseText text;

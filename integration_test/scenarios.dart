@@ -111,7 +111,7 @@ void defineScenarios({
       await shoot(tester, 'welcome-$theme');
       await tester.tap(find.text(l10n.welcomeSimpleTitle));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.nextVerse), findsOneWidget);
+      expect(find.byTooltip(l10n.nextVerse), findsOneWidget);
     });
   }
 
@@ -132,13 +132,13 @@ void defineScenarios({
         final watch = {
           'picture': find.byType(PictureCard),
           'Listen button': find.byIcon(Icons.headphones_outlined),
-          'Next button': find.text(l10n.nextVerse),
+          'Next button': find.byTooltip(l10n.nextVerse),
         };
         final problems = <String>[];
         final first = layout(tester, watch);
         await shoot(tester, '$tag-1-today');
         for (var i = 2; i <= 5; i++) {
-          await tester.tap(find.text(l10n.nextVerse));
+          await tester.tap(find.byTooltip(l10n.nextVerse));
           await tester.pumpAndSettle();
           await shoot(tester, '$tag-$i-next');
           compare(problems, 'Next x${i - 1}', first, layout(tester, watch));
@@ -172,7 +172,7 @@ void defineScenarios({
         final problems = <String>[];
         final group = layout(tester, watch);
         await shoot(tester, '$tag-1');
-        await tester.tap(find.text(l10n.nextVerse));
+        await tester.tap(find.byTooltip(l10n.nextVerse));
         await tester.pumpAndSettle();
         await shoot(tester, '$tag-2-next');
         compare(problems, 'Group to next verse', group, layout(tester, watch));

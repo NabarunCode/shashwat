@@ -181,7 +181,7 @@ Verse screen (S9, Full view only) app bar: Back · List or chapter name · Langu
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
 | Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
 | Share (D60) | outline share icon, muted; small teal spinner while the picture is made | share the verse (or group) as a 1080 x 1920 full-bleed picture (D69) to the phone's share sheet | left of the star, same row, 48 dp |
-| Listen | outlined teal, headphones icon, "Listen"; "Getting audio 45%" while fetching, with a 4 dp teal line filling along the bottom edge (D47); pause icon and "Pause" on a solid teal fill while playing (D68; was Stop, D47); play icon and "Resume" while paused (from the notification, a call or headphones out) | plays Sanskrit then meaning; tap again pauses, once more carries on (D68); Stop is in the notification; keeps playing after leaving the app, with Pause/Play and Stop in the notification and on the lock screen (D47); heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
+| Listen | outlined teal, headphones icon, "Listen"; "Getting audio 45%" while fetching, with a 4 dp teal line filling along the bottom edge (D47); pause icon and "Pause" on a solid teal fill while playing (D68; was Stop, D47); play icon and "Resume" while paused (from the notification, a call or headphones out) | plays Sanskrit then meaning; tap again pauses, once more carries on (D68); Stop is in the notification; keeps playing after leaving the app, with Pause/Play and Stop in the notification and on the lock screen (D47); heard to the end counts as read | 48 dp (56 in the verse screens' one row, D73), same place as before (D23, D42) |
 | Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
 | Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
 | Tap targets / text | at least 48 x 48 dp; supporting text at least 14 px | | D23 (40 older breaks listed in the lock test) |
@@ -221,29 +221,31 @@ Three fixed bands; only the middle one moves.
      verse has a passage and is not its first verse; it goes to the first
      verse, here in Simple view (D44).
 3. **Controls** (fixed, under a line):
-   - Previous (outlined) and **Next** (filled saffron, the one main
-     button), 56 dp high, 19 px. Disabled at the ends.
-   - Listen, big quiet button, 52 dp.
-   - "Chapters" (teal) → S6, and "Full view" (muted) → S3; 48 dp each.
+   - One row (D73): Previous, a 56 dp square arrow (outlined); Listen,
+     big quiet button, 56 dp, filling the middle; **Next**, a 56 dp square
+     arrow (filled saffron, the one main button). The arrows' names are
+     their tooltip and TalkBack label. Disabled at the ends.
+   - "Chapters" (teal) → S6 and "Full view" (muted) → S3, 48 dp each, end
+     the page (D73), under the passage link.
 
 Moving on with Next or a swipe marks the verse read and saves it as the
 last verse. Previous does not mark it read.
 
 Locked: header 56 dp; body 20 px at 1x within 19 to 24 px; Next 56 dp and
-the only filled saffron button; Sanskrit present.
+the only filled saffron button; Sanskrit present. The label above the
+number says "Today's verse", else the chapter's name (D73).
 
 ### S3 Full home: Verse of the day tab (D48)
 Same frame as S2 (D56, `lib/widgets/verse_frame.dart`): the header is the
 same widget and stays put; the verse and the cards under it scroll with
-20 dp margins; Previous, Next and Listen are pinned under a line above the
-bar, same order, sizes and colours as S2's controls (D55):
+20 dp margins; the one row [Previous] Listen [Next] is pinned under a line
+above the bar, same order, sizes and colours as S2's controls (D55, D73):
 1. Header (`HomeHeader`, D56): "Shashwat" 28 px saffron, date 16 px;
    Language, A+, Settings 56 dp, top-aligned, 20 dp margins. Pinned.
-2. (D55) No "Simple view" chip here: a muted "Simple view" link sits under
-   Listen in the pinned controls, where Simple keeps "Full view". With big
-   text (app x system text 1.6 or more) both links move to the end of the
-   page instead, and on phones under 720 dp the picture slot folds away
-   (the picture still shows behind the header and heading) (D68).
+2. (D55) No "Simple view" chip here: a muted "Simple view" link ends the
+   card, as Simple's "Full view" ends its page (D73). With big text (app x
+   system text 1.6 or more) on phones under 720 dp the picture slot folds
+   away (the picture still shows behind the header and heading) (D68).
 3. (D68) No Continue card here: it is at the top of the Read tab (S4).
 4. **Daily verse** (no card or border around it, D56; sits on the page as
    on S2):
@@ -263,8 +265,8 @@ bar, same order, sizes and colours as S2's controls (D55):
    - "Read the full passage (2.11 to 2.30)" teal link, 17 px, centred (also on S9, D55),
      48 dp, as on S2 → S9 at this verse within the passage (word meanings
      and the star live there).
-   - **Pinned controls** (under a line): Previous (outlined) and **Next**
-     (filled saffron), 56 dp, then Listen (big, 52 dp). They step through
+   - **Pinned controls** (under a line): one row, Previous arrow
+     (outlined), Listen (56 dp), **Next** arrow (filled saffron) (D73). They step through
      the daily list; Listen plays the card on screen.
 5. Two cards side by side:
    - **Chapter wheel**: 18 spokes, finished = saffron, each spoke fills
@@ -303,24 +305,23 @@ favourite. Tap → S9, swiping within this list.
 - Full view only (D44); in Simple view a picked verse opens on S2.
 - Same frame as Simple home (D46): only the body's Full extras differ.
 - **App bar** (70 dp high, every part 14 dp down so the buttons sit
-  exactly where S2's do, right margin 20 dp, D56): back; the list name in saffron 17 px (passage,
-  feeling, Favourites), else the chapter of the verse on screen, changing
-  as you swipe; Language, A+ and Settings as 56 dp round header buttons,
+  exactly where S2's do, right margin 20 dp, D56): back; "Shashwat" 28 px
+  saffron as on S2 (no date), shrinking only if it must (D73); Language, A+ and Settings as 56 dp round header buttons,
   same as S2 and S3 (D25, D44, D46). No view-switch icon in the bar;
   the "Simple view" link is under Listen (D71).
 - **Body** (swipes like S2, each page scrolls): verse heading as on S2
-  ("Verse" label, number 26 px x size, star; number row at least 48 dp) →
+  (label = the list name: passage, feeling, Favourites, else the chapter
+  of the verse on screen, changing as you swipe, D73; number 26 px x size, star; number row at least 48 dp) →
   picture (radius 20, D56) → "Read together: 1.26 to 1.30" for groups →
   speaker ("Krishna said", saffron) → translation mode switch → text
   22 px at 1x like S2 (group verses carry their own small teal numbers) →
-  credit 17 px → Sanskrit 20 px x size like S2 (selectable); 20 dp
+  credit 17 px for the 1922 translation only (D73) → Sanskrit 20 px x size like S2 (selectable); 20 dp
   margins; the bottom fades only while there is more below (D56) → roman line 15 px italic
   (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
-- **Bottom bar**: same as S2 (D46), under the same line (D56): Previous (outlined) and Next (filled
-  saffron), 56 dp high, 19 px, side by side; Listen full width under them;
-  under Listen the muted "Simple view" link (17 px, 48 dp), as on S3 (D71).
-  At big text or on a phone under 720 dp it ends the page instead (D68,
-  D71). Tapping it opens Simple on the verse on screen, keeping a list.
+- **Bottom bar**: same as S2 (D46, D73), under the same line (D56): one
+  row, Previous arrow, Listen, Next arrow (filled saffron), all 56 dp.
+  The muted "Simple view" link (17 px, 48 dp) ends the page (D71, D73).
+  Tapping it opens Simple on the verse on screen, keeping a list.
   A swipe that starts on these buttons steps the verse too.
   Under them, Full view's own bar: Verse of the day · Read · Feelings (D52).
 - **Swipe range**: from a chapter, Next runs on into the next chapter, as

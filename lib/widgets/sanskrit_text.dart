@@ -222,7 +222,7 @@ class SanskritBlock extends StatelessWidget {
             style: TextButton.styleFrom(
               foregroundColor: Palette.teal,
               padding: EdgeInsets.zero,
-              minimumSize: const Size(0, 40),
+              minimumSize: const Size(0, 48),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               textStyle: TextStyle(
                 fontFamily: bodyFontOf(context),

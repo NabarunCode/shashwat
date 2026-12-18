@@ -402,60 +402,32 @@ class DailyControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
+    // One row like every verse screen (D73); the view link ends the page.
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         VerseFrame.side,
         VerseFrame.controlsTop,
         VerseFrame.side,
-        0,
+        VerseFrame.controlsBottom,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: BigButton(
-                  key: const ValueKey('daily-previous'),
-                  label: l10n.previousVerse,
-                  border: Palette.line,
-                  onTap: () => onStep(-1),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: BigButton(
-                  key: const ValueKey('daily-next'),
-                  label: l10n.nextVerse,
-                  border: Palette.saffron,
-                  primary: true,
-                  onTap: () => onStep(1),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          ValueListenableBuilder<int>(
-            valueListenable: offset,
-            builder: (context, step, _) {
-              final verse = library.today(
-                state.now,
-                state.firstLaunch,
-                offset: step,
-              );
-              return ListenButton(big: true, group: library.groupOf(verse));
-            },
-          ),
-          // The switch to Simple view, where Simple keeps its "Full view"
-          // link: under Listen, muted, one tap (D55). Big text moves it to
-          // the end of the page (D68).
-          if (!VerseFrame.linkAtEnd(context))
-            const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
-        ],
+      child: VerseControls(
+        prevKey: const ValueKey('daily-previous'),
+        nextKey: const ValueKey('daily-next'),
+        onPrev: () => onStep(-1),
+        onNext: () => onStep(1),
+        listen: ValueListenableBuilder<int>(
+          valueListenable: offset,
+          builder: (context, step, _) {
+            final verse = library.today(
+              state.now,
+              state.firstLaunch,
+              offset: step,
+            );
+            return ListenButton(big: true, group: library.groupOf(verse));
+          },
+        ),
       ),
     );
   }
@@ -759,10 +731,9 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
           ),
         ],
         // Big text: the view link moves here (D68).
-        if (VerseFrame.linkAtEnd(context)) ...[
-          const SizedBox(height: 8),
-          const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
-        ],
+        // The view link ends the page (D73).
+        const SizedBox(height: 8),
+        const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
       ],
     );
   }

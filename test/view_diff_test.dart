@@ -134,9 +134,18 @@ List<Allowed> allowedFor(String lang) {
       'Back on a pushed page',
       on: 'verse screen',
     ),
+    // D73: a pushed page's heading names its chapter or list where Simple
+    // says Verse or Today's verse; Back sits before the app name.
+    if (verse != null && today != null)
+      Allowed(
+        '^wording: "(${_e(verse)}|${_e(today)})[^"]*" in Simple, "[^"]+" in Full',
+        'D73: the heading names the chapter or list on a pushed page',
+        on: 'verse screen',
+      ),
     Allowed(
-      '^only in Full: text "${any(s((l) => l.passageTitle('@', '@') as String))}"',
-      'the passage title on a pushed page',
+      '^(left edge|size|height on screen): text "${_e(s((l) => l.appName as String) ?? 'Shashwat')}"',
+      'D73: Back sits before the app name on a pushed page (at big text the '
+          'name shrinks a little to fit beside it)',
       on: 'verse screen',
     ),
     Allowed(
@@ -287,6 +296,20 @@ Future<void> _scrollTap(WidgetTester t, Finder f) async {
   await t.pumpAndSettle();
 }
 
+/// Taps a link at the end of the verse page (D73), scrolling down to it.
+Future<void> _endTap(WidgetTester t, Finder f) async {
+  await t.scrollUntilVisible(
+    f,
+    200,
+    scrollable: find
+        .byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        )
+        .first,
+  );
+  await _tap(t, f);
+}
+
 /// Screens both views have, reached the way a reader would in each view.
 final Map<
   String,
@@ -294,12 +317,12 @@ final Map<
 >
 _shared = {
   'chapters': (
-    (t) => _tap(t, find.byKey(const ValueKey('simple-chapters'))),
+    (t) => _endTap(t, find.byKey(const ValueKey('simple-chapters'))),
     (t) => _tap(t, find.byType(NavigationDestination).at(1)),
   ),
   'chapter 2': (
     (t) async {
-      await _tap(t, find.byKey(const ValueKey('simple-chapters')));
+      await _endTap(t, find.byKey(const ValueKey('simple-chapters')));
       await _scrollTap(t, find.byKey(const ValueKey('chapter-2')));
     },
     (t) async {
