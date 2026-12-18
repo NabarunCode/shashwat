@@ -1178,6 +1178,19 @@ after before/after pictures ("all approved").
   at the last verse, so its Chapters page has none (it would repeat Back).
 - The reading path "Full reading" is now "Every verse" (hi हर श्लोक, bn সব
   শ্লোক), so "Full" means only the view. Chosen over an extra explainer line.
+### D70. Bengali digits drawn from Noto Sans Bengali; download resumes its percentage (18 Dec 2026)
+Nabarun, 13 Dec: in Bengali the ১ in "১১%" looked like a smaller, different
+font. Cause: Hind Siliguri draws ১ short and hooked (Regular and SemiBold),
+lower than ২, ৪ and ৮. He approved, 18 Dec, after a now/proposed picture:
+the bundled Hind Siliguri files take the ten Bengali digits (U+09E6 to
+U+09EF) from Noto Sans Bengali (OFL), scaled to Hind Siliguri's digit
+height; every letter is unchanged. This covers every Bengali number in the
+app and the share picture. Hindi and English show Western digits and are
+unaffected. Rebuild: `tools/fonts/patch_bengali_digits.py`.
+Same day, same approval: "Download all audio" counts files already on the
+phone as done from the start, so after the app was closed it shows where it
+got to instead of 0% (it already skipped those files; only the number was
+wrong). A file cut off halfway is fetched again from its start (30 to 60 KB).
 
 ### D71. "Simple view" under Listen on every verse screen (18 Dec 2026)
 Nabarun opened a verse from Read and found no way to Simple view: it was

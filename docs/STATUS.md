@@ -1,6 +1,6 @@
 # Status: where things stand
 
-Updated 17 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 18 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
@@ -17,11 +17,17 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - **Live with testers:** code 28 is the last upload recorded in
   `docs/CHANGELOG.md`. Whether codes 29, 30 or 32 were uploaded since is
   not verified; update the CHANGELOG line after each upload.
-- **Nothing app-side is in progress.** Every app PR up to #69 is merged.
+- **In review (18 Dec), each waiting on Nabarun's OK:** more of the meaning
+  at big text, Pause, Continue on Read (D68, PR #73); shared picture fills
+  the phone, 9:16 (D69, PR #71); Simple view link on every verse (D71,
+  PR #75); Previous and Next feel lighter, margins kept (D72, PR #74).
 - Tester count: 6 on the list when last checked (8 Dec); not verified since.
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## Done
+- D70 (18 Dec, PR #72, next build): Bengali digits drawn from Noto Sans
+  Bengali so ১ is full height; "Download all audio" resumes its saved
+  percentage.
 - Code 32 (12 Dec): daily reminder (D59), share a verse as a picture
   (D60), the chapter wheel spoke draws itself (D61), Settings ordered by
   need (D62, PR #66), full-bleed pictures (D63, PR #67), one Chapters title
@@ -42,7 +48,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
-- Planning docs, design mockups and the decisions log (D1 to D67) on main.
+- Planning docs, design mockups and the decisions log (D1 to D67, D70) on main; D68, D69, D71
+  and D72 arrive with their PRs.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
   Verse of the day kept playing the old verse after Next, Previous, a swipe
@@ -100,7 +107,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   scholar's review.
 - Recruiting testers: need 12+ opted in for 14 days.
 
-## Open pull requests (checked 17 Dec)
+## Open pull requests (checked 18 Dec)
+- PRs #71, #73, #74, #75: see "In review" above.
 - PR #32: audio loudness tools (`tools/audio/`, D38). The gate itself ran
   on every file before upload; the PR brings the tools into the repo.
 - PR #8: store listing text, privacy policy and graphics into the repo.

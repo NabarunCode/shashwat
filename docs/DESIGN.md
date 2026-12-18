@@ -448,6 +448,8 @@ copy in `docs/design/audio-plan.html`)
 - Offline with nothing downloaded: "Connect once to get this chapter's
   audio. Reading still works."
 - Settings: "Download all audio" (Wi-Fi only), "Delete downloaded audio".
+  The percentage counts files already on the phone from the start, so a
+  download stopped by closing the app resumes where it got to (D70).
 - Listen and Cards return to the Full bottom bar when they work (D23).
 - Storage on Cloudflare R2 (D42, bucket created 10 Dec). One private bucket,
   behind the free Worker `shashwat-audio` on workers.dev (signed requests only),
