@@ -179,6 +179,10 @@ Translation switch stays under the meaning (D64, his confirmation 12 Dec).
 One Chapters title (D65): Simple and Full both show the 24 px saffron
 "Chapters" heading; Simple's page keeps only Back in its bar.
 Repo public since 11 Dec (D67).
+Reader changes (D68, 18 Dec): at big text the view link moves to the page
+end and, under 720 dp, the picture slot folds away; Listen tap pauses
+(Stop in the notification); Continue card on top of Full's Read tab;
+path "Full reading" renamed "Every verse".
 Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what
 replaced them.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.

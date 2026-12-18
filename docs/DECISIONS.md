@@ -1155,5 +1155,27 @@ Actions minutes for private repos ran out (D37). Standard runners are free
 for public repos. Still no secrets in the repo: keys live only in
 repository secrets and on his PC (D13, D42). Updates D7.
 
+### D68. More room for the meaning; Pause; Continue on Read (18 Dec 2026)
+ChatGPT reviewed main on 15 Dec; Nabarun picked all four changes on 18 Dec
+after before/after pictures ("all approved").
+- Big text: once app text times system text reaches 1.6, the muted view
+  link ("Simple view" / "Full view") leaves the pinned controls for the
+  end of the page. On phones under 720 dp the picture slot also folds to
+  nothing; the full-bleed picture (D63) still shows behind the header and
+  heading. Previous, Next and Listen stay pinned and the same size.
+  Small phone at 1.75x: Full's meaning went from 1 line above the
+  controls to 3, Simple's from 2 to 3; normal screens did not change. A
+  long first sentence (2.17) still needs a scroll. `VerseFrame.compact`
+  and `VerseFrame.linkAtEnd`. Updates D29 (its smaller picture now only
+  applies below 1.6) and D55 (link place).
+- Listen: a tap while playing pauses ("Pause", pause icon), a tap while
+  paused carries on ("Resume"). Stop stays in the notification and lock
+  screen. Updates D47.
+- "Continue where you left off · 4.5" moved from Full's Daily verse to the
+  top of Full's Read tab, so Daily verse stays about today. Simple reopens
+  at the last verse, so its Chapters page has none (it would repeat Back).
+- The reading path "Full reading" is now "Every verse" (hi हर श्लोक, bn সব
+  শ্লোক), so "Full" means only the view. Chosen over an extra explainer line.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

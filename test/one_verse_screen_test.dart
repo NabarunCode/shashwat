@@ -57,18 +57,6 @@ void main() {
       expect(find.byType(VerseScreen), findsOneWidget);
       expectSameControls(t, 'today $lang');
       await back(t);
-      // Today: the Continue card (last verse 2.47).
-      // The header sits above the scroll now (D56), so find the card itself.
-      final cont = find.byIcon(Icons.bookmark_outline, skipOffstage: false);
-      if (cont.evaluate().isNotEmpty) {
-        await t.ensureVisible(cont);
-        await t.pumpAndSettle();
-        await t.tap(cont);
-        await t.pumpAndSettle();
-        expect(find.byType(VerseScreen), findsOneWidget);
-        expectSameControls(t, 'continue $lang');
-        await back(t);
-      }
       // Today: Read the full passage.
       final passage = find.byKey(const ValueKey('daily-passage'));
       await tapScrolled(t, passage);
@@ -78,6 +66,12 @@ void main() {
       // Read tab, Wisdom path: a chapter, then a verse.
       await t.tap(find.byIcon(Icons.menu_book_outlined).last);
       await t.pumpAndSettle();
+      // Read tab: the Continue card on top (last verse 2.47, D68).
+      await t.tap(find.byIcon(Icons.bookmark_outline));
+      await t.pumpAndSettle();
+      expect(find.byType(VerseScreen), findsOneWidget);
+      expectSameControls(t, 'continue $lang');
+      await back(t);
       await tapScrolled(t, find.byKey(const ValueKey('chapter-2')));
       await t.tap(find.byType(ListTile).at(3));
       await t.pumpAndSettle();

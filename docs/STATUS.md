@@ -92,6 +92,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Reader changes from ChatGPT's review (D68, 18 Dec): more meaning at big
+  text, Pause, Continue on Read, "Every verse" path. PR open.
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.
 - Recruiting testers: need 12+ opted in for 14 days.
