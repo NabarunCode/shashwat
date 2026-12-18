@@ -19,6 +19,8 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
 - Previous and Next feel lighter: the picture's soft edges are drawn once per verse, and Simple view no longer redraws the verses mid-slide.
+- Bengali numbers are easier to read: the digit ১ is now as tall as the others.
+- Download all audio now shows how much is already saved when you start it again.
 
 ## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
