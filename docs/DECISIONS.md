@@ -1060,6 +1060,7 @@ media notification). `lib/reminder/reminder.dart`,
 `lib/widgets/reminder_settings.dart`, `test/reminder_test.dart`.
 
 ### D60. Share a verse as a picture (12 Dec 2026)
+> **Now:** the picture is 9:16 and full bleed (D69).
 Nabarun approved the sample on 12 Dec. A share icon sits beside the star
 on the verse heading (same row, same 48 dp tap target, muted like the
 star), so it is in the same place on Simple home, Full's Daily verse card
@@ -1176,6 +1177,24 @@ after before/after pictures ("all approved").
   at the last verse, so its Chapters page has none (it would repeat Back).
 - The reading path "Full reading" is now "Every verse" (hi हर श्लोक, bn সব
   শ্লোক), so "Full" means only the view. Chosen over an extra explainer line.
+
+### D69. Shared verse picture: full bleed, 9:16 (18 Dec 2026)
+Nabarun said on 13 Dec that the shared picture looked basic once posted on
+WhatsApp or Facebook. On 18 Dec he saw three options (full bleed, a Status
+style 9:16 with a blurred copy, a light paper print) and picked the full
+bleed look at 9:16. Updates D60. The picture is now 1080 x 1920 px, so it
+fills the phone when someone taps it open in a chat. The verse's own
+picture runs edge to edge across the top (380 of 960 logical px) and melts
+into the night colour, like the app's pictures (D63); a 1024 px mural is
+shown at 1.48x, inside D63's 1.5x cap. Below it: the verse number in
+saffron, the Plain meaning (36 px at its biggest), the Sanskrit and the
+diya with "Shashwat". Long groups step down in size (meaning 36 to 21 px,
+picture band 380 to 270 px) to stay 9:16; on 18 Dec only five groups
+(1.26 en, 4.25 en/hi/bn, 13.7 en) still need a slightly taller card, at most
+2202 px. Status is not a target: we never ask anyone to post it anywhere,
+the share sheet sends it where they choose. `test/share_test.dart` checks
+every verse and group in all three languages.
+
 ### D70. Bengali digits drawn from Noto Sans Bengali; download resumes its percentage (18 Dec 2026)
 Nabarun, 13 Dec: in Bengali the ১ in "১১%" looked like a smaller, different
 font. Cause: Hind Siliguri draws ১ short and hooked (Regular and SemiBold),

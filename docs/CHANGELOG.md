@@ -18,13 +18,14 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Previous and Next feel lighter: the picture's soft edges are drawn once per verse, and Simple view no longer redraws the verses mid-slide.
-- With big text on small phones, more of the meaning shows above the buttons.
-- Listen now pauses on a tap and carries on with the next tap.
+- A shared verse is now a tall picture that fills the phone.
+- More of the meaning shows with big text on small phones.
+- Listen pauses on a tap and carries on with the next tap.
+- Previous and Next move more smoothly.
 - Continue where you left off is now at the top of Read.
 - The reading path "Full reading" is now called "Every verse".
-- Bengali numbers are easier to read: the digit ১ is now as tall as the others.
-- Download all audio now shows how much is already saved when you start it again.
+- Bengali numbers are easier to read: ১ is as tall as the other digits.
+- Download all audio shows how much is already saved when you start again.
 
 ## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
