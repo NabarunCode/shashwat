@@ -99,6 +99,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- One row of verse controls (D73, 18 Dec): [<] Listen [>] pinned, see-through arrows on the picture, view link under Listen, Full's bar hides while reading down, Shashwat header, chapter name on the label, no own credit or Read together lines. PR 76, waiting for Nabarun's OK.
 - Faster Previous/Next (18 Dec, his 13 Dec report): the full-bleed
   picture's faded band is baked once per verse instead of a layer and
   fades every frame, and Simple's Next no longer rebuilds both verses

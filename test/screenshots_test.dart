@@ -218,7 +218,7 @@ void main() {
       then: () async {
         for (var i = 0; i < 30; i++) {
           if (find.textContaining('১.২৬').evaluate().isNotEmpty) break;
-          await t.tap(find.text('পরের শ্লোক'));
+          await t.tap(find.byTooltip('পরের শ্লোক'));
           await t.pumpAndSettle();
         }
         expect(find.textContaining('১.২৬'), findsOneWidget);
@@ -268,7 +268,7 @@ void main() {
       then: () async {
         for (var i = 0; i < 30; i++) {
           if (find.textContaining('১.২৬').evaluate().isNotEmpty) break;
-          await t.tap(find.text('পরের শ্লোক'));
+          await t.tap(find.byTooltip('পরের শ্লোক'));
           await t.pumpAndSettle();
         }
       },
@@ -291,7 +291,7 @@ void main() {
       then: () async {
         for (var i = 0; i < 30; i++) {
           if (find.textContaining('১.২৬').evaluate().isNotEmpty) break;
-          await t.tap(find.text('পরের শ্লোক'));
+          await t.tap(find.byTooltip('পরের শ্লোক'));
           await t.pumpAndSettle();
         }
       },

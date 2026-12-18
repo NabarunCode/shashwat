@@ -64,7 +64,7 @@ final _screens = [
 
 /// Widgets rebuilt from a tap on Next until everything settles.
 Future<int> _rebuildsForNext(WidgetTester t) async {
-  final next = find.text('Next').last;
+  final next = find.byTooltip('Next').last;
   await t.ensureVisible(next);
   await t.pumpAndSettle();
   var n = 0;
@@ -106,11 +106,18 @@ class _Controls {
       reason: '$where: Previous and Next on one row',
     );
     expect(prev.left, lessThan(next.left), reason: '$where: Previous left');
+    // D73: one row, Previous arrow, Listen, Next arrow.
     expect(
-      listen.top,
-      greaterThan(next.bottom),
-      reason: '$where: Listen under Previous and Next',
+      listen.center.dy,
+      closeTo(next.center.dy, 1),
+      reason: '$where: Listen on the same row as Previous and Next',
     );
+    expect(
+      prev.right <= listen.left && listen.right <= next.left,
+      isTrue,
+      reason: '$where: Listen between Previous and Next',
+    );
+    expect(prev.width, closeTo(next.width, 1), reason: '$where: arrows alike');
     expect(prev.height, closeTo(ref.prev.height, 1), reason: '$where: sizes');
     expect(
       listen.height,

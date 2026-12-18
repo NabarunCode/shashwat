@@ -33,6 +33,20 @@ Future<void> _scrollTap(WidgetTester t, Finder f) async {
   await t.pumpAndSettle();
 }
 
+/// Taps a link at the end of the verse page (D73), scrolling down to it.
+Future<void> _endTap(WidgetTester t, Finder f) async {
+  await t.scrollUntilVisible(
+    f,
+    200,
+    scrollable: find
+        .byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        )
+        .first,
+  );
+  await _tap(t, f);
+}
+
 Finder _byName(String n) =>
     find.byWidgetPredicate((w) => w.runtimeType.toString() == n);
 
@@ -43,7 +57,12 @@ Future<void> _next(WidgetTester t) async {
     for (final lang in ['en', 'hi', 'bn'])
       (lookupAppLocalizations(Locale(lang)) as dynamic).nextVerse as String,
   };
-  final f = find.byWidgetPredicate((w) => w is Text && words.contains(w.data));
+  // A text button before D73, an arrow with a tooltip since.
+  final f = find.byWidgetPredicate(
+    (w) =>
+        (w is Text && words.contains(w.data)) ||
+        (w is Tooltip && words.contains(w.message)),
+  );
   await _tap(t, f.last);
 }
 
@@ -52,13 +71,13 @@ Finder get _tab => find.byType(NavigationDestination);
 final Map<String, Go> simpleScreens = {
   'home': (t) async {},
   'home after Next': _next,
-  'chapters': (t) => _tap(t, find.byKey(const ValueKey('simple-chapters'))),
+  'chapters': (t) => _endTap(t, find.byKey(const ValueKey('simple-chapters'))),
   'chapter 2': (t) async {
-    await _tap(t, find.byKey(const ValueKey('simple-chapters')));
+    await _endTap(t, find.byKey(const ValueKey('simple-chapters')));
     await _scrollTap(t, find.byKey(const ValueKey('chapter-2')));
   },
   'verse from a list': (t) async {
-    await _tap(t, find.byKey(const ValueKey('simple-chapters')));
+    await _endTap(t, find.byKey(const ValueKey('simple-chapters')));
     await _scrollTap(t, find.byKey(const ValueKey('chapter-2')));
     await _tap(t, _byName('VerseListTile').at(1));
   },

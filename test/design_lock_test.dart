@@ -121,7 +121,6 @@ const knownBreaks = <String>{
   'read: text 13 px "Read"',
   'read: text 13 px "Daily verse"',
   'settings: text 13 px "Every verse, in order, w"',
-  'simple: target 129x40 "Show full verse"',
   'simple: text 13 px "1×"',
   'verse: target 108x40 "Faithful"',
   'verse: target 108x40 "Sanskrit"',

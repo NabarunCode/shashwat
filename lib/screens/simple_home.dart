@@ -105,7 +105,6 @@ class _SimpleHomeState extends State<SimpleHome> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final today = library.today(state.now, state.firstLaunch);
@@ -203,7 +202,6 @@ class _SimpleHomeState extends State<SimpleHome> {
       );
     }
 
-    final compact = VerseFrame.linkAtEnd(context, whenShort: false);
     void goPrev() => slideBy(-1);
     void goNext() => slideBy(1);
 
@@ -236,35 +234,39 @@ class _SimpleHomeState extends State<SimpleHome> {
                       controller: controller,
                       hasNext: hasNext,
                       // Two fingers change the text size (D41); one swipes.
-                      child: PinchTextSize(
-                        child: _chain.listen(
-                          child: PageView.builder(
-                            // A new pager (list changed, or Today) needs a new
-                            // scroll position: an old one would keep its place.
-                            key: ObjectKey(controller),
-                            controller: controller,
-                            // PageView's own snapping would override ours and
-                            // round from the in-flight position, so a quick
-                            // second flick was lost (code 28). Ours snaps.
-                            pageSnapping: false,
-                            physics: VersePagePhysics(chain: _chain),
-                            itemCount: _pages.length,
-                            onPageChanged: (i) => landed(i),
-                            itemBuilder: (context, i) =>
-                                _pageWidgets.putIfAbsent(
-                                  i,
-                                  () => SwipePageEffect(
-                                    key: ValueKey(
-                                      'simple-page-${_pages[i].first.id}',
-                                    ),
-                                    controller: controller,
-                                    index: i,
-                                    child: _SimpleVersePage(
-                                      group: _pages[i],
-                                      today: today,
+                      child: VerseSteps(
+                        onPrev: hasPrev ? goPrev : null,
+                        onNext: hasNext ? goNext : null,
+                        child: PinchTextSize(
+                          child: _chain.listen(
+                            child: PageView.builder(
+                              // A new pager (list changed, or Today) needs a new
+                              // scroll position: an old one would keep its place.
+                              key: ObjectKey(controller),
+                              controller: controller,
+                              // PageView's own snapping would override ours and
+                              // round from the in-flight position, so a quick
+                              // second flick was lost (code 28). Ours snaps.
+                              pageSnapping: false,
+                              physics: VersePagePhysics(chain: _chain),
+                              itemCount: _pages.length,
+                              onPageChanged: (i) => landed(i),
+                              itemBuilder: (context, i) =>
+                                  _pageWidgets.putIfAbsent(
+                                    i,
+                                    () => SwipePageEffect(
+                                      key: ValueKey(
+                                        'simple-page-${_pages[i].first.id}',
+                                      ),
+                                      controller: controller,
+                                      index: i,
+                                      child: _SimpleVersePage(
+                                        group: _pages[i],
+                                        today: today,
+                                      ),
                                     ),
                                   ),
-                                ),
+                            ),
                           ),
                         ),
                       ),
@@ -278,68 +280,23 @@ class _SimpleHomeState extends State<SimpleHome> {
                     VerseFrame.side,
                     VerseFrame.controlsTop,
                     VerseFrame.side,
-                    VerseFrame.controlsBottom,
+                    // The links' own 48 dp give the room below (D73).
+                    0,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: BigButton(
-                              label: l10n.previousVerse,
-                              border: Palette.line,
-                              onTap: hasPrev ? goPrev : null,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: BigButton(
-                              label: l10n.nextVerse,
-                              border: Palette.saffron,
-                              primary: true,
-                              onTap: hasNext ? goNext : null,
-                            ),
-                          ),
-                        ],
+                      // Previous, Listen, Next in one row (D73). Sanskrit
+                      // then the meaning; heard to the end counts as read.
+                      VerseControls(
+                        onPrev: hasPrev ? goPrev : null,
+                        onNext: hasNext ? goNext : null,
+                        listen: ListenButton(big: true, group: group),
                       ),
-                      const SizedBox(height: 10),
-                      // Sanskrit then the meaning; heard to the end counts as read.
-                      ListenButton(big: true, group: group),
-                      // Chapters and Full view, one tap each (D23).
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextButton.icon(
-                              key: const ValueKey('simple-chapters'),
-                              style: TextButton.styleFrom(
-                                foregroundColor: Palette.teal,
-                                minimumSize: const Size.fromHeight(48),
-                                textStyle: TextStyle(
-                                  fontFamily: bodyFontOf(context),
-                                  fontSize: 17,
-                                ),
-                              ),
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  // The page names itself under Back,
-                                  // like Full's Read tab (D65).
-                                  builder: (_) => Scaffold(
-                                    appBar: AppBar(),
-                                    body: const ReadTab(),
-                                  ),
-                                ),
-                              ),
-                              icon: const Icon(Icons.list_alt, size: 22),
-                              label: Text(l10n.chaptersButton),
-                            ),
-                          ),
-                          // Big text: at the end of the
-                          // page instead (D68).
-                          if (!compact)
-                            const Expanded(child: ViewLink(toSimple: false)),
-                        ],
-                      ),
+                      // Chapters and Full view, one tap each, under
+                      // Listen (D23, D73).
+                      // They slide away while reading down (D73).
+                      _SimpleLinks(),
                     ],
                   ),
                 ),
@@ -392,10 +349,14 @@ class _SimpleVersePage extends StatelessWidget {
         ),
         children: [
           VerseHeading(
-            label: [
-              isToday ? l10n.todayLabel : l10n.verseLabel,
-              if (state.wisdomOnly) l10n.pathWisdom,
-            ].join(' · '),
+            // Today's verse, else the chapter it is in, as on the Full
+            // verse screen (D73).
+            label: isToday
+                ? l10n.todayLabel
+                : AppScope.library(context)
+                          .chapter(verse.chapter)
+                          ?.displayName(lang) ??
+                      l10n.chapterTitle(context.digits(verse.chapter)),
             number: id,
             size: size,
             favouriteId: group.first.id,
@@ -403,12 +364,14 @@ class _SimpleVersePage extends StatelessWidget {
             minNumberRow: 48,
           ),
           const SizedBox(height: VerseFrame.gap),
-          PictureCard(
-            motif: verse.pictureMotif,
-            seed: verse.id,
-            semanticLabel: l10n.pictureLabel(id),
-            borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
-            chapter: verse.chapter,
+          PictureArrows(
+            child: PictureCard(
+              motif: verse.pictureMotif,
+              seed: verse.id,
+              semanticLabel: l10n.pictureLabel(id),
+              borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
+              chapter: verse.chapter,
+            ),
           ),
           const SizedBox(height: VerseFrame.gap),
           if (fallbackNote != null) ...[
@@ -467,6 +430,7 @@ class _SimpleVersePage extends StatelessWidget {
               ),
             ),
           ],
+          // Big text: Full view moves here (D68).
           if (VerseFrame.linkAtEnd(context, whenShort: false)) ...[
             const SizedBox(height: 8),
             const ViewLink(toSimple: false),
@@ -560,6 +524,45 @@ class VerseHeading extends StatelessWidget {
   }
 }
 
+class _SimpleLinks extends StatelessWidget {
+  const _SimpleLinks();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Expanded(
+          child: TextButton.icon(
+            key: const ValueKey('simple-chapters'),
+            style: TextButton.styleFrom(
+              foregroundColor: Palette.teal,
+              minimumSize: const Size.fromHeight(48),
+              textStyle: TextStyle(
+                fontFamily: bodyFontOf(context),
+                fontSize: 17,
+              ),
+            ),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                // The page names itself under Back,
+                // like Full's Read tab (D65).
+                builder: (_) =>
+                    Scaffold(appBar: AppBar(), body: const ReadTab()),
+              ),
+            ),
+            icon: const Icon(Icons.list_alt, size: 22),
+            label: Text(l10n.chaptersButton),
+          ),
+        ),
+        // Big text: at the end of the page instead (D68).
+        if (!VerseFrame.linkAtEnd(context, whenShort: false))
+          const Expanded(child: ViewLink(toSimple: false)),
+      ],
+    );
+  }
+}
+
 class BigButton extends StatelessWidget {
   const BigButton({
     super.key,
@@ -567,18 +570,37 @@ class BigButton extends StatelessWidget {
     required this.border,
     required this.onTap,
     this.primary = false,
+    this.icon,
   });
+
+  /// The label; with [icon] it is the tooltip and what TalkBack reads
+  /// (D73: Previous and Next are arrows either side of Listen).
   final String label;
+  final IconData? icon;
   final Color border;
   final VoidCallback? onTap;
 
   /// Filled saffron: the one main action on the screen (Next).
   final bool primary;
 
+  /// The arrow buttons' width: square, as tall as Listen's row.
+  static const arrowSize = 56.0;
+
   @override
-  Widget build(BuildContext context) => OutlinedButton(
+  Widget build(BuildContext context) {
+    final button = _button(context);
+    if (icon == null) return button;
+    // The tooltip is also what TalkBack reads with "button".
+    return Tooltip(
+      message: label,
+      child: SizedBox.square(dimension: arrowSize, child: button),
+    );
+  }
+
+  Widget _button(BuildContext context) => OutlinedButton(
     style: OutlinedButton.styleFrom(
       minimumSize: const Size.fromHeight(56),
+      padding: icon == null ? null : EdgeInsets.zero,
       backgroundColor: primary ? Palette.saffron : Palette.surface,
       foregroundColor: primary ? Palette.ground : Palette.text,
       side: BorderSide(color: border, width: 2),
@@ -590,9 +612,57 @@ class BigButton extends StatelessWidget {
       ),
     ),
     onPressed: onTap,
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(label, maxLines: 1, textAlign: TextAlign.center),
-    ),
+    child: icon != null
+        ? Icon(icon, size: 34)
+        : FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label, maxLines: 1, textAlign: TextAlign.center),
+          ),
   );
+}
+
+/// Previous, Listen, Next in one row (D73): two square arrows either side
+/// of Listen, Next filled saffron. One row on every verse screen, both
+/// views, so the verse gets the room of a second row.
+class VerseControls extends StatelessWidget {
+  const VerseControls({
+    super.key,
+    required this.onPrev,
+    required this.onNext,
+    required this.listen,
+    this.prevKey,
+    this.nextKey,
+  });
+  final VoidCallback? onPrev;
+  final VoidCallback? onNext;
+  final Widget listen;
+  final Key? prevKey;
+  final Key? nextKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        BigButton(
+          key: prevKey,
+          label: l10n.previousVerse,
+          icon: Icons.chevron_left_rounded,
+          border: Palette.line,
+          onTap: onPrev,
+        ),
+        const SizedBox(width: 10),
+        Expanded(child: listen),
+        const SizedBox(width: 10),
+        BigButton(
+          key: nextKey,
+          label: l10n.nextVerse,
+          icon: Icons.chevron_right_rounded,
+          border: Palette.saffron,
+          primary: true,
+          onTap: onNext,
+        ),
+      ],
+    );
+  }
 }

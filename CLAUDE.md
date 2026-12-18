@@ -188,6 +188,11 @@ Reader changes (D68, 18 Dec): at big text the view link moves to the page
 end and, under 720 dp, the picture slot folds away; Listen tap pauses
 (Stop in the notification); Continue card on top of Full's Read tab;
 path "Full reading" renamed "Every verse".
+One row (D73, 18 Dec): Previous and Next are 56 dp arrows either side of
+Listen in one pinned row, see-through arrows on the picture's sides, the
+view link still under Listen; Full's bottom bar slides away while reading
+down and returns on scroll up; header "Shashwat", label names the chapter;
+no own credit line, no "Read together" line.
 Shared picture (D69, 18 Dec): full bleed at 9:16, 1080 x 1920, picture
 across the top; long groups step down in size, a few grow slightly taller.
 Bengali digits from Noto Sans Bengali inside the bundled Hind Siliguri

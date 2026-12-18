@@ -33,7 +33,7 @@ class ListenButton extends StatelessWidget {
     final button = OutlinedButton.icon(
       key: const ValueKey('listen-button'),
       style: OutlinedButton.styleFrom(
-        minimumSize: Size.fromHeight(big ? 52 : 48),
+        minimumSize: Size.fromHeight(big ? 56 : 48),
         // Solid teal while playing (D47, his pick B on 11 Dec).
         foregroundColor: playing
             ? Theme.of(context).colorScheme.surface

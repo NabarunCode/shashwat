@@ -59,12 +59,15 @@ class _FullHomeState extends State<FullHome> {
       builder: (context, tab, _) => BleedBackdrop(
         // Only Today shows its picture; the other tabs keep it mounted.
         enabled: tab == 0,
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: IndexedStack(index: tab, children: pages),
+        // The bar slides away while reading down (D73).
+        child: AutoHideLinks(
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            body: SafeArea(
+              child: IndexedStack(index: tab, children: pages),
+            ),
+            bottomNavigationBar: const HidingNavBar(child: FullNavBar()),
           ),
-          bottomNavigationBar: const FullNavBar(),
         ),
       ),
     );
@@ -263,7 +266,15 @@ class _TodayTabState extends State<TodayTab>
                         ),
                         const SizedBox(height: 8),
                       ],
-                      DailyVerse(offset: _offset, slide: _slide, onStep: _go),
+                      VerseSteps(
+                        onPrev: () => _go(-1),
+                        onNext: () => _go(1),
+                        child: DailyVerse(
+                          offset: _offset,
+                          slide: _slide,
+                          onStep: _go,
+                        ),
+                      ),
                       const SizedBox(height: 12),
                       IntrinsicHeight(
                         child: Row(
@@ -402,59 +413,41 @@ class DailyControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
+    // One row like every verse screen (D73); the view link under it.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         VerseFrame.side,
         VerseFrame.controlsTop,
         VerseFrame.side,
-        0,
+        // The link's own 48 dp give the room below (D73).
+        VerseFrame.linkAtEnd(context) ? VerseFrame.controlsBottom : 0,
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: BigButton(
-                  key: const ValueKey('daily-previous'),
-                  label: l10n.previousVerse,
-                  border: Palette.line,
-                  onTap: () => onStep(-1),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: BigButton(
-                  key: const ValueKey('daily-next'),
-                  label: l10n.nextVerse,
-                  border: Palette.saffron,
-                  primary: true,
-                  onTap: () => onStep(1),
-                ),
-              ),
-            ],
+          VerseControls(
+            prevKey: const ValueKey('daily-previous'),
+            nextKey: const ValueKey('daily-next'),
+            onPrev: () => onStep(-1),
+            onNext: () => onStep(1),
+            listen: ValueListenableBuilder<int>(
+              valueListenable: offset,
+              builder: (context, step, _) {
+                final verse = library.today(
+                  state.now,
+                  state.firstLaunch,
+                  offset: step,
+                );
+                return ListenButton(big: true, group: library.groupOf(verse));
+              },
+            ),
           ),
-          const SizedBox(height: 10),
-          ValueListenableBuilder<int>(
-            valueListenable: offset,
-            builder: (context, step, _) {
-              final verse = library.today(
-                state.now,
-                state.firstLaunch,
-                offset: step,
-              );
-              return ListenButton(big: true, group: library.groupOf(verse));
-            },
-          ),
-          // The switch to Simple view, where Simple keeps its "Full view"
-          // link: under Listen, muted, one tap (D55). Big text moves it to
-          // the end of the page (D68).
+          // The view link under Listen (D55, D73); at big text or on a
+          // short phone it ends the card instead (D68, D71).
           if (!VerseFrame.linkAtEnd(context))
-            const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+            ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
         ],
       ),
     );
@@ -678,12 +671,14 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
           minNumberRow: 48,
         ),
         const SizedBox(height: VerseFrame.gap),
-        PictureCard(
-          motif: verse.pictureMotif,
-          seed: verse.id,
-          semanticLabel: l10n.pictureLabel(id),
-          borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
-          chapter: verse.chapter,
+        PictureArrows(
+          child: PictureCard(
+            motif: verse.pictureMotif,
+            seed: verse.id,
+            semanticLabel: l10n.pictureLabel(id),
+            borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
+            chapter: verse.chapter,
+          ),
         ),
         const SizedBox(height: VerseFrame.gap),
         // The meaning first, right under the picture as in Simple; the
@@ -758,7 +753,7 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
             ),
           ),
         ],
-        // Big text: the view link moves here (D68).
+        // Big text or a short phone: the view link moves here (D68, D71).
         if (VerseFrame.linkAtEnd(context)) ...[
           const SizedBox(height: 8),
           const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),

@@ -8,6 +8,7 @@ import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/screens/settings_screen.dart';
 import 'package:shashwat/screens/verse_screen.dart';
+import 'package:shashwat/screens/simple_home.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/theme.dart';
 import 'package:shashwat/widgets/listen_button.dart';
@@ -51,7 +52,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.mode, AppMode.simple);
     expect(find.text('Listen'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.byTooltip('Next'), findsOneWidget);
     // Simple mode shows no translation switch.
     expect(find.text('Translation mode'), findsNothing);
   });
@@ -76,10 +77,12 @@ void main() {
 
   testWidgets('home screens switch view in one tap, both ways', (tester) async {
     final state = await pump(tester, {'mode': 'full'});
+    // The view links end the page (D73).
+    await reachEnd(tester, find.text('Simple view'));
     await tester.tap(find.text('Simple view'));
     await tester.pumpAndSettle();
     expect(state.mode, AppMode.simple);
-    await tester.ensureVisible(find.text('Full view'));
+    await reachEnd(tester, find.text('Full view'));
     await tester.tap(find.text('Full view'));
     await tester.pumpAndSettle();
     expect(state.mode, AppMode.full);
@@ -94,7 +97,7 @@ void main() {
     await tester.tap(find.text('বাংলা'));
     await tester.pumpAndSettle();
     expect(state.language!.name, 'bn');
-    expect(find.text('পরের শ্লোক'), findsOneWidget);
+    expect(find.byTooltip('পরের শ্লোক'), findsOneWidget);
   });
 
   testWidgets('Read tab offers Full reading and Wisdom path', (tester) async {
@@ -152,7 +155,7 @@ void main() {
     tester,
   ) async {
     await pump(tester, {'mode': 'simple', 'language': 'bn'});
-    expect(find.text('পরের শ্লোক'), findsOneWidget);
+    expect(find.byTooltip('পরের শ্লোক'), findsOneWidget);
     expect(find.text('আজকের শ্লোক'), findsOneWidget);
     expect(find.textContaining('২.'), findsWidgets);
     // No Bengali translation yet: the English is labelled as a fallback.
@@ -162,18 +165,21 @@ void main() {
     );
   });
 
-  testWidgets('Simple mode: after Next the heading says Verse, no Today '
+  testWidgets('Simple mode: after Next the heading names the chapter, no Today '
       'button (D55), Previous goes back', (tester) async {
     await pump(tester, {'mode': 'simple'});
     expect(find.text("Today's verse"), findsOneWidget);
     expect(find.byIcon(Icons.today_outlined), findsNothing);
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.byTooltip('Next'));
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsNothing);
-    expect(find.text('Verse'), findsOneWidget);
+    // D73: the chapter's name, not a bare "Verse".
+    final label = tester.widget<VerseHeading>(find.byType(VerseHeading)).label;
+    expect(label, isNot('Verse'));
+    expect(label, contains(RegExp('[A-Za-z]{3}')));
     expect(find.byIcon(Icons.today_outlined), findsNothing);
     expect(find.text('Today'), findsNothing);
-    await tester.tap(find.text('Previous'));
+    await tester.tap(find.byTooltip('Previous'));
     await tester.pumpAndSettle();
     expect(find.text("Today's verse"), findsOneWidget);
   });
@@ -196,7 +202,7 @@ void main() {
     expect(find.text('Show less'), findsOneWidget);
     // Remembered across verses. The next verse opens at its top, so scroll
     // down to its Sanskrit.
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.byTooltip('Next'));
     await tester.pumpAndSettle();
     await tester.dragUntilVisible(
       find.text('Show less'),
@@ -250,7 +256,7 @@ void main() {
 
   testWidgets('Simple view has a Chapters button', (tester) async {
     await pump(tester, {'mode': 'simple'});
-    await tester.ensureVisible(find.byKey(const ValueKey('simple-chapters')));
+    await reachEnd(tester, find.byKey(const ValueKey('simple-chapters')));
     await tester.tap(find.byKey(const ValueKey('simple-chapters')));
     await tester.pumpAndSettle();
     expect(find.text('Chapters'), findsWidgets);
@@ -261,7 +267,7 @@ void main() {
     tester,
   ) async {
     final state = await pump(tester, {'mode': 'simple'});
-    await tester.ensureVisible(find.byKey(const ValueKey('simple-chapters')));
+    await reachEnd(tester, find.byKey(const ValueKey('simple-chapters')));
     await tester.tap(find.byKey(const ValueKey('simple-chapters')));
     await tester.pumpAndSettle();
     // The Wisdom path, then chapter 2, then a verse.
@@ -281,7 +287,8 @@ void main() {
     // Back on the one Simple screen: big Previous and Next, no app bar.
     expect(find.byType(VerseScreen), findsNothing);
     expect(find.byType(AppBar), findsNothing);
-    expect(find.byKey(const ValueKey('simple-chapters')), findsOneWidget);
+    expect(find.byType(SimpleHome), findsOneWidget);
+    expect(find.byTooltip('Next'), findsOneWidget);
   });
 
   testWidgets('the 1922 chip shows the classic translation', (tester) async {
@@ -313,13 +320,13 @@ void main() {
     expect(tester.getTopLeft(page).dx, x0);
     expect(state.lastVerseId, '2.47');
     // Next slides over and saves the move when it lands.
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.byTooltip('Next'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(state.lastVerseId, '2.47');
     await tester.pumpAndSettle();
     expect(state.lastVerseId, '2.54');
     expect(state.readVerses, contains('2.47'));
-    await tester.tap(find.text('Previous'));
+    await tester.tap(find.byTooltip('Previous'));
     await tester.pumpAndSettle();
     expect(state.lastVerseId, '2.47');
   });
@@ -329,7 +336,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final state = await pump(tester, {'mode': 'simple', 'last_verse': '2.47'});
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.byTooltip('Next'));
     await tester.pump();
     expect(state.lastVerseId, '2.54');
   });
@@ -400,4 +407,19 @@ void main() {
     expect(find.textContaining('8 Dec'), findsWidgets);
     expect(find.textContaining('7 Dec'), findsNothing);
   });
+}
+
+/// Scrolls the verse page down until [target] (at the page end) is built
+/// and on screen.
+Future<void> reachEnd(WidgetTester tester, Finder target) async {
+  await tester.scrollUntilVisible(
+    target,
+    200,
+    scrollable: find
+        .byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
 }

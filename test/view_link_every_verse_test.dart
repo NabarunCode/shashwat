@@ -61,7 +61,7 @@ void main() {
       readerPrefs(mode: 'full', lang: 'en', dark: false),
     );
     await _open(t, '2.47');
-    await t.tap(find.text('Next'));
+    await t.tap(find.byTooltip('Next'));
     await t.pumpAndSettle();
     final shown = s.lastVerseId;
     expect(shown, isNot('2.47'));
@@ -103,7 +103,10 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(link, findsOneWidget);
-    expect(t.getRect(link).bottom, lessThanOrEqualTo(listen.top));
+    // Reading down hides the bar (D73), so Listen sits lower now.
+    final listenNow = t.getRect(find.byType(ListenButton).last);
+    expect(listenNow.top, greaterThanOrEqualTo(listen.top));
+    expect(t.getRect(link).bottom, lessThanOrEqualTo(listenNow.top));
     await t.pumpAndSettle();
     await t.tap(link);
     await t.pumpAndSettle();

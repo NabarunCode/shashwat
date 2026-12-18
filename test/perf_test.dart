@@ -87,7 +87,7 @@ void main() {
       if (name == '_SimpleVersePage') built.add(name);
     };
     try {
-      await t.tap(find.text('Next').last);
+      await t.tap(find.byTooltip('Next').last);
       // The slide, up to just before it rests (the rest tells every other
       // screen what changed, which may rebuild more).
       for (var f = 0; f < 18; f++) {
@@ -118,7 +118,7 @@ void main() {
     }
     var start = Bleed.debugBakes;
     expect(start, greaterThan(0), reason: 'no picture was drawn');
-    await t.tap(find.text('Next').last);
+    await t.tap(find.byTooltip('Next').last);
     for (var f = 0; f < 30; f++) {
       await t.pump(const Duration(milliseconds: 16));
     }

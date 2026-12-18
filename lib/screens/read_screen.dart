@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/verse_frame.dart';
 import 'full_home.dart';
 import 'verse_screen.dart';
 
@@ -141,56 +142,60 @@ class ChapterScreen extends StatelessWidget {
     // One row per linked group (D10, D29).
     final rows = groupPages(library, verses).map((g) => g.first).toList();
     final read = AppScope.state(context).readVerses;
-    return Scaffold(
-      appBar: AppBar(title: Text(chapter.displayName(lang))),
-      // Full view keeps its bar on every reading screen (D52).
-      bottomNavigationBar: AppScope.state(context).mode == AppMode.full
-          ? const FullNavBar(closesRoute: true)
-          : null,
-      body: verses.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  l10n.chapterNotBundled,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Palette.muted, fontSize: 16),
+    return AutoHideLinks(
+      child: Scaffold(
+        appBar: AppBar(title: Text(chapter.displayName(lang))),
+        // Full view keeps its bar on every reading screen (D52).
+        bottomNavigationBar: AppScope.state(context).mode == AppMode.full
+            ? const HidingNavBar(child: FullNavBar(closesRoute: true))
+            : null,
+        body: verses.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    l10n.chapterNotBundled,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Palette.muted, fontSize: 16),
+                  ),
                 ),
-              ),
-            )
-          : ListView.separated(
-              itemCount: rows.length + 1,
-              separatorBuilder: (_, i) =>
-                  i == 0 ? const SizedBox.shrink() : const Divider(),
-              itemBuilder: (context, j) {
-                // The chapter summary and verse count head the list (D45).
-                if (j == 0) {
-                  final note = chapterNote(chapter.number, lang);
-                  return Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                    child: Text(
-                      [
-                        ?note,
-                        l10n.chapterVerses(context.digits(chapter.verseCount)),
-                      ].join('\n'),
-                      style: TextStyle(
-                        fontSize: 16,
-                        height: 1.4,
-                        color: Palette.muted,
+              )
+            : ListView.separated(
+                itemCount: rows.length + 1,
+                separatorBuilder: (_, i) =>
+                    i == 0 ? const SizedBox.shrink() : const Divider(),
+                itemBuilder: (context, j) {
+                  // The chapter summary and verse count head the list (D45).
+                  if (j == 0) {
+                    final note = chapterNote(chapter.number, lang);
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                      child: Text(
+                        [
+                          ?note,
+                          l10n.chapterVerses(
+                            context.digits(chapter.verseCount),
+                          ),
+                        ].join('\n'),
+                        style: TextStyle(
+                          fontSize: 16,
+                          height: 1.4,
+                          color: Palette.muted,
+                        ),
                       ),
-                    ),
+                    );
+                  }
+                  final i = j - 1;
+                  return VerseListTile(
+                    verse: rows[i],
+                    read: read.contains(rows[i].id),
+                    // Next runs on into the next chapter, as in Simple view (D46);
+                    // the header names the chapter of the verse on screen.
+                    onTap: () => openVerse(context, rows[i]),
                   );
-                }
-                final i = j - 1;
-                return VerseListTile(
-                  verse: rows[i],
-                  read: read.contains(rows[i].id),
-                  // Next runs on into the next chapter, as in Simple view (D46);
-                  // the header names the chapter of the verse on screen.
-                  onTap: () => openVerse(context, rows[i]),
-                );
-              },
-            ),
+                },
+              ),
+      ),
     );
   }
 }
@@ -300,38 +305,40 @@ class FavouritesScreen extends StatelessWidget {
       library,
       library.verses.where((v) => ids.contains(v.id)).toList(),
     ).map((g) => g.first).toList();
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.favourites)),
-      // Full view keeps its bar on every reading screen (D52).
-      bottomNavigationBar: AppScope.state(context).mode == AppMode.full
-          ? const FullNavBar(closesRoute: true)
-          : null,
-      body: verses.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  l10n.favouritesEmpty,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Palette.muted, fontSize: 16),
+    return AutoHideLinks(
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.favourites)),
+        // Full view keeps its bar on every reading screen (D52).
+        bottomNavigationBar: AppScope.state(context).mode == AppMode.full
+            ? const HidingNavBar(child: FullNavBar(closesRoute: true))
+            : null,
+        body: verses.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    l10n.favouritesEmpty,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Palette.muted, fontSize: 16),
+                  ),
+                ),
+              )
+            : ListView.separated(
+                itemCount: verses.length,
+                separatorBuilder: (_, _) => const Divider(),
+                itemBuilder: (context, i) => VerseListTile(
+                  verse: verses[i],
+                  showStar: false,
+                  read: state.readVerses.contains(verses[i].id),
+                  onTap: () => openVerse(
+                    context,
+                    verses[i],
+                    within: verses,
+                    title: l10n.favourites,
+                  ),
                 ),
               ),
-            )
-          : ListView.separated(
-              itemCount: verses.length,
-              separatorBuilder: (_, _) => const Divider(),
-              itemBuilder: (context, i) => VerseListTile(
-                verse: verses[i],
-                showStar: false,
-                read: state.readVerses.contains(verses[i].id),
-                onTap: () => openVerse(
-                  context,
-                  verses[i],
-                  within: verses,
-                  title: l10n.favourites,
-                ),
-              ),
-            ),
+      ),
     );
   }
 }

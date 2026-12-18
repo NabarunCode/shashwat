@@ -74,9 +74,9 @@ void main() {
       final state = await startApp(t, Phone.normal, _fresh(mode, 'en'));
       if (mode == 'full') await _openVerse(t);
       if (mode == 'simple') {
-        await t.tap(find.text('Next'));
+        await t.tap(find.byTooltip('Next'));
       } else {
-        await t.tap(find.text('Next'));
+        await t.tap(find.byTooltip('Next'));
       }
       await t.pumpAndSettle();
       expect(_hint, findsNothing);
