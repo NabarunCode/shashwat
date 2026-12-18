@@ -1,6 +1,6 @@
 """Gives the bundled Hind Siliguri fonts the Bengali digits of Noto Sans Bengali.
 
-Why (D69, 18 Dec 2026): Hind Siliguri draws the digit ১ short and hooked in
+Why (D70, 18 Dec 2026): Hind Siliguri draws the digit ১ short and hooked in
 Regular and SemiBold, so "১১%" or "২.১১" looked like the ১ came from a
 smaller font. Noto Sans Bengali's digits are the familiar Kolkata shapes, all
 one height, and tabular (one width), so a running percentage does not jitter.

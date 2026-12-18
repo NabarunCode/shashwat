@@ -1,6 +1,6 @@
 Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
 
-Used for the ten Bengali digits inside HindSiliguri-*.ttf (D69).
+Used for the ten Bengali digits inside HindSiliguri-*.ttf (D70).
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

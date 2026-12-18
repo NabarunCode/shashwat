@@ -1155,7 +1155,7 @@ Actions minutes for private repos ran out (D37). Standard runners are free
 for public repos. Still no secrets in the repo: keys live only in
 repository secrets and on his PC (D13, D42). Updates D7.
 
-### D69. Bengali digits drawn from Noto Sans Bengali; download resumes its percentage (18 Dec 2026)
+### D70. Bengali digits drawn from Noto Sans Bengali; download resumes its percentage (18 Dec 2026)
 Nabarun, 13 Dec: in Bengali the ১ in "১১%" looked like a smaller, different
 font. Cause: Hind Siliguri draws ১ short and hooked (Regular and SemiBold),
 lower than ২, ৪ and ৮. He approved, 18 Dec, after a now/proposed picture:

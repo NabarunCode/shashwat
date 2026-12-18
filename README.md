@@ -27,7 +27,7 @@ no tracking.
   `assets/data/`). Format: `docs/verse-data-format.md`.
 - `assets/fonts/`: Gotu, Hind and Hind Siliguri (SIL Open Font Licence),
   bundled so nothing is downloaded at runtime. Hind Siliguri carries Noto
-  Sans Bengali's ten digits (also OFL, D69); rebuild with
+  Sans Bengali's ten digits (also OFL, D70); rebuild with
   `tools/fonts/patch_bengali_digits.py`.
 
 Run it with Flutter 3.50 or newer:

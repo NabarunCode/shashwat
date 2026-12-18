@@ -18,7 +18,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   `docs/CHANGELOG.md`. Whether codes 29, 30 or 32 were uploaded since is
   not verified; update the CHANGELOG line after each upload.
 - **In progress (18 Dec):** Bengali digit ১ drawn full height and "Download
-  all audio" resumes its percentage (D69), PR on `claude/project-thread-1xgnst`.
+  all audio" resumes its percentage (D70), PR on `claude/project-thread-1xgnst`.
 - Tester count: 6 on the list when last checked (8 Dec); not verified since.
   Production access needs 12 or more opted in for 14 days in a row.
 
@@ -43,7 +43,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   walks every way into a verse in both views and all languages.
 - D51 (11 Dec): translation chips follow the language; Hindi and Bengali
   show Sanskrit and Plain only.
-- Planning docs, design mockups and the decisions log (D1 to D67, D69) on main.
+- Planning docs, design mockups and the decisions log (D1 to D67, D70) on main.
 - Code 26 main-paths review (11 Dec): 36 view, language, theme and size
   combinations stepped through with no layout errors. Fixed: Full view's
   Verse of the day kept playing the old verse after Next, Previous, a swipe

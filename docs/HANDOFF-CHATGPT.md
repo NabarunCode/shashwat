@@ -149,7 +149,7 @@ when an upload is wanted (D37). See `docs/STATUS.md` for the current picture.
   Bengali reader).
 - Every translation field must name its source id in `translation_sources`.
 - Fonts: Gotu, Hind, Hind Siliguri bundled (OFL; Hind Siliguri has Noto Sans
-  Bengali digits, D69). Never use the
+  Bengali digits, D70). Never use the
   `google_fonts` package (it downloads at runtime). Use ṃ, not ṁ.
 
 ## 8. Open work (good places to help)

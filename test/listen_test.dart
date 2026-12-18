@@ -164,7 +164,7 @@ void main() {
 
   test(
     'a stopped "Download all" resumes: kept files are skipped and the '
-    'percentage starts where it got to (D69)',
+    'percentage starts where it got to (D70)',
     () async {
       final paths = [
         for (var v = 1; v <= 10; v++) 'en/02/2.$v.opus',

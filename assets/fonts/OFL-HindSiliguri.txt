@@ -1,6 +1,6 @@
 Copyright (c) 2015 Indian Type Foundry (info@indiantypefoundry.com)
 Bengali digits (U+09E6 to U+09EF) in these files: Copyright 2025 The Noto
-Project Authors, OFL 1.1; see OFL-NotoSansBengali.txt (D69).
+Project Authors, OFL 1.1; see OFL-NotoSansBengali.txt (D70).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
