@@ -167,7 +167,7 @@ review adds a fresh-eyes reviewer with no build context
 Daily reminder (D59): Settings switch + time, notification carries the verse
 of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
 Share (D60): share icon beside the star on every verse heading sends a
-1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
+1080 px picture (now 9:16 full bleed, D69) (picture, Plain meaning, Sanskrit, diya + "Shashwat").
 Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Settings order (D62): Language, reminder, theme, Listen group, view, path,
@@ -179,6 +179,8 @@ Translation switch stays under the meaning (D64, his confirmation 12 Dec).
 One Chapters title (D65): Simple and Full both show the 24 px saffron
 "Chapters" heading; Simple's page keeps only Back in its bar.
 Repo public since 11 Dec (D67).
+Shared picture (D69, 18 Dec): full bleed at 9:16, 1080 x 1920, picture
+across the top; long groups step down in size, a few grow slightly taller.
 Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what
 replaced them.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.

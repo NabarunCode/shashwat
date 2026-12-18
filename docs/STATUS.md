@@ -92,6 +92,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Shared verse picture, full bleed at 9:16 (D69, 18 Dec): PR open,
+  waiting for Nabarun's OK on the pictures.
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.
 - Recruiting testers: need 12+ opted in for 14 days.

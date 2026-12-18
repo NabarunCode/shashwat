@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- A shared verse is now a tall picture that fills the phone, with the verse's picture across the top.
 
 ## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
