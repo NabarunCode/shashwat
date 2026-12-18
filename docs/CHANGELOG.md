@@ -22,6 +22,8 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 - Listen now pauses on a tap and carries on with the next tap.
 - Continue where you left off is now at the top of Read.
 - The reading path "Full reading" is now called "Every verse".
+- Bengali numbers are easier to read: the digit ১ is now as tall as the others.
+- Download all audio now shows how much is already saved when you start it again.
 
 ## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
