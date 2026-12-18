@@ -61,6 +61,11 @@ class Bleed {
   /// Soft copy of the picture behind everything, this strong.
   static const glowAlpha = 0.6;
 
+  /// Faded bands baked so far, all windows (test/bleed_test.dart checks a
+  /// slide or scroll bakes nothing new).
+  @visibleForTesting
+  static int debugBakes = 0;
+
   /// Scroll moves the picture at this share of the scroll speed (D63).
   static const parallax = 0.5;
 
@@ -265,6 +270,99 @@ class _RenderWindow extends RenderBox {
 
   ScrollPosition? scroll;
 
+  // The faded sharp band, baked once (see [_bake]).
+  ui.Image? _baked;
+  Object? _bakedFor;
+  Size? _lastBand;
+
+  /// [full] drawn to fill a [band]-sized box, its bottom (and top and
+  /// sides, when they are on screen) faded out, as one image at the
+  /// screen's own pixels. Made again only when the picture or size changes.
+  ui.Image _bake(
+    ui.Image full,
+    Size band,
+    double dpr, {
+    required bool topFade,
+    required bool sideFade,
+  }) {
+    final key = (full, band, dpr, topFade, sideFade);
+    final last = _lastBand;
+    _lastBand = band;
+    if (_baked != null && key != _bakedFor) {
+      final (f, b, d, t, s) =
+          _bakedFor! as (ui.Image, Size, double, bool, bool);
+      // Mid-slide the page shrinks a little (SwipePageEffect), so the band
+      // changes size every frame: stretch the last bake meanwhile, and bake
+      // again only once the size holds still (the next frame is asked for,
+      // so a resting page always ends up sharp, one to one).
+      if (f == full &&
+          d == dpr &&
+          t == topFade &&
+          s == sideFade &&
+          band != last) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _controller?.repaint(),
+        );
+        return _baked!;
+      }
+    }
+    if (_baked != null && key == _bakedFor) return _baked!;
+    final rect = Offset.zero & band;
+    final recorder = ui.PictureRecorder();
+    final c = Canvas(recorder)..scale(dpr);
+    c.saveLayer(rect, Paint());
+    paintImage(
+      canvas: c,
+      rect: rect,
+      image: full,
+      fit: BoxFit.cover,
+      alignment: const Alignment(0, 0.25),
+      filterQuality: FilterQuality.medium,
+    );
+    void mask(Alignment from, Alignment to, double edge, double length) {
+      if (length <= 0) return;
+      final stop = (edge / length).clamp(0.0, 1.0);
+      c.drawRect(
+        rect,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = LinearGradient(
+            begin: from,
+            end: to,
+            colors: const [Color(0x00000000), Color(0xFF000000)],
+            stops: [0, stop],
+          ).createShader(rect),
+      );
+    }
+
+    mask(Alignment.bottomCenter, Alignment.topCenter, 40, band.height);
+    if (topFade) {
+      mask(Alignment.topCenter, Alignment.bottomCenter, 48, band.height);
+    }
+    if (sideFade) {
+      mask(Alignment.centerLeft, Alignment.centerRight, 64, band.width);
+      mask(Alignment.centerRight, Alignment.centerLeft, 64, band.width);
+    }
+    c.restore();
+    final picture = recorder.endRecording();
+    _baked?.dispose();
+    _baked = picture.toImageSync(
+      math.max(1, (band.width * dpr).round()),
+      math.max(1, (band.height * dpr).round()),
+    );
+    picture.dispose();
+    _bakedFor = key;
+    Bleed.debugBakes++;
+    return _baked!;
+  }
+
+  @override
+  void dispose() {
+    _baked?.dispose();
+    _baked = null;
+    super.dispose();
+  }
+
   @override
   void attach(PipelineOwner owner) {
     super.attach(owner);
@@ -420,42 +518,32 @@ class _RenderBleed extends RenderBox {
       );
     }
 
-    // Sharp band, its edges faded into the soft copy.
+    // Sharp band, its edges faded into the soft copy. The faded band is
+    // baked into one image once per picture and size (no layer and no
+    // masks to run each frame), so a slide or scroll just draws it.
     if (fade > 0) {
-      canvas.saveLayer(band, Paint()..color = Color.fromRGBO(0, 0, 0, fade));
-      paintImage(
-        canvas: canvas,
-        rect: band,
-        image: full,
-        fit: BoxFit.cover,
-        alignment: const Alignment(0, 0.25),
-        filterQuality: FilterQuality.medium,
+      final baked = w._bake(
+        full,
+        Size(bw, h),
+        dpr,
+        topFade: needed - h > 0,
+        sideFade: bw < page.width,
       );
-      void mask(Alignment from, Alignment to, double edge, double length) {
-        if (length <= 0) return;
-        final stop = (edge / length).clamp(0.0, 1.0);
-        canvas.drawRect(
-          band,
-          Paint()
-            ..blendMode = BlendMode.dstIn
-            ..shader = LinearGradient(
-              begin: from,
-              end: to,
-              colors: const [Color(0x00000000), Color(0xFF000000)],
-              stops: [0, stop],
-            ).createShader(band),
-        );
-      }
-
-      mask(Alignment.bottomCenter, Alignment.topCenter, 40, band.height);
-      if (band.top > 0) {
-        mask(Alignment.topCenter, Alignment.bottomCenter, 48, band.height);
-      }
-      if (bw < page.width) {
-        mask(Alignment.centerLeft, Alignment.centerRight, 64, band.width);
-        mask(Alignment.centerRight, Alignment.centerLeft, 64, band.width);
-      }
-      canvas.restore();
+      // On whole screen pixels, one image pixel to one screen pixel, so
+      // the baked band is copied, not resampled a second time.
+      canvas.drawImageRect(
+        baked,
+        Offset.zero & Size(baked.width.toDouble(), baked.height.toDouble()),
+        Rect.fromLTWH(
+          (band.left * dpr).roundToDouble() / dpr,
+          (band.top * dpr).roundToDouble() / dpr,
+          (baked.width - bw * dpr).abs() < 1 ? baked.width / dpr : bw,
+          (baked.height - h * dpr).abs() < 1 ? baked.height / dpr : h,
+        ),
+        Paint()
+          ..color = Color.fromRGBO(0, 0, 0, fade)
+          ..filterQuality = FilterQuality.medium,
+      );
     }
 
     if (dark) {

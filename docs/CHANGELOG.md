@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Previous and Next feel lighter: the picture's soft edges are drawn once per verse, and Simple view no longer redraws the verses mid-slide.
 
 ## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
