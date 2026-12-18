@@ -1,5 +1,6 @@
 // Share as a picture (D60): the button sits beside the star on the verse
-// heading in both views, and makes a 1080 px wide PNG with the picture.
+// heading in both views, and makes a 1080 x 1920 PNG (9:16, D69) with the
+// picture running edge to edge across the top.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -109,10 +110,53 @@ void main() {
         return (await codec.getNextFrame()).image;
       });
       expect(image!.width, 1080);
-      expect(image.height, inInclusiveRange(900, 1500));
+      expect(image.height, 1920);
       Directory('build/samples').createSync(recursive: true);
       File('build/samples/share-$mode-$lang.png').writeAsBytesSync(sent!);
       await t.pumpAndSettle();
     });
   }
+
+  // Every verse and group in all three languages: the meaning steps down so
+  // the card stays 9:16; on 18 Dec five of the longest groups grew, and none
+  // past 2300 px (tallest 2202). Measured with the same fonts the app bundles.
+  testWidgets('every verse fits 9:16 or grows a little (D69)', (t) async {
+    final seen = <String>{};
+    final grown = <String>[];
+    var tallest = 0.0;
+    for (final v in library.verses) {
+      final group = library.groupOf(v);
+      if (!seen.add(group.first.id)) continue;
+      for (final lang in ContentLanguage.values) {
+        final card = shareCardFor(group, lang);
+        await t.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: OverflowBox(
+                alignment: Alignment.topLeft,
+                minWidth: 0,
+                maxWidth: ShareCard.width,
+                minHeight: 0,
+                maxHeight: 6000,
+                child: card,
+              ),
+            ),
+          ),
+        );
+        final h = t.getSize(find.byType(ShareCard)).height;
+        expect(h, greaterThanOrEqualTo(ShareCard.height));
+        if (h > ShareCard.height) grown.add('${group.first.id} ${lang.name}');
+        if (h > tallest) tallest = h;
+      }
+    }
+    // ignore: avoid_print
+    print(
+      'share cards taller than 9:16: ${grown.length} ($grown), '
+      'tallest ${tallest * 2} px',
+    );
+    expect(tallest * 2, lessThanOrEqualTo(2300));
+    expect(grown.length, lessThanOrEqualTo(6));
+  });
 }

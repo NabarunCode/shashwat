@@ -12,11 +12,15 @@ import '../data/models.dart';
 import '../data/mural_images.dart';
 import '../l10n/app_localizations.dart';
 
-/// Share a verse as a picture (D60): the verse's own picture (card or
-/// chapter mural), the Plain meaning in the reader's language, the Sanskrit
-/// in the reader's script and a small "Shashwat" line with the diya.
-/// 1080 px wide; the height follows the text, so there is no empty band.
-/// Always dark, whatever the app theme, so it looks the same in every chat.
+/// Share a verse as a picture (D60, D69): a tall 9:16 picture, 1080 x 1920
+/// px, so it fills the phone when someone taps it open in a chat. The
+/// verse's own picture (card or chapter mural) runs edge to edge across the
+/// top and melts into the night colour, like the app's full-bleed pictures
+/// (D63); below it the Plain meaning in the reader's language, the Sanskrit
+/// in the reader's script and a small "Shashwat" line with the diya. Long
+/// groups step down in size (see [steps]) and only grow taller than 9:16
+/// when even the smallest step does not fit. Always dark, whatever the app theme, so it looks
+/// the same in every chat.
 class ShareCard extends StatelessWidget {
   const ShareCard({
     super.key,
@@ -32,92 +36,180 @@ class ShareCard extends StatelessWidget {
   final String? sanskrit, picture;
   final bool bengali;
 
+  /// Logical size; painted at 2x, so 1080 x 1920 px.
   static const width = 540.0;
+  static const height = 960.0;
+
+  /// The picture band at its tallest. At 2x a 1024 px chapter mural is
+  /// shown at 1.48x and a 1408 px card at 1.08x, inside the 1.5x cap of D63.
+  static const pictureHeight = 380.0;
+
+  static const night = Color(0xFF071C1F);
+
+  /// Steps tried in order until the text fits 9:16: meaning size, Sanskrit
+  /// size, picture band height. The last step never goes below a meaning
+  /// of 21 (about 16 dp when the picture is opened on a phone); a group
+  /// that still does not fit makes the card taller instead.
+  static const steps = [
+    (36.0, 19.0, pictureHeight),
+    (33.0, 18.0, pictureHeight),
+    (29.0, 17.0, pictureHeight),
+    (26.0, 16.0, pictureHeight),
+    (26.0, 16.0, 300.0),
+    (23.0, 15.0, 300.0),
+    (21.0, 14.0, 270.0),
+  ];
+
+  static const _sidePad = 34.0;
+
+  String get _body => bengali ? 'HindSiliguri' : 'Hind';
+
+  TextStyle _style(
+    double size,
+    Color color, {
+    FontWeight? weight,
+    double height = 1.36,
+    String? family,
+  }) => TextStyle(
+    fontFamily: family ?? _body,
+    fontFamilyFallback: const ['HindSiliguri', 'Hind', 'Gotu'],
+    fontSize: size,
+    height: height,
+    fontWeight: weight,
+    color: color,
+  );
+
+  TextStyle _meaningStyle(double size) =>
+      _style(size, const Color(0xFFFFFFFF), weight: FontWeight.w600);
+
+  TextStyle _sanskritStyle(double size) =>
+      _style(size, const Color(0xFF9FBDBC), height: 1.65, family: 'Gotu');
+
+  static double _measure(String text, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: width - 2 * _sidePad);
+    final h = painter.height;
+    painter.dispose();
+    return h;
+  }
+
+  /// The first step whose text fits the 9:16 frame.
+  (double, double, double) get step {
+    for (final s in steps) {
+      final (meaningSize, sanskritSize, band) = s;
+      var text = 30.0 + 10 + _measure(meaning, _meaningStyle(meaningSize));
+      if (sanskrit != null) {
+        text += 22 + _measure(sanskrit!, _sanskritStyle(sanskritSize));
+      }
+      // Top 4 + bottom 30 padding, 24 gap and the 30 px diya line.
+      final needed = (picture == null ? 72 : band) + 4 + text + 24 + 30 + 30;
+      if (needed <= height) return s;
+    }
+    return steps.last;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final body = bengali ? 'HindSiliguri' : 'Hind';
-    TextStyle style(double size, Color color, {FontWeight? weight}) =>
-        TextStyle(
-          fontFamily: body,
-          fontFamilyFallback: const ['HindSiliguri', 'Hind', 'Gotu'],
-          fontSize: size,
-          height: 1.4,
-          fontWeight: weight,
-          color: color,
-        );
+    final (meaningSize, sanskritSize, band) = step;
     return SizedBox(
       width: width,
-      child: ColoredBox(
-        color: const Color(0xFF071C1F),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (picture != null) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: AspectRatio(
-                    aspectRatio: 2,
-                    child: Image.asset(picture!, fit: BoxFit.cover),
-                  ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: height),
+        child: IntrinsicHeight(
+          child: ColoredBox(
+            color: night,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: picture == null ? 72 : band,
+                  child: picture == null
+                      ? null
+                      : Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                              picture!,
+                              fit: BoxFit.cover,
+                              alignment: const Alignment(0, -0.1),
+                            ),
+                            const DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Color(0x00071C1F),
+                                    Color(0x00071C1F),
+                                    Color(0xB3071C1F),
+                                    night,
+                                  ],
+                                  stops: [0, 0.6, 0.85, 1],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                 ),
-                const SizedBox(height: 22),
-              ],
-              Text(
-                title,
-                style: style(
-                  22,
-                  const Color(0xFFF5A83A),
-                  weight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                meaning,
-                style: style(
-                  27,
-                  const Color(0xFFFFFFFF),
-                  weight: FontWeight.w600,
-                ),
-              ),
-              if (sanskrit != null) ...[
-                const SizedBox(height: 18),
-                Text(
-                  sanskrit!,
-                  style: style(
-                    16,
-                    const Color(0xFFC9DCDB),
-                  ).copyWith(fontFamily: 'Gotu', height: 1.6),
-                ),
-              ],
-              const SizedBox(height: 24),
-              Container(height: 1, color: const Color(0xFF2F5C62)),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      'assets/share/diya.png',
-                      width: 30,
-                      height: 30,
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      _sidePad,
+                      4,
+                      _sidePad,
+                      30,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Spacer(),
+                        Text(
+                          title,
+                          style: _style(
+                            21,
+                            const Color(0xFFF5A83A),
+                            weight: FontWeight.w700,
+                            height: 1.4,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(meaning, style: _meaningStyle(meaningSize)),
+                        if (sanskrit != null) ...[
+                          const SizedBox(height: 22),
+                          Text(sanskrit!, style: _sanskritStyle(sanskritSize)),
+                        ],
+                        const Spacer(flex: 2),
+                        const SizedBox(height: 24),
+                        Row(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.asset(
+                                'assets/share/diya.png',
+                                width: 30,
+                                height: 30,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              appName,
+                              style: _style(
+                                16,
+                                const Color(0xFF63C6CB),
+                                weight: FontWeight.w700,
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    appName,
-                    style: style(
-                      16,
-                      const Color(0xFF63C6CB),
-                      weight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -155,7 +247,8 @@ ShareCard shareCardFor(List<Verse> group, ContentLanguage lang) {
   );
 }
 
-/// Paints [card] off screen into PNG bytes at 2x (1080 px wide).
+/// Paints [card] off screen into PNG bytes at 2x (1080 x 1920 px, taller
+/// only for a group too long to fit).
 Future<Uint8List> renderShareCard(BuildContext context, ShareCard card) async {
   final view = View.of(context);
   // Pictures must be decoded before the one off-screen frame is painted.
@@ -170,7 +263,7 @@ Future<Uint8List> renderShareCard(BuildContext context, ShareCard card) async {
     configuration: const ViewConfiguration(
       logicalConstraints: BoxConstraints(
         maxWidth: ShareCard.width,
-        maxHeight: 4000,
+        maxHeight: 6000,
       ),
     ),
   );
