@@ -181,6 +181,9 @@ One Chapters title (D65): Simple and Full both show the 24 px saffron
 Repo public since 11 Dec (D67).
 Side margins stay 20 dp (his call 18 Dec, D72); the bleed's faded band is
 baked once per verse, never redrawn per frame (test/perf_test.dart).
+View link (D71): "Simple view" under Listen on every Full verse screen,
+opening Simple on that verse; on phones under 720 dp or at big text it
+ends the page.
 Reader changes (D68, 18 Dec): at big text the view link moves to the page
 end and, under 720 dp, the picture slot folds away; Listen tap pauses
 (Stop in the notification); Continue card on top of Full's Read tab;

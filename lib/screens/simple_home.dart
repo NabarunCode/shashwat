@@ -203,7 +203,7 @@ class _SimpleHomeState extends State<SimpleHome> {
       );
     }
 
-    final compact = VerseFrame.linkAtEnd(context);
+    final compact = VerseFrame.linkAtEnd(context, whenShort: false);
     void goPrev() => slideBy(-1);
     void goNext() => slideBy(1);
 
@@ -467,7 +467,7 @@ class _SimpleVersePage extends StatelessWidget {
               ),
             ),
           ],
-          if (VerseFrame.linkAtEnd(context)) ...[
+          if (VerseFrame.linkAtEnd(context, whenShort: false)) ...[
             const SizedBox(height: 8),
             const ViewLink(toSimple: false),
           ],
