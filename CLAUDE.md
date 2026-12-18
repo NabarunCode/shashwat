@@ -167,7 +167,7 @@ review adds a fresh-eyes reviewer with no build context
 Daily reminder (D59): Settings switch + time, notification carries the verse
 of the day; each open plans days 1, 2, 3, 5, 7 (inexact), then stops.
 Share (D60): share icon beside the star on every verse heading sends a
-1080 px picture (picture, Plain meaning, Sanskrit, diya + "Shashwat").
+1080 px picture (now 9:16 full bleed, D69) (picture, Plain meaning, Sanskrit, diya + "Shashwat").
 Wheel motion (D61): a newly finished chapter's spoke draws itself once when
 the wheel is on screen (saffron over teal, one ring glow); off with Remove animations.
 Settings order (D62): Language, reminder, theme, Listen group, view, path,
@@ -183,6 +183,8 @@ Reader changes (D68, 18 Dec): at big text the view link moves to the page
 end and, under 720 dp, the picture slot folds away; Listen tap pauses
 (Stop in the notification); Continue card on top of Full's Read tab;
 path "Full reading" renamed "Every verse".
+Shared picture (D69, 18 Dec): full bleed at 9:16, 1080 x 1920, picture
+across the top; long groups step down in size, a few grow slightly taller.
 Bengali digits from Noto Sans Bengali inside the bundled Hind Siliguri
 (tall ১), and "Download all audio" resumes its percentage (D70, 18 Dec).
 Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what
