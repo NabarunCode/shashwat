@@ -52,7 +52,9 @@ class Entry {
 }
 
 final fullEntries = [
-  Entry('Continue where you left off', 0, (t) async {
+  // On top of the Read tab since D68.
+  Entry('Continue where you left off', 1, (t) async {
+    await _tapVisible(t, find.byIcon(Icons.menu_book_outlined));
     await _tap(t, find.byIcon(Icons.bookmark_outline));
   }),
   Entry('Read the full passage', 0, (t) async {

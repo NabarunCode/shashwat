@@ -283,7 +283,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pathLabel => 'पढ़ने का रास्ता';
 
   @override
-  String get pathFull => 'पूरा पाठ';
+  String get pathFull => 'हर श्लोक';
 
   @override
   String get pathWisdom => 'मूल सीख';
@@ -490,7 +490,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get listenStop => 'रोकें';
+  String get listenPause => 'रोकें';
 
   @override
   String get listenResume => 'आगे सुनें';

@@ -461,18 +461,30 @@ void main() {
       );
     }
 
-    testWidgets('short screen, 1.75x text: smaller picture (D29)', (t) async {
+    // Below D68's fold (app x system text under 1.6): tiny phone, 1.5x.
+    testWidgets('short screen, 1.5x text: smaller picture (D29)', (t) async {
       await startApp(
         t,
-        Phone.small,
-        readerPrefs(mode: 'simple', lang: 'bn', dark: true, textStep: 3),
+        Phone.tiny,
+        readerPrefs(mode: 'simple', lang: 'bn', dark: true, textStep: 2),
       );
-      checkPicture(t, 'simple small 1.75x', textScale: 1.75);
+      checkPicture(t, 'simple tiny 1.5x', textScale: 1.5);
       expect(
         find.byKey(const ValueKey('picture-dark-dim')),
         findsWidgets,
         reason: 'dark mode dims the picture (D29)',
       );
+    });
+
+    // D68: big text (app x system >= 1.6) on a short phone folds the slot
+    // away; the picture still runs behind the header and heading.
+    testWidgets('short screen, 1.75x text: slot folds away (D68)', (t) async {
+      await startApp(
+        t,
+        Phone.small,
+        readerPrefs(mode: 'simple', lang: 'bn', dark: true, textStep: 3),
+      );
+      expect(t.getSize(find.byType(PictureCard).first).height, 0);
     });
 
     test('locked numbers match the app (D26, D29)', () {

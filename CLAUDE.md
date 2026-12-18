@@ -181,6 +181,10 @@ One Chapters title (D65): Simple and Full both show the 24 px saffron
 Repo public since 11 Dec (D67).
 Side margins stay 20 dp (his call 18 Dec, D72); the bleed's faded band is
 baked once per verse, never redrawn per frame (test/perf_test.dart).
+Reader changes (D68, 18 Dec): at big text the view link moves to the page
+end and, under 720 dp, the picture slot folds away; Listen tap pauses
+(Stop in the notification); Continue card on top of Full's Read tab;
+path "Full reading" renamed "Every verse".
 Bengali digits from Noto Sans Bengali inside the bundled Hind Siliguri
 (tall ১), and "Download all audio" resumes its percentage (D70, 18 Dec).
 Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what

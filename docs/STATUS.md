@@ -104,6 +104,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   fades every frame, and Simple's Next no longer rebuilds both verses
   mid-slide. Guards in `test/perf_test.dart`. Side margins stay at 20 dp
   (he preferred them after seeing 16 and 12 dp).
+- Reader changes from ChatGPT's review (D68, 18 Dec): more meaning at big
+  text, Pause, Continue on Read, "Every verse" path. PR open.
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.
 - Recruiting testers: need 12+ opted in for 14 days.

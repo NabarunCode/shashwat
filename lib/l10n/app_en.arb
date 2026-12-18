@@ -206,7 +206,7 @@
   "themeDark": "Dark",
   "themeLight": "Light",
   "pathLabel": "Reading path",
-  "pathFull": "Full reading",
+  "pathFull": "Every verse",
   "pathWisdom": "Wisdom path",
   "pathFullHint": "Every verse, in order, with the story around it.",
   "pathWisdomHint": "The core of the Gita, without the scene-setting. A shorter read.",
@@ -339,7 +339,7 @@
       }
     }
   },
-  "listenStop": "Stop",
+  "listenPause": "Pause",
   "listenResume": "Resume",
   "@listenResume": {
     "description": "Listen button while paused from the notification or by a phone call; a tap carries on."

@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models.dart';
 import '../data/verse_library.dart';
 import '../data/verse_text.dart';
-import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/bleed.dart';
@@ -204,6 +203,7 @@ class _SimpleHomeState extends State<SimpleHome> {
       );
     }
 
+    final compact = VerseFrame.linkAtEnd(context);
     void goPrev() => slideBy(-1);
     void goNext() => slideBy(1);
 
@@ -334,24 +334,10 @@ class _SimpleHomeState extends State<SimpleHome> {
                               label: Text(l10n.chaptersButton),
                             ),
                           ),
-                          Expanded(
-                            child: TextButton.icon(
-                              style: TextButton.styleFrom(
-                                foregroundColor: Palette.muted,
-                                minimumSize: const Size.fromHeight(48),
-                                textStyle: TextStyle(
-                                  fontFamily: bodyFontOf(context),
-                                  fontSize: 17,
-                                ),
-                              ),
-                              onPressed: () => state.mode = AppMode.full,
-                              icon: const Icon(
-                                Icons.auto_stories_outlined,
-                                size: 20,
-                              ),
-                              label: Text(l10n.switchToFull),
-                            ),
-                          ),
+                          // Big text: at the end of the
+                          // page instead (D68).
+                          if (!compact)
+                            const Expanded(child: ViewLink(toSimple: false)),
                         ],
                       ),
                     ],
@@ -480,6 +466,10 @@ class _SimpleVersePage extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ),
+          ],
+          if (VerseFrame.linkAtEnd(context)) ...[
+            const SizedBox(height: 8),
+            const ViewLink(toSimple: false),
           ],
           const SizedBox(height: 24),
         ],
