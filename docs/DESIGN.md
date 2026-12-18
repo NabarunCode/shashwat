@@ -306,7 +306,8 @@ favourite. Tap → S9, swiping within this list.
   exactly where S2's do, right margin 20 dp, D56): back; the list name in saffron 17 px (passage,
   feeling, Favourites), else the chapter of the verse on screen, changing
   as you swipe; Language, A+ and Settings as 56 dp round header buttons,
-  same as S2 and S3 (D25, D44, D46). No view-switch icon.
+  same as S2 and S3 (D25, D44, D46). No view-switch icon in the bar;
+  the "Simple view" link is under Listen (D71).
 - **Body** (swipes like S2, each page scrolls): verse heading as on S2
   ("Verse" label, number 26 px x size, star; number row at least 48 dp) →
   picture (radius 20, D56) → "Read together: 1.26 to 1.30" for groups →
@@ -316,7 +317,11 @@ favourite. Tap → S9, swiping within this list.
   margins; the bottom fades only while there is more below (D56) → roman line 15 px italic
   (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
 - **Bottom bar**: same as S2 (D46), under the same line (D56): Previous (outlined) and Next (filled
-  saffron), 56 dp high, 19 px, side by side; Listen full width under them.
+  saffron), 56 dp high, 19 px, side by side; Listen full width under them;
+  under Listen the muted "Simple view" link (17 px, 48 dp), as on S3 (D71).
+  At big text or on a phone under 720 dp it ends the page instead (D68,
+  D71). Tapping it opens Simple on the verse on screen, keeping a list.
+  A swipe that starts on these buttons steps the verse too.
   Under them, Full view's own bar: Verse of the day · Read · Feelings (D52).
 - **Swipe range**: from a chapter, Next runs on into the next chapter, as
   on S2 (D46). From a passage, a feeling or Favourites it stays in that

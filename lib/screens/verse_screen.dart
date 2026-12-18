@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart' show Drag;
 import 'package:material_ui/material_ui.dart';
 
 import '../audio/listen_controller.dart';
@@ -106,8 +107,23 @@ List<List<Verse>> groupPages(VerseLibrary library, List<Verse> list) {
 class _VerseScreenState extends State<VerseScreen> {
   late List<List<Verse>> _pages;
   late PageController _controller;
+
+  /// A swipe that starts on the pinned controls moves the pages too, as on
+  /// Daily verse and Simple (D54): the strip hands its drag to the pager.
+  Drag? _stripDrag;
   late int _page;
   bool _ready = false;
+
+  /// "Simple view" (D71): Simple opens on the verse on screen, keeping a
+  /// passage or list in its own order, as a pick in Simple does (D44).
+  void _toSimple() {
+    final state = AppScope.state(context);
+    ListenScope.read(context)?.stop();
+    state.simpleScope = widget.within?.map((v) => v.id).toList();
+    state.lastVerseId = _pages[_page].first.id;
+    // Like Settings: the new view's home, with nothing left above it.
+    Navigator.of(context).popUntil((r) => r.isFirst);
+  }
 
   @override
   void didChangeDependencies() {
@@ -207,49 +223,69 @@ class _VerseScreenState extends State<VerseScreen> {
     final l10n = context.l10n;
     final group = _pages[_page];
     final full = AppScope.state(context).mode == AppMode.full;
-    final controls = SafeArea(
-      // The same divider over the controls as Simple view (D56).
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Divider(height: 1, thickness: 1, color: Palette.line),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              VerseFrame.side,
-              VerseFrame.controlsTop,
-              VerseFrame.side,
-              VerseFrame.controlsBottom,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: BigButton(
-                        label: l10n.previousVerse,
-                        border: Palette.line,
-                        onTap: _page > 0 ? () => _go(-1) : null,
+    final controls = GestureDetector(
+      key: const ValueKey('verse-controls-swipe'),
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: (d) =>
+          _stripDrag = _controller.position.drag(d, () => _stripDrag = null),
+      onHorizontalDragUpdate: (d) => _stripDrag?.update(d),
+      onHorizontalDragEnd: (d) => _stripDrag?.end(d),
+      onHorizontalDragCancel: () => _stripDrag?.cancel(),
+      child: SafeArea(
+        // The same divider over the controls as Simple view (D56).
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Divider(height: 1, thickness: 1, color: Palette.line),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                VerseFrame.side,
+                VerseFrame.controlsTop,
+                VerseFrame.side,
+                VerseFrame.controlsBottom,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: BigButton(
+                          label: l10n.previousVerse,
+                          border: Palette.line,
+                          onTap: _page > 0 ? () => _go(-1) : null,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: BigButton(
-                        label: l10n.nextVerse,
-                        border: Palette.saffron,
-                        primary: true,
-                        onTap: _page < _pages.length - 1 ? () => _go(1) : null,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: BigButton(
+                          label: l10n.nextVerse,
+                          border: Palette.saffron,
+                          primary: true,
+                          onTap: _page < _pages.length - 1
+                              ? () => _go(1)
+                              : null,
+                        ),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  ListenButton(big: true, group: group),
+                  // Every verse screen has the view link under Listen, like
+                  // Daily verse and Simple (D71); big text moves it to the
+                  // end of the page (D68).
+                  if (full && !VerseFrame.linkAtEnd(context))
+                    ViewLink(
+                      key: const ValueKey('verse-to-simple'),
+                      toSimple: true,
+                      before: _toSimple,
                     ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                ListenButton(big: true, group: group),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     return BleedBackdrop(
@@ -338,6 +374,7 @@ class _VerseScreenState extends State<VerseScreen> {
                     child: _VersePage(
                       group: _pages[i],
                       inList: widget.within != null,
+                      toSimple: full ? _toSimple : null,
                     ),
                   ),
                 ),
@@ -367,8 +404,12 @@ class _VerseScreenState extends State<VerseScreen> {
 }
 
 class _VersePage extends StatelessWidget {
-  const _VersePage({required this.group, this.inList = false});
+  const _VersePage({required this.group, this.inList = false, this.toSimple});
   final List<Verse> group;
+
+  /// Set in Full view: the view link at the end of the page at big text
+  /// (D68, D71) switches to Simple on this verse.
+  final VoidCallback? toSimple;
 
   /// Opened inside a passage or list: no link to a passage then (D55).
   final bool inList;
@@ -541,6 +582,14 @@ class _VersePage extends StatelessWidget {
                     meaning: w.meaning[lang.name] ?? w.meaning['en'] ?? '',
                   ),
               ],
+            ),
+          ],
+          if (toSimple != null && VerseFrame.linkAtEnd(context)) ...[
+            const SizedBox(height: 8),
+            ViewLink(
+              key: const ValueKey('verse-to-simple'),
+              toSimple: true,
+              before: toSimple,
             ),
           ],
         ],

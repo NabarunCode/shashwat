@@ -715,6 +715,8 @@ chose the tanpura drone ("tanpura drone it is .. plz lock it", 10 Dec).
   downloaded once and kept on the phone like the verse audio.
 
 ### D44. Two views only: one verse screen per view (10 Dec 2026)
+> **Now, partly replaced:** the "Simple view" link is under Listen on every Full verse screen (D71).
+
 On code 21 Nabarun opened Simple > Chapters > Wisdom path > a verse and got
 the Full view's verse page, with different buttons and a "Tt" icon that
 jumped back to Simple ("do we have 3 different views? I am really
@@ -1176,6 +1178,29 @@ after before/after pictures ("all approved").
   at the last verse, so its Chapters page has none (it would repeat Back).
 - The reading path "Full reading" is now "Every verse" (hi हर श्लोक, bn সব
   শ্লোক), so "Full" means only the view. Chosen over an extra explainer line.
+
+### D71. "Simple view" under Listen on every verse screen (18 Dec 2026)
+Nabarun opened a verse from Read and found no way to Simple view: it was
+only on Daily verse and in Settings ("isn't it more intuitive?"). D44 had
+removed the bare "Tt" icon from the verse screen (S9) and kept the
+labelled link on Daily verse only. After a short UI/UX and PM review and
+before/after pictures, he chose "Yes, every verse screen" (decision card).
+- One rule for both views: the view link sits under Listen. Simple has
+  "Full view" there; Full's Daily verse and now every Full verse screen
+  (from Read, Feelings, Favourites, a passage, Continue) have "Simple
+  view". Not on the list pages, not in the header: switching is rare and
+  Settings has it too.
+- The link opens Simple on the verse on screen, after any swipes; from a
+  passage, a feeling or Favourites, Simple keeps that list (as D44 picks).
+- On any phone under 720 dp the Full link also moves to the end of the
+  page, as at big text (D68): on a 320 x 568 phone at 1x the pinned link
+  left no meaning line at all. Simple keeps its link beside Chapters
+  there, since that row stays anyway (moving it would gain nothing).
+- A swipe that starts on the verse screen's pinned buttons now steps the
+  verse, as on Daily verse (D54); the parity test caught the gap.
+- Check: test/view_link_every_verse_test.dart. The control-purpose
+  allow-list gains one line: the view link shows the same verse on purpose.
+- Updates D44 and D55.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

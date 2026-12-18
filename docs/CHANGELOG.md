@@ -22,6 +22,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 - Listen now pauses on a tap and carries on with the next tap.
 - Continue where you left off is now at the top of Read.
 - The reading path "Full reading" is now called "Every verse".
+- Every verse now has the Simple view link under Listen, not only the daily verse.
 
 ## 1.1.32 (code 32), 12 Dec 2026
 - Settings reordered: reminder and listening first.
