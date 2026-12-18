@@ -18,7 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Previous, Listen and Next now share one row, so more of the verse shows. The page names its chapter.
+- Previous, Listen and Next share one row and the bottom bar hides while you read, so more of the verse shows.
 
 ## 1.1.45 (code 33), 18 Dec 2026
 - A shared verse is now a tall picture that fills the phone.

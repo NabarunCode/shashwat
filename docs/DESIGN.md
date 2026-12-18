@@ -225,8 +225,12 @@ Three fixed bands; only the middle one moves.
      big quiet button, 56 dp, filling the middle; **Next**, a 56 dp square
      arrow (filled saffron, the one main button). The arrows' names are
      their tooltip and TalkBack label. Disabled at the ends.
-   - "Chapters" (teal) → S6 and "Full view" (muted) → S3, 48 dp each, end
-     the page (D73), under the passage link.
+   - "Chapters" (teal) → S6 and "Full view" (muted) → S3, 48 dp each,
+     under Listen (no padding below: their 48 dp is the room). Big text:
+     Full view ends the page (D68).
+   - See-through round arrows (36 dp in a 48 dp target) at the picture's
+     sides step the verse; they scroll with the picture, are gone where the
+     slot folds, and TalkBack skips them (D73).
 
 Moving on with Next or a swipe marks the verse read and saves it as the
 last verse. Previous does not mark it read.
@@ -242,10 +246,11 @@ same widget and stays put; the verse and the cards under it scroll with
 above the bar, same order, sizes and colours as S2's controls (D55, D73):
 1. Header (`HomeHeader`, D56): "Shashwat" 28 px saffron, date 16 px;
    Language, A+, Settings 56 dp, top-aligned, 20 dp margins. Pinned.
-2. (D55) No "Simple view" chip here: a muted "Simple view" link ends the
-   card, as Simple's "Full view" ends its page (D73). With big text (app x
-   system text 1.6 or more) on phones under 720 dp the picture slot folds
-   away (the picture still shows behind the header and heading) (D68).
+2. (D55) No "Simple view" chip here: a muted "Simple view" link sits under
+   Listen in the pinned controls, where Simple keeps "Full view". With big
+   text (app x system text 1.6 or more) or under 720 dp it ends the page
+   instead, and at big text under 720 dp the picture slot folds away (the
+   picture still shows behind the header and heading) (D68, D71).
 3. (D68) No Continue card here: it is at the top of the Read tab (S4).
 4. **Daily verse** (no card or border around it, D56; sits on the page as
    on S2):
@@ -279,7 +284,7 @@ above the bar, same order, sizes and colours as S2's controls (D55, D73):
      keeps the week." Never resets, never scolds.
 6. No "Hard day?" row (removed D48: the Feelings tab is the way in).
 
-Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23).
+Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23). It slides down while the reader scrolls down and comes back on any scroll up, at the top or on a new verse, on every Full screen that has it (D73).
 
 ### S4 Read tab / S6 Chapters
 1. "Chapters" title 24 px saffron in both (D65); S6's app bar holds only Back.
@@ -312,7 +317,7 @@ favourite. Tap → S9, swiping within this list.
 - **Body** (swipes like S2, each page scrolls): verse heading as on S2
   (label = the list name: passage, feeling, Favourites, else the chapter
   of the verse on screen, changing as you swipe, D73; number 26 px x size, star; number row at least 48 dp) →
-  picture (radius 20, D56) → "Read together: 1.26 to 1.30" for groups →
+  picture (radius 20, D56; see-through arrows at its sides, D73) →
   speaker ("Krishna said", saffron) → translation mode switch → text
   22 px at 1x like S2 (group verses carry their own small teal numbers) →
   credit 17 px for the 1922 translation only (D73) → Sanskrit 20 px x size like S2 (selectable); 20 dp
@@ -320,8 +325,10 @@ favourite. Tap → S9, swiping within this list.
   (if switched on) → "Word meanings" chips (Sanskrit word + meaning).
 - **Bottom bar**: same as S2 (D46, D73), under the same line (D56): one
   row, Previous arrow, Listen, Next arrow (filled saffron), all 56 dp.
-  The muted "Simple view" link (17 px, 48 dp) ends the page (D71, D73).
-  Tapping it opens Simple on the verse on screen, keeping a list.
+  Under it the muted "Simple view" link (17 px, 48 dp), as on S3 (D71).
+  At big text or on a phone under 720 dp it ends the page instead (D68,
+  D71). Tapping it opens Simple on the verse on screen, keeping a list.
+  Full's bar slides down while reading down, back on scroll up (D73).
   A swipe that starts on these buttons steps the verse too.
   Under them, Full view's own bar: Verse of the day · Read · Feelings (D52).
 - **Swipe range**: from a chapter, Next runs on into the next chapter, as

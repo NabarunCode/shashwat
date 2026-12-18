@@ -1251,28 +1251,39 @@ picture (goldens moved by at most 1/255). Simple's Next no longer rebuilds
 both verses mid-slide (page widgets reused). Guards: `test/perf_test.dart`.
 Device timings not measured (no phone profiling from the cloud).
 
-### D73. One row of verse controls, links at the page end, Shashwat header (18 Dec 2026)
+### D73. One row of verse controls, arrows on the picture, bar hides while reading (18 Dec 2026)
 On 18 Dec Nabarun found that Full view showed about one line of the verse
-on his phone. He steered the fix himself (symmetric arrows, the app name on
-top, the chapter name where "Verse" was, no credit line) and said "go".
+on his phone. He steered the fix himself over several rounds of pictures
+(symmetric arrows, the app name on top, the chapter name where "Verse"
+was, no credit line, the view link back under Listen, no "Read together",
+the bar hiding while reading) and agreed each.
 - Every verse screen (Simple home, Full's Daily verse, the verse page)
   pins ONE row: a 56 dp square Previous arrow (outlined), Listen in the
-  middle, a 56 dp square Next arrow (filled saffron, still the main
-  button). The arrows carry "Previous"/"Next" as tooltip and TalkBack
-  label. Listen in that row is 56 dp tall (was 52).
-- Chapters and "Full view" (Simple) and "Simple view" (Full) end the page
-  on every screen size; nothing is left to auto-hide, so the auto-hide
-  draft is dropped.
-- The verse page header shows "Shashwat" (28 px saffron, as on the home
-  screens) after Back, no date. The orange label above the verse number
-  names the chapter, or the list it came from (passage, feeling,
-  Favourites); Simple names the chapter too, "Today's verse" stays.
-- No "Translation: Shashwat translation" line under our own meaning; the
-  1922 translation keeps its credit. Sources stay in About the texts.
-- Measured on a 393 x 800 phone at text 1.3: about 2 more meaning lines
-  above the buttons in English, the whole of 2.4 in Bengali. His real
-  phone not verified.
-- "Show full verse" tap area raised from 40 to 48 px (D23), now on screen.
+  middle (56 dp), a 56 dp square Next arrow (filled saffron, still the
+  main button). The arrows carry "Previous"/"Next" as tooltip and
+  TalkBack label.
+- Two small see-through round arrows sit at the picture's sides: a swipe
+  hint that also steps on a tap. They scroll away with the picture, never
+  over the text, and are left out where the picture slot folds (D68).
+  TalkBack skips them (the row says the same). A swipe works anywhere.
+- The view link ("Simple view" / Simple's Chapters and "Full view") stays
+  under Listen, as D55/D71; big text or a short phone still moves it to
+  the page end (D68, D71). 12 dp less padding under it.
+- Full view's bottom bar (Daily verse, Read, Feelings) slides down out of
+  the way while the reader scrolls down, and comes back on any scroll up,
+  at the top or on a new verse; every Full screen with the bar does the
+  same (Daily verse, Read, Feelings, chapter lists, Favourites, verse
+  page). With Remove animations it just goes. About 68 dp more text.
+  Simple view has no bar. The draft that hid the view link instead was
+  dropped (he meant the bar).
+- The verse page header shows "Shashwat" (28 px saffron) after Back, no
+  date. The orange label above the verse number names the chapter, or the
+  list it came from; Simple names the chapter too ("Today's verse" stays).
+- No "Translation: Shashwat translation" line under our own meaning (1922
+  keeps its credit) and no "Read together: 1.2 to 1.3" line (the heading
+  shows the range).
+- "Show full verse" tap area raised from 40 to 48 px (D23).
 - Checks: test/simple_full_parity_test.dart (arrows alike, Listen between
-  them on one row), view diff allow-lines for the label and the Back-shifted
-  app name. Updates D23, D55, D68 and D71 (link placement).
+  them), test/auto_hide_links_test.dart (bar hides and returns, reduced
+  motion, picture arrows step), view diff allow-lines for the label and the
+  Back-shifted app name. Updates D23, D52, D55, D68 and D71.

@@ -234,35 +234,39 @@ class _SimpleHomeState extends State<SimpleHome> {
                       controller: controller,
                       hasNext: hasNext,
                       // Two fingers change the text size (D41); one swipes.
-                      child: PinchTextSize(
-                        child: _chain.listen(
-                          child: PageView.builder(
-                            // A new pager (list changed, or Today) needs a new
-                            // scroll position: an old one would keep its place.
-                            key: ObjectKey(controller),
-                            controller: controller,
-                            // PageView's own snapping would override ours and
-                            // round from the in-flight position, so a quick
-                            // second flick was lost (code 28). Ours snaps.
-                            pageSnapping: false,
-                            physics: VersePagePhysics(chain: _chain),
-                            itemCount: _pages.length,
-                            onPageChanged: (i) => landed(i),
-                            itemBuilder: (context, i) =>
-                                _pageWidgets.putIfAbsent(
-                                  i,
-                                  () => SwipePageEffect(
-                                    key: ValueKey(
-                                      'simple-page-${_pages[i].first.id}',
-                                    ),
-                                    controller: controller,
-                                    index: i,
-                                    child: _SimpleVersePage(
-                                      group: _pages[i],
-                                      today: today,
+                      child: VerseSteps(
+                        onPrev: hasPrev ? goPrev : null,
+                        onNext: hasNext ? goNext : null,
+                        child: PinchTextSize(
+                          child: _chain.listen(
+                            child: PageView.builder(
+                              // A new pager (list changed, or Today) needs a new
+                              // scroll position: an old one would keep its place.
+                              key: ObjectKey(controller),
+                              controller: controller,
+                              // PageView's own snapping would override ours and
+                              // round from the in-flight position, so a quick
+                              // second flick was lost (code 28). Ours snaps.
+                              pageSnapping: false,
+                              physics: VersePagePhysics(chain: _chain),
+                              itemCount: _pages.length,
+                              onPageChanged: (i) => landed(i),
+                              itemBuilder: (context, i) =>
+                                  _pageWidgets.putIfAbsent(
+                                    i,
+                                    () => SwipePageEffect(
+                                      key: ValueKey(
+                                        'simple-page-${_pages[i].first.id}',
+                                      ),
+                                      controller: controller,
+                                      index: i,
+                                      child: _SimpleVersePage(
+                                        group: _pages[i],
+                                        today: today,
+                                      ),
                                     ),
                                   ),
-                                ),
+                            ),
                           ),
                         ),
                       ),
@@ -276,7 +280,8 @@ class _SimpleHomeState extends State<SimpleHome> {
                     VerseFrame.side,
                     VerseFrame.controlsTop,
                     VerseFrame.side,
-                    VerseFrame.controlsBottom,
+                    // The links' own 48 dp give the room below (D73).
+                    0,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -288,6 +293,10 @@ class _SimpleHomeState extends State<SimpleHome> {
                         onNext: hasNext ? goNext : null,
                         listen: ListenButton(big: true, group: group),
                       ),
+                      // Chapters and Full view, one tap each, under
+                      // Listen (D23, D73).
+                      // They slide away while reading down (D73).
+                      _SimpleLinks(),
                     ],
                   ),
                 ),
@@ -355,12 +364,14 @@ class _SimpleVersePage extends StatelessWidget {
             minNumberRow: 48,
           ),
           const SizedBox(height: VerseFrame.gap),
-          PictureCard(
-            motif: verse.pictureMotif,
-            seed: verse.id,
-            semanticLabel: l10n.pictureLabel(id),
-            borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
-            chapter: verse.chapter,
+          PictureArrows(
+            child: PictureCard(
+              motif: verse.pictureMotif,
+              seed: verse.id,
+              semanticLabel: l10n.pictureLabel(id),
+              borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
+              chapter: verse.chapter,
+            ),
           ),
           const SizedBox(height: VerseFrame.gap),
           if (fallbackNote != null) ...[
@@ -419,10 +430,11 @@ class _SimpleVersePage extends StatelessWidget {
               ),
             ),
           ],
-          // Chapters and Full view, one tap each (D23), at the end of the
-          // page so the verse gets the room (D73).
-          const SizedBox(height: 8),
-          const _SimpleLinks(),
+          // Big text: Full view moves here (D68).
+          if (VerseFrame.linkAtEnd(context, whenShort: false)) ...[
+            const SizedBox(height: 8),
+            const ViewLink(toSimple: false),
+          ],
           const SizedBox(height: 24),
         ],
       ),
@@ -543,7 +555,9 @@ class _SimpleLinks extends StatelessWidget {
             label: Text(l10n.chaptersButton),
           ),
         ),
-        const Expanded(child: ViewLink(toSimple: false)),
+        // Big text: at the end of the page instead (D68).
+        if (!VerseFrame.linkAtEnd(context, whenShort: false))
+          const Expanded(child: ViewLink(toSimple: false)),
       ],
     );
   }
