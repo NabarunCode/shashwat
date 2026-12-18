@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
+import 'full_home.dart';
 import 'verse_screen.dart';
 
 /// Read tab: the 18 chapters, then the verses of one chapter.
@@ -20,7 +21,12 @@ class ReadTab extends StatelessWidget {
     final l10n = context.l10n;
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
-    final wisdomOnly = AppScope.state(context).wisdomOnly;
+    final state = AppScope.state(context);
+    final wisdomOnly = state.wisdomOnly;
+    final lastId = state.lastVerseId;
+    final continueAt = state.mode == AppMode.full && lastId != null
+        ? library.byId(lastId)
+        : null;
     // One title in both views, the same size, colour and place (D65):
     // Simple's Chapters page keeps only Back in its bar.
     return ListView.separated(
@@ -46,6 +52,12 @@ class ReadTab extends StatelessWidget {
                     color: Palette.saffron,
                   ),
                 ),
+                // Full view: pick up where you left off, with the verse
+                // number (D68). Simple reopens there anyway.
+                if (continueAt != null) ...[
+                  const SizedBox(height: 10),
+                  ContinueCard(verse: continueAt),
+                ],
                 const SizedBox(height: 10),
                 // Both views (D45); the one-line explanation is in Settings.
                 const ReadingPathSwitch(showHint: false),

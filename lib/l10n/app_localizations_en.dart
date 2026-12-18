@@ -285,7 +285,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pathLabel => 'Reading path';
 
   @override
-  String get pathFull => 'Full reading';
+  String get pathFull => 'Every verse';
 
   @override
   String get pathWisdom => 'Wisdom path';
@@ -491,7 +491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get listenStop => 'Stop';
+  String get listenPause => 'Pause';
 
   @override
   String get listenResume => 'Resume';

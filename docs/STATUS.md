@@ -99,8 +99,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
-- Shared verse picture, full bleed at 9:16 (D69, 18 Dec): PR open,
-  waiting for Nabarun's OK on the pictures.
+- Reader changes from ChatGPT's review (D68, 18 Dec): more meaning at big
+  text, Pause, Continue on Read, "Every verse" path. PR open.
+- Shared verse picture, full bleed at 9:16 (D69, 18 Dec): PR 71, approved
+  by Nabarun 18 Dec, merging.
 - Verse of the day (D48): the daily list of 150 items waits for the
   scholar's review.
 - Recruiting testers: need 12+ opted in for 14 days.

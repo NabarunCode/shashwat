@@ -179,6 +179,10 @@ Translation switch stays under the meaning (D64, his confirmation 12 Dec).
 One Chapters title (D65): Simple and Full both show the 24 px saffron
 "Chapters" heading; Simple's page keeps only Back in its bar.
 Repo public since 11 Dec (D67).
+Reader changes (D68, 18 Dec): at big text the view link moves to the page
+end and, under 720 dp, the picture slot folds away; Listen tap pauses
+(Stop in the notification); Continue card on top of Full's Read tab;
+path "Full reading" renamed "Every verse".
 Shared picture (D69, 18 Dec): full bleed at 9:16, 1080 x 1920, picture
 across the top; long groups step down in size, a few grow slightly taller.
 Bengali digits from Noto Sans Bengali inside the bundled Hind Siliguri

@@ -101,7 +101,7 @@ void main() {
     final state = await pump(tester, {'mode': 'full'});
     await tester.tap(find.text('Read').last);
     await tester.pumpAndSettle();
-    expect(find.text('Full reading'), findsOneWidget);
+    expect(find.text('Every verse'), findsOneWidget);
     await tester.tap(find.text('Wisdom path'));
     await tester.pumpAndSettle();
     expect(state.readingPath, ReadingPath.wisdom);
@@ -254,7 +254,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('simple-chapters')));
     await tester.pumpAndSettle();
     expect(find.text('Chapters'), findsWidgets);
-    expect(find.text('Full reading'), findsOneWidget);
+    expect(find.text('Every verse'), findsOneWidget);
   });
 
   testWidgets('a verse picked in Simple view opens in Simple view (D44)', (

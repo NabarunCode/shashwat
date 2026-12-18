@@ -45,7 +45,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
 | O5 | First-use hints | `widgets/first_use_hints.dart` | Language or A+ button on S2, S3, S9, one per open (D41) | Built (D41) |
 | O4 | Listen notes (low volume, offline, could not load) | `ListenButton` | Listen | Built (D42) |
-| P1 | Listen player states (Listen, Getting audio, Stop) | `ListenButton` | Listen buttons | Built (D42) |
+| P1 | Listen player states (Listen, Getting audio, Pause, Resume) | `ListenButton` | Listen buttons | Built (D42) |
 | P2 | Audio settings rows | `AudioSettings` | Settings | Built (D42) |
 
 `ComingSoon` (`screens/coming_soon.dart`) is a spare placeholder, not used by
@@ -114,7 +114,8 @@ Rules:
   verses, it stays inside that list; from the Continue card it walks the
   reading path.
 - **Reopen**: the app opens on the last verse read (D21). Simple shows it
-  directly; Full shows it as the "Continue where you left off" card.
+  directly; Full shows it as the "Continue where you left off" card at
+  the top of the Read tab (D68).
 
 ---
 
@@ -148,7 +149,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Download all audio (Wi-Fi only)      (D42)
 ├── Delete downloaded audio              (D42, shows space used; only when audio is saved)
 ├── Reading mode: Simple · Full            (returns to the new home; also on home)
-├── Reading path: Full reading · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
+├── Reading path: Every verse · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
 ├── Always show the full Sanskrit  [switch, off]
 ├── Show the verse in roman letters too  [switch, on; Full view only]
 ├── Show all features now  [switch, debug builds only]
@@ -160,7 +161,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
    row and this order in en, hi and bn.
 
 Read (S4) and Chapters (S6)
-├── Reading path switch: Full reading · Wisdom path
+├── Reading path switch: Every verse · Wisdom path
 ├── Favourites (count)  → S8
 └── Chapters 1 to 18  → S7 → verse rows → S9
 
@@ -180,7 +181,7 @@ Verse screen (S9, Full view only) app bar: Back · List or chapter name · Langu
 | Sanskrit block | first line only + "Show full verse" / "Show less"; never breaks inside a pada | toggles, remembered (same as the Settings switch) | Sanskrit never hidden (D18) |
 | Star | outline / filled saffron | add or remove from Favourites (a group is starred on its first verse) | |
 | Share (D60) | outline share icon, muted; small teal spinner while the picture is made | share the verse (or group) as a 1080 x 1920 full-bleed picture (D69) to the phone's share sheet | left of the star, same row, 48 dp |
-| Listen | outlined teal, headphones icon, "Listen"; "Getting audio 45%" while fetching, with a 4 dp teal line filling along the bottom edge (D47); stop icon and "Stop" on a solid teal fill while playing (D47); play icon and "Resume" while paused (from the notification, a call or headphones out) | plays Sanskrit then meaning; tap again stops (or carries on when paused); keeps playing after leaving the app, with Pause/Play and Stop in the notification and on the lock screen (D47); heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
+| Listen | outlined teal, headphones icon, "Listen"; "Getting audio 45%" while fetching, with a 4 dp teal line filling along the bottom edge (D47); pause icon and "Pause" on a solid teal fill while playing (D68; was Stop, D47); play icon and "Resume" while paused (from the notification, a call or headphones out) | plays Sanskrit then meaning; tap again pauses, once more carries on (D68); Stop is in the notification; keeps playing after leaving the app, with Pause/Play and Stop in the notification and on the lock screen (D47); heard to the end counts as read | 48 dp (52 in Simple), same place as before (D23, D42) |
 | Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
 | Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
 | Tap targets / text | at least 48 x 48 dp; supporting text at least 14 px | | D23 (40 older breaks listed in the lock test) |
@@ -239,10 +240,11 @@ bar, same order, sizes and colours as S2's controls (D55):
 1. Header (`HomeHeader`, D56): "Shashwat" 28 px saffron, date 16 px;
    Language, A+, Settings 56 dp, top-aligned, 20 dp margins. Pinned.
 2. (D55) No "Simple view" chip here: a muted "Simple view" link sits under
-   Listen in the pinned controls, where Simple keeps "Full view".
-3. (moved below Previous/Next, D48) **Continue where you left off · 2.47** card (only when the last verse
-   is not today's): bookmark icon, two lines of the meaning, chevron →
-   S9 at that verse.
+   Listen in the pinned controls, where Simple keeps "Full view". With big
+   text (app x system text 1.6 or more) both links move to the end of the
+   page instead, and on phones under 720 dp the picture slot folds away
+   (the picture still shows behind the header and heading) (D68).
+3. (D68) No Continue card here: it is at the top of the Read tab (S4).
 4. **Daily verse** (no card or border around it, D56; sits on the page as
    on S2):
    - Simple's heading (D55): "Today's verse" (or "Verse" after a step), the
@@ -279,10 +281,14 @@ Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23).
 
 ### S4 Read tab / S6 Chapters
 1. "Chapters" title 24 px saffron in both (D65); S6's app bar holds only Back.
-2. Reading path switch: Full reading · Wisdom path, in both views, no hint
+2. (Full only, D68) **Continue where you left off · 2.47** card: bookmark
+   icon, two lines of the meaning, chevron → S9 at that verse. Simple
+   reopens at the last verse, so its Chapters page has none.
+3. Reading path switch: Every verse · Wisdom path (D68: was "Full
+   reading"), in both views, no hint
    line (the hint stays in Settings) (D45).
-3. Favourites card: star, count → S8.
-4. Chapters 1 to 18, two lines each (D45): number in a circle, name 18 px
+4. Favourites card: star, count → S8.
+5. Chapters 1 to 18, two lines each (D45): number in a circle, name 18 px
    in the chosen language, verse count 15 px (on the Wisdom path "40 of 72
    verses"). Tap → S7.
 
