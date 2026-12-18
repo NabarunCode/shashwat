@@ -409,6 +409,10 @@ class AudioStore {
   /// Fetches every path in [paths] that is missing, in the background,
   /// [workers] at a time. Before each file it awaits [waitTurn], so a Listen
   /// tap can go first. Stops quietly when the network is gone.
+  ///
+  /// Files already on the phone count as done from the start, so a download
+  /// that was stopped (app closed) shows where it got to, not 0% (18 Dec
+  /// 2026, D69).
   Future<int> fetchMissing(
     Iterable<String> paths, {
     void Function(int done, int total)? onProgress,
@@ -416,15 +420,26 @@ class AudioStore {
     Future<void> Function()? waitTurn,
     int workers = 1,
   }) async {
-    final list = paths.toList();
-    var next = 0;
+    final all = paths.toList();
+    final list = <String>[];
     var done = 0;
+    for (final p in all) {
+      if (await has(p)) {
+        done++;
+      } else {
+        list.add(p);
+      }
+    }
+    if (done > 0) onProgress?.call(done, all.length);
+    var next = 0;
     var stop = false;
     Future<void> worker() async {
       while (!stop && next < list.length) {
         if (cancelled?.call() ?? false) return;
         await waitTurn?.call();
         if (stop || (cancelled?.call() ?? false)) return;
+        // Another worker may have taken the last file while this one waited.
+        if (next >= list.length) return;
         final p = list[next++];
         try {
           await ensure(p);
@@ -432,7 +447,7 @@ class AudioStore {
           if (e.offline) stop = true;
         }
         done++;
-        onProgress?.call(done, list.length);
+        onProgress?.call(done, all.length);
       }
     }
 

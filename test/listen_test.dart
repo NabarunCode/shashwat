@@ -162,6 +162,37 @@ void main() {
     },
   );
 
+  test(
+    'a stopped "Download all" resumes: kept files are skipped and the '
+    'percentage starts where it got to (D69)',
+    () async {
+      final paths = [
+        for (var v = 1; v <= 10; v++) 'en/02/2.$v.opus',
+      ];
+      final files = serverFiles(paths);
+      final first = AudioStore(root: tmp, fetcher: FakeFetcher(files));
+      await first.manifest();
+      // The app is closed after 4 of 10 files.
+      for (final p in paths.take(4)) {
+        await first.ensure(p);
+      }
+      await first.flushIndex();
+
+      final fetch = FakeFetcher(files);
+      final again = AudioStore(root: tmp, fetcher: fetch);
+      await again.manifest();
+      fetch.asked.clear();
+      final progress = <double>[];
+      await again.fetchMissing(
+        paths,
+        onProgress: (done, total) => progress.add(done / total),
+      );
+      expect(fetch.asked, paths.skip(4).toList());
+      expect(progress.first, 0.4);
+      expect(progress.last, 1.0);
+    },
+  );
+
   test('a corrupt download is refused and never kept', () async {
     final files = serverFiles(['en/02/2.47.opus']);
     files['en/02/2.47.opus'] = utf8.encode('cut off');
