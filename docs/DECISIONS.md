@@ -1158,7 +1158,7 @@ repository secrets and on his PC (D13, D42). Updates D7.
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
 
-### D69. Keep the 20 dp side margins; make Previous/Next lighter (18 Dec 2026)
+### D72. Keep the 20 dp side margins; make Previous/Next lighter (18 Dec 2026)
 On 13 Dec Nabarun asked whether the reading card under the full-bleed
 picture (D63) wastes space left and right, and said Previous/Next felt a
 few milliseconds slower. He saw 16 dp and 12 dp margins with the card
