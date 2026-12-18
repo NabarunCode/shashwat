@@ -14,7 +14,8 @@ main.dart
         ├─ Welcome (first launch: Simple or Full, language)
         ├─ Simple home ─────────────┐
         └─ Full home                │  verse screen, Settings, About the texts
-             ├─ Today               │  (pushed on top of either home)
+             ├─ Verse of the day    │  (pushed on top of Full home; Simple
+             │                      │   view shows a picked verse on its home)
              ├─ Read ── chapters ── verse lists ── verse screen
              └─ Feelings
 ```
@@ -27,6 +28,9 @@ main.dart
 | `lib/data/` | verse models, the library loader, picture and mural lookup |
 | `lib/l10n/` | all UI words in English, Hindi and Bengali (ARB files) |
 | `lib/update/` | the "new version is ready" banner (D19) |
+| `lib/audio/` | Listen: download, checksum, cache, playback, lock-screen controls (D42, D47) |
+| `lib/reminder/` | the daily reminder (D59) |
+| `lib/share/` | share a verse as a picture (D60) |
 | `assets/` | fonts, the 108 picture cards, the 90 chapter murals |
 
 ## State and settings
@@ -55,6 +59,7 @@ and keeps the code easy to follow; no state-management package is used.
 | Talks to | When | Why |
 |---|---|---|
 | Google Play (in-app updates) | on opening, Play build only | to show "a new version is ready" (D19) |
+| Android's share sheet | only when the reader taps Share | hands over the verse picture (D60) |
 | Shashwat audio Worker | only when Listen needs a file | audio download (D42) |
 | Nothing else | never | no analytics, no crash reporting, no ads, no Firebase |
 
@@ -63,17 +68,20 @@ Listen it asks for internet and network state, used only for audio.
 
 ## Packages
 
-`material_ui`, `shared_preferences`, `intl`, `flutter_localizations` and
-`in_app_update`. Fonts (Gotu, Hind, Hind Siliguri) are bundled under the SIL
+`material_ui`, `shared_preferences`, `intl`, `flutter_localizations`,
+`in_app_update`; for Listen `just_audio`, `audio_service`, `audio_session`,
+`crypto`, `path_provider`; `package_info_plus` (version in Settings);
+`flutter_local_notifications`, `timezone`, `flutter_timezone` (reminder);
+`share_plus` (share). Fonts (Gotu, Hind, Hind Siliguri) are bundled under the SIL
 Open Font Licence; `google_fonts` is never used because it downloads at
-runtime. `in_app_update` is a Google library, so a future F-Droid build
-(postponed until after the Play launch) will leave it out.
+runtime. The app ships on Google Play only (D66), so Google libraries
+such as `in_app_update` are fine.
 
 ## Why it is built this way
 
 - **One bundled JSON, not a database.** The text is read-only and small, so
-  loading it once at start-up is simpler and fast enough. CLAUDE.md still
-  mentions SQLite from the early plan; it was not needed.
+  loading it once at start-up is simpler and fast enough. SQLite, from the
+  early plan, was not needed.
 - **Two views, one app.** Simple and Full share the same state and verse
   data, so switching never loses a place or a favourite (D21).
 - **Meaning first.** Every screen and list shows the translation before the

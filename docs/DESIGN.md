@@ -2,7 +2,8 @@
 
 How the app looks and moves: every screen, how screens connect, the menus,
 what sits where, what each control does, and the states a screen can be in.
-Written from the code on `main` (10 Dec 2026), `docs/DECISIONS.md` and the
+Written from the code on `main` (10 Dec 2026; whole file checked against
+the code and DECISIONS.md on 17 Dec 2026), `docs/DECISIONS.md` and the
 locked values in `test/design_lock_test.dart` (D27).
 
 Visual version (clickable flow map with screenshots):
@@ -32,7 +33,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | S2 | Simple home | `screens/simple_home.dart` | Welcome "Simple", Settings, "Simple view" buttons | Built |
 | S3 | Full home, Verse of the day tab (D48) | `screens/full_home.dart` (`TodayTab`) | Welcome "Full", Settings, "Full view" | Built |
 | S4 | Full home, Read tab | `screens/read_screen.dart` (`ReadTab`) | Bottom bar "Read", chapter wheel card | Built |
-| S5 | Full home, Feelings tab | `screens/feelings_screen.dart` | Bottom bar "Feelings", "Hard day?" row | Built |
+| S5 | Full home, Feelings tab | `screens/feelings_screen.dart` | Bottom bar "Feelings" | Built |
 | S6 | Chapters (Simple) | `ReadTab` inside its own page | Simple "Chapters" button | Built |
 | S7 | Chapter verse list | `ChapterScreen` | Tap a chapter in S4 or S6 | Built |
 | S8 | Favourites | `FavouritesScreen` | "Favourites" row at top of S4 / S6 | Built |
@@ -58,7 +59,7 @@ any route now.
 flowchart LR
   start([App start]) -->|no mode saved| W[S1 Welcome]
   start -->|mode = Simple| SH[S2 Simple home]
-  start -->|mode = Full| T[S3 Today]
+  start -->|mode = Full| T[S3 Verse of the day]
   W -->|tap Simple| SH
   W -->|tap Full| T
 
@@ -68,7 +69,6 @@ flowchart LR
     R <-->|tab| F
   end
   T -->|chapter wheel card| R
-  T -->|Hard day? row| F
   T -->|Continue card / passage link| V[S9 Verse]
   R -->|chapter row| C[S7 Chapter]
   R -->|Favourites row| FV[S8 Favourites]
@@ -84,9 +84,10 @@ flowchart LR
   SH -->|passage link: first verse| SH
   SH -->|swipe / Previous / Next: the passage or list in order, else the path| SH
 
-  V -->|swipe / chevrons| V
+  V -->|swipe / Previous / Next| V
+  T -->|swipe / Previous / Next: the daily list| T
   SH -->|Full view| T
-  T -->|Simple view chip| SH
+  T -->|Simple view link| SH
 
   T -->|gear| S[S10 Settings]
   SH -->|gear| S
@@ -107,10 +108,11 @@ Rules:
   (S6), a chapter (S7) or Favourites (S8) closes those lists and shows the
   verse on Simple home (S2). S9 opens only in Full view.
 - **Tabs** keep their scroll position (they live in one stack).
-- **Swipe** moves between verses on S2 and S9 only. On S9 the swipe stays
-  inside the list it was opened from: a chapter, a passage, Favourites, a
-  feeling's three verses, or the whole reading path when opened from Today
-  or the Continue card.
+- **Swipe** moves between verses on S2 and S9, and between daily items on
+  S3 (D48). On S9 opened from a chapter, Next runs on into the next
+  chapter (D46); opened from a passage, Favourites or a feeling's three
+  verses, it stays inside that list; from the Continue card it walks the
+  reading path.
 - **Reopen**: the app opens on the last verse read (D21). Simple shows it
   directly; Full shows it as the "Continue where you left off" card.
 
@@ -126,11 +128,13 @@ Header buttons (S2 and S3, same three, 56 dp circles, D25)
 │     stops at 1× and 1.75× (D41)
 └── Settings (gear)  → S10
 
-Full home bottom bar (D23, D48): Verse of the day · Read · Feelings
+Full home bottom bar (D23, D48, D55): Daily verse · Read · Feelings
+   (the bar label is "Daily verse"; the tab is Verse of the day)
    Shown on every Full reading screen too (D52): the verse screen (S9), a
    chapter page and Favourites. A tab tap there closes the page and lands
    on that tab; Back returns to where the reader came from.
-   (Listen and Cards join the bar on the build where they work: Planned)
+   Listen is on every verse screen, not in the bar. A Cards tab waits
+   for the card collection (*Planned*, D23).
 
 Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Language: Phone's language · English · हिन्दी · বাংলা
@@ -269,8 +273,6 @@ bar, same order, sizes and colours as S2's controls (D55):
      one ring glow; under 1 s; none with Remove animations (D61).
    - **This week** (gradual reveal): 7 day pills, "4 of 5 days. One more
      keeps the week." Never resets, never scolds.
-   Under the card: Previous (outlined) and Next (teal border), 56 dp
-   BigButtons, stepping through the daily list (D48).
 6. No "Hard day?" row (removed D48: the Feelings tab is the way in).
 
 Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23).
@@ -327,9 +329,10 @@ three. Last: a boxed note "Need to talk to someone now?" with Tele-MANAS
 ### S10 Settings, S11 About the texts
 Settings follows the tree in section 3, Language first because it changes
 every label. Mode change returns straight to the new home.
-About the texts: four short sections (Sanskrit, Faithful and Plain, 1922
-translation, Pictures) and the promise line. *Planned*: credit for the
-Vagdhenu chant voice (D31).
+About the texts: short sections (Sanskrit, Faithful and Plain, 1922
+translation, Pictures, Audio) and the promise line. The Audio section
+credits every voice: Indic Parler, Vagdhenu by Prof. Prathosh A P, and
+Nabarun's own voice through IndicF5 (D31, D40).
 
 ### O1 Language sheet
 Bottom sheet with a drag handle: three 60 dp buttons, each name in its own
@@ -401,18 +404,18 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | | Simple (S2) | Full (S3 to S5) |
 |---|---|---|
 | For | Elders, casual listeners | Students, daily readers |
-| Opens on | Last verse read, else today's | Today tab with Continue card |
+| Opens on | Last verse read, else today's | Verse of the day tab, Continue card below |
 | Language | One, the chosen one | Same, plus the 1922 English chip |
 | Translation | Plain only | Sanskrit / Faithful / Plain / 1922 in English; Sanskrit / Plain in Hindi and Bengali (D51) |
-| Text | 20 px body at 1x, up to 35 px | 16 to 19 px at 1x |
+| Text | Meaning 22 px at 1x, grows with A+ | Same as Simple (D56) |
 | Main button | Next (filled saffron, 56 dp) | Same on Verse of the day and S9 (D55) |
 | Move | Swipe, Previous, Next on the home | Same on Verse of the day; swipe, Previous, Next on S9 |
 | Extra | Chapters, Full view | Wheel, week, Feelings, Read, Favourites |
 | Header | Same three 56 dp round buttons | Same |
-| Switch | "Full view" button | "Simple view" chip, verse Simple icon |
+| Switch | Muted "Full view" link under Listen | Muted "Simple view" link under Listen (D55) |
 
 **Gradual reveal in Full** (`AppState.showRhythm`, `showCards`):
-- Day 1: Today card, chapter wheel, Feelings row, bottom bar.
+- Day 1: Verse of the day, chapter wheel, bottom bar.
 - After 3 active days: "This week" card.
 - After 7 days: picture-card collection row (*Planned*: the row and the Cards
   tab return only when the collection and recall game exist, D23).
@@ -420,11 +423,11 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 
 ---
 
-## 8. Planned additions
+## 8. Listen (built) and planned additions
 
-**Listen** (built in D42; D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS,
+**Listen** (built, D42; D31, D33; plan: https://claude.ai/artifact/5WBJfAUF3AaSWaMUqyNjxS,
 copy in `docs/design/audio-plan.html`)
-- Same in Simple and Full. The quiet Listen buttons become real buttons.
+- Same in Simple and Full: one Listen button under Previous and Next.
 - Tap: check volume (gentle note if low) → if the verse is on the phone,
   play at once → else fetch that verse (about 70 KB) and play → then fetch
   the rest of the chapter in the background (2 to 8 MB).
@@ -441,24 +444,23 @@ copy in `docs/design/audio-plan.html`)
   ```
   shashwat-audio/
   └── v1/
-      ├── manifest.json            every file: path, size, SHA-256
+      ├── manifest.json            every file: [size, first 16 hex of SHA-256]; "bed" names the background file
       ├── sa-spoken/CC/C.V.opus    Aryan, spoken Sanskrit (default)
       ├── sa-chant/CC/C.V.opus     Vagdhenu chant (Settings option)
       ├── en/CC/C.V.opus           English meaning
       ├── hi/CC/C.V.opus           Hindi meaning
       ├── bn/CC/C.V.opus           Bengali meaning
-      └── bed/<name>.opus          background track, if one is chosen
+      └── bed/tanpura.opus         background drone (D43)
   ```
   CC is the two-digit chapter, C.V the verse id: `v1/en/02/2.47.opus`.
   The app reads `manifest.json` first, checks every download against it,
   and keeps the same paths on the phone (D31). A full re-render goes under
   `v2/`, so files already on phones never break.
-- Listening does not count as reading until audio exists; then it does.
+- Listening to a verse to the end counts as reading it.
 
-**Other planned UI** (from the plan, not yet decided in detail): daily
-reminder (one a day, backs off), picture-card collection and recall game,
-share card, Word and Everyday modes, Simple "Listen" as the main action
-once audio works.
+**Other planned UI** (from the plan, not yet decided in detail):
+picture-card collection and recall game, Word and Everyday modes.
+Built since the plan: daily reminder (D59) and share as a picture (D60).
 
 ---
 

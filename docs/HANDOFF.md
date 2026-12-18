@@ -1,5 +1,11 @@
 # Shashwat (free Bhagavad Gita app): full handoff from the planning chat
 
+> **Historical record (7 Dec 2026).** Kept for the research and reasons.
+> Many plans here were decided differently later, for example: no F-Droid
+> (D66), bundled JSON instead of SQLite, Qwen-Image for pictures (D26),
+> the repo is public (D67). Where this file and `docs/DECISIONS.md`
+> differ, DECISIONS.md wins.
+
 Written 7 Dec 2026, from a claude.ai chat with Nabarun. This file carries the whole
 conversation's context into the Claude Code project. Read it with `CLAUDE.md`.
 

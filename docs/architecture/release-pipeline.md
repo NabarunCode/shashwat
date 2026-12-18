@@ -1,8 +1,8 @@
 # Release pipeline
 
 How a change reaches testers' phones. Workflows live in `.github/workflows/`.
-Decisions: D13 (signing), D20 and D37 (when builds run), D28 (version
-names), D32 (release notes).
+Decisions: D13 (signing), D37 (when builds run; replaced D20's upload on
+every merge), D28 (version names), D32 (release notes), D49 (status line).
 
 ## The flow
 
@@ -25,8 +25,9 @@ Build Play bundle (build-aab.yml)
    4. .aab           saved as a run artifact for 30 days
    5. Play upload    to "Closed testing - Alpha" if PLAY_SERVICE_ACCOUNT_JSON
                      is set; otherwise Nabarun uploads the .aab by hand
-   6. bookkeeping    git tag v<name>, a GitHub pre-release, and the
-                     changelog entries filed under the new version
+   6. bookkeeping    git tag v<name>, a GitHub pre-release, the changelog
+                     entries filed under the new version, and the
+                     "Latest build" line in docs/STATUS.md (D49)
    7. cleanup        key files deleted from the runner, even on failure
             │
             ▼
@@ -55,10 +56,11 @@ the last uploaded code, which the changelog records at the top.
 
 ## Why it is built this way
 
-- **Builds by hand, not on every merge.** The repo is private, so GitHub's
-  free 2,000 minutes a month apply. On 10 Dec 1,807 were used, mostly by
-  emulator runs and repeated builds. Building only when an upload is wanted
-  costs about 8 minutes a release (D37).
+- **Builds by hand, not on every merge.** On 10 Dec, while the repo was
+  private, 1,807 of GitHub's 2,000 free minutes were used, mostly by
+  emulator runs and repeated builds (D37). The repo is public since 11 Dec
+  (D67), so standard runners are free now, but building only when an
+  upload is wanted still avoids unused version codes.
 - **The bundle never builds untested code.** Tests run on the pull request;
   main only receives merged, green PRs.
 - **Version names are automatic** so no two Play builds share a name, and
@@ -67,4 +69,7 @@ the last uploaded code, which the changelog records at the top.
   Moving to production is a click in Play Console by Nabarun, after 12 or
   more testers have stayed opted in for 14 days (D15).
 - **Emulator tests** (`emulator-test.yml`: a small phone with big text, and a
-  Pixel 7) are run by hand before a release that changes layout.
+  Pixel 7) and the tap-every-button robot (D53) are run by hand before a
+  release that changes layout. Report-only, not a gate.
+- **Play upload.** For code 32 the service-account secret was not set, so
+  the build said "not uploaded" and the .aab went up by hand.
