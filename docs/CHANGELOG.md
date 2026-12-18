@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.46 (code 34), 18 Dec 2026
 - Previous, Listen and Next share one row and the bottom bar hides while you read, so more of the verse shows.
 
 ## 1.1.45 (code 33), 18 Dec 2026
