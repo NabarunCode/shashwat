@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.53 (code 35), 19 Dec 2026
 - Listen lights up each word and copes with busy days. Same daily verse for all.
 - Switching views keeps your verse. Simple view starts each day on today's verse.
 - Download all shows its size, with Pause and Stop. New Settings > Advanced, incl. mobile data.
