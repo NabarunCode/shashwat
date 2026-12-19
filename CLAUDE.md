@@ -234,6 +234,10 @@ Sanskrit; tap opens the verse in the current view. Topics stay in Feelings.
 Performance over features (D86, standing rule): a feature must never make
 the app slower; if it can't be made fast, drop it. Work while the reader
 waits gets a timing test (search: test/search_perf_test.dart).
+Back goes home (D87): Back on Full's Read or Feelings tab goes to Verse of
+the day; only the home screen leaves the app (test/back_navigation_test.dart).
+The robot presses the phone Back on every screen and fails on taps that
+change nothing; the emulator run includes Android 16 and real adb Back.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)
