@@ -205,6 +205,7 @@ set on R2 (`v1/packs/<set>/CC.pack`, in the manifest under `packs`), so
 "Download all" is 36 Worker requests, not 1,402; manifest once a day.
 Same verse of the day for everyone, counted from 20 Dec 2026 (D75).
 Simple view opens on today's verse each new day (D76, look pending).
+No dimming while verses slide; the slide and slight drift stay (D78).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

@@ -114,8 +114,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   and build it again as it started and as it landed, and the new copy's
   bottom fade came a frame late (half a line showed unfaded for one
   frame). The Full verse screen also rebuilt both verses halfway through
-  each slide (885 widgets in one frame, now 268). No visual change
-  (goldens identical). Guards in `test/perf_test.dart`. PR open.
+  each slide (885 widgets in one frame, now 268). Guards in
+  `test/perf_test.dart`. Also no dimming while verses slide (D78, his
+  call 19 Dec). PR 79, waiting for his OK on the before/after pictures.
 - One row of verse controls (D73, 18 Dec): [<] Listen [>] pinned, see-through arrows on the picture, view link under Listen, Full's bar hides while reading down, Shashwat header, chapter name on the label, no own credit or Read together lines. PR 76, waiting for Nabarun's OK.
 - Faster Previous/Next (18 Dec, his 13 Dec report): the full-bleed
   picture's faded band is baked once per verse instead of a layer and

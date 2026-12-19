@@ -20,7 +20,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 ## Unreleased
 - Audio downloads use far fewer requests, so Listen keeps working for everyone on busy days.
 - Everyone now sees the same verse of the day on the same date.
-- Swiping between verses is smoother, and the bottom line no longer blinks as a verse lands.
+- Swiping between verses is smoother and stays clear (no dimming), and the bottom line no longer blinks as a verse lands.
 
 ## 1.1.46 (code 34), 18 Dec 2026
 - Previous, Listen and Next share one row and the bottom bar hides while you read, so more of the verse shows.

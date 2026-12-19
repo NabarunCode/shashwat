@@ -106,9 +106,9 @@ class VersePagePhysics extends PageScrollPhysics {
 }
 
 /// Wraps page [index] of a PageView driven by [controller]: as it moves away
-/// from the centre it fades a little and drifts back, so a swipe feels like
-/// turning a page rather than a hard cut. Cheap: one opacity and one transform
-/// per visible page, and nothing at all when the phone asks for less motion.
+/// from the centre it drifts back a little, so a swipe feels like turning a
+/// page rather than a hard cut. Cheap: one transform per visible page (no
+/// dimming since D78), and nothing at all when the phone asks for less motion.
 class SwipePageEffect extends StatelessWidget {
   const SwipePageEffect({
     super.key,
@@ -138,15 +138,13 @@ class SwipePageEffect extends StatelessWidget {
           );
         }
         final d = delta.abs() < 0.001 ? 0.0 : delta.abs();
-        // The page leaving fades to 45% and slips back a touch in depth.
-        // Always the same two wrappers, also at rest: swapping them in and
-        // out threw the whole verse away and built it again as each slide
-        // started and landed (the bottom fade blinked; 19 Dec 2026). At
-        // rest the opacity is 1, which draws straight through, no layer.
-        return Opacity(
-          opacity: 1 - 0.55 * d,
-          child: Transform.scale(scale: 1 - 0.04 * d, child: child),
-        );
+        // The page leaving slips back a touch in depth. No dimming (D78):
+        // a see-through page cost a whole extra layer for both verses on
+        // every frame of a slide. Always the same wrapper, also at rest:
+        // swapping it in and out threw the whole verse away and built it
+        // again as each slide started and landed (the bottom fade blinked;
+        // 19 Dec 2026).
+        return Transform.scale(scale: 1 - 0.04 * d, child: child);
       },
     );
   }
