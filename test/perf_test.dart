@@ -17,7 +17,6 @@
 // - laying a verse over the last one (D81, 19 Dec 2026) first drew both
 //   verses' pictures across the whole screen: 38% more drawing per frame.
 import 'dart:io';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
