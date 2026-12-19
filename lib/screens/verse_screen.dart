@@ -62,8 +62,13 @@ void openVerse(
 }
 
 /// "Arjuna said: ..." at the start of a translation, when the speaker label
-/// above already says it.
-final _speakerPrefix = RegExp(r'^[A-Z][A-Za-z ]{2,30} (said|asked|replied): ');
+/// above already says it. Hindi ("अर्जुन ने कहा: ") and Bengali ("অর্জুন
+/// বললেন: ") too: 59 verses showed the speaker twice there (review M1).
+final speakerPrefix = RegExp(
+  r'^(?:[A-Z][A-Za-z ]{2,30} (?:said|asked|replied)'
+  r'|[\u0900-\u097F ]{2,30} ने (?:कहा|पूछा)'
+  r'|[\u0980-\u09FF ]{2,30} (?:বললেন|জিজ্ঞেস করলেন)): ',
+);
 
 String? speakerLabel(BuildContext context, String? speaker) =>
     switch (speaker) {
@@ -149,6 +154,7 @@ class _VerseScreenState extends State<VerseScreen> {
     }
     _controller = PageController(initialPage: _page);
     _ready = true;
+    _state!.versePages++;
     _markRead();
   }
 
@@ -190,6 +196,7 @@ class _VerseScreenState extends State<VerseScreen> {
     // Tell the screens underneath about the verses read here.
     final state = _state;
     if (state != null) {
+      state.versePages--;
       WidgetsBinding.instance.addPostFrameCallback((_) => state.flush());
       WidgetsBinding.instance.scheduleFrame();
     }
@@ -703,9 +710,7 @@ class VerseTextView extends StatelessWidget {
           const SizedBox(height: 6),
         ],
         Text(
-          dropSpeaker
-              ? text.text!.replaceFirst(_speakerPrefix, '')
-              : text.text!,
+          dropSpeaker ? text.text!.replaceFirst(speakerPrefix, '') : text.text!,
           style: TextStyle(
             fontSize: size,
             height: VerseFrame.meaningHeight,
@@ -798,7 +803,7 @@ class GroupTextView extends StatelessWidget {
                 ),
                 TextSpan(
                   text: i == 0 && dropSpeaker
-                      ? p.text.text!.replaceFirst(_speakerPrefix, '')
+                      ? p.text.text!.replaceFirst(speakerPrefix, '')
                       : p.text.text!,
                   style: p.id == reading ? readingStyle : null,
                 ),

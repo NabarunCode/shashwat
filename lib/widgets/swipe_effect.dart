@@ -108,7 +108,7 @@ class VersePagePhysics extends PageScrollPhysics {
 /// Wraps page [index] of a PageView driven by [controller]: as it moves away
 /// from the centre it drifts back a little, so a swipe feels like turning a
 /// page rather than a hard cut. Cheap: one transform per visible page (no
-/// dimming since D78), and nothing at all when the phone asks for less motion.
+/// dimming since D79), and nothing at all when the phone asks for less motion.
 class SwipePageEffect extends StatelessWidget {
   const SwipePageEffect({
     super.key,
@@ -138,7 +138,7 @@ class SwipePageEffect extends StatelessWidget {
           );
         }
         final d = delta.abs() < 0.001 ? 0.0 : delta.abs();
-        // The page leaving slips back a touch in depth. No dimming (D78):
+        // The page leaving slips back a touch in depth. No dimming (D79):
         // a see-through page cost a whole extra layer for both verses on
         // every frame of a slide. Always the same wrapper, also at rest:
         // swapping it in and out threw the whole verse away and built it

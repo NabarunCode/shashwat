@@ -283,12 +283,6 @@ abstract class AppLocalizations {
   /// **'Audio is coming soon. It will download one chapter at a time.'**
   String get audioSoon;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'This is coming soon.'**
-  String get comingSoon;
-
   /// No description provided for @noTranslationYet.
   ///
   /// In en, this message translates to:
@@ -642,6 +636,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text size {level}. Tap to change.'**
   String textSizeLevel(String level);
+
+  /// No description provided for @continueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue at {id}'**
+  String continueAt(String id);
 
   /// No description provided for @continueWhere.
   ///
@@ -1080,6 +1080,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are off for Shashwat. Turn them on in your phone\'s settings.'**
   String get reminderBlocked;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share. Please try again.'**
+  String get shareFailed;
 
   /// No description provided for @shareVerse.
   ///

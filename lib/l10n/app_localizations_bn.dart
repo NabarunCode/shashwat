@@ -126,9 +126,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'শোনার ব্যবস্থা শিগগিরই আসছে। এক-একটা অধ্যায় করে ডাউনলোড হবে।';
 
   @override
-  String get comingSoon => 'এটা শিগগিরই আসছে।';
-
-  @override
   String get noTranslationYet => 'এই শ্লোকের অনুবাদ তৈরি হচ্ছে।';
 
   @override
@@ -336,6 +333,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String textSizeLevel(String level) {
     return 'লেখার মাপ $level। বদলাতে ছুঁয়ে দিন।';
+  }
+
+  @override
+  String continueAt(String id) {
+    return '$id থেকে পড়ুন';
   }
 
   @override
@@ -586,6 +588,9 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reminderBlocked =>
       'শাশ্বতের নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংসে চালু করুন।';
+
+  @override
+  String get shareFailed => 'শেয়ার করা গেল না। আবার চেষ্টা করুন।';
 
   @override
   String get shareVerse => 'শেয়ার করুন';

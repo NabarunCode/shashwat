@@ -323,7 +323,7 @@ your panel", 8 Dec) and the recommended answer to each open call.
   finger, the next one slides in beside it, and it settles with a soft spring
   (no bounce). A short drag springs back. Previous and Next play the same
   slide (320 ms). The page leaving drifts back a little (it also faded until
-  D78). In Simple
+  D79). In Simple
   view the header stays put while the verse moves. The full verse screen uses
   the same feel. With Android "Remove animations" on, nothing fades and the
   buttons move at once.
@@ -1331,13 +1331,56 @@ checked in test/verse_of_the_day_test.dart. Updates D48.
 Nabarun's call on 19 Dec: the first open of a new day in Simple view shows
 today's verse, which is more intuitive; during the day it keeps the
 reader's place. Replaces D21's "reopen at the last verse" for Simple view.
-A quiet "Continue at 4.5" link and an on/off switch under a new Settings >
-Advanced are proposed; their look waits for his OK on pictures. Not built
-yet. Updates D21 and D55.
+Built 19 Dec with D78 after his OK on pictures: a teal "Continue at 4.5"
+link right of "Today's verse" (48 dp tall) returns to the verse; it goes
+once the reader moves or taps it. An on/off switch under a new Settings >
+Advanced waits for its picture (with the download ideas); on by default.
+Updates D21 and D55.
 
-### D78. No dimming while verses slide (19 Dec 2026)
+### D77. Bug fixes from the 18 Dec code review (19 Dec 2026)
+Nabarun approved "group 1" of the Claude Duet review on 19 Dec: fixes with
+no change to any screen (all goldens unchanged).
+- A tap on the daily reminder, or its Read button, opens the verse it
+  showed: Simple view shows it, Full view's Daily verse moves to it, any
+  screen on top closes (H2). The notification carries the verse id.
+- Simple view counts a verse read after 8 seconds on it, as Full does
+  (H3; D23).
+- After a Listen tap the rest of the chapter downloads on Wi-Fi only; on
+  mobile data just the next 3 verses (H6). The note saying so and a
+  Wi-Fi / mobile data switch wait for his OK on pictures.
+- The meaning no longer repeats the speaker in Hindi and Bengali ("अर्जुन
+  ने कहा:", "অর্জুন বললেন:"), 59 verses each (M1).
+- "Download all" stops when the phone is full or Wi-Fi goes, and counts
+  only files it really got (M3, L12). Its Stop button and end message
+  wait for pictures.
+- A Listen tap while "Getting audio" stops it (M4). The 25 s limit for a
+  file starts when its download starts, not while it waits its turn (M5).
+- The reminder and lock-screen title use the phone's language when none is
+  chosen (M6).
+- A new day drops yesterday's steps on Full's Daily verse, even with the
+  app left open (M7).
+- The wheel's "Now" names the chapter of the last verse read, not the
+  daily verse's (M8).
+- Unused "coming soon" screen removed (L1); a share that fails says
+  "Could not share. Please try again." (L3; text shown in the pictures).
+- Checks: test/review_fixes_test.dart, test/speaker_line_test.dart.
+
+### D78. The view switch keeps the verse on screen (19 Dec 2026)
+Nabarun's model, OK'd on pictures 19 Dec: switching views only makes the
+screen simpler or fuller, never changes the verse.
+- Full's Daily verse to Simple: Simple shows that daily item (stepped
+  ones too), outside any list. Before, it showed the last verse read.
+- Simple to Full: a verse other than today's opens as Full's verse page
+  over the Read tab, with the Daily verse / Read / Feelings bar and Read
+  marked; Back lands on Read. Today's verse lands on Daily verse.
+- Full verse page to Simple: unchanged (D71), same verse and list.
+- Settings' Simple / Full choice follows the same rule.
+- control_purpose allow-list: "Full view" opens the same verse on purpose.
+Tests: test/view_switch_test.dart. Updates D44, D71.
+
+### D79. No dimming while verses slide (19 Dec 2026)
 Nabarun's call on 19 Dec, from the speed review: the verses no longer dim
 while they slide. The slide and the slight drift back stay, so a swipe still
 turns like a page. Each frame of a slide used to draw both verses through
 an extra see-through layer; now it draws them straight. "Remove animations"
-is unchanged (a jump). Updates D25.
+is unchanged (a jump). His OK on the before/after pictures 19 Dec. Updates D25.

@@ -86,14 +86,15 @@ flowchart LR
 
   V -->|swipe / Previous / Next| V
   T -->|swipe / Previous / Next: the daily list| T
-  SH -->|Full view| T
-  T -->|Simple view link| SH
+  SH -->|Full view: today's verse| T
+  SH -->|Full view: any other verse, Read marked| V
+  T -->|Simple view link: same daily item| SH
 
   T -->|gear| S[S10 Settings]
   SH -->|gear| S
   S -->|About the texts| A[S11 About]
-  S -->|Reading mode changed| SH
-  S -->|Reading mode changed| T
+  S -->|Reading mode changed: same verse, D78| SH
+  S -->|Reading mode changed: same verse, D78| T
   T -.->|language button| L[(O1 Language sheet)]
   SH -.->|language button| L
 ```
@@ -113,9 +114,16 @@ Rules:
   chapter (D46); opened from a passage, Favourites or a feeling's three
   verses, it stays inside that list; from the Continue card it walks the
   reading path.
-- **Reopen**: the app opens on the last verse read (D21). Simple shows it
-  directly; Full shows it as the "Continue where you left off" card at
-  the top of the Read tab (D68).
+- **Reopen**: during a day the app opens on the last verse read (D21).
+  Simple shows it directly; on the first open of a new day it shows
+  today's verse with a teal "Continue at 4.5" link right of "Today's
+  verse" (D76), gone once the reader moves or taps it. Full shows the
+  last verse as the "Continue where you left off" card at the top of the
+  Read tab (D68).
+- **View switch** (D78): the verse on screen comes along. Daily verse to
+  Simple shows that daily item; Simple to Full opens the verse as S9 over
+  the Read tab (bar shown, Read marked), or Daily verse for today's
+  verse; Settings' Simple / Full choice does the same.
 
 ---
 
@@ -423,7 +431,7 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | | Simple (S2) | Full (S3 to S5) |
 |---|---|---|
 | For | Elders, casual listeners | Students, daily readers |
-| Opens on | Last verse read, else today's | Verse of the day tab, Continue card below |
+| Opens on | Last verse read; today's verse on a new day's first open, with "Continue at" (D76) | Verse of the day tab, Continue card on Read |
 | Language | One, the chosen one | Same, plus the 1922 English chip |
 | Translation | Plain only | Sanskrit / Faithful / Plain / 1922 in English; Sanskrit / Plain in Hindi and Bengali (D51) |
 | Text | Meaning 22 px at 1x, grows with A+ | Same as Simple (D56) |
@@ -449,7 +457,9 @@ copy in `docs/design/audio-plan.html`)
 - Same in Simple and Full: one Listen button under Previous and Next.
 - Tap: check volume (gentle note if low) → if the verse is on the phone,
   play at once → else fetch that verse (about 70 KB) and play → then fetch
-  the rest of the chapter in the background (2 to 8 MB).
+  the rest of the chapter in the background as 2 chapter packs (D74), on
+  Wi-Fi only; on mobile data just the next 3 verses (D77). A tap while
+  "Getting audio" stops it (D77).
 - Plays the Sanskrit (Aryan's spoken reading by default, Vagdhenu chant
   if chosen in Settings, D39) then the meaning (Indic Parler for English and
   Hindi; Nabarun's own cloned voice for Bengali, D40).

@@ -25,16 +25,19 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
-- 19 Dec (branch claude/project-thread-bng1sd): audio in chapter packs and
-  the file list once a day (D74), so the free Worker's daily limit is not
-  used up by "Download all"; same verse of the day for everyone (D75). The
-  packs still need building and uploading, and the Worker deploying, from
-  Nabarun's PC; the app falls back to single files until then.
-  Next on the branch: the review's bug fixes he approved (group 1). Waiting
-  on his OK on pictures: Simple view on today's verse each day (D76), the
-  view switch, the download ideas, review groups 2 and 3.
+- 19 Dec: view switch keeps the verse (D78) and Simple view opens on
+  today's verse each new day with "Continue at 4.5" (D76), on its own PR
+  after his OK on pictures. The Settings > Advanced on/off switch for D76
+  waits for the download-ideas pictures.
+- Waiting on pictures: download ideas (Wi-Fi note, Settings > Advanced,
+  space used, Pause/Stop), review groups 2 and 3.
 
 ## Done
+- 19 Dec: PR #77 (D74 chapter packs, D75 same daily verse) and PR #78
+  (D77 review bug fixes) merged. Worker deployed and 90 packs (136 MB)
+  plus the manifest uploaded from Nabarun's PC, read back through the
+  Worker: 90 packs, 5 sets x 701 files, en/02 checksum matches. One pack
+  1.9 s, one verse 0.7 s from Kolkata.
 - D70 (18 Dec, PR #72, next build): Bengali digits drawn from Noto Sans
   Bengali so ১ is full height; "Download all audio" resumes its saved
   percentage.
@@ -115,8 +118,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   bottom fade came a frame late (half a line showed unfaded for one
   frame). The Full verse screen also rebuilt both verses halfway through
   each slide (885 widgets in one frame, now 268). Guards in
-  `test/perf_test.dart`. Also no dimming while verses slide (D78, his
-  call 19 Dec). PR 79, waiting for his OK on the before/after pictures.
+  `test/perf_test.dart`. Also no dimming while verses slide (D79, his
+  call 19 Dec, OK on pictures). PR 79, merging.
 - One row of verse controls (D73, 18 Dec): [<] Listen [>] pinned, see-through arrows on the picture, view link under Listen, Full's bar hides while reading down, Shashwat header, chapter name on the label, no own credit or Read together lines. PR 76, waiting for Nabarun's OK.
 - Faster Previous/Next (18 Dec, his 13 Dec report): the full-bleed
   picture's faded band is baked once per verse instead of a layer and

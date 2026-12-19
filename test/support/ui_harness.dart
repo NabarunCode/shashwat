@@ -102,6 +102,8 @@ Map<String, Object> readerPrefs({
   'mode': mode,
   'text_step': textStep,
   'last_verse': '2.47',
+  // Simple view already opened today, so it shows 2.47 (D76).
+  'simple_day': '2026-12-13',
   'reveal_all': true,
   'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
   'favourites': ['2.47'],
@@ -116,6 +118,7 @@ Future<AppState> startApp(
   Map<String, Object> prefs, {
   double pixelRatio = 1,
   ListenController? listen,
+  DateTime Function()? clock,
 }) async {
   t.view.physicalSize = phone.size * pixelRatio;
   t.view.devicePixelRatio = pixelRatio;
@@ -129,14 +132,19 @@ Future<AppState> startApp(
     buildNumber: '23',
     buildSignature: '',
   );
+  final today = (clock ?? () => DateTime(2026, 12, 13, 9))();
   SharedPreferences.setMockInitialValues({
     'swipe_hint_seen': true,
     'hints_seen': ['language', 'textSize'],
+    // Simple view already opened today, so it shows the last verse (D76).
+    'simple_day':
+        '${today.year}-${today.month.toString().padLeft(2, '0')}-'
+        '${today.day.toString().padLeft(2, '0')}',
     ...prefs,
   });
   final state = AppState(
     await SharedPreferences.getInstance(),
-    clock: () => DateTime(2026, 12, 13, 9),
+    clock: clock ?? () => DateTime(2026, 12, 13, 9),
   );
   // A fresh tree, so a second start in one test never keeps old state.
   await t.pumpWidget(const SizedBox());

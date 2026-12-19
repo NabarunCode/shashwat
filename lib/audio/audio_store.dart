@@ -538,7 +538,8 @@ class AudioStore {
   ///
   /// Files already on the phone count as done from the start, so a download
   /// that was stopped (app closed) shows where it got to, not 0% (18 Dec
-  /// 2026, D70).
+  /// 2026, D70). Returns how many of [paths] are on the phone at the end
+  /// (review M3: a failed file no longer counts as done).
   Future<int> fetchMissing(
     Iterable<String> paths, {
     void Function(int done, int total)? onProgress,
@@ -549,9 +550,11 @@ class AudioStore {
     final all = paths.toList();
     final list = <String>[];
     var done = 0;
+    var kept = 0;
     for (final p in all) {
       if (await has(p)) {
         done++;
+        kept++;
       } else {
         list.add(p);
       }
@@ -602,6 +605,7 @@ class AudioStore {
         for (final p in job) {
           if (stop || (cancelled?.call() ?? false)) return;
           if (job.length > 1 && await has(p)) {
+            kept++;
             done++;
             onProgress?.call(done, all.length);
             continue;
@@ -609,8 +613,13 @@ class AudioStore {
           if (job.length > 1) await waitTurn?.call();
           try {
             await ensure(p);
+            kept++;
           } on AudioFetchError catch (e) {
             if (e.offline) stop = true;
+          } on FileSystemException {
+            // The phone is full: stop, instead of leaving the download
+            // stuck at its last percentage (review M3).
+            stop = true;
           }
           done++;
           onProgress?.call(done, all.length);
@@ -619,7 +628,7 @@ class AudioStore {
     }
 
     await Future.wait([for (var i = 0; i < workers; i++) worker()]);
-    return done;
+    return kept;
   }
 
   /// Bytes used by downloaded audio.

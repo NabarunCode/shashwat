@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../audio/listen_controller.dart';
 import '../data/card_images.dart';
+import '../data/daily_verses.dart';
 import '../data/models.dart';
 import '../data/mural_images.dart';
+import '../data/verse_library.dart';
 import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
@@ -45,6 +47,19 @@ class _FullHomeState extends State<FullHome> {
     super.initState();
     // Full view opens on Today.
     fullTab.value = 0;
+    // From Simple view on another verse: that verse's page, with the bar,
+    // over the Read tab (D78, 19 Dec 2026).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final state = AppScope.state(context);
+      final id = state.fullOpensAt;
+      state.fullOpensAt = null;
+      final verse = id == null ? null : AppScope.library(context).byId(id);
+      if (verse == null) return;
+      // A reading verse: the bar marks Read, and Back lands on Read.
+      fullTab.value = 1;
+      openVerse(context, verse);
+    });
   }
 
   @override
@@ -96,6 +111,48 @@ class _TodayTabState extends State<TodayTab>
   /// a newer swipe or tap cut an older slide short.
   int _owed = 0;
   int _gen = 0;
+
+  /// The day the steps belong to: a new day starts on its own verse again,
+  /// even with the app left open overnight (review M7).
+  int? _offsetDay;
+
+  /// The last reminder tap handled (review H2).
+  int _reminderTaps = 0;
+
+  /// Before each build: back to today on a new day, or to the reminder's
+  /// verse after a tap on it (any screen on top closes).
+  void _followDayAndReminder(AppState state, VerseLibrary library) {
+    final day = VerseLibrary.dayNumber(state.now);
+    final newDay = _offsetDay != null && _offsetDay != day;
+    _offsetDay = day;
+    int? to = newDay ? 0 : null;
+    if (state.reminderTaps != _reminderTaps) {
+      _reminderTaps = state.reminderTaps;
+      to = _stepsTo(state.reminderVerse, library.today(state.now).id);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        fullTab.value = 0;
+        Navigator.of(context).popUntil((r) => r.isFirst);
+      });
+    }
+    if (to != null && to != _offset.value) {
+      final steps = to;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _offset.value = steps;
+      });
+    }
+  }
+
+  /// Steps through the daily list from [from] to [id], the short way round.
+  static int _stepsTo(String? id, String from) {
+    final n = dailyVerseIds.length;
+    final i = dailyVerseIds.indexOf(id ?? '');
+    final j = dailyVerseIds.indexOf(from);
+    if (i < 0 || j < 0) return 0;
+    var d = (i - j) % n;
+    if (d > n ~/ 2) d -= n;
+    return d;
+  }
 
   @override
   void dispose() {
@@ -190,6 +247,7 @@ class _TodayTabState extends State<TodayTab>
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
+    _followDayAndReminder(state, library);
     final verse = library.today(state.now);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
@@ -212,7 +270,11 @@ class _TodayTabState extends State<TodayTab>
                 .every((v) => read.contains(v.id)))
           c.number,
     };
-    final current = verse.chapter;
+    // "Now" is the chapter the reader is in, not the daily verse's
+    // (review M8): the last verse read, else today's.
+    final last = state.lastVerseId;
+    final current =
+        (last == null ? null : library.byId(last))?.chapter ?? verse.chapter;
     // Share of each chapter read, so the wheel moves from the first day.
     final progress = <int, double>{
       for (final c in library.chapters)
@@ -437,6 +499,8 @@ class DailyControls extends StatelessWidget {
               valueListenable: offset,
               builder: (context, step, _) {
                 final verse = library.today(state.now, offset: step);
+                // For Settings' view switch (D78).
+                state.dailyShown = verse.id;
                 return ListenButton(big: true, group: library.groupOf(verse));
               },
             ),
@@ -444,7 +508,15 @@ class DailyControls extends StatelessWidget {
           // The view link under Listen (D55, D73); at big text or on a
           // short phone it ends the card instead (D68, D71).
           if (!VerseFrame.linkAtEnd(context))
-            ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+            ViewLink(
+              key: const ValueKey('full-to-simple'),
+              toSimple: true,
+              // Simple opens on the daily item on screen (D78).
+              before: () => _dailyToSimple(
+                state,
+                library.today(state.now, offset: offset.value),
+              ),
+            ),
         ],
       ),
     );
@@ -749,9 +821,24 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
         // Big text or a short phone: the view link moves here (D68, D71).
         if (VerseFrame.linkAtEnd(context)) ...[
           const SizedBox(height: 8),
-          const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+          ViewLink(
+            key: const ValueKey('full-to-simple'),
+            toSimple: true,
+            before: () => _dailyToSimple(AppScope.state(context), verse),
+          ),
         ],
       ],
     );
   }
+}
+
+/// Full's Daily verse to Simple view: Simple shows the same item (draft,
+/// 19 Dec 2026). Before, it showed the last verse read elsewhere.
+void _dailyToSimple(AppState state, Verse verse) => dailyToSimple(state, verse.id);
+
+/// Simple view opens on [id], outside any list (D78).
+void dailyToSimple(AppState state, String id) {
+  state.simpleScope = null;
+  state.continueFrom = null;
+  state.lastVerseId = id;
 }

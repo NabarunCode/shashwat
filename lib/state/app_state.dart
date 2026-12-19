@@ -167,11 +167,80 @@ class AppState extends ChangeNotifier implements ListenSettings {
   String? get lastVerseId => _prefs.getString(_kLastVerse);
   set lastVerseId(String? id) {
     if (id == lastVerseId) return;
+    // Any move to another verse ends the "Continue at" offer (D76).
+    continueFrom = null;
     // Leaving the passage or list ends it.
     if (_simpleScope != null && (id == null || !_simpleScope!.contains(id))) {
       _simpleScope = null;
     }
     _set(_kLastVerse, id);
+  }
+
+  /// The view switch keeps the verse on screen (D78, 19 Dec 2026): Full
+  /// view opens on this verse's page when it is not today's daily item.
+  /// Read once by Full view's home, then cleared.
+  String? fullOpensAt;
+
+  /// The daily item Full view's Daily verse shows now, so Settings' view
+  /// switch can carry it to Simple (19 Dec 2026). Memory only.
+  String? dailyShown;
+
+  /// Full verse pages open above the tabs; while one is, it is the verse
+  /// on screen ([lastVerseId]), not the daily item.
+  int versePages = 0;
+
+  /// Simple view's first open of a new day shows today's verse (D76); the
+  /// verse the reader was on is offered as "Continue at 4.5" until they
+  /// move or tap it. Memory only.
+  String? continueFrom;
+
+  /// "Continue at 4.5" tapped: back to the last verse (D76).
+  void takeContinue() {
+    continueFrom = null;
+    notifyListeners();
+  }
+
+  /// The day Simple view last opened, so a new day starts on today's verse.
+  String? get simpleDay => _prefs.getString(_kSimpleDay);
+  set simpleDay(String? d) {
+    if (d == null) {
+      _prefs.remove(_kSimpleDay);
+    } else {
+      _prefs.setString(_kSimpleDay, d);
+    }
+  }
+
+  static const _kSimpleDay = 'simple_day';
+
+  /// Today as Simple view counts days (the same key as the active days).
+  String get todayKey => _dateKey(_today());
+
+  /// Called as Simple view builds: on the first open of a new day it shows
+  /// today's verse and offers the last one (D76). True when it should show
+  /// today's verse.
+  bool simpleStartsToday(String todayId) {
+    final day = todayKey;
+    if (simpleDay != day) {
+      simpleDay = day;
+      final last = lastVerseId;
+      if (last != null && last != todayId) continueFrom = last;
+    }
+    return continueFrom != null;
+  }
+
+  /// A tap on the daily reminder (review H2, 19 Dec 2026): both views open
+  /// the verse it showed. Simple view shows [lastVerseId]; Full view's
+  /// Daily verse moves to [reminderVerse] when [reminderTaps] changes, and
+  /// any screen on top of the home screen closes.
+  String? get reminderVerse => _reminderVerse;
+  String? _reminderVerse;
+  int get reminderTaps => _reminderTaps;
+  int _reminderTaps = 0;
+  void openFromReminder(String verseId) {
+    _reminderVerse = verseId;
+    _reminderTaps++;
+    lastVerseId = verseId;
+    notifyListeners();
   }
 
   /// The passage or list Simple view is walking (D29, D46): a passage,

@@ -335,6 +335,9 @@ class ListenController extends ChangeNotifier {
     void Function(List<Verse> heard)? onListened,
   }) async {
     if (isActive(group)) {
+      // Still getting the audio: a tap gives up on it (review M4). Before,
+      // it did nothing on a slow network.
+      if (_status == ListenStatus.loading) return stop();
       // The button pauses and carries on (D68); Stop is in the
       // notification and lock screen.
       if (_paused) return resume();
@@ -429,11 +432,17 @@ class ListenController extends ChangeNotifier {
     AudioFetchError? error;
     final pool = _Pool(3);
     for (final p in paths) {
+      // The deadline starts when the file's download starts, not while it
+      // waits its turn behind the first three (review M5).
       futures[p] = pool
-          .run(() => store.ensure(p))
-          .timeout(
-            fileDeadline,
-            onTimeout: () => throw AudioFetchError('deadline', offline: true),
+          .run(
+            () => store
+                .ensure(p)
+                .timeout(
+                  fileDeadline,
+                  onTimeout: () =>
+                      throw AudioFetchError('deadline', offline: true),
+                ),
           )
           .then<File?>(
             (f) => f,
@@ -638,12 +647,20 @@ class ListenController extends ChangeNotifier {
   ) async {
     final manifest = await store.manifest();
     final gen = ++_prefetchGen;
+    // The whole chapter only on Wi-Fi; on mobile data just the next few
+    // verses, so a tap never costs a prepaid reader megabytes they did not
+    // ask for (review H6).
+    final wifi = await device.unmetered();
+    if (gen != _prefetchGen) return;
     // Start from the page and read forward, then wrap to the chapter start.
     final paths = <String>[];
     for (final ch in {for (final v in group) v.chapter}) {
       final ids = chapterVerseIds(ch);
       final at = ids.indexOf(group.last.id) + 1;
-      for (final id in [...ids.skip(at), ...ids.take(at)]) {
+      final next = wifi
+          ? [...ids.skip(at), ...ids.take(at)]
+          : ids.skip(at).take(mobileAhead);
+      for (final id in next) {
         paths.add(verseFile(sanskritSet(voice), id));
         paths.add(verseFile(lang.name, id));
       }
@@ -652,13 +669,21 @@ class ListenController extends ChangeNotifier {
       for (final p in paths)
         if (manifest == null || manifest.files.containsKey(p)) p,
     ];
+    var leftWifi = false;
     await store.fetchMissing(
       _prefetchList,
       workers: 2,
-      waitTurn: _waitTurn,
-      cancelled: () => gen != _prefetchGen,
+      waitTurn: () async {
+        await _waitTurn();
+        // Wi-Fi gone mid-way: stop rather than go on over mobile data.
+        if (wifi && !await device.unmetered()) leftWifi = true;
+      },
+      cancelled: () => gen != _prefetchGen || leftWifi,
     );
   }
+
+  /// Verses fetched ahead after a Listen tap on mobile data (review H6).
+  static const mobileAhead = 3;
 
   // Settings: download all and delete ----------------------------------------
 
@@ -666,6 +691,10 @@ class ListenController extends ChangeNotifier {
   double? get downloadProgress => _downloadProgress;
   double? _downloadProgress;
   bool _cancelDownload = false;
+
+  /// Files the last "Download all" could not get (0 when complete), for a
+  /// message once its look is agreed (review M3).
+  int? downloadMissing;
 
   /// Downloads the chosen Sanskrit reading and meanings in [lang] for every
   /// verse. Wi-Fi only (D31). Returns false when not on Wi-Fi.
@@ -686,16 +715,23 @@ class ListenController extends ChangeNotifier {
         verseFile(lang.name, id),
       ],
     ].where((p) => manifest == null || manifest.files.containsKey(p)).toList();
-    await store.fetchMissing(
+    var leftWifi = false;
+    final kept = await store.fetchMissing(
       paths,
       workers: 4,
-      waitTurn: _waitTurn,
-      cancelled: () => _cancelDownload,
+      waitTurn: () async {
+        await _waitTurn();
+        // Wi-Fi only (D31) for the whole download, not just its start
+        // (review L12).
+        if (!await device.unmetered()) leftWifi = true;
+      },
+      cancelled: () => _cancelDownload || leftWifi,
       onProgress: (done, total) {
         _downloadProgress = done / total;
         notifyListeners();
       },
     );
+    downloadMissing = paths.length - kept;
     _downloadProgress = null;
     notifyListeners();
     return true;
