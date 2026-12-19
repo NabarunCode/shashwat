@@ -637,6 +637,12 @@ abstract class AppLocalizations {
   /// **'Text size {level}. Tap to change.'**
   String textSizeLevel(String level);
 
+  /// No description provided for @continueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue at {id}'**
+  String continueAt(String id);
+
   /// No description provided for @continueWhere.
   ///
   /// In en, this message translates to:

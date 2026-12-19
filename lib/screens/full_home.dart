@@ -47,6 +47,19 @@ class _FullHomeState extends State<FullHome> {
     super.initState();
     // Full view opens on Today.
     fullTab.value = 0;
+    // From Simple view on another verse: that verse's page, with the bar,
+    // over the Read tab (draft, 19 Dec 2026).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final state = AppScope.state(context);
+      final id = state.fullOpensAt;
+      state.fullOpensAt = null;
+      final verse = id == null ? null : AppScope.library(context).byId(id);
+      if (verse == null) return;
+      // A reading verse: the bar marks Read, and Back lands on Read.
+      fullTab.value = 1;
+      openVerse(context, verse);
+    });
   }
 
   @override
@@ -492,7 +505,15 @@ class DailyControls extends StatelessWidget {
           // The view link under Listen (D55, D73); at big text or on a
           // short phone it ends the card instead (D68, D71).
           if (!VerseFrame.linkAtEnd(context))
-            ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+            ViewLink(
+              key: const ValueKey('full-to-simple'),
+              toSimple: true,
+              // Simple opens on the daily item on screen (draft).
+              before: () => _dailyToSimple(
+                state,
+                library.today(state.now, offset: offset.value),
+              ),
+            ),
         ],
       ),
     );
@@ -797,9 +818,21 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
         // Big text or a short phone: the view link moves here (D68, D71).
         if (VerseFrame.linkAtEnd(context)) ...[
           const SizedBox(height: 8),
-          const ViewLink(key: ValueKey('full-to-simple'), toSimple: true),
+          ViewLink(
+            key: const ValueKey('full-to-simple'),
+            toSimple: true,
+            before: () => _dailyToSimple(AppScope.state(context), verse),
+          ),
         ],
       ],
     );
   }
+}
+
+/// Full's Daily verse to Simple view: Simple shows the same item (draft,
+/// 19 Dec 2026). Before, it showed the last verse read elsewhere.
+void _dailyToSimple(AppState state, Verse verse) {
+  state.simpleScope = null;
+  state.continueFrom = null;
+  state.lastVerseId = verse.id;
 }

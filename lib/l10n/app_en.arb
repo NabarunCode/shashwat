@@ -231,6 +231,8 @@
   "updateReady": "Update downloaded. Restart to use it.",
   "updateRestart": "Restart",
   "textSizeLevel": "Text size {level}. Tap to change.",
+  "continueAt": "Continue at {id}",
+  "@continueAt": {"placeholders": {"id": {"type": "String"}}},
   "continueWhere": "Continue where you left off",
   "favourites": "Favourites",
   "addFavourite": "Add to favourites",
