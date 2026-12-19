@@ -1495,3 +1495,11 @@ Same PR, approved as parked review items:
   the banner already drops the status-bar space), so nothing changed there.
   The banner now spans the full width on tablets.
 Tests: test/widget_test.dart (midnight), test/update_banner_test.dart.
+
+### D84. Header buttons stay as they are (19 Dec 2026)
+A tester said the Language, A+ and Settings buttons stand out too much.
+Three options were pictured on Nabarun's screen (393 x 800 dp, text 1.3,
+light and dark), all keeping 56 dp targets: A quiet icons with no circles,
+B one see-through capsule with one-colour icons, C one Settings button
+holding language and text size. Nabarun chose to keep the header as it is
+(D25, D27 stand). Pictures: project files header-buttons/.
