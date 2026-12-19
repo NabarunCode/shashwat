@@ -1423,3 +1423,26 @@ Updates D62 (Settings order), D76 (switch built), D77 (note and switch).
 Tests: test/review_pictures_test.dart, test/settings_all_rows_test.dart,
 test/widget_test.dart (both helpline layouts), test/view_switch_test.dart.
 
+### D81. Verses laid on top like pages (19 Dec 2026)
+Nabarun asked about a page-fold animation (Apple Books style) and other
+"wow" motion; he chose "laid on top" after real previews (19 Dec, "the
+other things are ok, start building"). A page fold was not built: it needs
+both pages photographed into images as the finger lands (a likely stutter
+on the first frame), freezes the text during the fold and fights
+swipe-anywhere and chained flicks (D54).
+- A swipe or Previous/Next now lays the new verse over the old one like a
+  sheet of paper: the verse further right lies on top, slides in flat and
+  casts a soft 36 dp shadow on its leading edge (lighter in light mode);
+  the verse underneath moves only a quarter of the way and slips back 3%
+  in depth. Same in Simple view, Verse of the day and the Full verse
+  screen; with "Remove animations" verses move flat as before.
+- Speed first (his rule): the verse underneath is clipped where the sheet
+  begins and the full-bleed backdrop (D63) paints pages left to right, each
+  only up to the next, so nothing is drawn twice. Host drawing time per
+  mid-swipe frame went down (Simple 50 to 48 ms, Full 55 to 50 ms; host
+  software renderer, phone not measured). Guard in test/perf_test.dart:
+  pictures drawn mid-swipe never add up to more than the screen's width
+  (an earlier draft drew both full pictures, 38% more drawing).
+- Next: words light up with the voice while Listen plays, as a soft
+  saffron tint behind the spoken word (his pick over an underline, which
+  collides with Bengali and Hindi vowel signs below the letters).

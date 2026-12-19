@@ -221,7 +221,10 @@ Three fixed bands; only the middle one moves.
 1. **Header** (stays put): "Shashwat" 28 px bold saffron (shrinks, never
    wraps), date "Wed, 10 Dec" 16 px; right: Language, A+, Settings (56 dp).
 2. **Verse pager** (swipe left/right like a page, D25). Each page scrolls
-   on its own and fades out at the bottom:
+   on its own and fades out at the bottom. Verses lie like sheets (D81):
+   the new one slides in over the old one with a 36 dp soft shadow on its
+   leading edge, the old one moves a quarter of the way and sinks 3%
+   (all verse pagers; flat with Remove animations):
    - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
      17 px saffron. No "Today" button (D55): Previous goes back.
    - Verse number, body size + 6 (26 px at 1x), bold; share icon (D60) then star 30 dp at right.
