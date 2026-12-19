@@ -19,18 +19,30 @@
 // - dead end: Back does not return to the screen the robot came from;
 // - no bar: a Full view reading screen without the Verse of the day / Read /
 //   Feelings bar (D52; Settings and About the texts keep their own frame);
-// - stuck: a button the robot found but could not reach to tap.
+// - stuck: a button the robot found but could not reach to tap;
+// - does nothing: a tap that changes nothing at all on the screen or in
+//   the saved state (19 Dec 2026: "Read the full passage" looked dead);
+// - Back closes the app: the phone's Back on any screen but the home
+//   screen would leave the app (19 Dec 2026: Back from Chapters closed it).
+//   Read from what the app tells Android (SystemNavigator), so it is the
+//   real phone's answer on the emulator; on every screen, pushed or tab,
+//   the robot then presses the phone's Back and checks where it lands.
 // Warnings (listed, never fail): a pushed screen with no back arrow on it,
 // a tappable thing with no label for screen readers, a screen whose
 // animation never stops.
 
 import 'package:flutter/rendering.dart';
+
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
 import 'package:shashwat/data/verse_library.dart';
+import 'package:shashwat/l10n/app_localizations.dart';
 import 'package:shashwat/screens/about_texts_screen.dart';
+import 'package:shashwat/screens/advanced_screen.dart';
 import 'package:shashwat/screens/feelings_screen.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/screens/read_screen.dart';
@@ -46,7 +58,11 @@ typedef Prepare = Future<void> Function(WidgetTester tester);
 /// Full view screens that keep their own frame without the bottom bar: D52
 /// puts the bar on every Full *reading* screen; Settings and About the
 /// texts are not reading screens. Anything else without the bar fails.
-const noBarByDesign = <String>{'SettingsScreen', 'AboutTextsScreen'};
+const noBarByDesign = <String>{
+  'SettingsScreen',
+  'AdvancedScreen',
+  'AboutTextsScreen',
+};
 
 /// Set with --dart-define=ROBOT_GATE=true to make problems fail the test.
 /// Off while the robot is being stabilised: problems are printed only, so a
@@ -134,7 +150,11 @@ void defineRobot({
             'mode': mode,
             'language': lang,
             'theme': lang == 'hi' ? 'dark' : 'light',
-            'last_verse': '2.47',
+            // A verse inside a passage, not its first (the "Read the full
+            // passage" link shows), and opened today already, so Simple
+            // view starts on it (D76).
+            'last_verse': '1.32',
+            'simple_day': '2026-12-13',
             'reveal_all': true,
             'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
             'favourites': ['2.47'],
@@ -185,6 +205,14 @@ class _Robot {
   String? _lang;
   int _taps = 0;
   int _restarts = 0;
+
+  /// What the app last told Android about the phone's Back: true when the
+  /// app handles it (a screen to go back to), false when Android should
+  /// close the app. Null until the app says anything.
+  bool? _frameworkBack;
+
+  /// The start screen's signature: the one screen where Back may leave.
+  String? _home;
   final _clock = Stopwatch();
 
   // Start and settle --------------------------------------------------------
@@ -197,6 +225,13 @@ class _Robot {
       clock: () => DateTime(2026, 12, 13, 9),
     );
     await tester.pumpWidget(const SizedBox());
+    _spyOnBack();
+    // The app only tells Android about Back once it is running (on the
+    // computer there is no lifecycle until one is sent).
+    if (tester.binding.lifecycleState == null) {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    }
+    _frameworkBack = null;
     await tester.pumpWidget(ShashwatApp(state: _state, library: library));
     await _settle('start');
     _takeErrors('start');
@@ -248,6 +283,7 @@ class _Robot {
     FavouritesScreen,
     VerseScreen,
     SettingsScreen,
+    AdvancedScreen,
     AboutTextsScreen,
   ];
 
@@ -283,6 +319,113 @@ class _Robot {
     _topRoute(),
     _state,
   );
+
+  // The phone's Back ----------------------------------------------------------
+
+  /// Notes what the app tells Android about Back, and passes every message
+  /// on unchanged, so the phone still gets it.
+  void _spyOnBack() {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    const codec = JSONMethodCodec();
+    messenger.setMockMessageHandler(SystemChannels.platform.name, (
+      message,
+    ) async {
+      if (message != null) {
+        try {
+          final call = codec.decodeMethodCall(message);
+          if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+            _frameworkBack = call.arguments as bool?;
+          }
+        } catch (_) {}
+      }
+      return messenger.delegate.send(SystemChannels.platform.name, message);
+    });
+  }
+
+  /// True when the phone's Back here would close the app: what the app
+  /// last told Android, or, if it said nothing, what the navigator says.
+  bool _backLeavesApp() {
+    final said = _frameworkBack;
+    if (said != null) return !said;
+    final navs = find.byType(Navigator).evaluate();
+    if (navs.isEmpty) return true;
+    final nav = (navs.first as StatefulElement).state as NavigatorState;
+    return !nav.canPop();
+  }
+
+  // Did the tap do anything -------------------------------------------------
+
+  /// Everything a reader could notice: the screen, the route, the text and
+  /// icons on screen, and what the app keeps (saved or in memory).
+  Future<String> _fingerprint() async {
+    final top = _topRoute();
+    final parts = <String>[
+      _here().sig,
+      '${identityHashCode(top)}',
+      '${_state.lastVerseId}|${_state.simpleScope}|${_state.continueFrom}',
+    ];
+    // All text on this screen, scrolled out of sight too (a note that
+    // appears under a switch counts).
+    for (final e in find.byType(RichText, skipOffstage: false).evaluate()) {
+      if (top != null && ModalRoute.of(e) != top) continue;
+      parts.add((e.widget as RichText).text.toPlainText());
+    }
+    for (final e in find.byType(Icon).evaluate()) {
+      if (top != null && ModalRoute.of(e) != top) continue;
+      final box = e.renderObject;
+      if (box is! RenderBox || !box.hasSize || !box.attached) continue;
+      if (!_onScreen(e)) continue;
+      parts.add('icon:${(e.widget as Icon).icon?.codePoint}');
+    }
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().toList()..sort();
+    for (final k in keys) {
+      parts.add('$k=${prefs.get(k)}');
+    }
+    return parts.join('\u0001');
+  }
+
+  /// Actions whose control said it was already selected or checked.
+  final _chosen = <String>{};
+
+  void _noteChosen(_Action a) {
+    final match = _labelled()
+        .where((x) => x.$1 == a.label && x.$2 == a.nth)
+        .map((x) => x.$3)
+        .firstOrNull;
+    if (match == null) return;
+    try {
+      final data = tester
+          .getSemantics(find.byElementPredicate((e) => e == match))
+          .getSemanticsData();
+      // ignore: deprecated_member_use
+      if (data.hasFlag(SemanticsFlag.isSelected) ||
+          // ignore: deprecated_member_use
+          data.hasFlag(SemanticsFlag.isChecked)) {
+        _chosen.add(a.key);
+      }
+    } catch (_) {}
+  }
+
+  /// Taps that are allowed to change nothing in a robot run: Listen has no
+  /// audio here (the app runs without a player).
+  bool _mayDoNothing(_Action a) {
+    final ctx = find.byType(Scaffold).evaluate().first;
+    if (a.label.contains(AppLocalizations.of(ctx).listen)) return true;
+    // A choice already chosen (the language in use, the theme set).
+    if (_chosen.contains(a.key)) return true;
+    // The tab already open.
+    final bars = find.byType(NavigationBar).evaluate();
+    if (bars.isNotEmpty) {
+      final bar = bars.first.widget as NavigationBar;
+      final tab = MaterialLocalizations.of(ctx).tabLabel(
+        tabIndex: bar.selectedIndex + 1,
+        tabCount: bar.destinations.length,
+      );
+      if (a.label.contains(tab)) return true;
+    }
+    return false;
+  }
 
   // Finding buttons ---------------------------------------------------------
 
@@ -438,6 +581,8 @@ class _Robot {
     }).evaluate()) {
       if (top != null && ModalRoute.of(e) != top) continue;
       if (e.widget is GestureDetector && _hasInkAncestor(e, 14)) continue;
+      // A switch inside its own row (SwitchListTile) is the row's control.
+      if (e.widget is Switch && _hasInkAncestor(e, 14)) continue;
       // Switches draw their own ink; skip the inner one.
       if (e.widget is InkResponse) {
         var inSwitch = false;
@@ -481,6 +626,11 @@ class _Robot {
     return result.path.any((entry) => entry.target == box);
   }
 
+  Rect _rectOf(Element e) {
+    final box = e.renderObject! as RenderBox;
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
+
   /// Labels with an occurrence number, for the elements on screen now.
   List<(String, int, Element)> _labelled() {
     final counts = <String, int>{};
@@ -500,6 +650,12 @@ class _Robot {
             ),
           );
         }
+      }
+      // One control drawn as several tappable layers (a switch row: the
+      // row, the switch, its knob) is one button.
+      final r = _rectOf(e);
+      if (out.any((x) => x.$1 == label && _rectOf(x.$3).overlaps(r))) {
+        continue;
       }
       final n = counts[label] = (counts[label] ?? -1) + 1;
       out.add((label, n, e));
@@ -580,6 +736,7 @@ class _Robot {
       await _start();
       _mode = _state.mode?.name;
       _lang = _state.language?.name;
+      _home = _here().sig;
       await _visit(<_Action>[], 0);
     } finally {
       // Leave a blank screen so the next start begins clean.
@@ -655,6 +812,8 @@ class _Robot {
       if (_here().sig != here.sig) await _restore(path);
       if (_here().sig != here.sig) return;
       final before = _here();
+      final printBefore = await _fingerprint();
+      _noteChosen(a);
       if (!await _tap(a)) {
         // An earlier tap changed this screen (a path switch, a star):
         // start again along the same path and try once more.
@@ -677,13 +836,30 @@ class _Robot {
       final next = [...path, a];
       if (const bool.fromEnvironment('ROBOT_DEBUG')) {
         // ignore: avoid_print
-        print('ROBOT $tag tap "${a.label}" on ${before.sig} -> ${after.sig}');
+        print(
+          'ROBOT $tag tap "${a.label}" on ${before.sig} -> ${after.sig} routes ${identityHashCode(before.route)} -> ${identityHashCode(after.route)} first=${after.route?.isFirst} beforeActive=${before.route?.isActive}',
+        );
       }
-      if (after.sig == before.sig && after.route == before.route) continue;
+      if (after.sig == before.sig && after.route == before.route) {
+        if (await _fingerprint() == printBefore && !_mayDoNothing(a)) {
+          findings.add(
+            Finding(
+              'does nothing',
+              '${here.sig} via ${path.isEmpty ? 'start' : path.join(' > ')}',
+              'tapping "${a.label}" changed nothing on screen or in the app',
+            ),
+          );
+        }
+        continue;
+      }
+      // A new screen on top of this one (this one still under it). A
+      // screen that replaced this one (Next running into the next chapter)
+      // is looked at like a tab.
       final pushed =
           after.route != before.route &&
           after.route != null &&
-          !(after.route!.isFirst);
+          !(after.route!.isFirst) &&
+          (before.route?.isActive ?? false);
       final changed =
           after.state.mode?.name != _mode ||
           after.state.language?.name != _lang;
@@ -693,13 +869,18 @@ class _Robot {
       } else {
         // A tab, the view or the language changed: look, then restore.
         await _visit(next, depth + 1);
+        if (!changed && after.sig != _home && (after.route?.isFirst ?? false)) {
+          await _phoneBackFromTab(after, next);
+        }
         await _restore(path);
       }
     }
   }
 
-  /// Leaves the screen [after] (reached from [before]) the way a reader
-  /// would, and checks it lands back on [before].
+  /// Leaves the screen [after] (reached from [before]) with the phone's
+  /// Back, the way most readers do, and checks it lands back on [before]
+  /// and never closes the app. A pushed screen should also show a back
+  /// arrow (or a close button for a sheet).
   Future<void> _goBack(
     _Screen before,
     _Screen after,
@@ -711,21 +892,33 @@ class _Robot {
     final back = find.byType(BackButton).hitTestable();
     final close = find.byType(CloseButton).hitTestable();
     final isSheet = _screenName().contains('BottomSheet');
-    if (back.evaluate().isNotEmpty) {
-      await tester.tap(back.first);
-    } else if (close.evaluate().isNotEmpty) {
-      await tester.tap(close.first);
-    } else {
-      if (!isSheet) {
-        findings.add(
-          Finding(
-            'no back arrow',
-            where,
-            'pushed screen has no back arrow; only the phone Back leaves it',
-            fails: false,
-          ),
-        );
+    if (back.evaluate().isEmpty && close.evaluate().isEmpty && !isSheet) {
+      findings.add(
+        Finding(
+          'no back arrow',
+          where,
+          'pushed screen has no back arrow; only the phone Back leaves it',
+          fails: false,
+        ),
+      );
+    }
+    await _pump();
+    if (_backLeavesApp()) {
+      findings.add(
+        Finding(
+          'Back closes the app',
+          where,
+          'the phone Back here would close the app, not go back to '
+              '${before.sig}',
+        ),
+      );
+      // Leave the way the back arrow does, so the walk can carry on.
+      if (back.evaluate().isNotEmpty) {
+        await tester.tap(back.first);
+      } else if (close.evaluate().isNotEmpty) {
+        await tester.tap(close.first);
       }
+    } else {
       await tester.binding.handlePopRoute();
     }
     await _settle('back');
@@ -741,6 +934,42 @@ class _Robot {
       );
       await _restore(path.sublist(0, path.length - 1));
     }
+  }
+
+  /// A tab other than the home one (Full view's Read or Feelings): the
+  /// phone's Back should bring the reader to the home tab, not close the
+  /// app.
+  Future<void> _phoneBackFromTab(_Screen tab, List<_Action> path) async {
+    if (_here().sig != tab.sig) await _restore(path);
+    if (_here().sig != tab.sig) return;
+    final where = '${tab.sig} via ${path.join(' > ')}';
+    await _pump();
+    if (_backLeavesApp()) {
+      findings.add(
+        Finding(
+          'Back closes the app',
+          where,
+          'the phone Back here would close the app, not go to $_home',
+        ),
+      );
+      return;
+    }
+    await tester.binding.handlePopRoute();
+    await _settle('back');
+    _takeErrors('back from $where');
+    final now = _here().sig;
+    if (now != _home) {
+      findings.add(
+        Finding('dead end', where, 'Back went to $now, not to $_home'),
+      );
+    }
+  }
+
+  /// Lets the app finish telling Android about Back (it does so after a
+  /// frame).
+  Future<void> _pump() async {
+    await tester.pump();
+    await tester.pump();
   }
 
   void report() {
