@@ -139,16 +139,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wordsNotReady => 'इस श्लोक के शब्दार्थ तैयार हो रहे हैं।';
 
   @override
-  String get speakerArjuna => 'अर्जुन ने कहा';
+  String get speakerArjuna => 'अर्जुन ने कहा:';
 
   @override
-  String get speakerKrishna => 'श्रीकृष्ण ने कहा';
+  String get speakerKrishna => 'श्रीकृष्ण ने कहा:';
 
   @override
-  String get speakerSanjaya => 'संजय ने कहा';
+  String get speakerSanjaya => 'संजय ने कहा:';
 
   @override
-  String get speakerDhritarashtra => 'धृतराष्ट्र ने कहा';
+  String get speakerDhritarashtra => 'धृतराष्ट्र ने कहा:';
 
   @override
   String verseTitle(String id) {

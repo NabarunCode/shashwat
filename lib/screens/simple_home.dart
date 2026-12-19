@@ -367,6 +367,9 @@ class _SimpleVersePage extends StatelessWidget {
     final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
     final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
     final meaning = textForGroup(group, TranslationMode.plain, lang);
+    final speaker = verse.speakerLine != null && !meaning.isEmpty
+        ? speakerLabel(context, verse.speaker)
+        : null;
     final fallbackNote = meaning.isEmpty
         ? null
         : switch (meaning.fallbackFrom) {
@@ -427,11 +430,26 @@ class _SimpleVersePage extends StatelessWidget {
             ),
             const SizedBox(height: 6),
           ],
+          if (speaker != null) ...[
+            Text(
+              speaker,
+              style: TextStyle(
+                // Grows with A+ up to 1.3x, as on Full (D80, D83).
+                fontSize: 14 * (state.textScale < 1.3 ? state.textScale : 1.3),
+                fontWeight: FontWeight.w600,
+                color: Palette.saffron,
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
           // The word being read lights up while Listen plays (D82).
           SpokenText(
             pieces: [
               SpokenPiece(
-                meaning.text ?? l10n.noTranslationYet,
+                // The speaker is on its own line above (D83).
+                speaker != null
+                    ? (meaning.text ?? '').replaceFirst(speakerPrefix, '')
+                    : meaning.text ?? l10n.noTranslationYet,
                 plains: meaning.isEmpty ? null : plainsOf(group, lang),
               ),
             ],

@@ -1476,3 +1476,22 @@ letters (ু ূ ৃ, ु ू).
 - Cost while playing: the backend reports its position every 40 ms; the
   meaning text rebuilds only when the word changes (a few times a second)
   and nothing else on the screen does.
+
+### D83. Speaker on its own line in Simple view too, with a colon; small review fixes (19 Dec 2026)
+Nabarun said yes to the pictures on 19 Dec and added "a colon after Krishna
+said". Simple view now shows the speaker as Full does: a small saffron line
+above the meaning ("Krishna said:", "श्रीकृष्ण ने कहा:", "শ্রীকৃষ্ণ বললেন:"),
+and the meaning no longer starts with it. Both views have the colon. Same 60
+verses (where a new speaker starts). Updates D55 and D77 (M1).
+Same PR, approved as parked review items:
+- L5: with the app left open past midnight, the date and the day's verse
+  change a few seconds after 12:00 AM (a timer; off while the app is away).
+- L7: reminders read the phone's time zone again when they are planned
+  (each open and resume), so after travel they follow the new zone.
+- L11: making a theme no longer flips the colour palette; the app root
+  chooses it in one place. No visible change (goldens unchanged).
+- M13: "Later" on the update banner now stays after a light/dark switch.
+  The "double gap" in the review did not show in pictures (the screen under
+  the banner already drops the status-bar space), so nothing changed there.
+  The banner now spans the full width on tablets.
+Tests: test/widget_test.dart (midnight), test/update_banner_test.dart.

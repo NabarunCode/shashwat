@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Simple view names the speaker above the verse. The date now changes at midnight.
 
 ## 1.1.53 (code 35), 19 Dec 2026
 - Listen lights up each word and copes with busy days. Same daily verse for all.

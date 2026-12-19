@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
 import 'package:shashwat/data/verse_library.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/state/app_state.dart';
+import 'package:shashwat/state/scope.dart';
 import 'package:shashwat/update/update_banner.dart';
 
 class FakeUpdates implements UpdateService {
@@ -68,6 +70,20 @@ void main() {
   testWidgets('Later hides the banner', (tester) async {
     await pump(tester, FakeUpdates(available: true));
     await tester.tap(find.text('Later'));
+    await tester.pumpAndSettle();
+    expect(find.text('A new version of Shashwat is ready.'), findsNothing);
+  });
+
+  testWidgets('Later stays after a light/dark flip (M13)', (tester) async {
+    await pump(tester, FakeUpdates(available: true));
+    await tester.tap(find.text('Later'));
+    await tester.pumpAndSettle();
+    final state = AppScope.state(
+      tester.element(find.byType(Scaffold).first),
+    );
+    state.themeChoice = ThemeChoice.light;
+    await tester.pumpAndSettle();
+    state.themeChoice = ThemeChoice.dark;
     await tester.pumpAndSettle();
     expect(find.text('A new version of Shashwat is ready.'), findsNothing);
   });
