@@ -306,6 +306,12 @@ Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23). It slide
 
 ### S4 Read tab / S6 Chapters
 1. "Chapters" title 24 px saffron in both (D65); S6's app bar holds only Back.
+   Under it, in both views, the search box (D85): 56 dp high, rounded,
+   teal search icon, hint "Word or verse, like 2.47", × to clear. While
+   it holds text, items 2 to 5 give way to a count line ("12 verses",
+   or "No verse found...") and results: verse number (teal), the meaning
+   around the match with the word tinted saffron (3 lines), chapter name
+   (13 px muted). Tap → the verse in the current view (S2 or S9).
 2. (Full only, D68) **Continue where you left off · 2.47** card: bookmark
    icon, two lines of the meaning, chevron → S9 at that verse. Simple
    reopens at the last verse, so its Chapters page has none.

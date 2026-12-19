@@ -1495,3 +1495,38 @@ Same PR, approved as parked review items:
   the banner already drops the status-bar space), so nothing changed there.
   The banner now spans the full width on tablets.
 Tests: test/widget_test.dart (midnight), test/update_banner_test.dart.
+
+### D85. Verse search on the Chapters page (19 Dec 2026)
+Nabarun said yes to the pictures on 19 Dec ("sure"), on the condition of
+D86. One search box sits under the "Chapters" title, the page Simple and
+Full share (D65), so both views have it, the same size and place; no new
+button or tab. Typing replaces the page below the box with matching
+verses; clearing (×) brings back Continue, the path switch, Favourites
+and the chapters.
+- Finds a verse number (2.47, ২.৪৭, 2 47; a verse inside a group gives its
+  group), or a word at the start of a word ("anger" skips "dangerous",
+  "রাগ" skips "অনুরাগ"), from two letters on.
+- Looks in the Plain meaning of the reader's language first, then English,
+  the Sanskrit in every script (marks optional: karma, kāma) and the word
+  meanings. Every verse, whatever the reading path.
+- Each result: verse number, the meaning around the match with the word
+  tinted saffron (as D82), and the chapter name. A tap opens the verse in
+  the view the reader is in, Next carrying on along the path (D44, D46).
+- Topics ("worry", "grief") stay with the Feelings tab; no topic tags.
+Offline, no new data file. Code: lib/search/verse_search.dart; tests
+test/search_test.dart, test/search_perf_test.dart, screen map entries.
+
+### D86. Performance over features (19 Dec 2026, standing rule)
+Nabarun, 19 Dec: "Performance matters over feature." A feature must never
+make the app feel slower; do whatever it takes to keep it fast (indexes,
+work done ahead, work split between frames), and if it cannot be made
+fast, drop the feature. Every feature that does work while the reader
+waits gets a timing test with a budget in the test suite.
+For search (D85): the index for the reader's language is built when the
+Chapters page opens, ten verses at a time between frames; a search before
+it is done builds it at once. Measured on the test machine (19 Dec): each
+slice about 0.3 ms (9 in 10), longest under 1 ms, the whole build about
+20 ms; the slowest key press about 1 ms. test/search_perf_test.dart fails
+if 9 in 10 slices pass 2 ms, any slice passes a 16 ms frame, or a key
+press passes 4 ms. Phone timings: not measured (no device here).
+

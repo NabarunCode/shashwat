@@ -1242,6 +1242,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opens findahelpline.com'**
   String get opensHelplineSite;
+
+  /// Verse search on the Chapters page (D85).
+  ///
+  /// In en, this message translates to:
+  /// **'Word or verse, like 2.47'**
+  String get searchHint;
+
+  /// Verse search on the Chapters page (D85).
+  ///
+  /// In en, this message translates to:
+  /// **'1 verse'**
+  String get searchOneVerse;
+
+  /// Verse search on the Chapters page (D85).
+  ///
+  /// In en, this message translates to:
+  /// **'No verse found. Try another word, or a verse number like 2.47'**
+  String get searchNone;
+
+  /// Verse search on the Chapters page (D85).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

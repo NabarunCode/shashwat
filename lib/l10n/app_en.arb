@@ -478,5 +478,21 @@
   },
   "helplineWorld": "Free, confidential helplines in over 100 countries.",
   "findHelpline": "Find a helpline near you",
-  "opensHelplineSite": "Opens findahelpline.com"
+  "opensHelplineSite": "Opens findahelpline.com",
+  "searchHint": "Word or verse, like 2.47",
+  "@searchHint": {
+    "description": "Verse search on the Chapters page (D85)."
+  },
+  "searchOneVerse": "1 verse",
+  "@searchOneVerse": {
+    "description": "Verse search on the Chapters page (D85)."
+  },
+  "searchNone": "No verse found. Try another word, or a verse number like 2.47",
+  "@searchNone": {
+    "description": "Verse search on the Chapters page (D85)."
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Verse search on the Chapters page (D85)."
+  }
 }

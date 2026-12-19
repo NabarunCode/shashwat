@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Search: find a verse by a word or its number, on the Chapters page.
 - Simple view names the speaker above the verse. The date now changes at midnight.
 
 ## 1.1.53 (code 35), 19 Dec 2026

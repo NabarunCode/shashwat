@@ -1,9 +1,9 @@
-import '../search/verse_search.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/chapter_notes.dart';
 import '../data/models.dart';
 import '../data/verse_text.dart';
+import '../search/verse_search.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
@@ -26,6 +26,28 @@ class ReadTab extends StatefulWidget {
 class _ReadTabState extends State<ReadTab> {
   late final _query = TextEditingController(text: widget.initialQuery);
 
+  /// Results for [_query], worked out once per key press, not per build.
+  List<Verse> _results = const [];
+  String _ran = '';
+  ContentLanguage? _ranLang;
+
+  List<Verse> _resultsFor(ContentLanguage lang) {
+    if (_query.text != _ran || lang != _ranLang) {
+      _ran = _query.text;
+      _ranLang = lang;
+      _results = VerseSearch.of(AppScope.library(context)).run(_ran, lang);
+    }
+    return _results;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Build the search index in the background as the page opens (D86).
+    VerseSearch.of(AppScope.library(context))
+        .warmInBackground(AppScope.language(context));
+  }
+
   @override
   void dispose() {
     _query.dispose();
@@ -46,9 +68,7 @@ class _ReadTabState extends State<ReadTab> {
     // One title in both views, the same size, colour and place (D65):
     // Simple's Chapters page keeps only Back in its bar.
     final searching = _query.text.trim().isNotEmpty;
-    final results = searching
-        ? VerseSearch(library).run(_query.text, lang)
-        : const <Verse>[];
+    final results = searching ? _resultsFor(lang) : const <Verse>[];
     return ListView.separated(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -80,10 +100,11 @@ class _ReadTabState extends State<ReadTab> {
                 ),
                 if (searching) ...[
                   const SizedBox(height: 14),
-                  Text(
-                    _countLine(lang, results.length),
-                    style: TextStyle(color: Palette.muted, fontSize: 15),
-                  ),
+                  Text(switch (results.length) {
+                    0 => l10n.searchNone,
+                    1 => l10n.searchOneVerse,
+                    final n => l10n.chapterVerses(context.digits(n)),
+                  }, style: TextStyle(color: Palette.muted, fontSize: 15)),
                 ],
                 // Full view: pick up where you left off, with the verse
                 // number (D68). Simple reopens there anyway.
@@ -92,29 +113,31 @@ class _ReadTabState extends State<ReadTab> {
                   ContinueCard(verse: continueAt),
                 ],
                 if (!searching) ...[
-                const SizedBox(height: 10),
-                // Both views (D45); the one-line explanation is in Settings.
-                const ReadingPathSwitch(showHint: false),
-                const SizedBox(height: 10),
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: ListTile(
-                    leading: Icon(Icons.star_rounded, color: Palette.saffron),
-                    title: Text(
-                      l10n.favourites,
-                      style: const TextStyle(fontSize: 17),
-                    ),
-                    trailing: Text(
-                      context.digits(AppScope.state(context).favourites.length),
-                      style: TextStyle(color: Palette.muted, fontSize: 15),
-                    ),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const FavouritesScreen(),
+                  const SizedBox(height: 10),
+                  // Both views (D45); the one-line explanation is in Settings.
+                  const ReadingPathSwitch(showHint: false),
+                  const SizedBox(height: 10),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: ListTile(
+                      leading: Icon(Icons.star_rounded, color: Palette.saffron),
+                      title: Text(
+                        l10n.favourites,
+                        style: const TextStyle(fontSize: 17),
+                      ),
+                      trailing: Text(
+                        context.digits(
+                          AppScope.state(context).favourites.length,
+                        ),
+                        style: TextStyle(color: Palette.muted, fontSize: 15),
+                      ),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const FavouritesScreen(),
+                        ),
                       ),
                     ),
                   ),
-                ),
                 ],
               ],
             ),
@@ -125,7 +148,9 @@ class _ReadTabState extends State<ReadTab> {
           return SearchResultTile(
             verse: v,
             query: _query.text,
-            onTap: () {},
+            // Like a chapter list: the verse opens in the view the reader
+            // is in, and Next carries on along the reading path (D46).
+            onTap: () => openVerse(context, v),
           );
         }
         final c = library.chapters[i - 1];
@@ -252,25 +277,6 @@ class ChapterScreen extends StatelessWidget {
 /// One verse in a list: its number, the meaning in the chosen language
 /// (two lines), and the first line of the Sanskrit under it, small. The
 /// meaning comes first, as on the verse screen (D18).
-String _countLine(ContentLanguage lang, int n) {
-  String d(int x) => switch (lang) {
-    ContentLanguage.bn => x.toString().split('').map((c) => '০১২৩৪৫৬৭৮৯'[int.parse(c)]).join(),
-        _ => '$x',
-  };
-  if (n == 0) {
-    return switch (lang) {
-      ContentLanguage.bn => 'কোনো শ্লোক পাওয়া গেল না। অন্য শব্দ বা শ্লোকের নম্বর লিখে দেখুন, যেমন ২.৪৭',
-      ContentLanguage.hi => 'कोई श्लोक नहीं मिला। कोई और शब्द या श्लोक संख्या लिखें, जैसे 2.47',
-      _ => 'No verse found. Try another word, or a verse number like 2.47',
-    };
-  }
-  return switch (lang) {
-    ContentLanguage.bn => '${d(n)}টি শ্লোক',
-    ContentLanguage.hi => '${d(n)} श्लोक',
-    _ => n == 1 ? '1 verse' : '$n verses',
-  };
-}
-
 /// Search box at the top of Chapters, the same in both views (draft).
 class SearchField extends StatelessWidget {
   const SearchField({super.key, required this.controller, this.onChanged});
@@ -280,18 +286,17 @@ class SearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = AppScope.language(context);
-    final hint = switch (lang) {
-      ContentLanguage.bn => 'শব্দ বা শ্লোক খুঁজুন, যেমন ২.৪৭',
-      ContentLanguage.hi => 'शब्द या श्लोक खोजें, जैसे 2.47',
-      _ => 'Find a word or verse, like 2.47',
-    };
+    final hint = context.l10n.searchHint;
     return TextField(
       key: const ValueKey('verse-search'),
       controller: controller,
       onChanged: onChanged,
       textInputAction: TextInputAction.search,
-      style: TextStyle(fontSize: 17, color: Palette.text,
-          fontFamily: bodyFontFor(lang)),
+      style: TextStyle(
+        fontSize: 17,
+        color: Palette.text,
+        fontFamily: bodyFontFor(lang),
+      ),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(color: Palette.muted, fontSize: 17),
@@ -299,7 +304,7 @@ class SearchField extends StatelessWidget {
         suffixIcon: controller.text.isEmpty
             ? null
             : IconButton(
-                tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                tooltip: context.l10n.clearSearch,
                 icon: Icon(Icons.close, color: Palette.muted),
                 onPressed: () {
                   controller.clear();
@@ -341,11 +346,13 @@ class SearchResultTile extends StatelessWidget {
     final lang = AppScope.language(context);
     final library = AppScope.library(context);
     final group = library.groupOf(verse);
-    final meaning =
-        textForGroup(group, TranslationMode.plain, lang).text ?? '';
+    final meaning = textForGroup(group, TranslationMode.plain, lang).text ?? '';
     final q = VerseSearch.fold(query.trim());
-    final f = VerseSearch.fold(meaning);
-    final at = VerseSearch.wordAt(f, q);
+    final found = VerseSearch.wordStart(VerseSearch.fold(meaning), q);
+    // Folding keeps the length of ordinary text; if it ever did not, show
+    // the meaning without the tint rather than tint the wrong letters.
+    final at = found + q.length > meaning.length ? -1 : found;
+    final len = q.length;
     var start = 0;
     if (at > 50) {
       start = meaning.lastIndexOf(' ', at - 30);
@@ -353,21 +360,27 @@ class SearchResultTile extends StatelessWidget {
     }
     final shown = (start > 0 ? '… ' : '') + meaning.substring(start);
     final off = start > 0 ? 2 - start : 0;
-    final base = TextStyle(fontSize: 16, height: 1.4, color: Palette.text,
-        fontFamily: bodyFontFor(lang));
+    final base = TextStyle(
+      fontSize: 16,
+      height: 1.4,
+      color: Palette.text,
+      fontFamily: bodyFontFor(lang),
+    );
     final spans = <TextSpan>[];
     if (at >= 0) {
-      final a = at + off, b = at + off + q.length;
+      final a = at + off, b = at + off + len;
       spans
         ..add(TextSpan(text: shown.substring(0, a)))
-        ..add(TextSpan(
-          text: shown.substring(a, b),
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            color: Palette.text,
-            backgroundColor: Palette.saffron.withValues(alpha: 0.28),
+        ..add(
+          TextSpan(
+            text: shown.substring(a, b),
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: Palette.text,
+              backgroundColor: Palette.saffron.withValues(alpha: 0.28),
+            ),
           ),
-        ))
+        )
         ..add(TextSpan(text: shown.substring(b)));
     } else {
       spans.add(TextSpan(text: shown));
@@ -381,16 +394,26 @@ class SearchResultTile extends StatelessWidget {
         width: 52,
         child: Text(
           context.digits(group.first.id),
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15,
-              color: Palette.teal),
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 15,
+            color: Palette.teal,
+          ),
         ),
       ),
-      title: Text.rich(TextSpan(style: base, children: spans),
-          maxLines: 3, overflow: TextOverflow.ellipsis),
+      title: Text.rich(
+        TextSpan(style: base, children: spans),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: 4),
-        child: Text(chapter, maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 13, color: Palette.muted)),
+        child: Text(
+          chapter,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 13, color: Palette.muted),
+        ),
       ),
     );
   }
