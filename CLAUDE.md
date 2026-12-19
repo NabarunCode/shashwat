@@ -215,6 +215,10 @@ No dimming while verses slide; the slide and slight drift stay (D79).
 Verses laid on top like pages (D81, 19 Dec): the new verse slides over
 the old one with a soft edge shadow, the old one moves a quarter; no page
 fold (stutter risk); each picture drawn once (test/perf_test.dart).
+Words light up (D82, 19 Dec): while Listen reads the Plain meaning, a soft
+saffron tint slides from word to word, words ahead a little softer;
+timings bundled in assets/data/word_times.json, made once with Whisper
+(tools/audio/word_times/); a re-rendered audio file needs re-timing.
 Review pictures (D80): Download all shows size, space, Pause and Stop;
 Settings > Advanced holds mobile data (Wi-Fi only default), the D76
 switch, Sanskrit switches, tips and delete; a one-time note when mobile

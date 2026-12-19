@@ -1446,3 +1446,33 @@ swipe-anywhere and chained flicks (D54).
 - Next: words light up with the voice while Listen plays, as a soft
   saffron tint behind the spoken word (his pick over an underline, which
   collides with Bengali and Hindi vowel signs below the letters).
+
+### D82. Words light up as Listen reads them (19 Dec 2026)
+Nabarun saw a preview on 19 Dec ("the other things are ok, start
+building") and picked a full-word highlight over an underline after my
+advice: an underline runs into Bengali and Hindi vowel signs below the
+letters (ু ূ ৃ, ु ू).
+- While Listen reads a verse's meaning, a soft saffron tint sits behind the
+  word being spoken and slides to the next word in 120 ms (jumps with
+  "Remove animations"); words not read yet are a little softer (66%).
+  The word keeps its own colour. Dark page: saffron F5A83A at 34%; light
+  page: the same at 42% (a pale amber), never the dark-orange light-theme
+  saffron. Text keeps at least 4.5:1 on its tint and the coming words at
+  least 4.5:1 on the card, in both themes, over any picture
+  (test/spoken_text_test.dart).
+- Everywhere a meaning shows: Simple view, Verse of the day, the Full verse
+  screen and reading groups (inside the verse being read). Only the Plain
+  text in the language being read is marked, whole or with "Arjuna said:"
+  left out; another translation (Faithful, 1922) is never marked.
+- Timings: one Hugging Face job (A10G, about 1 h, about $1 of his HF credit,
+  his pick 19 Dec) timed every word of the 2,103 meaning files (en, hi, bn)
+  against the Plain text with Whisper large-v3 (MIT) through stable-ts (MIT):
+  tools/audio/word_times/align.py. tools/audio/word_times/build.py keeps
+  only verses it trusts (same words in order, starts never backwards,
+  confident enough) and writes assets/data/word_times.json, bundled in the
+  app (works offline, no requests). Each entry carries the audio file's
+  size: a re-rendered file has another size and is then read with no mark
+  until it is timed again.
+- Cost while playing: the backend reports its position every 40 ms; the
+  meaning text rebuilds only when the word changes (a few times a second)
+  and nothing else on the screen does.
