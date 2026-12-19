@@ -251,7 +251,8 @@ class _TodayTabState extends State<TodayTab>
               HomeHeader(date: date),
               Expanded(
                 child: ScrollFade(
-                  child: ListView(
+                  builder: (controller) => ListView(
+                    controller: controller,
                     padding: const EdgeInsets.fromLTRB(
                       VerseFrame.side,
                       VerseFrame.gap,

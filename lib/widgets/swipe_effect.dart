@@ -137,9 +137,12 @@ class SwipePageEffect extends StatelessWidget {
             1.0,
           );
         }
-        final d = delta.abs();
-        if (d < 0.001) return child!;
+        final d = delta.abs() < 0.001 ? 0.0 : delta.abs();
         // The page leaving fades to 45% and slips back a touch in depth.
+        // Always the same two wrappers, also at rest: swapping them in and
+        // out threw the whole verse away and built it again as each slide
+        // started and landed (the bottom fade blinked; 19 Dec 2026). At
+        // rest the opacity is 1, which draws straight through, no layer.
         return Opacity(
           opacity: 1 - 0.55 * d,
           child: Transform.scale(scale: 1 - 0.04 * d, child: child),
