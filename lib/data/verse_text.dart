@@ -105,3 +105,9 @@ VerseText textForGroup(
     sourceId: present.first.sourceId,
   );
 }
+
+/// Each verse's own Plain meaning in [lang], the text its audio was timed
+/// on (D82), for marking the word being read.
+Map<String, String> plainsOf(Iterable<Verse> verses, ContentLanguage lang) => {
+  for (final v in verses) v.id: ?v.translations[lang.name]?['plain'],
+};

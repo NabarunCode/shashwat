@@ -21,6 +21,7 @@ import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
 import '../widgets/scroll_fade.dart';
 import '../widgets/sanskrit_text.dart';
+import '../widgets/spoken_text.dart';
 import '../widgets/swipe_effect.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/verse_frame.dart';
@@ -433,6 +434,7 @@ class _SimpleVersePage extends StatelessWidget {
             Text(
               speaker,
               style: TextStyle(
+                // Grows with A+ up to 1.3x, as on Full (D80, D83).
                 fontSize: 14 * (state.textScale < 1.3 ? state.textScale : 1.3),
                 fontWeight: FontWeight.w600,
                 color: Palette.saffron,
@@ -440,10 +442,18 @@ class _SimpleVersePage extends StatelessWidget {
             ),
             const SizedBox(height: 6),
           ],
-          Text(
-            speaker != null
-                ? (meaning.text ?? '').replaceFirst(speakerPrefix, '')
-                : meaning.text ?? l10n.noTranslationYet,
+          // The word being read lights up while Listen plays (D82).
+          SpokenText(
+            pieces: [
+              SpokenPiece(
+                // The speaker is on its own line above (D83).
+                speaker != null
+                    ? (meaning.text ?? '').replaceFirst(speakerPrefix, '')
+                    : meaning.text ?? l10n.noTranslationYet,
+                plains: meaning.isEmpty ? null : plainsOf(group, lang),
+              ),
+            ],
+            lang: lang.name,
             style: TextStyle(
               fontSize: VerseFrame.meaning(state),
               height: VerseFrame.meaningHeight,

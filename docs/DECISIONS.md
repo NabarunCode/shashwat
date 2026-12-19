@@ -1423,7 +1423,61 @@ Updates D62 (Settings order), D76 (switch built), D77 (note and switch).
 Tests: test/review_pictures_test.dart, test/settings_all_rows_test.dart,
 test/widget_test.dart (both helpline layouts), test/view_switch_test.dart.
 
-### D81. Speaker on its own line in Simple view too, with a colon; small review fixes (19 Dec 2026)
+### D81. Verses laid on top like pages (19 Dec 2026)
+Nabarun asked about a page-fold animation (Apple Books style) and other
+"wow" motion; he chose "laid on top" after real previews (19 Dec, "the
+other things are ok, start building"). A page fold was not built: it needs
+both pages photographed into images as the finger lands (a likely stutter
+on the first frame), freezes the text during the fold and fights
+swipe-anywhere and chained flicks (D54).
+- A swipe or Previous/Next now lays the new verse over the old one like a
+  sheet of paper: the verse further right lies on top, slides in flat and
+  casts a soft 36 dp shadow on its leading edge (lighter in light mode);
+  the verse underneath moves only a quarter of the way and slips back 3%
+  in depth. Same in Simple view, Verse of the day and the Full verse
+  screen; with "Remove animations" verses move flat as before.
+- Speed first (his rule): the verse underneath is clipped where the sheet
+  begins and the full-bleed backdrop (D63) paints pages left to right, each
+  only up to the next, so nothing is drawn twice. Host drawing time per
+  mid-swipe frame went down (Simple 50 to 48 ms, Full 55 to 50 ms; host
+  software renderer, phone not measured). Guard in test/perf_test.dart:
+  pictures drawn mid-swipe never add up to more than the screen's width
+  (an earlier draft drew both full pictures, 38% more drawing).
+- Next: words light up with the voice while Listen plays, as a soft
+  saffron tint behind the spoken word (his pick over an underline, which
+  collides with Bengali and Hindi vowel signs below the letters).
+
+### D82. Words light up as Listen reads them (19 Dec 2026)
+Nabarun saw a preview on 19 Dec ("the other things are ok, start
+building") and picked a full-word highlight over an underline after my
+advice: an underline runs into Bengali and Hindi vowel signs below the
+letters (ু ূ ৃ, ु ू).
+- While Listen reads a verse's meaning, a soft saffron tint sits behind the
+  word being spoken and slides to the next word in 120 ms (jumps with
+  "Remove animations"); words not read yet are a little softer (66%).
+  The word keeps its own colour. Dark page: saffron F5A83A at 34%; light
+  page: the same at 42% (a pale amber), never the dark-orange light-theme
+  saffron. Text keeps at least 4.5:1 on its tint and the coming words at
+  least 4.5:1 on the card, in both themes, over any picture
+  (test/spoken_text_test.dart).
+- Everywhere a meaning shows: Simple view, Verse of the day, the Full verse
+  screen and reading groups (inside the verse being read). Only the Plain
+  text in the language being read is marked, whole or with "Arjuna said:"
+  left out; another translation (Faithful, 1922) is never marked.
+- Timings: one Hugging Face job (A10G, about 1 h, about $1 of his HF credit,
+  his pick 19 Dec) timed every word of the 2,103 meaning files (en, hi, bn)
+  against the Plain text with Whisper large-v3 (MIT) through stable-ts (MIT):
+  tools/audio/word_times/align.py. tools/audio/word_times/build.py keeps
+  only verses it trusts (same words in order, starts never backwards,
+  confident enough) and writes assets/data/word_times.json, bundled in the
+  app (works offline, no requests). Each entry carries the audio file's
+  size: a re-rendered file has another size and is then read with no mark
+  until it is timed again.
+- Cost while playing: the backend reports its position every 40 ms; the
+  meaning text rebuilds only when the word changes (a few times a second)
+  and nothing else on the screen does.
+
+### D83. Speaker on its own line in Simple view too, with a colon; small review fixes (19 Dec 2026)
 Nabarun said yes to the pictures on 19 Dec and added "a colon after Krishna
 said". Simple view now shows the speaker as Full does: a small saffron line
 above the meaning ("Krishna said:", "श्रीकृष्ण ने कहा:", "শ্রীকৃষ্ণ বললেন:"),
@@ -1441,4 +1495,3 @@ Same PR, approved as parked review items:
   the banner already drops the status-bar space), so nothing changed there.
   The banner now spans the full width on tablets.
 Tests: test/widget_test.dart (midnight), test/update_banner_test.dart.
-

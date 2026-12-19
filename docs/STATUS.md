@@ -12,7 +12,7 @@ The app is in a **closed test on Google Play**, not public yet. Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 34** (1.1.46, 18 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
+- **Latest build: code 35** (1.1.53, 19 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **Live with testers:** code 28 is the last upload recorded in
   `docs/CHANGELOG.md`. Whether codes 29, 30 or 32 were uploaded since is
@@ -25,7 +25,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
-- 19 Dec: D81 speaker line in Simple view with a colon (both views), midnight
+- 19 Dec: verses laid on top like pages (D81), PR 82 merged.
+- 19 Dec: words light up as Listen reads them (D82): saffron tint on the
+  spoken word, timings for all meaning audio from one Whisper job (en 701,
+  hi 701, bn 688; 13 Bengali verses failed the check and simply stay
+  unlit). PR open, waiting for Nabarun's OK on pictures.
+- 19 Dec: D83 speaker line in Simple view with a colon (both views), midnight
   refresh, reminder time zone after travel, palette cleanup, update banner
   "Later" kept after a theme switch.
 - 19 Dec: review pictures built in one PR (D80): Download all size,

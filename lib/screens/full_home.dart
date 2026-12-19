@@ -749,7 +749,7 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
         // The meaning first, right under the picture as in Simple; the
         // translation switch under it (D55). Same size and credit line as
         // Simple (D56).
-        VerseTextView(text: shown),
+        VerseTextView(text: shown, plains: plainsOf(group, lang), lang: lang),
         const SizedBox(height: VerseFrame.gap),
         TranslationModeSwitch(
           value: mode,

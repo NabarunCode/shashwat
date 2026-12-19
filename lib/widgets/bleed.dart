@@ -66,6 +66,14 @@ class Bleed {
   @visibleForTesting
   static int debugBakes = 0;
 
+  /// Width of pictures the last backdrop frame drew, summed over pages
+  /// (tests): never more than the screen's width, as sheets lie over one
+  /// another and each is drawn only where it shows (D81).
+  static double debugPaintedWidth = 0;
+
+  /// Pages whose picture the last backdrop frame drew (tests).
+  static int debugPaintedPages = 0;
+
   /// Scroll moves the picture at this share of the scroll speed (D63).
   static const parallax = 0.5;
 
@@ -453,11 +461,54 @@ class _RenderBleed extends RenderBox {
     final screen = Offset.zero & size;
     canvas.drawRect(screen, Paint()..color = ground);
     if (enabled) {
-      for (final w in controller._windows.toList()) {
-        _maybePaint(canvas, w, screen);
+      // Pages lie like sheets (D81): the one further right is on top. Paint
+      // them left to right, each only up to where the next one begins, so
+      // nothing is drawn twice and the sheet on top hides the one below.
+      final lefts = <_RenderWindow, double>{};
+      for (final w in controller._windows) {
+        final l = _pageLeft(w);
+        if (l != null) lefts[w] = l;
+      }
+      final ws = lefts.keys.toList()
+        ..sort((a, b) => lefts[a]!.compareTo(lefts[b]!));
+      Bleed.debugPaintedWidth = 0;
+      Bleed.debugPaintedPages = 0;
+      for (var i = 0; i < ws.length; i++) {
+        final left = lefts[ws[i]]!;
+        final next = i + 1 < ws.length ? lefts[ws[i + 1]]! : double.infinity;
+        // Only a page truly to the right cuts this one off (two windows at
+        // the same place, such as a kept tab, keep painting as before).
+        final right = next > left + 1 ? next : double.infinity;
+        if (right <= 0) continue;
+        if (left < size.width) {
+          Bleed.debugPaintedPages++;
+          Bleed.debugPaintedWidth +=
+              math.min(right, size.width) - math.max(left, 0.0);
+        }
+        canvas.save();
+        if (right.isFinite) {
+          canvas.clipRect(Rect.fromLTRB(left, 0, right, size.height));
+        }
+        _maybePaint(canvas, ws[i], screen);
+        canvas.restore();
       }
     }
     canvas.restore();
+  }
+
+  /// Left edge of the page holding window [w], on this backdrop; null when
+  /// it cannot be placed (not laid out, or on another route).
+  double? _pageLeft(_RenderWindow w) {
+    if (!w.attached || !w.hasSize || w._full == null) return null;
+    try {
+      final r = MatrixUtils.transformRect(
+        w.getTransformTo(this),
+        Offset.zero & w.size,
+      );
+      return r.center.dx - size.width / 2;
+    } catch (_) {
+      return null;
+    }
   }
 
   void _maybePaint(Canvas canvas, _RenderWindow w, Rect screen) {

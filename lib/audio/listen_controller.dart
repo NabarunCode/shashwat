@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../data/models.dart';
+import 'word_times.dart';
 import 'audio_store.dart';
 import 'device_checks.dart';
 
@@ -49,8 +50,15 @@ abstract class AudioBackend {
   Future<void> dispose();
 }
 
+/// A backend that can say where in the current item it is, so the word
+/// being spoken can be marked (D82).
+abstract interface class AudioPositions {
+  /// Position within the item playing now, about every 40 ms while playing.
+  Stream<Duration> get positions;
+}
+
 /// Android playback with just_audio (ExoPlayer; no Google services).
-class JustAudioBackend implements AudioBackend {
+class JustAudioBackend implements AudioBackend, AudioPositions {
   final _voice = AudioPlayer();
   AudioPlayer? _bed;
   Completer<void>? _done;
@@ -78,6 +86,13 @@ class JustAudioBackend implements AudioBackend {
       _onExternal?.call(playing);
     });
   }
+
+  @override
+  Stream<Duration> get positions => _voice.createPositionStream(
+    steps: 100000,
+    minPeriod: const Duration(milliseconds: 40),
+    maxPeriod: const Duration(milliseconds: 40),
+  );
 
   @override
   Future<void> play(
@@ -235,8 +250,54 @@ class ListenController extends ChangeNotifier {
     required this.chapterVerseIds,
     this.device = const DeviceChecks(),
     bool Function()? allowMobileData,
-  }) : allowMobileData = allowMobileData ?? (() => false) {
+    WordTimes? wordTimes,
+  }) : allowMobileData = allowMobileData ?? (() => false),
+       wordTimes = wordTimes ?? WordTimes.empty() {
     backend.onExternalChange = _onExternal;
+    final b = backend;
+    if (b is AudioPositions) {
+      _positionSub = (b as AudioPositions).positions.listen(_onPosition);
+    }
+  }
+
+  /// When each word of the meaning audio is spoken (D82).
+  final WordTimes wordTimes;
+
+  /// The word being read aloud, while the meaning audio plays and its
+  /// timings are known; null otherwise. Changes a few times a second, so
+  /// only the meaning text listens to it.
+  final ValueNotifier<SpokenWord?> spokenWord = ValueNotifier(null);
+
+  StreamSubscription<Duration>? _positionSub;
+
+  /// Meaning file playing now: its verse, language and word timings.
+  ({String verseId, String lang, List<int> times})? _meaning;
+
+  void _onPosition(Duration p) {
+    final m = _meaning;
+    final i = m == null ? null : WordTimes.wordAt(m.times, p);
+    spokenWord.value = i == null ? null : SpokenWord(m!.verseId, m.lang, i);
+  }
+
+  /// [item] started playing: follow its words if it is a meaning file.
+  void _onItem(QueueItem item, File? meaningFile, String lang) {
+    _meaning = null;
+    spokenWord.value = null;
+    if (item is! FileItem || meaningFile == null) return;
+    if (item.file.path != meaningFile.path) return;
+    int bytes;
+    try {
+      bytes = item.file.lengthSync();
+    } on FileSystemException {
+      return;
+    }
+    final t = wordTimes.times(lang, item.verseId, bytes);
+    if (t != null) _meaning = (verseId: item.verseId, lang: lang, times: t);
+  }
+
+  void _endWords() {
+    _meaning = null;
+    spokenWord.value = null;
   }
 
   final AudioStore store;
@@ -489,9 +550,11 @@ class ListenController extends ChangeNotifier {
           verseFile(lang.name, v.id),
         ].where(futures.containsKey).toList();
         final files = <File>[];
+        File? meaningFile;
         for (final p in mine) {
           final f = await futures[p]!;
           if (f != null) files.add(f);
+          if (p == verseFile(lang.name, v.id)) meaningFile = f;
         }
         if (run != _run) return;
         if (files.isEmpty) continue;
@@ -536,7 +599,12 @@ class ListenController extends ChangeNotifier {
           await _resumed?.future;
           if (run != _run) return;
         }
-        await backend.play(items, (_) {});
+        await backend.play(items, (i) {
+          if (run == _run && i < items.length) {
+            _onItem(items[i], meaningFile, lang.name);
+          }
+        });
+        _endWords();
         if (run != _run) return;
       }
       finished = started;
@@ -819,6 +887,7 @@ class ListenController extends ChangeNotifier {
     _loadProgress = null;
     _activeKey = null;
     _currentVerseId = null;
+    _endWords();
     notifyListeners();
   }
 
@@ -829,6 +898,8 @@ class ListenController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _positionSub?.cancel();
+    spokenWord.dispose();
     backend.dispose();
     super.dispose();
   }

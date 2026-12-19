@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'app.dart';
 import 'audio/audio_store.dart';
 import 'audio/listen_controller.dart';
+import 'audio/word_times.dart';
 import 'audio/media_session.dart';
 import 'data/verse_library.dart';
 import 'l10n/app_localizations.dart';
@@ -21,6 +22,7 @@ Future<void> main() async {
     AppState.load(),
     VerseLibrary.load(),
     getApplicationSupportDirectory(),
+    WordTimes.load(),
   ]);
   final state = results[0] as AppState;
   final library = results[1] as VerseLibrary;
@@ -34,6 +36,8 @@ Future<void> main() async {
     // Settings > Advanced (D80).
     allowMobileData: () => state.mobileData,
     backend: JustAudioBackend(),
+    // The word being read is marked on screen (D82).
+    wordTimes: results[3] as WordTimes,
     chapterVerseIds: (ch) => [
       for (final v in library.verses)
         if (v.chapter == ch) v.id,

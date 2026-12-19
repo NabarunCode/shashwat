@@ -221,13 +221,19 @@ Three fixed bands; only the middle one moves.
 1. **Header** (stays put): "Shashwat" 28 px bold saffron (shrinks, never
    wraps), date "Wed, 10 Dec" 16 px; right: Language, A+, Settings (56 dp).
 2. **Verse pager** (swipe left/right like a page, D25). Each page scrolls
-   on its own and fades out at the bottom:
+   on its own and fades out at the bottom. Verses lie like sheets (D81):
+   the new one slides in over the old one with a 36 dp soft shadow on its
+   leading edge, the old one moves a quarter of the way and sinks 3%
+   (all verse pagers; flat with Remove animations):
    - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
      17 px saffron. No "Today" button (D55): Previous goes back.
    - Verse number, body size + 6 (26 px at 1x), bold; share icon (D60) then star 30 dp at right.
    - Picture card, radius 20.
    - Meaning (Plain, chosen language) body size + 2 = 22 px at 1x, up to
-     38.5 px at 1.75x; translation credit 17 px.
+     38.5 px at 1.75x; translation credit 17 px. While Listen reads it, the
+     spoken word sits on a soft saffron tint that slides word to word
+     (120 ms) and the words ahead are at 66% (D82; same on every verse
+     screen and inside reading groups).
    - Sanskrit (Bengali script for Bengali readers), body size 20 px.
    - "Read the full passage (2.11 to 2.30)" teal link, 48 dp, when the
      verse has a passage and is not its first verse; it goes to the first
@@ -330,7 +336,7 @@ favourite. Tap → S9, swiping within this list.
   (label = the list name: passage, feeling, Favourites, else the chapter
   of the verse on screen, changing as you swipe, D73; number 26 px x size, star; number row at least 48 dp) →
   picture (radius 20, D56; see-through arrows at its sides, D73) →
-  speaker ("Krishna said:", saffron; Simple view too, D81) → translation mode switch → text
+  speaker ("Krishna said:", saffron; Simple view too, D83) → translation mode switch → text
   22 px at 1x like S2 (group verses carry their own small teal numbers) →
   credit 17 px for the 1922 translation only (D73) → Sanskrit 20 px x size like S2 (selectable); 20 dp
   margins; the bottom fades only while there is more below (D56) → roman line 15 px italic

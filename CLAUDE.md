@@ -212,13 +212,20 @@ View switch keeps the verse (D78): Daily verse to Simple shows that item;
 Simple to Full opens the verse's Full page with the bar (Read marked);
 Settings' switch does the same.
 No dimming while verses slide; the slide and slight drift stay (D79).
+Verses laid on top like pages (D81, 19 Dec): the new verse slides over
+the old one with a soft edge shadow, the old one moves a quarter; no page
+fold (stutter risk); each picture drawn once (test/perf_test.dart).
+Words light up (D82, 19 Dec): while Listen reads the Plain meaning, a soft
+saffron tint slides from word to word, words ahead a little softer;
+timings bundled in assets/data/word_times.json, made once with Whisper
+(tools/audio/word_times/); a re-rendered audio file needs re-timing.
 Review pictures (D80): Download all shows size, space, Pause and Stop;
 Settings > Advanced holds mobile data (Wi-Fi only default), the D76
 switch, Sanskrit switches, tips and delete; a one-time note when mobile
 data limits Listen to 3 verses; Tele-MANAS tap-to-call in India,
 findahelpline.com elsewhere; "69 of 72 verses"; "Reading works offline";
 48 dp view switch; stronger control outlines (Palette.outline).
-Speaker line (D81): Simple shows "Krishna said:" above the meaning like
+Speaker line (D83): Simple shows "Krishna said:" above the meaning like
 Full, colon in both; midnight refresh, reminder zone after travel, update
 banner keeps Later.
 Pending: on-device build route.
