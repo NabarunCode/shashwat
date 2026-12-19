@@ -204,9 +204,13 @@ Chapter packs (D74, 19 Dec): audio also as one pack per chapter of each
 set on R2 (`v1/packs/<set>/CC.pack`, in the manifest under `packs`), so
 "Download all" is 36 Worker requests, not 1,402; manifest once a day.
 Same verse of the day for everyone, counted from 20 Dec 2026 (D75).
-Simple view opens on today's verse each new day (D76, look pending).
+Simple view opens on today's verse each new day, with "Continue at 4.5"
+beside "Today's verse" (D76).
 Review bug fixes (D77): reminder tap opens its verse, Simple counts a read
 after 8 s, chapter audio on Wi-Fi only (next 3 verses on mobile data).
+View switch keeps the verse (D78): Daily verse to Simple shows that item;
+Simple to Full opens the verse's Full page with the bar (Read marked);
+Settings' switch does the same.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

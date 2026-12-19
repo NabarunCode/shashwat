@@ -25,14 +25,19 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
-- 19 Dec: PR #77 merged (D74 chapter packs, D75 same daily verse). Packs
-  build, upload and Worker deploy running from Nabarun's PC; not verified
-  live yet. The app falls back to single files until then.
-- 19 Dec: review bug fixes, group 1 (D77), on its own PR. Waiting on his OK
-  on pictures: Simple view on today's verse each day (D76), the view
-  switch, the download ideas, review groups 2 and 3.
+- 19 Dec: view switch keeps the verse (D78) and Simple view opens on
+  today's verse each new day with "Continue at 4.5" (D76), on its own PR
+  after his OK on pictures. The Settings > Advanced on/off switch for D76
+  waits for the download-ideas pictures.
+- Waiting on pictures: download ideas (Wi-Fi note, Settings > Advanced,
+  space used, Pause/Stop), review groups 2 and 3.
 
 ## Done
+- 19 Dec: PR #77 (D74 chapter packs, D75 same daily verse) and PR #78
+  (D77 review bug fixes) merged. Worker deployed and 90 packs (136 MB)
+  plus the manifest uploaded from Nabarun's PC, read back through the
+  Worker: 90 packs, 5 sets x 701 files, en/02 checksum matches. One pack
+  1.9 s, one verse 0.7 s from Kolkata.
 - D70 (18 Dec, PR #72, next build): Bengali digits drawn from Noto Sans
   Bengali so ১ is full height; "Download all audio" resumes its saved
   percentage.

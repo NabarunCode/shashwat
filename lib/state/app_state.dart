@@ -176,10 +176,18 @@ class AppState extends ChangeNotifier implements ListenSettings {
     _set(_kLastVerse, id);
   }
 
-  /// The view switch keeps the verse on screen (draft, 19 Dec 2026): Full
+  /// The view switch keeps the verse on screen (D78, 19 Dec 2026): Full
   /// view opens on this verse's page when it is not today's daily item.
   /// Read once by Full view's home, then cleared.
   String? fullOpensAt;
+
+  /// The daily item Full view's Daily verse shows now, so Settings' view
+  /// switch can carry it to Simple (19 Dec 2026). Memory only.
+  String? dailyShown;
+
+  /// Full verse pages open above the tabs; while one is, it is the verse
+  /// on screen ([lastVerseId]), not the daily item.
+  int versePages = 0;
 
   /// Simple view's first open of a new day shows today's verse (D76); the
   /// verse the reader was on is offered as "Continue at 4.5" until they

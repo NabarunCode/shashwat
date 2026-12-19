@@ -48,7 +48,7 @@ class _FullHomeState extends State<FullHome> {
     // Full view opens on Today.
     fullTab.value = 0;
     // From Simple view on another verse: that verse's page, with the bar,
-    // over the Read tab (draft, 19 Dec 2026).
+    // over the Read tab (D78, 19 Dec 2026).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final state = AppScope.state(context);
@@ -498,6 +498,8 @@ class DailyControls extends StatelessWidget {
               valueListenable: offset,
               builder: (context, step, _) {
                 final verse = library.today(state.now, offset: step);
+                // For Settings' view switch (D78).
+                state.dailyShown = verse.id;
                 return ListenButton(big: true, group: library.groupOf(verse));
               },
             ),
@@ -508,7 +510,7 @@ class DailyControls extends StatelessWidget {
             ViewLink(
               key: const ValueKey('full-to-simple'),
               toSimple: true,
-              // Simple opens on the daily item on screen (draft).
+              // Simple opens on the daily item on screen (D78).
               before: () => _dailyToSimple(
                 state,
                 library.today(state.now, offset: offset.value),
@@ -831,8 +833,11 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
 
 /// Full's Daily verse to Simple view: Simple shows the same item (draft,
 /// 19 Dec 2026). Before, it showed the last verse read elsewhere.
-void _dailyToSimple(AppState state, Verse verse) {
+void _dailyToSimple(AppState state, Verse verse) => dailyToSimple(state, verse.id);
+
+/// Simple view opens on [id], outside any list (D78).
+void dailyToSimple(AppState state, String id) {
   state.simpleScope = null;
   state.continueFrom = null;
-  state.lastVerseId = verse.id;
+  state.lastVerseId = id;
 }

@@ -69,6 +69,8 @@ void main() {
         'mode': mode,
         'language': lang,
         'last_verse': '2.47',
+        // Simple view already opened today (D76).
+        'simple_day': '2026-12-13',
         'first_launch': '2026-12-01',
         'swipe_hint_seen': true,
         'hints_seen': ['language', 'textSize'],

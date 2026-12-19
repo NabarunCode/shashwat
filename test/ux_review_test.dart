@@ -75,6 +75,8 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'swipe_hint_seen': true,
       'hints_seen': ['language', 'textSize'],
+      // Simple view already opened today (D76).
+      'simple_day': '2026-12-13',
       ...prefs,
     });
     final state = AppState(

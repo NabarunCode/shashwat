@@ -121,11 +121,19 @@ List<Ok> allowedFor(String lang) {
   final toSimple = RegExp.escape(
     lookupAppLocalizations(Locale(lang)).switchToSimple,
   );
+  final toFull = RegExp.escape(
+    lookupAppLocalizations(Locale(lang)).switchToFull,
+  );
   return [
     Ok(
       '^"(\\[icon [0-9a-f]+\\] )?$toSimple" opens',
       'D71: the view link shows the same verse in Simple view on purpose, '
           'so the reader keeps their place',
+    ),
+    Ok(
+      '^"(\\[icon [0-9a-f]+\\] )?$toFull" opens',
+      'D78: Full view opens on the verse Simple showed, with the bar, on '
+          'purpose (Nabarun, 19 Dec 2026)',
     ),
     if (passage != null)
       Ok(

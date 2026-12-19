@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models.dart';
 import '../data/verse_library.dart';
 import '../data/verse_text.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/bleed.dart';
@@ -745,19 +746,22 @@ class VerseControls extends StatelessWidget {
   }
 }
 
-/// Simple to Full keeps the verse on screen (draft, 19 Dec 2026): today's
+/// Simple to Full keeps the verse on screen (D78, 19 Dec 2026): today's
 /// verse lands on Daily verse; any other opens its Full page, with the bar.
 Widget _toFullLink(BuildContext context) => ViewLink(
   toSimple: false,
-  before: () {
-    final state = AppScope.state(context);
-    final library = AppScope.library(context);
-    final today = library.today(state.now);
-    final last = state.lastVerseId;
-    final shown = state.continueFrom != null || last == null ? null : last;
-    state.fullOpensAt =
-        shown == null || library.groupOf(today).any((v) => v.id == shown)
-        ? null
-        : shown;
-  },
+  before: () =>
+      simpleToFull(AppScope.state(context), AppScope.library(context)),
 );
+
+/// Simple to Full, from the link or Settings (D78): the verse Simple shows
+/// opens as Full's verse page unless it is today's daily item.
+void simpleToFull(AppState state, VerseLibrary library) {
+  final today = library.today(state.now);
+  final last = state.lastVerseId;
+  final shown = state.continueFrom != null || last == null ? null : last;
+  state.fullOpensAt =
+      shown == null || library.groupOf(today).any((v) => v.id == shown)
+      ? null
+      : shown;
+}
