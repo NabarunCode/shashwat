@@ -310,25 +310,25 @@ abstract class AppLocalizations {
   /// No description provided for @speakerArjuna.
   ///
   /// In en, this message translates to:
-  /// **'Arjuna said'**
+  /// **'Arjuna said:'**
   String get speakerArjuna;
 
   /// No description provided for @speakerKrishna.
   ///
   /// In en, this message translates to:
-  /// **'Krishna said'**
+  /// **'Krishna said:'**
   String get speakerKrishna;
 
   /// No description provided for @speakerSanjaya.
   ///
   /// In en, this message translates to:
-  /// **'Sanjaya said'**
+  /// **'Sanjaya said:'**
   String get speakerSanjaya;
 
   /// No description provided for @speakerDhritarashtra.
   ///
   /// In en, this message translates to:
-  /// **'Dhritarashtra said'**
+  /// **'Dhritarashtra said:'**
   String get speakerDhritarashtra;
 
   /// No description provided for @verseTitle.

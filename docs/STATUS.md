@@ -25,6 +25,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
+- 19 Dec: D81 speaker line in Simple view with a colon (both views), midnight
+  refresh, reminder time zone after travel, palette cleanup, update banner
+  "Later" kept after a theme switch.
 - 19 Dec: review pictures built in one PR (D80): Download all size,
   space, Pause/Stop; Settings > Advanced (mobile data, D76 switch,
   Sanskrit switches, tips, delete); one-time mobile-data note; helpline

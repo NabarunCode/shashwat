@@ -218,6 +218,9 @@ switch, Sanskrit switches, tips and delete; a one-time note when mobile
 data limits Listen to 3 verses; Tele-MANAS tap-to-call in India,
 findahelpline.com elsewhere; "69 of 72 verses"; "Reading works offline";
 48 dp view switch; stronger control outlines (Palette.outline).
+Speaker line (D81): Simple shows "Krishna said:" above the meaning like
+Full, colon in both; midnight refresh, reminder zone after travel, update
+banner keeps Later.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

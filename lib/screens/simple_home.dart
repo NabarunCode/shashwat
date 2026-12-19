@@ -366,6 +366,9 @@ class _SimpleVersePage extends StatelessWidget {
     final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
     final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
     final meaning = textForGroup(group, TranslationMode.plain, lang);
+    final speaker = verse.speakerLine != null && !meaning.isEmpty
+        ? speakerLabel(context, verse.speaker)
+        : null;
     final fallbackNote = meaning.isEmpty
         ? null
         : switch (meaning.fallbackFrom) {
@@ -426,8 +429,21 @@ class _SimpleVersePage extends StatelessWidget {
             ),
             const SizedBox(height: 6),
           ],
+          if (speaker != null) ...[
+            Text(
+              speaker,
+              style: TextStyle(
+                fontSize: 14 * (state.textScale < 1.3 ? state.textScale : 1.3),
+                fontWeight: FontWeight.w600,
+                color: Palette.saffron,
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
           Text(
-            meaning.text ?? l10n.noTranslationYet,
+            speaker != null
+                ? (meaning.text ?? '').replaceFirst(speakerPrefix, '')
+                : meaning.text ?? l10n.noTranslationYet,
             style: TextStyle(
               fontSize: VerseFrame.meaning(state),
               height: VerseFrame.meaningHeight,

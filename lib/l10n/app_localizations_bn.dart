@@ -140,16 +140,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get wordsNotReady => 'এই শ্লোকের শব্দের মানে তৈরি হচ্ছে।';
 
   @override
-  String get speakerArjuna => 'অর্জুন বললেন';
+  String get speakerArjuna => 'অর্জুন বললেন:';
 
   @override
-  String get speakerKrishna => 'শ্রীকৃষ্ণ বললেন';
+  String get speakerKrishna => 'শ্রীকৃষ্ণ বললেন:';
 
   @override
-  String get speakerSanjaya => 'সঞ্জয় বললেন';
+  String get speakerSanjaya => 'সঞ্জয় বললেন:';
 
   @override
-  String get speakerDhritarashtra => 'ধৃতরাষ্ট্র বললেন';
+  String get speakerDhritarashtra => 'ধৃতরাষ্ট্র বললেন:';
 
   @override
   String verseTitle(String id) {

@@ -430,6 +430,40 @@ void main() {
     expect(find.textContaining('8 Dec'), findsWidgets);
     expect(find.textContaining('7 Dec'), findsNothing);
   });
+
+  testWidgets('left open past midnight: the date moves on by itself (L5)', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 12, 7, 23, 59);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'swipe_hint_seen': true,
+      'hints_seen': ['language', 'textSize'],
+      'mode': 'full',
+      'language': 'en',
+    });
+    final state = AppState(
+      await SharedPreferences.getInstance(),
+      clock: () => now,
+    );
+    await tester.pumpWidget(ShashwatApp(state: state, library: library));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('7 Dec'), findsWidgets);
+    // Let the 8 s read timer and the like finish first.
+    await tester.pump(const Duration(minutes: 1));
+    var told = 0;
+    state.addListener(() => told++);
+    now = DateTime(2026, 12, 8, 0, 1);
+    // No resume: only the midnight timer (at most a day away) tells the
+    // screens the day changed.
+    await tester.pump(const Duration(hours: 24, minutes: 1));
+    await tester.pumpAndSettle();
+    expect(told, 1);
+    expect(find.textContaining('8 Dec'), findsWidgets);
+    expect(find.textContaining('7 Dec'), findsNothing);
+  });
 }
 
 /// Scrolls the verse page down until [target] (at the page end) is built

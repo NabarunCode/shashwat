@@ -330,7 +330,7 @@ favourite. Tap → S9, swiping within this list.
   (label = the list name: passage, feeling, Favourites, else the chapter
   of the verse on screen, changing as you swipe, D73; number 26 px x size, star; number row at least 48 dp) →
   picture (radius 20, D56; see-through arrows at its sides, D73) →
-  speaker ("Krishna said", saffron) → translation mode switch → text
+  speaker ("Krishna said:", saffron; Simple view too, D81) → translation mode switch → text
   22 px at 1x like S2 (group verses carry their own small teal numbers) →
   credit 17 px for the 1922 translation only (D73) → Sanskrit 20 px x size like S2 (selectable); 20 dp
   margins; the bottom fades only while there is more below (D56) → roman line 15 px italic
