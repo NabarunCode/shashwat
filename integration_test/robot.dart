@@ -919,7 +919,7 @@ class _Robot {
         await tester.tap(close.first);
       }
     } else {
-      await tester.binding.handlePopRoute();
+      await _phoneBack();
     }
     await _settle('back');
     _takeErrors('back from $where');
@@ -954,7 +954,7 @@ class _Robot {
       );
       return;
     }
-    await tester.binding.handlePopRoute();
+    await _phoneBack();
     await _settle('back');
     _takeErrors('back from $where');
     final now = _here().sig;
@@ -963,6 +963,15 @@ class _Robot {
         Finding('dead end', where, 'Back went to $now, not to $_home'),
       );
     }
+  }
+
+  /// The phone's Back as the app gets it, without the last step where an
+  /// unhandled Back closes the app (that would end the run on a phone).
+  Future<void> _phoneBack() async {
+    final navs = find.byType(Navigator).evaluate();
+    if (navs.isEmpty) return;
+    final nav = (navs.first as StatefulElement).state as NavigatorState;
+    await nav.maybePop();
   }
 
   /// Lets the app finish telling Android about Back (it does so after a

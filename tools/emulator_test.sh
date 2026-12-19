@@ -26,6 +26,7 @@ adb logcat -c || true
 # 1. Walk through the app and take a screenshot at every step.
 flutter drive --no-pub \
   --dart-define=ROBOT_GATE="$GATE" \
+  --dart-define=ROBOT_DEBUG=true \
   --driver=test_driver/integration_test.dart \
   --target="$TARGET" 2>&1 | tee "$OUT/test-log.txt"
 STATUS=${PIPESTATUS[0]}
@@ -107,6 +108,7 @@ back_check() {
   # $1 = view, $2 = button that opens a screen or tab, $3 = name
   start_with "$1"
   if ! press "$2"; then
+    adb exec-out screencap -p > "$OUT/phone-$1-$3-not-found.png"
     echo "ROBOT phone $1: could not find \"$2\" to press" >> "$REAL"
     return
   fi
@@ -121,9 +123,16 @@ back_check() {
   fi
 }
 back_check simple Chapters chapters
-back_check full Read read-tab
+back_check full "Tab 2 of 3" read-tab
 # The passage link on 1.32 in Simple view should move to 1.31.
 start_with simple
+# On a small phone with big text the link is further down: scroll once.
+if [ -z "$(find_xy 'Read the full passage')" ]; then
+  SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
+  W=${SIZE%x*}; H=${SIZE#*x}
+  adb shell input swipe $((W / 2)) $((H * 6 / 10)) $((W / 2)) $((H * 3 / 10)) 400
+  sleep 2
+fi
 adb exec-out screencap -p > "$OUT/phone-simple-passage-before.png"
 if press "Read the full passage"; then
   adb exec-out screencap -p > "$OUT/phone-simple-passage-after.png"
