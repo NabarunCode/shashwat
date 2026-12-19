@@ -25,6 +25,7 @@ import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/swipe_effect.dart';
 import '../widgets/scroll_fade.dart';
+import '../widgets/spoken_text.dart';
 import '../widgets/verse_frame.dart';
 import 'settings_screen.dart';
 import 'simple_home.dart';
@@ -525,6 +526,8 @@ class _VersePage extends StatelessWidget {
             VerseTextView(
               text: textFor(verse, mode, lang),
               dropSpeaker: speaker != null && verse.speakerLine != null,
+              plains: plainsOf(group, lang),
+              lang: lang,
             )
           else
             GroupTextView(
@@ -537,6 +540,8 @@ class _VersePage extends StatelessWidget {
                   ),
               ],
               dropSpeaker: speaker != null && verse.speakerLine != null,
+              plains: plainsOf(group, lang),
+              lang: lang,
             ),
           const SizedBox(height: 14),
           TranslationModeSwitch(
@@ -671,7 +676,14 @@ class VerseTextView extends StatelessWidget {
     required this.text,
     this.dropSpeaker = false,
     this.ownCredit = false,
+    this.plains,
+    this.lang,
   });
+
+  /// The verses' Plain meanings and the language shown, so the word being
+  /// read lights up while Listen plays (D82); null leaves the text still.
+  final Map<String, String>? plains;
+  final ContentLanguage? lang;
 
   final VerseText text;
 
@@ -713,8 +725,16 @@ class VerseTextView extends StatelessWidget {
           ),
           const SizedBox(height: 6),
         ],
-        Text(
-          dropSpeaker ? text.text!.replaceFirst(speakerPrefix, '') : text.text!,
+        SpokenText(
+          pieces: [
+            SpokenPiece(
+              dropSpeaker
+                  ? text.text!.replaceFirst(speakerPrefix, '')
+                  : text.text!,
+              plains: plains,
+            ),
+          ],
+          lang: (lang ?? ContentLanguage.en).name,
           style: TextStyle(
             fontSize: size,
             height: VerseFrame.meaningHeight,
@@ -740,7 +760,13 @@ class GroupTextView extends StatelessWidget {
     super.key,
     required this.parts,
     this.dropSpeaker = false,
+    this.plains,
+    this.lang,
   });
+
+  /// As on [VerseTextView] (D82).
+  final Map<String, String>? plains;
+  final ContentLanguage? lang;
 
   final List<({String id, String label, VerseText text})> parts;
 
@@ -788,32 +814,34 @@ class GroupTextView extends StatelessWidget {
           ),
           const SizedBox(height: 6),
         ],
-        Text.rich(
+        SpokenText(
           key: const ValueKey('group-text'),
-          TextSpan(
-            style: TextStyle(
-              fontSize: size,
-              height: VerseFrame.meaningHeight,
-              color: Palette.textBright,
-              fontStyle: present.first.text.isRoman
-                  ? FontStyle.italic
-                  : FontStyle.normal,
-            ),
-            children: [
-              for (final (i, p) in present.indexed) ...[
-                TextSpan(
-                  text: '${i == 0 ? '' : ' '}${p.label}\u00A0',
-                  style: numberStyle,
-                ),
-                TextSpan(
-                  text: i == 0 && dropSpeaker
-                      ? p.text.text!.replaceFirst(speakerPrefix, '')
-                      : p.text.text!,
-                  style: p.id == reading ? readingStyle : null,
-                ),
-              ],
-            ],
+          lang: (lang ?? ContentLanguage.en).name,
+          style: TextStyle(
+            fontSize: size,
+            height: VerseFrame.meaningHeight,
+            color: Palette.textBright,
+            fontStyle: present.first.text.isRoman
+                ? FontStyle.italic
+                : FontStyle.normal,
           ),
+          pieces: [
+            for (final (i, p) in present.indexed) ...[
+              SpokenPiece(
+                '${i == 0 ? '' : ' '}${p.label}\u00A0',
+                style: numberStyle,
+              ),
+              SpokenPiece(
+                i == 0 && dropSpeaker
+                    ? p.text.text!.replaceFirst(speakerPrefix, '')
+                    : p.text.text!,
+                style: p.id == reading ? readingStyle : null,
+                plains: plains == null || plains![p.id] == null
+                    ? null
+                    : {p.id: plains![p.id]!},
+              ),
+            ],
+          ],
         ),
         TranslationCredit(
           text: present.first.text,

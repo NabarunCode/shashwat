@@ -230,7 +230,10 @@ Three fixed bands; only the middle one moves.
    - Verse number, body size + 6 (26 px at 1x), bold; share icon (D60) then star 30 dp at right.
    - Picture card, radius 20.
    - Meaning (Plain, chosen language) body size + 2 = 22 px at 1x, up to
-     38.5 px at 1.75x; translation credit 17 px.
+     38.5 px at 1.75x; translation credit 17 px. While Listen reads it, the
+     spoken word sits on a soft saffron tint that slides word to word
+     (120 ms) and the words ahead are at 66% (D82; same on every verse
+     screen and inside reading groups).
    - Sanskrit (Bengali script for Bengali readers), body size 20 px.
    - "Read the full passage (2.11 to 2.30)" teal link, 48 dp, when the
      verse has a passage and is not its first verse; it goes to the first

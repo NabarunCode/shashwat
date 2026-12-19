@@ -18,11 +18,11 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Listen works on busy days. Everyone sees the same verse of the day.
+- Listen lights up each word and copes with busy days. Same daily verse for all.
 - Switching views keeps your verse. Simple view starts each day on today's verse.
 - Download all shows its size, with Pause and Stop. New Settings > Advanced, incl. mobile data.
 - The reminder opens its verse. Helpline numbers can be tapped to call.
-- Each new verse slides over the last like a page. Clearer buttons and outlines.
+- New verses slide over the last like a page. Clearer buttons and outlines.
 - Fixes: speaker named twice in Hindi and Bengali, reads not counted in Simple view.
 
 ## 1.1.46 (code 34), 18 Dec 2026
