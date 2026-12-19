@@ -322,7 +322,8 @@ your panel", 8 Dec) and the recommended answer to each open call.
 - Swiping between verses now turns like a page: the verse follows the
   finger, the next one slides in beside it, and it settles with a soft spring
   (no bounce). A short drag springs back. Previous and Next play the same
-  slide (320 ms). The page leaving fades a little and drifts back. In Simple
+  slide (320 ms). The page leaving drifts back a little (it also faded until
+  D79). In Simple
   view the header stays put while the verse moves. The full verse screen uses
   the same feel. With Android "Remove animations" on, nothing fades and the
   buttons move at once.
@@ -1376,3 +1377,10 @@ screen simpler or fuller, never changes the verse.
 - Settings' Simple / Full choice follows the same rule.
 - control_purpose allow-list: "Full view" opens the same verse on purpose.
 Tests: test/view_switch_test.dart. Updates D44, D71.
+
+### D79. No dimming while verses slide (19 Dec 2026)
+Nabarun's call on 19 Dec, from the speed review: the verses no longer dim
+while they slide. The slide and the slight drift back stay, so a swipe still
+turns like a page. Each frame of a slide used to draw both verses through
+an extra see-through layer; now it draws them straight. "Remove animations"
+is unchanged (a jump). His OK on the before/after pictures 19 Dec. Updates D25.

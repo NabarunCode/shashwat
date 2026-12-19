@@ -8,8 +8,16 @@
 //   (650 widgets in one frame), and the full-bleed picture (D63) ran a
 //   layer and four fades on every frame of a slide (18 Dec 2026);
 // - "Download all audio" rewrote the whole audio index after every file
-//   (about 3,500 writes, some 590 MB in total).
+//   (about 3,500 writes, some 590 MB in total);
+// - every slide threw away the verse on screen and built it again, as it
+//   started and again as it landed, and the new copy's bottom fade came a
+//   frame late: half a line blinked as each verse landed (19 Dec 2026);
+// - the Full verse screen rebuilt both verses in flight halfway through
+//   each slide (about 900 widgets in one frame).
 import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +25,7 @@ import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/theme.dart';
 import 'package:shashwat/widgets/bleed.dart';
+import 'package:shashwat/widgets/scroll_fade.dart';
 
 import 'listen_test.dart' show FakeFetcher, serverFiles;
 import 'support/ui_harness.dart';
@@ -32,6 +41,27 @@ Future<int> _rebuilds(WidgetTester t, void Function() act) async {
     debugOnRebuildDirtyWidget = null;
   }
   return n;
+}
+
+/// Opens verse 1.1 on the Full verse screen, from the Read tab.
+Future<void> _openFullVerse(WidgetTester t) async {
+  await t.tap(find.text('Read').last);
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(const ValueKey('chapter-1')));
+  await t.pumpAndSettle();
+  await t.tap(find.textContaining('1.1').first);
+  await t.pumpAndSettle();
+}
+
+/// The screen's pixels inside [r], as RGBA bytes.
+Future<List<int>> _pixels(WidgetTester t, Rect r) async {
+  final layer = t.binding.renderViews.first.debugLayer! as OffsetLayer;
+  return (await t.runAsync(() async {
+    final image = await layer.toImage(r);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    image.dispose();
+    return bytes!.buffer.asUint8List().toList();
+  }))!;
 }
 
 void main() {
@@ -135,6 +165,94 @@ void main() {
     }
     expect(Bleed.debugBakes - start, 0);
     await t.pumpAndSettle();
+  });
+
+  for (final screen in ['Simple home', 'Full verse screen']) {
+    testWidgets('$screen: a slide builds only the verse coming in', (t) async {
+      await startApp(
+        t,
+        Phone.normal,
+        readerPrefs(
+          mode: screen.startsWith('Simple') ? 'simple' : 'full',
+          lang: 'en',
+          dark: true,
+        ),
+      );
+      if (!screen.startsWith('Simple')) await _openFullVerse(t);
+      final pages = t.stateList<State>(find.byType(ScrollFade)).toSet();
+      final before = pages.length;
+      await t.tap(find.byTooltip('Next').last);
+      for (var f = 0; f < 40; f++) {
+        await t.pump(const Duration(milliseconds: 16));
+        pages.addAll(t.stateList<State>(find.byType(ScrollFade)));
+      }
+      await t.pumpAndSettle();
+      // Before 19 Dec: 3 (the verse on screen again as the slide started,
+      // and the new verse again as it landed).
+      expect(pages.length - before, 1);
+    });
+  }
+
+  testWidgets('Full verse screen Next never rebuilds the verses mid-slide', (
+    t,
+  ) async {
+    await startApp(
+      t,
+      Phone.normal,
+      readerPrefs(mode: 'full', lang: 'en', dark: true),
+    );
+    await _openFullVerse(t);
+    var built = 0;
+    debugOnRebuildDirtyWidget = (e, _) {
+      if (e.widget.runtimeType.toString() == '_VersePage') built++;
+    };
+    try {
+      await t.tap(find.byTooltip('Next').last);
+      for (var f = 0; f < 18; f++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+    } finally {
+      debugOnRebuildDirtyWidget = null;
+    }
+    // One update of the verse on screen as the slide starts. Before 19 Dec
+    // the page change halfway rebuilt both verses again: 3.
+    expect(built, lessThanOrEqualTo(1));
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('the bottom fade is right on a verse\'s very first frame', (
+    t,
+  ) async {
+    t.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(300, 400);
+    addTearDown(t.view.reset);
+    Widget page() => Directionality(
+      textDirection: TextDirection.ltr,
+      child: ColoredBox(
+        color: const Color(0xFF000000),
+        child: ScrollFade(
+          builder: (controller) => ListView(
+            controller: controller,
+            children: [
+              for (var i = 0; i < 40; i++)
+                Container(height: 20, color: const Color(0xFFFFFFFF)),
+            ],
+          ),
+        ),
+      ),
+    );
+    const strip = Rect.fromLTWH(0, 385, 300, 15);
+    await t.pumpWidget(page());
+    final first = await _pixels(t, strip);
+    await t.pumpAndSettle();
+    final settled = await _pixels(t, strip);
+    // Faded: the last row is far from white.
+    final lastRow = settled.sublist(settled.length - 300 * 4);
+    final reds = [for (var i = 0; i < lastRow.length; i += 4) lastRow[i]];
+    expect(reds.reduce((a, b) => a > b ? a : b), lessThan(128));
+    // Before 19 Dec the first frame drew the bottom unfaded.
+    expect(first, settled);
   });
 
   test('downloads that finish together share one index write', () async {

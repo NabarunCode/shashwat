@@ -378,7 +378,8 @@ class _SimpleVersePage extends StatelessWidget {
     // rather than cut off.
     // Only while there is more below (D55).
     return ScrollFade(
-      child: ListView(
+      builder: (controller) => ListView(
+        controller: controller,
         padding: const EdgeInsets.fromLTRB(
           VerseFrame.side,
           VerseFrame.gap,
