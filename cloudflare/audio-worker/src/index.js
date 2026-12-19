@@ -20,7 +20,10 @@
 const PATH = new RegExp(
   "^/v1/(?:(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])/" +
     "(?:[1-9]|1[0-8])\\.(?:0|[1-9]\\d?)\\.opus" +
-    "|bed/[a-z0-9-]{1,24}\\.opus|manifest\\.json)$",
+    "|bed/[a-z0-9-]{1,24}\\.opus|manifest\\.json" +
+    // One file per chapter of each set (D74): "Download all" and the
+    // background chapter fetch take one request per chapter, not per verse.
+    "|packs/(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])\\.pack)$",
 );
 
 // Signatures are accepted for 3 days either side of the phone's clock, so a
@@ -28,8 +31,10 @@ const PATH = new RegExp(
 const WINDOW_S = 3 * 24 * 3600;
 
 // Uploads (our own render jobs only): PUT with header
-// "authorization: Bearer <ADMIN_KEY>", at most 1 MB a file, same paths.
+// "authorization: Bearer <ADMIN_KEY>", at most 1 MB a verse file and
+// 16 MB a chapter pack (the largest is a few MB), same paths.
 const MAX_UPLOAD = 1024 * 1024;
+const MAX_PACK = 16 * 1024 * 1024;
 
 export default {
   async fetch(request, env) {
@@ -59,15 +64,22 @@ export default {
     const headers = new Headers();
     headers.set(
       "content-type",
-      path.endsWith(".json") ? "application/json" : "audio/ogg",
+      path.endsWith(".json")
+        ? "application/json"
+        : path.endsWith(".pack")
+          ? "application/octet-stream"
+          : "audio/ogg",
     );
     headers.set("content-length", String(object.size));
     headers.set("etag", object.httpEtag);
     // The manifest changes when verses are re-recorded; audio never does
-    // (a new recording goes under a new version folder).
+    // (a new recording goes under a new version folder). A pack is rebuilt
+    // when one of its verses changes, so it is not cached either.
     headers.set(
       "cache-control",
-      path.endsWith(".json") ? "no-cache" : "private, max-age=31536000",
+      path.endsWith(".json") || path.endsWith(".pack")
+        ? "no-cache"
+        : "private, max-age=31536000",
     );
     return new Response(request.method === "HEAD" ? null : object.body, {
       headers,
@@ -83,7 +95,8 @@ async function upload(request, env) {
   }
   if (!PATH.test(path)) return text(404, "Not found");
   const body = await request.arrayBuffer();
-  if (body.byteLength === 0 || body.byteLength > MAX_UPLOAD) {
+  const max = path.endsWith(".pack") ? MAX_PACK : MAX_UPLOAD;
+  if (body.byteLength === 0 || body.byteLength > max) {
     return text(413, "Too large");
   }
   // One R2 write (Class A) per upload.

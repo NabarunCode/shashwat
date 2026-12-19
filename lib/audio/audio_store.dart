@@ -23,6 +23,49 @@ String verseFile(String set, String verseId) {
   return '$set/$chapter/$verseId.opus';
 }
 
+/// The chapter pack holding [path] (`en/02/2.47.opus` -> `en/02`), or null
+/// for files that are not verse audio (the background track). D74.
+String? packKeyOf(String path) {
+  final parts = path.split('/');
+  if (parts.length != 3 || parts[0] == 'bed') return null;
+  return '${parts[0]}/${parts[1]}';
+}
+
+/// Where a chapter pack sits on the server: `packs/en/02.pack`.
+String packFile(String key) => 'packs/$key.pack';
+
+/// The files inside a chapter pack (D74). A pack is
+///   "SHPK1\n", a 4-byte big-endian header length, a UTF-8 JSON header
+///   {"files": [[path, size, short hash], ...]}, then the files' bytes
+///   one after another in the header's order.
+/// Throws [FormatException] when the bytes are not a whole pack.
+List<({String path, String hash, Uint8List bytes})> readPack(List<int> raw) {
+  final b = raw is Uint8List ? raw : Uint8List.fromList(raw);
+  const magic = 'SHPK1\n';
+  if (b.length < 10 || String.fromCharCodes(b.sublist(0, 6)) != magic) {
+    throw const FormatException('not a pack');
+  }
+  final headerLen = ByteData.sublistView(b, 6, 10).getUint32(0);
+  if (10 + headerLen > b.length) throw const FormatException('cut off');
+  final header = jsonDecode(
+    utf8.decode(b.sublist(10, 10 + headerLen)),
+  ) as Map<String, dynamic>;
+  var at = 10 + headerLen;
+  final out = <({String path, String hash, Uint8List bytes})>[];
+  for (final e in header['files'] as List) {
+    final path = e[0] as String;
+    final size = e[1] as int;
+    if (at + size > b.length) throw const FormatException('cut off');
+    out.add((
+      path: path,
+      hash: e[2] as String,
+      bytes: Uint8List.sublistView(b, at, at + size),
+    ));
+    at += size;
+  }
+  return out;
+}
+
 /// Gets one file from the server. Throws [AudioFetchError] when it can't.
 abstract class AudioFetcher {
   /// [onBytes] is told the bytes received so far, for progress.
@@ -182,22 +225,30 @@ void debugLog(String line) {
 typedef ManifestEntry = ({int size, String hash});
 
 class AudioManifest {
-  AudioManifest(this.files, {this.bed});
+  AudioManifest(this.files, {this.bed, this.packs = const {}});
 
   final Map<String, ManifestEntry> files;
+
+  /// One file per chapter of each set, keyed `en/02` (D74). Empty when the
+  /// server has none yet: then every file comes on its own, as before.
+  final Map<String, ManifestEntry> packs;
 
   /// The background track (D31), once one is chosen: `bed/<name>.opus`.
   final String? bed;
 
   factory AudioManifest.fromJson(Map<String, dynamic> j) {
-    final raw = (j['files'] as Map?) ?? const {};
-    return AudioManifest({
-      for (final e in raw.entries)
+    Map<String, ManifestEntry> entries(Object? raw) => {
+      for (final e in ((raw as Map?) ?? const {}).entries)
         e.key as String: (
           size: (e.value as List)[0] as int,
           hash: (e.value as List)[1] as String,
         ),
-    }, bed: j['bed'] as String?);
+    };
+    return AudioManifest(
+      entries(j['files']),
+      bed: j['bed'] as String?,
+      packs: entries(j['packs']),
+    );
   }
 }
 
@@ -287,8 +338,13 @@ class AudioStore {
   DateTime? get manifestTried => _manifestTried;
   DateTime? _manifestTried;
 
+  /// How often the server is asked for the manifest on its own: once a
+  /// day, not on every open, since every request counts toward the Worker's
+  /// free daily limit (D74).
+  static const manifestMaxAge = Duration(days: 1);
+
   /// The manifest. The copy on the phone is used at once; the server is
-  /// asked once per open of the app (or when [refresh] is set, or when the
+  /// asked at most once a day (or when [refresh] is set, or when the
   /// last try is older than [maxAge]) and, when a copy is already on the
   /// phone, in the background, so a tap never waits on the network for it.
   /// A failed try counts as a try. Only a first use with no copy at all
@@ -297,12 +353,25 @@ class AudioStore {
     bool refresh = false,
     Duration? maxAge,
   }) async {
-    _manifest ??= await _diskManifest();
+    if (_manifest == null) {
+      _manifest = await _diskManifest();
+      // A copy saved less than a day ago counts as today's answer.
+      if (_manifest != null && _manifestTried == null) {
+        try {
+          final saved = await _manifestFile.lastModified();
+          if (DateTime.now().difference(saved) < manifestMaxAge) {
+            _manifestTried = saved;
+          }
+        } on FileSystemException {
+          // Asked again below.
+        }
+      }
+    }
     final tried = _manifestTried;
     final due =
         refresh ||
         tried == null ||
-        (maxAge != null && DateTime.now().difference(tried) >= maxAge);
+        DateTime.now().difference(tried) >= (maxAge ?? manifestMaxAge);
     if (!due) return _manifest;
     final fetch = _manifestFetch ??= _fetchManifest().whenComplete(() {
       _manifestFetch = null;
@@ -394,6 +463,11 @@ class AudioStore {
     if (want != null && (want.size != bytes.length || want.hash != hash)) {
       throw AudioFetchError('checksum mismatch for $path');
     }
+    return _keep(path, bytes, hash);
+  }
+
+  /// Writes a checked file and records it in the index.
+  Future<File> _keep(String path, List<int> bytes, String hash) async {
     final f = _file(path);
     await f.parent.create(recursive: true);
     final tmp = File('${f.path}.part');
@@ -406,9 +480,61 @@ class AudioStore {
     return f;
   }
 
+  /// Fetches the chapter pack [key] (`en/02`) in one request and keeps
+  /// every file in it that the manifest lists with the same checksum and
+  /// the phone lacks (D74). Returns how many files it kept. A file the pack
+  /// has in an older take is left out, and fetched on its own afterwards.
+  /// Throws [AudioFetchError] when the pack can't be fetched or is broken.
+  Future<int> fetchPack(String key, {void Function(int received)? onBytes}) {
+    final running = _packsInflight[key];
+    if (running != null) return running;
+    final f = _fetchPack(key, onBytes).whenComplete(() {
+      _packsInflight.remove(key);
+    });
+    return _packsInflight[key] = f;
+  }
+
+  final _packsInflight = <String, Future<int>>{};
+
+  Future<int> _fetchPack(
+    String key,
+    void Function(int received)? onBytes,
+  ) async {
+    final want = _manifest?.packs[key];
+    final bytes = await _fetcher.get(packFile(key), onBytes: onBytes);
+    if (want != null &&
+        (want.size != bytes.length || want.hash != shortHash(bytes))) {
+      throw AudioFetchError('checksum mismatch for ${packFile(key)}');
+    }
+    final List<({String path, String hash, Uint8List bytes})> entries;
+    try {
+      entries = readPack(bytes);
+    } on FormatException catch (e) {
+      throw AudioFetchError('broken pack $key: ${e.message}');
+    }
+    var kept = 0;
+    for (final e in entries) {
+      if (packKeyOf(e.path) != key) continue;
+      final listed = _manifest?.files[e.path];
+      if (listed == null || listed.hash != e.hash) continue;
+      final hash = shortHash(e.bytes);
+      if (hash != e.hash || e.bytes.length != listed.size) continue;
+      if (await has(e.path)) continue;
+      await _keep(e.path, e.bytes, hash);
+      kept++;
+    }
+    return kept;
+  }
+
   /// Fetches every path in [paths] that is missing, in the background,
-  /// [workers] at a time. Before each file it awaits [waitTurn], so a Listen
-  /// tap can go first. Stops quietly when the network is gone.
+  /// [workers] at a time. Before each download it awaits [waitTurn], so a
+  /// Listen tap can go first. Stops quietly when the network is gone.
+  ///
+  /// When the manifest lists chapter packs (D74), two or more missing files
+  /// of one chapter and set come as one pack: one request instead of one per
+  /// verse, since every request counts toward the Worker's free daily limit.
+  /// Anything a pack doesn't cover (a newer take, a failed pack) is then
+  /// fetched on its own.
   ///
   /// Files already on the phone count as done from the start, so a download
   /// that was stopped (app closed) shows where it got to, not 0% (18 Dec
@@ -431,23 +557,64 @@ class AudioStore {
       }
     }
     if (done > 0) onProgress?.call(done, all.length);
+    // Jobs in order of first need: a chapter pack, or one file.
+    final packs = _manifest?.packs ?? const {};
+    final byPack = <String, List<String>>{};
+    for (final p in list) {
+      final k = packKeyOf(p);
+      if (k != null && packs.containsKey(k)) (byPack[k] ??= []).add(p);
+    }
+    final jobs = <List<String>>[];
+    final queued = <String>{};
+    for (final p in list) {
+      final k = packKeyOf(p);
+      final group = k == null ? null : byPack[k];
+      if (group != null && group.length >= 2) {
+        if (queued.add(k!)) jobs.add(group);
+      } else {
+        jobs.add([p]);
+      }
+    }
     var next = 0;
     var stop = false;
     Future<void> worker() async {
-      while (!stop && next < list.length) {
+      while (!stop && next < jobs.length) {
         if (cancelled?.call() ?? false) return;
         await waitTurn?.call();
         if (stop || (cancelled?.call() ?? false)) return;
-        // Another worker may have taken the last file while this one waited.
-        if (next >= list.length) return;
-        final p = list[next++];
-        try {
-          await ensure(p);
-        } on AudioFetchError catch (e) {
-          if (e.offline) stop = true;
+        // Another worker may have taken the last job while this one waited.
+        if (next >= jobs.length) return;
+        final job = jobs[next++];
+        if (job.length > 1) {
+          try {
+            await fetchPack(packKeyOf(job.first)!);
+          } on AudioFetchError catch (e) {
+            if (e.offline) {
+              stop = true;
+              return;
+            }
+            // A missing or broken pack: its files come one by one below.
+          } on FileSystemException {
+            stop = true; // the phone is full
+            return;
+          }
         }
-        done++;
-        onProgress?.call(done, all.length);
+        for (final p in job) {
+          if (stop || (cancelled?.call() ?? false)) return;
+          if (job.length > 1 && await has(p)) {
+            done++;
+            onProgress?.call(done, all.length);
+            continue;
+          }
+          if (job.length > 1) await waitTurn?.call();
+          try {
+            await ensure(p);
+          } on AudioFetchError catch (e) {
+            if (e.offline) stop = true;
+          }
+          done++;
+          onProgress?.call(done, all.length);
+        }
       }
     }
 

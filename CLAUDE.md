@@ -200,6 +200,11 @@ Bengali digits from Noto Sans Bengali inside the bundled Hind Siliguri
 Replaced entries in docs/DECISIONS.md carry a "Now:" line naming what
 replaced them.
 Log every decision in docs/DECISIONS.md the same day it is made, unasked.
+Chapter packs (D74, 19 Dec): audio also as one pack per chapter of each
+set on R2 (`v1/packs/<set>/CC.pack`, in the manifest under `packs`), so
+"Download all" is 36 Worker requests, not 1,402; manifest once a day.
+Same verse of the day for everyone, counted from 20 Dec 2026 (D75).
+Simple view opens on today's verse each new day (D76, look pending).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

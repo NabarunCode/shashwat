@@ -107,7 +107,7 @@ class _SimpleHomeState extends State<SimpleHome> {
   Widget build(BuildContext context) {
     final state = AppScope.state(context);
     final library = AppScope.library(context);
-    final today = library.today(state.now, state.firstLaunch);
+    final today = library.today(state.now);
     final last = state.lastVerseId;
     final verse = (last == null ? null : library.byId(last)) ?? today;
     final scope = state.simpleScope;

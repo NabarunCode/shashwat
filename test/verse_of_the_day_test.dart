@@ -1,6 +1,7 @@
 // D48: Verse of the day walks a hand-picked daily list of self-contained
 // items; Previous, Next and a swipe move through that list.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/data/verse_library.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/data/daily_verses.dart';
 import 'package:shashwat/screens/full_home.dart';
@@ -23,15 +24,46 @@ void main() {
     }
   });
 
-  test('one item a day, in order, wrapping round', () {
-    final lib = realLibrary;
-    final first = DateTime(2026, 12, 1);
-    expect(lib.today(first, first).id, dailyVerseIds.first);
-    expect(
-      lib.today(first.add(const Duration(days: 1)), first).id,
-      dailyVerseIds[1],
-    );
-    expect(lib.today(first, first, offset: -1).id, dailyVerseIds.last);
+  group('real start date', () {
+    setUp(() => VerseLibrary.dailyStart = VerseLibrary.gitaJayanti2026);
+    tearDown(() => VerseLibrary.dailyStart = DateTime.utc(2026, 12, 7));
+
+    test('one item a day, in order, wrapping round', () {
+      final lib = realLibrary;
+      // The list starts on Gita Jayanti, 20 Dec 2026, for everyone (D75).
+      final first = DateTime(2026, 12, 20);
+      expect(lib.today(first).id, dailyVerseIds.first);
+      expect(lib.today(DateTime(2026, 12, 21)).id, dailyVerseIds[1]);
+      expect(lib.today(first, offset: -1).id, dailyVerseIds.last);
+      expect(lib.today(DateTime(2026, 12, 19)).id, dailyVerseIds.last);
+      final n = dailyVerseIds.length;
+      expect(lib.today(first.add(Duration(days: n + 2))).id, dailyVerseIds[2]);
+    });
+
+    test('everyone sees the same verse on the same date (D75)', () {
+      final lib = realLibrary;
+      // Time of day makes no difference, nor does when the app was installed
+      // (today() no longer takes the first launch at all).
+      final morning = lib.today(DateTime(2027, 3, 4, 6, 1)).id;
+      final night = lib.today(DateTime(2027, 3, 4, 23, 59)).id;
+      expect(night, morning);
+      expect(VerseLibrary.dayNumber(DateTime(2027, 3, 4)), 74);
+    });
+
+    test('a day when the clocks change never repeats or skips an item', () {
+      // Local dates on both sides of a daylight-saving change still count as
+      // one day each (counted on UTC dates, not local midnights).
+      for (final d in [DateTime(2027, 3, 14), DateTime(2027, 11, 7)]) {
+        final before = VerseLibrary.dayNumber(
+          d.subtract(const Duration(days: 1)),
+        );
+        final day = VerseLibrary.dayNumber(d);
+        final after = VerseLibrary.dayNumber(
+          DateTime(d.year, d.month, d.day + 1),
+        );
+        expect([day - before, after - day], [1, 1], reason: '$d');
+      }
+    });
   });
 
   testWidgets('Previous, Next and swipe move through the daily list', (

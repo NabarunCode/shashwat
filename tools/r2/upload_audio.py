@@ -10,11 +10,16 @@ The local folder mirrors the server: <dir>/sa-spoken/02/2.47.opus,
 
 Every file is checked first: Opus in Ogg, 1 KB to 1 MB. Files already on the
 server with the same checksum (per the current manifest) are skipped, so a
-re-run uploads only new or re-recorded verses. The manifest goes last, so the
-app never sees a file listed before it exists. Standard library only.
+re-run uploads only new or re-recorded verses. Then the chapter packs whose
+verses changed are rebuilt and uploaded (D74, build_packs.py). The manifest
+goes last, so the app never sees a file or pack listed before it exists.
+Standard library only.
 """
 import hashlib, json, os, re, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_packs import build_and_upload  # noqa: E402
 
 PATH = re.compile(
     r"^(?:(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])/(?:[1-9]|1[0-8])\.(?:0|[1-9]\d?)\.opus"
@@ -69,10 +74,11 @@ def main():
     beds = sorted(p for p in files if p.startswith("bed/"))
     if beds:
         manifest["bed"] = beds[0]
-    old = {}
+    old, old_packs = {}, {}
     mf = os.path.join(root, "manifest.previous.json")
     if os.path.exists(mf):
-        old = json.load(open(mf)).get("files", {})
+        prev = json.load(open(mf))
+        old, old_packs = prev.get("files", {}), prev.get("packs", {})
     todo = [p for p in sorted(files) if old.get(p) != manifest["files"][p]]
     sets = {}
     for p in files:
@@ -80,6 +86,7 @@ def main():
     print("files per set:", sets, "| to upload:", len(todo))
     if dry or not key:
         print("dry run" if dry else "ADMIN_KEY not set: dry run")
+        build_and_upload(base, "", manifest, lambda p: files[p], old_packs, dry=True)
         return
     done = 0
     with ThreadPoolExecutor(8) as ex:
@@ -87,10 +94,10 @@ def main():
             done += 1
             if done % 200 == 0:
                 print(f"{done}/{len(todo)}", flush=True)
-    body = json.dumps(manifest, separators=(",", ":")).encode()
-    put(f"{base}/v1/manifest.json", key, body)
+    print(f"uploaded {done} files", flush=True)
+    # Packs, then the manifest with files and packs together.
+    manifest = build_and_upload(base, key, manifest, lambda p: files[p], old_packs)
     open(mf, "w").write(json.dumps(manifest))
-    print(f"uploaded {done} files and the manifest ({len(body)} bytes)")
 
 
 if __name__ == "__main__":
