@@ -449,7 +449,9 @@ copy in `docs/design/audio-plan.html`)
 - Same in Simple and Full: one Listen button under Previous and Next.
 - Tap: check volume (gentle note if low) → if the verse is on the phone,
   play at once → else fetch that verse (about 70 KB) and play → then fetch
-  the rest of the chapter in the background (2 to 8 MB).
+  the rest of the chapter in the background as 2 chapter packs (D74), on
+  Wi-Fi only; on mobile data just the next 3 verses (D77). A tap while
+  "Getting audio" stops it (D77).
 - Plays the Sanskrit (Aryan's spoken reading by default, Vagdhenu chant
   if chosen in Settings, D39) then the meaning (Indic Parler for English and
   Hindi; Nabarun's own cloned voice for Bengali, D40).

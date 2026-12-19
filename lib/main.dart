@@ -69,7 +69,7 @@ Future<void> main() async {
     ListenMediaSession.start(
       listen,
       titleFor: (id) {
-        final code = state.language?.name ?? 'en';
+        final code = (state.language ?? phoneLanguage()).name;
         const bn = '০১২৩৪৫৬৭৮৯';
         final shown = code == 'bn'
             ? id.replaceAllMapped(

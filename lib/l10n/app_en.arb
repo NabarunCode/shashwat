@@ -82,7 +82,6 @@
   },
   "cardsRecallSoon": "Recall game coming soon",
   "audioSoon": "Audio is coming soon. It will download one chapter at a time.",
-  "comingSoon": "This is coming soon.",
   "noTranslationYet": "The translation of this verse is being prepared.",
   "fallbackEnglish": "Translation into your language is in progress, so this is shown in English for now.",
   "fallbackMode": "This mode is not ready for this verse yet, so another is shown.",
@@ -389,6 +388,7 @@
   "reminderRule": "If you skip 3 days, it comes every other day. After 7 days, it stops.",
   "reminderAction": "Read",
   "reminderBlocked": "Notifications are off for Shashwat. Turn them on in your phone's settings.",
+  "shareFailed": "Could not share. Please try again.",
   "shareVerse": "Share",
   "shareTitle": "Bhagavad Gita {id}",
   "@shareTitle": {"description": "Top line of the share picture and its caption (D60).", "placeholders": {"id": {"type": "String"}}}

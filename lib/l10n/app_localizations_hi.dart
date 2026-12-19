@@ -125,9 +125,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'सुनने की सुविधा जल्द आ रही है। एक-एक अध्याय करके डाउनलोड होगी।';
 
   @override
-  String get comingSoon => 'यह जल्द आ रहा है।';
-
-  @override
   String get noTranslationYet => 'इस श्लोक का अनुवाद तैयार हो रहा है।';
 
   @override
@@ -588,6 +585,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get reminderBlocked =>
       'शाश्वत के नोटिफ़िकेशन बंद हैं। फ़ोन की सेटिंग में चालू करें।';
+
+  @override
+  String get shareFailed => 'शेयर नहीं हो सका। फिर से कोशिश करें।';
 
   @override
   String get shareVerse => 'शेयर करें';

@@ -174,6 +174,21 @@ class AppState extends ChangeNotifier implements ListenSettings {
     _set(_kLastVerse, id);
   }
 
+  /// A tap on the daily reminder (review H2, 19 Dec 2026): both views open
+  /// the verse it showed. Simple view shows [lastVerseId]; Full view's
+  /// Daily verse moves to [reminderVerse] when [reminderTaps] changes, and
+  /// any screen on top of the home screen closes.
+  String? get reminderVerse => _reminderVerse;
+  String? _reminderVerse;
+  int get reminderTaps => _reminderTaps;
+  int _reminderTaps = 0;
+  void openFromReminder(String verseId) {
+    _reminderVerse = verseId;
+    _reminderTaps++;
+    lastVerseId = verseId;
+    notifyListeners();
+  }
+
   /// The passage or list Simple view is walking (D29, D46): a passage,
   /// Favourites or a feeling's verses, in order. Previous and Next follow
   /// it instead of the reading path, so a passage shows every verse on the

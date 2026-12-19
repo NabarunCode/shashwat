@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:math';
 
 import 'package:intl/intl.dart';
@@ -67,8 +69,31 @@ class _SimpleHomeState extends State<SimpleHome> {
   final Map<int, Widget> _pageWidgets = {};
   Object? _pageWidgetsFor;
 
+  /// 8 seconds on a page counts it as read, as on Full's screens (D23;
+  /// review H3, 19 Dec 2026). Before, only Next or Listen to the end did.
+  Timer? _readTimer;
+  String? _readTimerFor;
+
+  void _countReadAfter8s(List<Verse> group) {
+    if (_readTimerFor == group.first.id) return;
+    _readTimerFor = group.first.id;
+    _readTimer?.cancel();
+    _readTimer = Timer(const Duration(seconds: 8), () {
+      if (!mounted) return;
+      final state = AppScope.state(context);
+      if (group.every((v) => state.readVerses.contains(v.id))) return;
+      for (final v in group) {
+        state.markRead(v.id);
+      }
+    });
+  }
+
+  /// The last reminder tap handled: a new one closes any screen on top.
+  int _reminderTaps = 0;
+
   @override
   void dispose() {
+    _readTimer?.cancel();
     _controller?.dispose();
     super.dispose();
   }
@@ -142,6 +167,13 @@ class _SimpleHomeState extends State<SimpleHome> {
     }
     final group = pages[index];
     final shownId = group.first.id;
+    _countReadAfter8s(group);
+    if (state.reminderTaps != _reminderTaps) {
+      _reminderTaps = state.reminderTaps;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+      });
+    }
     final controller = _pagerFor(key, index, shownId);
     _pages = pages;
     final pagesFor = (controller, pages, today);

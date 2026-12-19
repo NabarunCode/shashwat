@@ -116,6 +116,7 @@ Future<AppState> startApp(
   Map<String, Object> prefs, {
   double pixelRatio = 1,
   ListenController? listen,
+  DateTime Function()? clock,
 }) async {
   t.view.physicalSize = phone.size * pixelRatio;
   t.view.devicePixelRatio = pixelRatio;
@@ -136,7 +137,7 @@ Future<AppState> startApp(
   });
   final state = AppState(
     await SharedPreferences.getInstance(),
-    clock: () => DateTime(2026, 12, 13, 9),
+    clock: clock ?? () => DateTime(2026, 12, 13, 9),
   );
   // A fresh tree, so a second start in one test never keeps old state.
   await t.pumpWidget(const SizedBox());
