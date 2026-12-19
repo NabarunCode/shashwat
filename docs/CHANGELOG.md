@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Daily verse now turns like a page too, as in Read. Quick taps on Next are never lost.
 
 ## 1.1.55 (code 36), 19 Dec 2026
 - Search: find a verse by a word or its number, on the Chapters page.

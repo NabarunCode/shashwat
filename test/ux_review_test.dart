@@ -154,7 +154,13 @@ void main() {
           await t.scrollUntilVisible(
             find.byKey(const ValueKey('browse')),
             200,
-            scrollable: find.byType(Scrollable).first,
+            // The page's own scroll; the pages themselves swipe sideways.
+            scrollable: find
+                .byWidgetPredicate(
+                  (w) =>
+                      w is Scrollable && w.axisDirection == AxisDirection.down,
+                )
+                .first,
           );
           await save(t, 'full-today-progress-$tag');
           // The wheel opens the chapter you are in (D55).

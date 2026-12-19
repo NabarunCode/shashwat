@@ -22,6 +22,20 @@ class SwipeChain {
   /// Where the current drag started, in pixels.
   double? dragFrom;
 
+  /// Where Previous (-1) or Next (+1) should go: one past the page the
+  /// pager is heading to while it still moves (taps chain like flicks,
+  /// D54), else one from where it rests. Before 19 Dec a tap early in a
+  /// slide rounded back to the page being left and was lost.
+  int stepFrom(PageController controller, int delta, int resting) {
+    final page = controller.page ?? resting.toDouble();
+    final last = lastTarget;
+    final moving =
+        (page - page.round()).abs() > 0.001 ||
+        (controller.hasClients &&
+            controller.position.isScrollingNotifier.value);
+    return (moving && last != null ? last : page.round()) + delta;
+  }
+
   /// Wrap a pager in this to record where each drag starts.
   Widget listen({required Widget child}) =>
       NotificationListener<ScrollStartNotification>(
@@ -87,9 +101,13 @@ class VersePagePhysics extends PageScrollPhysics {
         target = last - 1;
       }
     }
-    final maxPage = (position.maxScrollExtent / w).round();
-    final minPage = (position.minScrollExtent / w).round();
-    target = target.clamp(minPage, maxPage);
+    // An endless list (Verse of the day) has no last page.
+    if (position.maxScrollExtent.isFinite) {
+      target = target.clamp(
+        (position.minScrollExtent / w).round(),
+        (position.maxScrollExtent / w).round(),
+      );
+    }
     c.lastTarget = target;
     c.dragFrom = null;
     final to = target * w;
