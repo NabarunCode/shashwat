@@ -218,7 +218,7 @@ Nabarun asked to stop downloading and uploading bundles by hand ("yes", 8 Dec).
 - Doc-only changes don't trigger a build, so version codes aren't wasted.
 
 ### D21. Second phone test: reading where you left off (8 Dec 2026)
-> **Now, partly replaced:** Full's Today walk is the Verse of the day list (D48); the Simple view button on Full verses is one muted view link under Listen (D55); text sizes follow D56.
+> **Now, partly replaced:** Full's Today walk is the Verse of the day list (D48); the Simple view button on Full verses is one muted view link under Listen (D55); text sizes follow D56. Simple view opens on today's verse each new day (D76).
 
 Nabarun tested 1.0.1 on his phone and listed 11 issues; the emulator run on a
 small phone with big system text found 5 more. All accepted as one fix.
@@ -809,7 +809,7 @@ Nabarun's picks on 11 Dec, after code 22 (pictures shown first).
   set to speech; the volume keys change media volume.
 
 ### D48. Verse of the day, tips switch, version in Settings (11 Dec 2026)
-> **Now:** Previous, Next and Listen are pinned at the bottom like Simple view, and the "Today" button is gone (D55).
+> **Now:** Previous, Next and Listen are pinned at the bottom like Simple view, and the "Today" button is gone (D55). The list counts from 20 Dec 2026 for everyone, not from the first launch (D75).
 
 Nabarun's OK on 11 Dec after before/after pictures (5 pairs).
 - Full view's "Today" tab is now "Verse of the day" (bn আজকের শ্লোক,
@@ -1287,3 +1287,49 @@ the bar hiding while reading) and agreed each.
   them), test/auto_hide_links_test.dart (bar hides and returns, reduced
   motion, picture arrows step), view diff allow-lines for the label and the
   Back-shifted app name. Updates D23, D52, D55, D68 and D71.
+
+### D74. Audio in chapter packs, file list once a day (19 Dec 2026)
+A code review (Claude Duet mode, 18 Dec) found that the free Worker's
+100,000 requests a day, shared by every reader, would run out after about
+71 "Download all audio" taps (1,402 requests each), stopping Listen for
+everyone until 5:30 AM IST. Checked against the code and Cloudflare's docs
+(limit, reset at midnight UTC, error 1027). Nabarun picked chapter packs on
+R2 on 19 Dec, over Play Asset Delivery (audio would ride in the Play upload,
+against "audio never bundled", and every audio fix would need a release),
+a public bucket (r2.dev is for development and throttled; a custom domain
+costs money and R2 reads have no cap) and caching (the Worker counts every
+request, cached or not).
+- One pack per chapter of each set, `v1/packs/<set>/CC.pack`, 90 in all,
+  behind the same Worker and signature; listed in the manifest under
+  `packs`. "Download all" takes 36 requests, the chapter fetch after a
+  Listen tap 2 (was about 150). The first sound still fetches its own two
+  files, so it is as quick as before.
+- The app keeps a file from a pack only when its checksum matches the
+  manifest; a newer take comes on its own. A missing or broken pack falls
+  back to single files. No packs on the server means the old behaviour.
+- The manifest is asked for at most once a day (was every app open).
+- `tools/r2/build_packs.py` builds and uploads the packs from what is live;
+  `upload_audio.py` rebuilds the changed packs after every upload. Worker
+  upload limit for a pack: 16 MB. Still free plan only, nothing billable.
+- Not solved: anyone can still use up the day's limit on purpose, since
+  every request that reaches the Worker very likely counts, signed or not
+  (not verified). Accepted for now.
+- Checks: test/audio_packs_test.dart, cloudflare/audio-worker/test.mjs.
+  Design: docs/architecture/listen.md.
+
+### D75. The same verse of the day for everyone (19 Dec 2026)
+Nabarun's pick on 19 Dec (review idea 10): the daily list starts on Gita
+Jayanti, 20 Dec 2026, for every phone, so a family sees the same verse on
+the same date and can talk about it. Before, each phone counted from its
+own first launch (D48). Days are counted on calendar dates in UTC, so a day
+when the clocks change (outside India) never repeats or skips an item.
+Testers' daily verse moves once when they update. `VerseLibrary.today`,
+checked in test/verse_of_the_day_test.dart. Updates D48.
+
+### D76. Simple view opens on today's verse each new day (19 Dec 2026)
+Nabarun's call on 19 Dec: the first open of a new day in Simple view shows
+today's verse, which is more intuitive; during the day it keeps the
+reader's place. Replaces D21's "reopen at the last verse" for Simple view.
+A quiet "Continue at 4.5" link and an on/off switch under a new Settings >
+Advanced are proposed; their look waits for his OK on pictures. Not built
+yet. Updates D21 and D55.

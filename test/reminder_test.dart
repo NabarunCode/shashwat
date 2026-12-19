@@ -86,7 +86,7 @@ void main() {
     await c.sync();
     expect(fake.planned.length, 5);
     final first = fake.planned[7001]!;
-    final verse = library.today(first.at, s.firstLaunch);
+    final verse = library.today(first.at);
     expect(first.title, 'Daily verse · ${verse.id}');
     expect(first.body, verse.translations['en']!['plain']);
     // Different days, different verses.

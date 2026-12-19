@@ -70,7 +70,7 @@ void main() {
       'इदं शरीरं',
     );
     // Today's verse skips verses outside the standard 700.
-    expect(lib.today(DateTime(2027), DateTime(2027)).id, '13.1');
+    expect(lib.today(DateTime(2027)).id, '13.1');
   });
 
   test('translation credit comes from translation_sources', () {
@@ -117,7 +117,7 @@ void main() {
     );
     expect(lib.byId('2.47')!.kind, 'teaching');
     for (var d = 0; d < 3; d++) {
-      expect(lib.today(DateTime(2027, 1, 1 + d), DateTime(2027)).id, '2.47');
+      expect(lib.today(DateTime(2027, 1, 1 + d)).id, '2.47');
     }
   });
 
@@ -142,8 +142,7 @@ void main() {
       'B. C. D.',
     );
     final days = {
-      for (var d = 0; d < 6; d++)
-        lib.today(DateTime(2027, 1, 1 + d), DateTime(2027)).id,
+      for (var d = 0; d < 6; d++) lib.today(DateTime(2027, 1, 1 + d)).id,
     };
     expect(days, {'1.3', '1.4', '1.7'});
   });

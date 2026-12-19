@@ -190,7 +190,7 @@ class _TodayTabState extends State<TodayTab>
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
-    final verse = library.today(state.now, state.firstLaunch);
+    final verse = library.today(state.now);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
 
@@ -435,11 +435,7 @@ class DailyControls extends StatelessWidget {
             listen: ValueListenableBuilder<int>(
               valueListenable: offset,
               builder: (context, step, _) {
-                final verse = library.today(
-                  state.now,
-                  state.firstLaunch,
-                  offset: step,
-                );
+                final verse = library.today(state.now, offset: step);
                 return ListenButton(big: true, group: library.groupOf(verse));
               },
             ),
@@ -477,8 +473,7 @@ class DailyVerse extends StatelessWidget {
     return ValueListenableBuilder<int>(
       valueListenable: offset,
       builder: (context, step, _) {
-        Verse at(int o) =>
-            library.today(state.now, state.firstLaunch, offset: step + o);
+        Verse at(int o) => library.today(state.now, offset: step + o);
         final verse = at(0);
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!context.mounted) return;
@@ -641,10 +636,7 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
     final library = AppScope.library(context);
     final group = library.groupOf(verse);
     final readToday = group.every((v) => state.readVerses.contains(v.id));
-    final tomorrow = library.today(
-      state.now.add(const Duration(days: 1)),
-      state.firstLaunch,
-    );
+    final tomorrow = library.today(state.now.add(const Duration(days: 1)));
     final shown = textForGroup(group, mode, lang);
     final id = context.verseLabel(group);
     String? joined(String? Function(Verse) f) {

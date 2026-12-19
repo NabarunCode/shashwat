@@ -114,7 +114,7 @@ void main() {
 
   testWidgets('switching translation mode changes the text', (tester) async {
     await pump(tester, {'mode': 'full', 'translation_mode': 'faithful'});
-    final verse = library.today(DateTime(2026, 12, 7), DateTime(2026, 12, 7));
+    final verse = library.today(DateTime(2026, 12, 7));
     expect(find.text(verse.translations['en']!['faithful']!), findsOneWidget);
     await tester.ensureVisible(find.text('Plain'));
     await tester.pumpAndSettle();

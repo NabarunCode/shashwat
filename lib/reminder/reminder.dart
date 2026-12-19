@@ -243,7 +243,7 @@ class ReminderController {
     final l10n = lookupAppLocalizations(Locale(lang.name));
     final times = reminderTimes(state.now, state.reminderMinutes);
     for (var i = 0; i < times.length; i++) {
-      final verse = library.today(times[i], state.firstLaunch);
+      final verse = library.today(times[i]);
       final body =
           verse.translations[lang.name]?['plain'] ??
           verse.translations['en']?['plain'] ??

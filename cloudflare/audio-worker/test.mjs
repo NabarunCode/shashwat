@@ -31,6 +31,10 @@ const cases = [
   [u("/v1/xx/02/2.47.opus"), 404],
   [u("/v1/en/19/19.1.opus"), 404],
   [u("/v1/manifest.json"), 404],
+  [u("/v1/packs/en/02.pack"), 404],
+  [u("/v1/packs/en/19.pack"), 404],
+  [u("/v1/packs/xx/02.pack"), 404],
+  [`https://x.workers.dev/v1/packs/en/02.pack`, 403],
 ];
 let bad = 0;
 for (const [url, want] of cases) {
@@ -48,6 +52,8 @@ for (const [p, auth, want] of [
   ["/v1/en/13/13.0.opus", "Bearer admin", 200],
   ["/v1/hi/18/18.66.opus", "Bearer nope", 403],
   ["/v1/hi/../x", "Bearer admin", 404],
+  ["/v1/packs/bn/18.pack", "Bearer admin", 200],
+  ["/v1/packs/bn/18.pack", "Bearer nope", 403],
 ]) {
   const r = await put(p, auth);
   if (r.status !== want) bad++;
@@ -56,4 +62,14 @@ for (const [p, auth, want] of [
 const got = await worker.fetch(new Request(u("/v1/hi/18/18.66.opus")), env);
 console.log(got.status === 200 ? "ok  " : "FAIL", 200, got.status, "GET after PUT");
 if (got.status !== 200) bad++;
+// A pack may be bigger than a verse file, but not without limit.
+const big = await put("/v1/packs/en/02.pack", "Bearer admin", new Uint8Array(3 * 1024 * 1024));
+const huge = await put("/v1/en/02/2.1.opus", "Bearer admin", new Uint8Array(3 * 1024 * 1024));
+console.log(big.status === 200 ? "ok  " : "FAIL", 200, big.status, "PUT 3 MB pack");
+console.log(huge.status === 413 ? "ok  " : "FAIL", 413, huge.status, "PUT 3 MB verse file");
+if (big.status !== 200 || huge.status !== 413) bad++;
+const gp = await worker.fetch(new Request(u("/v1/packs/en/02.pack")), env);
+const okp = gp.status === 200 && gp.headers.get("content-type") === "application/octet-stream" && gp.headers.get("cache-control") === "no-cache";
+console.log(okp ? "ok  " : "FAIL", 200, gp.status, "GET pack", gp.headers.get("content-type"));
+if (!okp) bad++;
 process.exit(bad || p.status !== 405 ? 1 : 0);
