@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models.dart';
 import '../data/verse_library.dart';
 import '../data/verse_text.dart';
+import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/bleed.dart';
@@ -134,7 +135,12 @@ class _SimpleHomeState extends State<SimpleHome> {
     final library = AppScope.library(context);
     final today = library.today(state.now);
     final last = state.lastVerseId;
-    final verse = (last == null ? null : library.byId(last)) ?? today;
+    // A new day starts on today's verse, the last one offered as
+    // "Continue at 4.5" (D76).
+    final startsToday = state.simpleStartsToday(today.id);
+    final verse = startsToday
+        ? today
+        : (last == null ? null : library.byId(last)) ?? today;
     final scope = state.simpleScope;
     final scoped = scope != null && scope.contains(verse.id);
     // Inside a passage or list opened from Simple view, the pager walks
@@ -381,6 +387,9 @@ class _SimpleVersePage extends StatelessWidget {
         ),
         children: [
           VerseHeading(
+            trailing: isToday && state.continueFrom != null
+                ? _ContinueLink(id: state.continueFrom!)
+                : null,
             // Today's verse, else the chapter it is in, as on the Full
             // verse screen (D73).
             label: isToday
@@ -465,7 +474,7 @@ class _SimpleVersePage extends StatelessWidget {
           // Big text: Full view moves here (D68).
           if (VerseFrame.linkAtEnd(context, whenShort: false)) ...[
             const SizedBox(height: 8),
-            const ViewLink(toSimple: false),
+            _toFullLink(context),
           ],
           const SizedBox(height: 24),
         ],
@@ -480,6 +489,7 @@ class _SimpleVersePage extends StatelessWidget {
 class VerseHeading extends StatelessWidget {
   const VerseHeading({
     super.key,
+    this.trailing,
     required this.label,
     required this.number,
     required this.size,
@@ -487,6 +497,9 @@ class VerseHeading extends StatelessWidget {
     this.minNumberRow = 0,
   });
   final String label;
+
+  /// Beside the label, right-aligned: Simple's "Continue at 4.5" (D76).
+  final Widget? trailing;
 
   /// The number row's least height. The Full verse page asks for 48, so its
   /// star stays a full tap target (it was 48 in that page's app bar, D23).
@@ -501,7 +514,9 @@ class VerseHeading extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
-          height: 36,
+          // 48 while a link sits beside the label, so it is a full tap
+          // target (D23).
+          height: trailing == null ? 36 : 48,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -518,6 +533,7 @@ class VerseHeading extends StatelessWidget {
                   ),
                 ),
               ),
+              ?trailing,
             ],
           ),
         ),
@@ -556,6 +572,37 @@ class VerseHeading extends StatelessWidget {
   }
 }
 
+/// "Continue at 4.5" beside "Today's verse" on a new day's first open
+/// (D76): back to where the reader was. Gone once they move or tap it.
+class _ContinueLink extends StatelessWidget {
+  const _ContinueLink({required this.id});
+  final String id;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.state(context);
+    final library = AppScope.library(context);
+    final verse = library.byId(id);
+    if (verse == null) return const SizedBox.shrink();
+    return TextButton(
+      key: const ValueKey('simple-continue'),
+      style: TextButton.styleFrom(
+        foregroundColor: Palette.teal,
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        textStyle: TextStyle(fontFamily: bodyFontOf(context), fontSize: 17),
+      ),
+      onPressed: () {
+        ListenScope.read(context)?.stop();
+        state.takeContinue();
+      },
+      child: Text(
+        context.l10n.continueAt(context.verseLabel(library.groupOf(verse))),
+      ),
+    );
+  }
+}
+
 class _SimpleLinks extends StatelessWidget {
   const _SimpleLinks();
 
@@ -589,7 +636,7 @@ class _SimpleLinks extends StatelessWidget {
         ),
         // Big text: at the end of the page instead (D68).
         if (!VerseFrame.linkAtEnd(context, whenShort: false))
-          const Expanded(child: ViewLink(toSimple: false)),
+          Expanded(child: _toFullLink(context)),
       ],
     );
   }
@@ -697,4 +744,24 @@ class VerseControls extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Simple to Full keeps the verse on screen (D78, 19 Dec 2026): today's
+/// verse lands on Daily verse; any other opens its Full page, with the bar.
+Widget _toFullLink(BuildContext context) => ViewLink(
+  toSimple: false,
+  before: () =>
+      simpleToFull(AppScope.state(context), AppScope.library(context)),
+);
+
+/// Simple to Full, from the link or Settings (D78): the verse Simple shows
+/// opens as Full's verse page unless it is today's daily item.
+void simpleToFull(AppState state, VerseLibrary library) {
+  final today = library.today(state.now);
+  final last = state.lastVerseId;
+  final shown = state.continueFrom != null || last == null ? null : last;
+  state.fullOpensAt =
+      shown == null || library.groupOf(today).any((v) => v.id == shown)
+      ? null
+      : shown;
 }

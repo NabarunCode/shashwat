@@ -336,6 +336,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String continueAt(String id) {
+    return 'Continue at $id';
+  }
+
+  @override
   String get continueWhere => 'Continue where you left off';
 
   @override

@@ -32,6 +32,8 @@ void main() {
       // These tests read the full text; the Wisdom path default (D45) has
       // its own test below.
       'reading_path': 'full',
+      // Simple view already opened today (D76).
+      'simple_day': '2026-12-07',
       ...prefs,
     });
     final state = AppState(

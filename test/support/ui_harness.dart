@@ -102,6 +102,8 @@ Map<String, Object> readerPrefs({
   'mode': mode,
   'text_step': textStep,
   'last_verse': '2.47',
+  // Simple view already opened today, so it shows 2.47 (D76).
+  'simple_day': '2026-12-13',
   'reveal_all': true,
   'active_days': ['2026-12-07', '2026-12-08', '2026-12-10'],
   'favourites': ['2.47'],
@@ -130,9 +132,14 @@ Future<AppState> startApp(
     buildNumber: '23',
     buildSignature: '',
   );
+  final today = (clock ?? () => DateTime(2026, 12, 13, 9))();
   SharedPreferences.setMockInitialValues({
     'swipe_hint_seen': true,
     'hints_seen': ['language', 'textSize'],
+    // Simple view already opened today, so it shows the last verse (D76).
+    'simple_day':
+        '${today.year}-${today.month.toString().padLeft(2, '0')}-'
+        '${today.day.toString().padLeft(2, '0')}',
     ...prefs,
   });
   final state = AppState(

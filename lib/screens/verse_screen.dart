@@ -154,6 +154,7 @@ class _VerseScreenState extends State<VerseScreen> {
     }
     _controller = PageController(initialPage: _page);
     _ready = true;
+    _state!.versePages++;
     _markRead();
   }
 
@@ -195,6 +196,7 @@ class _VerseScreenState extends State<VerseScreen> {
     // Tell the screens underneath about the verses read here.
     final state = _state;
     if (state != null) {
+      state.versePages--;
       WidgetsBinding.instance.addPostFrameCallback((_) => state.flush());
       WidgetsBinding.instance.scheduleFrame();
     }

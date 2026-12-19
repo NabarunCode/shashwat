@@ -11,7 +11,10 @@ import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/reminder_settings.dart';
+import 'full_home.dart';
 import 'read_screen.dart';
+import 'simple_home.dart';
+import '../widgets/full_nav_bar.dart';
 
 /// Read once; null where the platform has no answer (plain widget tests).
 final Future<PackageInfo?> _packageInfo = PackageInfo.fromPlatform()
@@ -70,6 +73,17 @@ class SettingsScreen extends StatelessWidget {
             ],
             selected: state.mode ?? AppMode.full,
             onChanged: (m) {
+              // The verse on screen comes along (D78).
+              if (m == AppMode.simple && state.mode != AppMode.simple) {
+                final daily = state.dailyShown;
+                if (state.versePages == 0 &&
+                    fullTab.value == 0 &&
+                    daily != null) {
+                  dailyToSimple(state, daily);
+                }
+              } else if (m == AppMode.full && state.mode == AppMode.simple) {
+                simpleToFull(state, AppScope.library(context));
+              }
               state.mode = m;
               Navigator.of(context).popUntil((r) => r.isFirst);
             },

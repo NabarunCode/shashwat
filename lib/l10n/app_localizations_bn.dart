@@ -336,6 +336,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String continueAt(String id) {
+    return '$id থেকে পড়ুন';
+  }
+
+  @override
   String get continueWhere => 'যেখানে থেমেছিলেন, সেখান থেকে পড়ুন';
 
   @override
