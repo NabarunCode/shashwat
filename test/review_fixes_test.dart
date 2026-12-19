@@ -15,7 +15,6 @@ import 'package:shashwat/audio/device_checks.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/data/daily_verses.dart';
 import 'package:shashwat/data/models.dart';
-import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/reminder/reminder.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/state/app_state.dart';
