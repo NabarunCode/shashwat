@@ -212,6 +212,12 @@ View switch keeps the verse (D78): Daily verse to Simple shows that item;
 Simple to Full opens the verse's Full page with the bar (Read marked);
 Settings' switch does the same.
 No dimming while verses slide; the slide and slight drift stay (D79).
+Review pictures (D80): Download all shows size, space, Pause and Stop;
+Settings > Advanced holds mobile data (Wi-Fi only default), the D76
+switch, Sanskrit switches, tips and delete; a one-time note when mobile
+data limits Listen to 3 verses; Tele-MANAS tap-to-call in India,
+findahelpline.com elsewhere; "69 of 72 verses"; "Reading works offline";
+48 dp view switch; stronger control outlines (Palette.outline).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

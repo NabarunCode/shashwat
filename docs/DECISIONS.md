@@ -1107,6 +1107,8 @@ Lesson: the first pictures left out the audio rows, which only appear once
 audio exists, and he caught it. Guard: `test/settings_all_rows_test.dart`
 wires Listen to a fake server with a background sound and one saved file,
 then checks every row and their order in en, hi and bn.
+Now: the Sanskrit switches, Show tips and Delete downloaded audio live in
+Settings > Advanced (D80).
 
 ### D63. Full-bleed pictures (12 Dec 2026)
 Nabarun approved the sample on 12 Dec ("full bleed pic, yes... just ensure
@@ -1336,6 +1338,7 @@ link right of "Today's verse" (48 dp tall) returns to the verse; it goes
 once the reader moves or taps it. An on/off switch under a new Settings >
 Advanced waits for its picture (with the download ideas); on by default.
 Updates D21 and D55.
+Now: the switch is built in Settings > Advanced (D80).
 
 ### D77. Bug fixes from the 18 Dec code review (19 Dec 2026)
 Nabarun approved "group 1" of the Claude Duet review on 19 Dec: fixes with
@@ -1384,3 +1387,39 @@ while they slide. The slide and the slight drift back stay, so a swipe still
 turns like a page. Each frame of a slide used to draw both verses through
 an extra see-through layer; now it draws them straight. "Remove animations"
 is unchanged (a jump). His OK on the before/after pictures 19 Dec. Updates D25.
+
+### D80. Review pictures built: downloads, Settings > Advanced, helpline (19 Dec 2026)
+Nabarun said OK to every picture of the Claude Duet review on 19 Dec
+(D1 to D4, G1 to G3, L10, M9, M10, L6), built together in one PR.
+- Download all audio (D1, D2): one line "{language} + Sanskrit, about
+  65 MB", then "Wi-Fi only." (or "Wi-Fi or mobile data.") and the space
+  used. While it runs: percentage, a progress line, "12 of about 65 MB",
+  Pause and Stop. Pause keeps the place with Resume; Stop clears it; files
+  already saved stay either way. At the end a short message says all audio
+  is on the phone, or how many files could not be fetched (review M3; this
+  message was not in the pictures).
+- Settings > Advanced (D3): one teal row after Reading path opens a page
+  with "Download chapter audio on: Wi-Fi only / Wi-Fi + mobile data"
+  (Wi-Fi only by default), "Open on today's verse each day" (D76, on),
+  the two Sanskrit switches, Show tips, and Delete downloaded audio.
+  Main Settings keeps Download all audio and the space used.
+- Mobile data (D4): with Wi-Fi only, a Listen tap on mobile data still gets
+  the tapped verse and the next 3 (D77); the first time that happens a
+  one-time note says whole chapters wait for Wi-Fi.
+- Helpline (G1, review H4): in India (phone region IN, or India's clock)
+  the two Tele-MANAS numbers are buttons that open the dialler; elsewhere
+  one button opens findahelpline.com. Uses url_launcher (no tracking).
+- Welcome (G2): "Not sure? Start with Simple. You can change this any time
+  in Settings." as one muted line, not a link or button.
+- Chapter page (G3, M11): on the Wisdom path the count reads "69 of 72
+  verses", as the chapter list does.
+- Promise line (L10): "Reading works offline" (audio needs a download).
+- View switch (M10): 48 dp tall, 15 to 17 px text following the text size.
+- Speaker label and roman line (M9): grow with the text size up to 1.3x.
+- Control outlines (L6): new Palette.outline (dark 4A8288, light 8C826D)
+  for button, chip and header edges, at least 3:1 on the ground; dividers
+  keep the lighter line.
+Updates D62 (Settings order), D76 (switch built), D77 (note and switch).
+Tests: test/review_pictures_test.dart, test/settings_all_rows_test.dart,
+test/widget_test.dart (both helpline layouts), test/view_switch_test.dart.
+

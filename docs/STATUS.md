@@ -25,12 +25,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
-- 19 Dec: view switch keeps the verse (D78) and Simple view opens on
-  today's verse each new day with "Continue at 4.5" (D76), on its own PR
-  after his OK on pictures. The Settings > Advanced on/off switch for D76
-  waits for the download-ideas pictures.
-- Waiting on pictures: download ideas (Wi-Fi note, Settings > Advanced,
-  space used, Pause/Stop), review groups 2 and 3.
+- 19 Dec: review pictures built in one PR (D80): Download all size,
+  space, Pause/Stop; Settings > Advanced (mobile data, D76 switch,
+  Sanskrit switches, tips, delete); one-time mobile-data note; helpline
+  tap-to-call in India, findahelpline.com elsewhere; welcome line;
+  "69 of 72 verses"; "Reading works offline"; 48 dp view switch; labels
+  up to 1.3x; stronger control outlines. 87 goldens updated.
 
 ## Done
 - 19 Dec: PR #77 (D74 chapter packs, D75 same daily verse) and PR #78

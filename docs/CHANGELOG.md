@@ -18,12 +18,12 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Listen keeps working on busy days (far fewer download requests).
-- Everyone sees the same verse of the day.
-- Switching views keeps your verse. Simple view starts each day on today's verse, with a link back to where you were.
-- Tapping the reminder opens its verse. On mobile data, Listen fetches only the next few verses.
-- Fixes: speaker named twice in Hindi and Bengali, reads not counted in Simple view, a stuck "Download all".
-- Smoother swiping, with no flicker at the bottom of the verse.
+- Listen works on busy days. Everyone sees the same verse of the day.
+- Switching views keeps your verse. Simple view starts each day on today's verse.
+- Download all shows its size, with Pause and Stop. New Settings > Advanced, incl. mobile data.
+- The reminder opens its verse. Helpline numbers can be tapped to call.
+- Smoother swipes, clearer buttons and outlines.
+- Fixes: speaker named twice in Hindi and Bengali, reads not counted in Simple view.
 
 ## 1.1.46 (code 34), 18 Dec 2026
 - Previous, Listen and Next share one row and the bottom bar hides while you read, so more of the verse shows.
