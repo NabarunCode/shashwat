@@ -211,6 +211,7 @@ after 8 s, chapter audio on Wi-Fi only (next 3 verses on mobile data).
 View switch keeps the verse (D78): Daily verse to Simple shows that item;
 Simple to Full opens the verse's Full page with the bar (Read marked);
 Settings' switch does the same.
+No dimming while verses slide; the slide and slight drift stay (D79).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

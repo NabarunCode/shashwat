@@ -112,6 +112,14 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
 ## In progress
+- Smoother swipes and no blink as a verse lands (19 Dec, his report of a
+  half-line flicker): each slide used to throw away the verse on screen
+  and build it again as it started and as it landed, and the new copy's
+  bottom fade came a frame late (half a line showed unfaded for one
+  frame). The Full verse screen also rebuilt both verses halfway through
+  each slide (885 widgets in one frame, now 268). Guards in
+  `test/perf_test.dart`. Also no dimming while verses slide (D79, his
+  call 19 Dec, OK on pictures). PR 79, merging.
 - One row of verse controls (D73, 18 Dec): [<] Listen [>] pinned, see-through arrows on the picture, view link under Listen, Full's bar hides while reading down, Shashwat header, chapter name on the label, no own credit or Read together lines. PR 76, waiting for Nabarun's OK.
 - Faster Previous/Next (18 Dec, his 13 Dec report): the full-bleed
   picture's faded band is baked once per verse instead of a layer and

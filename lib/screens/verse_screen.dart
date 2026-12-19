@@ -208,6 +208,14 @@ class _VerseScreenState extends State<VerseScreen> {
   // Lets a quick second flick carry on past the page still settling.
   final _chain = SwipeChain();
 
+  /// Built pages, reused while the language and view stay the same, as in
+  /// Simple: the page counter changing halfway through a slide then
+  /// rebuilds the header and buttons only, not the two verses in flight
+  /// (about 900 widgets in one frame before, 19 Dec 2026). Each page still
+  /// follows the settings it reads.
+  final Map<int, Widget> _pageWidgets = {};
+  Object? _pageWidgetsFor;
+
   // Buttons go on from where the pager is heading, so taps chain too.
   void _go(int delta) {
     if (!_controller.hasClients) return;
@@ -230,6 +238,11 @@ class _VerseScreenState extends State<VerseScreen> {
     final l10n = context.l10n;
     final group = _pages[_page];
     final full = AppScope.state(context).mode == AppMode.full;
+    final pagesFor = (AppScope.language(context), full);
+    if (pagesFor != _pageWidgetsFor) {
+      _pageWidgets.clear();
+      _pageWidgetsFor = pagesFor;
+    }
     final controls = GestureDetector(
       key: const ValueKey('verse-controls-swipe'),
       behavior: HitTestBehavior.translucent,
@@ -373,23 +386,26 @@ class _VerseScreenState extends State<VerseScreen> {
                         setState(() => _page = i);
                         _markRead();
                       },
-                      itemBuilder: (context, i) => SwipePageEffect(
-                        controller: _controller,
-                        index: i,
-                        child: _VersePage(
-                          group: _pages[i],
-                          // A list's own name (passage, feeling, Favourites),
-                          // else the chapter of this verse (D73).
-                          place:
-                              widget.title ??
-                              AppScope.library(context)
-                                  .chapter(_pages[i].first.chapter)
-                                  ?.displayName(AppScope.language(context)) ??
-                              l10n.chapterTitle(
-                                context.digits(_pages[i].first.chapter),
-                              ),
-                          inList: widget.within != null,
-                          toSimple: full ? _toSimple : null,
+                      itemBuilder: (context, i) => _pageWidgets.putIfAbsent(
+                        i,
+                        () => SwipePageEffect(
+                          controller: _controller,
+                          index: i,
+                          child: _VersePage(
+                            group: _pages[i],
+                            // A list's own name (passage, feeling, Favourites),
+                            // else the chapter of this verse (D73).
+                            place:
+                                widget.title ??
+                                AppScope.library(context)
+                                    .chapter(_pages[i].first.chapter)
+                                    ?.displayName(AppScope.language(context)) ??
+                                l10n.chapterTitle(
+                                  context.digits(_pages[i].first.chapter),
+                                ),
+                            inList: widget.within != null,
+                            toSimple: full ? _toSimple : null,
+                          ),
                         ),
                       ),
                     ),
@@ -464,7 +480,8 @@ class _VersePage extends StatelessWidget {
     // Simple's frame (D56): margins, gaps, picture corners, text sizes and
     // the fade while there is more below.
     return ScrollFade(
-      child: ListView(
+      builder: (controller) => ListView(
+        controller: controller,
         padding: const EdgeInsets.fromLTRB(
           VerseFrame.side,
           VerseFrame.gap,
