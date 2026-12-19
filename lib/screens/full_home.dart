@@ -13,6 +13,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/play_on.dart';
 import '../widgets/bleed.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
@@ -507,7 +508,8 @@ class DailyControls extends StatelessWidget {
           ),
           // The view link under Listen (D55, D73); at big text or on a
           // short phone it ends the card instead (D68, D71).
-          if (!VerseFrame.linkAtEnd(context))
+          if (PlayOnProto.on) const PlayOnRow(),
+          if (!PlayOnProto.on && !VerseFrame.linkAtEnd(context))
             ViewLink(
               key: const ValueKey('full-to-simple'),
               toSimple: true,

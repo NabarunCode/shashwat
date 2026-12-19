@@ -11,6 +11,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/play_on.dart';
 import '../widgets/bleed.dart';
 import '../widgets/first_use_hints.dart';
 import '../audio/listen_controller.dart';
@@ -335,7 +336,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                       // Chapters and Full view, one tap each, under
                       // Listen (D23, D73).
                       // They slide away while reading down (D73).
-                      _SimpleLinks(),
+                      const PlayOnSwap(child: _SimpleLinks()),
                     ],
                   ),
                 ),
