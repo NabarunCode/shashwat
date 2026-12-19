@@ -70,6 +70,12 @@ final fullEntries = [
     await _tapVisible(t, find.byIcon(Icons.star_rounded).first);
     await _tapVisible(t, find.byType(VerseListTile).first);
   }),
+  Entry('Read > search > verse', 1, (t) async {
+    await _tapVisible(t, find.byIcon(Icons.menu_book_outlined));
+    await t.enterText(find.byKey(const ValueKey('verse-search')), 'anger');
+    await t.pumpAndSettle();
+    await _tapVisible(t, find.byType(SearchResultTile).first);
+  }),
   Entry('Feelings > feeling', 2, (t) async {
     await _tapVisible(t, find.byIcon(Icons.favorite_border).last);
     final tiles = find.descendant(
@@ -85,6 +91,12 @@ final simpleEntries = [
     await _tapVisible(t, find.byKey(const ValueKey('simple-chapters')));
     await _tap(t, find.byKey(const ValueKey('chapter-2')));
     await _tapVisible(t, find.byType(VerseListTile).at(1));
+  }),
+  Entry('Chapters > search > verse', 0, (t) async {
+    await _tapVisible(t, find.byKey(const ValueKey('simple-chapters')));
+    await t.enterText(find.byKey(const ValueKey('verse-search')), '3.37');
+    await t.pumpAndSettle();
+    await _tapVisible(t, find.byType(SearchResultTile).first);
   }),
   Entry('Chapters > Favourites > verse', 0, (t) async {
     await _tapVisible(t, find.byKey(const ValueKey('simple-chapters')));

@@ -686,4 +686,17 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get opensHelplineSite => 'findahelpline.com খুলবে';
+
+  @override
+  String get searchHint => 'শব্দ বা শ্লোক, যেমন ২.৪৭';
+
+  @override
+  String get searchOneVerse => '১টা শ্লোক';
+
+  @override
+  String get searchNone =>
+      'কোনো শ্লোক পাওয়া গেল না। অন্য শব্দ বা শ্লোকের নম্বর লিখে দেখুন, যেমন ২.৪৭';
+
+  @override
+  String get clearSearch => 'খোঁজা মুছুন';
 }

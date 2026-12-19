@@ -190,5 +190,9 @@
   "callNumber": "{number} पर कॉल करें",
   "helplineWorld": "100 से ज़्यादा देशों में मुफ़्त, गोपनीय हेल्पलाइन।",
   "findHelpline": "अपने पास की हेल्पलाइन खोजें",
-  "opensHelplineSite": "findahelpline.com खुलेगा"
+  "opensHelplineSite": "findahelpline.com खुलेगा",
+  "searchHint": "शब्द या श्लोक, जैसे 2.47",
+  "searchOneVerse": "1 श्लोक",
+  "searchNone": "कोई श्लोक नहीं मिला। कोई और शब्द या श्लोक संख्या लिखें, जैसे 2.47",
+  "clearSearch": "खोज मिटाएँ"
 }

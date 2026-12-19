@@ -25,6 +25,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
+- 19 Dec: verse search on the Chapters page (D85), with the standing rule
+  performance over features (D86) and a timing test. PR open, waiting for
+  Nabarun's merge OK (pictures approved).
 - 19 Dec: verses laid on top like pages (D81), PR 82 merged.
 - 19 Dec: words light up as Listen reads them (D82): saffron tint on the
   spoken word, timings for all meaning audio from one Whisper job (en 701,

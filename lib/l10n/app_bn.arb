@@ -190,5 +190,9 @@
   "callNumber": "{number}-এ ফোন করুন",
   "helplineWorld": "১০০টার বেশি দেশে বিনামূল্যের, গোপনীয় হেল্পলাইন।",
   "findHelpline": "কাছাকাছি হেল্পলাইন খুঁজুন",
-  "opensHelplineSite": "findahelpline.com খুলবে"
+  "opensHelplineSite": "findahelpline.com খুলবে",
+  "searchHint": "শব্দ বা শ্লোক, যেমন ২.৪৭",
+  "searchOneVerse": "১টা শ্লোক",
+  "searchNone": "কোনো শ্লোক পাওয়া গেল না। অন্য শব্দ বা শ্লোকের নম্বর লিখে দেখুন, যেমন ২.৪৭",
+  "clearSearch": "খোঁজা মুছুন"
 }

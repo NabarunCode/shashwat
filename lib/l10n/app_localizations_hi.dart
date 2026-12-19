@@ -689,4 +689,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get opensHelplineSite => 'findahelpline.com खुलेगा';
+
+  @override
+  String get searchHint => 'शब्द या श्लोक, जैसे 2.47';
+
+  @override
+  String get searchOneVerse => '1 श्लोक';
+
+  @override
+  String get searchNone =>
+      'कोई श्लोक नहीं मिला। कोई और शब्द या श्लोक संख्या लिखें, जैसे 2.47';
+
+  @override
+  String get clearSearch => 'खोज मिटाएँ';
 }

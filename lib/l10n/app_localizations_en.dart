@@ -688,4 +688,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get opensHelplineSite => 'Opens findahelpline.com';
+
+  @override
+  String get searchHint => 'Word or verse, like 2.47';
+
+  @override
+  String get searchOneVerse => '1 verse';
+
+  @override
+  String get searchNone =>
+      'No verse found. Try another word, or a verse number like 2.47';
+
+  @override
+  String get clearSearch => 'Clear search';
 }

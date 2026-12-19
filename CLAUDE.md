@@ -228,6 +228,12 @@ findahelpline.com elsewhere; "69 of 72 verses"; "Reading works offline";
 Speaker line (D83): Simple shows "Krishna said:" above the meaning like
 Full, colon in both; midnight refresh, reminder zone after travel, update
 banner keeps Later.
+Verse search (D85): one box under "Chapters" in both views; verse number
+or a word at a word's start, reader's language first, then English and
+Sanskrit; tap opens the verse in the current view. Topics stay in Feelings.
+Performance over features (D86, standing rule): a feature must never make
+the app slower; if it can't be made fast, drop it. Work while the reader
+waits gets a timing test (search: test/search_perf_test.dart).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)
