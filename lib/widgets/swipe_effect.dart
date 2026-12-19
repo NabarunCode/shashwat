@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme.dart';
+
 /// How long Previous and Next take to slide to the next verse, and the curve:
 /// quick to start, soft to land.
 const swipeDuration = Duration(milliseconds: 320);
@@ -105,10 +107,21 @@ class VersePagePhysics extends PageScrollPhysics {
   }
 }
 
-/// Wraps page [index] of a PageView driven by [controller]: as it moves away
-/// from the centre it drifts back a little, so a swipe feels like turning a
-/// page rather than a hard cut. Cheap: one transform per visible page (no
-/// dimming since D79), and nothing at all when the phone asks for less motion.
+/// How far the verse underneath moves while a new one is laid over it, as
+/// a share of the screen width (D81).
+const swipeUnderTravel = 0.25;
+
+/// Width of the soft shadow on the edge of the verse being laid on top.
+const swipeShadowWidth = 36.0;
+
+/// Wraps page [index] of a PageView driven by [controller]. Verses lie like
+/// sheets of paper (D81): the verse further right lies on top and slides in
+/// flat with a soft shadow on its leading edge; the verse underneath moves
+/// only a quarter of the way and slips back a touch in depth. Cheap: one
+/// transform, one rectangle clip on the verse underneath (so nothing of it
+/// shows through the sheet over it) and one painted gradient; nothing at all
+/// when the phone asks for less motion. Pair with [BleedBackdrop], which
+/// lays the pictures the same way.
 class SwipePageEffect extends StatelessWidget {
   const SwipePageEffect({
     super.key,
@@ -129,6 +142,7 @@ class SwipePageEffect extends StatelessWidget {
       child: RepaintBoundary(child: child),
       builder: (context, child) {
         var delta = 0.0;
+        var w = 0.0;
         if (controller.hasClients &&
             controller.position.hasContentDimensions &&
             controller.position.hasViewportDimension) {
@@ -136,16 +150,74 @@ class SwipePageEffect extends StatelessWidget {
             -1.0,
             1.0,
           );
+          w = controller.position.viewportDimension;
         }
-        final d = delta.abs() < 0.001 ? 0.0 : delta.abs();
-        // The page leaving slips back a touch in depth. No dimming (D79):
-        // a see-through page cost a whole extra layer for both verses on
-        // every frame of a slide. Always the same wrapper, also at rest:
-        // swapping it in and out threw the whole verse away and built it
-        // again as each slide started and landed (the bottom fade blinked;
-        // 19 Dec 2026).
-        return Transform.scale(scale: 1 - 0.04 * d, child: child);
+        if (delta.abs() < 0.001) delta = 0;
+        final under = delta > 0;
+        final d = delta.abs();
+        // Always the same wrappers, also at rest: swapping them in and out
+        // threw the whole verse away and built it again as each slide
+        // started and landed (the bottom fade blinked; 19 Dec 2026). No
+        // dimming (D79): a see-through page cost a whole extra layer.
+        return Transform.translate(
+          offset: Offset(under ? (1 - swipeUnderTravel) * delta * w : 0, 0),
+          child: Transform.scale(
+            scale: under ? 1 - 0.03 * d : 1,
+            child: Stack(
+              fit: StackFit.passthrough,
+              clipBehavior: Clip.none,
+              children: [
+                ClipRect(
+                  clipper: _RightEdge(
+                    under ? w * (1 - (1 - swipeUnderTravel) * d) : null,
+                  ),
+                  clipBehavior: under ? Clip.hardEdge : Clip.none,
+                  child: child,
+                ),
+                if (!under && d > 0)
+                  Positioned(
+                    left: -swipeShadowWidth,
+                    top: 0,
+                    bottom: 0,
+                    width: swipeShadowWidth,
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            // Softer on the light page: the same shadow
+                            // read as a dark bar on cream.
+                            colors: Palette.isDark
+                                ? const [Color(0x00000000), Color(0x80000000)]
+                                : const [Color(0x00000000), Color(0x47000000)],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }
+}
+
+/// Cuts the verse underneath off where the sheet laid over it begins.
+class _RightEdge extends CustomClipper<Rect> {
+  const _RightEdge(this.right);
+
+  /// Right edge in the page's own coordinates; null keeps the whole page.
+  final double? right;
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(
+    -size.width,
+    -size.height,
+    (right ?? size.width).clamp(0.0, size.width),
+    size.height * 2,
+  );
+
+  @override
+  bool shouldReclip(_RightEdge oldClipper) => oldClipper.right != right;
 }

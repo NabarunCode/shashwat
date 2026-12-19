@@ -25,6 +25,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
+- 19 Dec: verses laid on top like pages (D81): the new verse slides over
+  the old one with a soft shadow; the old one moves a quarter of the way.
+  Each picture drawn once (guard in `test/perf_test.dart`). PR open,
+  waiting for Nabarun's OK on pictures. Next: words light up with the
+  voice during Listen (saffron tint on the spoken word).
 - 19 Dec: review pictures built in one PR (D80): Download all size,
   space, Pause/Stop; Settings > Advanced (mobile data, D76 switch,
   Sanskrit switches, tips, delete); one-time mobile-data note; helpline

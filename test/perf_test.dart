@@ -14,7 +14,10 @@
 //   frame late: half a line blinked as each verse landed (19 Dec 2026);
 // - the Full verse screen rebuilt both verses in flight halfway through
 //   each slide (about 900 widgets in one frame).
+// - laying a verse over the last one (D81, 19 Dec 2026) first drew both
+//   verses' pictures across the whole screen: 38% more drawing per frame.
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -166,6 +169,49 @@ void main() {
     expect(Bleed.debugBakes - start, 0);
     await t.pumpAndSettle();
   });
+
+  for (final screen in ['Simple home', 'Full verse screen']) {
+    testWidgets('$screen: verses laid on top draw each picture once', (
+      t,
+    ) async {
+      await startApp(
+        t,
+        Phone.normal,
+        readerPrefs(
+          mode: screen.startsWith('Simple') ? 'simple' : 'full',
+          lang: 'en',
+          dark: true,
+        ),
+      );
+      if (!screen.startsWith('Simple')) await _openFullVerse(t);
+      for (var i = 0; i < 4; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      // Hold a swipe a third of the way, with both verses' pictures ready.
+      final g = await t.startGesture(const Offset(300, 520));
+      for (var i = 0; i < 7; i++) {
+        await g.moveBy(const Offset(-20, 0));
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      for (var i = 0; i < 4; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      await g.moveBy(const Offset(-1, 0));
+      await t.pump(const Duration(milliseconds: 16));
+      final pages = Bleed.debugPaintedPages;
+      final most = Bleed.debugPaintedWidth;
+      await g.up();
+      await t.pumpAndSettle();
+      expect(pages, 2, reason: 'both verses should be on screen');
+      expect(most, lessThanOrEqualTo(Phone.normal.size.width + 1));
+    });
+  }
 
   for (final screen in ['Simple home', 'Full verse screen']) {
     testWidgets('$screen: a slide builds only the verse coming in', (t) async {
