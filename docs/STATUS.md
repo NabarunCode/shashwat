@@ -33,6 +33,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   performance over features (D86) and a timing test. PR open, waiting for
   Nabarun's merge OK (pictures approved).
 - 19 Dec: verses laid on top like pages (D81), PR 82 merged.
+- 19 Dec: laid on top was missing on Full's Daily verse (his find, code 36).
+  Daily verse rebuilt as pages; test/motion_everywhere_test.dart checks all
+  11 swiping screens for laid on top and words light up. PR open.
 - 19 Dec: words light up as Listen reads them (D82): saffron tint on the
   spoken word, timings for all meaning audio from one Whisper job (en 701,
   hi 701, bn 688; 13 Bengali verses failed the check and simply stay

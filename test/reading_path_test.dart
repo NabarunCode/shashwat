@@ -32,7 +32,12 @@ void main() {
     await t.scrollUntilVisible(
       find.byType(ChapterWheel),
       200,
-      scrollable: find.byType(Scrollable).first,
+      // The page's own scroll; the pages themselves swipe sideways.
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
     );
     final wheel = t.widget<ChapterWheel>(find.byType(ChapterWheel));
     expect(wheel.finished, contains(1));

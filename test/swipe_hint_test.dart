@@ -93,7 +93,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('daily-passage')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
-    final c = t.widget<PageView>(find.byType(PageView)).controller!;
+    final c = t.widget<PageView>(find.byType(PageView).last).controller!;
     final start = c.position.pixels;
     var most = 0.0;
     for (var i = 0; i < 60; i++) {
@@ -114,7 +114,7 @@ void main() {
         FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await startApp(t, Phone.normal, _fresh('simple', 'en'));
-    final c = t.widget<PageView>(find.byType(PageView)).controller!;
+    final c = t.widget<PageView>(find.byType(PageView).last).controller!;
     final start = c.position.pixels;
     for (var i = 0; i < 40; i++) {
       await t.pump(const Duration(milliseconds: 50));

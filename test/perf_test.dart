@@ -169,7 +169,11 @@ void main() {
     await t.pumpAndSettle();
   });
 
-  for (final screen in ['Simple home', 'Full verse screen']) {
+  for (final screen in [
+    'Simple home',
+    'Full Daily verse',
+    'Full verse screen',
+  ]) {
     testWidgets('$screen: verses laid on top draw each picture once', (
       t,
     ) async {
@@ -182,7 +186,7 @@ void main() {
           dark: true,
         ),
       );
-      if (!screen.startsWith('Simple')) await _openFullVerse(t);
+      if (screen == 'Full verse screen') await _openFullVerse(t);
       for (var i = 0; i < 4; i++) {
         await t.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -212,7 +216,11 @@ void main() {
     });
   }
 
-  for (final screen in ['Simple home', 'Full verse screen']) {
+  for (final screen in [
+    'Simple home',
+    'Full Daily verse',
+    'Full verse screen',
+  ]) {
     testWidgets('$screen: a slide builds only the verse coming in', (t) async {
       await startApp(
         t,
@@ -223,7 +231,7 @@ void main() {
           dark: true,
         ),
       );
-      if (!screen.startsWith('Simple')) await _openFullVerse(t);
+      if (screen == 'Full verse screen') await _openFullVerse(t);
       final pages = t.stateList<State>(find.byType(ScrollFade)).toSet();
       final before = pages.length;
       await t.tap(find.byTooltip('Next').last);

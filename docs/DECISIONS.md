@@ -1446,6 +1446,16 @@ swipe-anywhere and chained flicks (D54).
 - Next: words light up with the voice while Listen plays, as a soft
   saffron tint behind the spoken word (his pick over an underline, which
   collides with Bengali and Hindi vowel signs below the letters).
+- Correction (19 Dec, his find on code 36): Full view's Verse of the day
+  did NOT get it; it still slid its one card out and the next in, leaving
+  half the screen empty. Fixed: Verse of the day is now pages like every
+  other verse screen (an endless list, same SwipePageEffect and physics).
+  test/motion_everywhere_test.dart walks all 11 swiping screens (both
+  homes and every way in from test/screen_map_test.dart) in en, hi and bn
+  and fails if one does not lay the next verse on top or does not light
+  the word Listen reads (D82). Same fix: a Previous/Next tap early in a
+  slide was rounded back to the page being left and lost (D54), on every
+  verse screen.
 
 ### D82. Words light up as Listen reads them (19 Dec 2026)
 Nabarun saw a preview on 19 Dec ("the other things are ok, start

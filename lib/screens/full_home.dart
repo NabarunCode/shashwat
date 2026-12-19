@@ -109,17 +109,18 @@ class TodayTab extends StatefulWidget {
   State<TodayTab> createState() => _TodayTabState();
 }
 
-class _TodayTabState extends State<TodayTab>
-    with SingleTickerProviderStateMixin {
+class _TodayTabState extends State<TodayTab> {
   /// Verse of the day (D48): how far Previous, Next or a swipe has moved
-  /// through the daily list, and the card's sideways slide in pixels.
+  /// through the daily list.
   final _offset = ValueNotifier<int>(0);
-  late final _slide = AnimationController.unbounded(vsync: this);
 
-  /// A step still owed while the card slides out, and a counter that lets
-  /// a newer swipe or tap cut an older slide short.
-  int _owed = 0;
-  int _gen = 0;
+  /// The daily list as pages, like every other verse screen: page [_base]
+  /// is today's item, and the list runs on both ways. Each new item is laid
+  /// over the last like a page (D81); before 19 Dec this tab slid its one
+  /// card out and the next one in, leaving the screen half empty.
+  static const _base = 100000;
+  final _pager = PageController(initialPage: _base);
+  final _chain = SwipeChain();
 
   /// The day the steps belong to: a new day starts on its own verse again,
   /// even with the app left open overnight (review M7).
@@ -147,7 +148,9 @@ class _TodayTabState extends State<TodayTab>
     if (to != null && to != _offset.value) {
       final steps = to;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _offset.value = steps;
+        if (!mounted) return;
+        _offset.value = steps;
+        if (_pager.hasClients) _pager.jumpToPage(_base + steps);
       });
     }
   }
@@ -166,88 +169,44 @@ class _TodayTabState extends State<TodayTab>
   @override
   void dispose() {
     _offset.dispose();
-    _slide.dispose();
+    _pager.dispose();
     super.dispose();
   }
 
-  double get _width => context.size?.width ?? 400;
-
-  /// Finishes any slide at once, so a new flick or tap is never ignored
-  /// while the last one settles (swipes chain like a gallery).
-  void _settleNow() {
-    _gen++;
-    _slide.stop();
-    if (_owed != 0) {
-      _offset.value += _owed;
-      _owed = 0;
+  /// Previous and Next slide the pages the way a swipe does, and chain
+  /// like it too (D54). "Remove animations" just steps.
+  void _go(int dir) {
+    if (!_pager.hasClients) return;
+    final target = _chain.stepFrom(_pager, dir, _base + _offset.value);
+    _chain.lastTarget = target;
+    if (reduceMotion(context)) {
+      _pager.jumpToPage(target);
+      return;
     }
-    _slide.value = 0;
+    _pager.animateToPage(target, duration: swipeDuration, curve: swipeCurve);
   }
 
-  /// Slides the card out, steps, and slides the next one in from the other
-  /// side, like Simple view's pages (D25). "Remove animations" just steps.
-  Future<void> _go(int dir, {bool fromDrag = false}) async {
-    if (!fromDrag) _settleNow();
+  /// A swipe or button landed on page [i].
+  void _landed(int i) {
     // Listen belongs to the verse on screen, as in Simple view: a step
     // stops it, so the old verse never plays under a new card.
     ListenScope.read(context)?.stop();
-    if (reduceMotion(context)) {
-      _settleNow();
-      _offset.value += dir;
-      return;
-    }
-    final gen = ++_gen;
-    _owed = dir;
-    try {
-      await _slide
-          .animateTo(
-            -dir * _width,
-            duration: const Duration(milliseconds: 120),
-            curve: Curves.easeIn,
-          )
-          .orCancel;
-    } on TickerCanceled {
-      return; // a newer swipe settled this one
-    }
-    if (gen != _gen) return;
-    _owed = 0;
-    _offset.value += dir;
-    _slide.value = dir * _width;
-    try {
-      await _slide
-          .animateTo(
-            0,
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-          )
-          .orCancel;
-    } on TickerCanceled {
-      // A newer swipe took over; it already put the card in place.
+    _offset.value = i - _base;
+    _precacheAround(i - _base);
+  }
+
+  /// Decodes the pictures either side, so the next page shows at once.
+  void _precacheAround(int step) {
+    final state = AppScope.state(context);
+    final library = AppScope.library(context);
+    for (final o in [1, -1]) {
+      final v = library.today(state.now, offset: step + o);
+      final asset = cardImageAsset(v.id) ?? muralAsset(v.id);
+      if (asset != null) precacheImage(AssetImage(asset), context);
     }
   }
 
-  void _dragStart(DragStartDetails d) => _settleNow();
-
-  void _dragUpdate(DragUpdateDetails d) {
-    if (reduceMotion(context)) return;
-    _slide.value += d.delta.dx;
-  }
-
-  void _dragEnd(DragEndDetails d) {
-    final v = d.primaryVelocity ?? 0;
-    final x = _slide.value;
-    if (v < -300 || x < -_width / 4) {
-      return unawaited(_go(1, fromDrag: true));
-    }
-    if (v > 300 || x > _width / 4) {
-      return unawaited(_go(-1, fromDrag: true));
-    }
-    _slide.animateTo(
-      0,
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOutCubic,
-    );
-  }
+  bool _precached = false;
 
   @override
   Widget build(BuildContext context) {
@@ -257,6 +216,12 @@ class _TodayTabState extends State<TodayTab>
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
     _followDayAndReminder(state, library);
+    if (!_precached) {
+      _precached = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _precacheAround(_offset.value);
+      });
+    }
     final verse = library.today(state.now);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat('EEE, d MMM', locale).format(state.now);
@@ -304,172 +269,146 @@ class _TodayTabState extends State<TodayTab>
         library.chapter(current)?.displayName(lang) ??
         l10n.chapterTitle(context.digits(current));
 
-    // Hints (D41) and pinch for text size (D41) on the Today screen.
-    return FirstUseHints(
-      place: HintPlace.fullHome,
-      child: PinchTextSize(
-        // A swipe anywhere on the tab steps the verse (D48), as in Simple.
-        child: GestureDetector(
-          key: const ValueKey('daily-swipe'),
-          behavior: HitTestBehavior.translucent,
-          onHorizontalDragStart: _dragStart,
-          onHorizontalDragUpdate: _dragUpdate,
-          onHorizontalDragEnd: _dragEnd,
-          child: Column(
-            children: [
-              // The same header as Simple view, pinned above the scroll
-              // as there (D56).
-              HomeHeader(date: date),
-              Expanded(
-                child: ScrollFade(
-                  builder: (controller) => ListView(
-                    controller: controller,
-                    padding: const EdgeInsets.fromLTRB(
-                      VerseFrame.side,
-                      VerseFrame.gap,
-                      VerseFrame.side,
-                      16,
-                    ),
-                    children: [
-                      if (library.isSample) ...[
-                        Text(
-                          l10n.sampleNotice,
-                          style: TextStyle(fontSize: 12, color: Palette.muted),
-                        ),
-                        const SizedBox(height: 8),
-                      ],
-                      VerseSteps(
-                        onPrev: () => _go(-1),
-                        onNext: () => _go(1),
-                        child: DailyVerse(
-                          offset: _offset,
-                          slide: _slide,
-                          onStep: _go,
+    // The chapter wheel and weekly rhythm under the verse; the same on
+    // every page, so a page laid on top carries its own copy.
+    final wheelRow = IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                key: const ValueKey('browse'),
+                // The wheel opens the chapter you are in; the
+                // Read tab is already in the bar (D55).
+                onTap: currentInfo == null
+                    ? onBrowse
+                    : () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => ChapterScreen(chapter: currentInfo),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      ChapterWheel(
+                        finished: finished,
+                        current: current,
+                        progress: progress,
+                        // A newly finished chapter's spoke
+                        // draws itself once (D61).
+                        seen: state.wheelSeen,
+                        onSeen: (f) => state.wheelSeen = f,
+                        semanticLabel: l10n.chapterWheelLabel(finished.length),
+                      ),
+                      const SizedBox(height: 6),
+                      Text.rich(
+                        TextSpan(
                           children: [
-                            Expanded(
-                              child: Card(
-                                clipBehavior: Clip.antiAlias,
-                                child: InkWell(
-                                  key: const ValueKey('browse'),
-                                  // The wheel opens the chapter you are in; the
-                                  // Read tab is already in the bar (D55).
-                                  onTap: currentInfo == null
-                                      ? onBrowse
-                                      : () => Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                            builder: (_) => ChapterScreen(
-                                              chapter: currentInfo,
-                                            ),
-                                          ),
-                                        ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(12),
-                                    child: Column(
-                                      children: [
-                                        ChapterWheel(
-                                          finished: finished,
-                                          current: current,
-                                          progress: progress,
-                                          // A newly finished chapter's spoke
-                                          // draws itself once (D61).
-                                          seen: state.wheelSeen,
-                                          onSeen: (f) => state.wheelSeen = f,
-                                          semanticLabel: l10n.chapterWheelLabel(
-                                            finished.length,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Text.rich(
-                                          TextSpan(
-                                            children: [
-                                              TextSpan(
-                                                text: l10n.chaptersDone(
-                                                  context.digits(
-                                                    finished.length,
-                                                  ),
-                                                  context.digits(18),
-                                                ),
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                              TextSpan(
-                                                text: ' ${l10n.chaptersWord}\n',
-                                              ),
-                                              TextSpan(
-                                                text: l10n.nowChapter(
-                                                  chapterName,
-                                                ),
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Palette.muted,
-                                                ),
-                                              ),
-                                              if (currentInfo != null &&
-                                                  currentInfo.verseCount > 0)
-                                                TextSpan(
-                                                  text:
-                                                      '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Palette.teal,
-                                                  ),
-                                                ),
-                                            ],
-                                          ),
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            height: 1.3,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
+                            TextSpan(
+                              text: l10n.chaptersDone(
+                                context.digits(finished.length),
+                                context.digits(18),
+                              ),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                            if (state.showRhythm) ...[
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Card(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      12,
-                                      14,
-                                      12,
-                                      14,
-                                    ),
-                                    child: WeeklyRhythm(
-                                      days: state.thisWeek(),
-                                      todayIndex: state.todayIndex,
-                                      startWeekday: state.weekStart.weekday,
-                                    ),
-                                  ),
+                            TextSpan(text: ' ${l10n.chaptersWord}\n'),
+                            TextSpan(
+                              text: l10n.nowChapter(chapterName),
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Palette.muted,
+                              ),
+                            ),
+                            if (currentInfo != null &&
+                                currentInfo.verseCount > 0)
+                              TextSpan(
+                                text:
+                                    '\n${l10n.versesReadOf(context.digits(currentRead), context.digits(total(currentInfo)))}',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Palette.teal,
                                 ),
                               ),
-                            ],
                           ],
                         ),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 14, height: 1.3),
                       ),
                     ],
                   ),
                 ),
               ),
-              // Previous, Next and Listen stay put under the scroll, in the
-              // same order and sizes as Simple view and the verse screen
-              // (D55), so the three verse screens work the same way.
-              Divider(height: 1, thickness: 1, color: Palette.line),
-              DailyControls(offset: _offset, onStep: _go),
-            ],
+            ),
           ),
-        ),
+          if (state.showRhythm) ...[
+            const SizedBox(width: 10),
+            Expanded(
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+                  child: WeeklyRhythm(
+                    days: state.thisWeek(),
+                    todayIndex: state.todayIndex,
+                    startWeekday: state.weekStart.weekday,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+
+    // Hints (D41) and pinch for text size (D41) on the Today screen.
+    return FirstUseHints(
+      place: HintPlace.fullHome,
+      child: Column(
+        children: [
+          // The same header as Simple view, pinned above the pages as
+          // there (D56).
+          HomeHeader(date: date),
+          Expanded(
+            // Two fingers change the text size (D41); one swipes (D48).
+            child: VerseSteps(
+              onPrev: () => _go(-1),
+              onNext: () => _go(1),
+              child: PinchTextSize(
+                child: _chain.listen(
+                  child: PageView.builder(
+                    key: const ValueKey('daily-swipe'),
+                    controller: _pager,
+                    // Our physics snaps, as on every verse screen (code 28).
+                    pageSnapping: false,
+                    physics: VersePagePhysics(chain: _chain),
+                    onPageChanged: _landed,
+                    itemBuilder: (context, i) => SwipePageEffect(
+                      key: ValueKey('daily-page-$i'),
+                      controller: _pager,
+                      index: i,
+                      child: _DailyPage(
+                        step: i - _base,
+                        sampleNotice: library.isSample
+                            ? l10n.sampleNotice
+                            : null,
+                        below: wheelRow,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Previous, Next and Listen stay put under the scroll, in the
+          // same order and sizes as Simple view and the verse screen
+          // (D55), so the three verse screens work the same way.
+          Divider(height: 1, thickness: 1, color: Palette.line),
+          DailyControls(offset: _offset, onStep: _go),
+        ],
       ),
     );
   }
@@ -532,74 +471,51 @@ class DailyControls extends StatelessWidget {
   }
 }
 
-/// Verse of the day (D48): the card (Previous / Next sit in [DailyControls]). The step and the
-/// slide live in [TodayTab]'s notifiers, so a step rebuilds only this card
-/// (not every screen) and a drag moves it without rebuilding at all. The
-/// pictures either side are decoded ahead so the next card shows at once.
-class DailyVerse extends StatelessWidget {
-  const DailyVerse({
-    super.key,
-    required this.offset,
-    required this.slide,
-    required this.onStep,
+/// One item of Verse of the day (D48) as a page: the card, then the
+/// chapter wheel row, scrolling on its own like Simple view's pages.
+/// Previous / Next sit in [DailyControls].
+class _DailyPage extends StatelessWidget {
+  const _DailyPage({
+    required this.step,
+    required this.below,
+    this.sampleNotice,
   });
 
-  final ValueNotifier<int> offset;
-  final Animation<double> slide;
-  final void Function(int dir) onStep;
+  /// Steps from today's item.
+  final int step;
+  final Widget below;
+  final String? sampleNotice;
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.state(context);
-    final library = AppScope.library(context);
-    return ValueListenableBuilder<int>(
-      valueListenable: offset,
-      builder: (context, step, _) {
-        Verse at(int o) => library.today(state.now, offset: step + o);
-        final verse = at(0);
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!context.mounted) return;
-          for (final v in [at(1), at(-1)]) {
-            final asset = cardImageAsset(v.id) ?? muralAsset(v.id);
-            if (asset != null) precacheImage(AssetImage(asset), context);
-          }
-        });
-        return Column(
-          children: [
-            Builder(
-              builder: (context) {
-                final card = AnimatedBuilder(
-                  animation: slide,
-                  builder: (context, child) {
-                    // The full-bleed picture follows the slide (D63).
-                    Bleed.maybeOf(context)?.repaint();
-                    return Transform.translate(
-                      offset: Offset(slide.value, 0),
-                      child: child,
-                    );
-                  },
-                  child: RepaintBoundary(
-                    child: TodayVerseCard(
-                      key: ValueKey('daily-${verse.id}'),
-                      verse: verse,
-                      stepped: step != 0,
-                    ),
-                  ),
-                );
-                // Smooth height change between cards; "Remove animations"
-                // skips it (a zero-length AnimatedSize trips over itself).
-                return reduceMotion(context)
-                    ? card
-                    : AnimatedSize(
-                        duration: const Duration(milliseconds: 200),
-                        alignment: Alignment.topCenter,
-                        child: card,
-                      );
-              },
+    final verse = AppScope.library(context).today(state.now, offset: step);
+    return ScrollFade(
+      builder: (controller) => ListView(
+        controller: controller,
+        padding: const EdgeInsets.fromLTRB(
+          VerseFrame.side,
+          VerseFrame.gap,
+          VerseFrame.side,
+          16,
+        ),
+        children: [
+          if (sampleNotice != null) ...[
+            Text(
+              sampleNotice!,
+              style: TextStyle(fontSize: 12, color: Palette.muted),
             ),
+            const SizedBox(height: 8),
           ],
-        );
-      },
+          TodayVerseCard(
+            key: ValueKey('daily-${verse.id}'),
+            verse: verse,
+            stepped: step != 0,
+          ),
+          const SizedBox(height: 12),
+          below,
+        ],
+      ),
     );
   }
 }

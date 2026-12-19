@@ -277,8 +277,10 @@ above the bar, same order, sizes and colours as S2's controls (D55, D73):
    - Simple's heading (D55): "Today's verse" (or "Verse" after a step), the
      number and a 48 dp star; then the picture, no tag on it. One
      self-contained item a day from `lib/data/daily_verses.dart`; a
-     horizontal swipe anywhere on the tab slides the card to the next or
-     previous item, following the finger (D48). No chapter note line.
+     horizontal swipe below the header turns to the next or previous
+     item, following the finger (D48). Each item is a page (card, then the
+     chapter wheel row) laid over the last like every verse screen (D81).
+     No chapter note line.
    - Picture radius 20, 14 dp above and below, as on S2 (D56).
    - Verse text in the chosen mode, S2's size: 22 px at 1x (body + 2),
      line height 1.5; translation credit 17 px, as on S2 (D56).
