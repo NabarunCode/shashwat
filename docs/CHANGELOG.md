@@ -19,6 +19,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
 - The phone's Back on Read or Feelings now goes to the Verse of the day instead of closing the app.
+- In Simple view, Read the full passage now slides back to the first verse, like Previous.
 
 ## 1.1.55 (code 36), 19 Dec 2026
 - Search: find a verse by a word or its number, on the Chapters page.

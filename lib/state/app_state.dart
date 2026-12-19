@@ -261,6 +261,11 @@ class AppState extends ChangeNotifier implements ListenSettings {
     notifyListeners();
   }
 
+  /// Set by "Read the full passage" in Simple view (D87): the home pager
+  /// arrives on the passage's first verse by sliding back from the verse
+  /// after it, like Previous, so the move shows. Memory only, used once.
+  bool simpleSlideBack = false;
+
   /// Favourite verses, saved on the phone.
   List<String> get favourites => _prefs.getStringList(_kFavourites) ?? const [];
   bool isFavourite(String id) => favourites.contains(id);

@@ -1548,4 +1548,10 @@ Listen without audio, the tab already open and an option already chosen
 excepted). The emulator run adds an Android 16 phone (API 36, as his
 phones) and presses the real Back and the "Read the full passage" link on
 the installed app with adb (tools/emulator_test.sh step 4).
+The link itself worked (1.32 moves to 1.31 on the phone too), but only the
+words changed, so it looked dead. His pick (card, 19 Dec): in Simple view
+"Read the full passage" now slides back to the passage's first verse the
+way Previous does (starts on the verse after it and slides left); with
+Remove animations it jumps. test/passage_slide_test.dart. He approved PR
+87 and this in chat ("Approved everything").
 

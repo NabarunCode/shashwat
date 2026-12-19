@@ -670,6 +670,8 @@ class TodayVerseCard extends StatefulWidget {
     // Simple view (D44) goes to the first verse of the passage in Simple
     // view itself; Next then reads on through it.
     final simple = AppScope.state(context).mode == AppMode.simple;
+    // Simple: slide back to it like Previous, so the jump shows (D87).
+    if (simple) AppScope.state(context).simpleSlideBack = true;
     openVerse(
       context,
       simple ? list.first : verse,
