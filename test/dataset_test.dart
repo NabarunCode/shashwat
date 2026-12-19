@@ -27,7 +27,7 @@ void main() {
       }
     }
     expect(lib.source('en-besant')!.shortCredit, 'Annie Besant, 1922');
-    final today = lib.today(DateTime(2027), DateTime(2027));
+    final today = lib.today(DateTime(2027));
     expect(today.wisdom, isNot(false));
   });
 }

@@ -41,8 +41,8 @@ from Hugging Face straight to Cloudflare.
 1. If this page is already playing, stop. Otherwise stop anything else.
 2. Check the media volume. Below 15%, show "Your volume is low. Turn it up
    to listen." Playback still goes ahead.
-3. Read the manifest: refreshed from the server once per app open, else the
-   copy on the phone.
+3. Read the manifest: the copy on the phone; the server is asked at most
+   once a day (D74), or at once when the page has files the copy lacks.
 4. The page's files, per verse: Sanskrit (spoken by default, chant if
    chosen), then the meaning in the app language. Files the manifest doesn't
    list yet (a set still uploading) are left out.
@@ -54,8 +54,10 @@ from Hugging Face straight to Cloudflare.
 7. Play: Sanskrit, 0.5 s, meaning, 0.5 s, next verse... On a grouped page
    the verse being read is marked. The background track plays under it if
    one exists and is switched on.
-8. Meanwhile, the rest of the chapter downloads quietly, one file at a time,
-   in the same voice and language. It stops at the first network failure.
+8. Meanwhile, the rest of the chapter downloads quietly in the same voice
+   and language, as one chapter pack per set (D74): 2 requests, not one per
+   verse. A verse re-recorded after its pack was built comes on its own.
+   It stops at the first network failure.
 9. Heard to the end: those verses count as read. A new page, or leaving the
    verse screen, stops playback.
 
@@ -65,7 +67,21 @@ from Hugging Face straight to Cloudflare.
 the phone). Only this app can read it, and it goes when the app is
 uninstalled. "Delete downloaded audio" removes the whole folder.
 "Download all audio" runs on Wi-Fi only: one Sanskrit voice and one language,
-about 65 MB.
+about 65 MB, as 36 chapter packs (D74).
+
+### Chapter packs and the daily limit (D74)
+The free Worker allows 100,000 requests a day for every reader together
+(reset 00:00 UTC, 5:30 AM IST; past it, error 1027 until the reset). One
+file per request made "Download all" cost 1,402 requests (about 71 readers a
+day would use the limit) and the chapter fetch after a tap about 150. So
+each set's chapter is also one file, `v1/packs/<set>/CC.pack` (90 in all),
+listed in the manifest under `packs` with size and checksum. Format:
+`SHPK1\n`, a 4-byte big-endian header length, a JSON header
+`{"files": [[path, size, hash], ...]}`, then the files' bytes in order. The
+app keeps only the files whose checksum matches the manifest; anything else
+comes on its own. With no `packs` in the manifest the app fetches files one
+by one, as before. Per reader now: at most 1 manifest a day, 2 single files
+for the first sound, 2 packs per chapter; "Download all" 36.
 
 ### What a listener's phone sends
 Only file requests to the Worker: the path, a time and a signature. No
@@ -77,7 +93,10 @@ permissions for this alone.
 1. Render, then pass the loudness gate (D38). Never hand over an ungated file.
 2. Put the files in the HF dataset under `v1/<set>/CC/C.V.opus`.
 3. Export, copy to the PC, run `upload_audio.py --dry-run`, then for real.
-   Unchanged files are skipped. The manifest goes last.
+   Unchanged files are skipped. It then rebuilds and uploads the chapter
+   packs that changed (`build_packs.py`). The manifest goes last.
+   `build_packs.py <worker url>` alone rebuilds every pack from what is
+   live (first time: about 3,500 requests, 3.5% of one day's limit).
 4. Phones pick up a re-recorded verse by its new checksum the next time it
    is played. A complete new voice set goes under `v2/` instead.
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import 'daily_verses.dart';
@@ -155,21 +156,33 @@ class VerseLibrary {
     return list.isEmpty ? [v] : list;
   }
 
+  /// The day the daily list starts for everyone: Gita Jayanti, 20 Dec 2026
+  /// (D75). Before D75 each phone counted from its own first launch, so two
+  /// people in one family saw different verses on the same day.
+  static final gitaJayanti2026 = DateTime.utc(2026, 12, 20);
+
+  /// [gitaJayanti2026] in the app. Tests set it to their fixed clock's date
+  /// (test/flutter_test_config.dart), so their screens keep the same verse.
+  @visibleForTesting
+  static DateTime dailyStart = gitaJayanti2026;
+
+  /// Days from [dailyStart] to the calendar date of [now]. Counted on UTC
+  /// dates, so a 23- or 25-hour day where clocks change never repeats or
+  /// skips an item.
+  static int dayNumber(DateTime now) =>
+      DateTime.utc(now.year, now.month, now.day).difference(dailyStart).inDays;
+
   /// Verse of the day (D48): one self-contained item a day from
-  /// [dailyVerseIds], in order, counted from the first launch; [offset]
-  /// steps back or forward through the same list (Previous, Next, swipe).
-  /// Falls back to the old walk when the data lacks the list's verses (the
-  /// bundled sample).
-  Verse today(DateTime now, DateTime firstLaunch, {int offset = 0}) {
-    final days = DateTime(now.year, now.month, now.day)
-        .difference(
-          DateTime(firstLaunch.year, firstLaunch.month, firstLaunch.day),
-        )
-        .inDays;
+  /// [dailyVerseIds], in order, the same item for everyone on the same date
+  /// (D75); [offset] steps back or forward through the same list (Previous,
+  /// Next, swipe). Falls back to the old walk when the data lacks the list's
+  /// verses (the bundled sample).
+  Verse today(DateTime now, {int offset = 0}) {
+    final days = dayNumber(now);
     final daily = _daily ??= [for (final id in dailyVerseIds) ?byId(id)];
     if (daily.length == dailyVerseIds.length) {
       final n = daily.length;
-      return daily[((days.abs() + offset) % n + n) % n];
+      return daily[((days + offset) % n + n) % n];
     }
     // Never start in the middle of a group.
     final standard = verses
@@ -184,7 +197,7 @@ class VerseLibrary {
       (v) => v.chapter > 2 || (v.chapter == 2 && v.verse >= 11),
     );
     final n = list.length;
-    return list[((days.abs() + offset + (start < 0 ? 0 : start)) % n + n) % n];
+    return list[((days + offset + (start < 0 ? 0 : start)) % n + n) % n];
   }
 
   List<Verse>? _daily;
