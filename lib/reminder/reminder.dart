@@ -66,6 +66,18 @@ String reminderTimeLabel(int minutes, ContentLanguage lang) {
   return '$part $clock';
 }
 
+/// The content language the app shows when none is chosen: the first of
+/// the phone's languages the app has, else English (Flutter's own choice of
+/// locale works the same way).
+ContentLanguage phoneLanguage([List<Locale>? phone]) {
+  for (final l in phone ?? WidgetsBinding.instance.platformDispatcher.locales) {
+    for (final c in ContentLanguage.values) {
+      if (c.name == l.languageCode) return c;
+    }
+  }
+  return ContentLanguage.en;
+}
+
 /// The phone's notification system, so tests can use a fake.
 abstract class ReminderPlatform {
   /// Asks for notification permission where the phone needs it (Android 13
@@ -79,7 +91,12 @@ abstract class ReminderPlatform {
     required String body,
     required String action,
     required String channel,
+    String? payload,
   });
+
+  /// Called with the payload (the verse id) when the reader taps a
+  /// reminder or its Read button, also when the tap started the app.
+  set onTap(void Function(String payload)? callback);
 }
 
 /// Does nothing: tests and platforms without notifications.
@@ -96,13 +113,29 @@ class NoReminders implements ReminderPlatform {
     required String body,
     required String action,
     required String channel,
+    String? payload,
   }) async {}
+  @override
+  set onTap(void Function(String payload)? callback) {}
 }
 
 /// flutter_local_notifications with inexact alarms.
 class LocalReminders implements ReminderPlatform {
   final _plugin = FlutterLocalNotificationsPlugin();
   Future<void>? _ready;
+  void Function(String payload)? _onTap;
+
+  @override
+  set onTap(void Function(String payload)? callback) {
+    _onTap = callback;
+    // Started by a tap on a reminder: hand it over once the app is ready.
+    unawaited(_init());
+  }
+
+  void _tapped(NotificationResponse r) {
+    final p = r.payload;
+    if (p != null && p.isNotEmpty) _onTap?.call(p);
+  }
 
   Future<void> _init() => _ready ??= () async {
     tzdata.initializeTimeZones();
@@ -117,7 +150,12 @@ class LocalReminders implements ReminderPlatform {
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('ic_stat_reminder'),
       ),
+      onDidReceiveNotificationResponse: _tapped,
     );
+    // The tap that opened the app arrives here, not in the callback.
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    final r = launch?.notificationResponse;
+    if (launch?.didNotificationLaunchApp == true && r != null) _tapped(r);
   }();
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
@@ -149,6 +187,7 @@ class LocalReminders implements ReminderPlatform {
     required String body,
     required String action,
     required String channel,
+    String? payload,
   }) async {
     await _init();
     await _plugin.zonedSchedule(
@@ -177,6 +216,7 @@ class LocalReminders implements ReminderPlatform {
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: payload,
     );
   }
 }
@@ -210,6 +250,9 @@ class ReminderController {
 
   /// Starts watching app opens (call once, after the binding exists).
   void start() {
+    platform.onTap = (id) {
+      if (library.byId(id) != null) state.openFromReminder(id);
+    };
     _life = AppLifecycleListener(onResume: () => unawaited(sync()));
     unawaited(sync());
   }
@@ -239,7 +282,8 @@ class ReminderController {
       await platform.cancel(_firstId + i);
     }
     if (!state.reminderOn) return;
-    final lang = state.language ?? ContentLanguage.en;
+    // The language the app shows: the chosen one, else the phone's (M6).
+    final lang = state.language ?? phoneLanguage();
     final l10n = lookupAppLocalizations(Locale(lang.name));
     final times = reminderTimes(state.now, state.reminderMinutes);
     for (var i = 0; i < times.length; i++) {
@@ -255,6 +299,7 @@ class ReminderController {
         body: body,
         action: l10n.reminderAction,
         channel: l10n.reminderLabel,
+        payload: verse.id,
       );
     }
   }

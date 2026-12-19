@@ -1333,3 +1333,32 @@ reader's place. Replaces D21's "reopen at the last verse" for Simple view.
 A quiet "Continue at 4.5" link and an on/off switch under a new Settings >
 Advanced are proposed; their look waits for his OK on pictures. Not built
 yet. Updates D21 and D55.
+
+### D77. Bug fixes from the 18 Dec code review (19 Dec 2026)
+Nabarun approved "group 1" of the Claude Duet review on 19 Dec: fixes with
+no change to any screen (all goldens unchanged).
+- A tap on the daily reminder, or its Read button, opens the verse it
+  showed: Simple view shows it, Full view's Daily verse moves to it, any
+  screen on top closes (H2). The notification carries the verse id.
+- Simple view counts a verse read after 8 seconds on it, as Full does
+  (H3; D23).
+- After a Listen tap the rest of the chapter downloads on Wi-Fi only; on
+  mobile data just the next 3 verses (H6). The note saying so and a
+  Wi-Fi / mobile data switch wait for his OK on pictures.
+- The meaning no longer repeats the speaker in Hindi and Bengali ("अर्जुन
+  ने कहा:", "অর্জুন বললেন:"), 59 verses each (M1).
+- "Download all" stops when the phone is full or Wi-Fi goes, and counts
+  only files it really got (M3, L12). Its Stop button and end message
+  wait for pictures.
+- A Listen tap while "Getting audio" stops it (M4). The 25 s limit for a
+  file starts when its download starts, not while it waits its turn (M5).
+- The reminder and lock-screen title use the phone's language when none is
+  chosen (M6).
+- A new day drops yesterday's steps on Full's Daily verse, even with the
+  app left open (M7).
+- The wheel's "Now" names the chapter of the last verse read, not the
+  daily verse's (M8).
+- Unused "coming soon" screen removed (L1); a share that fails says
+  "Could not share. Please try again." (L3; text shown in the pictures).
+- Checks: test/review_fixes_test.dart, test/speaker_line_test.dart.
+

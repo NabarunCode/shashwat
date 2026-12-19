@@ -125,9 +125,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Audio is coming soon. It will download one chapter at a time.';
 
   @override
-  String get comingSoon => 'This is coming soon.';
-
-  @override
   String get noTranslationYet =>
       'The translation of this verse is being prepared.';
 
@@ -588,6 +585,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderBlocked =>
       'Notifications are off for Shashwat. Turn them on in your phone\'s settings.';
+
+  @override
+  String get shareFailed => 'Could not share. Please try again.';
 
   @override
   String get shareVerse => 'Share';

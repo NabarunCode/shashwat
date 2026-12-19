@@ -154,13 +154,19 @@ class _ShareVerseButtonState extends State<ShareVerseButton> {
     final lang = AppScope.language(context);
     final verse = library.byId(widget.verseId);
     if (verse == null) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final failed = context.l10n.shareFailed;
     setState(() => _busy = true);
     try {
       final card = shareCardFor(library.groupOf(verse), lang);
       final png = await renderShareCard(context, card);
       await ShareVerseButton.sender(png, card.title);
     } catch (e) {
+      // Say so on the spot instead of the spinner just stopping (review L3).
       debugPrint('Share failed: $e');
+      messenger
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(failed)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

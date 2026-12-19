@@ -34,7 +34,16 @@ class FakeReminders implements ReminderPlatform {
     required String body,
     required String action,
     required String channel,
-  }) async => planned[id] = (at: at, title: title, body: body);
+    String? payload,
+  }) async {
+    planned[id] = (at: at, title: title, body: body);
+    payloads[id] = payload;
+  }
+
+  final payloads = <int, String?>{};
+  void Function(String payload)? tap;
+  @override
+  set onTap(void Function(String payload)? callback) => tap = callback;
 }
 
 void main() {

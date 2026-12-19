@@ -25,14 +25,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
-- 19 Dec (branch claude/project-thread-bng1sd): audio in chapter packs and
-  the file list once a day (D74), so the free Worker's daily limit is not
-  used up by "Download all"; same verse of the day for everyone (D75). The
-  packs still need building and uploading, and the Worker deploying, from
-  Nabarun's PC; the app falls back to single files until then.
-  Next on the branch: the review's bug fixes he approved (group 1). Waiting
-  on his OK on pictures: Simple view on today's verse each day (D76), the
-  view switch, the download ideas, review groups 2 and 3.
+- 19 Dec: PR #77 merged (D74 chapter packs, D75 same daily verse). Packs
+  build, upload and Worker deploy running from Nabarun's PC; not verified
+  live yet. The app falls back to single files until then.
+- 19 Dec: review bug fixes, group 1 (D77), on its own PR. Waiting on his OK
+  on pictures: Simple view on today's verse each day (D76), the view
+  switch, the download ideas, review groups 2 and 3.
 
 ## Done
 - D70 (18 Dec, PR #72, next build): Bengali digits drawn from Noto Sans
