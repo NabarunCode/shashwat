@@ -457,6 +457,9 @@ class _VersePage extends StatelessWidget {
     final words = [for (final v in group) ...v.words];
     final speaker = speakerLabel(context, verse.speaker);
     final scale = state.textScale;
+    // Small labels and the roman line grow with A+ up to 1.3x, so long
+    // roman words never break mid-word (D80, review M10).
+    final smallScale = scale < 1.3 ? scale : 1.3;
 
     // Simple's frame (D56): margins, gaps, picture corners, text sizes and
     // the fade while there is more below.
@@ -492,7 +495,8 @@ class _VersePage extends StatelessWidget {
             Text(
               speaker,
               style: TextStyle(
-                fontSize: 14,
+                // Grows with A+ up to 1.3x (D80, review M10).
+                fontSize: 14 * smallScale,
                 fontWeight: FontWeight.w600,
                 color: Palette.saffron,
               ),
@@ -543,7 +547,7 @@ class _VersePage extends StatelessWidget {
               roman,
               key: const ValueKey('roman-line'),
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 15 * smallScale,
                 height: 1.5,
                 fontStyle: FontStyle.italic,
                 color: Palette.muted,

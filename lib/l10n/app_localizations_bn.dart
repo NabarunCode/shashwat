@@ -237,7 +237,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get promiseLine =>
-      'চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, কেউ আপনার ওপর নজর রাখে না। ইন্টারনেট ছাড়াই চলে।';
+      'চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, কেউ আপনার ওপর নজর রাখে না। পড়া চলে ইন্টারনেট ছাড়াই।';
 
   @override
   String translationCredit(String name) {
@@ -599,4 +599,91 @@ class AppLocalizationsBn extends AppLocalizations {
   String shareTitle(String id) {
     return 'গীতা $id';
   }
+
+  @override
+  String downloadAllSize(String language, String size) {
+    return '$language + সংস্কৃত, প্রায় $size';
+  }
+
+  @override
+  String get downloadWifiOnly => 'শুধু ওয়াই-ফাইতে।';
+
+  @override
+  String get downloadAnyNetwork => 'ওয়াই-ফাই বা মোবাইল ডেটায়।';
+
+  @override
+  String downloadedOf(String done, String total) {
+    return 'প্রায় $total-এর মধ্যে $done';
+  }
+
+  @override
+  String get downloadPause => 'থামান';
+
+  @override
+  String get downloadResume => 'আবার চালু করুন';
+
+  @override
+  String get downloadStop => 'বন্ধ করুন';
+
+  @override
+  String downloadPaused(String percent) {
+    return 'থামানো আছে: $percent%';
+  }
+
+  @override
+  String get downloadComplete => 'সব অডিও এখন এই ফোনে আছে।';
+
+  @override
+  String downloadSomeMissing(String count) {
+    return '$countটা ফাইল ডাউনলোড হয়নি। আবার চেষ্টা করতে \"সব অডিও ডাউনলোড করুন\" টিপুন।';
+  }
+
+  @override
+  String get advancedTitle => 'আরও সেটিংস';
+
+  @override
+  String get advancedHint => 'মোবাইল ডেটা, সংস্কৃত লাইন, টিপস, অডিও মোছা';
+
+  @override
+  String get downloadOnLabel => 'অধ্যায়ের অডিও কীসে ডাউনলোড হবে';
+
+  @override
+  String get networkWifiOnly => 'শুধু ওয়াই-ফাই';
+
+  @override
+  String get networkMobile => 'ওয়াই-ফাই + মোবাইল ডেটা';
+
+  @override
+  String get networkHint =>
+      'মোবাইল ডেটায় শুধু আপনার বাছা শ্লোক আর পরের ৩টে শ্লোক আসে। পুরো অধ্যায় আসে ওয়াই-ফাইতে, যদি না আপনি মোবাইল ডেটা বেছে নেন।';
+
+  @override
+  String get todayEachDay => 'রোজ আজকের শ্লোক দিয়ে শুরু করুন';
+
+  @override
+  String get todayEachDayHint =>
+      'সহজ ভিউ: নতুন দিন শুরু হয় আজকের শ্লোক দিয়ে, সঙ্গে আগের জায়গায় ফেরার লিংক থাকে।';
+
+  @override
+  String get mobileDataNote =>
+      'মোবাইল ডেটায় শুধু পরের ৩টে শ্লোক আসে। পুরো অধ্যায় আসবে ওয়াই-ফাইতে।';
+
+  @override
+  String get helplineIndia =>
+      'টেলি-মানস, ভারত সরকারের বিনামূল্যের মানসিক স্বাস্থ্য হেল্পলাইন, ২৪ ঘণ্টা খোলা।';
+
+  @override
+  String callNumber(String number) {
+    return '$number-এ ফোন করুন';
+  }
+
+  @override
+  String get helplineWorld =>
+      '১০০টার বেশি দেশে বিনামূল্যের, গোপনীয় হেল্পলাইন।';
+
+  @override
+  String get findHelpline => 'কাছাকাছি হেল্পলাইন খুঁজুন';
+
+  @override
+  String get opensHelplineSite => 'findahelpline.com খুলবে';
 }

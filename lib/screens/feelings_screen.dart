@@ -1,4 +1,7 @@
+import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/models.dart';
 import '../state/scope.dart';
@@ -136,10 +139,53 @@ class FeelingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              SelectableText(
-                l10n.helplineBody,
-                style: TextStyle(fontSize: 15, color: Palette.text),
-              ),
+              // Tap to call in India; elsewhere a free directory of
+              // helplines in over 100 countries (D80, review H4).
+              if (inIndia()) ...[
+                Text(
+                  l10n.helplineIndia,
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.4,
+                    color: Palette.text,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final n in teleManas)
+                      _HelplineButton(
+                        key: ValueKey('call-$n'),
+                        icon: Icons.call,
+                        label: l10n.callNumber(n),
+                        uri: Uri(scheme: 'tel', path: n.replaceAll('-', '')),
+                      ),
+                  ],
+                ),
+              ] else ...[
+                Text(
+                  l10n.helplineWorld,
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.4,
+                    color: Palette.text,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _HelplineButton(
+                  key: const ValueKey('find-helpline'),
+                  icon: Icons.public,
+                  label: l10n.findHelpline,
+                  uri: findAHelpline,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.opensHelplineSite,
+                  style: TextStyle(fontSize: 14, color: Palette.muted),
+                ),
+              ],
             ],
           ),
         ),
@@ -149,6 +195,52 @@ class FeelingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navFeelings)),
       body: list,
+    );
+  }
+}
+
+/// Tele-MANAS (Government of India, PIB release PRID 1866498): 14416 and
+/// 1800-891-4416, free, 24 hours.
+const teleManas = ['14416', '1800-891-4416'];
+
+/// A free directory of helplines in over 100 countries (ThroughLine).
+final findAHelpline = Uri.parse('https://findahelpline.com');
+
+/// The phone is set to India (region IN) or keeps India's clock
+/// (UTC+5:30). Tele-MANAS numbers only work in India (review H4).
+bool defaultInIndia() {
+  final locales = ui.PlatformDispatcher.instance.locales;
+  if (locales.any((l) => l.countryCode == 'IN')) return true;
+  final offset = DateTime.now().timeZoneOffset;
+  return offset == const Duration(hours: 5, minutes: 30);
+}
+
+/// Swapped in tests to check both helpline layouts.
+@visibleForTesting
+bool Function() inIndia = defaultInIndia;
+
+class _HelplineButton extends StatelessWidget {
+  const _HelplineButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.uri,
+  });
+  final IconData icon;
+  final String label;
+  final Uri uri;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () => launchUrl(uri, mode: LaunchMode.externalApplication),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Palette.teal,
+        side: BorderSide(color: Palette.teal),
+        minimumSize: const Size(48, 48),
+      ),
+      icon: Icon(icon),
+      label: Text(label),
     );
   }
 }

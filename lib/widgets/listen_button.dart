@@ -117,10 +117,14 @@ class ListenButton extends StatelessWidget {
           ListenNote.none => null,
           ListenNote.lowVolume => l10n.lowVolume,
           ListenNote.offline => l10n.audioOffline,
+          // Once ever (D80).
+          ListenNote.mobileData =>
+            state.mobileNoteSeen ? null : l10n.mobileDataNote,
           ListenNote.failed => l10n.audioFailed,
           ListenNote.partial => l10n.audioPartial,
         };
         if (text == null) return;
+        if (note == ListenNote.mobileData) state.markMobileNoteSeen();
         messenger
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(text)));

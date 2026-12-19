@@ -61,14 +61,12 @@ class WelcomeScreen extends StatelessWidget {
               onTap: () => state.mode = AppMode.full,
             ),
             const SizedBox(height: 16),
+            // One muted line: teal means tappable (D23), and a button here
+            // would repeat the Simple card above (D80, review M14).
             Text(
-              l10n.welcomeNotSure,
-              style: TextStyle(fontSize: 16, color: Palette.teal),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              l10n.welcomeChangeLater,
-              style: TextStyle(fontSize: 15, color: Palette.muted),
+              '${l10n.welcomeNotSure} ${l10n.welcomeChangeLater}',
+              key: const ValueKey('welcome-not-sure'),
+              style: TextStyle(fontSize: 15, height: 1.4, color: Palette.muted),
             ),
           ],
         ),

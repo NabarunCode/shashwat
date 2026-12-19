@@ -13,7 +13,7 @@ import 'l10n_ext.dart';
 /// (Nabarun, 8 to 9 Dec 2026; replaces the captioned squares from D23 and
 /// keeps their size).
 ShapeBorder get headerButtonShape =>
-    CircleBorder(side: BorderSide(color: Palette.line));
+    CircleBorder(side: BorderSide(color: Palette.outline));
 
 const double headerButtonSide = 56;
 

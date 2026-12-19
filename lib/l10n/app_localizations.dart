@@ -472,7 +472,7 @@ abstract class AppLocalizations {
   /// No description provided for @promiseLine.
   ///
   /// In en, this message translates to:
-  /// **'Free forever. No ads, no account, no tracking. Works offline.'**
+  /// **'Free forever. No ads, no account, no tracking. Reading works offline.'**
   String get promiseLine;
 
   /// No description provided for @translationCredit.
@@ -1098,6 +1098,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bhagavad Gita {id}'**
   String shareTitle(String id);
+
+  /// No description provided for @downloadAllSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} + Sanskrit, about {size}'**
+  String downloadAllSize(String language, String size);
+
+  /// No description provided for @downloadWifiOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi only.'**
+  String get downloadWifiOnly;
+
+  /// No description provided for @downloadAnyNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi or mobile data.'**
+  String get downloadAnyNetwork;
+
+  /// No description provided for @downloadedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of about {total}'**
+  String downloadedOf(String done, String total);
+
+  /// No description provided for @downloadPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get downloadPause;
+
+  /// No description provided for @downloadResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get downloadResume;
+
+  /// No description provided for @downloadStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get downloadStop;
+
+  /// No description provided for @downloadPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: {percent}%'**
+  String downloadPaused(String percent);
+
+  /// No description provided for @downloadComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All audio is on this phone now.'**
+  String get downloadComplete;
+
+  /// No description provided for @downloadSomeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files could not be downloaded. Tap Download all audio to try again.'**
+  String downloadSomeMissing(String count);
+
+  /// No description provided for @advancedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get advancedTitle;
+
+  /// No description provided for @advancedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data, Sanskrit lines, tips, delete audio'**
+  String get advancedHint;
+
+  /// No description provided for @downloadOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download chapter audio on'**
+  String get downloadOnLabel;
+
+  /// No description provided for @networkWifiOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi only'**
+  String get networkWifiOnly;
+
+  /// No description provided for @networkMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi + mobile data'**
+  String get networkMobile;
+
+  /// No description provided for @networkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data, Listen always gets the verse you tap and the next 3. Whole chapters wait for Wi-Fi unless you pick mobile data.'**
+  String get networkHint;
+
+  /// No description provided for @todayEachDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on today\'s verse each day'**
+  String get todayEachDay;
+
+  /// No description provided for @todayEachDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple view: a new day starts on today\'s verse, with a link back to where you were.'**
+  String get todayEachDayHint;
+
+  /// No description provided for @mobileDataNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data, Listen gets the next 3 verses. Whole chapters wait for Wi-Fi.'**
+  String get mobileDataNote;
+
+  /// No description provided for @helplineIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tele-MANAS, India\'s free mental health helpline, open 24 hours.'**
+  String get helplineIndia;
+
+  /// No description provided for @callNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {number}'**
+  String callNumber(String number);
+
+  /// No description provided for @helplineWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, confidential helplines in over 100 countries.'**
+  String get helplineWorld;
+
+  /// No description provided for @findHelpline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a helpline near you'**
+  String get findHelpline;
+
+  /// No description provided for @opensHelplineSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens findahelpline.com'**
+  String get opensHelplineSite;
 }
 
 class _AppLocalizationsDelegate

@@ -56,6 +56,15 @@ void main() {
       );
       await t.tap(find.byType(SettingsButton));
       await t.pumpAndSettle();
+      final l10n = lookupAppLocalizations(Locale(lang));
+      String digits(String s) => lang == 'bn'
+          ? s.replaceAllMapped(
+              RegExp('[0-9]'),
+              (m) => '০১২৩৪৫৬৭৮৯'[int.parse(m[0]!)],
+            )
+          : s;
+      // The space used now sits under "Download all audio" (D80).
+      final spaceUsed = l10n.audioSpaceUsed(digits('3.0 MB'));
       // Settings reads the manifest and the space used from disk.
       // Each await on disk needs real time and then a frame, so step until
       // the rows that depend on it appear (or give up after about 3 s).
@@ -64,13 +73,10 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
         await t.pump();
-        if (find.byKey(const ValueKey('delete-audio')).evaluate().isNotEmpty) {
-          break;
-        }
+        if (find.textContaining(spaceUsed).evaluate().isNotEmpty) break;
       }
       await t.pumpAndSettle();
 
-      final l10n = lookupAppLocalizations(Locale(lang));
       final rows = <String, Finder>{
         'language': find.byType(LanguagePicker),
         'view': find.text(l10n.settingsMode),
@@ -81,10 +87,8 @@ void main() {
         'background sound': find.text(l10n.bedOn),
         'background volume': find.byType(Slider),
         'download all audio': find.byKey(const ValueKey('download-all-audio')),
-        'delete downloaded audio': find.byKey(const ValueKey('delete-audio')),
-        'full Sanskrit': find.text(l10n.alwaysFullSanskrit),
-        'roman letters': find.text(l10n.showRoman),
-        'show tips': find.byKey(const ValueKey('show-tips')),
+        'space used': find.textContaining(spaceUsed),
+        'advanced': find.byKey(const ValueKey('advanced')),
         'about the texts': find.byKey(const ValueKey('about-texts')),
         'promise line': find.text(l10n.promiseLine),
       };
@@ -97,7 +101,8 @@ void main() {
         expect(find.textContaining('1.1.0'), findsOneWidget, reason: 'version');
       }
 
-      // The approved order (D62, 12 Dec 2026).
+      // The approved order (D62, 12 Dec 2026; rare rows moved to Settings >
+      // Advanced, D80).
       final byTop = rows.entries.toList()
         ..sort(
           (a, b) =>
@@ -111,12 +116,10 @@ void main() {
         'background sound',
         'background volume',
         'download all audio',
-        'delete downloaded audio',
+        'space used',
         'view',
         'reading path',
-        'full Sanskrit',
-        'roman letters',
-        'show tips',
+        'advanced',
         'promise line',
         'about the texts',
       ]);
@@ -141,6 +144,36 @@ void main() {
           await out.writeAsBytes(bytes!.buffer.asUint8List());
         });
       }
+
+      // Settings > Advanced holds the rare rows, in this order (D80).
+      await t.tap(find.byKey(const ValueKey('advanced')));
+      await t.pumpAndSettle();
+      for (var i = 0; i < 30; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await t.pump();
+        if (find.byKey(const ValueKey('delete-audio')).evaluate().isNotEmpty) {
+          break;
+        }
+      }
+      final advanced = <String, Finder>{
+        'network': find.byKey(const ValueKey('network-choice')),
+        "today's verse each day": find.byKey(const ValueKey('today-each-day')),
+        'full Sanskrit': find.text(l10n.alwaysFullSanskrit),
+        'roman letters': find.text(l10n.showRoman),
+        'show tips': find.byKey(const ValueKey('show-tips')),
+        'delete downloaded audio': find.byKey(const ValueKey('delete-audio')),
+      };
+      for (final e in advanced.entries) {
+        expect(e.value, findsOneWidget, reason: '${e.key} is missing');
+      }
+      final advancedOrder = advanced.entries.toList()
+        ..sort(
+          (a, b) =>
+              t.getTopLeft(a.value).dy.compareTo(t.getTopLeft(b.value).dy),
+        );
+      expect(advancedOrder.map((e) => e.key).toList(), advanced.keys.toList());
     });
   }
 }

@@ -173,9 +173,16 @@ class ChapterScreen extends StatelessWidget {
                       child: Text(
                         [
                           ?note,
-                          l10n.chapterVerses(
-                            context.digits(chapter.verseCount),
-                          ),
+                          // On the Wisdom path, "69 of 72 verses", as the
+                          // chapter list says (D80, review M11).
+                          verses.length < chapter.verseCount
+                              ? l10n.chapterVersesOf(
+                                  context.digits(verses.length),
+                                  context.digits(chapter.verseCount),
+                                )
+                              : l10n.chapterVerses(
+                                  context.digits(chapter.verseCount),
+                                ),
                         ].join('\n'),
                         style: TextStyle(
                           fontSize: 16,

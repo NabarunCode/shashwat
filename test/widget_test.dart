@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/verse_library.dart';
+import 'package:shashwat/screens/feelings_screen.dart';
 import 'package:shashwat/screens/settings_screen.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/screens/simple_home.dart';
@@ -219,13 +220,33 @@ void main() {
   testWidgets('Feelings tab lists the hard-day feelings and a helpline', (
     tester,
   ) async {
+    inIndia = () => true;
+    addTearDown(() => inIndia = defaultInIndia);
     await pump(tester, {'mode': 'full'});
     await tester.tap(find.text('Feelings').last);
     await tester.pumpAndSettle();
     expect(find.text('Anxious or worried'), findsOneWidget);
     expect(find.text('Before an exam'), findsOneWidget);
-    await tester.scrollUntilVisible(find.textContaining('14416'), 200);
-    expect(find.textContaining('14416'), findsOneWidget);
+    // India: Tele-MANAS numbers are buttons that open the dialler.
+    final call = find.byKey(const ValueKey('call-14416'));
+    await tester.scrollUntilVisible(call, 200);
+    expect(call, findsOneWidget);
+    expect(find.byKey(const ValueKey('call-1800-891-4416')), findsOneWidget);
+    expect(find.byKey(const ValueKey('find-helpline')), findsNothing);
+  });
+
+  testWidgets('Outside India the helpline points to findahelpline.com', (
+    tester,
+  ) async {
+    inIndia = () => false;
+    addTearDown(() => inIndia = defaultInIndia);
+    await pump(tester, {'mode': 'full'});
+    await tester.tap(find.text('Feelings').last);
+    await tester.pumpAndSettle();
+    final find0 = find.byKey(const ValueKey('find-helpline'));
+    await tester.scrollUntilVisible(find0, 200);
+    expect(find0, findsOneWidget);
+    expect(find.byKey(const ValueKey('call-14416')), findsNothing);
   });
 
   testWidgets('Verse of the day has Listen, no Read button, no Hard day', (

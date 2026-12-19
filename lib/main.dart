@@ -31,6 +31,8 @@ Future<void> main() async {
   );
   final listen = ListenController(
     store: store,
+    // Settings > Advanced (D80).
+    allowMobileData: () => state.mobileData,
     backend: JustAudioBackend(),
     chapterVerseIds: (ch) => [
       for (final v in library.verses)

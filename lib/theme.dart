@@ -14,6 +14,10 @@ abstract final class Palette {
   static Color get surface => _p(0xFF0C2A2E, 0xFFFFFFFF);
   static Color get navBar => _p(0xFF0A2326, 0xFFEFE8DA);
   static Color get line => _p(0xFF2F5C62, 0xFFC9BFA9);
+  // Outlines of controls (buttons, rings, chips, empty week pills): at
+  // least 3:1 on the ground and surface in both themes (D80, review L6).
+  // Dividers keep [line].
+  static Color get outline => _p(0xFF4A8288, 0xFF8C826D);
   // Picture cards stay a dusk scene in both modes, like a printed card.
   static const picture = Color(0xFF0F4A52);
   static const pictureDeep = Color(0xFF0B3A40);
