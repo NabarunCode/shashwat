@@ -137,8 +137,16 @@ class LocalReminders implements ReminderPlatform {
     if (p != null && p.isNotEmpty) _onTap?.call(p);
   }
 
-  Future<void> _init() => _ready ??= () async {
-    tzdata.initializeTimeZones();
+  /// When the phone's time zone was last read.
+  DateTime? _zoneRead;
+
+  /// Reads the phone's time zone again, at most once a minute, so after
+  /// travel the reminders follow the new zone without a restart (review L7).
+  /// Each resume re-plans the reminders, so this runs then too.
+  Future<void> _readZone() async {
+    final last = _zoneRead;
+    if (last != null && DateTime.now().difference(last).inMinutes < 1) return;
+    _zoneRead = DateTime.now();
     try {
       final zone = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(zone.identifier));
@@ -146,6 +154,11 @@ class LocalReminders implements ReminderPlatform {
       // Unknown zone name: India's, where nearly every reader is.
       tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
     }
+  }
+
+  Future<void> _init() => _ready ??= () async {
+    tzdata.initializeTimeZones();
+    await _readZone();
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('ic_stat_reminder'),
@@ -190,6 +203,7 @@ class LocalReminders implements ReminderPlatform {
     String? payload,
   }) async {
     await _init();
+    await _readZone();
     await _plugin.zonedSchedule(
       id: id,
       scheduledDate: tz.TZDateTime(

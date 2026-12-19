@@ -30,6 +30,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   spoken word, timings for all meaning audio from one Whisper job (en 701,
   hi 701, bn 688; 13 Bengali verses failed the check and simply stay
   unlit). PR open, waiting for Nabarun's OK on pictures.
+- 19 Dec: D83 speaker line in Simple view with a colon (both views), midnight
+  refresh, reminder time zone after travel, palette cleanup, update banner
+  "Later" kept after a theme switch.
 - 19 Dec: review pictures built in one PR (D80): Download all size,
   space, Pause/Stop; Settings > Advanced (mobile data, D76 switch,
   Sanskrit switches, tips, delete); one-time mobile-data note; helpline

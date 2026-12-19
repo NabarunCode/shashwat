@@ -141,16 +141,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Word meanings for this verse are being prepared.';
 
   @override
-  String get speakerArjuna => 'Arjuna said';
+  String get speakerArjuna => 'Arjuna said:';
 
   @override
-  String get speakerKrishna => 'Krishna said';
+  String get speakerKrishna => 'Krishna said:';
 
   @override
-  String get speakerSanjaya => 'Sanjaya said';
+  String get speakerSanjaya => 'Sanjaya said:';
 
   @override
-  String get speakerDhritarashtra => 'Dhritarashtra said';
+  String get speakerDhritarashtra => 'Dhritarashtra said:';
 
   @override
   String verseTitle(String id) {

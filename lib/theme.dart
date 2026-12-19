@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'data/models.dart';
 
 /// Colours from the mockups in design/ (dark peacock teal and saffron), and a
-/// warm paper-like light set with the same roles. [Palette.isDark] is set by
-/// the app root from the chosen or phone brightness before anything builds.
+/// warm paper-like light set with the same roles. [Palette.isDark] is set in
+/// one place, the app root's builder, from the chosen or phone brightness
+/// before anything below it builds (review L11). [buildTheme] never changes it.
 abstract final class Palette {
   static bool isDark = true;
 
@@ -58,9 +59,22 @@ String bodyFontOf(BuildContext context) =>
 /// The same ThemeData object for the same language and mode, so a rebuild
 /// of the app shell does not hand every widget a "new" theme and rebuild the
 /// whole app (perf audit, 11 Dec 2026: a star tap rebuilt ~2,000 widgets).
-ThemeData buildTheme(ContentLanguage lang, {required bool dark}) {
+ThemeData buildTheme(ContentLanguage lang, {required bool dark}) =>
+    _themes[(lang, dark)] ??= _withPalette(
+      dark,
+      () => _buildTheme(lang, dark: dark),
+    );
+
+/// Builds with the palette of [dark], then puts the palette back, so making
+/// a theme never flips the colours of the screens on show (review L11).
+T _withPalette<T>(bool dark, T Function() build) {
+  final was = Palette.isDark;
   Palette.isDark = dark;
-  return _themes[(lang, dark)] ??= _buildTheme(lang, dark: dark);
+  try {
+    return build();
+  } finally {
+    Palette.isDark = was;
+  }
 }
 
 final _themes = <(ContentLanguage, bool), ThemeData>{};

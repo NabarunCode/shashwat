@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'audio/listen_controller.dart';
@@ -59,12 +60,17 @@ class ShashwatApp extends StatelessWidget {
               // no widget keeps a colour from the other mode. The navigator
               // has a global key, so the open screen survives the flip
               // (tested in widget_test.dart).
+              // The one place the palette is chosen (review L11).
+              Palette.isDark = dark;
               return Theme(
                 data: buildTheme(lang, dark: dark),
-                child: KeyedSubtree(
-                  key: ValueKey(dark),
-                  child: ReadableWidth(
-                    child: UpdateBanner(service: updates, child: child!),
+                // The banner sits above the key, so a light/dark flip keeps
+                // "Later" (review M13); it rebuilds with the new colours.
+                child: UpdateBanner(
+                  service: updates,
+                  child: KeyedSubtree(
+                    key: ValueKey(dark),
+                    child: ReadableWidth(child: child!),
                   ),
                 ),
               );
@@ -169,17 +175,38 @@ class _RefreshOnResume extends StatefulWidget {
 
 class _RefreshOnResumeState extends State<_RefreshOnResume> {
   late final AppLifecycleListener _listener;
+  Timer? _midnight;
 
   @override
   void initState() {
     super.initState();
     _listener = AppLifecycleListener(
-      onResume: () => widget.state.refreshIfNewDay(),
+      onResume: () {
+        widget.state.refreshIfNewDay();
+        _planMidnight();
+      },
+      // No timer while the app is away; resume checks the day anyway.
+      onPause: () => _midnight?.cancel(),
     );
+    _planMidnight();
+  }
+
+  /// With the app left open across midnight, the date and the day's verse
+  /// change a few seconds after 12:00 AM, not only on the next resume
+  /// (review L5).
+  void _planMidnight() {
+    _midnight?.cancel();
+    final now = DateTime.now();
+    final next = DateTime(now.year, now.month, now.day + 1, 0, 0, 5);
+    _midnight = Timer(next.difference(now), () {
+      widget.state.refreshIfNewDay();
+      _planMidnight();
+    });
   }
 
   @override
   void dispose() {
+    _midnight?.cancel();
     _listener.dispose();
     super.dispose();
   }
