@@ -683,6 +683,12 @@ class _Robot {
   bool _skip(_Action a) {
     // Back arrows are checked on the way back from each screen.
     if (a.label.contains(_backLabel)) return true;
+    // Helpline buttons open the phone dialler or the browser: the app goes
+    // to the background and a run on a phone stops there.
+    final ctx = find.byType(Scaffold).evaluate().first;
+    final l10n = AppLocalizations.of(ctx);
+    if (a.label.contains(l10n.findHelpline)) return true;
+    if (a.label.startsWith(l10n.callNumber('').trim())) return true;
     // Starting Listen only reaches the network; the robot has no audio.
     return false;
   }
