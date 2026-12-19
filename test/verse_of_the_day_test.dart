@@ -79,7 +79,7 @@ void main() {
     final i = dailyVerseIds.indexOf(start);
     expect(i, isNonNegative);
     final next = find.byKey(const ValueKey('daily-next'));
-    await t.scrollUntilVisible(next, 200);
+    await t.ensureVisible(next); // pinned under the pages
     await t.pumpAndSettle();
     await t.tap(next);
     await t.pumpAndSettle();
@@ -125,7 +125,7 @@ void main() {
     });
     final i = dailyVerseIds.indexOf(shownId(t));
     final next = find.byKey(const ValueKey('daily-next'));
-    await t.scrollUntilVisible(next, 200);
+    await t.ensureVisible(next); // pinned under the pages
     await t.pumpAndSettle();
     await t.tap(next);
     await t.pump(const Duration(milliseconds: 50));
@@ -176,7 +176,7 @@ void main() {
     await t.pump();
     final i = dailyVerseIds.indexOf(shownId(t));
     final next = find.byKey(const ValueKey('daily-next'));
-    await t.scrollUntilVisible(next, 200);
+    await t.ensureVisible(next); // pinned under the pages
     await t.pumpAndSettle();
     await t.tap(next);
     await t.pump();

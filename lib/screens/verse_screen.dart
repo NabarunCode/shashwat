@@ -220,10 +220,9 @@ class _VerseScreenState extends State<VerseScreen> {
   // Buttons go on from where the pager is heading, so taps chain too.
   void _go(int delta) {
     if (!_controller.hasClients) return;
-    final to = ((_controller.page ?? _page.toDouble()).round() + delta).clamp(
-      0,
-      _pages.length - 1,
-    );
+    final to = _chain
+        .stepFrom(_controller, delta, _page)
+        .clamp(0, _pages.length - 1);
     _chain.lastTarget = to;
     reduceMotion(context)
         ? _controller.jumpToPage(to)

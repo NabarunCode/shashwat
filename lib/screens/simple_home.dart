@@ -227,7 +227,7 @@ class _SimpleHomeState extends State<SimpleHome> {
     // Buttons slide the pager the same way a swipe does, and chain too.
     void slideBy(int by) {
       if (!controller.hasClients) return;
-      final target = (controller.page ?? index.toDouble()).round() + by;
+      final target = _chain.stepFrom(controller, by, index);
       if (target < 0 || target >= _pages.length) return;
       _chain.lastTarget = target;
       if (reduceMotion(context)) {

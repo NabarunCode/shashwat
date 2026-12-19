@@ -247,7 +247,12 @@ void main() {
     await t.scrollUntilVisible(
       find.textContaining('Now: $name', findRichText: true),
       200,
-      scrollable: find.byType(Scrollable).first,
+      // The page's own scroll; the pages themselves swipe sideways.
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
     );
     expect(
       find.textContaining('Now: $name', findRichText: true),
