@@ -5,11 +5,14 @@ import '../audio/listen_controller.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'choice_row.dart';
+import 'language_picker.dart';
 import 'l10n_ext.dart';
 
 /// Settings, "Listening" (D31, D39): which Sanskrit reading plays, the
-/// background sound once there is one, "Download all audio" (Wi-Fi only)
-/// and "Delete downloaded audio" with the space used.
+/// background sound once there is one, and "Download all audio" with its
+/// size, the network it uses and the space used; while it runs, MB done,
+/// Pause and Stop (D80). "Delete downloaded audio" is in Settings >
+/// Advanced.
 class AudioSettings extends StatefulWidget {
   const AudioSettings({super.key});
 
@@ -20,6 +23,7 @@ class AudioSettings extends StatefulWidget {
 class _AudioSettingsState extends State<AudioSettings> {
   ListenController? _listen;
   int _used = 0;
+  int? _total;
   bool _hasBed = false;
 
   @override
@@ -35,11 +39,20 @@ class _AudioSettingsState extends State<AudioSettings> {
   Future<void> _refresh() async {
     final listen = _listen;
     if (listen == null) return;
+    final state = AppScope.state(context);
+    final library = AppScope.library(context);
+    final lang = AppScope.language(context);
     final used = await listen.usedBytes();
     final manifest = await listen.store.manifest();
+    final total = await listen.downloadSize(
+      [for (final v in library.verses) v.id],
+      lang,
+      state.sanskritVoice,
+    );
     if (!mounted) return;
     setState(() {
       _used = used;
+      _total = total;
       _hasBed = manifest?.bed != null;
     });
   }
@@ -73,6 +86,8 @@ class _AudioSettingsState extends State<AudioSettings> {
           onChanged: (v) {
             listen?.stop();
             state.sanskritVoice = v;
+            // "Download all" size follows the reading (D80).
+            _refresh();
           },
         ),
         if (_hasBed) ...[
@@ -102,42 +117,19 @@ class _AudioSettingsState extends State<AudioSettings> {
         ],
         if (listen != null) ...[
           const SizedBox(height: 8),
-          ListTile(
-            key: const ValueKey('download-all-audio'),
-            contentPadding: EdgeInsets.zero,
-            minTileHeight: 56,
-            leading: Icon(Icons.download_outlined, color: Palette.teal),
-            title: Text(
-              progress == null
-                  ? l10n.downloadAll
-                  : l10n.downloadingAudio(
-                      context.digits('${(progress * 100).floor()}'),
-                    ),
-            ),
-            subtitle: progress == null
-                ? Text(
-                    l10n.downloadAllHint,
-                    style: TextStyle(color: Palette.muted),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: LinearProgressIndicator(value: progress),
-                  ),
-            onTap: progress != null ? null : () => _downloadAll(listen),
+          _DownloadRow(
+            progress: progress,
+            pausedAt: listen.pausedAt,
+            total: _total,
+            used: _used,
+            size: _size,
+            onStart: () => _downloadAll(listen),
+            onPause: () => listen.stopDownload(pause: true),
+            onStop: () {
+              listen.stopDownload();
+              _refresh();
+            },
           ),
-          if (_used > 0 && progress == null)
-            ListTile(
-              key: const ValueKey('delete-audio'),
-              contentPadding: EdgeInsets.zero,
-              minTileHeight: 56,
-              leading: Icon(Icons.delete_outline, color: Palette.muted),
-              title: Text(l10n.deleteAudio),
-              subtitle: Text(
-                l10n.audioSpaceUsed(_size(_used)),
-                style: TextStyle(color: Palette.muted),
-              ),
-              onTap: () => _delete(listen),
-            ),
         ],
       ],
     );
@@ -145,6 +137,7 @@ class _AudioSettingsState extends State<AudioSettings> {
 
   Future<void> _downloadAll(ListenController listen) async {
     final l10n = context.l10n;
+    final digits = context.digits;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
@@ -154,21 +147,148 @@ class _AudioSettingsState extends State<AudioSettings> {
       lang,
       state.sanskritVoice,
     );
-    if (!ok) {
+    final missing = listen.downloadMissing;
+    final text = !ok
+        ? l10n.downloadNeedsWifi
+        // Finished on its own (not paused or stopped): say how it went
+        // (review M3).
+        : listen.pausedAt != null || missing == null
+        ? null
+        : missing == 0
+        ? l10n.downloadComplete
+        : l10n.downloadSomeMissing(digits('$missing'));
+    if (text != null) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.downloadNeedsWifi)));
+        ..showSnackBar(SnackBar(content: Text(text)));
     }
     await _refresh();
   }
+}
 
-  Future<void> _delete(ListenController listen) async {
+/// "Download all audio" (D31, D80): what it gets and how big, the network
+/// it may use and the space used; while it runs or is paused, the bar, MB
+/// done, and Pause or Resume plus Stop.
+class _DownloadRow extends StatelessWidget {
+  const _DownloadRow({
+    required this.progress,
+    required this.pausedAt,
+    required this.total,
+    required this.used,
+    required this.size,
+    required this.onStart,
+    required this.onPause,
+    required this.onStop,
+  });
+  final double? progress;
+  final double? pausedAt;
+  final int? total;
+  final int used;
+  final String Function(int bytes) size;
+  final VoidCallback onStart;
+  final VoidCallback onPause;
+  final VoidCallback onStop;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    await listen.deleteAll();
-    await _refresh();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.audioDeleted)));
+    final state = AppScope.state(context);
+    final lang = AppScope.language(context);
+    final muted = TextStyle(color: Palette.muted, height: 1.4);
+    final at = progress ?? pausedAt;
+    if (at == null) {
+      final total = this.total;
+      final network = state.mobileData
+          ? l10n.downloadAnyNetwork
+          : l10n.downloadWifiOnly;
+      return ListTile(
+        key: const ValueKey('download-all-audio'),
+        contentPadding: EdgeInsets.zero,
+        minTileHeight: 56,
+        leading: Icon(Icons.download_outlined, color: Palette.teal),
+        title: Text(l10n.downloadAll),
+        subtitle: Text(
+          [
+            if (total != null)
+              l10n.downloadAllSize(languageNames[lang]!, size(total))
+            else
+              l10n.downloadAllHint,
+            [
+              if (total != null) network,
+              if (used > 0) l10n.audioSpaceUsed(size(used)),
+            ].join(' '),
+          ].where((l) => l.isNotEmpty).join('\n'),
+          key: const ValueKey('download-all-info'),
+          style: muted,
+        ),
+        onTap: onStart,
+      );
+    }
+    final percent = context.digits('${(at * 100).floor()}');
+    final paused = progress == null;
+    final total = this.total;
+    final button = TextButton.styleFrom(
+      foregroundColor: Palette.teal,
+      minimumSize: const Size(48, 48),
+    );
+    return Padding(
+      key: const ValueKey('download-all-audio'),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2, right: 16),
+            child: Icon(Icons.download_outlined, color: Palette.teal),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  paused
+                      ? l10n.downloadPaused(percent)
+                      : l10n.downloadingAudio(percent),
+                  style: const TextStyle(fontSize: 16),
+                ),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(value: at),
+                if (total != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.downloadedOf(size((total * at).round()), size(total)),
+                    style: muted,
+                  ),
+                ],
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton.icon(
+                      key: ValueKey(
+                        paused ? 'download-resume' : 'download-pause',
+                      ),
+                      style: button,
+                      onPressed: paused ? onStart : onPause,
+                      icon: Icon(paused ? Icons.play_arrow : Icons.pause),
+                      label: Text(
+                        paused ? l10n.downloadResume : l10n.downloadPause,
+                      ),
+                    ),
+                    TextButton.icon(
+                      key: const ValueKey('download-stop'),
+                      style: button,
+                      onPressed: onStop,
+                      icon: const Icon(Icons.stop),
+                      label: Text(l10n.downloadStop),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -728,7 +728,7 @@ class VerseControls extends StatelessWidget {
           key: prevKey,
           label: l10n.previousVerse,
           icon: Icons.chevron_left_rounded,
-          border: Palette.line,
+          border: Palette.outline,
           onTap: onPrev,
         ),
         const SizedBox(width: 10),

@@ -238,7 +238,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get promiseLine =>
-      'Free forever. No ads, no account, no tracking. Works offline.';
+      'Free forever. No ads, no account, no tracking. Reading works offline.';
 
   @override
   String translationCredit(String name) {
@@ -601,4 +601,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareTitle(String id) {
     return 'Bhagavad Gita $id';
   }
+
+  @override
+  String downloadAllSize(String language, String size) {
+    return '$language + Sanskrit, about $size';
+  }
+
+  @override
+  String get downloadWifiOnly => 'Wi-Fi only.';
+
+  @override
+  String get downloadAnyNetwork => 'Wi-Fi or mobile data.';
+
+  @override
+  String downloadedOf(String done, String total) {
+    return '$done of about $total';
+  }
+
+  @override
+  String get downloadPause => 'Pause';
+
+  @override
+  String get downloadResume => 'Resume';
+
+  @override
+  String get downloadStop => 'Stop';
+
+  @override
+  String downloadPaused(String percent) {
+    return 'Paused: $percent%';
+  }
+
+  @override
+  String get downloadComplete => 'All audio is on this phone now.';
+
+  @override
+  String downloadSomeMissing(String count) {
+    return '$count files could not be downloaded. Tap Download all audio to try again.';
+  }
+
+  @override
+  String get advancedTitle => 'Advanced';
+
+  @override
+  String get advancedHint => 'Mobile data, Sanskrit lines, tips, delete audio';
+
+  @override
+  String get downloadOnLabel => 'Download chapter audio on';
+
+  @override
+  String get networkWifiOnly => 'Wi-Fi only';
+
+  @override
+  String get networkMobile => 'Wi-Fi + mobile data';
+
+  @override
+  String get networkHint =>
+      'On mobile data, Listen always gets the verse you tap and the next 3. Whole chapters wait for Wi-Fi unless you pick mobile data.';
+
+  @override
+  String get todayEachDay => 'Open on today\'s verse each day';
+
+  @override
+  String get todayEachDayHint =>
+      'Simple view: a new day starts on today\'s verse, with a link back to where you were.';
+
+  @override
+  String get mobileDataNote =>
+      'On mobile data, Listen gets the next 3 verses. Whole chapters wait for Wi-Fi.';
+
+  @override
+  String get helplineIndia =>
+      'Tele-MANAS, India\'s free mental health helpline, open 24 hours.';
+
+  @override
+  String callNumber(String number) {
+    return 'Call $number';
+  }
+
+  @override
+  String get helplineWorld =>
+      'Free, confidential helplines in over 100 countries.';
+
+  @override
+  String get findHelpline => 'Find a helpline near you';
+
+  @override
+  String get opensHelplineSite => 'Opens findahelpline.com';
 }

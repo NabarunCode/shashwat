@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'about_texts_screen.dart';
+import 'advanced_screen.dart';
 import '../widgets/audio_settings.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
@@ -96,28 +97,30 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const ReadingPathSwitch(),
           const SizedBox(height: 24),
-          SwitchListTile(
+          const SizedBox(height: 8),
+          // The rarely changed settings live one tap away (D80).
+          ListTile(
+            key: const ValueKey('advanced'),
             contentPadding: EdgeInsets.zero,
-            title: Text(l10n.alwaysFullSanskrit),
+            minTileHeight: 56,
+            leading: Icon(Icons.tune, color: Palette.teal),
+            title: Text(
+              l10n.advancedTitle,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Palette.teal,
+              ),
+            ),
             subtitle: Text(
-              l10n.alwaysFullSanskritHint,
+              l10n.advancedHint,
               style: TextStyle(color: Palette.muted),
             ),
-            value: state.fullSanskrit,
-            onChanged: (v) => state.fullSanskrit = v,
+            trailing: Icon(Icons.chevron_right, color: Palette.teal),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const AdvancedScreen())),
           ),
-          // Simple view never shows the roman line, so no switch there.
-          if (state.mode != AppMode.simple)
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.showRoman),
-              subtitle: Text(
-                l10n.showRomanHint,
-                style: TextStyle(color: Palette.muted),
-              ),
-              value: state.showRoman,
-              onChanged: (v) => state.showRoman = v,
-            ),
           if (kDebugMode) ...[
             const SizedBox(height: 24),
             SwitchListTile(
@@ -131,19 +134,6 @@ class SettingsScreen extends StatelessWidget {
               onChanged: (v) => state.revealAll = v,
             ),
           ],
-          // Tips (D41) as a switch like the rows above (D48): on while any
-          // tip is still to come; turning it on shows them all again.
-          SwitchListTile(
-            key: const ValueKey('show-tips'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.showTipsAgain),
-            subtitle: Text(
-              l10n.showTipsAgainHint,
-              style: TextStyle(color: Palette.muted),
-            ),
-            value: state.tipsOn,
-            onChanged: (v) => state.tipsOn = v,
-          ),
           const SizedBox(height: 24),
           const Divider(),
           const SizedBox(height: 16),

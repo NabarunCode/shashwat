@@ -161,7 +161,7 @@
       }
     }
   },
-  "promiseLine": "Free forever. No ads, no account, no tracking. Works offline.",
+  "promiseLine": "Free forever. No ads, no account, no tracking. Reading works offline.",
   "translationCredit": "Translation: {name}",
   "@translationCredit": {
     "placeholders": {
@@ -232,7 +232,13 @@
   "updateRestart": "Restart",
   "textSizeLevel": "Text size {level}. Tap to change.",
   "continueAt": "Continue at {id}",
-  "@continueAt": {"placeholders": {"id": {"type": "String"}}},
+  "@continueAt": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "continueWhere": "Continue where you left off",
   "favourites": "Favourites",
   "addFavourite": "Add to favourites",
@@ -381,7 +387,14 @@
   "appVersion": "Version {name} (code {code})",
   "@appVersion": {
     "description": "Bottom of Settings (D48): version name and Play version code.",
-    "placeholders": {"name": {"type": "String"}, "code": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
   },
   "reminderLabel": "Daily reminder",
   "reminderSwitch": "Remind me once a day",
@@ -393,5 +406,77 @@
   "shareFailed": "Could not share. Please try again.",
   "shareVerse": "Share",
   "shareTitle": "Bhagavad Gita {id}",
-  "@shareTitle": {"description": "Top line of the share picture and its caption (D60).", "placeholders": {"id": {"type": "String"}}}
+  "@shareTitle": {
+    "description": "Top line of the share picture and its caption (D60).",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadAllSize": "{language} + Sanskrit, about {size}",
+  "@downloadAllSize": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadWifiOnly": "Wi-Fi only.",
+  "downloadAnyNetwork": "Wi-Fi or mobile data.",
+  "downloadedOf": "{done} of about {total}",
+  "@downloadedOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadPause": "Pause",
+  "downloadResume": "Resume",
+  "downloadStop": "Stop",
+  "downloadPaused": "Paused: {percent}%",
+  "@downloadPaused": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadComplete": "All audio is on this phone now.",
+  "downloadSomeMissing": "{count} files could not be downloaded. Tap Download all audio to try again.",
+  "@downloadSomeMissing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "advancedTitle": "Advanced",
+  "advancedHint": "Mobile data, Sanskrit lines, tips, delete audio",
+  "downloadOnLabel": "Download chapter audio on",
+  "networkWifiOnly": "Wi-Fi only",
+  "networkMobile": "Wi-Fi + mobile data",
+  "networkHint": "On mobile data, Listen always gets the verse you tap and the next 3. Whole chapters wait for Wi-Fi unless you pick mobile data.",
+  "todayEachDay": "Open on today's verse each day",
+  "todayEachDayHint": "Simple view: a new day starts on today's verse, with a link back to where you were.",
+  "mobileDataNote": "On mobile data, Listen gets the next 3 verses. Whole chapters wait for Wi-Fi.",
+  "helplineIndia": "Tele-MANAS, India's free mental health helpline, open 24 hours.",
+  "callNumber": "Call {number}",
+  "@callNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "helplineWorld": "Free, confidential helplines in over 100 countries.",
+  "findHelpline": "Find a helpline near you",
+  "opensHelplineSite": "Opens findahelpline.com"
 }

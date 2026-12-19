@@ -83,7 +83,7 @@ class LanguagePicker extends StatelessWidget {
       showCheckmark: false,
       selectedColor: Palette.teal,
       backgroundColor: Palette.surface,
-      side: BorderSide(color: Palette.line),
+      side: BorderSide(color: Palette.outline),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       onSelected: (_) => onTap(),
     );

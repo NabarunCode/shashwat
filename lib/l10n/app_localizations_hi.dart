@@ -236,7 +236,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get promiseLine =>
-      'हमेशा मुफ़्त। न विज्ञापन, न खाता, न ट्रैकिंग। बिना इंटरनेट चलता है।';
+      'हमेशा मुफ़्त। न विज्ञापन, न खाता, न ट्रैकिंग। पढ़ना बिना इंटरनेट चलता है।';
 
   @override
   String translationCredit(String name) {
@@ -601,4 +601,92 @@ class AppLocalizationsHi extends AppLocalizations {
   String shareTitle(String id) {
     return 'भगवद्गीता $id';
   }
+
+  @override
+  String downloadAllSize(String language, String size) {
+    return '$language + संस्कृत, लगभग $size';
+  }
+
+  @override
+  String get downloadWifiOnly => 'केवल वाई-फ़ाई पर।';
+
+  @override
+  String get downloadAnyNetwork => 'वाई-फ़ाई या मोबाइल डेटा पर।';
+
+  @override
+  String downloadedOf(String done, String total) {
+    return 'लगभग $total में से $done';
+  }
+
+  @override
+  String get downloadPause => 'रोकें';
+
+  @override
+  String get downloadResume => 'फिर शुरू करें';
+
+  @override
+  String get downloadStop => 'बंद करें';
+
+  @override
+  String downloadPaused(String percent) {
+    return 'रुका हुआ: $percent%';
+  }
+
+  @override
+  String get downloadComplete => 'सारा ऑडियो अब इस फ़ोन पर है।';
+
+  @override
+  String downloadSomeMissing(String count) {
+    return '$count फ़ाइलें डाउनलोड नहीं हो सकीं। फिर कोशिश करने के लिए \"सारा ऑडियो डाउनलोड करें\" दबाएँ।';
+  }
+
+  @override
+  String get advancedTitle => 'और सेटिंग';
+
+  @override
+  String get advancedHint =>
+      'मोबाइल डेटा, संस्कृत पंक्तियाँ, सुझाव, ऑडियो हटाना';
+
+  @override
+  String get downloadOnLabel => 'अध्याय का ऑडियो किस पर डाउनलोड हो';
+
+  @override
+  String get networkWifiOnly => 'केवल वाई-फ़ाई';
+
+  @override
+  String get networkMobile => 'वाई-फ़ाई + मोबाइल डेटा';
+
+  @override
+  String get networkHint =>
+      'मोबाइल डेटा पर आपका चुना श्लोक और अगले 3 श्लोक ही आते हैं। पूरा अध्याय वाई-फ़ाई पर आता है, जब तक आप मोबाइल डेटा न चुनें।';
+
+  @override
+  String get todayEachDay => 'हर दिन आज के श्लोक से शुरू करें';
+
+  @override
+  String get todayEachDayHint =>
+      'सरल दृश्य: नया दिन आज के श्लोक से शुरू होता है, साथ में वहाँ लौटने का लिंक जहाँ आप थे।';
+
+  @override
+  String get mobileDataNote =>
+      'मोबाइल डेटा पर अगले 3 श्लोक ही आते हैं। पूरा अध्याय वाई-फ़ाई पर आएगा।';
+
+  @override
+  String get helplineIndia =>
+      'टेली-मानस, भारत सरकार की मुफ़्त मानसिक स्वास्थ्य हेल्पलाइन, 24 घंटे खुली है।';
+
+  @override
+  String callNumber(String number) {
+    return '$number पर कॉल करें';
+  }
+
+  @override
+  String get helplineWorld =>
+      '100 से ज़्यादा देशों में मुफ़्त, गोपनीय हेल्पलाइन।';
+
+  @override
+  String get findHelpline => 'अपने पास की हेल्पलाइन खोजें';
+
+  @override
+  String get opensHelplineSite => 'findahelpline.com खुलेगा';
 }

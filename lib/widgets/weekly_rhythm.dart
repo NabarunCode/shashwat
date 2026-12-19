@@ -109,10 +109,13 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     height: 18,
     decoration: BoxDecoration(
-      color: filled ? Palette.teal : (future ? null : Palette.line),
+      color: filled ? Palette.teal : (future ? null : Palette.outline),
       borderRadius: BorderRadius.circular(9),
       border: future
-          ? Border.all(color: today ? Palette.teal : Palette.line, width: 1.5)
+          ? Border.all(
+              color: today ? Palette.teal : Palette.outline,
+              width: 1.5,
+            )
           : null,
     ),
   );

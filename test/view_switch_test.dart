@@ -187,5 +187,16 @@ void main() {
       expect(find.byType(VerseScreen), findsNothing);
       expect(fullTab.value, 0);
     });
+
+    testWidgets('Advanced switch off: stays where you were (D80)', (t) async {
+      final state = await startApp(t, phone, {
+        ...prefs('simple'),
+        'simple_day': '2026-12-12',
+        'today_each_day': false,
+      });
+      expect(state.continueFrom, isNull);
+      expect(find.byKey(const ValueKey('simple-continue')), findsNothing);
+      expect(showsNumber('4.5'), isTrue);
+    });
   });
 }

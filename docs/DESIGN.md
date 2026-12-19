@@ -154,15 +154,19 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Light or dark: Phone · Dark · Light
 ├── Sanskrit reading: Spoken · Chanted   (D39, D42; Spoken default)
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
-├── Download all audio (Wi-Fi only)      (D42)
-├── Delete downloaded audio              (D42, shows space used; only when audio is saved)
+├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" / "Wi-Fi only." + space used;
+│     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop)
 ├── Reading mode: Simple · Full            (returns to the new home; also on home)
 ├── Reading path: Every verse · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
-├── Always show the full Sanskrit  [switch, off]
-├── Show the verse in roman letters too  [switch, on; Full view only]
+├── Advanced → (D80) teal row with a one-line hint and chevron:
+│     ├── Download chapter audio on: Wi-Fi only · Wi-Fi + mobile data (+ hint)
+│     ├── Open on today's verse each day  [switch, on] (D76)
+│     ├── Always show the full Sanskrit  [switch, off]
+│     ├── Show the verse in roman letters too  [switch, on; Full view only]
+│     ├── Show tips  [switch] (D41, D48)
+│     └── Delete downloaded audio (shows space used; only when audio is saved)
 ├── Show all features now  [switch, debug builds only]
-├── Show tips  [switch] (D41, D48)
-├── Promise line ("Free forever. No ads, no account, no tracking...")
+├── Promise line ("Free forever. No ads, no account, no tracking. Reading works offline.", D80)
 ├── About the texts  → S11
 └── Version (D48)
    Guard: test/settings_all_rows_test.dart turns audio on and checks every
@@ -350,8 +354,11 @@ favourite. Tap → S9, swiping within this list.
 three verses." Eight rows (64 dp, icon, label, the three verse numbers):
 Anxious or worried, Before an exam, Grieving a loss, Angry, Overwhelmed,
 Lost or unsure, Hurt by someone close, Tired and low. Tap → S9 over those
-three. Last: a boxed note "Need to talk to someone now?" with Tele-MANAS
-14416 / 1800-891-4416 (selectable text, no links, nothing sent).
+three. Last: a boxed note "Need to talk to someone now?" (D80). In India
+(region IN or India's clock): Tele-MANAS line and two teal outlined 48 dp
+buttons "Call 14416" / "Call 1800-891-4416" that open the dialler.
+Elsewhere: "Free, confidential helplines in over 100 countries." and one
+button "Find a helpline near you" (findahelpline.com). Nothing is sent.
 
 ### S10 Settings, S11 About the texts
 Settings follows the tree in section 3, Language first because it changes
@@ -394,7 +401,7 @@ a screen, never while audio plays, never while the swipe hint is up.
   Bengali in the app strings).
 - Goes on: using the button, a tap on the bubble, or after 12 s. It never
   opens the language sheet or changes the size by itself. Counts as seen
-  once shown. Settings, "Show tips" switch (D48) is on while any is still to come; switching it on brings all three back. The version ("Version 1.1.x (code NN)") sits under it.
+  once shown. Settings > Advanced, "Show tips" switch (D48, D80) is on while any is still to come; switching it on brings all three back. The version ("Version 1.1.x (code NN)") ends main Settings.
 
 ### Pinch to resize (D41)
 Two fingers on the verse area of S2, S3 Today and S9: spreading by a
@@ -465,7 +472,10 @@ copy in `docs/design/audio-plan.html`)
   Hindi; Nabarun's own cloned voice for Bengali, D40).
 - Offline with nothing downloaded: "Connect once to get this chapter's
   audio. Reading still works."
-- Settings: "Download all audio" (Wi-Fi only), "Delete downloaded audio".
+- Settings: "Download all audio" (Wi-Fi only unless Advanced allows mobile
+  data, with size, Pause and Stop, D80); "Delete downloaded audio" in
+  Settings > Advanced. On mobile data a tap gets the next 3 verses, with a
+  one-time note (D80).
   The percentage counts files already on the phone from the start, so a
   download stopped by closing the app resumes where it got to (D70).
 - Listen and Cards return to the Full bottom bar when they work (D23).

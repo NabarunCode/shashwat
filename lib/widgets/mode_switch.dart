@@ -77,7 +77,7 @@ class TranslationModeSwitch extends StatelessWidget {
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
             color: Palette.ground,
-            border: Border.all(color: Palette.line),
+            border: Border.all(color: Palette.outline),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -98,16 +98,22 @@ class TranslationModeSwitch extends StatelessWidget {
                         borderRadius: BorderRadius.circular(9),
                         onTap: () => onChanged(m),
                         child: Container(
-                          constraints: const BoxConstraints(minHeight: 40),
+                          // 48 dp, a full tap target (D80, review M9).
+                          constraints: const BoxConstraints(minHeight: 48),
                           alignment: Alignment.center,
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               _label(context, m),
                               maxLines: 1,
                               style: TextStyle(
-                                fontSize: 12,
+                                // 15 px, growing with A+ up to 17
+                                // (D80, review M9).
+                                fontSize:
+                                    (15 * AppScope.state(context).textScale)
+                                        .clamp(15, 17)
+                                        .toDouble(),
                                 fontWeight: m == value
                                     ? FontWeight.w700
                                     : FontWeight.w400,

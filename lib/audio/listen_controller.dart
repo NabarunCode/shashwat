@@ -206,6 +206,10 @@ enum ListenNote {
   /// Not on the phone and no connection.
   offline,
 
+  /// On mobile data only the next few verses were fetched; whole chapters
+  /// wait for Wi-Fi (D80). Screens show it once ever.
+  mobileData,
+
   /// The server could not give the files.
   failed,
 
@@ -230,11 +234,20 @@ class ListenController extends ChangeNotifier {
     required this.backend,
     required this.chapterVerseIds,
     this.device = const DeviceChecks(),
-  }) {
+    bool Function()? allowMobileData,
+  }) : allowMobileData = allowMobileData ?? (() => false) {
     backend.onExternalChange = _onExternal;
   }
 
   final AudioStore store;
+
+  /// Settings > Advanced "Wi-Fi + mobile data" (D80): chapters and
+  /// "Download all" also run on mobile data. Off by default.
+  final bool Function() allowMobileData;
+
+  /// Wi-Fi, or mobile data when the reader allowed it (D80).
+  Future<bool> _mayDownload() async =>
+      allowMobileData() || await device.unmetered();
   final AudioBackend backend;
   final DeviceChecks device;
 
@@ -498,7 +511,11 @@ class ListenController extends ChangeNotifier {
           unawaited(_startBed(manifest, settings, run));
           // The rest of each chapter on this page, in the background; it
           // waits while this page's own files download.
-          unawaited(_prefetchChapters(group, lang, voice));
+          unawaited(
+            _prefetchChapters(group, lang, voice).then((limited) {
+              if (limited && run == _run) onNote?.call(ListenNote.mobileData);
+            }),
+          );
         }
         if (files.length < mine.length || mine.length < 2) {
           // Part of this verse is missing: say so once, keep playing.
@@ -640,7 +657,9 @@ class ListenController extends ChangeNotifier {
   List<String> _prefetchList = const [];
   int _prefetchGen = 0;
 
-  Future<void> _prefetchChapters(
+  /// True when only the next few verses were fetched because the phone is
+  /// on mobile data (for the one-time note, D80).
+  Future<bool> _prefetchChapters(
     List<Verse> group,
     ContentLanguage lang,
     SanskritVoice voice,
@@ -649,9 +668,10 @@ class ListenController extends ChangeNotifier {
     final gen = ++_prefetchGen;
     // The whole chapter only on Wi-Fi; on mobile data just the next few
     // verses, so a tap never costs a prepaid reader megabytes they did not
-    // ask for (review H6).
-    final wifi = await device.unmetered();
-    if (gen != _prefetchGen) return;
+    // ask for (review H6), unless they allowed mobile data (D80).
+    final wifi = await _mayDownload();
+    if (gen != _prefetchGen) return false;
+    var limited = false;
     // Start from the page and read forward, then wrap to the chapter start.
     final paths = <String>[];
     for (final ch in {for (final v in group) v.chapter}) {
@@ -660,6 +680,7 @@ class ListenController extends ChangeNotifier {
       final next = wifi
           ? [...ids.skip(at), ...ids.take(at)]
           : ids.skip(at).take(mobileAhead);
+      if (!wifi && ids.length > at + mobileAhead) limited = true;
       for (final id in next) {
         paths.add(verseFile(sanskritSet(voice), id));
         paths.add(verseFile(lang.name, id));
@@ -676,10 +697,11 @@ class ListenController extends ChangeNotifier {
       waitTurn: () async {
         await _waitTurn();
         // Wi-Fi gone mid-way: stop rather than go on over mobile data.
-        if (wifi && !await device.unmetered()) leftWifi = true;
+        if (wifi && !await _mayDownload()) leftWifi = true;
       },
       cancelled: () => gen != _prefetchGen || leftWifi,
     );
+    return limited;
   }
 
   /// Verses fetched ahead after a Listen tap on mobile data (review H6).
@@ -692,21 +714,61 @@ class ListenController extends ChangeNotifier {
   double? _downloadProgress;
   bool _cancelDownload = false;
 
+  /// Paused by the reader (D80): progress stays on screen with Resume.
+  /// Files already on the phone are kept, so Resume carries on from there.
+  double? get pausedAt => _pausedAt;
+  double? _pausedAt;
+
+  /// Pause or Stop while "Download all" runs (D80). Pause keeps the place
+  /// on screen; Stop clears it. Downloaded files stay either way.
+  void stopDownload({bool pause = false}) {
+    if (_downloadProgress == null && _pausedAt == null) return;
+    _cancelDownload = true;
+    _pausedAt = pause ? (_downloadProgress ?? _pausedAt) : null;
+    if (!pause) {
+      _downloadProgress = null;
+    }
+    notifyListeners();
+  }
+
+  /// The total size of [lang] plus the chosen Sanskrit reading, from the
+  /// file list, for the "about 65 MB" line (D80). Null when not known.
+  Future<int?> downloadSize(
+    List<String> verseIds,
+    ContentLanguage lang,
+    SanskritVoice voice,
+  ) async {
+    final manifest = await store.manifest();
+    if (manifest == null) return null;
+    var total = 0;
+    for (final id in verseIds) {
+      for (final p in [
+        verseFile(sanskritSet(voice), id),
+        verseFile(lang.name, id),
+      ]) {
+        total += manifest.files[p]?.size ?? 0;
+      }
+    }
+    return total == 0 ? null : total;
+  }
+
   /// Files the last "Download all" could not get (0 when complete), for a
   /// message once its look is agreed (review M3).
   int? downloadMissing;
 
   /// Downloads the chosen Sanskrit reading and meanings in [lang] for every
-  /// verse. Wi-Fi only (D31). Returns false when not on Wi-Fi.
+  /// verse. Wi-Fi only (D31) unless mobile data is allowed (D80). Returns
+  /// false when it may not download now.
   Future<bool> downloadAll(
     List<String> verseIds,
     ContentLanguage lang,
     SanskritVoice voice,
   ) async {
     if (_downloadProgress != null) return true;
-    if (!await device.unmetered()) return false;
+    if (!await _mayDownload()) return false;
     _cancelDownload = false;
-    _downloadProgress = 0;
+    _downloadProgress = _pausedAt ?? 0;
+    _pausedAt = null;
     notifyListeners();
     final manifest = await store.manifest(refresh: true);
     final paths = [
@@ -723,15 +785,17 @@ class ListenController extends ChangeNotifier {
         await _waitTurn();
         // Wi-Fi only (D31) for the whole download, not just its start
         // (review L12).
-        if (!await device.unmetered()) leftWifi = true;
+        if (!await _mayDownload()) leftWifi = true;
       },
       cancelled: () => _cancelDownload || leftWifi,
       onProgress: (done, total) {
+        if (_cancelDownload) return;
         _downloadProgress = done / total;
         notifyListeners();
       },
     );
-    downloadMissing = paths.length - kept;
+    // Paused or stopped by the reader: no "could not download" count.
+    downloadMissing = _cancelDownload ? null : paths.length - kept;
     _downloadProgress = null;
     notifyListeners();
     return true;
@@ -742,6 +806,7 @@ class ListenController extends ChangeNotifier {
 
   Future<void> deleteAll() async {
     _cancelDownload = true;
+    _pausedAt = null;
     _prefetchGen++; // stops the background chapter download too
     await stop();
     await store.deleteAll();

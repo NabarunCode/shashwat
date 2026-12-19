@@ -1,7 +1,7 @@
 // First-use hints and pinch to resize text (D41).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shashwat/screens/settings_screen.dart';
+import 'package:shashwat/screens/advanced_screen.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/widgets/language_picker.dart';
 import 'package:shashwat/widgets/reading_controls.dart';
@@ -124,6 +124,11 @@ void main() {
     });
     await t.tap(find.byType(SettingsButton));
     await t.pumpAndSettle();
+    // D80: the switch lives in Settings > Advanced.
+    final advanced = find.byKey(const ValueKey('advanced'));
+    await t.scrollUntilVisible(advanced, 200);
+    await t.tap(advanced);
+    await t.pumpAndSettle();
     final row = find.byKey(const ValueKey('show-tips'));
     await t.scrollUntilVisible(row, 200);
     expect(state.tipsOn, isFalse);
@@ -136,7 +141,7 @@ void main() {
     expect(state.hintSeen(HintKind.language), isFalse);
     expect(state.hintSeen(HintKind.textSize), isFalse);
     expect(state.tipsOn, isTrue);
-    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.byType(AdvancedScreen), findsOneWidget);
     // Off again marks every tip seen.
     await t.tap(row);
     await t.pumpAndSettle();

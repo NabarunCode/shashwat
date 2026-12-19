@@ -220,6 +220,12 @@ class AppState extends ChangeNotifier implements ListenSettings {
   /// today's verse.
   bool simpleStartsToday(String todayId) {
     final day = todayKey;
+    // Settings > Advanced can turn it off (D76, D80).
+    if (!todayEachDay) {
+      simpleDay = day;
+      continueFrom = null;
+      return false;
+    }
     if (simpleDay != day) {
       simpleDay = day;
       final last = lastVerseId;
@@ -325,6 +331,33 @@ class AppState extends ChangeNotifier implements ListenSettings {
     _prefs.setBool(_kShowRoman, v);
     notifyListeners();
   }
+
+  /// Settings > Advanced (D80): Simple view opens on today's verse each
+  /// new day (D76). On by default.
+  bool get todayEachDay => _prefs.getBool(_kTodayEachDay) ?? true;
+  set todayEachDay(bool v) {
+    _prefs.setBool(_kTodayEachDay, v);
+    notifyListeners();
+  }
+
+  static const _kTodayEachDay = 'today_each_day';
+
+  /// Settings > Advanced (D80): chapter audio and "Download all" may use
+  /// mobile data too. Off by default (Wi-Fi only, D31, review H6).
+  bool get mobileData => _prefs.getBool(_kMobileData) ?? false;
+  set mobileData(bool v) {
+    _prefs.setBool(_kMobileData, v);
+    notifyListeners();
+  }
+
+  static const _kMobileData = 'mobile_data';
+
+  /// The one-time "On mobile data, Listen gets the next 3 verses" note
+  /// (D80) has been shown.
+  bool get mobileNoteSeen => _prefs.getBool(_kMobileNoteSeen) ?? false;
+  void markMobileNoteSeen() => _prefs.setBool(_kMobileNoteSeen, true);
+
+  static const _kMobileNoteSeen = 'mobile_note_seen';
 
   // Listen (D31, D39) -----------------------------------------------------
 

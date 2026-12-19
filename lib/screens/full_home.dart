@@ -832,9 +832,10 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
   }
 }
 
-/// Full's Daily verse to Simple view: Simple shows the same item (draft,
+/// Full's Daily verse to Simple view: Simple shows the same item (D78,
 /// 19 Dec 2026). Before, it showed the last verse read elsewhere.
-void _dailyToSimple(AppState state, Verse verse) => dailyToSimple(state, verse.id);
+void _dailyToSimple(AppState state, Verse verse) =>
+    dailyToSimple(state, verse.id);
 
 /// Simple view opens on [id], outside any list (D78).
 void dailyToSimple(AppState state, String id) {
