@@ -181,7 +181,26 @@ class _SimpleHomeState extends State<SimpleHome> {
         if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
       });
     }
-    final controller = _pagerFor(key, index, shownId);
+    // "Read the full passage" (D87): start one page on and slide back, the
+    // way Previous does, so the reader sees the verse change.
+    final slideBack =
+        state.simpleSlideBack &&
+        !reduceMotion(context) &&
+        index + 1 < pages.length &&
+        !(key == _listKey && shownId == _shownId);
+    state.simpleSlideBack = false;
+    final controller = _pagerFor(key, slideBack ? index + 1 : index, shownId);
+    if (slideBack) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !controller.hasClients) return;
+        _chain.lastTarget = index;
+        controller.animateToPage(
+          index,
+          duration: swipeDuration,
+          curve: swipeCurve,
+        );
+      });
+    }
     _pages = pages;
     final pagesFor = (controller, pages, today);
     if (pagesFor != _pageWidgetsFor) {

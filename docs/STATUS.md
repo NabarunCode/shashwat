@@ -25,6 +25,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Production access needs 12 or more opted in for 14 days in a row.
 
 ## In progress
+- 19 Dec: D87 Back on Full's Read and Feelings tabs goes to Verse of the
+  day; the robot now checks the phone Back on every screen and taps that do
+  nothing, on three emulators incl. Android 16. Passage link on the phone:
+  being checked on the emulators.
 - 19 Dec: verse search on the Chapters page (D85), with the standing rule
   performance over features (D86) and a timing test. PR open, waiting for
   Nabarun's merge OK (pictures approved).

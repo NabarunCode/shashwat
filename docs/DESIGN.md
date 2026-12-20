@@ -100,9 +100,11 @@ flowchart LR
 ```
 
 Rules:
-- **Back** (Android back or the app bar arrow) pops one page. On a home
-  screen (S2, S3, S4, S5) back leaves the app; Full home does not step back
-  through tabs.
+- **Back** (Android back or the app bar arrow) pops one page. Only the
+  home screen leaves the app: Simple home, or Full's Verse of the day tab.
+  On Full's Read or Feelings tab, Back goes to Verse of the day (D87).
+- **Read the full passage** in Simple view slides back to the passage's
+  first verse like Previous (D87); with Remove animations it jumps.
 - **Changing mode** (Welcome, Settings, "Simple view", "Full view")
   replaces the home screen and clears every page above it.
 - **Two views only (D44).** In Simple view, tapping a verse in Chapters

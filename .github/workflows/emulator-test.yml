@@ -74,6 +74,13 @@ jobs:
             profile: pixel_7
             api: 34
             font: '1.0'
+          # Android 16, as on Nabarun's phones: the phone's Back goes
+          # through Android's predictive back here (19 Dec 2026: Back from
+          # Chapters closed the app).
+          - name: pixel-8-android-16
+            profile: pixel_8
+            api: 36
+            font: '1.0'
     steps:
       - uses: actions/checkout@v5
 

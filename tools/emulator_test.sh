@@ -26,6 +26,7 @@ adb logcat -c || true
 # 1. Walk through the app and take a screenshot at every step.
 flutter drive --no-pub \
   --dart-define=ROBOT_GATE="$GATE" \
+  --dart-define=ROBOT_DEBUG=true \
   --driver=test_driver/integration_test.dart \
   --target="$TARGET" 2>&1 | tee "$OUT/test-log.txt"
 STATUS=${PIPESTATUS[0]}
@@ -58,7 +59,94 @@ adb shell input swipe $((W / 2)) $((H * 4 / 5)) $((W / 2)) $((H / 5)) 300
 sleep 3
 adb exec-out screencap -p > "$OUT/phone-app-drawer.png"
 
-# 4. Crashes and errors from the phone's log.
+# 4. The real phone's Back and the passage link, pressed with adb on the
+#    normal app (not through the test harness), as a reader would
+#    (19 Dec 2026: Back from Chapters closed the app; "Read the full
+#    passage" seemed to do nothing). Results go into robot.txt as
+#    "ROBOT phone ..." lines.
+PKG=in.shashwat.gita
+REAL="$OUT/real-phone.txt"
+: > "$REAL"
+find_xy() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb shell cat /sdcard/ui.xml 2>/dev/null | python3 tools/emulator_find.py "$1"
+}
+press() {
+  local xy
+  xy=$(find_xy "$1")
+  [ -z "$xy" ] && return 1
+  adb shell input tap $xy
+  sleep 3
+}
+ours_on_top() {
+  adb shell dumpsys activity activities 2>/dev/null \
+    | grep -E 'topResumedActivity|mResumedActivity' | grep -q "$PKG"
+}
+start_with() {
+  # $1 = view (simple/full). Saved settings as the app keeps them.
+  local today
+  today=$(adb shell date +%Y-%m-%d | tr -d '\r')
+  cat > /tmp/prefs.xml <<XML
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.mode">$1</string>
+    <string name="flutter.language">en</string>
+    <string name="flutter.theme">dark</string>
+    <string name="flutter.first_launch">2026-12-07</string>
+    <string name="flutter.last_verse">1.32</string>
+    <string name="flutter.simple_day">$today</string>
+    <boolean name="flutter.swipe_hint_seen" value="true" />
+</map>
+XML
+  adb shell am force-stop $PKG
+  adb push /tmp/prefs.xml /data/local/tmp/prefs.xml > /dev/null
+  adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/FlutterSharedPreferences.xml'"
+  adb shell am start -W -n $PKG/.MainActivity > /dev/null
+  sleep 8
+}
+back_check() {
+  # $1 = view, $2 = button that opens a screen or tab, $3 = name
+  start_with "$1"
+  if ! press "$2"; then
+    adb exec-out screencap -p > "$OUT/phone-$1-$3-not-found.png"
+    echo "ROBOT phone $1: could not find \"$2\" to press" >> "$REAL"
+    return
+  fi
+  adb exec-out screencap -p > "$OUT/phone-$1-$3.png"
+  adb shell input keyevent KEYCODE_BACK
+  sleep 3
+  adb exec-out screencap -p > "$OUT/phone-$1-$3-after-back.png"
+  if ours_on_top; then
+    echo "ROBOT phone $1: Back from $3 stays in the app (ok)" >> "$REAL"
+  else
+    echo "ROBOT phone FAIL $1: Back from $3 closed the app" >> "$REAL"
+  fi
+}
+back_check simple Chapters chapters
+back_check full "Tab 2 of 3" read-tab
+# The passage link on 1.32 in Simple view should move to 1.31.
+start_with simple
+# On a small phone with big text the link is further down: scroll once.
+if [ -z "$(find_xy 'Read the full passage')" ]; then
+  SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
+  W=${SIZE%x*}; H=${SIZE#*x}
+  adb shell input swipe $((W / 2)) $((H * 6 / 10)) $((W / 2)) $((H * 3 / 10)) 400
+  sleep 2
+fi
+adb exec-out screencap -p > "$OUT/phone-simple-passage-before.png"
+if press "Read the full passage"; then
+  adb exec-out screencap -p > "$OUT/phone-simple-passage-after.png"
+  if [ -n "$(find_xy 'Read the full passage')" ]; then
+    echo "ROBOT phone FAIL simple: \"Read the full passage\" on 1.32 did nothing" >> "$REAL"
+  else
+    echo "ROBOT phone simple: \"Read the full passage\" moved on (ok)" >> "$REAL"
+  fi
+else
+  echo "ROBOT phone simple: could not find \"Read the full passage\"" >> "$REAL"
+fi
+cat "$REAL" | tee -a "$OUT/robot.txt"
+
+# 5. Crashes and errors from the phone's log.
 adb logcat -d > "$OUT/logcat.txt" || true
 grep -E "FATAL EXCEPTION|E/flutter" "$OUT/logcat.txt" > "$OUT/errors.txt" || true
 

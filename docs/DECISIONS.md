@@ -1540,3 +1540,28 @@ slice about 0.3 ms (9 in 10), longest under 1 ms, the whole build about
 if 9 in 10 slices pass 2 ms, any slice passes a 16 ms frame, or a key
 press passes 4 ms. Phone timings: not measured (no device here).
 
+### D87. Back goes home, and the robot checks Back and dead taps (19 Dec 2026)
+Nabarun, 19 Dec: "from chapters list .. doing a back closes the app ...
+why cant it just go to home screen instead?" Full view's Read tab (the
+chapter list) and Feelings tab were home tabs, so the phone's Back left
+the app (the old DESIGN.md rule "Full home does not step back through
+tabs"). Now Back on Read or Feelings goes to Verse of the day; only Simple
+home and Verse of the day leave the app. test/back_navigation_test.dart
+checks what the app tells Android (SystemNavigator.setFrameworkHandlesBack),
+the way the phone decides, in both views.
+He also asked why no walkthrough caught it: the D53 robot pressed the phone
+Back only on screens without a back arrow, and accepted a tap that changed
+nothing. The robot now presses the phone Back on every screen and tab
+(fails on "Back closes the app" and wrong landings) and fails on "does
+nothing" (a tap that changes nothing on screen or in the saved state;
+Listen without audio, the tab already open and an option already chosen
+excepted). The emulator run adds an Android 16 phone (API 36, as his
+phones) and presses the real Back and the "Read the full passage" link on
+the installed app with adb (tools/emulator_test.sh step 4).
+The link itself worked (1.32 moves to 1.31 on the phone too), but only the
+words changed, so it looked dead. His pick (card, 19 Dec): in Simple view
+"Read the full passage" now slides back to the passage's first verse the
+way Previous does (starts on the verse after it and slides left); with
+Remove animations it jumps. test/passage_slide_test.dart. He approved PR
+87 and this in chat ("Approved everything").
+

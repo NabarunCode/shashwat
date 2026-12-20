@@ -71,17 +71,26 @@ class _FullHomeState extends State<FullHome> {
     ];
     return ValueListenableBuilder<int>(
       valueListenable: fullTab,
-      builder: (context, tab, _) => BleedBackdrop(
-        // Only Today shows its picture; the other tabs keep it mounted.
-        enabled: tab == 0,
-        // The bar slides away while reading down (D73).
-        child: AutoHideLinks(
-          child: Scaffold(
-            backgroundColor: Colors.transparent,
-            body: SafeArea(
-              child: IndexedStack(index: tab, children: pages),
+      // The phone's Back on Read or Feelings goes to Daily verse; only
+      // Daily verse leaves the app (D87, 19 Dec 2026: Back from the
+      // chapter list closed the app).
+      builder: (context, tab, _) => PopScope(
+        canPop: tab == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) fullTab.value = 0;
+        },
+        child: BleedBackdrop(
+          // Only Today shows its picture; the other tabs keep it mounted.
+          enabled: tab == 0,
+          // The bar slides away while reading down (D73).
+          child: AutoHideLinks(
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              body: SafeArea(
+                child: IndexedStack(index: tab, children: pages),
+              ),
+              bottomNavigationBar: const HidingNavBar(child: FullNavBar()),
             ),
-            bottomNavigationBar: const HidingNavBar(child: FullNavBar()),
           ),
         ),
       ),
@@ -577,6 +586,8 @@ class TodayVerseCard extends StatefulWidget {
     // Simple view (D44) goes to the first verse of the passage in Simple
     // view itself; Next then reads on through it.
     final simple = AppScope.state(context).mode == AppMode.simple;
+    // Simple: slide back to it like Previous, so the jump shows (D87).
+    if (simple) AppScope.state(context).simpleSlideBack = true;
     openVerse(
       context,
       simple ? list.first : verse,
