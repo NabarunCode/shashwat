@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.57 (code 37), 20 Dec 2026
 - The phone's Back on Read or Feelings now goes to the Verse of the day instead of closing the app.
 - In Simple view, Read the full passage now slides back to the first verse, like Previous.
 - Daily verse now turns like a page too, as in Read. Quick taps on Next are never lost.
