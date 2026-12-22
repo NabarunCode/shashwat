@@ -1392,6 +1392,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Questions about privacy: shashwatgitaapp@gmail.com. If you write to us, we use your email address only to reply. Ask us at any time and we will delete your message.'**
   String get privacyContactBody;
+
+  /// No description provided for @addressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get addressCopied;
 }
 
 class _AppLocalizationsDelegate

@@ -387,12 +387,13 @@ translation, Pictures, Audio) and the promise line. The Audio section
 credits every voice: Indic Parler, Vagdhenu by Prof. Prathosh A P, and
 Nabarun's own voice through IndicF5 (D31, D40).
 
-The Faithful and Plain section ends with the email for corrections; text
-can be selected so the address copies (D88).
+The Faithful and Plain section ends with the email for corrections; teal
+and underlined; a tap opens the mail app, or copies the address if there is
+none (D88).
 
 Privacy policy (S12, D88): the same row style and the same page style as
 About the texts, in the reader's language, bundled so it opens offline.
-Text can be selected, so the email address can be copied. The English text
+The email and findahelpline.com are links, as in S11. The English text
 is `store/privacy-policy.md` word for word (test/privacy_policy_test.dart).
 
 ### O1 Language sheet

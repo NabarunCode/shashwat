@@ -772,4 +772,7 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get privacyContactBody =>
       'গোপনীয়তা নিয়ে প্রশ্ন থাকলে লিখুন: shashwatgitaapp@gmail.com। আপনি লিখলে আপনার ইমেল ঠিকানা শুধু উত্তর দেওয়ার কাজেই লাগে। আপনি বললেই আমরা আপনার চিঠি মুছে দেব।';
+
+  @override
+  String get addressCopied => 'ঠিকানা কপি হয়েছে';
 }

@@ -1582,4 +1582,7 @@ also when the app collects nothing
   the English in the app the same, so change both together.
 - "About the texts" gains one line under "Faithful and Plain": where to
   write about a mistake (the app's email), because the translation is still
-  a draft under review. Text there can be selected, so the address copies.
+  a draft under review.
+- The email and findahelpline.com are links (teal, underlined; Nabarun, 22
+  Dec: "the email is not hyperlinked"). A tap opens the mail app or the
+  browser; with neither on the phone, the address is copied and a line says so.

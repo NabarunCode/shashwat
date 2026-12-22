@@ -775,4 +775,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get privacyContactBody =>
       'गोपनीयता से जुड़े सवाल: shashwatgitaapp@gmail.com। आप हमें लिखें, तो आपका ईमेल पता सिर्फ़ जवाब देने के काम आता है। आप जब कहें, हम आपका संदेश मिटा देंगे।';
+
+  @override
+  String get addressCopied => 'पता कॉपी हो गया';
 }

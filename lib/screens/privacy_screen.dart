@@ -15,7 +15,7 @@ class PrivacyScreen extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.privacyTitle)),
-      // Selectable, so the email address can be copied.
+      // Selectable, so any line can be copied.
       body: SelectionArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

@@ -3,6 +3,7 @@
 // the hosted page's text (store/privacy-policy.md), word for word.
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shashwat/l10n/app_localizations.dart';
@@ -49,6 +50,60 @@ void main() {
         expect(t.takeException(), isNull);
       });
     }
+  }
+
+  for (final lang in ['en', 'hi', 'bn']) {
+    testWidgets('the email is a link on both pages ($lang)', (t) async {
+      final opened = <Uri>[];
+      final original = openInfoLink;
+      addTearDown(() => openInfoLink = original);
+      var hasMailApp = true;
+      openInfoLink = (uri) async {
+        opened.add(uri);
+        return hasMailApp;
+      };
+      String? copied;
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copied = (call.arguments as Map)['text'] as String;
+          }
+          return null;
+        },
+      );
+      await startApp(
+        t,
+        const Phone('tall', Size(411, 4000), 1.0),
+        readerPrefs(mode: 'simple', lang: lang, dark: false),
+      );
+      final l10n = lookupAppLocalizations(Locale(lang));
+      await t.tap(find.byType(SettingsButton));
+      await t.pumpAndSettle();
+      for (final page in ['about-texts', 'privacy']) {
+        await t.tap(find.byKey(ValueKey(page)));
+        await t.pumpAndSettle();
+        opened.clear();
+        await t.tapOnText(find.textRange.ofSubstring(appEmail));
+        await t.pumpAndSettle();
+        expect(opened, [Uri.parse('mailto:$appEmail')]);
+        expect(copied, isNull);
+        if (page == 'privacy') {
+          await t.tapOnText(find.textRange.ofSubstring('findahelpline.com'));
+          expect(opened.last, Uri.parse('https://findahelpline.com'));
+          // No mail app: the address is copied and the reader is told.
+          hasMailApp = false;
+          await t.tapOnText(find.textRange.ofSubstring(appEmail));
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 500));
+          expect(copied, appEmail);
+          expect(find.text(l10n.addressCopied), findsOneWidget);
+        } else {
+          await t.tap(find.byType(BackButton));
+          await t.pumpAndSettle();
+        }
+      }
+    });
   }
 
   testWidgets('the English text matches the hosted page', (t) async {
