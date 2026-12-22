@@ -23,6 +23,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
+- 22 Dec: gentler verse picks (D88) on branch
+  `claude/project-thread-tm0s4u`: 9 swaps in Feelings, 18 in the daily
+  verse. Waiting for Nabarun's and his mother's OK; not merged.
 - 22 Dec: pre-launch review (Claude Duet). Fixes on branch
   `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
   "Download all" Stop or Pause then a quick restart no longer runs two

@@ -18,21 +18,22 @@ class Feeling {
 }
 
 /// The hard-day list (D23): eight feelings, three verses each, picked by hand.
+/// No verse that shames, threatens or dismisses pain when read alone (D88).
 /// Draft selection, pending the Sanskrit scholar's review. Static and
 /// offline: nothing is typed, tracked or sent.
 const feelings = [
   Feeling('anxious', Icons.waves, ['2.47', '2.48', '2.14']),
   Feeling('exam', Icons.edit_note, ['2.50', '6.5', '2.47']),
-  Feeling('grieving', Icons.water_drop_outlined, ['2.13', '2.20', '2.27']),
+  Feeling('grieving', Icons.water_drop_outlined, ['2.12', '2.20', '9.18']),
   Feeling('angry', Icons.local_fire_department_outlined, [
-    '2.62',
+    '5.23',
+    '6.26',
     '12.13',
-    '16.21',
   ]),
   Feeling('overwhelmed', Icons.landscape_outlined, ['18.66', '9.22', '2.70']),
-  Feeling('lost', Icons.explore_outlined, ['2.7', '18.63', '6.6']),
-  Feeling('hurt', Icons.heart_broken_outlined, ['12.13', '6.9', '2.14']),
-  Feeling('tired', Icons.bedtime_outlined, ['6.5', '2.3', '6.17']),
+  Feeling('lost', Icons.explore_outlined, ['2.7', '18.63', '6.40']),
+  Feeling('hurt', Icons.heart_broken_outlined, ['9.22', '5.29', '12.13']),
+  Feeling('tired', Icons.bedtime_outlined, ['2.40', '9.26', '6.17']),
 ];
 
 String feelingLabel(BuildContext context, String key) => switch (key) {
