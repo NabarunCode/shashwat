@@ -297,8 +297,8 @@ class AppState extends ChangeNotifier implements ListenSettings {
   /// (D23); after that, weeks start on Monday.
   DateTime get weekStart {
     final today = _today();
-    if (today.difference(_firstLaunch).inDays < 7) return _firstLaunch;
-    return today.subtract(Duration(days: today.weekday - 1));
+    if (_daysBetween(_firstLaunch, today) < 7) return _firstLaunch;
+    return _addDays(today, -(today.weekday - 1));
   }
 
   /// Days of this rhythm week that were active, as 7 booleans.
@@ -306,19 +306,17 @@ class AppState extends ChangeNotifier implements ListenSettings {
     final start = weekStart;
     final days = activeDays;
     return [
-      for (var i = 0; i < 7; i++)
-        days.contains(_dateKey(start.add(Duration(days: i)))),
+      for (var i = 0; i < 7; i++) days.contains(_dateKey(_addDays(start, i))),
     ];
   }
 
   /// Index of today in [thisWeek].
-  int get todayIndex => _today().difference(weekStart).inDays;
+  int get todayIndex => _daysBetween(weekStart, _today());
 
   /// Gradual reveal in Full mode: rhythm after 3 active days, picture cards
   /// after the first week.
   bool get showRhythm => revealAll || activeDays.length >= 3;
-  bool get showCards =>
-      revealAll || _today().difference(_firstLaunch).inDays >= 7;
+  bool get showCards => revealAll || _daysBetween(_firstLaunch, _today()) >= 7;
 
   /// Show every line of the Sanskrit verse. Off by default: the meaning comes
   /// first and the Sanskrit shows its first line with "Show full verse".
@@ -557,6 +555,21 @@ class AppState extends ChangeNotifier implements ListenSettings {
     final n = _clock();
     return DateTime(n.year, n.month, n.day);
   }
+
+  /// Whole calendar days from [a] to [b]. Counted on UTC dates, because two
+  /// local midnights can be 23 or 25 hours apart where clocks change for
+  /// daylight saving, and inDays would then drop or add a day (review M2).
+  static int _daysBetween(DateTime a, DateTime b) => DateTime.utc(
+    b.year,
+    b.month,
+    b.day,
+  ).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
+
+  /// The local date [n] calendar days after [d] (before, when negative),
+  /// at midnight. Adding a Duration of days lands an hour off on the day the
+  /// clocks change (review M2).
+  static DateTime _addDays(DateTime d, int n) =>
+      DateTime(d.year, d.month, d.day + n);
 
   static String _dateKey(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

@@ -32,8 +32,9 @@ import 'verse_screen.dart';
 /// Simple mode (design/Simple.dc.html): today's verse, its picture, the
 /// meaning in one language, a big Listen, Previous and Next. Nothing else.
 ///
-/// It opens on the verse the person last read (AppState.lastVerseId), in
-/// either view, with "Back to today's verse" one tap away.
+/// Each new day it opens on today's verse, with "Continue at 4.5" beside it
+/// for the verse last read (D76; Settings > Advanced can turn this off and
+/// open on the last verse instead).
 ///
 /// Swiping moves to the next or previous verse like turning a page: the verse
 /// follows the finger, the neighbour slides in beside it, and it settles with
