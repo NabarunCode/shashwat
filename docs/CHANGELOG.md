@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Feelings and the daily verse now choose gentler verses for a hard day. The full Gita is unchanged.
 - Stopping and restarting Download all audio no longer runs two downloads at once.
 - Your weekly rhythm counts days correctly in countries that change clocks for summer time.
 - The privacy policy is now in Settings, in English, Hindi and Bengali.
