@@ -87,4 +87,28 @@ void main() {
     expect(s.controls, [MediaControl.stop]);
     await run;
   });
+
+  // D90: release builds drop icons nobody asks to keep, and Android 13 and
+  // later then refuse the whole player. The build of the Play bundle checks
+  // the real file too (tools/check_player_icons.py).
+  test('release builds keep every icon the phone player needs', () {
+    final keep = File(
+      'android/app/src/main/res/raw/keep.xml',
+    ).readAsStringSync();
+    final kept = RegExp(
+      'tools:keep="([^"]*)"',
+    ).firstMatch(keep)!.group(1)!.split(',').map((s) => s.trim());
+    for (final icon in [
+      MediaControl.pause.androidIcon,
+      MediaControl.play.androidIcon,
+      MediaControl.stop.androidIcon,
+      'drawable/ic_stat_listen',
+    ]) {
+      expect(
+        kept.any((k) => RegExp('^${k.replaceAll('*', '.*')}\$').hasMatch('@$icon')),
+        isTrue,
+        reason: '$icon is not in keep.xml',
+      );
+    }
+  });
 }

@@ -138,6 +138,17 @@ for perm in off on; do
     fi
   done
 done
+# Blocked, Listen started, then allowed without restarting the app (Nabarun's
+# order on 22 Dec 2026).
+adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS
+if listen_and_leave "allowed-while-playing"; then
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+  sleep 2
+  open_shade
+  shot "allowed-while-playing"
+  press "allowed while playing" Pause off \
+    && press "allowed while playing" Stop off
+fi
 adb shell cmd statusbar collapse
 adb logcat -d > "$OUT/logcat.txt"
 echo "--- phone log"

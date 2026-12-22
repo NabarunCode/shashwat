@@ -14,7 +14,9 @@ Nabarun must never be the one who finds these.
    (test/simple_full_parity_test.dart, test/listen_follows_verse_test.dart).
 4. Listen: starts, stops when the verse changes, background play with Pause
    and Stop in the notification, Resume after a call; the notification icon
-   is kept in release builds (res/raw/keep.xml).
+   is kept in release builds (res/raw/keep.xml). Run the emulator test
+   (at least suite "player") and read its "PLAYER" lines: any FAIL stops the
+   release (D90).
 5. **Everything follows the chosen language.** Every translation mode chip,
    label, note and audio must be in the language the reader picked. Anything
    that cannot be (1922 = Annie Besant's English, a mode not yet written in

@@ -117,6 +117,10 @@ jobs:
       - name: Build the app bundle
         run: flutter build appbundle --release --build-name=${{ steps.ver.outputs.name }} --build-number=${{ github.run_number }}
 
+      # Code 38 was built without them (D90).
+      - name: Check the Listen player's icons are in the bundle
+        run: python3 tools/check_player_icons.py build/app/outputs/bundle/release/app-release.aab
+
       - name: Check it is signed with the upload key, not the debug key
         id: bundle
         run: |

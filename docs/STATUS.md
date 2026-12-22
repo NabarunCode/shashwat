@@ -23,6 +23,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
+- 22 Dec: Listen's player (Pause, Stop) was missing from the notification
+  shade and lock screen in release builds; fixed and checked on Android 13
+  and 16 emulators (D90). Needs a build after code 38; the Play foreground
+  service video should be recorded on that build.
 - 22 Dec: hosted privacy policy page: Play still links to the 8 Dec text.
   Nabarun pastes in `store/privacy-policy.md` (approved 22 Dec).
 - 22 Dec: pre-launch review (Claude Duet). Fixes on branch
