@@ -13,6 +13,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appName => 'शाश्वत';
 
   @override
+  String get playerAppLine => 'शाश्वत · भगवद्गीता';
+
+  @override
   String get welcomeTitle => 'आप कैसे पढ़ना चाहेंगे?';
 
   @override

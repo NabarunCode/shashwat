@@ -1,6 +1,7 @@
 {
   "@@locale": "hi",
   "appName": "शाश्वत",
+  "playerAppLine": "शाश्वत · भगवद्गीता",
   "welcomeTitle": "आप कैसे पढ़ना चाहेंगे?",
   "welcomeSimpleTitle": "सरल",
   "welcomeSimpleBody": "बड़े अक्षर, एक भाषा। बस सुनें, पिछला और अगला।",

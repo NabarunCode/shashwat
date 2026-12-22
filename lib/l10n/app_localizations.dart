@@ -103,6 +103,12 @@ abstract class AppLocalizations {
   /// **'Shashwat'**
   String get appName;
 
+  /// No description provided for @playerAppLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Shashwat · Bhagavad Gita'**
+  String get playerAppLine;
+
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:

@@ -10,6 +10,7 @@ import 'audio/audio_store.dart';
 import 'audio/listen_controller.dart';
 import 'audio/word_times.dart';
 import 'audio/media_session.dart';
+import 'audio/player_art.dart';
 import 'data/verse_library.dart';
 import 'l10n/app_localizations.dart';
 import 'reminder/reminder.dart';
@@ -69,6 +70,7 @@ Future<void> main() async {
       (s) => s.configure(const AudioSessionConfiguration.speech()),
     ),
   );
+  PlayerArt? playerArt;
   // Pause and Stop in the notification and on the lock screen; Listen
   // keeps playing after leaving the app (11 Dec 2026).
   unawaited(
@@ -85,6 +87,12 @@ Future<void> main() async {
             : id;
         return lookupAppLocalizations(Locale(code)).verseTitle(shown);
       },
+      appLine: () => lookupAppLocalizations(
+        Locale((state.language ?? phoneLanguage()).name),
+      ).playerAppLine,
+      artFor: (id) async => (playerArt ??= PlayerArt(
+        Directory('${(await getTemporaryDirectory()).path}/player_art'),
+      )).fileFor(id),
     ),
   );
   // Daily reminder (D59): re-planned on every open.
