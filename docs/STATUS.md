@@ -37,6 +37,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Dependabot alerts.
 
 ## Done
+- 22 Dec: gentler verse picks (D88): 9 swaps in Feelings, 18 in the daily
+  verse. Approved by Nabarun; goes in the next build.
 - 19 to 20 Dec, all merged (checked on GitHub 22 Dec): D80 review
   pictures (PR #81), D81 laid on top (#82), D83 speaker line and midnight
   refresh (#83), D82 words light up (#84), D85 search (#86), D87 Back goes

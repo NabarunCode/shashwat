@@ -1565,3 +1565,23 @@ way Previous does (starts on the verse after it and slides left); with
 Remove animations it jumps. test/passage_slide_test.dart. He approved PR
 87 and this in chat ("Approved everything").
 
+
+### D88. The app never picks a verse that can hurt on its own (22 Dec 2026)
+Approved by Nabarun in chat on 22 Dec ("approved"), from the approval sheet
+of 27 replacements. Nabarun, 22 Dec: 2.3 under Tired and 16.21 under Angry
+"can hurt someone on a hard day.... search for more such issues across all
+the verses." This replaces the 19 Dec advice to keep 16.21.
+The text stays complete and the translations stay as they are; only the
+app's own picks change (Feelings, the daily verse and so the reminder).
+- Checked: the English Plain meaning of all 700 verses; Hindi and Bengali for
+  every flagged verse and replacement, plus a word search (hell, death, sin,
+  enemy, war, grief and similar) over the other picked verses.
+- Feelings: Tired 2.3, 6.5 to 2.40, 9.26. Angry 2.62, 16.21 to 5.23, 6.26.
+  Grieving 2.13, 2.27 to 2.12, 9.18. Hurt 2.14, 6.9 to 5.29, 9.22. Lost
+  6.6 to 6.40.
+- Daily verse, swapped in place so other days keep their verse: 2.11 to
+  18.62, 2.19 to 15.12, 2.27 to 6.27, 2.31 to 6.9, 2.38 to 13.15, 2.49 to
+  12.12, 3.30 to 10.39, 3.35 to 5.25, 4.13 to 6.31, 4.40 to 5.24, 5.18 to
+  13.27, 8.5 to 8.14, 8.6 to 8.22, 11.32 to 13.17, 11.33 to 13.33, 16.21
+  to 17.16, 18.48 to 18.26, 18.58 to 18.57.
+- test/gentle_picks_test.dart fails if a listed verse is picked again.
