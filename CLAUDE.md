@@ -238,6 +238,9 @@ Back goes home (D87): Back on Full's Read or Feelings tab goes to Verse of
 the day; only the home screen leaves the app (test/back_navigation_test.dart).
 The robot presses the phone Back on every screen and fails on taps that
 change nothing; the emulator run includes Android 16 and real adb Back.
+Gentle picks (D88): Feelings, the daily verse and the reminder never show a
+verse that shames, threatens, dismisses grief or urges a fight when read
+alone; the full text keeps every verse (test/gentle_picks_test.dart).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

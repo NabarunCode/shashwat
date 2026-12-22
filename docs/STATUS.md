@@ -23,9 +23,6 @@ https://play.google.com/apps/testing/in.shashwat.gita
   seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
-- 22 Dec: gentler verse picks (D88) on branch
-  `claude/project-thread-tm0s4u`: 9 swaps in Feelings, 18 in the daily
-  verse. Waiting for Nabarun's and his mother's OK; not merged.
 - 22 Dec: pre-launch review (Claude Duet). Fixes on branch
   `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
   "Download all" Stop or Pause then a quick restart no longer runs two
@@ -40,6 +37,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Dependabot alerts.
 
 ## Done
+- 22 Dec: gentler verse picks (D88): 9 swaps in Feelings, 18 in the daily
+  verse. Approved by Nabarun; goes in the next build.
 - 19 to 20 Dec, all merged (checked on GitHub 22 Dec): D80 review
   pictures (PR #81), D81 laid on top (#82), D83 speaker line and midnight
   refresh (#83), D82 words light up (#84), D85 search (#86), D87 Back goes

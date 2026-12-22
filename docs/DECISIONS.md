@@ -1566,9 +1566,9 @@ Remove animations it jumps. test/passage_slide_test.dart. He approved PR
 87 and this in chat ("Approved everything").
 
 
-### D88. The app never picks a verse that can hurt on its own (22 Dec 2026, PROPOSED)
-Status: waiting for Nabarun's and his mother's OK on the replacements. Not
-merged until then. Nabarun, 22 Dec: 2.3 under Tired and 16.21 under Angry
+### D88. The app never picks a verse that can hurt on its own (22 Dec 2026)
+Approved by Nabarun in chat on 22 Dec ("approved"), from the approval sheet
+of 27 replacements. Nabarun, 22 Dec: 2.3 under Tired and 16.21 under Angry
 "can hurt someone on a hard day.... search for more such issues across all
 the verses." This replaces the 19 Dec advice to keep 16.21.
 The text stays complete and the translations stay as they are; only the
