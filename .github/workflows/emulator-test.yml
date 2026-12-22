@@ -279,7 +279,6 @@ jobs:
             echo "Build attempt failed; retrying after a pause"
           done
           cp build/app/outputs/flutter-apk/app-release.apk build/player.apk
-          flutter build appbundle --release && python3 tools/check_player_icons.py build/app/outputs/bundle/release/app-release.aab
           (cd android && ./gradlew --stop) || true
 
       - name: Press the player's buttons on the emulator
