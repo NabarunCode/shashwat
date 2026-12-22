@@ -81,7 +81,14 @@ XML
   adb shell input keyevent KEYCODE_HOME
   sleep 2
 }
-open_shade() { adb shell cmd statusbar expand-notifications; sleep 3; }
+# A just-started emulator may ignore the first request to open the shade.
+open_shade() {
+  for _ in 1 2 3 4; do
+    adb shell cmd statusbar expand-notifications; sleep 3
+    adb shell dumpsys window | grep mCurrentFocus | grep -q NotificationShade && return
+  done
+  say "note: the shade may not be open"
+}
 open_lock() {
   adb shell cmd statusbar collapse; sleep 1
   adb shell input keyevent KEYCODE_SLEEP; sleep 6
@@ -97,6 +104,13 @@ press() {
   adb shell input tap $xy
   if wait_sound "$3" 15; then say "ok $1: $2 works (sound $3)"
   else shot "${1// /-}-$2-failed"; say "FAIL $1: $2 pressed, sound is not $3"; return 1; fi
+}
+# After Stop the player must leave the phone, notification included.
+gone() {
+  sleep 5
+  if adb shell dumpsys notification --noredact | grep "NotificationRecord(" \
+    | grep -q "pkg=$PKG"; then say "FAIL $1: the notification stayed after Stop"
+  else say "ok $1: the player is gone after Stop"; fi
 }
 evidence() {
   adb shell dumpsys media_session > "$OUT/$1-media_session.txt"
@@ -130,10 +144,7 @@ for perm in off on; do
       shot "$f-paused"
       press "$n" Play on
       press "$n" Stop off
-      sleep 2
-      adb shell dumpsys notification --noredact | grep "NotificationRecord(" \
-        | grep -q "pkg=$PKG" && say "FAIL $n: the notification stayed after Stop" \
-        || say "ok $n: the player is gone after Stop"
+      gone "$n"
       shot "$f-stopped"
     fi
   done
@@ -147,10 +158,17 @@ if listen_and_leave "allowed-while-playing"; then
   open_shade
   shot "allowed-while-playing"
   press "allowed while playing" Pause off \
-    && press "allowed while playing" Stop off
+    && press "allowed while playing" Stop off \
+    && gone "allowed while playing"
 fi
+# Stop straight after starting, a few times: a leftover player once stayed.
+for i in 1 2 3 4; do
+  listen_and_leave "quick-stop-$i" || continue
+  open_shade
+  press "quick stop $i" Stop off && gone "quick stop $i"
+done
 adb shell cmd statusbar collapse
 adb logcat -d > "$OUT/logcat.txt"
 echo "--- phone log"
-grep -iE "audio_?service|IllegalArgument|ForegroundService.*$PKG|media controls|FATAL" "$OUT/logcat.txt" | grep -v "AudioServiceStub" | tail -40
+grep -iE "audio_?service|ForegroundService.*$PKG|media controls|FATAL" "$OUT/logcat.txt" | grep -v "AudioServiceStub" | tail -40
 ! grep -q "PLAYER FAIL" "$R"

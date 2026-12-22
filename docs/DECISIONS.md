@@ -1618,7 +1618,12 @@ stopped from there. D47 had promised both.
   update, audio_service reports that only on a side channel, and Listen
   plays on with no controls. Debug builds keep the icons, so no test saw it.
 - Fix: `res/raw/keep.xml` keeps `audio_service_*`; a refused player is now
-  written to the phone's log.
+  written to the phone's log. A second after Listen ends, the app clears the
+  player again: on a busy Android 13 emulator one stayed after Stop.
+- Proof, 22 Dec, release build on Android 13 and 16 emulators: without the
+  icons no player anywhere, notifications on or off, and the log says "You
+  must specify an icon resource id". With them, Pause, Play and Stop work
+  in the shade and on the lock screen, also with notifications off.
 - Checks: a test on every app PR (test/media_session_test.dart); the Play
   bundle build stops if an icon is missing (tools/check_player_icons.py);
   every emulator run presses Pause, Play and Stop in the shade and on the

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Fails if a built app bundle or APK lacks an icon that Listen's player in
+"""Fails if a built app bundle (.aab) lacks an icon that Listen's player in
 the notification shade and on the lock screen needs (D90). Without the Stop
-icon, Android 13 and later refuse the whole player, silently.
+icon, Android 13 and later refuse the whole player, silently. (APKs shorten file names, so only
+bundles can be checked this way; tools/player_test.sh checks the APK.)
 
 Usage: python3 tools/check_player_icons.py app-release.aab
 """
