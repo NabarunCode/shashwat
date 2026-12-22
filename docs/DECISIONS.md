@@ -1629,3 +1629,21 @@ stopped from there. D47 had promised both.
   every emulator run presses Pause, Play and Stop in the shade and on the
   lock screen of a release build, on Android 13 and 16, with notifications
   off and on (tools/player_test.sh; suite "player" runs only that).
+
+### D91. The phone's Listen player looks like Shashwat (22 Dec 2026)
+Nabarun on 22 Dec, on seeing the first working player: "It should show
+Shashwat", then asked for the app's logo, taken from one place so a later
+logo change carries over, and for the verse's picture. Updates D47.
+- The line under the verse reads "Shashwat · Bhagavad Gita" (hi शाश्वत ·
+  भगवद्गीता, bn শাশ্বত · ভগবদ্গীতা), sent as the artist, which is what
+  phones show beside the title.
+- The headphones icon is now the app's diya. Android allows only a one
+  colour shape there, so `tools/icon/render_icons.js` cuts it out of the
+  launcher icon's own drawing, for the player and the daily reminder (which
+  had a separate, simpler diya). New logo: change `tools/icon/*.svg`, run
+  the script. test/logo_test.dart fails if that was forgotten. Samsung's
+  player shows no app icon, for Spotify either (his screenshot, 22 Dec),
+  so there the name in the text does the work.
+- The verse's own picture, the same as on its page, fills the player. It is
+  copied to the cache when the verse starts playing, after the sound and
+  controls, so it never delays Listen (D86).

@@ -10,7 +10,13 @@ import 'listen_controller.dart';
 /// notification and lock screen show the verse with Pause and Stop, and
 /// Listen keeps playing after leaving the app. A headset button pauses too.
 class ListenMediaSession extends BaseAudioHandler {
-  ListenMediaSession(this.listen, {required this.titleFor, this.clearPlayer}) {
+  ListenMediaSession(
+    this.listen, {
+    required this.titleFor,
+    required this.appLine,
+    this.artFor,
+    this.clearPlayer,
+  }) {
     listen.addListener(_update);
   }
 
@@ -18,6 +24,14 @@ class ListenMediaSession extends BaseAudioHandler {
 
   /// The verse's name in the app language, such as "Verse 2.47".
   final String Function(String verseId) titleFor;
+
+  /// The line under the verse, naming the app in the app language:
+  /// "Shashwat · Bhagavad Gita". Android names no app on its player (D91).
+  final String Function() appLine;
+
+  /// A file holding the verse's own picture, shown behind the player (D91),
+  /// or null for a player without one.
+  final Future<Uri?> Function(String verseId)? artFor;
 
   /// Removes the player's notification; null in tests.
   final Future<void> Function()? clearPlayer;
@@ -47,6 +61,8 @@ class ListenMediaSession extends BaseAudioHandler {
   static Future<ListenMediaSession?> start(
     ListenController listen, {
     required String Function(String verseId) titleFor,
+    required String Function() appLine,
+    Future<Uri?> Function(String verseId)? artFor,
   }) async {
     // Android refusing the player is not thrown at us: audio_service only
     // reports it here, and Listen plays on with no controls. Say so in the
@@ -59,6 +75,8 @@ class ListenMediaSession extends BaseAudioHandler {
         builder: () => ListenMediaSession(
           listen,
           titleFor: titleFor,
+          appLine: appLine,
+          artFor: artFor,
           clearPlayer: () =>
               FlutterLocalNotificationsPlugin().cancel(id: _notificationId),
         ),
@@ -77,6 +95,20 @@ class ListenMediaSession extends BaseAudioHandler {
 
   String? _shownVerse;
 
+  /// The picture follows a moment later: the player never waits for it.
+  Future<void> _addArt(MediaItem item) async {
+    final Uri? art;
+    try {
+      art = await artFor?.call(item.id);
+    } catch (e) {
+      debugPrint('no picture for the player: $e');
+      return;
+    }
+    if (art != null && _shownVerse == item.id) {
+      mediaItem.add(item.copyWith(artUri: art));
+    }
+  }
+
   void _update() {
     final s = listen.status;
     if (s == ListenStatus.idle) {
@@ -94,9 +126,9 @@ class ListenMediaSession extends BaseAudioHandler {
     final id = listen.currentVerseId;
     if (id != null && id != _shownVerse) {
       _shownVerse = id;
-      mediaItem.add(
-        MediaItem(id: id, title: titleFor(id), album: 'Bhagavad Gita'),
-      );
+      final item = MediaItem(id: id, title: titleFor(id), artist: appLine());
+      mediaItem.add(item);
+      unawaited(_addArt(item));
     }
     final loading = s == ListenStatus.loading;
     // While "Getting audio" the service already counts as playing, so it

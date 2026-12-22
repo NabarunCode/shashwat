@@ -13,6 +13,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appName => 'শাশ্বত';
 
   @override
+  String get playerAppLine => 'শাশ্বত · ভগবদ্গীতা';
+
+  @override
   String get welcomeTitle => 'আপনি কীভাবে পড়তে চান?';
 
   @override

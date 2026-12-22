@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "appName": "Shashwat",
+  "playerAppLine": "Shashwat · Bhagavad Gita",
   "welcomeTitle": "How would you like to read?",
   "welcomeSimpleTitle": "Simple",
   "welcomeSimpleBody": "Big text, one language. Just Listen, Previous and Next.",

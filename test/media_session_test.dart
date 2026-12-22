@@ -1,11 +1,14 @@
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/media_session.dart';
+import 'package:shashwat/audio/player_art.dart';
 import 'package:shashwat/data/models.dart';
+import 'package:shashwat/l10n/app_localizations.dart';
 
 import 'listen_test.dart';
 
@@ -22,7 +25,11 @@ void main() {
       backend: backend,
       chapterVerseIds: (_) => ['2.47'],
     );
-    final session = ListenMediaSession(listen, titleFor: (id) => 'Verse $id');
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat · Bhagavad Gita',
+    );
     final run = listen.toggle(
       [verse('2.47')],
       lang: ContentLanguage.en,
@@ -32,6 +39,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     }
     expect(session.mediaItem.value!.title, 'Verse 2.47');
+    expect(session.mediaItem.value!.artist, 'Shashwat · Bhagavad Gita');
     var s = session.playbackState.value;
     expect(s.playing, isTrue);
     expect(s.controls, [MediaControl.pause, MediaControl.stop]);
@@ -73,7 +81,11 @@ void main() {
       backend: FakeBackend(),
       chapterVerseIds: (_) => ['2.47'],
     );
-    final session = ListenMediaSession(listen, titleFor: (id) => 'Verse $id');
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat · Bhagavad Gita',
+    );
     final run = listen.toggle(
       [verse('2.47')],
       lang: ContentLanguage.en,
@@ -103,6 +115,7 @@ void main() {
     final session = ListenMediaSession(
       listen,
       titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat · Bhagavad Gita',
       clearPlayer: () async => cleared++,
     );
     final run = listen.toggle(
@@ -120,16 +133,61 @@ void main() {
     expect(cleared, 1);
   });
 
+  test('the player shows the verse\'s own picture (D91)', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final art = PlayerArt(Directory('${tmp.path}/art'));
+    final uri = (await art.fileFor('2.47'))!;
+    expect(
+      File.fromUri(uri).readAsBytesSync(),
+      File('assets/cards/2.47.webp').readAsBytesSync(),
+    );
+    final listen = ListenController(
+      store: AudioStore(
+        root: tmp,
+        fetcher: FakeFetcher(
+          serverFiles(['sa-spoken/02/2.47.opus', 'en/02/2.47.opus']),
+        ),
+      ),
+      backend: FakeBackend(verseLength: const Duration(milliseconds: 300)),
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat · Bhagavad Gita',
+      artFor: art.fileFor,
+    );
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(session.mediaItem.value!.artUri, uri);
+    await session.stop();
+    await run;
+  });
+
+  test('the player names the app in every language (D91)', () {
+    for (final code in ['en', 'hi', 'bn']) {
+      final l10n = lookupAppLocalizations(Locale(code));
+      expect(l10n.playerAppLine, startsWith('${l10n.appName} · '));
+    }
+  });
+
   // D90: release builds drop icons nobody asks to keep, and Android 13 and
   // later then refuse the whole player. The build of the Play bundle checks
   // the real file too (tools/check_player_icons.py).
   test('release builds keep every icon the phone player needs', () {
-    final keep = File(
-      'android/app/src/main/res/raw/keep.xml',
-    ).readAsStringSync();
-    final kept = RegExp(
-      'tools:keep="([^"]*)"',
-    ).firstMatch(keep)!.group(1)!.split(',').map((s) => s.trim());
+    final keep = File('android/app/src/main/res/raw/keep.xml')
+        .readAsStringSync();
+    final kept = RegExp('tools:keep="([^"]*)"')
+        .firstMatch(keep)!
+        .group(1)!
+        .split(',')
+        .map((s) => s.trim());
     for (final icon in [
       MediaControl.pause.androidIcon,
       MediaControl.play.androidIcon,
@@ -137,7 +195,9 @@ void main() {
       'drawable/ic_stat_listen',
     ]) {
       expect(
-        kept.any((k) => RegExp('^${k.replaceAll('*', '.*')}\$').hasMatch('@$icon')),
+        kept.any(
+          (k) => RegExp('^${k.replaceAll('*', '.*')}\$').hasMatch('@$icon'),
+        ),
         isTrue,
         reason: '$icon is not in keep.xml',
       );

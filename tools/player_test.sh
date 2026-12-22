@@ -143,6 +143,8 @@ for perm in off on; do
     else say "FAIL $n: the sound stopped after leaving the app"; fi
     [ -n "$(find_xy 'Verse 4.')" ] && say "ok $n: the player names the verse" \
       || say "FAIL $n: no player naming the verse"
+    [ -n "$(find_xy 'Shashwat · Bhagavad Gita')" ] && say "ok $n: the player names the app" \
+      || say "FAIL $n: the player does not name the app"
     if press "$n" Pause off; then
       # Long enough for Android to treat the app as idle in the background.
       sleep 20
