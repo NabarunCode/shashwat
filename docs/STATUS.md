@@ -41,7 +41,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 ## Done
 - 22 Dec (PR #90, for code 38): privacy policy inside the app, in Settings,
   and a corrections email in About the texts, both with tappable links
-  (D88, approved by Nabarun).
+  (D89, approved by Nabarun).
 - 19 to 20 Dec, all merged (checked on GitHub 22 Dec): D80 review
   pictures (PR #81), D81 laid on top (#82), D83 speaker line and midnight
   refresh (#83), D82 words light up (#84), D85 search (#86), D87 Back goes

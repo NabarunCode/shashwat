@@ -40,7 +40,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | S9 | Verse screen (pager), Full view only (D44) | `screens/verse_screen.dart` | Continue card, any verse row, passage link, a feeling (in Simple view these open S2 instead) | Built |
 | S10 | Settings | `screens/settings_screen.dart` | Gear button on S2 or S3 | Built |
 | S11 | About the texts | `screens/about_texts_screen.dart` | Settings, under the promise line | Built |
-| S12 | Privacy policy (D88) | `screens/privacy_screen.dart` | Settings, last row | Built |
+| S12 | Privacy policy (D89) | `screens/privacy_screen.dart` | Settings, last row | Built |
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
 | O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
 | O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
@@ -172,7 +172,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Show all features now  [switch, debug builds only]
 ├── Promise line ("Free forever. No ads, no account, no tracking. Reading works offline.", D80)
 ├── About the texts  → S11
-├── Privacy policy  → S12 (D88)
+├── Privacy policy  → S12 (D89)
 └── Version (D48)
    Guard: test/settings_all_rows_test.dart turns audio on and checks every
    row and this order in en, hi and bn.
@@ -389,9 +389,9 @@ Nabarun's own voice through IndicF5 (D31, D40).
 
 The Faithful and Plain section ends with the email for corrections; teal
 and underlined; a tap opens the mail app, or copies the address if there is
-none (D88).
+none (D89).
 
-Privacy policy (S12, D88): the same row style and the same page style as
+Privacy policy (S12, D89): the same row style and the same page style as
 About the texts, in the reader's language, bundled so it opens offline.
 The email and findahelpline.com are links, as in S11. The English text
 is `store/privacy-policy.md` word for word (test/privacy_policy_test.dart).

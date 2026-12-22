@@ -94,7 +94,7 @@
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
         </intent>
-        <!-- The app's email in About the texts and Privacy policy (D88). -->
+        <!-- The app's email in About the texts and Privacy policy (D89). -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="mailto"/>

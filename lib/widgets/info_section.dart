@@ -29,7 +29,7 @@ Future<bool> _open(Uri uri) async {
 Future<bool> Function(Uri uri) openInfoLink = _open;
 
 /// A short titled paragraph, as on "About the texts" and "Privacy policy".
-/// Email and web addresses in it are links (teal, underlined, D88).
+/// Email and web addresses in it are links (teal, underlined, D89).
 class InfoSection extends StatefulWidget {
   const InfoSection(this.title, this.body, {super.key});
   final String title;

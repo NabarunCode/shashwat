@@ -1565,7 +1565,7 @@ way Previous does (starts on the verse after it and slides left); with
 Remove animations it jumps. test/passage_slide_test.dart. He approved PR
 87 and this in chat ("Approved everything").
 
-### D88. Privacy policy inside the app (22 Dec 2026)
+### D89. Privacy policy inside the app (22 Dec 2026)
 Approved by Nabarun on 22 Dec (card in chat), pictures and text.
 Google Play's User Data policy asks every app for a privacy policy link in
 Play Console "and a privacy policy link or text within the app itself",

@@ -14,7 +14,7 @@ class AboutTextsScreen extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.aboutTexts)),
-      // Selectable, so any line can be copied (D88).
+      // Selectable, so any line can be copied (D89).
       body: SelectionArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
