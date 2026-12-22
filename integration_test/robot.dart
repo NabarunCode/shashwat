@@ -42,6 +42,7 @@ import 'package:shashwat/app.dart';
 import 'package:shashwat/data/verse_library.dart';
 import 'package:shashwat/l10n/app_localizations.dart';
 import 'package:shashwat/screens/about_texts_screen.dart';
+import 'package:shashwat/screens/privacy_screen.dart';
 import 'package:shashwat/screens/advanced_screen.dart';
 import 'package:shashwat/screens/feelings_screen.dart';
 import 'package:shashwat/screens/full_home.dart';
@@ -62,6 +63,7 @@ const noBarByDesign = <String>{
   'SettingsScreen',
   'AdvancedScreen',
   'AboutTextsScreen',
+  'PrivacyScreen',
 };
 
 /// Set with --dart-define=ROBOT_GATE=true to make problems fail the test.
@@ -285,6 +287,7 @@ class _Robot {
     SettingsScreen,
     AdvancedScreen,
     AboutTextsScreen,
+    PrivacyScreen,
   ];
 
   /// The routes that hold a known screen or a sheet, on stage now.

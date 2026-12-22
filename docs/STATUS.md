@@ -23,6 +23,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
+- 22 Dec: privacy policy inside the app and a corrections email in About
+  the texts (D88), a draft waiting for
+  Nabarun's OK on the pictures and the text. Google Play needs a policy
+  link or text in the app itself; code 37 has none. The hosted page Play
+  links to is still the 8 Dec text; replace it with
+  `store/privacy-policy.md` once approved.
 - 22 Dec: pre-launch review (Claude Duet). Fixes on branch
   `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
   "Download all" Stop or Pause then a quick restart no longer runs two

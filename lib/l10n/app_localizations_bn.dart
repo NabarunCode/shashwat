@@ -405,7 +405,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aboutOursBody =>
-      'আমাদের নিজেদের অনুবাদ, সংস্কৃত থেকে এই অ্যাপের জন্য লেখা, যে কেউ আবার ব্যবহার করতে পারেন। এটা খসড়া, এখন একজন সংস্কৃত পণ্ডিত দেখছেন।';
+      'আমাদের নিজেদের অনুবাদ, সংস্কৃত থেকে এই অ্যাপের জন্য লেখা, যে কেউ আবার ব্যবহার করতে পারেন। এটা খসড়া, এখন একজন সংস্কৃত পণ্ডিত দেখছেন। কোনো ভুল চোখে পড়লে লিখুন: shashwatgitaapp@gmail.com';
 
   @override
   String get aboutClassicTitle => '১৯২২-এর অনুবাদ';
@@ -699,4 +699,77 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clearSearch => 'খোঁজা মুছুন';
+
+  @override
+  String get privacyTitle => 'গোপনীয়তা নীতি';
+
+  @override
+  String get privacyIntroTitle => 'Shashwat: Bhagavad Gita Daily';
+
+  @override
+  String get privacyIntroBody =>
+      'শেষ বদল: ২২ ডিসেম্বর ২০২৬\n\nশাশ্বত Android-এর জন্য ভগবদ্গীতার একটা বিনামূল্যের অ্যাপ, Google Play-তে প্রকাশ করেছে Shashwat App। এতে অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, অ্যানালিটিক্স নেই, কেউ আপনার ওপর নজর রাখে না। তার মানে কী, এই পাতায় সেটাই বলা আছে।';
+
+  @override
+  String get privacyCollectTitle => 'আমরা কী তথ্য নিই';
+
+  @override
+  String get privacyCollectBody =>
+      'আমরা কোনো ব্যক্তিগত তথ্য নিই না। বিক্রিও করি না, কাউকে দিইও না। কোথাও সাইন আপ করতে হয় না।';
+
+  @override
+  String get privacyPhoneTitle => 'আপনার ফোনে কী থাকে';
+
+  @override
+  String get privacyPhoneBody =>
+      'আপনার সেটিংস, কতটা পড়েছেন, পছন্দের শ্লোক, মনে করানোর সময় আর ডাউনলোড করা অডিও শুধু আপনার ফোনেই থাকে। খোঁজার সময় যা লেখেন, তাও ফোনেই থাকে। এর কিছুই আমরা দেখতে পাই না। অ্যাপ মুছে দিলে বা তার স্টোরেজ খালি করলে সব মুছে যায়।';
+
+  @override
+  String get privacyListenTitle => 'শোনা';
+
+  @override
+  String get privacyListenBody =>
+      'পড়া চলে ইন্টারনেট ছাড়াই। যখন আপনি শ্লোক শোনেন বা সব অডিও ডাউনলোড করেন, অ্যাপ আমাদের নিজেদের সার্ভার থেকে অডিও ফাইল আনে, সেটা চলে Cloudflare-এ। অনুরোধে ফাইলের নাম থাকে, আপনার নয়। যেকোনো ওয়েবসাইটের মতোই, ফাইল পাঠানোর জন্য Cloudflare আপনার IP ঠিকানা পায়। আমরা এসব অনুরোধের কোনো রেকর্ড রাখি না, আর তা দিয়ে কখনো আপনাকে চেনার চেষ্টা করি না।';
+
+  @override
+  String get privacyUpdatesTitle => 'অ্যাপের আপডেট';
+
+  @override
+  String get privacyUpdatesBody =>
+      'নতুন সংস্করণ এসেছে কি না, অ্যাপ সেটা আপনার ফোনের Google Play-কে জিজ্ঞেস করে। এই কাজটা Google করে তার নিজের গোপনীয়তা নীতি মেনে।';
+
+  @override
+  String get privacyLinksTitle => 'হেল্পলাইন আর শেয়ার';
+
+  @override
+  String get privacyLinksBody =>
+      'অনুভূতির পাতার হেল্পলাইন বোতাম আপনার ফোনের ডায়ালার বা findahelpline.com ওয়েবসাইট খোলে, যার নিজের গোপনীয়তা নীতি আছে। শ্লোকের ছবি তখনই যায় যখন আপনি নিজে শেয়ার করেন, আর যায় শুধু আপনার বেছে নেওয়া অ্যাপে। এ দুটোর কোনো খবরই আমরা পাই না।';
+
+  @override
+  String get privacyReminderTitle => 'রোজ মনে করানো';
+
+  @override
+  String get privacyReminderBody =>
+      'রোজ মনে করানো চালু করলে আপনার ফোন নিজেই তার সময় ঠিক করে। কোথাও কিছু পাঠানো হয় না।';
+
+  @override
+  String get privacyChildrenTitle => 'ছোটরা';
+
+  @override
+  String get privacyChildrenBody =>
+      'অ্যাপ কারও ব্যক্তিগত তথ্য নেয় না, ছোটদেরও নয়।';
+
+  @override
+  String get privacyChangesTitle => 'এই নীতি বদলালে';
+
+  @override
+  String get privacyChangesBody =>
+      'এই নীতি বদলালে আমরা এই পাতা আর ওপরের তারিখ বদলে দেব।';
+
+  @override
+  String get privacyContactTitle => 'যোগাযোগ';
+
+  @override
+  String get privacyContactBody =>
+      'গোপনীয়তা নিয়ে প্রশ্ন থাকলে লিখুন: shashwatgitaapp@gmail.com। আপনি লিখলে আপনার ইমেল ঠিকানা শুধু উত্তর দেওয়ার কাজেই লাগে। আপনি বললেই আমরা আপনার চিঠি মুছে দেব।';
 }

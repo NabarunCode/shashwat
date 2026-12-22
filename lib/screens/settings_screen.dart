@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'about_texts_screen.dart';
+import 'privacy_screen.dart';
 import 'advanced_screen.dart';
 import '../widgets/audio_settings.dart';
 import '../widgets/choice_row.dart';
@@ -159,6 +160,24 @@ class SettingsScreen extends StatelessWidget {
             onTap: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const AboutTextsScreen())),
+          ),
+          // Google Play asks for the policy inside the app too.
+          ListTile(
+            key: const ValueKey('privacy'),
+            contentPadding: EdgeInsets.zero,
+            minTileHeight: 56,
+            leading: Icon(Icons.shield_outlined, color: Palette.teal),
+            title: Text(
+              l10n.privacyTitle,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Palette.teal,
+              ),
+            ),
+            trailing: Icon(Icons.chevron_right, color: Palette.teal),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const PrivacyScreen())),
           ),
           // The version, so readers and testers can tell which build they
           // have (D48).

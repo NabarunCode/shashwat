@@ -20,6 +20,8 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 ## Unreleased
 - Stopping and restarting Download all audio no longer runs two downloads at once.
 - Your weekly rhythm counts days correctly in countries that change clocks for summer time.
+- The privacy policy is now in Settings, in English, Hindi and Bengali.
+- About the texts now says where to write if you find a mistake.
 
 ## 1.1.57 (code 37), 20 Dec 2026
 - The phone's Back on Read or Feelings now goes to the Verse of the day instead of closing the app.

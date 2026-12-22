@@ -1565,3 +1565,21 @@ way Previous does (starts on the verse after it and slides left); with
 Remove animations it jumps. test/passage_slide_test.dart. He approved PR
 87 and this in chat ("Approved everything").
 
+### D88. Privacy policy inside the app (22 Dec 2026, proposed)
+Status: draft, waiting for Nabarun's OK on the pictures and the text.
+Google Play's User Data policy asks every app for a privacy policy link in
+Play Console "and a privacy policy link or text within the app itself",
+also when the app collects nothing
+(support.google.com/googleplay/android-developer/answer/10144311, read
+22 Dec 2026). The app had none.
+- A "Privacy policy" row in Settings, last, under "About the texts", same
+  row style. It opens the full text in English, Hindi or Bengali, bundled,
+  so it works offline and needs no web address in the app.
+- The text covers Listen (our server on Cloudflare, which receives the IP
+  address), the Google Play update check, helplines, sharing, the reminder
+  and what stays on the phone. No analytics, no tracking, as promised.
+- `store/privacy-policy.md` is the text for the hosted page. A test keeps
+  the English in the app the same, so change both together.
+- "About the texts" gains one line under "Faithful and Plain": where to
+  write about a mistake (the app's email), because the translation is still
+  a draft under review. Text there can be selected, so the address copies.

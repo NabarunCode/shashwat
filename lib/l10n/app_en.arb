@@ -266,7 +266,7 @@
   "aboutSanskritTitle": "Sanskrit",
   "aboutSanskritBody": "The Sanskrit text is from the Gita Supersite, IIT Kanpur, checked against a second edition. It is ancient and free for everyone. The Bengali script and roman letters are made from it by this app.",
   "aboutOursTitle": "Faithful and Plain",
-  "aboutOursBody": "Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar.",
+  "aboutOursBody": "Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar. Found a mistake? Write to shashwatgitaapp@gmail.com.",
   "aboutClassicTitle": "1922 translation",
   "aboutClassicBody": "Annie Besant's English translation, Madras, 1922. It is in the public domain.",
   "aboutPicturesTitle": "Pictures",
@@ -494,5 +494,29 @@
   "clearSearch": "Clear search",
   "@clearSearch": {
     "description": "Verse search on the Chapters page (D85)."
-  }
+  },
+  "privacyTitle": "Privacy policy",
+  "@privacyTitle": {
+    "description": "Privacy policy in Settings. The English text must match store/privacy-policy.md word for word (test/privacy_policy_test.dart)."
+  },
+  "privacyIntroTitle": "Shashwat: Bhagavad Gita Daily",
+  "privacyIntroBody": "Last updated: 22 December 2026\n\nShashwat is a free Bhagavad Gita app for Android, published on Google Play by Shashwat App. It has no account, no ads, no analytics and no tracking. This page explains what that means.",
+  "privacyCollectTitle": "What we collect",
+  "privacyCollectBody": "We collect no personal data. We do not sell or share any, and there is nothing to sign up for.",
+  "privacyPhoneTitle": "What stays on your phone",
+  "privacyPhoneBody": "Your settings, reading progress, favourites, reminder time and downloaded audio are saved only on your phone. Words you type in search stay on your phone too. We cannot see any of it. Uninstalling the app or clearing its storage deletes it all.",
+  "privacyListenTitle": "Listen",
+  "privacyListenBody": "Reading works offline. When you use Listen or Download all audio, the app downloads audio files from our own server, which runs on Cloudflare. The request names the file, not you. Like any website, Cloudflare receives your IP address in order to send the file. We keep no logs of these requests and never use them to identify you.",
+  "privacyUpdatesTitle": "App updates",
+  "privacyUpdatesBody": "The app asks Google Play on your phone whether a newer version is ready. Google handles this under its own privacy policy.",
+  "privacyLinksTitle": "Helplines and sharing",
+  "privacyLinksBody": "The helpline buttons in Feelings open your phone's dialer or the website findahelpline.com, which has its own privacy policy. Sharing a verse sends a picture only when you choose to, and only to the app you pick. We are not told about either.",
+  "privacyReminderTitle": "Daily reminder",
+  "privacyReminderBody": "If you turn on the daily reminder, your phone schedules it by itself. Nothing is sent anywhere.",
+  "privacyChildrenTitle": "Children",
+  "privacyChildrenBody": "The app collects no personal data from anyone, including children.",
+  "privacyChangesTitle": "Changes to this policy",
+  "privacyChangesBody": "If this policy changes, we will update this page and the date at the top.",
+  "privacyContactTitle": "Contact",
+  "privacyContactBody": "Questions about privacy: shashwatgitaapp@gmail.com. If you write to us, we use your email address only to reply. Ask us at any time and we will delete your message."
 }
