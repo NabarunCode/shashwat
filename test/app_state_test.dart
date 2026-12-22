@@ -36,6 +36,32 @@ void main() {
     expect(s.todayIndex, 4);
   });
 
+  // Review M2: where clocks change for daylight saving, two local midnights
+  // can be 23 or 25 hours apart. Day counts must follow the calendar. The
+  // check bites when the tests run in such a zone, for example
+  // TZ=America/New_York flutter test test/app_state_test.dart; in India or
+  // UTC it passes either way.
+  test('the rhythm week follows the calendar across a clock change', () async {
+    // US clocks go forward on Sun 14 Mar 2027 and back on Sun 7 Nov 2027.
+    var now = DateTime(2027, 3, 10, 20); // Wednesday, install day
+    final spring = await make(() => now);
+    now = DateTime(2027, 3, 15, 9); // Monday, after the change
+    spring.markRead('2.47');
+    expect(spring.todayIndex, 5);
+    expect(spring.thisWeek()[5], isTrue);
+    expect(spring.thisWeek().where((d) => d).length, 1);
+
+    now = DateTime(2027, 11, 3, 20); // Wednesday, install day
+    final autumn = await make(() => now);
+    now = DateTime(2027, 11, 8, 9); // Monday, after the change
+    autumn.markRead('2.47');
+    expect(autumn.todayIndex, 5);
+    expect(autumn.thisWeek()[5], isTrue);
+    expect(autumn.thisWeek()[4], isFalse);
+    now = DateTime(2027, 11, 10, 9); // a week after install
+    expect(autumn.showCards, isTrue);
+  });
+
   test('text size cycles 1x to 1.75x and shows its level', () async {
     final s = await make(DateTime.now);
     expect(s.textScaleLabel, '1×');

@@ -782,6 +782,12 @@ class ListenController extends ChangeNotifier {
   double? _downloadProgress;
   bool _cancelDownload = false;
 
+  /// Counts "Download all" runs. A Stop or Pause lets the running loop
+  /// finish its current file; a new run started meanwhile takes over, and
+  /// the old loop then neither reports progress nor clears the new run's
+  /// bar (pre-launch review, 22 Dec 2026).
+  int _downloadRun = 0;
+
   /// Paused by the reader (D80): progress stays on screen with Resume.
   /// Files already on the phone are kept, so Resume carries on from there.
   double? get pausedAt => _pausedAt;
@@ -832,8 +838,12 @@ class ListenController extends ChangeNotifier {
     ContentLanguage lang,
     SanskritVoice voice,
   ) async {
-    if (_downloadProgress != null) return true;
+    // Already running and not being stopped: nothing to do. A run that is
+    // being stopped or paused is replaced by this one.
+    if (_downloadProgress != null && !_cancelDownload) return true;
     if (!await _mayDownload()) return false;
+    final run = ++_downloadRun;
+    bool superseded() => run != _downloadRun;
     _cancelDownload = false;
     _downloadProgress = _pausedAt ?? 0;
     _pausedAt = null;
@@ -855,13 +865,15 @@ class ListenController extends ChangeNotifier {
         // (review L12).
         if (!await _mayDownload()) leftWifi = true;
       },
-      cancelled: () => _cancelDownload || leftWifi,
+      cancelled: () => superseded() || _cancelDownload || leftWifi,
       onProgress: (done, total) {
-        if (_cancelDownload) return;
+        if (superseded() || _cancelDownload) return;
         _downloadProgress = done / total;
         notifyListeners();
       },
     );
+    // A newer run owns the bar and the count now.
+    if (superseded()) return true;
     // Paused or stopped by the reader: no "could not download" count.
     downloadMissing = _cancelDownload ? null : paths.length - kept;
     _downloadProgress = null;

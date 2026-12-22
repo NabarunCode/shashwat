@@ -1,6 +1,6 @@
 # Status: where things stand
 
-Updated 19 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 22 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
@@ -17,40 +17,31 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - **Live with testers:** code 28 is the last upload recorded in
   `docs/CHANGELOG.md`. Whether codes 29, 30 or 32 were uploaded since is
   not verified; update the CHANGELOG line after each upload.
-- **In review (18 Dec), each waiting on Nabarun's OK:** more of the meaning
-  at big text, Pause, Continue on Read (D68, PR #73); shared picture fills
-  the phone, 9:16 (D69, PR #71); Simple view link on every verse (D71,
-  PR #75); Previous and Next feel lighter, margins kept (D72, PR #74).
 - Tester count: 6 on the list when last checked (8 Dec); not verified since.
-  Production access needs 12 or more opted in for 14 days in a row.
+  Production access needs 12 or more opted in for 14 days in a row, then
+  "Apply for production" in Play Console; Google's review "usually takes
+  seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
-- 19 Dec: D87 Back on Full's Read and Feelings tabs goes to Verse of the
-  day; the robot now checks the phone Back on every screen and taps that do
-  nothing, on three emulators incl. Android 16. Passage link on the phone:
-  being checked on the emulators.
-- 19 Dec: verse search on the Chapters page (D85), with the standing rule
-  performance over features (D86) and a timing test. PR open, waiting for
-  Nabarun's merge OK (pictures approved).
-- 19 Dec: verses laid on top like pages (D81), PR 82 merged.
-- 19 Dec: laid on top was missing on Full's Daily verse (his find, code 36).
-  Daily verse rebuilt as pages; test/motion_everywhere_test.dart checks all
-  11 swiping screens for laid on top and words light up. PR open.
-- 19 Dec: words light up as Listen reads them (D82): saffron tint on the
-  spoken word, timings for all meaning audio from one Whisper job (en 701,
-  hi 701, bn 688; 13 Bengali verses failed the check and simply stay
-  unlit). PR open, waiting for Nabarun's OK on pictures.
-- 19 Dec: D83 speaker line in Simple view with a colon (both views), midnight
-  refresh, reminder time zone after travel, palette cleanup, update banner
-  "Later" kept after a theme switch.
-- 19 Dec: review pictures built in one PR (D80): Download all size,
-  space, Pause/Stop; Settings > Advanced (mobile data, D76 switch,
-  Sanskrit switches, tips, delete); one-time mobile-data note; helpline
-  tap-to-call in India, findahelpline.com elsewhere; welcome line;
-  "69 of 72 verses"; "Reading works offline"; 48 dp view switch; labels
-  up to 1.3x; stronger control outlines. 87 goldens updated.
+- 22 Dec: pre-launch review (Claude Duet). Fixes on branch
+  `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
+  "Download all" Stop or Pause then a quick restart no longer runs two
+  downloads or clears the new run's bar; rhythm week, "tomorrow" and the
+  cards unlock count calendar days across daylight-saving changes (review
+  M2). No screen changes (goldens unchanged).
+- Before going public (22 Dec review, Nabarun's to do): 12+ testers for 14
+  days, apply for production; update the hosted privacy policy for Listen
+  (Cloudflare Worker), the update check, helpline links and sharing; Data
+  safety answers to match; foreground service (media playback)
+  declaration; turn on GitHub secret scanning, push protection and
+  Dependabot alerts.
 
 ## Done
+- 19 to 20 Dec, all merged (checked on GitHub 22 Dec): D80 review
+  pictures (PR #81), D81 laid on top (#82), D83 speaker line and midnight
+  refresh (#83), D82 words light up (#84), D85 search (#86), D87 Back goes
+  home (#87), Daily verse as pages (#88); 18 Dec items D68 (#73), D69
+  (#71), D71 (#75), D72 (#74).
 - 19 Dec: PR #77 (D74 chapter packs, D75 same daily verse) and PR #78
   (D77 review bug fixes) merged. Worker deployed and 90 packs (136 MB)
   plus the manifest uploaded from Nabarun's PC, read back through the

@@ -132,6 +132,72 @@ void main() {
       expect(fetch.asked.where((p) => p.endsWith('.opus')).length, 20);
     });
 
+    test('Stop then Download all again: one run owns the bar', () async {
+      // Pre-launch review (22 Dec 2026): a Stop lets the old loop finish its
+      // file; a new run started meanwhile must not be cleared by it, and the
+      // old loop must not go on fetching.
+      late final ListenController c;
+      late final SlowFetcher fetch;
+      Future<bool>? second;
+      fetch = SlowFetcher(
+        server(10),
+        delay: const Duration(milliseconds: 5),
+        onGet: (_) {
+          if (second == null && opus(fetch).length == 4) {
+            c.stopDownload();
+            second = c.downloadAll(
+              ids,
+              ContentLanguage.en,
+              SanskritVoice.spoken,
+            );
+          }
+        },
+      );
+      c = controller(fetch, FakeDevice());
+      final first = c.downloadAll(
+        ids,
+        ContentLanguage.en,
+        SanskritVoice.spoken,
+      );
+      await first;
+      // The old run ended, the new one is still going: its bar stays.
+      expect(second, isNotNull);
+      expect(c.downloadProgress, isNotNull);
+      expect(await second!, isTrue);
+      expect(c.downloadProgress, isNull);
+      expect(c.downloadMissing, 0);
+      // Every file fetched once, never twice by two loops.
+      final asked = fetch.asked.where((p) => p.endsWith('.opus')).toList();
+      expect(asked.length, asked.toSet().length);
+      expect(asked.toSet().length, 20);
+    });
+
+    test('Pause then Resume at once starts the new run', () async {
+      late final ListenController c;
+      late final SlowFetcher fetch;
+      Future<bool>? resumed;
+      fetch = SlowFetcher(
+        server(10),
+        delay: const Duration(milliseconds: 5),
+        onGet: (_) {
+          if (resumed == null && opus(fetch).length == 4) {
+            c.stopDownload(pause: true);
+            resumed = c.downloadAll(
+              ids,
+              ContentLanguage.en,
+              SanskritVoice.spoken,
+            );
+          }
+        },
+      );
+      c = controller(fetch, FakeDevice());
+      await c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken);
+      expect(await resumed!, isTrue);
+      expect(c.pausedAt, isNull);
+      expect(c.downloadProgress, isNull);
+      expect(c.downloadMissing, 0);
+    });
+
     test('Stop clears the place; files stay', () async {
       late final ListenController c;
       late final SlowFetcher fetch;

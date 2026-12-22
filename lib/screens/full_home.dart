@@ -636,7 +636,12 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
     final library = AppScope.library(context);
     final group = library.groupOf(verse);
     final readToday = group.every((v) => state.readVerses.contains(v.id));
-    final tomorrow = library.today(state.now.add(const Duration(days: 1)));
+    // Noon of the next calendar day: adding 24 hours can stay on the same
+    // date where clocks go back for daylight saving (review M2).
+    final now = state.now;
+    final tomorrow = library.today(
+      DateTime(now.year, now.month, now.day + 1, 12),
+    );
     final shown = textForGroup(group, mode, lang);
     final id = context.verseLabel(group);
     String? joined(String? Function(Verse) f) {
