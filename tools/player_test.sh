@@ -74,8 +74,14 @@ XML
   adb shell input keyevent KEYCODE_WAKEUP
   adb shell wm dismiss-keyguard
   adb shell am start -W -n $PKG/.MainActivity > /dev/null
-  sleep 8
-  xy=$(find_xy Listen --exact)
+  # A just-booted emulator can be slow, and can still show the lock screen.
+  xy=
+  for _ in 1 2 3 4 5 6 7 8; do
+    sleep 5
+    xy=$(find_xy Listen --exact)
+    [ -n "$xy" ] && break
+    adb shell wm dismiss-keyguard
+  done
   if [ -z "$xy" ]; then shot "$1-no-listen"; say "FAIL $1: no Listen button in the app"; return 1; fi
   adb shell input tap $xy
   if ! wait_sound on 60; then shot "$1-no-sound"; say "FAIL $1: Listen did not start"; return 1; fi
