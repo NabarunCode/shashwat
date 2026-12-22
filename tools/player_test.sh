@@ -54,6 +54,7 @@ wait_sound() {
 # Starts Listen in the app on a long page (4.25 to 4.30), then goes Home.
 listen_and_leave() {
   local today xy owner
+  adb shell cmd statusbar collapse
   adb shell am force-stop $PKG
   today=$(adb shell date +%Y-%m-%d | tr -d '\r')
   cat > /tmp/player-prefs.xml <<XML
@@ -128,7 +129,6 @@ for perm in off on; do
   for place in shade lock; do
     n="notifications-$perm $place"
     f="notifications-$perm-$place"
-    adb shell cmd statusbar collapse
     listen_and_leave "$f" || continue
     open_$place
     shot "$f"
