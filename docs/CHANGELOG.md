@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.62 (code 40), 22 Dec 2026
 - The Listen player outside the app now shows the name Shashwat, our diya and the picture of the verse.
 
 ## 1.1.61 (code 39), 22 Dec 2026
