@@ -23,12 +23,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
-- 22 Dec: privacy policy inside the app and a corrections email in About
-  the texts (D88), a draft waiting for
-  Nabarun's OK on the pictures and the text. Google Play needs a policy
-  link or text in the app itself; code 37 has none. The hosted page Play
-  links to is still the 8 Dec text; replace it with
-  `store/privacy-policy.md` once approved.
+- 22 Dec: hosted privacy policy page: Play still links to the 8 Dec text.
+  Nabarun pastes in `store/privacy-policy.md` (approved 22 Dec).
 - 22 Dec: pre-launch review (Claude Duet). Fixes on branch
   `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
   "Download all" Stop or Pause then a quick restart no longer runs two
@@ -43,6 +39,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Dependabot alerts.
 
 ## Done
+- 22 Dec (PR #90, for code 38): privacy policy inside the app, in Settings,
+  and a corrections email in About the texts, both with tappable links
+  (D88, approved by Nabarun).
 - 19 to 20 Dec, all merged (checked on GitHub 22 Dec): D80 review
   pictures (PR #81), D81 laid on top (#82), D83 speaker line and midnight
   refresh (#83), D82 words light up (#84), D85 search (#86), D87 Back goes

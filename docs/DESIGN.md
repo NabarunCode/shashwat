@@ -40,7 +40,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | S9 | Verse screen (pager), Full view only (D44) | `screens/verse_screen.dart` | Continue card, any verse row, passage link, a feeling (in Simple view these open S2 instead) | Built |
 | S10 | Settings | `screens/settings_screen.dart` | Gear button on S2 or S3 | Built |
 | S11 | About the texts | `screens/about_texts_screen.dart` | Settings, under the promise line | Built |
-| S12 | Privacy policy (D88) | `screens/privacy_screen.dart` | Settings, last row | Draft, awaiting Nabarun's OK |
+| S12 | Privacy policy (D88) | `screens/privacy_screen.dart` | Settings, last row | Built |
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
 | O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
 | O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
