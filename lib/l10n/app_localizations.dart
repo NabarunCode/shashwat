@@ -766,7 +766,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutOursBody.
   ///
   /// In en, this message translates to:
-  /// **'Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar.'**
+  /// **'Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar. Found a mistake? Write to shashwatgitaapp@gmail.com.'**
   String get aboutOursBody;
 
   /// No description provided for @aboutClassicTitle.
@@ -1266,6 +1266,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get clearSearch;
+
+  /// Privacy policy in Settings. The English text must match store/privacy-policy.md word for word (test/privacy_policy_test.dart).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shashwat: Bhagavad Gita Daily'**
+  String get privacyIntroTitle;
+
+  /// No description provided for @privacyIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: 22 December 2026\n\nShashwat is a free Bhagavad Gita app for Android, published on Google Play by Shashwat App. It has no account, no ads, no analytics and no tracking. This page explains what that means.'**
+  String get privacyIntroBody;
+
+  /// No description provided for @privacyCollectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What we collect'**
+  String get privacyCollectTitle;
+
+  /// No description provided for @privacyCollectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We collect no personal data. We do not sell or share any, and there is nothing to sign up for.'**
+  String get privacyCollectBody;
+
+  /// No description provided for @privacyPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays on your phone'**
+  String get privacyPhoneTitle;
+
+  /// No description provided for @privacyPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your settings, reading progress, favourites, reminder time and downloaded audio are saved only on your phone. Words you type in search stay on your phone too. We cannot see any of it. Uninstalling the app or clearing its storage deletes it all.'**
+  String get privacyPhoneBody;
+
+  /// No description provided for @privacyListenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get privacyListenTitle;
+
+  /// No description provided for @privacyListenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading works offline. When you use Listen or Download all audio, the app downloads audio files from our own server, which runs on Cloudflare. The request names the file, not you. Like any website, Cloudflare receives your IP address in order to send the file. We keep no logs of these requests and never use them to identify you.'**
+  String get privacyListenBody;
+
+  /// No description provided for @privacyUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App updates'**
+  String get privacyUpdatesTitle;
+
+  /// No description provided for @privacyUpdatesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app asks Google Play on your phone whether a newer version is ready. Google handles this under its own privacy policy.'**
+  String get privacyUpdatesBody;
+
+  /// No description provided for @privacyLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Helplines and sharing'**
+  String get privacyLinksTitle;
+
+  /// No description provided for @privacyLinksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The helpline buttons in Feelings open your phone\'s dialer or the website findahelpline.com, which has its own privacy policy. Sharing a verse sends a picture only when you choose to, and only to the app you pick. We are not told about either.'**
+  String get privacyLinksBody;
+
+  /// No description provided for @privacyReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get privacyReminderTitle;
+
+  /// No description provided for @privacyReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you turn on the daily reminder, your phone schedules it by itself. Nothing is sent anywhere.'**
+  String get privacyReminderBody;
+
+  /// No description provided for @privacyChildrenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get privacyChildrenTitle;
+
+  /// No description provided for @privacyChildrenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app collects no personal data from anyone, including children.'**
+  String get privacyChildrenBody;
+
+  /// No description provided for @privacyChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to this policy'**
+  String get privacyChangesTitle;
+
+  /// No description provided for @privacyChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If this policy changes, we will update this page and the date at the top.'**
+  String get privacyChangesBody;
+
+  /// No description provided for @privacyContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get privacyContactTitle;
+
+  /// No description provided for @privacyContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about privacy: shashwatgitaapp@gmail.com. If you write to us, we use your email address only to reply. Ask us at any time and we will delete your message.'**
+  String get privacyContactBody;
+
+  /// No description provided for @addressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get addressCopied;
 }
 
 class _AppLocalizationsDelegate

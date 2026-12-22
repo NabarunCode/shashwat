@@ -90,6 +90,7 @@ void main() {
         'space used': find.textContaining(spaceUsed),
         'advanced': find.byKey(const ValueKey('advanced')),
         'about the texts': find.byKey(const ValueKey('about-texts')),
+        'privacy policy': find.byKey(const ValueKey('privacy')),
         'promise line': find.text(l10n.promiseLine),
       };
       for (final e in rows.entries) {
@@ -122,6 +123,7 @@ void main() {
         'advanced',
         'promise line',
         'about the texts',
+        'privacy policy',
       ]);
 
       if (shots) {

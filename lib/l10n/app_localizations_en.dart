@@ -405,7 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutOursBody =>
-      'Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar.';
+      'Our own translation, written from the Sanskrit for this app and free for anyone to reuse. It is a draft, now being reviewed by a Sanskrit scholar. Found a mistake? Write to shashwatgitaapp@gmail.com.';
 
   @override
   String get aboutClassicTitle => '1922 translation';
@@ -701,4 +701,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get privacyIntroTitle => 'Shashwat: Bhagavad Gita Daily';
+
+  @override
+  String get privacyIntroBody =>
+      'Last updated: 22 December 2026\n\nShashwat is a free Bhagavad Gita app for Android, published on Google Play by Shashwat App. It has no account, no ads, no analytics and no tracking. This page explains what that means.';
+
+  @override
+  String get privacyCollectTitle => 'What we collect';
+
+  @override
+  String get privacyCollectBody =>
+      'We collect no personal data. We do not sell or share any, and there is nothing to sign up for.';
+
+  @override
+  String get privacyPhoneTitle => 'What stays on your phone';
+
+  @override
+  String get privacyPhoneBody =>
+      'Your settings, reading progress, favourites, reminder time and downloaded audio are saved only on your phone. Words you type in search stay on your phone too. We cannot see any of it. Uninstalling the app or clearing its storage deletes it all.';
+
+  @override
+  String get privacyListenTitle => 'Listen';
+
+  @override
+  String get privacyListenBody =>
+      'Reading works offline. When you use Listen or Download all audio, the app downloads audio files from our own server, which runs on Cloudflare. The request names the file, not you. Like any website, Cloudflare receives your IP address in order to send the file. We keep no logs of these requests and never use them to identify you.';
+
+  @override
+  String get privacyUpdatesTitle => 'App updates';
+
+  @override
+  String get privacyUpdatesBody =>
+      'The app asks Google Play on your phone whether a newer version is ready. Google handles this under its own privacy policy.';
+
+  @override
+  String get privacyLinksTitle => 'Helplines and sharing';
+
+  @override
+  String get privacyLinksBody =>
+      'The helpline buttons in Feelings open your phone\'s dialer or the website findahelpline.com, which has its own privacy policy. Sharing a verse sends a picture only when you choose to, and only to the app you pick. We are not told about either.';
+
+  @override
+  String get privacyReminderTitle => 'Daily reminder';
+
+  @override
+  String get privacyReminderBody =>
+      'If you turn on the daily reminder, your phone schedules it by itself. Nothing is sent anywhere.';
+
+  @override
+  String get privacyChildrenTitle => 'Children';
+
+  @override
+  String get privacyChildrenBody =>
+      'The app collects no personal data from anyone, including children.';
+
+  @override
+  String get privacyChangesTitle => 'Changes to this policy';
+
+  @override
+  String get privacyChangesBody =>
+      'If this policy changes, we will update this page and the date at the top.';
+
+  @override
+  String get privacyContactTitle => 'Contact';
+
+  @override
+  String get privacyContactBody =>
+      'Questions about privacy: shashwatgitaapp@gmail.com. If you write to us, we use your email address only to reply. Ask us at any time and we will delete your message.';
+
+  @override
+  String get addressCopied => 'Address copied';
 }

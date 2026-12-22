@@ -23,6 +23,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   seven days or less" (Play Console Help 14151465, read 22 Dec).
 
 ## In progress
+- 22 Dec: hosted privacy policy page: Play still links to the 8 Dec text.
+  Nabarun pastes in `store/privacy-policy.md` (approved 22 Dec).
 - 22 Dec: pre-launch review (Claude Duet). Fixes on branch
   `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
   "Download all" Stop or Pause then a quick restart no longer runs two
@@ -37,6 +39,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   Dependabot alerts.
 
 ## Done
+- 22 Dec (PR #90, for code 38): privacy policy inside the app, in Settings,
+  and a corrections email in About the texts, both with tappable links
+  (D89, approved by Nabarun).
 - 22 Dec: gentler verse picks (D88): 9 swaps in Feelings, 18 in the daily
   verse. Approved by Nabarun; goes in the next build.
 - 19 to 20 Dec, all merged (checked on GitHub 22 Dec): D80 review

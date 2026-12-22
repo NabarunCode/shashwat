@@ -1565,7 +1565,6 @@ way Previous does (starts on the verse after it and slides left); with
 Remove animations it jumps. test/passage_slide_test.dart. He approved PR
 87 and this in chat ("Approved everything").
 
-
 ### D88. The app never picks a verse that can hurt on its own (22 Dec 2026)
 Approved by Nabarun in chat on 22 Dec ("approved"), from the approval sheet
 of 27 replacements. Nabarun, 22 Dec: 2.3 under Tired and 16.21 under Angry
@@ -1585,3 +1584,25 @@ app's own picks change (Feelings, the daily verse and so the reminder).
   13.27, 8.5 to 8.14, 8.6 to 8.22, 11.32 to 13.17, 11.33 to 13.33, 16.21
   to 17.16, 18.48 to 18.26, 18.58 to 18.57.
 - test/gentle_picks_test.dart fails if a listed verse is picked again.
+
+### D89. Privacy policy inside the app (22 Dec 2026)
+Approved by Nabarun on 22 Dec (card in chat), pictures and text.
+Google Play's User Data policy asks every app for a privacy policy link in
+Play Console "and a privacy policy link or text within the app itself",
+also when the app collects nothing
+(support.google.com/googleplay/android-developer/answer/10144311, read
+22 Dec 2026). The app had none.
+- A "Privacy policy" row in Settings, last, under "About the texts", same
+  row style. It opens the full text in English, Hindi or Bengali, bundled,
+  so it works offline and needs no web address in the app.
+- The text covers Listen (our server on Cloudflare, which receives the IP
+  address), the Google Play update check, helplines, sharing, the reminder
+  and what stays on the phone. No analytics, no tracking, as promised.
+- `store/privacy-policy.md` is the text for the hosted page. A test keeps
+  the English in the app the same, so change both together.
+- "About the texts" gains one line under "Faithful and Plain": where to
+  write about a mistake (the app's email), because the translation is still
+  a draft under review.
+- The email and findahelpline.com are links (teal, underlined; Nabarun, 22
+  Dec: "the email is not hyperlinked"). A tap opens the mail app or the
+  browser; with neither on the phone, the address is copied and a line says so.
