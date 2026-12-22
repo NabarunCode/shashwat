@@ -55,10 +55,14 @@ void main() {
     final icon = RegExp(r"androidNotificationIcon: 'drawable/(\w+)'")
         .firstMatch(media)!
         .group(1)!;
-    expect(
-      File('android/app/src/main/res/drawable/$icon.xml').existsSync(),
-      isTrue,
-    );
+    // Made from the app's logo, one per screen density (D91).
+    for (final d in ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
+      expect(
+        File('android/app/src/main/res/drawable-$d/$icon.png').existsSync(),
+        isTrue,
+        reason: d,
+      );
+    }
     final keep = File('android/app/src/main/res/raw/keep.xml')
         .readAsStringSync();
     expect(keep, contains('@drawable/$icon'));
