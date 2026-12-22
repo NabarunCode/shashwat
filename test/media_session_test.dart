@@ -87,4 +87,60 @@ void main() {
     expect(s.controls, [MediaControl.stop]);
     await run;
   });
+
+  test('after Stop a leftover player is cleared, once (D90)', () async {
+    var cleared = 0;
+    final listen = ListenController(
+      store: AudioStore(
+        root: tmp,
+        fetcher: FakeFetcher(
+          serverFiles(['sa-spoken/02/2.47.opus', 'en/02/2.47.opus']),
+        ),
+      ),
+      backend: FakeBackend(verseLength: const Duration(milliseconds: 300)),
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      clearPlayer: () async => cleared++,
+    );
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    await session.stop();
+    await run;
+    expect(cleared, 0);
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    expect(cleared, 1);
+  });
+
+  // D90: release builds drop icons nobody asks to keep, and Android 13 and
+  // later then refuse the whole player. The build of the Play bundle checks
+  // the real file too (tools/check_player_icons.py).
+  test('release builds keep every icon the phone player needs', () {
+    final keep = File(
+      'android/app/src/main/res/raw/keep.xml',
+    ).readAsStringSync();
+    final kept = RegExp(
+      'tools:keep="([^"]*)"',
+    ).firstMatch(keep)!.group(1)!.split(',').map((s) => s.trim());
+    for (final icon in [
+      MediaControl.pause.androidIcon,
+      MediaControl.play.androidIcon,
+      MediaControl.stop.androidIcon,
+      'drawable/ic_stat_listen',
+    ]) {
+      expect(
+        kept.any((k) => RegExp('^${k.replaceAll('*', '.*')}\$').hasMatch('@$icon')),
+        isTrue,
+        reason: '$icon is not in keep.xml',
+      );
+    }
+  });
 }

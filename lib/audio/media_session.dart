@@ -1,15 +1,16 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-import 'audio_store.dart' show debugLog;
 import 'listen_controller.dart';
 
 /// Listen in the phone's media controls (11 Dec 2026): while it plays, the
 /// notification and lock screen show the verse with Pause and Stop, and
 /// Listen keeps playing after leaving the app. A headset button pauses too.
 class ListenMediaSession extends BaseAudioHandler {
-  ListenMediaSession(this.listen, {required this.titleFor}) {
+  ListenMediaSession(this.listen, {required this.titleFor, this.clearPlayer}) {
     listen.addListener(_update);
   }
 
@@ -18,15 +19,49 @@ class ListenMediaSession extends BaseAudioHandler {
   /// The verse's name in the app language, such as "Verse 2.47".
   final String Function(String verseId) titleFor;
 
+  /// Removes the player's notification; null in tests.
+  final Future<void> Function()? clearPlayer;
+
+  /// audio_service's own notification id (AudioService.java).
+  static const _notificationId = 1124;
+
+  /// audio_service removes the player when Listen ends, but on a busy phone
+  /// Android can ignore that while the notification still belongs to the
+  /// playing service, and a dead player stays in the shade (seen once on the
+  /// Android 13 emulator, D90). Ask again once things have settled.
+  void _clearLeftover() {
+    final clear = clearPlayer;
+    if (clear == null) return;
+    Timer(const Duration(seconds: 1), () async {
+      if (listen.status != ListenStatus.idle) return;
+      try {
+        await clear();
+      } catch (e) {
+        debugPrint('media controls not cleared: $e');
+      }
+    });
+  }
+
   /// Wires Listen to the phone's media controls. Without them (an error,
   /// or tests) Listen still plays inside the app as before.
   static Future<ListenMediaSession?> start(
     ListenController listen, {
     required String Function(String verseId) titleFor,
   }) async {
+    // Android refusing the player is not thrown at us: audio_service only
+    // reports it here, and Listen plays on with no controls. Say so in the
+    // phone's log, in release builds too (D90).
+    AudioService.asyncError.listen(
+      (e) => debugPrint('media controls failed: $e'),
+    );
     try {
       return await AudioService.init(
-        builder: () => ListenMediaSession(listen, titleFor: titleFor),
+        builder: () => ListenMediaSession(
+          listen,
+          titleFor: titleFor,
+          clearPlayer: () =>
+              FlutterLocalNotificationsPlugin().cancel(id: _notificationId),
+        ),
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'in.shashwat.gita.listen',
           androidNotificationChannelName: 'Listen',
@@ -35,7 +70,7 @@ class ListenMediaSession extends BaseAudioHandler {
         ),
       );
     } catch (e) {
-      debugLog('media controls unavailable: $e');
+      debugPrint('media controls unavailable: $e');
       return null;
     }
   }
@@ -45,6 +80,7 @@ class ListenMediaSession extends BaseAudioHandler {
   void _update() {
     final s = listen.status;
     if (s == ListenStatus.idle) {
+      if (_shownVerse != null) _clearLeftover();
       _shownVerse = null;
       playbackState.add(
         playbackState.value.copyWith(

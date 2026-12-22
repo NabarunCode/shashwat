@@ -1606,3 +1606,26 @@ also when the app collects nothing
 - The email and findahelpline.com are links (teal, underlined; Nabarun, 22
   Dec: "the email is not hyperlinked"). A tap opens the mail app or the
   browser; with neither on the phone, the address is copied and a line says so.
+
+### D90. The phone's Listen player must be proven on a release build (22 Dec 2026)
+Nabarun found on 22 Dec that Listen played on after Home, but the
+notification shade and lock screen showed no player, so it could not be
+stopped from there. D47 had promised both.
+- Cause: release builds drop icons that no code visibly uses. audio_service
+  finds its Pause, Play and Stop icons by name, so they were dropped (code
+  38's bundle has none of the three; earlier codes not checked). From
+  Android 13 a Stop button without an icon makes Android refuse the player
+  update, audio_service reports that only on a side channel, and Listen
+  plays on with no controls. Debug builds keep the icons, so no test saw it.
+- Fix: `res/raw/keep.xml` keeps `audio_service_*`; a refused player is now
+  written to the phone's log. A second after Listen ends, the app clears the
+  player again: on a busy Android 13 emulator one stayed after Stop.
+- Proof, 22 Dec, release build on Android 13 and 16 emulators: without the
+  icons no player anywhere, notifications on or off, and the log says "You
+  must specify an icon resource id". With them, Pause, Play and Stop work
+  in the shade and on the lock screen, also with notifications off.
+- Checks: a test on every app PR (test/media_session_test.dart); the Play
+  bundle build stops if an icon is missing (tools/check_player_icons.py);
+  every emulator run presses Pause, Play and Stop in the shade and on the
+  lock screen of a release build, on Android 13 and 16, with notifications
+  off and on (tools/player_test.sh; suite "player" runs only that).

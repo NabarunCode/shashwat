@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- While Listen plays, the notification shade and lock screen now show the verse with Pause and Stop.
 
 ## 1.1.60 (code 38), 22 Dec 2026
 - Feelings and the daily verse now choose gentler verses for a hard day. The full Gita is unchanged.
