@@ -8,6 +8,12 @@
 # buttons it could not reach. "scenarios" runs the older fixed walk-through
 # (integration_test/scenarios.dart) instead.
 #
+# Every run also checks the phone's Listen player (D90) on the release build:
+# Pause, Play and Stop pressed in the notification shade and on the lock
+# screen, with notifications off and on (tools/player_test.sh). It must be a
+# release build: the 22 Dec 2026 fault did not exist in debug builds.
+# "player" runs only this part.
+#
 # Gate: off while the robot is being stabilised (Nabarun, 11 Dec 2026: no
 # failure emails, and a gate only after several green runs in a row). With
 # gate off, problems are printed in the run summary and the log, and a broken
@@ -31,9 +37,9 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: 'robot (tap every button) or scenarios (fixed walk)'
+        description: 'robot (tap every button), scenarios (fixed walk) or player (Listen controls only)'
         type: choice
-        options: [robot, scenarios]
+        options: [robot, scenarios, player]
         default: robot
       gate:
         description: 'Fail the run on problems (only once stable)'
@@ -54,6 +60,7 @@ concurrency:
 
 jobs:
   emulator:
+    if: inputs.suite != 'player'
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -193,5 +200,120 @@ jobs:
         with:
           name: emulator-${{ matrix.name }}-${{ github.run_number }}
           path: build/emulator/${{ matrix.name }}
+          retention-days: 14
+          if-no-files-found: warn
+
+  # The Listen player in the notification shade and on the lock screen (D90).
+  player:
+    name: listen-player-android-${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: ${{ !inputs.gate }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # 33 is Android 13, the first with today's player rules; 36 is
+        # Android 16, as on Nabarun's phones.
+        api: [33, 36]
+    steps:
+      - uses: actions/checkout@v5
+
+      # The emulator's data partition needs about 7.4 GB, and the app build
+      # before it (cold-start APK) takes several more. Remove preinstalled
+      # tools this job never uses, or the emulator cannot start ("Not enough
+      # space to create userdata partition").
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL /usr/share/swift \
+            /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /opt/az \
+            /opt/google /usr/local/julia* /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/go \
+            /opt/hostedtoolcache/Ruby /usr/local/aws-cli /usr/local/aws-sam-cli
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+
+      - name: Enable hardware acceleration (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Keep Gradle's downloads between runs: run 3 (11 Dec) failed when
+      # Maven Central answered "429 Too Many Requests" mid-build.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+
+      - run: flutter pub get
+
+      # The app build needs CMake 3.22.1 (a plugin's native code). Gradle
+      # downloads it mid-build with no retry, and one corrupt download failed
+      # a run; install it up front and retry if the download is bad.
+      - name: Install CMake for the Android build
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          sdkm="$(command -v sdkmanager || echo "$sdk/cmdline-tools/latest/bin/sdkmanager")"
+          for i in 1 2 3; do
+            yes | "$sdkm" --install 'cmake;3.22.1' > /dev/null \
+              && [ -x "$sdk/cmake/3.22.1/bin/cmake" ] && break
+            echo "CMake install attempt $i failed, retrying"
+            rm -rf "$sdk/cmake/3.22.1"
+            sleep 10
+          done
+          "$sdk/cmake/3.22.1/bin/cmake" --version
+
+      - name: Build the release app
+        run: |
+          for wait in 0 60 180; do
+            sleep "$wait"
+            flutter build apk --release --no-pub --target-platform android-x64 && break
+            echo "Build attempt failed; retrying after a pause"
+          done
+          cp build/app/outputs/flutter-apk/app-release.apk build/player.apk
+          (cd android && ./gradlew --stop) || true
+
+      - name: Press the player's buttons on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          disk-size: 4096M
+          script: tools/player_test.sh android-${{ matrix.api }}
+
+      - name: Findings into the run summary
+        if: always()
+        run: |
+          f=build/emulator/player-android-${{ matrix.api }}/player.txt
+          {
+            echo "### Listen player on Android API ${{ matrix.api }}"
+            echo '```'
+            cat "$f" || echo "PLAYER FAIL the check did not run"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Print screenshots into the log (for review from Claude sessions)
+        if: always()
+        run: |
+          pip install --quiet pillow
+          python3 tools/log_screens.py build/emulator/player-android-${{ matrix.api }}
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: player-android-${{ matrix.api }}-${{ github.run_number }}
+          path: build/emulator/player-android-${{ matrix.api }}
           retention-days: 14
           if-no-files-found: warn

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/foundation.dart';
 
-import 'audio_store.dart' show debugLog;
 import 'listen_controller.dart';
 
 /// Listen in the phone's media controls (11 Dec 2026): while it plays, the
@@ -24,6 +24,12 @@ class ListenMediaSession extends BaseAudioHandler {
     ListenController listen, {
     required String Function(String verseId) titleFor,
   }) async {
+    // Android refusing the player is not thrown at us: audio_service only
+    // reports it here, and Listen plays on with no controls. Say so in the
+    // phone's log, in release builds too (D90).
+    AudioService.asyncError.listen(
+      (e) => debugPrint('media controls failed: $e'),
+    );
     try {
       return await AudioService.init(
         builder: () => ListenMediaSession(listen, titleFor: titleFor),
@@ -35,7 +41,7 @@ class ListenMediaSession extends BaseAudioHandler {
         ),
       );
     } catch (e) {
-      debugLog('media controls unavailable: $e');
+      debugPrint('media controls unavailable: $e');
       return null;
     }
   }
