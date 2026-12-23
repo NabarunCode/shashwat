@@ -22,13 +22,18 @@ import 'support/ui_harness.dart';
 String _file(String dir, String id) =>
     '$dir/${id.split('.').first.padLeft(2, '0')}/$id.opus';
 
-Future<ListenController> _start(WidgetTester t, String mode) async {
+Future<ListenController> _start(
+  WidgetTester t,
+  String mode, {
+  bool? playsOn,
+}) async {
   t.view.physicalSize = Phone.normal.size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   SharedPreferences.setMockInitialValues({
     'swipe_hint_seen': true,
     ...readerPrefs(mode: mode, lang: 'en', dark: false),
+    'listen_continuously': ?playsOn,
   });
   final state = AppState(
     await SharedPreferences.getInstance(),
@@ -108,8 +113,9 @@ void main() {
     });
   }
 
+  // With "Listen continuously" switched off (on by default since D98).
   testWidgets('Simple home: Next stops Listen (the reference)', (t) async {
-    final listen = await _start(t, 'simple');
+    final listen = await _start(t, 'simple', playsOn: false);
     await _play(t, listen);
     await _tap(t, find.byType(BigButton).last);
     expect(listen.status, ListenStatus.idle);

@@ -559,6 +559,7 @@ class AudioStore {
     bool Function()? cancelled,
     Future<void> Function()? waitTurn,
     int workers = 1,
+    bool usePacks = true,
   }) async {
     final all = paths.toList();
     final list = <String>[];
@@ -574,7 +575,10 @@ class AudioStore {
     }
     if (done > 0) onProgress?.call(done, all.length);
     // Jobs in order of first need: a chapter pack, or one file.
-    final packs = _manifest?.packs ?? const {};
+    // A pack is the whole chapter: never for the few verses fetched ahead
+    // on mobile data (review H6; found 23 Dec, a tap there fetched both
+    // chapter packs, about 1.5 MB).
+    final packs = usePacks ? _manifest?.packs ?? const {} : const {};
     final byPack = <String, List<String>>{};
     for (final p in list) {
       final k = packKeyOf(p);

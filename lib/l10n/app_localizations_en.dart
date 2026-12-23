@@ -821,7 +821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintListenOn =>
-      'Listen can play on, verse after verse. Turn it on in Settings.';
+      'Listen plays on, verse after verse, to the end of the chapter. You can turn this off in Settings.';
 
   @override
   String playerMinutesLeft(String minutes) {

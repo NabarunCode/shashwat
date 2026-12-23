@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- "Listen continuously" is now on from the start: Listen plays on to the end of the chapter. You can turn it off in Settings. On mobile data, Listen now fetches only the next few verses, as it should.
 
 ## 1.1.68 (code 43), 23 Dec 2026
 - Listen can now play a whole chapter, verse after verse, with a sleep timer: tap "Listen to this chapter", or turn on "Listen continuously" in Settings.

@@ -157,7 +157,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 │     permission refused: switch stays off + one saffron line
 ├── Light or dark: Phone · Dark · Light
 ├── Sanskrit reading: Spoken · Chanted   (D39, D42; Spoken default)
-├── Listen continuously [switch]   (D93; off by default)
+├── Listen continuously [switch]   (D93; on by default, D98)
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
 ├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" / "Wi-Fi only." + space used;
 │     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop)
@@ -428,9 +428,10 @@ a screen, never while audio plays, never while the swipe hint is up.
 - **Language** (অ A अ): from the second open, S2 or S3.
 - **Listen continuously** (D93): above the big Listen button (bubble above
   targets in the lower half, rounded-rectangle ring, scale 1.08), after a
-  verse was heard to the end, while the switch is off; only where that
-  Listen button plays on (not on today's verse in Simple view). Copy:
-  "Listen can play on, verse after verse. Turn it on in Settings."
+  verse was heard to the end, while the switch is on by default and the
+  reader never set it (D98); only where that Listen button plays on (not on
+  today's verse in Simple view). Copy: "Listen plays on, verse after verse,
+  to the end of the chapter. You can turn this off in Settings."
 - Look: a teal ring pulses around the button (still ring with "Remove
   animations"), and a bubble with a small pointer sits under the header:
   surface fill, teal 1.5 dp edge, 16 px (19 px in Simple) semi-bold, at

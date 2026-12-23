@@ -819,7 +819,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hintListenOn =>
-      'শোনা একটানা চলতে পারে, শ্লোকের পর শ্লোক। সেটিংসে চালু করুন।';
+      'শুনুন চাপলে অধ্যায়ের শেষ পর্যন্ত একটার পর একটা শ্লোক চলতে থাকে। চাইলে সেটিংসে বন্ধ করতে পারেন।';
 
   @override
   String playerMinutesLeft(String minutes) {

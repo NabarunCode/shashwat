@@ -23,6 +23,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For the release after code 43: "Listen continuously" on by default (D98),
+  tip reworded, mobile data no longer pulls whole chapter packs; draft PR,
+  waiting for Nabarun's OK on the pictures (project files
+  play-on/default-on/).
 - For code 43: continuous listening with its sleep timer (D93), built on
   branch `claude/project-thread-zwoglm`: Settings switch, "Listen to this
   chapter", the split Listen button with time left and the moon, the

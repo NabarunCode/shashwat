@@ -19,6 +19,7 @@ import 'package:shashwat/reminder/reminder.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/state/app_state.dart';
 
+import 'audio_packs_test.dart' as packs;
 import 'support/ui_harness.dart';
 
 class FakeDevice extends DeviceChecks {
@@ -323,6 +324,28 @@ void main() {
           if (p.endsWith('.opus')) p.split('/').last,
       };
       expect(verses, {'2.3.opus', '2.4.opus', '2.5.opus', '2.6.opus'});
+    });
+
+    // Found 23 Dec: with chapter packs (D74) on the server, the next 3
+    // verses came as both whole chapter packs, about 1.5 MB.
+    test('on mobile data no chapter pack either (H6, D74)', () async {
+      final ids = [for (var v = 1; v <= 30; v++) '2.$v'];
+      final fetch = SlowFetcher(
+        packs.server([
+          for (final id in ids) ...[
+            verseFile('sa-spoken', id),
+            verseFile('en', id),
+          ],
+        ]),
+      );
+      final c = controller(fetch, FakeDevice(wifi: false), verses: 30);
+      await listenTo(c, '2.3');
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      expect(fetch.asked.where((p) => p.startsWith('packs/')), isEmpty);
+      expect({
+        for (final p in fetch.asked)
+          if (p.endsWith('.opus')) p.split('/').last,
+      }, {'2.3.opus', '2.4.opus', '2.5.opus', '2.6.opus'});
     });
 
     test('a tap while "Getting audio" stops it (M4)', () async {

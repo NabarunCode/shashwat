@@ -1440,6 +1440,7 @@ class ListenController extends ChangeNotifier {
     await store.fetchMissing(
       _prefetchList,
       workers: 2,
+      usePacks: wifi,
       waitTurn: () async {
         await _waitTurn();
         // Wi-Fi gone mid-way: stop rather than go on over mobile data.
