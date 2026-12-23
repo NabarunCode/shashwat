@@ -1082,6 +1082,14 @@ class ListenController extends ChangeNotifier {
     final bed = manifest?.bed;
     // Already playing: Next was pressed, and it carries on.
     if (bed == null || !settings.bedOn || _bedPlaying) return;
+    // Still being started for the page before (playing on, D93, or a quick
+    // second tap): wait for that, so the tanpura never begins twice.
+    while (_bedStarting != null) {
+      await _bedStarting;
+      if (_bedPlaying) return;
+    }
+    final starting = Completer<void>();
+    _bedStarting = starting.future;
     try {
       final f = await store.ensure(bed);
       if (run != _run || _status != ListenStatus.playing) return;
@@ -1095,8 +1103,13 @@ class ListenController extends ChangeNotifier {
       // Saved audio deleted or the disk full mid-download: carry on
       // without the track instead of an unhandled error.
       debugLog('listen: background track not saved: $e');
+    } finally {
+      _bedStarting = null;
+      starting.complete();
     }
   }
+
+  Future<void>? _bedStarting;
 
   /// Listen taps in progress; the background chapter download waits for 0.
   int _foreground = 0;

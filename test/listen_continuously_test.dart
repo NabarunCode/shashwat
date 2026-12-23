@@ -41,12 +41,13 @@ void main() {
   ];
 
   ({ListenController listen, BedBackend backend, List<int> turned})
-  setUpListen() {
+  setUpListen({Set<String> slow = const {}}) {
     final backend = BedBackend();
     final listen = ListenController(
       store: AudioStore(
         root: tmp,
-        fetcher: FakeFetcher(
+        fetcher: _SlowFor(
+          slow,
           serverFiles([
             for (final id in ids) ...[
               verseFile('sa-spoken', id),
@@ -87,6 +88,24 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 10));
     }
   }
+
+  // Seen on GitHub's slow machines: the tanpura still downloading when the
+  // next page began, so it started twice.
+  test('a slow tanpura starts once for the whole session', () async {
+    final (:listen, :backend, :turned) = setUpListen(
+      slow: {'bed/tanpura.opus'},
+    );
+    await listen.toggle(
+      pages.first,
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = true,
+      turn: turnFor(listen, turned),
+      playOn: const PlayOn(),
+    );
+    await idle(listen);
+    expect(turned, [1, 2]);
+    expect(backend.bedStarts, lessThanOrEqualTo(1));
+  });
 
   test('plays on page after page and stops where the chapter ends', () async {
     final (:listen, :backend, :turned) = setUpListen();
@@ -252,4 +271,21 @@ void main() {
     expect(heardVerses(backend), containsAllInOrder(['2.70', '2.72']));
     expect(heardVerses(backend), isNot(contains('3.1')));
   });
+}
+
+/// Serves [slow] paths only after the others, like a slow connection.
+class _SlowFor extends FakeFetcher {
+  _SlowFor(this.slow, super.files);
+  final Set<String> slow;
+
+  @override
+  Future<List<int>> get(
+    String path, {
+    void Function(int received)? onBytes,
+  }) async {
+    if (slow.contains(path)) {
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+    }
+    return super.get(path, onBytes: onBytes);
+  }
 }
