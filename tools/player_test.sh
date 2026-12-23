@@ -308,7 +308,11 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     else say "note: Android rang without taking the sound"; fi
     [ $wait = 1 ] && shot "call"
     adb shell input keyevent KEYCODE_CALL
-    sleep 3
+    # Answering can take a few seconds.
+    for _ in 1 2 3 4 5 6 7 8; do
+      sleep 1
+      adb shell dumpsys telephony.registry | grep -q "mCallState=2" && break
+    done
     adb shell dumpsys telephony.registry | grep -q "mCallState=2" \
       || say "FAIL the test call was not answered"
     expect_sound "an answered call pauses Listen" off

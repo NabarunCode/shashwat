@@ -1704,6 +1704,10 @@ Updates D47.
   approved the chapter's name all the same (23 Dec).
 - Two updates sent to the phone's player close together could arrive in the
   wrong order and lose the verse's length, so they are spaced 300 ms apart.
+- Calls: Listen pauses when Android says the ringing or the call has taken
+  the sound, and carries on after. A phone that rings without sound takes
+  nothing, so Listen plays until the call is answered (seen on Android 13
+  and 16 test phones).
 - Why the tests missed it: they pressed only the buttons we had listed, and
   nobody compared the player with what any audio player does. Our own
   pictures of it had no moving bar either.
