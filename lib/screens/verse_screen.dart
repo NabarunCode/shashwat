@@ -285,7 +285,14 @@ class _VerseScreenState extends State<VerseScreen> {
                   VerseControls(
                     onPrev: _page > 0 ? () => _go(-1) : null,
                     onNext: _page < _pages.length - 1 ? () => _go(1) : null,
-                    listen: ListenButton(big: true, group: group, turn: _turn),
+                    listen: ListenButton(
+                      big: true,
+                      group: group,
+                      turn: _turn,
+                      // A list (Feelings, favourites, a passage) plays to
+                      // its end; a chapter stops where it ends (D93).
+                      playOn: PlayOn(chapterStops: widget.within == null),
+                    ),
                   ),
                   // The view link under Listen (D71, D73); at big text or
                   // on a short phone it ends the page instead (D68).

@@ -780,4 +780,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addressCopied => 'Address copied';
+
+  @override
+  String get listenContinuously => 'Listen continuously';
+
+  @override
+  String get listenContinuouslyHint =>
+      'Plays on, verse after verse, to the end of the chapter. Off: one verse each time.';
+
+  @override
+  String minutesLeft(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get sleepTimerTitle => 'When should Listen stop?';
+
+  @override
+  String get stopAtChapterEnd => 'At the end of the chapter';
+
+  @override
+  String stopInMinutes(String minutes) {
+    return 'In $minutes minutes';
+  }
+
+  @override
+  String get stopInHour => 'In 1 hour';
+
+  @override
+  String get stopSheetNote =>
+      'The verse playing always finishes, then the tanpura fades out.';
+
+  @override
+  String get listenChapter => 'Listen to this chapter';
+
+  @override
+  String listenChapterAbout(String minutes, String size) {
+    return 'About $minutes min · $size';
+  }
+
+  @override
+  String get hintListenOn =>
+      'Listen can play on, verse after verse. Turn it on in Settings.';
+
+  @override
+  String playerMinutesLeft(String minutes) {
+    return '$minutes min left · Shashwat';
+  }
 }

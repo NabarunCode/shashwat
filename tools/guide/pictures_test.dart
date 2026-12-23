@@ -415,9 +415,7 @@ void main() {
     await snap(t, 'favourites');
     await t.pageBack();
     await t.pumpAndSettle();
-    await tapKey(t, 'chapter-2');
-    await snap(t, 'chapter-page');
-    await t.pageBack();
+    // The chapter page is pictured with its Listen button (chapter-listen).
     await t.pumpAndSettle();
     await t.drag(
       find.byType(ListView).hitTestable().first,
@@ -554,6 +552,74 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     await snap(t, 'listen-paused');
     await playing.stop();
+  });
+
+  // Continuous listening (D93): files the size of the real chapter 2 (about
+  // 34 KB each), so the minutes and megabytes on screen are true to life.
+  Map<String, List<int>> realSized(List<String> paths) {
+    final files = <String, List<int>>{
+      for (final p in paths)
+        p: [...utf8.encode('audio of $p'), ...List.filled(34000, 0)],
+    };
+    files['manifest.json'] = utf8.encode(
+      jsonEncode({
+        'files': {
+          for (final e in files.entries)
+            e.key: [e.value.length, AudioStore.shortHash(e.value)],
+        },
+      }),
+    );
+    return files;
+  }
+
+  testWidgets('Listen continuously: the button, the timer, the chapter', (
+    t,
+  ) async {
+    final files = realSized([
+      for (var v = 1; v <= 72; v++)
+        for (final s in ['sa-spoken', 'en']) '$s/02/2.$v.opus',
+    ]);
+    final playing = listenWith(FakeFetcher(files));
+    await start(
+      t,
+      reader('simple', {'listen_continuously': true}),
+      listen: playing,
+    );
+    await t.runAsync(() async => t.tap(find.byType(ListenButton)));
+    await turns(t);
+    expect(playing.playingOn, isTrue);
+    await snap(
+      t,
+      'listen-on',
+      marks: {
+        1: find.byKey(const ValueKey('listen-pause')),
+        2: find.byKey(const ValueKey('sleep-timer')),
+      },
+    );
+    await t.tap(find.byKey(const ValueKey('sleep-timer')));
+    await t.pumpAndSettle();
+    await snap(t, 'listen-timer');
+    await t.tap(find.byKey(const ValueKey('stop-chapter')));
+    await t.pumpAndSettle();
+    await playing.stop();
+
+    tmp = Directory.systemTemp.createTempSync('guide');
+    final chapter = listenWith(FakeFetcher(files));
+    await start(t, reader('full'), listen: chapter);
+    await t.tap(find.byType(NavigationDestination).at(1));
+    await t.pumpAndSettle();
+    await tapKey(t, 'chapter-2');
+    for (var i = 0; i < 10; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await t.pump();
+    }
+    await snap(
+      t,
+      'chapter-listen',
+      marks: {1: find.byKey(const ValueKey('listen-chapter'))},
+    );
   });
 
   testWidgets('Listen notes', (t) async {

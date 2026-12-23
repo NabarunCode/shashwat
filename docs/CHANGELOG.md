@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Listen can now play a whole chapter, verse after verse, with a sleep timer: tap "Listen to this chapter", or turn on "Listen continuously" in Settings.
 - Once a call or pulling out your headphones has paused Listen, only you or the end of the call can start it again.
 
 ## 1.1.65 (code 42), 23 Dec 2026

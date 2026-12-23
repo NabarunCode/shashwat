@@ -520,5 +520,49 @@
   "privacyChangesBody": "If this policy changes, we will update this page and the date at the top.",
   "privacyContactTitle": "Contact",
   "privacyContactBody": "Questions about privacy: shashwatgitaapp@gmail.com. If you write to us, we use your email address only to reply. Ask us at any time and we will delete your message.",
-  "addressCopied": "Address copied"
+  "addressCopied": "Address copied",
+  "listenContinuously": "Listen continuously",
+  "listenContinuouslyHint": "Plays on, verse after verse, to the end of the chapter. Off: one verse each time.",
+  "minutesLeft": "{minutes} min",
+  "@minutesLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepTimerTitle": "When should Listen stop?",
+  "stopAtChapterEnd": "At the end of the chapter",
+  "stopInMinutes": "In {minutes} minutes",
+  "@stopInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "stopInHour": "In 1 hour",
+  "stopSheetNote": "The verse playing always finishes, then the tanpura fades out.",
+  "listenChapter": "Listen to this chapter",
+  "listenChapterAbout": "About {minutes} min · {size}",
+  "@listenChapterAbout": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "hintListenOn": "Listen can play on, verse after verse. Turn it on in Settings.",
+  "playerMinutesLeft": "{minutes} min left · Shashwat",
+  "@playerMinutesLeft": {
+    "description": "Second line of the phone's player while Listen plays on (D93).",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  }
 }

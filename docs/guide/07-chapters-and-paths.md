@@ -3,7 +3,7 @@
 **You will learn:** how to find any verse, what a passage is, and how the two
 reading paths differ.
 
-<img src="img/chapters-simple.jpg" width="230" alt="The list of chapters in Simple view"> <img src="img/read-parts.jpg" width="230" alt="The Read section in Full view, numbered 1 to 5"> <img src="img/chapter-page.jpg" width="230" alt="The page of chapter 2">
+<img src="img/chapters-simple.jpg" width="230" alt="The list of chapters in Simple view"> <img src="img/read-parts.jpg" width="230" alt="The Read section in Full view, numbered 1 to 5"> <img src="img/chapter-listen.jpg" width="230" alt="The page of chapter 2, with Listen to this chapter at the top">
 
 *Left: the list of chapters in Simple view. Middle: the same list in Full view.
 Right: the page of one chapter.*
@@ -24,7 +24,10 @@ The Bhagavad Gita has 18 chapters. To see them, tap **Chapters** in Simple view 
 
 ## The page of a chapter
 Tap a chapter to open its page. At the top, one sentence tells you what happens in
-the chapter. Below it is a list of the verses. Each row shows the verse number, the
+the chapter. Under it is a button, **Listen to this chapter**, which reads the whole
+chapter aloud, verse after verse, and shows about how long that takes and how much
+it downloads, for example "About 22 min · 4.5 MB". [Lesson 11](11-listen.md)
+explains it. Below the button is a list of the verses. Each row shows the verse number, the
 beginning of the meaning, and the first line of the Sanskrit.
 
 - An **orange number** means that you have read the verse. A **teal number** means

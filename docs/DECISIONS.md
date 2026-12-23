@@ -1237,7 +1237,9 @@ before/after pictures, he chose "Yes, every verse screen" (decision card).
   allow-list gains one line: the view link shows the same verse on purpose.
 - Updates D44 and D55.
 
-### D93. Continuous listening: planned for after launch, not built (23 Dec 2026)
+### D93. Continuous listening, with a sleep timer (23 Dec 2026)
+Now: built for testers in code 43 (his "Yes", 23 Dec, replacing "after
+launch"); see the build notes at the end of this entry.
 Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
 - "Listen continuously", a Settings switch, off by default.
 - Announced by a first-use tip (D41), with at most 2 tips per launch.
@@ -1264,7 +1266,24 @@ Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
   default), 15, 30 or 60 minutes, as big rows; one tap picks and closes it.
   No extra line above the buttons: this replaces the 19 Dec "Stops after
   this verse" line idea and covers play on with a sleep timer.
-Nothing is left open. Still to be built after launch.
+Nothing is left open.
+
+Build notes (23 Dec, for code 43):
+- Built now for testers (his "Yes" via the project chat, 23 Dec), not after
+  launch. The public launch stays on code 42 unless 43 runs cleanly.
+- Phone's player during a session (his pick "A", 23 Dec): D92's per-verse
+  draggable bar stays; the second line reads "18 min left · Shashwat"
+  (Hindi and Bengali alike) instead of "Shashwat · Bhagavad Gita", updated
+  once a minute. One verse at a time keeps the app line. Not chosen: one bar
+  for the whole chapter.
+- The tip shows once, above the Listen button, after a verse was heard to
+  the end, while the switch is off, and only where that button plays on
+  (never on today's verse in Simple view, which plays one verse).
+- Moving to another verse while playing on carries on from there with the
+  same timer. A list opened from Feelings or Favourites stops at its end.
+- The sleep timer is not remembered after Listen stops.
+- Tests: test/listen_continuously_test.dart,
+  test/listen_continuously_widget_test.dart, test/media_session_test.dart.
 
 ### D94. Every change also goes into the manual (23 Dec 2026, standing rule)
 Nabarun, 23 Dec: "each and every change in any decision, any new feature,

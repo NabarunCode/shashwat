@@ -432,6 +432,92 @@ void main() {
     await run;
   });
 
+  test(
+    'while Listen plays on, the line under the verse shows time left (D93)',
+    () async {
+      final ids = ['2.47', '2.48'];
+      final paths = [
+        for (final id in ids) ...['sa-spoken/02/$id.opus', 'en/02/$id.opus'],
+      ];
+      final listen = ListenController(
+        store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
+        backend: FakeBackend(verseLength: const Duration(milliseconds: 300)),
+        chapterVerseIds: (_) => ids,
+      );
+      final session = ListenMediaSession(
+        listen,
+        titleFor: (id) => 'Verse $id',
+        appLine: () => 'Shashwat · Bhagavad Gita',
+        sessionLine: (m) => '$m min left · Shashwat',
+      );
+      var shown = [verse('2.47')];
+      final run = listen.toggle(
+        shown,
+        lang: ContentLanguage.en,
+        settings: Settings()..bedOn = false,
+        turn: (group, step, {look = false}) {
+          final i = ids.indexOf(group.first.id) + step;
+          if (i < 0 || i >= ids.length) return null;
+          final next = [verse(ids[i])];
+          if (!look) shown = next;
+          return next;
+        },
+        playOn: const PlayOn(),
+      );
+      while (listen.status != ListenStatus.playing) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      expect(listen.playingOn, isTrue);
+      // The player is sent at most every itemGap.
+      await Future<void>.delayed(ListenMediaSession.itemGap * 1.5);
+      expect(
+        session.mediaItem.value!.artist,
+        matches(r'^\d+ min left · Shashwat$'),
+      );
+      // The bar stays the verse's own (D92).
+      expect(session.mediaItem.value!.title, 'Verse 2.47');
+      await run;
+      expect(listen.status, ListenStatus.idle);
+    },
+  );
+
+  test('one verse at a time keeps the app line', () async {
+    final listen = ListenController(
+      store: AudioStore(
+        root: tmp,
+        fetcher: FakeFetcher(
+          serverFiles(['sa-spoken/02/2.47.opus', 'en/02/2.47.opus']),
+        ),
+      ),
+      backend: FakeBackend(verseLength: const Duration(milliseconds: 300)),
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat · Bhagavad Gita',
+      sessionLine: (m) => '$m min left · Shashwat',
+    );
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(session.mediaItem.value!.artist, 'Shashwat · Bhagavad Gita');
+    await run;
+  });
+
+  test('the time-left line names the app in every language (D93)', () {
+    for (final code in ['en', 'hi', 'bn']) {
+      final l10n = lookupAppLocalizations(Locale(code));
+      expect(l10n.playerMinutesLeft('18'), contains('18'));
+      expect(l10n.playerMinutesLeft('18'), endsWith(l10n.appName));
+    }
+  });
+
   test('the player names the app in every language (D91)', () {
     for (final code in ['en', 'hi', 'bn']) {
       final l10n = lookupAppLocalizations(Locale(code));

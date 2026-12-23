@@ -1404,6 +1404,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Address copied'**
   String get addressCopied;
+
+  /// No description provided for @listenContinuously.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen continuously'**
+  String get listenContinuously;
+
+  /// No description provided for @listenContinuouslyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays on, verse after verse, to the end of the chapter. Off: one verse each time.'**
+  String get listenContinuouslyHint;
+
+  /// No description provided for @minutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesLeft(String minutes);
+
+  /// No description provided for @sleepTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When should Listen stop?'**
+  String get sleepTimerTitle;
+
+  /// No description provided for @stopAtChapterEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'At the end of the chapter'**
+  String get stopAtChapterEnd;
+
+  /// No description provided for @stopInMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'In {minutes} minutes'**
+  String stopInMinutes(String minutes);
+
+  /// No description provided for @stopInHour.
+  ///
+  /// In en, this message translates to:
+  /// **'In 1 hour'**
+  String get stopInHour;
+
+  /// No description provided for @stopSheetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The verse playing always finishes, then the tanpura fades out.'**
+  String get stopSheetNote;
+
+  /// No description provided for @listenChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to this chapter'**
+  String get listenChapter;
+
+  /// No description provided for @listenChapterAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min · {size}'**
+  String listenChapterAbout(String minutes, String size);
+
+  /// No description provided for @hintListenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen can play on, verse after verse. Turn it on in Settings.'**
+  String get hintListenOn;
+
+  /// Second line of the phone's player while Listen plays on (D93).
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min left · Shashwat'**
+  String playerMinutesLeft(String minutes);
 }
 
 class _AppLocalizationsDelegate

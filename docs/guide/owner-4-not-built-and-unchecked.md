@@ -6,21 +6,6 @@ build was then code 42, version 1.1.65.
 
 ## Decided, but not in the app yet
 
-### Continuous listening (D93), after the public launch
-Today, Listen stops at the end of the page. With this feature it will continue to the next verse, and
-the page will turn with the voice. This is what we agreed:
-- A switch in Settings, "Listen continuously", turns it on. It is off when the app is installed. A
-  tip tells readers about it, and the app shows at most 2 tips each time it is opened.
-- The page of each chapter gets a button "Listen to this chapter". It downloads the whole chapter,
-  also on mobile data.
-- The tanpura continues between the verses, so that there is no silence. A bar shows how far the
-  whole session has come.
-- Listening stops at the end of the chapter, unless a timer is running. The verse of the day always
-  plays alone.
-- While it plays, the Listen button shows how much time is left, with a line along its edge. A moon
-  beside it opens the question "When should Listen stop?", with the choices end of chapter, 15, 30 or
-  60 minutes. This is the sleep timer, which you approved on 23 December.
-
 ### Everything else
 | What | Where it stands |
 |---|---|

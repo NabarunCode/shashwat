@@ -1,7 +1,8 @@
 # Lesson 11. Listen
 
 **You will learn:** what you hear when you tap Listen, how to pause and
-continue, and what each message on the screen means.
+continue, how to let Listen play on through a chapter with a sleep timer, and what
+each message on the screen means.
 
 Every verse in the app can be read aloud to you. The **Listen** button is at the
 bottom of every verse page, between the Previous and Next buttons, in both
@@ -50,6 +51,7 @@ The Listen button changes to show what is happening.
 | **Getting audio 65%**, with a line filling along the bottom of the button | The app is downloading the recording and has 65% of it | The download is cancelled and nothing is played |
 | **Pause**, on a solid teal button | The verse is being read aloud | The reading pauses where it is |
 | **Resume**, with a play icon | The reading is paused | The reading continues from the place where you paused it |
+| A pause icon with the time left, such as **18 min**, and a moon beside it | Listen is playing on through the chapter (see below) | The left part pauses. The moon opens the sleep timer |
 
 You will see "Getting audio" only when the recording is not on your phone yet.
 Once it has been downloaded, the same verse starts straight away, even without
@@ -68,11 +70,65 @@ You can change two things in Settings.
 If you change the Sanskrit reading while a verse is playing, Listen stops. Tap
 Listen again to hear the verse in the new voice.
 
+## Listening to a whole chapter
+Normally Listen reads one page and stops. It can also play on, verse after verse,
+like a chapter of an audiobook. There are two ways to start this.
+
+- **Listen to this chapter**, at the top of every chapter's page, opens the
+  chapter's first verse and starts reading at once. It also downloads the rest of
+  the chapter in the background, on mobile data too, so that the next verses are
+  ready in time.
+- **Listen continuously**, a switch in Settings, makes every Listen button play
+  on. It is off when you install the app. When it is on, the app downloads the
+  whole chapter on Wi-Fi, and only the next 3 verses at a time on mobile data,
+  unless you allow mobile data under Advanced.
+
+After you have listened to a verse to the end at least once, a tip appears once
+above the Listen button: "Listen can play on, verse after verse. Turn it on in
+Settings." It never appears again, and never while a verse is playing.
+
+<img src="img/listen-on.jpg" width="230" alt="The Listen button shows a pause icon with 8 min, numbered 1, and a moon, numbered 2"> <img src="img/listen-timer.jpg" width="230" alt="The sheet When should Listen stop?">
+
+*Left: Listen is playing on, with 8 minutes left (1) and the sleep timer (2).
+Right: the sleep timer.*
+
+While Listen plays on:
+- When a verse ends, the page slides to the next verse and its picture, and the
+  next verse begins. You do not need to touch anything.
+- The tanpura keeps playing between the verses, so there is no silence. If the
+  next verse is still downloading, the tanpura fills the wait.
+- The Listen button has two parts. The left part (1) shows a pause icon and about
+  how much time is left, and a line along its bottom edge grows as the session
+  goes on. Tap it to pause, and again to continue. The moon (2) opens the sleep
+  timer.
+- It follows the reading path you chose ([lesson 7](07-chapters-and-paths.md)).
+  On the Wisdom path it skips the verses that only tell the story, and the time
+  left counts only the verses it will read.
+
+### When it stops
+- **At the end of the chapter**, unless a sleep timer is running. This is the
+  normal choice.
+- **When the sleep timer runs out.** Tap the moon and choose "In 15 minutes", "In
+  30 minutes" or "In 1 hour". With a timer, Listen carries on into the next
+  chapter until the time is up. You can change the choice at any time while it
+  plays, and the button then shows the timer's time left. The timer is forgotten
+  when Listen stops.
+- **At the end of a list.** A verse opened from Feelings or your Favourites plays
+  on only to the end of that list.
+
+The verse that is playing always finishes. Then the tanpura fades out softly over
+3 seconds, instead of stopping at once.
+
+The verse of the day plays its one verse only, in both views, because it is a
+verse picked for the day and not part of a reading. In Simple view, the same is
+true while today's verse is on the screen. From the next verse on, Listen plays
+on if the switch is on.
+
 ## When Listen stops, pauses or carries on
 
 | What you do, or what happens | What Listen does |
 |---|---|
-| You move to another verse in the app | It stops, and waits for you to tap Listen on the new verse. |
+| You move to another verse in the app | It stops, and waits for you to tap Listen on the new verse. While it plays on through a chapter, it carries on from the verse you moved to, and keeps your sleep timer. |
 | You leave the verse page | It stops. |
 | You change the language, the view or the Sanskrit reading | It stops, so that the next verse is read with your new choice. |
 | You press Home, open another app or lock the phone | It carries on. You can control it from the player that appears in your notifications and on your lock screen ([lesson 12](12-player-and-downloads.md)). |
@@ -80,7 +136,7 @@ Listen again to hear the verse in the new voice.
 | You answer a call, the phone rings aloud, or another app plays sound | It pauses. |
 | You unplug or disconnect your headphones | It pauses, so that the voice does not suddenly come out of the phone's speaker. |
 | You swipe Shashwat away in your list of recent apps | It stops. |
-| It reaches the end of the page | It stops, and the app counts the verse as read. |
+| It reaches the end of the page | The app counts the verse as read. Listen stops, unless it is playing on through a chapter: then the next verse begins. |
 
 While Shashwat is open, the volume buttons on your phone change the volume of
 Listen, not the ringtone, even before you start playing a verse.
@@ -107,3 +163,7 @@ under About the texts.
 Open verse 2.47 and tap Listen. When the English, Hindi or Bengali meaning
 begins, follow the highlighted words with your eyes. Tap Pause halfway through,
 wait a moment, and then tap Resume. The voice continues from the same place.
+
+Then open the page of chapter 12, which is short, and tap **Listen to this
+chapter**. Put the phone down and listen: the pages turn by themselves. Tap the
+moon and choose "In 15 minutes" to try the sleep timer.

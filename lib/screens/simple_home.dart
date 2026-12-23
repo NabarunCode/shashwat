@@ -364,6 +364,15 @@ class _SimpleHomeState extends State<SimpleHome> {
                           big: true,
                           group: group,
                           turn: _turn,
+                          // Today's verse plays one verse only (D93); a
+                          // list opened here stops at its own end.
+                          playOn: group.any((v) => v.id == today.id)
+                              ? null
+                              : PlayOn(
+                                  listEnd: scoped
+                                      ? (next) => !scope.contains(next.first.id)
+                                      : null,
+                                ),
                         ),
                       ),
                       // Chapters and Full view, one tap each, under

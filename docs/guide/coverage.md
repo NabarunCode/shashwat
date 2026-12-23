@@ -26,6 +26,9 @@ DECISIONS.md is missing here.
 | About the texts | [19](19-settings.md) |
 | Privacy policy | [21](21-privacy.md) |
 | Listen button: ready, getting audio, playing, paused | [11](11-listen.md) |
+| Listen playing on: time left, session line, moon, sleep timer sheet, tip | [11](11-listen.md) |
+| Chapter page: Listen to this chapter, minutes and size | [7](07-chapters-and-paths.md), [11](11-listen.md) |
+| Phone's player while playing on: time left on its second line | [12](12-player-and-downloads.md) |
 | Listen messages: low volume, offline, mobile data, failed, part missing | [11](11-listen.md) |
 | Words lighting up | [11](11-listen.md) |
 | Phone player: shade, lock screen, headphones | [12](12-player-and-downloads.md) |
@@ -112,8 +115,8 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `languageLabel`, `phoneLanguage`, `translationMode`, `modeSanskrit`, `modeFaithful`, `modePlain`, `modeClassic`, `translationCredit` | [8](08-languages-and-translations.md) |
 | `textSizeLevel`, `themeLabel`, `themePhone`, `themeDark`, `themeLight` | [9](09-text-size-and-comfort.md) |
 | `pictureLabel` | [10](10-pictures.md) |
-| `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `bedOn`, `bedOnHint`, `bedVolume` | [11](11-listen.md) |
-| `playerAppLine`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadWifiOnly`, `downloadAnyNetwork`, `downloadNeedsWifi`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
+| `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn` | [11](11-listen.md) |
+| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadWifiOnly`, `downloadAnyNetwork`, `downloadNeedsWifi`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
 | `searchHint`, `searchOneVerse`, `searchNone`, `clearSearch` | [13](13-search.md) |
 | `favourites`, `addFavourite`, `removeFavourite`, `favouritesEmpty` | [14](14-favourites.md) |
 | `shareVerse`, `shareTitle`, `shareFailed` | [15](15-share.md) |
@@ -138,6 +141,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `full_sanskrit`, `show_roman` | [5](05-the-verse-screen.md), [19](19-settings.md), [Owner 3](owner-3-where-things-live.md) |
 | `mobile_data`, `mobile_note_seen` | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | `sanskrit_voice`, `bed_on`, `bed_volume` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
+| `listen_continuously`, `listened_count` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
 | `reminder_on`, `reminder_minutes` | [18](18-reminder.md), [Owner 3](owner-3-where-things-live.md) |
 | `last_verse` | [6](06-swiping.md), [Owner 3](owner-3-where-things-live.md) |
 | `favourites` | [14](14-favourites.md), [Owner 3](owner-3-where-things-live.md) |
@@ -244,7 +248,7 @@ has no entry there yet.
 | D90. The phone's Listen player must be proven on a release build | [12](12-player-and-downloads.md), [Owner 2](owner-2-releases.md) |
 | D91. The phone's Listen player looks like Shashwat | [12](12-player-and-downloads.md) |
 | D92. The phone's Listen player: a moving bar, Previous and Next | [12](12-player-and-downloads.md), [Owner 1](owner-1-why.md) |
-| D93. Continuous listening: planned for after launch, not built | [Owner 4](owner-4-not-built-and-unchecked.md) |
+| D93. Continuous listening, with a sleep timer | [11](11-listen.md), [12](12-player-and-downloads.md), [19](19-settings.md) |
 | D94. Every change also goes into the manual | [Owner 2](owner-2-releases.md) |
 | D95. Manual stays exhaustive; the readers' help page is separate | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D96. The "Download all audio" bar shows what is done | [12](12-player-and-downloads.md) |

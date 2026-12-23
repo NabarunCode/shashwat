@@ -23,6 +23,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For code 43: continuous listening with its sleep timer (D93), built on
+  branch `claude/project-thread-zwoglm`: Settings switch, "Listen to this
+  chapter", the split Listen button with time left and the moon, the
+  phone's player line "18 min left · Shashwat". Unit and widget tests pass;
+  the emulator player run is still to do (not verified on a phone yet).
 - After code 41, for the next build: headphones out or a call exactly
   between two verses paused only the tanpura, not the voice; fixed, with
   tests (D92). Found by repeating a failed check of the code 41 walkthrough.
@@ -46,8 +51,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   protection and Dependabot alerts. Nabarun says the hosted privacy policy
   page is updated (22 Dec; the public page not checked here).
 - Verse of the day list (D48) and all translations wait for the scholar.
-- Planned for after launch, not built: continuous listening with its sleep
-  timer (D93), tips. See `docs/guide/owner-4-not-built-and-unchecked.md`.
+- Planned for after launch, not built: tips. See
+  `docs/guide/owner-4-not-built-and-unchecked.md`.
 
 ## Done
 - 23 Dec, for the build after code 41: the "Download all audio" bar is solid
