@@ -36,6 +36,8 @@ At the first verse of the Gita, or of a list such as your Favourites, there is n
 button. At the last one there is no Next button.
 
 To remove the player, tap Pause and then swipe it away in your notifications.
+While a phone call has paused the reading, the player may not swipe away. It stays so
+that the reading can carry on after the call.
 
 ## What works without the internet
 

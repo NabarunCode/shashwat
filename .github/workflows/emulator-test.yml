@@ -213,9 +213,13 @@ jobs:
       fail-fast: false
       matrix:
         # 33 is Android 13, the first with today's player rules; 36 is
-        # Android 16, as on Nabarun's phones.
+        # Android 16, as on Nabarun's phones. 37.0 is Android 17, which
+        # silences an app that comes back wrongly after a call (D97).
         api: [33, 36]
         part: [buttons, everyday]
+        include:
+          - api: '37.0'
+            part: everyday
     steps:
       - uses: actions/checkout@v5
 

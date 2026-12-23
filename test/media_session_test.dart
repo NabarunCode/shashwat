@@ -48,6 +48,15 @@ Map<String, List<int>> opusServer(Map<String, int> lengths) {
   return files;
 }
 
+/// A backend whose phone signals are sent by the test.
+class PhoneBackend extends FakeBackend implements PhoneSounds {
+  PhoneBackend() : super(verseLength: const Duration(minutes: 1));
+  late void Function(PhoneSound sound) signal;
+  @override
+  set onPhoneSound(void Function(PhoneSound sound)? callback) =>
+      signal = callback!;
+}
+
 /// A backend with a position, moved by the test.
 class SeekBackend extends FakeBackend implements AudioSeeking {
   SeekBackend() : super(verseLength: Duration.zero);
@@ -134,6 +143,95 @@ void main() {
     expect(s.processingState, AudioProcessingState.idle);
     expect(listen.status, ListenStatus.idle);
   });
+
+  test(
+    'a call keeps the player protected, any other pause gives it up (D97)',
+    () async {
+      final paths = ['sa-spoken/02/2.47.opus', 'en/02/2.47.opus'];
+      final backend = PhoneBackend();
+      final listen = ListenController(
+        store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
+        backend: backend,
+        chapterVerseIds: (_) => ['2.47'],
+      );
+      // What Android's side is told, in order.
+      final told = <String>[];
+      final session = ListenMediaSession(
+        listen,
+        titleFor: (id) => id,
+        appLine: () => 'Shashwat',
+        keepProtected: (keep) async => told.add(keep ? 'keep' : 'give up'),
+        keepFor: const Duration(milliseconds: 80),
+      );
+      final sub = session.playbackState.listen((s) {
+        final now = s.playing ? 'playing' : 'paused';
+        if (told.lastOrNull != now) told.add(now);
+      });
+      Future<List<String>> after(void Function() what, [int ms = 10]) async {
+        told.clear();
+        what();
+        await Future<void>.delayed(Duration(milliseconds: ms));
+        return [...told];
+      }
+
+      unawaited(
+        listen.toggle(
+          [verse('2.47')],
+          lang: ContentLanguage.en,
+          settings: Settings()..bedOn = false,
+        ),
+      );
+      while (listen.status != ListenStatus.playing) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      // The setting is always in place before the pause it is for.
+      expect(await after(() => backend.signal(PhoneSound.borrowed)), [
+        'keep',
+        'paused',
+      ]);
+      expect(await after(() => backend.signal(PhoneSound.returned)), [
+        'playing',
+      ]);
+      expect(await after(session.pause), ['give up', 'paused']);
+      expect(await after(session.play), ['playing']);
+
+      // Headphones out, or Pause pressed, during a call: given up at once.
+      // audio_service does that only as playing turns into paused.
+      for (final end in [
+        () => backend.signal(PhoneSound.gone),
+        () => unawaited(session.pause()),
+      ]) {
+        expect(await after(() => backend.signal(PhoneSound.borrowed)), [
+          'keep',
+          'paused',
+        ]);
+        expect(await after(end), ['give up', 'playing', 'paused']);
+        expect(await after(() => backend.signal(PhoneSound.returned)), isEmpty);
+        expect(await after(session.play), ['playing']);
+      }
+
+      // A very long call: given up when the time is over, once.
+      expect(await after(() => backend.signal(PhoneSound.borrowed), 200), [
+        'keep',
+        'paused',
+        'give up',
+        'playing',
+        'paused',
+      ]);
+      expect(await after(() => backend.signal(PhoneSound.returned)), [
+        'playing',
+      ]);
+      // The next call has its own time.
+      expect(await after(() => backend.signal(PhoneSound.borrowed)), [
+        'keep',
+        'paused',
+      ]);
+      // Stopped meanwhile: nothing fires later, and a new player is told again.
+      await session.stop();
+      expect(await after(() {}, 120), isEmpty);
+      await sub.cancel();
+    },
+  );
 
   test('the progress bar covers the verse and can be dragged (D92)', () async {
     Duration ms(int n) => Duration(milliseconds: n);

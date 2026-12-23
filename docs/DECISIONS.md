@@ -1794,3 +1794,30 @@ the new look from a before/after pair (23 Dec, "yes").
   part, the rest and the page, in light and dark. The colours came from the
   theme's defaults and no approved picture shows a download running, which is
   why no test had caught it.
+
+### D97. A call doesn't cost Listen Android's protection (23 Dec 2026)
+Chosen by the coordinator after Nabarun asked for more bug fixes (23 Dec); no
+screen changes, and it is easy to undo.
+- The fault: when a call or another app borrowed the sound, audio_service gave
+  up its foreground service, as at any pause. Android 12 and later don't let
+  an app in the background take it back without a tap. Up to Android 16 a
+  phone short of memory could then stop Listen. Android 17 silences any app
+  without it (https://developer.android.com/about/versions/17/changes/bg-audio).
+- Shown on an Android 17 test phone (run 51315543277): after the call the old
+  app's player said "playing" while Android's log said "background playback
+  muted"; with the fix Android listed the sound as playing, with no such line.
+- The fix: while a call or another app only borrows the sound, the service is
+  kept, for up to 10 minutes (Google's own limit for a passing pause). Pause,
+  headphones out and Stop give it up as before.
+- What people may notice: a paused player may not swipe away during a call.
+  Pictures during a call are the same as before on Android 13 and 17; the
+  swipe itself was not tested.
+- Left: after more than 10 minutes, Listen still starts again by itself as
+  before, so on Android 17 it can then come back silent until Pause and Play.
+- How: audio_service has one setting for all pauses. `KeepPlayer.kt` changes
+  it just before each pause, with no copy of the library; pubspec.yaml pins
+  the version. When audio_service can do this itself, drop the file (it says
+  what else goes).
+- Checks: test/media_session_test.dart (order, Pause and headphones during a
+  call, the 10 minutes); tools/player_test.sh asks Android itself during and
+  after a call, now on Android 17 too.

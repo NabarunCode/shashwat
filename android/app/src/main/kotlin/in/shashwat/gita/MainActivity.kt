@@ -6,12 +6,14 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
 import com.ryanheise.audioservice.AudioServiceActivity
+import com.ryanheise.audioservice.keepPlayer
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-/// Two small phone checks for Listen (D31, D42), without extra libraries:
+/// Small phone jobs for Listen (D31, D42, D97), without extra libraries:
 /// the media volume (for the "your volume is low" note) and whether the
-/// connection is Wi-Fi or another unmetered network ("Download all audio").
+/// connection is Wi-Fi or another unmetered network ("Download all audio"),
+/// and whether a paused player keeps Android's protection.
 /// AudioServiceActivity lets Listen keep playing, with notification controls.
 class MainActivity : AudioServiceActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,6 +40,10 @@ class MainActivity : AudioServiceActivity() {
                             caps != null &&
                                 caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
                         )
+                    }
+                    "keepProtected" -> {
+                        keepPlayer(call.arguments as Boolean)
+                        result.success(null)
                     }
                     else -> result.notImplemented()
                 }
