@@ -298,11 +298,11 @@ state() {
   adb shell dumpsys activity processes $PKG | grep -E "curProcState|mCurProcState|oom: max|cached=|isFrozen|frozen|hasForegroundServices|mAdjType|adjType" | tr -s ' ' | head -8 | sed 's/^/STATE /'
   adb shell dumpsys activity services $PKG | grep -E "isForeground=|startForegroundCount|mAllowStartForeground|allowStartForeground" | tr -s ' ' | head -4 | sed 's/^/STATE /'
 }
-if [ "$PART" = calls ] || [ "$PART" = nocalls ]; then
+if [[ "$PART" = calls* ]]; then
   for n in $(seq 14); do
     [ $((n % 2)) = 1 ] && listen_and_leave "t$n"
     sleep 2
-    if [ "$PART" = calls ]; then
+    if true; then
       adb emu gsm call 5551234 > /dev/null; sleep 3
       adb shell input keyevent KEYCODE_CALL; sleep 3
       adb emu gsm cancel 5551234 > /dev/null
@@ -319,7 +319,7 @@ if [ "$PART" = calls ] || [ "$PART" = nocalls ]; then
     done
     wait $!
     echo "TRIAL $PART $n silent after $t ms"
-    adb logcat -d | grep -E "T phone|ForegroundServiceStart|freez|froze" | tail -6
+    adb logcat -d | grep -E "T phone|T voice|ForegroundServiceStart|freez|froze" | grep -vE "chatty" | awk "NR<=25 || /phone|oreground|fr[eo]+z/" | cut -c1-170
     [ $t = never ] && { players | grep -v idle; state; adb shell dumpsys activity broadcasts | grep -A25 BECOMING_NOISY | head -40; }
     adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 8
   done
