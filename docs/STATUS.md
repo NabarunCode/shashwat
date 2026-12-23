@@ -37,8 +37,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   protection and Dependabot alerts. Nabarun says the hosted privacy policy
   page is updated (22 Dec; the public page not checked here).
 - Verse of the day list (D48) and all translations wait for the scholar.
-- Planned for after launch, not built: continuous listening (D93), play on
-  with a sleep timer, tips. See `docs/guide/owner-4-not-built-and-unchecked.md`.
+- Planned for after launch, not built: continuous listening with its sleep
+  timer (D93), tips. See `docs/guide/owner-4-not-built-and-unchecked.md`.
 
 ## Done
 - 23 Dec: the complete manual, `docs/GUIDE.md` with `docs/guide/`: 22

@@ -1256,8 +1256,15 @@ Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
   (chapter 2 is about 4.8 MB; his "yes", 23 Dec). The Settings switch path
   keeps today's rule: whole chapter on Wi-Fi, the next few verses on mobile
   data unless Advanced allows mobile data (D80).
-Nothing is left open. Real-screen pictures in both views and on both paths
-come before any build.
+- The look (his "approved", 23 Dec; pictures in project files
+  `play-on/v3-in-button/`): while it plays on, the Listen button has two
+  parts. One shows a pause icon with the time left (such as "18 min") and
+  the session's progress along its bottom edge. The other, a moon, opens a
+  sheet from the bottom, "When should Listen stop?": end of chapter (the
+  default), 15, 30 or 60 minutes, as big rows; one tap picks and closes it.
+  No extra line above the buttons: this replaces the 19 Dec "Stops after
+  this verse" line idea and covers play on with a sleep timer.
+Nothing is left open. Still to be built after launch.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
