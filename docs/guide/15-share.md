@@ -1,29 +1,34 @@
 # Lesson 15. Share a verse
 
-**You will learn:** how to send a verse as a picture.
+**You will learn:** how to send a verse to someone as a picture.
 
-<img src="img/share.jpg" width="250" alt="The shared picture of 2.47">
+<img src="img/share.jpg" width="250" alt="The picture that is shared for verse 2.47">
 
-1. Tap the **share** icon beside the star.
-2. The app makes a picture; the icon turns for a moment.
-3. Your phone asks where to send it: WhatsApp, a status, email, your photos.
+## How to share
+1. Tap the share button beside the star, near the verse number.
+2. The app makes a picture of the verse. While it does, the button shows a small
+   turning circle for a moment.
+3. Your phone asks where you would like to send the picture. You can choose WhatsApp,
+   email or any other app that accepts pictures.
 
-## What is in it
-- The verse's picture, across the top.
-- "Bhagavad Gita 2.47".
-- The **Plain** meaning in your language, whichever translation is on screen.
-- The Sanskrit, in the letters you read.
-- The lamp and the name Shashwat.
+## What the picture shows
+- The picture that belongs to the verse, at the top.
+- The words "Bhagavad Gita" and the number of the verse.
+- The Plain meaning in the language you are using. This is so even if you have another
+  translation on the screen.
+- The Sanskrit verse, in Bengali or Devanagari letters.
+- A small lamp and the name Shashwat at the bottom.
 
-It is 1080 × 1920, the shape of a phone screen, so it fills a WhatsApp or
-Instagram story. It is always dark. Long groups of verses use smaller text,
-and a few come out slightly taller. The title goes along as a caption, where
-the other app accepts one.
+The picture has the tall shape of a phone screen, so it fits a WhatsApp status or an
+Instagram story. It is always dark, whichever colours you use in the app. For long
+groups of verses the text is made smaller, and in a few cases the picture is a little
+taller. The app also passes on the title, such as "Bhagavad Gita 2.47", as a caption.
+Whether it is shown depends on the app you send the picture to.
 
 ## Good to know
-- It works offline. The picture is made on your phone and goes only where you
-  send it.
-- If something fails: "Could not share. Please try again."
+- The picture is made on your phone, without the internet. It goes only where you send
+  it.
+- If something goes wrong, the app says "Could not share. Please try again."
 
 ## Try this
-Share 2.47 to yourself and look at it full screen.
+Send verse 2.47 to yourself, and look at the picture in full screen.

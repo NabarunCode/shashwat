@@ -1,39 +1,48 @@
-# Lesson 20. Tips and app updates
+# Lesson 20. Tips, and new versions of the app
 
-**You will learn:** the small hints the app shows, and how a new version
-arrives.
+**You will learn:** which hints the app shows in the first days, and how you get a new
+version.
 
-## Tips
-<img src="../../test/goldens/hint-language-full-en-light-normal.png" width="250" alt="The language tip"> <img src="../../test/goldens/hint-size-simple-bn-dark-small.png" width="220" alt="The text size tip in Bengali">
+## The three tips
+When the app is new to you, it points out three things that are easy to miss. A button
+glows softly, and one line beside it explains what it does.
 
-A button glows softly with one line beside it. There are three:
+<img src="../../test/goldens/hint-language-full-en-light-normal.png" width="250" alt="The tip about the language button"> <img src="../../test/goldens/hint-size-simple-bn-dark-small.png" width="220" alt="The tip about the text size, in Bengali">
 
-| Tip | When |
+*Left: the tip about the language button. Right: the tip about the text size, in
+Bengali.*
+
+| The tip | When you see it |
 |---|---|
-| "Swipe to see the next verse" | The first verse you see |
-| "Tap here for bigger text, or spread two fingers on the verse" | Simple: after the swipe tip. Full: from the third time you open the app, or after 30 seconds on one verse page |
+| "Swipe to see the next verse" | On the first verse you see |
+| "Tap here for bigger text, or spread two fingers on the verse" | In Simple view, after the tip about swiping. In Full view, from the third time you open the app, or after 30 seconds on the same verse. |
 | "Tap here to change the language: English, বাংলা, हिन्दी" | From the second time you open the app |
 
-They stay out of the way:
-- none in the first 10 seconds, none while Listen plays;
-- one button tip each time you open the app, for 12 seconds;
-- each is shown once, and using the button counts as seen.
+The tips are meant to help without disturbing you. None appears in the first 10
+seconds, or while a verse is being read aloud. You see at most one tip about a button
+each time you open the app, and it disappears after 12 seconds. Each tip is shown only
+once. If you have already used the button by yourself, the app does not explain it to
+you.
 
-To see them again: Settings, Advanced, **Show tips**. The switch turns itself
-off when you have seen them all. Turn it off yourself to skip them.
+**To see the tips again**, open Settings, then Advanced, and turn on **Show tips**. The
+switch turns itself off when you have seen all of them. If you do not want any tips,
+turn it off yourself.
 
-## Updates
-<img src="img/update-bar.jpg" width="250" alt="A new version is ready">
+## Getting a new version
+If you installed the app from Google Play, it looks for a new version each time you
+open it. When there is one, a bar appears:
 
-If you installed from Google Play, the app checks for a new version when it
-opens.
-1. "A new version of Shashwat is ready." Tap **Update**, or **Later**.
-2. "Downloading the update. Keep reading."
-3. "Update downloaded. Restart to use it." Tap **Restart** when it suits you.
+<img src="img/update-bar.jpg" width="250" alt="The bar says that a new version is ready">
 
-**Later** hides the bar until the next time you open the app. Google Play may
-also update the app by itself, as your Play settings say. Updates keep your
-favourites, progress, settings and downloaded audio.
+1. The bar says "A new version of Shashwat is ready." Tap **Update** to get it, or
+   **Later** if you do not want it now. After Later, the bar stays away until the next
+   time you open the app.
+2. While the update is being downloaded, you can continue to read.
+3. When the bar says "Update downloaded. Restart to use it.", tap **Restart** whenever
+   it suits you. The app closes for a moment and opens in the new version.
+
+Google Play may also update the app by itself, depending on your settings there. An
+update keeps your Favourites, your progress, your settings and your recordings.
 
 ## Try this
-Turn on Show tips, go back and wait ten seconds.
+Turn on Show tips, return to a verse, and wait about ten seconds.

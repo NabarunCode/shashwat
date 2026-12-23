@@ -1,55 +1,67 @@
 # Lesson 4. The daily verse
 
 **You will learn:** how the verse of the day is chosen, when it changes, and
-what sits under it in Full view.
+what you can do from the Daily verse page in Full view.
 
-<img src="img/daily-parts.jpg" width="260" alt="Full view's Daily verse, numbered"> <img src="img/daily-bottom.jpg" width="260" alt="The lower part of Daily verse, numbered">
+Every day the app offers one verse to read. It is the same verse for everyone who
+uses Shashwat, so you and your family see the same one and can talk about it.
 
-## In Full view
-Top of the page:
-1. **Today's verse**: the label. It says "Verse" once you step to another day.
-2. The picture, with see-through arrows.
-3. The meaning.
-4. The translation switch.
-5. Listen, with Previous and Next.
-6. "Simple view": the same verse in the other view.
-7. The bar.
+## How the verse is chosen
+- The verses come from a list of 150 that we chose by hand, because each of them
+  makes sense when you read it on its own. Five of them are short groups of
+  verses that belong together.
+- The list began on 20 December 2026 with verse 18.62. The last verse in it falls
+  on 18 May 2027, and after that the list starts again from the beginning.
+- The verse changes at midnight, by the clock on your phone. If the app is open at
+  that moment, the new verse appears within a few seconds.
+- The list leaves out verses that could hurt someone who reads them alone on a
+  difficult day. You will still find those verses in their chapters.
 
-Further down (second picture):
-1. **Read today · Tomorrow: 2.15**. The tick comes once you have read it.
-2. **Read the full passage**: opens this verse inside its passage.
-3. The **chapter wheel** and 4. **this week**: [lesson 17](17-progress.md).
+## The Daily verse page in Full view
+<img src="img/daily-parts.jpg" width="260" alt="The top of the Daily verse page, numbered 1 to 7"> <img src="img/daily-bottom.jpg" width="260" alt="The lower part of the Daily verse page, numbered 1 to 4">
 
-## The rules
-- Everyone in the world gets the same verse on the same date.
-- It comes from a hand-picked list of 150 verses that make sense on their own.
-  Five of them are small groups of linked verses.
-- The list started on 20 December 2026 with 18.62. On
-  23 December it is 2.14. After the last one, on 18 May 2027, it starts again.
-- It changes at midnight on your phone. If the app is open at midnight it
-  changes by itself within a few seconds.
-- The app never picks a verse that could hurt when read alone. The full text
-  still has every verse.
+At the top of the page (left picture):
+1. **Today's verse** tells you that this is the verse for today. When you move to
+   the verse of another day, it says "Verse" instead.
+2. The picture belongs to the verse. The arrows on it take you to the previous and
+   next verse.
+3. This is the meaning of the verse.
+4. The translation switch lets you read the verse in another translation.
+5. Listen reads the verse aloud, and the arrows beside it are Previous and Next.
+6. **Simple view** shows the same verse in Simple view.
+7. The bar takes you to the other sections of the app.
 
-## Previous, Next and swipe
-They walk through the daily list, not the chapter: 2.14 may be followed by a
-verse from another chapter. You can go on as long as you like in both
-directions. The next day the page is back on today's verse. There is no
-"Today" button: step back, or swipe the app away and open it again.
+When you scroll down (right picture):
+1. Once you have read today's verse, this line shows a tick and says "Read today".
+   It also tells you which verse comes tomorrow.
+2. **Read the full passage** opens the verse among the verses around it, so that
+   you can see who is speaking and why.
+3. The **chapter wheel** shows how much of the Gita you have read.
+4. **This week** shows on which days you have read. [Lesson 17](17-progress.md)
+   explains both.
 
-## In Simple view
-- The first time you open the app on a new day, it shows today's verse, with
-  **Continue at 2.47** beside the label (1). Tap that to go back to your place.
-  It goes away once you move on.
+## Moving to other days
+On this page, Previous, Next and swiping take you through the daily list, not
+through a chapter. The verse after 2.14 may therefore come from a different
+chapter. You can go as far back or forward as you like. On the next day, the page
+shows the verse for that day again.
 
-<img src="img/simple-new-day.jpg" width="260" alt="Simple view on a new day">
+## The daily verse in Simple view
+<img src="img/simple-new-day.jpg" width="260" alt="Simple view on a new day, with the link Continue at 2.47">
 
-- Later the same day it opens where you left off.
-- Next from today's verse follows your reading path in the book, not the
-  daily list. This is the one real difference between the views here.
-- To always open where you left off: Settings, Advanced, turn off **Open on
-  today's verse each day**.
+The first time you open the app each day, Simple view shows today's verse. If you
+had been reading somewhere else, a link such as **Continue at 2.47** (1) appears
+at the top right, and one tap takes you back there. The link disappears when you
+move to another verse. If you open the app again later on the same day, it shows
+the verse you were last reading.
+
+There is one difference from Full view. When you tap Next on today's verse in
+Simple view, you go to the verse that follows it in the Gita, not to tomorrow's
+daily verse.
+
+If you would like Simple view always to open where you stopped reading, go to
+Settings, open Advanced, and turn off **Open on today's verse each day**.
 
 ## Try this
-In Full view press Next twice on the daily verse, then Previous twice. The
-label changes to "Verse" and back to "Today's verse".
+In Full view, tap Next twice on the daily verse and then Previous twice. The label
+above the verse changes to "Verse", and then back to "Today's verse".
