@@ -23,7 +23,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
-- PR #94, for the next build: the phone's player has a moving bar that can
+- After code 41, for the next build: headphones out or a call exactly
+  between two verses paused only the tanpura, not the voice; fixed, with
+  tests (D92). Found by repeating a failed check of the code 41 walkthrough.
+- PR #94, in code 41: the phone's player has a moving bar that can
   be dragged, Previous and Next instead of Stop, and the chapter's name
   (D92, approved by Nabarun on 23 Dec from pictures and a video).
 - Known, left for after the launch: if another app's sound interrupts

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:audio_session/audio_session.dart';
 import 'package:flutter/widgets.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -40,8 +41,8 @@ abstract class AudioBackend {
   Future<void> pause();
   Future<void> resume();
 
-  /// Called when the phone pauses or resumes the voice by itself: a call,
-  /// another app's sound, or headphones unplugged (review B3).
+  /// Called when the voice pauses or resumes without being asked (review
+  /// B3). Calls and headphones come through [PhoneSounds].
   set onExternalChange(void Function(bool playing)? callback);
 
   /// The background track (D31), looped quietly under the voice.
@@ -68,22 +69,32 @@ abstract interface class AudioSeeking {
   Future<void> seek(int index, Duration position);
 }
 
+/// What the phone does with the sound while Listen is on.
+enum PhoneSound {
+  /// A call or another app needs it for a while.
+  borrowed,
+
+  /// The call is over.
+  returned,
+
+  /// Another app plays now, or the headphones came out: silent until the
+  /// reader taps.
+  gone,
+}
+
+/// A backend that passes on what the phone does with the sound.
+abstract interface class PhoneSounds {
+  set onPhoneSound(void Function(PhoneSound sound)? callback);
+}
+
 /// Android playback with just_audio (ExoPlayer; no Google services).
-class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
-  // TEMPORARY
-  JustAudioBackend() {
-    Timer.periodic(const Duration(milliseconds: 250), (_) {
-      final b = _bed;
-      // ignore: avoid_print
-      print(
-        'T held=$_held want=$_want v=${_voice.playing} ${_voice.processingState.name} '
-        '${_voice.playbackEvent.updatePosition.inMilliseconds} b=${b?.playing} '
-        '${b?.processingState.name} ${b?.playbackEvent.updatePosition.inMilliseconds} '
-        '${b?.position.inMilliseconds}/${b?.duration?.inMilliseconds}',
-      );
-    });
-  }
-  final _voice = AudioPlayer();
+class JustAudioBackend
+    implements AudioBackend, AudioPositions, AudioSeeking, PhoneSounds {
+  // The players don't react to calls and headphones by themselves: between
+  // two verses the voice is not playing, so it missed the signal and read on
+  // while only the background paused (23 Dec 2026). [onPhoneSound] tells the
+  // controller, which holds both.
+  final _voice = AudioPlayer(handleInterruptions: false);
   AudioPlayer? _bed;
   Completer<void>? _done;
   StreamSubscription<int?>? _indexSub;
@@ -109,6 +120,37 @@ class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
       _held = !playing;
       _onExternal?.call(playing);
     });
+  }
+
+  final _phoneSubs = <StreamSubscription<Object?>>[];
+  void Function(PhoneSound sound)? _onPhone;
+
+  @override
+  set onPhoneSound(void Function(PhoneSound sound)? callback) {
+    _onPhone = callback;
+    if (_phoneSubs.isEmpty) unawaited(_followPhone());
+  }
+
+  Future<void> _followPhone() async {
+    final phone = await AudioSession.instance;
+    _phoneSubs
+      ..add(
+        phone.becomingNoisyEventStream.listen(
+          (_) => _onPhone?.call(PhoneSound.gone),
+        ),
+      )
+      ..add(
+        phone.interruptionEventStream.listen((e) {
+          final sound = switch ((e.type, e.begin)) {
+            (AudioInterruptionType.duck, _) => null,
+            (AudioInterruptionType.pause, true) => PhoneSound.borrowed,
+            (AudioInterruptionType.pause, false) => PhoneSound.returned,
+            (AudioInterruptionType.unknown, true) => PhoneSound.gone,
+            (AudioInterruptionType.unknown, false) => null,
+          };
+          if (sound != null) _onPhone?.call(sound);
+        }),
+      );
   }
 
   @override
@@ -221,7 +263,7 @@ class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
 
   @override
   Future<void> startBed(File file, double volume) async {
-    final bed = _bed ??= AudioPlayer();
+    final bed = _bed ??= AudioPlayer(handleInterruptions: false);
     await bed.setFilePath(file.path);
     await bed.setLoopMode(LoopMode.one);
     await bed.setVolume(volume);
@@ -238,6 +280,9 @@ class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
   @override
   Future<void> dispose() async {
     await _playingSub?.cancel();
+    for (final s in _phoneSubs) {
+      await s.cancel();
+    }
     await _voice.dispose();
     await _bed?.dispose();
   }
@@ -309,6 +354,7 @@ class ListenController extends ChangeNotifier {
        wordTimes = wordTimes ?? WordTimes.empty() {
     backend.onExternalChange = _onExternal;
     final b = backend;
+    if (b is PhoneSounds) (b as PhoneSounds).onPhoneSound = _onPhoneSound;
     if (b is AudioPositions) {
       _positionSub = (b as AudioPositions).positions.listen(_onPosition);
     }
@@ -458,11 +504,37 @@ class ListenController extends ChangeNotifier {
 
   /// Pause from the notification, lock screen or a headset button.
   Future<void> pause() async {
-    if (_status != ListenStatus.playing || _paused) return;
+    _borrowed = false;
+    if (_status != ListenStatus.playing) return;
+    await _hold();
+  }
+
+  Future<void> _hold() async {
+    if (_paused) return;
     _paused = true;
     _resumed = Completer<void>();
     notifyListeners();
     await backend.pause();
+  }
+
+  /// Held for a call; Listen carries on by itself when it ends.
+  bool _borrowed = false;
+
+  /// A call, another app's sound or headphones out: holds Listen whatever it
+  /// is doing, also between two verses and while the first one downloads.
+  void _onPhoneSound(PhoneSound sound) {
+    if (_status == ListenStatus.idle) return;
+    switch (sound) {
+      case PhoneSound.borrowed:
+        if (_paused) return;
+        unawaited(_hold());
+        _borrowed = true;
+      case PhoneSound.gone:
+        _borrowed = false;
+        unawaited(_hold());
+      case PhoneSound.returned:
+        if (_borrowed) unawaited(resume());
+    }
   }
 
   /// Carries on after [pause].
@@ -473,8 +545,8 @@ class ListenController extends ChangeNotifier {
     await backend.resume();
   }
 
-  /// The phone paused or resumed the voice by itself (a call, another
-  /// app's sound, headphones out): the button and notification follow.
+  /// The voice paused or resumed without us: the button and notification
+  /// follow.
   void _onExternal(bool playing) {
     if (_status != ListenStatus.playing) return;
     if (!playing && !_paused) {
@@ -489,6 +561,7 @@ class ListenController extends ChangeNotifier {
 
   void _clearPause() {
     _paused = false;
+    _borrowed = false;
     final r = _resumed;
     _resumed = null;
     if (r != null && !r.isCompleted) r.complete();
@@ -639,7 +712,7 @@ class ListenController extends ChangeNotifier {
     if (group != s.group) s.turn!(s.group, by);
     await backend.stop();
     // Only the background track is left to carry on.
-    if (wasPaused && run == _run) await backend.resume();
+    if (wasPaused && run == _run && !_paused) await backend.resume();
     if (run == _run) await _start(run, from: from, skipped: true);
   }
 

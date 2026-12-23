@@ -281,6 +281,13 @@ expect_sound() { # <name> <on/off>
   if wait_sound "$2" 15; then say "ok $1 (sound $2)"
   else shot "${1// /-}"; say "FAIL $1: sound is not $2"; players; fi
 }
+# Headphones pulled out: what Android's own audio service sends, in the same
+# urgent queue. In the slow queue it once took 10 seconds to arrive, and
+# this check blamed the app (Android 13, 23 Dec 2026).
+headphones_out() {
+  adb shell am broadcast --receiver-foreground \
+    -a android.media.AUDIO_BECOMING_NOISY > /dev/null
+}
 # How often the phone itself has asked for the sound, to ring or for a call.
 phone_asks() {
   adb shell dumpsys audio | grep "requestAudioFocus()" \
@@ -320,8 +327,7 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     sleep 2
     expect_sound "Listen carries on after the call" on
   done
-  # What Android sends when headphones are pulled out.
-  adb shell am broadcast -a android.media.AUDIO_BECOMING_NOISY > /dev/null
+  headphones_out
   expect_sound "headphones out pauses" off
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "playing on after headphones out" on
@@ -353,6 +359,22 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     expect_sound "Pause as the verse changes, after $wait s" off
     adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 10
   done
+  # Headphones out just then: the voice, not playing for a moment, once
+  # missed it and read on (23 Dec 2026). The first sound off can be the gap
+  # between two verses, so it must still be off a little later.
+  bad=0
+  for wait in 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.3 0.4 0.5 0.6 0.7; do
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10
+    # The page ends after a few verses: start it again.
+    [ "$(verse_shown)" = "Verse 4.29" ] && { listen_and_leave "headphones-change"; open_shade; adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10; }
+    drag_to 97
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep "$wait"
+    headphones_out; sleep 3
+    if sounding || { sleep 1; sounding; }; then bad=$((bad + 1)); players; fi
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 10
+  done
+  if [ $bad = 0 ]; then say "ok headphones out as the verse changes, 12 times (sound off)"
+  else say "FAIL headphones out as the verse changes: sound stayed on $bad of 12 times"; fi
   # Swiping the app away from recent apps ends Listen.
   adb shell cmd statusbar collapse; sleep 1
   adb shell input keyevent KEYCODE_APP_SWITCH; sleep 3
@@ -362,57 +384,6 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   sounding && adb shell input swipe 540 1200 540 100 200
   expect_sound "swiping the app away stops Listen" off
   gone "swiped away"
-fi
-# Headphones pulled out: what Android's own audio service sends, in the same
-# urgent queue. Without --receiver-foreground it waits behind the phone's
-# background work.
-headphones_out() {
-  adb shell am broadcast ${1---receiver-foreground} \
-    -a android.media.AUDIO_BECOMING_NOISY > /dev/null
-}
-# TEMPORARY experiment
-trial() { # <name> <n>
-  local t0 t=never
-  t0=$(date +%s%N)
-
-  if [ "$1" = slow ]; then headphones_out ""; elif [ "$1" = fast ]; then headphones_out; else adb shell input keyevent KEYCODE_MEDIA_PAUSE; fi
-  for _ in $(seq 40); do
-    if ! sounding; then t=$((($(date +%s%N) - t0) / 1000000)); break; fi
-    sleep 0.3
-  done
-  echo "TRIAL $1 $2 silent after $t ms"
-  if [ $t = never ]; then
-    adb shell dumpsys activity broadcasts | grep -A25 BECOMING_NOISY | grep -E "NOISY|Time|Receiver|#|deliver|disp|in.shash" | head -30
-    adb shell dumpsys audio | grep AudioPlaybackConfiguration | grep -v idle
-  fi
-  adb logcat -d -s flutter | tail -${3:-4}
-  sleep 1
-  adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 8
-}
-if [ "$PART" = pauses ]; then
-  for r in 1 2 3; do
-    listen_and_leave "noisy-$r"
-    for n in 1 2; do
-      for k in slow fast; do
-        adb emu gsm call 5551234 > /dev/null; sleep 5
-        adb shell input keyevent KEYCODE_CALL; sleep 4
-        adb emu gsm cancel 5551234 > /dev/null; sleep 2; wait_sound on 10
-        trial $k "$r.$n after a call"
-      done
-    done
-  done
-  listen_and_leave "loop"; sleep 52; trial key "after the 46 s loop"; trial fast "after the loop"
-  open_shade
-  for r in 1 2 3 4; do
-    listen_and_leave "change-$r"; open_shade
-    for wait in 0.2 0.5 0.8 1.1 1.4; do
-      adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10
-      drag_to 97
-      adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep "$wait"
-      trial fast "verse change $r, $wait s" 8
-    done
-  done
-  say "ok trial done"
 fi
 # Blocked, Listen started, then allowed without restarting the app (Nabarun's
 # order on 22 Dec 2026).
