@@ -1665,6 +1665,10 @@ Updates D47.
   ones.
 - Later, a longer session (play on, on hold) can report its own total
   through the same `verseLength`, `versePosition` and `seek`.
+- Stop is a smaller square with soft corners (half the icon's width), as the
+  old one outweighed Pause; the tap area is the same. It stays left of the
+  bar: Android fills that place first, and moving it right would leave a
+  gap there (read in Android 14's own code, not tried).
 - Why the tests missed it: they pressed only the buttons we had listed, and
   nobody compared the player with what any audio player does. Our own
   pictures of it had no moving bar either.

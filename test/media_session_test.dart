@@ -108,12 +108,12 @@ void main() {
     expect(session.mediaItem.value!.artist, 'Shashwat · Bhagavad Gita');
     var s = session.playbackState.value;
     expect(s.playing, isTrue);
-    expect(s.controls, [MediaControl.pause, MediaControl.stop]);
+    expect(s.controls, [MediaControl.pause, ListenMediaSession.stopControl]);
 
     await session.pause();
     s = session.playbackState.value;
     expect(s.playing, isFalse);
-    expect(s.controls, [MediaControl.play, MediaControl.stop]);
+    expect(s.controls, [MediaControl.play, ListenMediaSession.stopControl]);
     expect(backend.pauses, 1);
 
     await session.play();
@@ -124,7 +124,7 @@ void main() {
     backend.external(false);
     s = session.playbackState.value;
     expect(s.playing, isFalse);
-    expect(s.controls, [MediaControl.play, MediaControl.stop]);
+    expect(s.controls, [MediaControl.play, ListenMediaSession.stopControl]);
     backend.external(true);
     expect(session.playbackState.value.playing, isTrue);
 
@@ -271,7 +271,7 @@ void main() {
     final s = session.playbackState.value;
     expect(s.playing, isTrue);
     expect(s.processingState, AudioProcessingState.loading);
-    expect(s.controls, [MediaControl.stop]);
+    expect(s.controls, [ListenMediaSession.stopControl]);
     await run;
   });
 
@@ -366,7 +366,7 @@ void main() {
     for (final icon in [
       MediaControl.pause.androidIcon,
       MediaControl.play.androidIcon,
-      MediaControl.stop.androidIcon,
+      ListenMediaSession.stopControl.androidIcon,
       'drawable/ic_stat_listen',
     ]) {
       expect(

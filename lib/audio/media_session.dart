@@ -23,6 +23,14 @@ class ListenMediaSession extends BaseAudioHandler {
 
   final ListenController listen;
 
+  /// Stop with our own, lighter square (D92). Android puts it left of the
+  /// progress bar.
+  static const stopControl = MediaControl(
+    androidIcon: 'drawable/ic_listen_stop',
+    label: 'Stop',
+    action: MediaAction.stop,
+  );
+
   /// The verse's name in the app language, such as "Verse 2.47".
   final String Function(String verseId) titleFor;
 
@@ -149,7 +157,7 @@ class ListenMediaSession extends BaseAudioHandler {
       playbackState.value.copyWith(
         controls: [
           if (!loading) playing ? MediaControl.pause : MediaControl.play,
-          MediaControl.stop,
+          stopControl,
         ],
         androidCompactActionIndices: loading ? const [0] : const [0, 1],
         // Makes the progress bar draggable (D92).

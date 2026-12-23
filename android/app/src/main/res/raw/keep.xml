@@ -9,4 +9,4 @@
      from Android 13 a Stop button without its icon makes Android refuse the
      whole player: no notification, nothing on the lock screen. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_listen,@drawable/ic_stat_reminder,@drawable/audio_service_*" />
+    tools:keep="@drawable/ic_stat_listen,@drawable/ic_listen_stop,@drawable/ic_stat_reminder,@drawable/audio_service_*" />

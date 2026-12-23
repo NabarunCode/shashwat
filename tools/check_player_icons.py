@@ -13,7 +13,7 @@ import zipfile
 NEEDED = (
     'audio_service_pause',
     'audio_service_play_arrow',
-    'audio_service_stop',
+    'ic_listen_stop',
     'ic_stat_listen',
     'ic_stat_reminder',
 )
