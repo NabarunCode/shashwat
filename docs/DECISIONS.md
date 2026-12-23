@@ -1813,8 +1813,14 @@ screen changes, and it is easy to undo.
 - What people may notice: a paused player may not swipe away during a call.
   Pictures during a call are the same as before on Android 13 and 17; the
   swipe itself was not tested.
-- Left: after more than 10 minutes, Listen still starts again by itself as
-  before, so on Android 17 it can then come back silent until Pause and Play.
+- Calls longer than 10 minutes, tested 23 Dec (run 51455085814, one 12-minute
+  call on an Android 17 test phone): no silent playing. Listen stayed paused
+  after the call, the player showed it as paused, and Play brought the sound
+  back. So the app was left as it is. In the same test, keeping the
+  protection for the whole call made Listen start again by itself, with sound;
+  not used, because Google's limit is 10 minutes. Not tested: a call that ends
+  just after the 10 minutes, whether Listen starts by itself when the app is
+  opened later, and real phones.
 - How: audio_service has one setting for all pauses. `KeepPlayer.kt` changes
   it just before each pause, with no copy of the library; pubspec.yaml pins
   the version. When audio_service can do this itself, drop the file (it says
