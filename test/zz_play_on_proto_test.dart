@@ -39,14 +39,14 @@ void main() {
       final tmp = Directory.systemTemp.createTempSync('po');
       final listen = ListenController(
         store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles([
-          for (final s in ['sa-spoken', 'bn']) '$s/02/2.47.opus',
+          for (final s in ['sa-spoken', 'en']) '$s/02/2.47.opus',
         ]))),
         backend: FakeBackend(verseLength: const Duration(seconds: 30)),
         chapterVerseIds: (_) => ['2.47'],
       );
-      await startApp(t, Phone.small, readerPrefs(mode: 'full', lang: 'bn', dark: true),
+      await startApp(t, Phone.small, readerPrefs(mode: 'full', lang: 'en', dark: true),
           pixelRatio: 2, listen: listen);
-      await t.tap(find.text('পড়ুন').last);
+      await t.tap(find.text('Read').last);
       await t.pumpAndSettle();
       final ctx = t.element(find.byType(Scaffold).last);
       openVerse(ctx, realLibrary.byId('2.47')!);
@@ -70,12 +70,12 @@ void main() {
       final tmp = Directory.systemTemp.createTempSync('po');
       final listen = ListenController(
         store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles([
-          for (final s in ['sa-spoken', 'bn']) '$s/02/2.47.opus',
+          for (final s in ['sa-spoken', 'en']) '$s/02/2.47.opus',
         ]))),
         backend: FakeBackend(verseLength: const Duration(seconds: 30)),
         chapterVerseIds: (_) => ['2.47'],
       );
-      await startApp(t, Phone.small, readerPrefs(mode: 'simple', lang: 'bn', dark: false),
+      await startApp(t, Phone.small, readerPrefs(mode: 'simple', lang: 'en', dark: false),
           pixelRatio: 2, listen: listen);
       await t.runAsync(() async {
         await t.tap(find.byKey(const ValueKey('listen-button')).last);
