@@ -25,6 +25,11 @@ Harmless, never seen by readers:
 - Test builds only: `sampleNotice`, `chapterNotBundled`, and the "Show all
   features now" switch (`revealAll`, `revealAllHint`).
 
+## Worth a look
+- **Headphones out right after a phone call.** The sound sometimes stays on
+  (seen on test phones, 23 Dec 2026). The fix is planned for the next
+  release (D92). Unplugging at other times pauses Listen.
+
 ## Not checked for this manual
 Everything else here was read in the code or seen in a picture of the running
 app. These were not:

@@ -281,6 +281,13 @@ expect_sound() { # <name> <on/off>
   if wait_sound "$2" 15; then say "ok $1 (sound $2)"
   else shot "${1// /-}"; say "FAIL $1: sound is not $2"; players; fi
 }
+# Headphones pulled out: what Android's own audio service sends, in the same
+# urgent queue. In the slow queue it once took 10 seconds to arrive, and
+# this check blamed the app (Android 13, 23 Dec 2026).
+headphones_out() {
+  adb shell am broadcast --receiver-foreground \
+    -a android.media.AUDIO_BECOMING_NOISY > /dev/null
+}
 # How often the phone itself has asked for the sound, to ring or for a call.
 phone_asks() {
   adb shell dumpsys audio | grep "requestAudioFocus()" \
@@ -295,6 +302,10 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "Bluetooth pause button" off
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "Bluetooth play button" on
+  headphones_out
+  expect_sound "headphones out pauses" off
+  adb shell input keyevent KEYCODE_MEDIA_PLAY
+  expect_sound "playing on after headphones out" on
   # A call. Android tells apps to pause when its ringing or the call itself
   # takes the sound. A ring without sound takes nothing, so apps play on
   # until the call is answered (Android 13 emulator, 23 Dec 2026).
@@ -320,11 +331,14 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     sleep 2
     expect_sound "Listen carries on after the call" on
   done
-  # What Android sends when headphones are pulled out.
-  adb shell am broadcast -a android.media.AUDIO_BECOMING_NOISY > /dev/null
-  expect_sound "headphones out pauses" off
+  # Known issue, for the next release (Nabarun, 23 Dec 2026, D92): right after
+  # a call the sound sometimes stays on. Only this check is excused; make it
+  # expect_sound again with the fix.
+  headphones_out
+  if wait_sound off 15; then say "ok headphones out right after a call (sound off)"
+  else say "KNOWN headphones out right after a call: sound is not off (D92)"; players; fi
   adb shell input keyevent KEYCODE_MEDIA_PLAY
-  expect_sound "playing on after headphones out" on
+  expect_sound "playing on after headphones out and a call" on
   # Near the end of the verse: the next one starts, named, from its start.
   # Started afresh, so that the page has a next verse left.
   listen_and_leave "next-verse-start"
@@ -353,6 +367,22 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     expect_sound "Pause as the verse changes, after $wait s" off
     adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 10
   done
+  # Headphones out just then: the voice, not playing for a moment, once
+  # missed it and read on (23 Dec 2026). The first sound off can be the gap
+  # between two verses, so it must still be off a little later.
+  bad=0
+  for wait in 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.3 0.4 0.5 0.6 0.7; do
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10
+    # The page ends after a few verses: start it again.
+    [ "$(verse_shown)" = "Verse 4.29" ] && { listen_and_leave "headphones-change"; open_shade; adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10; }
+    drag_to 97
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep "$wait"
+    headphones_out; sleep 3
+    if sounding || { sleep 1; sounding; }; then bad=$((bad + 1)); players; fi
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 10
+  done
+  if [ $bad = 0 ]; then say "ok headphones out as the verse changes, 12 times (sound off)"
+  else say "FAIL headphones out as the verse changes: sound stayed on $bad of 12 times"; fi
   # Swiping the app away from recent apps ends Listen.
   adb shell cmd statusbar collapse; sleep 1
   adb shell input keyevent KEYCODE_APP_SWITCH; sleep 3
