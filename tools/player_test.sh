@@ -578,6 +578,40 @@ if gaps:
 PY
   fi
 fi
+# Release check (D98): with no saved switch, as on a fresh install or an
+# update from code 43 where it was never touched, Listen plays on; the tip
+# shows once; switched off, Listen stops after one verse.
+if [ "$PART" = continuous ]; then
+  EXTRA_PREFS=''
+  if listen_and_leave "default-on" 12.19; then
+    v1=$(verse_shown); v2=$v1; end=$((SECONDS + 120))
+    while [ $SECONDS -lt $end ] && [ "$v2" = "$v1" ]; do sleep 2; v2=$(verse_shown); done
+    if [ "$v2" != "$v1" ] && sounding; then say "ok default on: $v2 follows $v1 by itself, still sounding"
+    else say "FAIL default on: stayed on '$v1'"; fi
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10 > /dev/null
+    adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 14
+    shot "default-tip-first"
+    if [ -n "$(find_xy 'turn this off in Settings')" ]; then say "ok default on: the tip shows"
+    else say "FAIL default on: no tip after a verse heard to the end"; fi
+    adb shell am force-stop $PKG; sleep 2
+    adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 14
+    shot "default-tip-second"
+    if [ -z "$(find_xy 'turn this off in Settings')" ]; then say "ok default on: the tip does not show again"
+    else say "FAIL default on: the tip shows a second time"; fi
+  fi
+  EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="false" />'
+  if listen_and_leave "switched-off" 12.19; then
+    v1=$(verse_shown)
+    if wait_sound off 120; then
+      sleep 10
+      v2=$(verse_shown)
+      if sounding; then say "FAIL switched off: sound came back after the verse ($v2)"
+      elif [ "$v2" = "$v1" ]; then say "ok switched off: stopped after $v1, did not go on"
+      else say "FAIL switched off: moved on to $v2"; fi
+    else say "FAIL switched off: still sounding after 120 s"; fi
+  fi
+  EXTRA_PREFS=''
+fi
 # A film of the longest title, with Next pressed, to see it on a phone.
 if [ "$PART" = buttons ] && listen_and_leave "film" 11.33; then
   open_shade
