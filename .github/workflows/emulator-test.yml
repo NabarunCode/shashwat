@@ -215,7 +215,7 @@ jobs:
         # 33 is Android 13, the first with today's player rules; 36 is
         # Android 16, as on Nabarun's phones.
         api: [33, 36]
-        part: [buttons, everyday]
+        part: [calls, nocalls]
     steps:
       - uses: actions/checkout@v5
 

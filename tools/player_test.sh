@@ -293,6 +293,38 @@ phone_asks() {
   adb shell dumpsys audio | grep "requestAudioFocus()" \
     | grep -c "AudioFocus_For_Phone_Ring_And_Calls"
 }
+# TEMPORARY experiment
+state() {
+  adb shell dumpsys activity processes $PKG | grep -E "curProcState|mCurProcState|oom: max|cached=|isFrozen|frozen|hasForegroundServices|mAdjType|adjType" | tr -s ' ' | head -8 | sed 's/^/STATE /'
+  adb shell dumpsys activity services $PKG | grep -E "isForeground=|startForegroundCount|mAllowStartForeground|allowStartForeground" | tr -s ' ' | head -4 | sed 's/^/STATE /'
+}
+if [ "$PART" = calls ] || [ "$PART" = nocalls ]; then
+  for n in $(seq 14); do
+    [ $((n % 2)) = 1 ] && listen_and_leave "t$n"
+    sleep 2
+    if [ "$PART" = calls ]; then
+      adb emu gsm call 5551234 > /dev/null; sleep 3
+      adb shell input keyevent KEYCODE_CALL; sleep 3
+      adb emu gsm cancel 5551234 > /dev/null
+      wait_sound on 15
+    fi
+    state
+    adb logcat -c
+    t0=$(date +%s%N); t=never
+    adb shell "date +%T.%N"
+    ( headphones_out; echo "TRIAL $n broadcast returned $((($(date +%s%N) - t0) / 1000000)) ms" ) &
+    for _ in $(seq 60); do
+      if ! sounding; then t=$((($(date +%s%N) - t0) / 1000000)); break; fi
+      sleep 0.3
+    done
+    wait $!
+    echo "TRIAL $PART $n silent after $t ms"
+    adb logcat -d | grep -E "T phone|ForegroundServiceStart|freez|froze" | tail -6
+    [ $t = never ] && { players | grep -v idle; state; adb shell dumpsys activity broadcasts | grep -A25 BECOMING_NOISY | head -40; }
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 8
+  done
+  say "ok trial done"
+fi
 if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   adb shell input keyevent KEYCODE_HEADSETHOOK
   expect_sound "headset button pauses" off
