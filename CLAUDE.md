@@ -254,6 +254,7 @@ Phone's player (D92): a moving bar that can be dragged, one per verse;
 Previous, Play/Pause, Next, no Stop; title "Verse 4.25 · Knowledge and
 Action", "Shashwat · Bhagavad Gita" fixed below. Any player change runs the
 emulator suite "player" (tools/player_test.sh).
+Download all bar (D94): done solid teal, rest pale, like the Listen button's line.
 Manual: `docs/GUIDE.md` + `docs/guide/` (lessons for readers in plain words,
 owner's pages apart). When the app changes, update its lesson, retake the
 pictures (`tools/guide/`) and run `python3 tools/guide/check.py`: it fails if

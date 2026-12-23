@@ -62,7 +62,7 @@ Anything already on the phone plays at once and is never fetched twice.
 1. Settings, **Download all audio**. The line below says which language and
    about how large ("English + Sanskrit, about 64 MB" in these pictures is an
    example; your phone shows the real size).
-2. Tap it. You see the percentage, how much is done, **Pause** and **Stop**.
+2. Tap it. You see the percentage, a bar that fills as it goes, how much is done, **Pause** and **Stop**.
 3. When it is finished: "All audio is on this phone now."
 
 | Rule | |

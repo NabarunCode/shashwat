@@ -1723,3 +1723,14 @@ Updates D47.
   can't be dragged, and tests the headset and Bluetooth buttons, a call,
   headphones pulled out, the next verse's bar and name, and swiping the app
   away.
+
+### D94. The "Download all audio" bar shows what is done (23 Dec 2026)
+The done part was saffron and the part still to come solid teal, so at 2%
+the bar looked almost full. Found while writing the manual; Nabarun approved
+the new look from a before/after pair (23 Dec, "yes").
+- Done is solid teal and the rest pale teal (20%), as on the Listen button's
+  line (D47). Same place and size; nothing else on Settings changes.
+- Check: test/download_bar_test.dart measures the contrast between the done
+  part, the rest and the page, in light and dark. The colours came from the
+  theme's defaults and no approved picture shows a download running, which is
+  why no test had caught it.

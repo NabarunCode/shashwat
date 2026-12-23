@@ -24,12 +24,6 @@ Harmless, never seen by readers:
 - Test builds only: `sampleNotice`, `chapterNotBundled`, and the "Show all
   features now" switch (`revealAll`, `revealAllHint`).
 
-## Worth a look
-- **The Download all progress bar.** The done part is orange and the part
-  still to come is solid teal, so at 2% it looks almost full (see the
-  pictures in [lesson 12](12-player-and-downloads.md)). The Listen button's
-  line, by contrast, uses a pale teal for what is left.
-
 ## Not checked for this manual
 Everything else here was read in the code or seen in a picture of the running
 app. These were not:

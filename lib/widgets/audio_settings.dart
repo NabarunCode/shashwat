@@ -252,7 +252,13 @@ class _DownloadRow extends StatelessWidget {
                   style: const TextStyle(fontSize: 16),
                 ),
                 const SizedBox(height: 8),
-                LinearProgressIndicator(value: at),
+                // The same line as the Listen button's (D94): solid for what is
+                // done, pale for what is left.
+                LinearProgressIndicator(
+                  value: at,
+                  color: Palette.teal,
+                  backgroundColor: Palette.teal.withValues(alpha: 0.2),
+                ),
                 if (total != null) ...[
                   const SizedBox(height: 8),
                   Text(

@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- The Download all audio bar now shows clearly how much is done.
 
 ## 1.1.63 (code 41), 23 Dec 2026
 - The Listen player in your notifications and on the lock screen now has Previous and Next, the chapter's name, and a moving bar you can drag.
