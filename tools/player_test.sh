@@ -86,6 +86,7 @@ XML
   adb shell input tap $xy
   local t_tap=$SECONDS
   if ! wait_sound on 60; then shot "$1-no-sound"; say "FAIL $1: Listen did not start"; return 1; fi
+  say "note timing $1: first sound $((SECONDS - t_tap)) s after the Listen tap"
   adb shell input keyevent KEYCODE_HOME
   sleep 2
 }
