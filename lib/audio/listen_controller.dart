@@ -955,6 +955,7 @@ class ListenController extends ChangeNotifier {
           if (p == verseFile(lang.name, v.id)) meaningFile = f;
         }
         if (run != _run) return false;
+        playerLog(() => 'verse ${v.id}: ${files.length} files ready');
         if (files.isEmpty) continue;
         final items = <QueueItem>[
           if (started) PauseItem(v.id, gap),
@@ -1349,6 +1350,7 @@ class ListenController extends ChangeNotifier {
     if (s == null || s.playOn == null || run != _run) return false;
     final next = s.turn?.call(group, 1, look: true);
     if (next == null || _stopsBefore(s, group, next)) return false;
+    playerLog(() => 'page ${next.first.id} follows ${group.first.id}');
     _session = _withGroup(s, next);
     _activeKey = next.first.id;
     _currentVerseId = next.first.id;

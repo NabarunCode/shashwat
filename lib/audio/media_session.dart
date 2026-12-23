@@ -280,15 +280,20 @@ class ListenMediaSession extends BaseAudioHandler {
   }
 
   @override
-  Future<void> play() => listen.resume();
+  Future<void> play() {
+    playerLog(() => 'player play');
+    return listen.resume();
+  }
 
   @override
-  Future<void> pause() =>
-      // Still fetching the audio: give up on it, as the button in the app.
-      // Playing on (D93), the next page may be coming: that is a pause.
-      listen.status == ListenStatus.loading && !listen.playingOn
-      ? listen.stop()
-      : listen.pause();
+  Future<void> pause() {
+    playerLog(() => 'player pause');
+    // Still fetching the audio: give up on it, as the button in the app.
+    // Playing on (D93), the next page may be coming: that is a pause.
+    return listen.status == ListenStatus.loading && !listen.playingOn
+        ? listen.stop()
+        : listen.pause();
+  }
 
   @override
   Future<void> skipToNext() {

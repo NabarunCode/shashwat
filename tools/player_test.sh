@@ -487,10 +487,6 @@ if [ "$PART" = continuous ]; then
     turn "continuous shade" Next
     adb shell cmd statusbar collapse
     seen=$(verse_shown)
-    left_later=$(adb shell dumpsys media_session | grep -A20 "$PKG/media-session" | grep -oE '[0-9]+ min left' | head -1)
-    if [ -n "$left_later" ] && [ "${left_later%% *}" -lt "${left_first%% *}" ]; then
-      say "ok continuous: time left went down ('$left_first' then '$left_later')"
-    else say "FAIL continuous: time left '$left_first' then '$left_later'"; fi
     # Now on 12.17: plays on, by itself, to 12.20, then stops.
     adb shell input keyevent KEYCODE_SLEEP
     for _ in 1 2 3; do
@@ -498,6 +494,11 @@ if [ "$PART" = continuous ]; then
       case "$now" in "Verse "*) seen="$now" ;; *) break ;; esac
       [ "$seen" = "Verse 12.20" ] && break
     done
+    # Minutes are rounded up, so by the last verse it must say less.
+    left_later=$(adb shell dumpsys media_session | grep -A20 "$PKG/media-session" | grep -oE '[0-9]+ min left' | head -1)
+    if [ -n "$left_later" ] && [ "${left_later%% *}" -lt "${left_first%% *}" ]; then
+      say "ok continuous: time left went down ('$left_first' at 12.15, '$left_later' at $seen)"
+    else say "FAIL continuous: time left '$left_first' at 12.15, '$left_later' at $seen"; fi
     [ "$seen" = "Verse 12.20" ] && say "ok continuous: reached $seen by itself" \
       || say "FAIL continuous: stopped at $seen, not 12.20"
     if wait_sound off 150; then
@@ -513,20 +514,27 @@ if [ "$PART" = continuous ]; then
     adb logcat -v epoch -d | grep PLAYERLOG > "$OUT/continuous-log.txt"
     python3 - "$OUT/continuous-log.txt" <<'PY' | while read -r line; do say "$line"; done
 import re, sys
-off = None
-gaps = []
+rows = []
 for l in open(sys.argv[1]):
-    m = re.match(r"\s*(\d+\.\d+).*PLAYERLOG voice (on|off)", l)
-    if not m: continue
-    t, what = float(m[1]), m[2]
-    if what == "off": off = t
-    elif off is not None:
-        gaps.append(t - off); off = None
+    m = re.match(r"\s*(\d+\.\d+).*PLAYERLOG (.*)", l)
+    if m: rows.append((float(m[1]), m[2].strip()))
+if not rows:
+    print("note continuous: no lines in the app's log"); sys.exit()
+t0 = rows[0][0]
+for t, what in rows:
+    print(f"note log {t - t0:6.1f} s  {what}")
+# Silence from one verse's voice ending to the next one's starting; a
+# pause asked for in the test (phone pause) is left out.
+off = None; gaps = []; asked = False
+for t, what in rows:
+    if what.startswith("voice off"): off = t
+    elif what.startswith("voice on") and off is not None:
+        if not asked: gaps.append(t - off)
+        off = None; asked = False
+    elif "pause" in what.lower(): asked = True
 if gaps:
     print("note continuous: gaps between verses (s): " + ", ".join(f"{g:.1f}" for g in gaps))
-    print(("ok" if max(gaps) < 5 else "FAIL") + f" continuous: longest gap {max(gaps):.1f} s")
-else:
-    print("note continuous: no voice on/off lines in the log")
+    print(("ok" if max(gaps) < 3 else "FAIL") + f" continuous: longest gap {max(gaps):.1f} s")
 PY
   fi
 fi
