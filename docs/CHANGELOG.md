@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.70 (code 44), 23 Dec 2026
 - "Listen continuously" is now on from the start: Listen plays on to the end of the chapter. You can turn it off in Settings. On mobile data, Listen now fetches only the next few verses, as it should.
 
 ## 1.1.68 (code 43), 23 Dec 2026
