@@ -523,8 +523,6 @@ class ListenController extends ChangeNotifier {
   /// A call, another app's sound or headphones out: holds Listen whatever it
   /// is doing, also between two verses and while the first one downloads.
   void _onPhoneSound(PhoneSound sound) {
-    // ignore: avoid_print
-    print('T phone ${sound.name} paused=$_paused ${DateTime.now()}'); // TEMPORARY
     if (_status == ListenStatus.idle) return;
     switch (sound) {
       case PhoneSound.borrowed:

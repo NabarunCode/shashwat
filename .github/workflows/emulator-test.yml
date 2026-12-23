@@ -215,7 +215,7 @@ jobs:
         # 33 is Android 13, the first with today's player rules; 36 is
         # Android 16, as on Nabarun's phones.
         api: [33, 36]
-        part: [calls-pr, calls-code40]
+        part: [buttons, everyday]
     steps:
       - uses: actions/checkout@v5
 
@@ -271,18 +271,6 @@ jobs:
             sleep 10
           done
           "$sdk/cmake/3.22.1/bin/cmake" --version
-
-      - name: TEMPORARY code 40 or this branch, with a log of both players
-        run: |
-          if [ ${{ matrix.part }} = calls-code40 ]; then
-            git fetch --depth 1 origin $CODE40
-            git rm -rq --cached lib; rm -rf lib
-            git checkout $CODE40 -- lib
-          fi
-          python3 tools/temp_log.py
-          flutter analyze lib | tail -3 || true
-        env:
-          CODE40: d4b784c201f8fb47d8d28d88f36611bf9e9c47d2
 
       - name: Build the release app
         run: |

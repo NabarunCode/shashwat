@@ -1710,9 +1710,14 @@ Updates D47.
   and 16 test phones).
 - Headphones out or a call in the half second between two verses: before
   code 42 only the background paused and the voice read on (found on the
-  Android 13 test phone, 23 Dec). The app now holds both itself, in any
-  moment. After headphones out, Listen stays paused until the reader taps,
+  Android 13 test phone, 23 Dec). The app now holds both itself. After headphones out, Listen stays paused until the reader taps,
   also when a call ends later.
+- Known issue, for the release after code 42 (Nabarun, 23 Dec): headphones
+  out right after a phone call can leave the sound on (seen once on the
+  Android 16 test phone, still sounding 15 s later; it also failed once on
+  Android 13 before the fix above). The cause is being measured. The player
+  check marks only this one check "KNOWN", not FAIL; the same check with no
+  call before it must pass.
 - Why the tests missed it: they pressed only the buttons we had listed, and
   nobody compared the player with what any audio player does. Our own
   pictures of it had no moving bar either.

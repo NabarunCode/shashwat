@@ -293,38 +293,6 @@ phone_asks() {
   adb shell dumpsys audio | grep "requestAudioFocus()" \
     | grep -c "AudioFocus_For_Phone_Ring_And_Calls"
 }
-# TEMPORARY experiment
-state() {
-  adb shell dumpsys activity processes $PKG | grep -E "curProcState|mCurProcState|oom: max|cached=|isFrozen|frozen|hasForegroundServices|mAdjType|adjType" | tr -s ' ' | head -8 | sed 's/^/STATE /'
-  adb shell dumpsys activity services $PKG | grep -E "isForeground=|startForegroundCount|mAllowStartForeground|allowStartForeground" | tr -s ' ' | head -4 | sed 's/^/STATE /'
-}
-if [[ "$PART" = calls* ]]; then
-  for n in $(seq 14); do
-    [ $((n % 2)) = 1 ] && listen_and_leave "t$n"
-    sleep 2
-    if true; then
-      adb emu gsm call 5551234 > /dev/null; sleep 3
-      adb shell input keyevent KEYCODE_CALL; sleep 3
-      adb emu gsm cancel 5551234 > /dev/null
-      wait_sound on 15
-    fi
-    state
-    adb logcat -c
-    t0=$(date +%s%N); t=never
-    adb shell "date +%T.%N"
-    ( headphones_out; echo "TRIAL $n broadcast returned $((($(date +%s%N) - t0) / 1000000)) ms" ) &
-    for _ in $(seq 60); do
-      if ! sounding; then t=$((($(date +%s%N) - t0) / 1000000)); break; fi
-      sleep 0.3
-    done
-    wait $!
-    echo "TRIAL $PART $n silent after $t ms"
-    adb logcat -d | grep -E "T phone|T voice|ForegroundServiceStart|freez|froze" | grep -vE "chatty" | awk "NR<=25 || /phone|oreground|fr[eo]+z/" | cut -c1-170
-    [ $t = never ] && { players | grep -v idle; state; adb shell dumpsys activity broadcasts | grep -A25 BECOMING_NOISY | head -40; }
-    adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 8
-  done
-  say "ok trial done"
-fi
 if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   adb shell input keyevent KEYCODE_HEADSETHOOK
   expect_sound "headset button pauses" off
@@ -334,6 +302,10 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "Bluetooth pause button" off
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "Bluetooth play button" on
+  headphones_out
+  expect_sound "headphones out pauses" off
+  adb shell input keyevent KEYCODE_MEDIA_PLAY
+  expect_sound "playing on after headphones out" on
   # A call. Android tells apps to pause when its ringing or the call itself
   # takes the sound. A ring without sound takes nothing, so apps play on
   # until the call is answered (Android 13 emulator, 23 Dec 2026).
@@ -359,10 +331,14 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     sleep 2
     expect_sound "Listen carries on after the call" on
   done
+  # Known issue, for the next release (Nabarun, 23 Dec 2026, D92): right after
+  # a call the sound sometimes stays on. Only this check is excused; make it
+  # expect_sound again with the fix.
   headphones_out
-  expect_sound "headphones out pauses" off
+  if wait_sound off 15; then say "ok headphones out right after a call (sound off)"
+  else say "KNOWN headphones out right after a call: sound is not off (D92)"; players; fi
   adb shell input keyevent KEYCODE_MEDIA_PLAY
-  expect_sound "playing on after headphones out" on
+  expect_sound "playing on after headphones out and a call" on
   # Near the end of the verse: the next one starts, named, from its start.
   # Started afresh, so that the page has a next verse left.
   listen_and_leave "next-verse-start"

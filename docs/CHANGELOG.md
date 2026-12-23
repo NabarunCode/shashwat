@@ -18,7 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- Listen now always pauses when you pull out your headphones or answer a call, even just as one verse ends and the next begins.
+- Pulling out your headphones or answering a call just as one verse ends and the next begins now pauses Listen too.
 
 ## 1.1.63 (code 41), 23 Dec 2026
 - The Listen player in your notifications and on the lock screen now has Previous and Next, the chapter's name, and a moving bar you can drag.
