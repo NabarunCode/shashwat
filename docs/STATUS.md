@@ -42,7 +42,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
 
 ## Done
 - 23 Dec, for the build after code 41: the "Download all audio" bar is solid
-  for what is done and pale for what is left (D94, approved by Nabarun).
+  for what is done and pale for what is left (D96, approved by Nabarun).
 - 23 Dec: the complete manual, `docs/GUIDE.md` with `docs/guide/`: 22
   lessons with pictures from the real app, an owner's part, and a coverage
   table checked by `tools/guide/check.py`.

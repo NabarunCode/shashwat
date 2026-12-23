@@ -245,4 +245,6 @@ has no entry there yet.
 | D91. The phone's Listen player looks like Shashwat | [12](12-player-and-downloads.md) |
 | D92. The phone's Listen player: a moving bar, Previous and Next | [12](12-player-and-downloads.md), [Owner 1](owner-1-why.md) |
 | D93. Continuous listening: planned for after launch, not built | [Owner 4](owner-4-not-built-and-unchecked.md) |
-| D94. The "Download all audio" bar shows what is done | [12](12-player-and-downloads.md) |
+| D94. Every change also goes into the manual | [Owner 2](owner-2-releases.md) |
+| D95. Manual stays exhaustive; the readers' help page is separate | [Owner 4](owner-4-not-built-and-unchecked.md) |
+| D96. The "Download all audio" bar shows what is done | [12](12-player-and-downloads.md) |

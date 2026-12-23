@@ -254,11 +254,16 @@ Phone's player (D92): a moving bar that can be dragged, one per verse;
 Previous, Play/Pause, Next, no Stop; title "Verse 4.25 · Knowledge and
 Action", "Shashwat · Bhagavad Gita" fixed below. Any player change runs the
 emulator suite "player" (tools/player_test.sh).
-Download all bar (D94): done solid teal, rest pale, like the Listen button's line.
+Download all bar (D96): done solid teal, rest pale, like the Listen button's line.
 Manual: `docs/GUIDE.md` + `docs/guide/` (lessons for readers in plain words,
-owner's pages apart). When the app changes, update its lesson, retake the
-pictures (`tools/guide/`) and run `python3 tools/guide/check.py`: it fails if
-a file, text, saved value or decision has no lesson.
+owner's pages apart). RULE (D94, Nabarun 23 Dec): every decision change and
+every new feature goes into the manual too. The PR that changes the app
+updates the matching lesson in the same PR (the docs check fails a `lib/`
+change without it); a decision made without code goes into its lesson or
+`docs/guide/owner-4-not-built-and-unchecked.md` the same day. Retake the
+pictures (`tools/guide/`) when a screen changes. "Manual check" runs
+`tools/guide/check.py` on PRs: a file, text, saved value or decision with
+no lesson, or a broken link or picture, fails.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

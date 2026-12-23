@@ -23,7 +23,8 @@ Written 23 December 2026 for version 1.1.62 (code 40) from the code itself.
 
 ## Part 1. Using the app
 Plain words for any reader. Each lesson has steps, pictures, the exact rules
-and something to try.
+and something to try. (The help page readers will get after launch is a
+separate, shorter, more visual page, D95.)
 
 | | Lesson | What is in it |
 |---|---|---|

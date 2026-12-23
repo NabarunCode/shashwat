@@ -502,7 +502,7 @@ copy in `docs/design/audio-plan.html`)
   audio. Reading still works."
 - Settings: "Download all audio" (Wi-Fi only unless Advanced allows mobile
   data, with size, Pause and Stop, D80; the bar is solid teal for
-  what is done and pale for the rest, D94); "Delete downloaded audio" in
+  what is done and pale for the rest, D96); "Delete downloaded audio" in
   Settings > Advanced. On mobile data a tap gets the next 3 verses, with a
   one-time note (D80).
   The percentage counts files already on the phone from the start, so a

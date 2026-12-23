@@ -1266,6 +1266,31 @@ Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
   this verse" line idea and covers play on with a sleep timer.
 Nothing is left open. Still to be built after launch.
 
+### D94. Every change also goes into the manual (23 Dec 2026, standing rule)
+Nabarun, 23 Dec: "each and every change in any decision, any new feature,
+must also be logged into the usage guideline". The manual is
+`docs/GUIDE.md` with its lessons in `docs/guide/`.
+- A PR that changes the app updates the matching lesson in the same PR.
+  The docs check fails a PR that changes `lib/` without touching the manual.
+- A decision made without code goes into its lesson, or into the "not
+  built" page (`docs/guide/owner-4-not-built-and-unchecked.md`), the same
+  day it is logged here.
+- "Manual check" (`.github/workflows/guide-check.yml`) runs
+  `tools/guide/check.py` on PRs touching `lib/`, DECISIONS.md or the manual:
+  a file, screen text, saved value or decision with no lesson, or a broken
+  link or picture, fails the PR.
+
+### D95. Manual stays exhaustive; the readers' help page is separate (23 Dec 2026)
+Nabarun, 23 Dec, on the manual's style: "when it is a manual, it can be more
+exhaustive, but when it is a website, it should be more concise because
+people don't have so much time. It should be more visual, more intuitive."
+- The manual (`docs/GUIDE.md`, `docs/guide/`) stays exhaustive, for him and
+  for anyone working on the app.
+- A help page for readers, linked from Settings, is a separate, short,
+  picture-led page, not the 22 lessons copied over.
+- Planned for after launch. Its design is not approved: he sees pictures
+  first.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
 
@@ -1724,7 +1749,7 @@ Updates D47.
   headphones pulled out, the next verse's bar and name, and swiping the app
   away.
 
-### D94. The "Download all audio" bar shows what is done (23 Dec 2026)
+### D96. The "Download all audio" bar shows what is done (23 Dec 2026)
 The done part was saffron and the part still to come solid teal, so at 2%
 the bar looked almost full. Found while writing the manual; Nabarun approved
 the new look from a before/after pair (23 Dec, "yes").
