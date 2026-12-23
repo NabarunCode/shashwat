@@ -46,7 +46,9 @@ void main() {
       );
       await startApp(t, Phone.small, readerPrefs(mode: 'full', lang: 'bn', dark: true),
           pixelRatio: 2, listen: listen);
-      final ctx = t.element(find.byType(Scaffold).first);
+      await t.tap(find.text('পড়ুন').last);
+      await t.pumpAndSettle();
+      final ctx = t.element(find.byType(Scaffold).last);
       openVerse(ctx, realLibrary.byId('2.47')!);
       await t.pumpAndSettle();
       await t.runAsync(() async {
