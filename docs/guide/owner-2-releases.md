@@ -26,7 +26,11 @@ do when a recording or a text has to change.
    [RELEASE-REVIEW.md](../RELEASE-REVIEW.md). They include a walk through the real release
    build, with the phone's player (D90), and a review by someone who has not seen the app
    being built (D57). If much has changed on the screen, also run the robot that taps every
-   button (D53).
+   button (D53). When Listen has changed, run **Emulator test** with the suite `player`, and
+   with `continuous` for continuous listening (D93): it plays chapter 12 to its end with the
+   screen off, presses Pause, Play and Next in the notification, opens the moon's sheet and
+   closes it with the phone's Back, and prints how long each Listen tap waited for its first
+   sound.
 6. **Build it.** On GitHub, open Actions, choose **Build Play bundle**, tap Run workflow, and
    keep `main` as the branch. GitHub chooses the version number (D28), signs the file, stores
    the release notes with it, and writes the new build into STATUS.md.

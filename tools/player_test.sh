@@ -480,6 +480,9 @@ if [ "$PART" = continuous ]; then
     }
     next_by_itself "continuous screen off" "$seen" 120 > /dev/null
     adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+    # The screen went off, so the lock screen is back: the shade, not the
+    # lock screen, is what this part presses (release check, 23 Dec).
+    adb shell wm dismiss-keyguard; sleep 2
     open_shade
     press "continuous shade" Pause off
     sleep 3
@@ -511,6 +514,29 @@ if [ "$PART" = continuous ]; then
     else say "FAIL continuous: still sounding after 12.20"; players; fi
     adb shell input keyevent KEYCODE_WAKEUP
     # Gaps: from one verse's voice ending to the next one's starting.
+    # Same emulator, the audio list already on the phone, the verses not:
+    # a plain Listen tap, then one that plays on, timed alike.
+    EXTRA_PREFS= listen_and_leave "plain tap" 14.5 && sleep 6
+    EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="true" />' \
+      listen_and_leave "continuous tap" 15.1
+    # The moon's sheet, and the phone's Back on it, with the app in front.
+    adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 3
+    xy=$(find_xy "When should Listen stop?" --exact)
+    if [ -z "$xy" ]; then shot "sheet-no-moon"; say "FAIL continuous sheet: no moon on the Listen button"
+    else
+      finger $xy; sleep 2
+      if [ -n "$(find_xy "At the end of the chapter" --exact)" ]; then
+        shot "sheet-open"; say "ok continuous sheet: the moon opens the sheet"
+      else shot "sheet-not-open"; say "FAIL continuous sheet: the moon opened nothing"; fi
+      adb shell input keyevent KEYCODE_BACK; sleep 2
+      if [ -z "$(find_xy "At the end of the chapter" --exact)" ] \
+        && [ -n "$(find_xy "When should Listen stop?" --exact)" ]; then
+        shot "sheet-after-back"; say "ok continuous sheet: Back closes the sheet, the verse page stays"
+      else shot "sheet-after-back"; say "FAIL continuous sheet: Back did more than close the sheet"; fi
+      if sounding; then say "ok continuous sheet: still playing after Back"
+      else say "FAIL continuous sheet: Back stopped the sound"; fi
+    fi
+    adb shell am force-stop $PKG
     adb logcat -v epoch -d | grep PLAYERLOG > "$OUT/continuous-log.txt"
     python3 - "$OUT/continuous-log.txt" <<'PY' | while read -r line; do say "$line"; done
 import re, sys
@@ -523,6 +549,16 @@ if not rows:
 t0 = rows[0][0]
 for t, what in rows:
     print(f"note log {t - t0:6.1f} s  {what}")
+# Each Listen tap to its first sound, and the files it waited for.
+tap = None
+for t, what in rows:
+    if what.startswith("listen tap"): tap = (t, what[len("listen tap "):])
+    elif what.startswith("listen: first sound") and tap:
+        print(f"note timing: Listen on {tap[1]}: first sound {t - tap[0]:.1f} s after the tap")
+        tap = None
+# The gaps are for the first session only (12.15 to 12.20).
+taps = [i for i, (t, w) in enumerate(rows) if w.startswith("listen tap")]
+if len(taps) > 1: rows = rows[:taps[1]]
 # Silence from one verse's voice ending to the next one's starting; a
 # pause asked for in the test (phone pause) is left out.
 # Counted from the first sound: the wait for the first download is not a

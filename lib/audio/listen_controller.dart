@@ -657,6 +657,15 @@ class ListenController extends ChangeNotifier {
       return pause();
     }
     await stop();
+    playerLog(
+      () =>
+          'listen tap ${group.first.id}'
+          '${playOn == null
+              ? ''
+              : playOn.wholeChapter
+              ? ' chapter'
+              : ' on'}',
+    );
     _session = (
       group: group,
       lang: lang,

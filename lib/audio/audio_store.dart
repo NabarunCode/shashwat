@@ -223,7 +223,9 @@ void playerLog(String Function() line) {
 }
 
 /// Timing lines for development (adb logcat); nothing is stored or sent.
+/// The emulator's player build prints them too, for its timeline.
 void debugLog(String line) {
+  playerLog(() => line);
   assert(() {
     // ignore: avoid_print
     print(line);

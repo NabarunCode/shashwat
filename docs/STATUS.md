@@ -26,8 +26,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - For code 43: continuous listening with its sleep timer (D93), built on
   branch `claude/project-thread-zwoglm`: Settings switch, "Listen to this
   chapter", the split Listen button with time left and the moon, the
-  phone's player line "18 min left · Shashwat". Unit and widget tests pass;
-  the emulator player run is still to do (not verified on a phone yet).
+  phone's player line "18 min left · Shashwat". Merged (PR 103). Release
+  check finds of 23 Dec in a follow-up PR: the shade Pause failure was the
+  test script on the lock screen (fixed there); Back on the moon's sheet and
+  on the tip now have tests; the emulator log times each Listen tap. Not
+  verified on a real phone yet.
 - After code 41, for the next build: headphones out or a call exactly
   between two verses paused only the tanpura, not the voice; fixed, with
   tests (D92). Found by repeating a failed check of the code 41 walkthrough.

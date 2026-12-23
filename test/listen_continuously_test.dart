@@ -40,13 +40,15 @@ void main() {
     for (final id in ids) [verse(id)],
   ];
 
+  late FakeFetcher lastFetcher;
+
   ({ListenController listen, BedBackend backend, List<int> turned})
-  setUpListen({Set<String> slow = const {}}) {
+  setUpListen({Set<String> slow = const {}, int wait = 60}) {
     final backend = BedBackend();
     final listen = ListenController(
       store: AudioStore(
         root: tmp,
-        fetcher: _SlowFor(
+        fetcher: lastFetcher = _SlowFor(
           slow,
           serverFiles([
             for (final id in ids) ...[
@@ -54,6 +56,7 @@ void main() {
               verseFile('en', id),
             ],
           ], bed: 'bed/tanpura.opus'),
+          wait: wait,
         ),
       ),
       backend: backend,
@@ -105,6 +108,38 @@ void main() {
     await idle(listen);
     expect(turned, [1, 2]);
     expect(backend.bedStarts, lessThanOrEqualTo(1));
+  });
+
+  // Release check, 23 Dec: "Listen to this chapter" must sound as soon as
+  // the first verse is here, never after the whole chapter.
+  test('Listen to this chapter plays the first verse first', () async {
+    final rest = {
+      for (final id in ids.skip(1)) ...[
+        verseFile('sa-spoken', id),
+        verseFile('en', id),
+      ],
+    };
+    final (:listen, :backend, :turned) = setUpListen(slow: rest, wait: 3000);
+    final fetcher = lastFetcher;
+    final sw = Stopwatch()..start();
+    final session = listen.toggle(
+      pages.first,
+      lang: ContentLanguage.en,
+      settings: Settings(),
+      turn: turnFor(listen, turned),
+      playOn: const PlayOn(wholeChapter: true),
+    );
+    while (listen.status != ListenStatus.playing && sw.elapsed.inSeconds < 5) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(listen.status, ListenStatus.playing);
+    expect(sw.elapsedMilliseconds, lessThan(1000));
+    expect(fetcher.asked.where((p) => p.endsWith('.opus')).take(2), [
+      verseFile('sa-spoken', '2.70'),
+      verseFile('en', '2.70'),
+    ]);
+    await listen.stop();
+    await session;
   });
 
   test('plays on page after page and stops where the chapter ends', () async {
@@ -284,8 +319,9 @@ void main() {
 
 /// Serves [slow] paths only after the others, like a slow connection.
 class _SlowFor extends FakeFetcher {
-  _SlowFor(this.slow, super.files);
+  _SlowFor(this.slow, super.files, {this.wait = 60});
   final Set<String> slow;
+  final int wait;
 
   @override
   Future<List<int>> get(
@@ -293,7 +329,7 @@ class _SlowFor extends FakeFetcher {
     void Function(int received)? onBytes,
   }) async {
     if (slow.contains(path)) {
-      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await Future<void>.delayed(Duration(milliseconds: wait));
     }
     return super.get(path, onBytes: onBytes);
   }

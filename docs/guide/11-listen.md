@@ -75,9 +75,10 @@ Normally Listen reads one page and stops. It can also play on, verse after verse
 like a chapter of an audiobook. There are two ways to start this.
 
 - **Listen to this chapter**, at the top of every chapter's page, opens the
-  chapter's first verse and starts reading at once. It also downloads the rest of
-  the chapter in the background, on mobile data too, so that the next verses are
-  ready in time.
+  chapter's first verse and starts reading at once. The first verse plays as
+  soon as its own two files are on the phone; it never waits for the chapter.
+  The rest of the chapter then downloads in the background, on mobile data too,
+  so that the next verses are ready in time.
 - **Listen continuously**, a switch in Settings, makes every Listen button play
   on. It is off when you install the app. When it is on, the app downloads the
   whole chapter on Wi-Fi, and only the next 3 verses at a time on mobile data,

@@ -8,6 +8,7 @@ import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/screens/read_screen.dart';
+import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/widgets/first_use_hints.dart';
 
@@ -73,6 +74,18 @@ void main() {
     expect(find.text('When should Listen stop?'), findsNothing);
     expect(listen.timerChoice, 30);
     expect(find.text('30 min'), findsOneWidget);
+    // The phone's Back closes the sheet only: the verse stays, Listen plays
+    // on and the timer is kept (release check, 23 Dec).
+    await t.tap(find.byKey(const ValueKey('sleep-timer')));
+    await t.pumpAndSettle();
+    expect(find.text('When should Listen stop?'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('When should Listen stop?'), findsNothing);
+    expect(find.byKey(const ValueKey('sleep-timer')), findsOneWidget);
+    expect(listen.playingOn, isTrue);
+    expect(listen.paused, isFalse);
+    expect(listen.timerChoice, 30);
     // The left part still pauses, as Listen always did.
     await t.tap(find.byKey(const ValueKey('listen-pause')));
     await t.pump();
@@ -147,6 +160,50 @@ void main() {
     await t.pumpAndSettle();
     // The verse page's own timers (read after 8 s, tips) run out.
     await t.pump(const Duration(seconds: 40));
+  });
+
+  // Release check, 23 Dec: Back while the tip shows leaves the verse page
+  // as always, and the tip goes with it: it does not wait to show again
+  // on the next verse page.
+  testWidgets('Back while the play-on tip shows', (t) async {
+    final tmp = Directory.systemTemp.createTempSync('playon-w');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    final listen = controllerFor(tmp, ['12.13', '12.14']);
+    final state = await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: 'simple', lang: 'en', dark: false),
+      'swipe_hint_seen': true,
+      'hints_seen': ['language', 'textSize'],
+      'listened_count': 1,
+    }, listen: listen);
+    Future<void> openVerse() async {
+      final ctx = t.element(find.byType(Scaffold).first);
+      Navigator.of(ctx).push(
+        MaterialPageRoute<void>(
+          builder: (_) => VerseScreen(initial: realLibrary.byId('12.13')!),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    await openVerse();
+    for (var i = 0; i < 12; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+    expect(state.activeHint, HintKind.listenOn);
+    expect(find.textContaining('Listen can play on'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.byType(VerseScreen), findsNothing);
+    expect(find.textContaining('Listen can play on'), findsNothing);
+    expect(state.activeHint, isNull);
+    // Shown once: the next verse page has no tip.
+    await openVerse();
+    await t.pump(const Duration(seconds: 15));
+    expect(find.textContaining('Listen can play on'), findsNothing);
+    Navigator.of(t.element(find.byType(VerseScreen))).pop();
+    await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 40));
+    await t.pumpAndSettle();
   });
 
   test('the tip waits for a verse heard to the end, never once on', () async {
