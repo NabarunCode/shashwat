@@ -6,6 +6,7 @@ Written 23 December 2026, from the code on `main` (code 40, 1.1.62).
 | What | Where it stands |
 |---|---|
 | Continuous listening (D93) | After launch. A switch in Settings ("Listen continuously"), off at first, announced by a first-use tip, at most 2 tips per launch; "Listen to this chapter" on the chapter page, which downloads the whole chapter on mobile data too; the page follows the voice; the tanpura fills the gaps; a bar for the whole session. The daily verse plays one verse only. Stops at the end of the chapter unless a timer runs. While it plays, the Listen button shows the time left with the progress along its edge, and a moon opens "When should Listen stop?" (end of chapter, 15, 30 or 60 minutes); this is the sleep timer, approved 23 Dec |
+| Help page for readers (D95) | After launch. Short, visual and intuitive, linked from Settings; separate from this manual, which stays exhaustive. Design not approved: pictures first |
 | Tips to support the app (₹100, ₹500, ₹1,000) | After launch |
 | Picture-card collection, recall game | Planned; nothing in the app |
 | Word and Everyday translations, word meanings | The switch can show them, but no verse has the text yet |

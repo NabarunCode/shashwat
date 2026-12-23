@@ -1280,6 +1280,17 @@ must also be logged into the usage guideline". The manual is
   a file, screen text, saved value or decision with no lesson, or a broken
   link or picture, fails the PR.
 
+### D95. Manual stays exhaustive; the readers' help page is separate (23 Dec 2026)
+Nabarun, 23 Dec, on the manual's style: "when it is a manual, it can be more
+exhaustive, but when it is a website, it should be more concise because
+people don't have so much time. It should be more visual, more intuitive."
+- The manual (`docs/GUIDE.md`, `docs/guide/`) stays exhaustive, for him and
+  for anyone working on the app.
+- A help page for readers, linked from Settings, is a separate, short,
+  picture-led page, not the 22 lessons copied over.
+- Planned for after launch. Its design is not approved: he sees pictures
+  first.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
 
