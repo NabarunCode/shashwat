@@ -1239,7 +1239,8 @@ before/after pictures, he chose "Yes, every verse screen" (decision card).
 
 ### D93. Continuous listening, with a sleep timer (23 Dec 2026)
 Now: built for testers in code 43 (his "Yes", 23 Dec, replacing "after
-launch"); see the build notes at the end of this entry.
+launch"); see the build notes at the end of this entry. The switch is on by
+default from the release after code 43 (D98).
 Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
 - "Listen continuously", a Settings switch, off by default.
 - Announced by a first-use tip (D41), with at most 2 tips per launch.
@@ -1821,3 +1822,24 @@ screen changes, and it is easy to undo.
 - Checks: test/media_session_test.dart (order, Pause and headphones during a
   call, the 10 minutes); tools/player_test.sh asks Android itself during and
   after a call, now on Android 17 too.
+
+### D98. "Listen continuously" is on by default (23 Dec 2026)
+Nabarun, 23 Dec, after code 43 on his phone: "I somehow feel this is a killer
+feature, and it should stay on by default." For the next release.
+- On for new installs and for anyone who never set the switch. Anyone who set
+  it, on or off, keeps their choice. The switch stays in Settings.
+- The one-time tip now says "Listen plays on, verse after verse, to the end of
+  the chapter. You can turn this off in Settings." (hi, bn alike). It shows
+  once, after a verse was heard to the end, to readers who never set the
+  switch. It has a new name inside the app, so readers who saw the old
+  "Turn it on" tip see the new one once. Pictures for his OK:
+  project files play-on/default-on/.
+- Mobile data: a Listen tap fetches the verse, then the next 3 verses, unless
+  "Wi-Fi + mobile data" is allowed under Advanced; then the whole chapter.
+  Found while checking this: since the chapter packs (D74) those next 3
+  verses came as both whole chapter packs (about 1.3 to 1.8 MB a chapter,
+  measured on the emulator for chapters 12, 14 and 15); fixed to single files
+  (test/review_fixes_test.dart). "Listen to this chapter" still fetches the
+  whole chapter on mobile data, as agreed in D93.
+- Unchanged: the Daily verse plays one verse; lists stop at their end.
+

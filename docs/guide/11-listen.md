@@ -8,7 +8,7 @@ Every verse in the app can be read aloud to you. The **Listen** button is at the
 bottom of every verse page, between the Previous and Next buttons, in both
 Simple view and Full view.
 
-<img src="img/listen-loading.jpg" width="230" alt="The button says Getting audio 65%"> <img src="img/listen-playing.jpg" width="230" alt="The verse is playing and the word hands is highlighted"> <img src="img/listen-paused.jpg" width="230" alt="The verse is paused and the button says Resume">
+<img src="img/listen-loading.jpg" width="230" alt="The button says Getting audio 65%"> <img src="img/listen-playing.jpg" width="230" alt="The verse is playing, the word hands is highlighted, and the button shows a pause icon, 1 min and a moon"> <img src="img/listen-paused.jpg" width="230" alt="The verse is paused and the button shows a play icon, 1 min and a moon">
 
 *Left: the recording is being downloaded. Middle: the meaning is being read and
 the word "hands" is highlighted. Right: the reading is paused.*
@@ -26,8 +26,11 @@ Some verses share a page because together they form one sentence, such as 2.62
 and 2.63. On these pages the app reads each verse in turn, first the Sanskrit and
 then its meaning, and marks the verse it is reading.
 
-When the page has been read, Listen stops. It does not continue to the next
-verse by itself. To hear the next verse, go to it and tap Listen again.
+When the page has been read, Listen goes on to the next verse by itself, and the
+page turns with it, to the end of the chapter. This is **Listen continuously**,
+which is on unless you turn it off in Settings; it is explained further down.
+With it off, Listen stops after the page: to hear the next verse, go to it and
+tap Listen again.
 
 ## Following the words on the screen
 While the meaning is being read, the word you are hearing is highlighted in soft
@@ -80,13 +83,15 @@ like a chapter of an audiobook. There are two ways to start this.
   The rest of the chapter then downloads in the background, on mobile data too,
   so that the next verses are ready in time.
 - **Listen continuously**, a switch in Settings, makes every Listen button play
-  on. It is off when you install the app. When it is on, the app downloads the
-  whole chapter on Wi-Fi, and only the next 3 verses at a time on mobile data,
-  unless you allow mobile data under Advanced.
+  on. It is on when you install the app (D98); if you set it yourself, the app
+  keeps your choice. When it is on, the app downloads the whole chapter on
+  Wi-Fi, and only the next 3 verses at a time on mobile data, unless you allow
+  mobile data under Advanced.
 
 After you have listened to a verse to the end at least once, a tip appears once
-above the Listen button: "Listen can play on, verse after verse. Turn it on in
-Settings." It never appears again, and never while a verse is playing.
+above the Listen button: "Listen plays on, verse after verse, to the end of the
+chapter. You can turn this off in Settings." It never appears again, never while
+a verse is playing, and not at all if you have set the switch yourself.
 
 <img src="img/listen-on.jpg" width="230" alt="The Listen button shows a pause icon with 8 min, numbered 1, and a moon, numbered 2"> <img src="img/listen-timer.jpg" width="230" alt="The sheet When should Listen stop?">
 

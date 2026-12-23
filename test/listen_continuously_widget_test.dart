@@ -101,12 +101,10 @@ void main() {
     final tmp = Directory.systemTemp.createTempSync('playon-w');
     addTearDown(() => tmp.deleteSync(recursive: true));
     final listen = controllerFor(tmp, ['2.47', '2.48']);
-    await startApp(
-      t,
-      Phone.small,
-      readerPrefs(mode: 'simple', lang: 'en', dark: false),
-      listen: listen,
-    );
+    await startApp(t, Phone.small, {
+      ...readerPrefs(mode: 'simple', lang: 'en', dark: false),
+      'listen_continuously': false,
+    }, listen: listen);
     await t.runAsync(() async {
       await t.tap(find.byKey(const ValueKey('listen-button')).last);
       await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -189,24 +187,24 @@ void main() {
     for (var i = 0; i < 12; i++) {
       await t.pump(const Duration(seconds: 1));
     }
-    expect(state.activeHint, HintKind.listenOn);
-    expect(find.textContaining('Listen can play on'), findsOneWidget);
+    expect(state.activeHint, HintKind.playsOn);
+    expect(find.textContaining('Listen plays on'), findsOneWidget);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     expect(find.byType(VerseScreen), findsNothing);
-    expect(find.textContaining('Listen can play on'), findsNothing);
+    expect(find.textContaining('Listen plays on'), findsNothing);
     expect(state.activeHint, isNull);
     // Shown once: the next verse page has no tip.
     await openVerse();
     await t.pump(const Duration(seconds: 15));
-    expect(find.textContaining('Listen can play on'), findsNothing);
+    expect(find.textContaining('Listen plays on'), findsNothing);
     Navigator.of(t.element(find.byType(VerseScreen))).pop();
     await t.pumpAndSettle();
     await t.pump(const Duration(seconds: 40));
     await t.pumpAndSettle();
   });
 
-  test('the tip waits for a verse heard to the end, never once on', () async {
+  test('the tip waits for a verse heard to the end, never once set', () async {
     Future<AppState> app(Map<String, Object> extra) async {
       SharedPreferences.setMockInitialValues({
         'mode': 'simple',
@@ -222,12 +220,16 @@ void main() {
     final heard = await app({'listened_count': 1});
     // Not while no Listen button that plays on is on screen (today's verse).
     expect(nextHint(heard, HintPlace.simpleHome), isNull);
-    heard.hintTargetMounted(HintKind.listenOn);
-    expect(nextHint(heard, HintPlace.verse), HintKind.listenOn);
-    expect(nextHint(heard, HintPlace.simpleHome), HintKind.listenOn);
+    heard.hintTargetMounted(HintKind.playsOn);
+    expect(nextHint(heard, HintPlace.verse), HintKind.playsOn);
+    expect(nextHint(heard, HintPlace.simpleHome), HintKind.playsOn);
     expect(nextHint(heard, HintPlace.fullHome), isNull);
-    final on = await app({'listened_count': 1, 'listen_continuously': true});
-    on.hintTargetMounted(HintKind.listenOn);
-    expect(nextHint(on, HintPlace.verse), isNull);
+    // On by default (D98): a reader who set the switch, either way, knows
+    // it, and gets no tip.
+    for (final set in [true, false]) {
+      final own = await app({'listened_count': 1, 'listen_continuously': set});
+      own.hintTargetMounted(HintKind.playsOn);
+      expect(nextHint(own, HintPlace.verse), isNull);
+    }
   });
 }

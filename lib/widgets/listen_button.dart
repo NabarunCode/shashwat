@@ -103,7 +103,7 @@ class ListenButton extends StatelessWidget {
     if (!loading) {
       // The tip for "Listen continuously" points here (D93).
       return big && playOn != null
-          ? HintTarget(kind: HintKind.listenOn, child: button)
+          ? HintTarget(kind: HintKind.playsOn, child: button)
           : button;
     }
     // While audio downloads, a line fills along the bottom edge (his pick,
@@ -152,8 +152,8 @@ class ListenButton extends StatelessWidget {
         : state.listenContinuously
         ? on
         : null;
-    if (state.activeHint == HintKind.listenOn) {
-      state.dismissHint(HintKind.listenOn);
+    if (state.activeHint == HintKind.playsOn) {
+      state.dismissHint(HintKind.playsOn);
     }
     final lang = AppScope.language(context);
     final messenger = ScaffoldMessenger.of(context);

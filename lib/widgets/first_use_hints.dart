@@ -28,20 +28,20 @@ HintKind? nextHint(AppState s, HintPlace place, {bool dwelled = false}) {
   // Only where a Listen button that plays on is on screen: today's verse
   // plays one verse, so the tip waits for a verse that plays on.
   final listenOn =
-      s.hintPending(HintKind.listenOn) && s.hasHintTarget(HintKind.listenOn);
+      s.hintPending(HintKind.playsOn) && s.hasHintTarget(HintKind.playsOn);
   switch (place) {
     case HintPlace.simpleHome:
       if (!s.swipeHintSeen) return null;
       if (size) return HintKind.textSize;
       if (language) return HintKind.language;
-      if (listenOn) return HintKind.listenOn;
+      if (listenOn) return HintKind.playsOn;
     case HintPlace.fullHome:
       if (language) return HintKind.language;
       if (size && s.opens >= 3) return HintKind.textSize;
     case HintPlace.verse:
       if (!s.swipeHintSeen) return null;
       if (size && dwelled) return HintKind.textSize;
-      if (listenOn) return HintKind.listenOn;
+      if (listenOn) return HintKind.playsOn;
   }
   return null;
 }
@@ -233,13 +233,13 @@ class _HintTargetState extends State<HintTarget>
                     return Transform.scale(
                       scale:
                           1 +
-                          (widget.kind == HintKind.listenOn ? 0.08 : 0.35) * t,
+                          (widget.kind == HintKind.playsOn ? 0.08 : 0.35) * t,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          shape: widget.kind == HintKind.listenOn
+                          shape: widget.kind == HintKind.playsOn
                               ? BoxShape.rectangle
                               : BoxShape.circle,
-                          borderRadius: widget.kind == HintKind.listenOn
+                          borderRadius: widget.kind == HintKind.playsOn
                               ? BorderRadius.circular(16)
                               : null,
                           border: Border.all(
@@ -273,7 +273,7 @@ class _HintTargetState extends State<HintTarget>
     final text = switch (widget.kind) {
       HintKind.language => l10n.hintLanguage,
       HintKind.textSize => l10n.hintTextSize,
-      HintKind.listenOn => l10n.hintListenOn,
+      HintKind.playsOn => l10n.hintListenOn,
     };
     const side = 16.0, arrow = 10.0;
     final maxW = math.min(340.0, width - 2 * side);

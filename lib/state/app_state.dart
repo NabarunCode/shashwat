@@ -17,7 +17,9 @@ enum ThemeChoice { phone, dark, light }
 
 /// First-use hints on header buttons (D41). The swipe hint (D30) keeps its
 /// own flag.
-enum HintKind { language, textSize, listenOn }
+/// [playsOn] is the "Listen continuously" tip (D93, on by default since
+/// D98); a new name, so readers who saw the older "turn it on" tip see it.
+enum HintKind { language, textSize, playsOn }
 
 /// Settings and reading progress. Everything lives on the phone in
 /// SharedPreferences: no account, no server, nothing leaves the device.
@@ -404,11 +406,12 @@ class AppState extends ChangeNotifier implements ListenSettings {
   }
 
   /// Settings "Listen continuously" (D93): Listen plays on, verse after
-  /// verse, to the end of the chapter. Off by default.
-  bool get listenContinuously => _prefs.getBool(_kListenOn) ?? false;
+  /// verse, to the end of the chapter. On by default (D98, his call 23 Dec):
+  /// a reader who set the switch keeps their choice.
+  bool get listenContinuously => _prefs.getBool(_kListenOn) ?? true;
   set listenContinuously(bool v) {
     _prefs.setBool(_kListenOn, v);
-    if (v && _activeHint == HintKind.listenOn) _activeHint = null;
+    if (_activeHint == HintKind.playsOn) _activeHint = null;
     notifyListeners();
   }
 
@@ -484,11 +487,15 @@ class AppState extends ChangeNotifier implements ListenSettings {
   bool hintSeen(HintKind k) =>
       (_prefs.getStringList(_kHintsSeen) ?? const []).contains(k.name);
 
-  /// [k] can still show: not seen, and for the Listen tip (D93), the reader
-  /// has heard a verse to the end and has not turned the switch on.
+  /// [k] can still show: not seen, and for the Listen tip (D93, D98), the
+  /// reader has heard a verse to the end, Listen plays on, and they never
+  /// set the switch themselves (then they know it).
   bool hintPending(HintKind k) =>
       !hintSeen(k) &&
-      (k != HintKind.listenOn || (!listenContinuously && listenedCount > 0));
+      (k != HintKind.playsOn ||
+          (listenContinuously &&
+              !_prefs.containsKey(_kListenOn) &&
+              listenedCount > 0));
 
   bool get anyHintPending => HintKind.values.any(hintPending);
 
@@ -501,7 +508,7 @@ class AppState extends ChangeNotifier implements ListenSettings {
     _hintTargets[k] = (_hintTargets[k] ?? 0) + 1;
     // A target that comes later (Next to a verse that plays on) asks the
     // screen to look again, after this build.
-    if (k == HintKind.listenOn && _activeHint == null && hintPending(k)) {
+    if (k == HintKind.playsOn && _activeHint == null && hintPending(k)) {
       scheduleMicrotask(notifyListeners);
     }
   }

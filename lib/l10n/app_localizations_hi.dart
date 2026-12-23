@@ -822,7 +822,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hintListenOn =>
-      'सुनना एक के बाद एक श्लोक चल सकता है। सेटिंग्स में चालू करें।';
+      'सुनें दबाने पर अध्याय के अंत तक एक के बाद एक श्लोक चलते रहते हैं। चाहें तो सेटिंग्स में बंद कर सकते हैं।';
 
   @override
   String playerMinutesLeft(String minutes) {
