@@ -1,0 +1,25 @@
+# D94: the manual (docs/GUIDE.md, docs/guide/) covers every file, screen
+# text, saved value and decision, and its links and pictures work.
+# Python only, about 10 seconds.
+name: Manual check
+
+on:
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'docs/DECISIONS.md'
+      - 'docs/GUIDE.md'
+      - 'docs/guide/**'
+      - 'tools/guide/**'
+
+concurrency:
+  group: guide-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Manual covers the app (D94)
+        run: python3 tools/guide/check.py

@@ -10,9 +10,14 @@
      together fit Play's 500 characters (D32);
    - `docs/STATUS.md` (D49);
    - `docs/DESIGN.md` for a visible change (D34);
-   - this manual, when what it says changes.
+   - this manual: the lesson that describes what changed, in the same PR
+     (D94). A decision with no code goes into its lesson or the "not built"
+     page the same day.
 4. **Checks run by themselves**: tests, the look of the screens against
-   approved pictures (D27), the notes line. Docs-only changes run none (D37).
+   approved pictures (D27), the notes line, and the manual check (D94: a
+   file, text, saved value or decision with no lesson fails). Docs-only
+   changes run only the manual check, when they touch the manual or the
+   decisions log.
 5. **Review before a build**: [RELEASE-REVIEW.md](../RELEASE-REVIEW.md), with
    a walkthrough on a release build including the phone's player (D90), and
    the fresh-eyes review (D57). Run the tapping robot (D53) when much changed
