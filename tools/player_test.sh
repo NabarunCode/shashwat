@@ -268,7 +268,10 @@ expect_sound() { # <name> <on/off>
   else shot "${1// /-}"; say "FAIL $1: sound is not $2"; players; fi
 }
 # Every sound Android is playing now, to see which one went wrong.
-players() { adb shell dumpsys audio | grep "AudioPlaybackConfiguration"; }
+players() {
+  adb shell dumpsys audio | grep "AudioPlaybackConfiguration"
+  adb shell dumpsys audio | grep -iE "focus" | tail -25
+}
 if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   adb shell input keyevent KEYCODE_HEADSETHOOK
   expect_sound "headset button pauses" off
@@ -278,11 +281,17 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "Bluetooth pause button" off
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "Bluetooth play button" on
-  adb emu gsm call 5551234 > /dev/null
-  expect_sound "a call pauses Listen" off
-  shot "call"
-  adb emu gsm cancel 5551234 > /dev/null
-  expect_sound "Listen carries on after the call" on
+  # Several times, from soon after starting to later: once, on Android 13, the
+  # sound went on under the ringing (23 Dec 2026).
+  for wait in 0 1 4 8; do
+    sleep $wait
+    adb emu gsm call 5551234 > /dev/null
+    expect_sound "a call pauses Listen, after $wait s" off
+    [ $wait = 0 ] && shot "call"
+    adb emu gsm cancel 5551234 > /dev/null
+    sleep 2
+    expect_sound "Listen carries on after the call" on
+  done
   # What Android sends when headphones are pulled out.
   adb shell am broadcast -a android.media.AUDIO_BECOMING_NOISY > /dev/null
   expect_sound "headphones out pauses" off
