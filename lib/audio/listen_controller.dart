@@ -186,8 +186,8 @@ class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
   Future<void> pause() async {
     _held = true;
     _want = false;
-    await _voice.pause();
-    await _bed?.pause();
+    // Together: neither may wait for the other to fall silent.
+    await Future.wait([_voice.pause(), ?_bed?.pause()]);
   }
 
   @override

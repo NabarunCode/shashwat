@@ -97,6 +97,36 @@ class ListenMediaSession extends BaseAudioHandler {
 
   String? _shownVerse;
 
+  /// The verse as the phone's player should show it.
+  MediaItem? _item;
+  Timer? _next;
+  final _sinceSent = Stopwatch();
+
+  /// Gives [item] to the phone, at once or [itemGap] after the last one, and
+  /// then only the newest. audio_service hands each one over on a thread of
+  /// its own, so two close together can arrive the wrong way round: the
+  /// verse's length was lost that way, and the bar stayed empty (seen once
+  /// in four on the Android 13 emulator, D92).
+  void _show(MediaItem item) {
+    _item = item;
+    if (_next != null) return;
+    final wait = _sinceSent.isRunning
+        ? itemGap - _sinceSent.elapsed
+        : Duration.zero;
+    void send() {
+      _next = null;
+      _sinceSent
+        ..reset()
+        ..start();
+      final latest = _item;
+      if (latest != null) mediaItem.add(latest);
+    }
+
+    wait > Duration.zero ? _next = Timer(wait, send) : send();
+  }
+
+  static const itemGap = Duration(milliseconds: 300);
+
   /// The picture follows a moment later: the player never waits for it.
   Future<void> _addArt(MediaItem item) async {
     final Uri? art;
@@ -106,9 +136,9 @@ class ListenMediaSession extends BaseAudioHandler {
       debugPrint('no picture for the player: $e');
       return;
     }
-    final shown = mediaItem.value;
+    final shown = _item;
     if (art != null && _shownVerse == item.id && shown != null) {
-      mediaItem.add(shown.copyWith(artUri: art));
+      _show(shown.copyWith(artUri: art));
     }
   }
 
@@ -117,6 +147,9 @@ class ListenMediaSession extends BaseAudioHandler {
     if (s == ListenStatus.idle) {
       if (_shownVerse != null) _clearLeftover();
       _shownVerse = null;
+      _item = null;
+      _next?.cancel();
+      _next = null;
       playbackState.add(
         playbackState.value.copyWith(
           controls: const [],
@@ -136,11 +169,11 @@ class ListenMediaSession extends BaseAudioHandler {
         artist: appLine(),
         duration: length,
       );
-      mediaItem.add(item);
+      _show(item);
       unawaited(_addArt(item));
-    } else if (length != null && mediaItem.value?.duration != length) {
+    } else if (length != null && _item?.duration != length) {
       // Known once the verse's files are on the phone (D92).
-      mediaItem.add(mediaItem.value!.copyWith(duration: length));
+      _show(_item!.copyWith(duration: length));
     }
     final loading = s == ListenStatus.loading;
     // While "Getting audio" the service already counts as playing, so it

@@ -161,6 +161,9 @@ void main() {
     while (listen.status != ListenStatus.playing) {
       await Future<void>.delayed(ms(5));
     }
+    // Sent apart, newest last, or they can reach the phone out of order.
+    expect(session.mediaItem.value!.duration, isNull);
+    await Future<void>.delayed(ListenMediaSession.itemGap);
     // Sanskrit, half a second, then the meaning.
     expect(session.mediaItem.value!.duration, ms(20500));
     expect(state().systemActions, {MediaAction.seek});
@@ -406,7 +409,7 @@ void main() {
           serverFiles(['sa-spoken/02/2.47.opus', 'en/02/2.47.opus']),
         ),
       ),
-      backend: FakeBackend(verseLength: const Duration(milliseconds: 300)),
+      backend: FakeBackend(verseLength: const Duration(milliseconds: 900)),
       chapterVerseIds: (_) => ['2.47'],
     );
     final session = ListenMediaSession(
@@ -423,6 +426,7 @@ void main() {
     while (listen.status != ListenStatus.playing) {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     }
+    await Future<void>.delayed(ListenMediaSession.itemGap);
     expect(session.mediaItem.value!.artUri, uri);
     await session.stop();
     await run;
