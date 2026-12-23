@@ -33,9 +33,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   page is updated (22 Dec; the public page not checked here).
 - Verse of the day list (D48) and all translations wait for the scholar.
 - Planned for after launch, not built: continuous listening (D93), play on
-  with a sleep timer, tips. See `docs/GUIDE.md` section 8.
+  with a sleep timer, tips. See `docs/guide/owner-4-not-built-and-unchecked.md`.
 
 ## Done
+- 23 Dec: the complete manual, `docs/GUIDE.md` with `docs/guide/`: 22
+  lessons with pictures from the real app, an owner's part, and a coverage
+  table checked by `tools/guide/check.py`.
 - Code 40 (22 Dec, PRs #89 to #93): privacy policy in the app (D89),
   gentler verse picks (D88), Download all restarts cleanly, the phone's
   player in the shade and lock screen (D90) looking like Shashwat (D91).
