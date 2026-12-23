@@ -276,7 +276,8 @@ jobs:
         run: |
           for wait in 0 60 180; do
             sleep "$wait"
-            flutter build apk --release --target-platform android-x64 && break
+            flutter build apk --release --target-platform android-x64 \
+              --dart-define=PLAYER_LOG=true && break
             echo "Build attempt failed; retrying after a pause"
           done
           cp build/app/outputs/flutter-apk/app-release.apk build/player.apk

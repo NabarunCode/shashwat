@@ -37,6 +37,9 @@ dev_dependencies:
   flutter_driver:
     sdk: flutter
 
+  # The simulated phone under the real player (test/phone_order_test.dart).
+  just_audio_platform_interface: ^4.6.0
+
   flutter_lints: ^6.0.0
 
 flutter:

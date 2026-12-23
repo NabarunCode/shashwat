@@ -68,8 +68,10 @@ wait_sound() {
   done
   return 1
 }
-# Every sound Android is playing now, to see which one went wrong.
+# Every sound Android is playing now, and the app's own log of the voice, the
+# tanpura and what the phone asked for, to see which one went wrong.
 players() {
+  adb logcat -d | grep PLAYERLOG | tail -25
   adb shell dumpsys audio | grep "AudioPlaybackConfiguration"
   adb shell dumpsys audio | grep -iE "focus" | tail -25
 }
@@ -126,12 +128,14 @@ open_lock() {
   adb shell dumpsys activity activities | grep -qiE 'KeyguardShowing=true' \
     || say "note: the lock screen may not be showing"
 }
+# A press as long as a finger's (an instant tap is 0 ms).
+finger() { adb shell input swipe "$1" "$2" "$1" "$2" 90; }
 # press <label> <button> <sound expected after: on/off>
 press() {
   local xy
   xy=$(find_xy "$2" --exact)
   if [ -z "$xy" ]; then say "FAIL $1: no $2 button"; return 1; fi
-  adb shell input tap $xy
+  finger $xy
   if wait_sound "$3" 15; then say "ok $1: $2 works (sound $3)"
   else shot "${1// /-}-$2-failed"; say "FAIL $1: $2 pressed, sound is not $3"; players; return 1; fi
 }
@@ -219,9 +223,9 @@ turn() {
   if [ -z "$xy" ]; then shot "${1// /-}-no-$2"; say "FAIL $1: no $2 button"; return; fi
   set -- "$1" "$2" $xy
   from=$(verse_shown)
-  adb shell input tap $((($3 + $5) / 2)) $((($4 + $6) / 2))
+  finger $((($3 + $5) / 2)) $((($4 + $6) / 2))
   if [ "$2" = Previous ]; then
-    sleep 1; adb shell input tap $((($3 + $5) / 2)) $((($4 + $6) / 2))
+    sleep 1; finger $((($3 + $5) / 2)) $((($4 + $6) / 2))
   fi
   sleep 3
   to=$(verse_shown); at=$(position)
@@ -243,6 +247,15 @@ swipe_away() {
     || say "FAIL $1: the paused player stays after a swipe"
 }
 
+# Android's lock screen holds back presses it takes for accidental touches,
+# and takes many of a script's for that: on Android 16 (23 Dec 2026) 8 of 24
+# presses of Next never reached the app, and with this guard off all 24 did.
+# Off here, so that this check tests our player and not the guard.
+if [ "$PART" = buttons ]; then
+  adb shell setprop persist.sys.test_harness 1
+  adb shell pkill -f com.android.systemui
+  sleep 40
+fi
 [ "$PART" = buttons ] && for perm in off on; do
   # Off is what a fresh install has: the app has never asked.
   if [ $perm = on ]; then adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
@@ -331,12 +344,11 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
     sleep 2
     expect_sound "Listen carries on after the call" on
   done
-  # Known issue, for the next release (Nabarun, 23 Dec 2026, D92): right after
-  # a call the sound sometimes stays on. Only this check is excused; make it
-  # expect_sound again with the fix.
+  # Twice on 23 Dec 2026 a sound stayed on here, and 98 repeats could not
+  # bring it back (D92). If it fails again, the log above says which sound
+  # and whether the app got the signal.
   headphones_out
-  if wait_sound off 15; then say "ok headphones out right after a call (sound off)"
-  else say "KNOWN headphones out right after a call: sound is not off (D92)"; players; fi
+  expect_sound "headphones out right after a call" off
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "playing on after headphones out and a call" on
   # Near the end of the verse: the next one starts, named, from its start.

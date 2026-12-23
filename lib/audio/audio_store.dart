@@ -211,6 +211,17 @@ class WorkerFetcher implements AudioFetcher {
   }
 }
 
+/// Only in the build the player check presses on
+/// (`--dart-define=PLAYER_LOG=true`): what the phone asked for and which of
+/// the two sounds started or stopped, so that a failed check names its cause.
+/// Left out of every other build.
+const playerLogOn = bool.fromEnvironment('PLAYER_LOG');
+
+void playerLog(String Function() line) {
+  // ignore: avoid_print
+  if (playerLogOn) print('PLAYERLOG ${line()}');
+}
+
 /// Timing lines for development (adb logcat); nothing is stored or sent.
 void debugLog(String line) {
   assert(() {

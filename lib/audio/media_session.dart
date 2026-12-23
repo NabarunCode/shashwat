@@ -4,6 +4,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import 'audio_store.dart' show playerLog;
 import 'listen_controller.dart';
 
 /// Listen in the phone's media controls (11 Dec 2026): while it plays, the
@@ -211,10 +212,16 @@ class ListenMediaSession extends BaseAudioHandler {
       listen.status == ListenStatus.loading ? listen.stop() : listen.pause();
 
   @override
-  Future<void> skipToNext() => listen.skip(1);
+  Future<void> skipToNext() {
+    playerLog(() => 'Next ${listen.currentVerseId}');
+    return listen.skip(1);
+  }
 
   @override
-  Future<void> skipToPrevious() => listen.skip(-1);
+  Future<void> skipToPrevious() {
+    playerLog(() => 'Previous ${listen.currentVerseId}');
+    return listen.skip(-1);
+  }
 
   /// The progress bar was dragged (D92).
   @override

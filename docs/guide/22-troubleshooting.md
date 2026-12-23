@@ -14,6 +14,7 @@ see in the left column.
 | The reading stopped by itself | The page was finished, a call came in, another app started to play sound, or your headphones were unplugged | Tap Listen or Resume |
 | The words are not highlighted | The Sanskrit is being read, or another translation than Plain is on the screen | Wait for the meaning to begin, or tap Plain |
 | The voice says something else than the text | The recordings always read the Plain translation, and you have Faithful or 1922 on the screen | Tap Plain |
+| You press a button on the lock screen and nothing happens | Android sometimes takes a press there for an accidental touch and does not pass it on to the app | Press the button again |
 
 ## Downloads
 

@@ -44,9 +44,12 @@ These pieces do no harm, and readers never see them.
   features now" switch (`revealAll`, `revealAllHint`).
 
 ## Worth a look
-- **Unplugging the headphones right after a phone call.** Listen should pause, but the sound
-  sometimes continues. We saw this on test phones on 23 December 2026. The fix is planned for the
-  release after code 42 (D92). Unplugging the headphones at any other time pauses Listen.
+- **Unplugging the headphones right after a phone call.** On 23 December 2026 a sound continued
+  twice on test phones when Listen should have paused. It did not happen again in 98 repeats, so we
+  do not know the cause (D92). The app now guards its pause more strictly.
+- **Buttons on the lock screen.** Android 16 sometimes takes a press for an accidental touch and
+  does not pass it on to the app (D92). We saw this with presses made by a script, and have not
+  checked how often it happens with a real finger.
 
 ## Not checked for this manual
 Everything else in this manual was read in the code or seen in a picture of the running app. These
