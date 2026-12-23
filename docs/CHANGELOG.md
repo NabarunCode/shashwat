@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.65 (code 42), 23 Dec 2026
 - The Download all audio bar now shows clearly how much is done.
 - Pulling out your headphones or answering a call just as one verse ends and the next begins now pauses Listen too.
 
