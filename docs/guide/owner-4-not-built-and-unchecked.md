@@ -47,6 +47,9 @@ These pieces do no harm, and readers never see them.
 - **Unplugging the headphones right after a phone call.** On 23 December 2026 a sound continued
   twice on test phones when Listen should have paused. It did not happen again in 98 repeats, so we
   do not know the cause (D92). The app now guards its pause more strictly.
+- **Listen after a phone call longer than 10 minutes.** Android 17 may bring the reading back
+  without sound. Tapping Pause and then Play should bring the sound back (D97). We have not tested
+  this. After shorter calls the sound came back on our Android 17 test phone.
 - **Buttons on the lock screen.** Android 16 sometimes takes a press for an accidental touch and
   does not pass it on to the app (D92). We saw this with presses made by a script, and have not
   checked how often it happens with a real finger.

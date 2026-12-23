@@ -79,5 +79,7 @@ flutter {
 }
 
 dependencies {
+    // To compile KeepPlayer.kt (D97) against audio_service, which brings it.
+    compileOnly("androidx.media:media:1.7.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Phone checks for Listen, answered by MainActivity.kt (no extra libraries).
@@ -12,6 +13,16 @@ class DeviceChecks {
       return (await _channel.invokeMethod<double>('mediaVolume')) ?? 1;
     } catch (_) {
       return 1;
+    }
+  }
+
+  /// Whether the next pause of the phone's player keeps Android's protection
+  /// (its foreground service); see KeepPlayer.kt (D97).
+  Future<void> keepProtected(bool keep) async {
+    try {
+      await _channel.invokeMethod<void>('keepProtected', keep);
+    } catch (e) {
+      debugPrint('player protection not changed: $e');
     }
   }
 

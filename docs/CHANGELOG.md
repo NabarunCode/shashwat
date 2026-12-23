@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Listen now comes back more reliably after a phone call, also when the app is in the background.
 - Once a call or pulling out your headphones has paused Listen, only you or the end of the call can start it again.
 
 ## 1.1.65 (code 42), 23 Dec 2026

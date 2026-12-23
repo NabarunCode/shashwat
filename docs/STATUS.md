@@ -35,10 +35,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - PR #94, in code 41: the phone's player has a moving bar that can
   be dragged, Previous and Next instead of Stop, and the chapter's name
   (D92, approved by Nabarun on 23 Dec from pictures and a video).
-- Known, left for after the launch: if another app's sound interrupts
-  Listen while Shashwat is in the background, Android refuses to protect it
-  again as a foreground service, so a phone short of memory could stop it
-  (seen on the Android 13 emulator).
+- For the release after code 42: a call or another app's sound no longer
+  costs Listen Android's protection in the background; without it an Android
+  17 test phone silenced Listen after a call (D97).
 - Nabarun's to do on Play: the foreground service (media playback)
   declaration with a short video of Listen and its player, on code 40.
 - From the 22 Dec pre-launch review, not verified as done: Data safety

@@ -306,6 +306,21 @@ phone_asks() {
   adb shell dumpsys audio | grep "requestAudioFocus()" \
     | grep -c "AudioFocus_For_Phone_Ring_And_Calls"
 }
+# Android's protection of a playing app (its foreground service), kept over a
+# call and given up at any other pause (D97).
+# Android 17 silences an app without it while the app looks as if it plays,
+# and says so only in its own list, counted here.
+silenced() { adb shell dumpsys audio | grep -c "AudioHardening.*$PKG"; }
+protected() { # <name> <kept/given up>
+  local now=
+  for _ in 1 2 3; do
+    if adb shell dumpsys activity services $PKG | grep -q "isForeground=true"
+    then now=kept; else now="given up"; fi
+    [ "$now" = "$2" ] && { say "ok $1: protection $2"; return; }
+    sleep 1
+  done
+  say "FAIL $1: protection $now"
+}
 if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   adb shell input keyevent KEYCODE_HEADSETHOOK
   expect_sound "headset button pauses" off
@@ -317,6 +332,7 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "Bluetooth play button" on
   headphones_out
   expect_sound "headphones out pauses" off
+  protected "headphones out" "given up"
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "playing on after headphones out" on
   # A call. Android tells apps to pause when its ringing or the call itself
@@ -324,31 +340,39 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   # until the call is answered (Android 13 emulator, 23 Dec 2026).
   for wait in 1 6; do
     sleep $wait
-    asked=$(phone_asks)
+    asked=$(phone_asks); muted=$(silenced)
     adb emu gsm call 5551234 > /dev/null
-    if wait_sound off 8; then say "ok a ringing phone pauses Listen (sound off)"
+    # A busy emulator once took 8 seconds to ring (23 Dec 2026).
+    for _ in $(seq 20); do
+      ! sounding || [ "$(phone_asks)" != "$asked" ] && break; sleep 1
+    done
+    if wait_sound off 4; then say "ok a ringing phone pauses Listen (sound off)"
     elif [ "$(phone_asks)" != "$asked" ]; then
       players; say "FAIL a ringing phone took the sound, Listen played on"
     else say "note: Android rang without taking the sound"; fi
     [ $wait = 1 ] && shot "call"
     adb shell input keyevent KEYCODE_CALL
     # Answering can take a few seconds.
-    for _ in 1 2 3 4 5 6 7 8; do
+    for _ in $(seq 20); do
       sleep 1
       adb shell dumpsys telephony.registry | grep -q "mCallState=2" && break
     done
     adb shell dumpsys telephony.registry | grep -q "mCallState=2" \
       || say "FAIL the test call was not answered"
     expect_sound "an answered call pauses Listen" off
+    protected "during a call" kept
     adb emu gsm cancel 5551234 > /dev/null
     sleep 2
     expect_sound "Listen carries on after the call" on
+    protected "after the call" kept
+    [ "$(silenced)" = "$muted" ] || say "FAIL Android silenced Listen after the call"
   done
   # Twice on 23 Dec 2026 a sound stayed on here, and 98 repeats could not
   # bring it back (D92). If it fails again, the log above says which sound
   # and whether the app got the signal.
   headphones_out
   expect_sound "headphones out right after a call" off
+  protected "headphones out right after a call" "given up"
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "playing on after headphones out and a call" on
   # Near the end of the verse: the next one starts, named, from its start.
