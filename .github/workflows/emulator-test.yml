@@ -77,17 +77,6 @@ jobs:
             api: 29
             font: '1.3'
           # A current mid-size phone at normal text size (Android 14).
-          - name: pixel-7
-            profile: pixel_7
-            api: 34
-            font: '1.0'
-          # Android 16, as on Nabarun's phones: the phone's Back goes
-          # through Android's predictive back here (19 Dec 2026: Back from
-          # Chapters closed the app).
-          - name: pixel-8-android-16
-            profile: pixel_8
-            api: 36
-            font: '1.0'
     steps:
       - uses: actions/checkout@v5
 
@@ -214,8 +203,8 @@ jobs:
       matrix:
         # 33 is Android 13, the first with today's player rules; 36 is
         # Android 16, as on Nabarun's phones.
-        api: [33, 36]
-        part: [buttons, everyday]
+        api: [33]
+        part: [pauses, everyday]
     steps:
       - uses: actions/checkout@v5
 

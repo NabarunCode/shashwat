@@ -70,6 +70,19 @@ abstract interface class AudioSeeking {
 
 /// Android playback with just_audio (ExoPlayer; no Google services).
 class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
+  // TEMPORARY
+  JustAudioBackend() {
+    Timer.periodic(const Duration(milliseconds: 500), (_) {
+      final b = _bed;
+      // ignore: avoid_print
+      print(
+        'T held=$_held want=$_want v=${_voice.playing} ${_voice.processingState.name} '
+        '${_voice.playbackEvent.updatePosition.inMilliseconds} b=${b?.playing} '
+        '${b?.processingState.name} ${b?.playbackEvent.updatePosition.inMilliseconds} '
+        '${b?.position.inMilliseconds}/${b?.duration?.inMilliseconds}',
+      );
+    });
+  }
   final _voice = AudioPlayer();
   AudioPlayer? _bed;
   Completer<void>? _done;
