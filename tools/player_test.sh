@@ -281,6 +281,11 @@ expect_sound() { # <name> <on/off>
   if wait_sound "$2" 15; then say "ok $1 (sound $2)"
   else shot "${1// /-}"; say "FAIL $1: sound is not $2"; players; fi
 }
+# How often the phone itself has asked for the sound, to ring or for a call.
+phone_asks() {
+  adb shell dumpsys audio | grep "requestAudioFocus()" \
+    | grep -c "AudioFocus_For_Phone_Ring_And_Calls"
+}
 if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   adb shell input keyevent KEYCODE_HEADSETHOOK
   expect_sound "headset button pauses" off
@@ -295,10 +300,10 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   # until the call is answered (Android 13 emulator, 23 Dec 2026).
   for wait in 1 6; do
     sleep $wait
+    asked=$(phone_asks)
     adb emu gsm call 5551234 > /dev/null
     if wait_sound off 8; then say "ok a ringing phone pauses Listen (sound off)"
-    elif adb shell dumpsys audio | grep "requestAudioFocus()" \
-      | grep -q "AudioFocus_For_Phone_Ring_And_Calls"; then
+    elif [ "$(phone_asks)" != "$asked" ]; then
       players; say "FAIL a ringing phone took the sound, Listen played on"
     else say "note: Android rang without taking the sound"; fi
     [ $wait = 1 ] && shot "call"
