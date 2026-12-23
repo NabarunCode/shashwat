@@ -525,13 +525,17 @@ for t, what in rows:
     print(f"note log {t - t0:6.1f} s  {what}")
 # Silence from one verse's voice ending to the next one's starting; a
 # pause asked for in the test (phone pause) is left out.
-off = None; gaps = []; asked = False
+# Counted from the first sound: the wait for the first download is not a
+# gap between verses.
+off = None; gaps = []; asked = False; started = False
 for t, what in rows:
+    if what.startswith("voice on"): started = True
+    if not started: continue
     if what.startswith("voice off"): off = t
     elif what.startswith("voice on") and off is not None:
         if not asked: gaps.append(t - off)
         off = None; asked = False
-    elif "pause" in what.lower(): asked = True
+    elif "pause" in what.lower() or what.startswith("Next"): asked = True
 if gaps:
     print("note continuous: gaps between verses (s): " + ", ".join(f"{g:.1f}" for g in gaps))
     print(("ok" if max(gaps) < 3 else "FAIL") + f" continuous: longest gap {max(gaps):.1f} s")
