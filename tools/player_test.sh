@@ -363,6 +363,28 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "swiping the app away stops Listen" off
   gone "swiped away"
 fi
+# Pause and Play pressed again and again, soon and late: every Pause must
+# silence the voice and the background sound (23 Dec 2026).
+if [ "$PART" = pauses ] && listen_and_leave "pauses"; then
+  bad=0
+  for n in $(seq 40); do
+    # Fresh pages, so that the page never ends by itself.
+    [ $((n % 8)) = 0 ] && listen_and_leave "pauses-$n"
+    sleep "$(python3 -c "import random; print(random.choice([0, .1, .3, .6, 1, 2, 5]))")"
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE
+    if ! wait_sound off 6; then
+      bad=$((bad + 1)); echo "pause $n left a sound on"; players
+      adb shell dumpsys media.audio_flinger | grep -E "^ *(Track|T?[0-9 ]+ +[0-9]+ yes)|Client|Active" | head -30
+      sleep 2
+      adb shell dumpsys media.audio_flinger | grep -E "Client|Active" | head -30
+    fi
+    adb logcat -d -s flutter | tail -14
+    adb shell input keyevent KEYCODE_MEDIA_PLAY
+    wait_sound on 8 || echo "play $n made no sound"
+  done
+  if [ $bad = 0 ]; then say "ok 40 pauses all fell silent"
+  else say "FAIL $bad of 40 pauses left a sound on"; fi
+fi
 # Blocked, Listen started, then allowed without restarting the app (Nabarun's
 # order on 22 Dec 2026).
 adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Runs inside the Android emulator job (.github/workflows/emulator-test.yml).
-# Usage: tools/emulator_test.sh <device-name> <font-scale> [robot|scenarios] [gate]
+# Usage: tools/emulator_test.sh <device-name> <font-scale> [robot|scenarios|back] [gate]
 # robot (default): integration_test/robot_test.dart, taps every button (D53).
 # scenarios: integration_test/app_test.dart, the fixed walk-through (D16).
+# back: only the presses with adb (parts 2 to 5), a few minutes.
 # gate "true" makes robot problems fail the run; otherwise they are printed.
 # Leaves everything for the run's artifact in build/emulator/<device-name>/.
 set -uo pipefail
@@ -24,6 +25,9 @@ echo "font_scale $SCALE" >> "$OUT/device.txt"
 adb logcat -c || true
 
 # 1. Walk through the app and take a screenshot at every step.
+STATUS=0
+: > "$OUT/robot.txt"
+if [ "$SUITE" != back ]; then
 flutter drive --no-pub \
   --dart-define=ROBOT_GATE="$GATE" \
   --dart-define=ROBOT_DEBUG=true \
@@ -32,6 +36,15 @@ flutter drive --no-pub \
 STATUS=${PIPESTATUS[0]}
 # The robot's findings, one line each, for the run summary.
 grep -aoE 'ROBOT .*' "$OUT/test-log.txt" > "$OUT/robot.txt" || true
+# On 23 Dec 2026 every test passed on the small phone, then the connection
+# to it dropped while the results were fetched. The phone's verdict counts.
+if [ "$STATUS" != 0 ] && grep -aq 'All tests passed!' "$OUT/test-log.txt" \
+  && grep -aq 'Service has disappeared' "$OUT/test-log.txt"; then
+  echo "ROBOT note: all tests passed, then the connection to the phone dropped" \
+    | tee -a "$OUT/robot.txt"
+  STATUS=0
+fi
+fi
 
 # 2. Install the normal app, start it fresh like a new user, and capture the
 #    whole phone screen (status bar, real font size) after a cold start.
@@ -126,13 +139,15 @@ back_check simple Chapters chapters
 back_check full "Tab 2 of 3" read-tab
 # The passage link on 1.32 in Simple view should move to 1.31.
 start_with simple
-# On a small phone with big text the link is further down: scroll once.
-if [ -z "$(find_xy 'Read the full passage')" ]; then
+# On a small phone with big text the link is further down: scroll to it, as
+# a reader would (once was not enough on the 360 x 640 phone, 23 Dec 2026).
+for _ in 1 2 3 4 5 6; do
+  [ -n "$(find_xy 'Read the full passage')" ] && break
   SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
   W=${SIZE%x*}; H=${SIZE#*x}
   adb shell input swipe $((W / 2)) $((H * 6 / 10)) $((W / 2)) $((H * 3 / 10)) 400
   sleep 2
-fi
+done
 adb exec-out screencap -p > "$OUT/phone-simple-passage-before.png"
 if press "Read the full passage"; then
   adb exec-out screencap -p > "$OUT/phone-simple-passage-after.png"
@@ -142,7 +157,7 @@ if press "Read the full passage"; then
     echo "ROBOT phone simple: \"Read the full passage\" moved on (ok)" >> "$REAL"
   fi
 else
-  echo "ROBOT phone simple: could not find \"Read the full passage\"" >> "$REAL"
+  echo "ROBOT phone FAIL simple: could not find \"Read the full passage\"" >> "$REAL"
 fi
 cat "$REAL" | tee -a "$OUT/robot.txt"
 
