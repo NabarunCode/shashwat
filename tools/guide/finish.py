@@ -17,12 +17,18 @@ RED, WHITE = (190, 24, 60), (255, 255, 255)
 
 
 def mark(draw, n, box, size):
-    """A numbered dot on the left edge of [box], kept inside the picture."""
-    x = min(max(box[0] * SCALE - R - 3, R + 3), size[0] - R - 3)
-    y = (box[1] + box[3]) / 2 * SCALE
-    # Small round buttons: the dot sits on the upper left, not on the icon.
-    if box[2] - box[0] < 70 and box[3] - box[1] < 70:
-        y = box[1] * SCALE + 8
+    """A numbered dot on [box], clear of its icon and of its neighbours.
+
+    Buttons and small cards carry it on the middle of their top edge. Lines of
+    text and rows as wide as the page have it in the margin at their left, level
+    with their first line.
+    """
+    left, top, right, bottom = (v * SCALE for v in box)
+    if right - left < 300 * SCALE and bottom - top >= 40 * SCALE:
+        x, y = (left + right) / 2, top
+    else:
+        x, y = left - R - 3, min((top + bottom) / 2, top + 18 * SCALE)
+    x = min(max(x, R + 3), size[0] - R - 3)
     y = min(max(y, R + 3), size[1] - R - 3)
     draw.ellipse([x - R, y - R, x + R, y + R], fill=RED, outline=WHITE, width=3)
     draw.text((x, y + 2), n, font=FONT, fill=WHITE, anchor="mm")

@@ -1,75 +1,109 @@
 # Lesson 11. Listen
 
-**You will learn:** what plays when you tap Listen, what the button shows, and
-everything that starts, pauses and stops it.
+**You will learn:** what you hear when you tap Listen, how to pause and
+continue, and what each message on the screen means.
 
-<img src="img/listen-loading.jpg" width="230" alt="Getting audio 65%"> <img src="img/listen-playing.jpg" width="230" alt="Playing, the word hands is lit"> <img src="img/listen-paused.jpg" width="230" alt="Paused">
+Every verse in the app can be read aloud to you. The **Listen** button is at the
+bottom of every verse page, between the Previous and Next buttons, in both
+Simple view and Full view.
+
+<img src="img/listen-loading.jpg" width="230" alt="The button says Getting audio 65%"> <img src="img/listen-playing.jpg" width="230" alt="The verse is playing and the word hands is highlighted"> <img src="img/listen-paused.jpg" width="230" alt="The verse is paused and the button says Resume">
+
+*Left: the recording is being downloaded. Middle: the meaning is being read and
+the word "hands" is highlighted. Right: the reading is paused.*
 
 ## What you hear
-1. The verse in **Sanskrit**.
-2. Half a second of quiet.
-3. The **meaning** in your language, always the Plain one.
+When you tap Listen, the app first reads the verse aloud in Sanskrit. After a
+pause of half a second, it reads the meaning of the verse in the language you
+have chosen for the app: English, Hindi or Bengali.
 
-Underneath plays a soft **tanpura**, the long low note of Indian music. Linked
-verses play one by one, Sanskrit then meaning, on the same page.
+Behind the voice you will hear a soft, steady note. This is a **tanpura**, a
+string instrument that plays one long, low sound beneath Indian classical music.
+You can make it quieter or turn it off in Settings.
 
-Listen reads **one page and stops**. It does not go on to the next verse by
-itself yet.
+Some verses share a page because together they form one sentence, such as 2.62
+and 2.63. On these pages the app reads each verse in turn, first the Sanskrit and
+then its meaning, and marks the verse it is reading.
 
-## What the button shows
-| The button | Means | Tap to |
+When the page has been read, Listen stops. It does not continue to the next
+verse by itself. To hear the next verse, go to it and tap Listen again.
+
+## Following the words on the screen
+While the meaning is being read, the word you are hearing is highlighted in soft
+orange. The words that have not been read yet look slightly paler, so you can
+always see how far the voice has come. Words are not highlighted while the
+Sanskrit is being read.
+
+The recordings always use the translation called **Plain**, which is our own
+translation in everyday words. In Full view you can choose to read a different
+translation, such as Faithful or 1922. If you do, you will still hear the Plain
+meaning, and no words are highlighted, because the text on the screen is not the
+text being read. Tap Plain to see the words you are hearing.
+[Lesson 8](08-languages-and-translations.md) explains the translations.
+
+## What the button tells you
+The Listen button changes to show what is happening.
+
+| What you see | What it means | What happens when you tap it |
 |---|---|---|
-| **Listen** with headphones | Ready | Start |
-| **Getting audio 65%**, a line filling along the bottom | The voice is being downloaded | Cancel |
-| **Pause**, solid teal | Reading aloud | Pause |
-| **Resume**, outlined | Paused; keeps the exact spot | Go on |
+| **Listen**, with a headphones icon | The verse is ready to be read to you | The app starts reading, or downloads the recording first if it is not on your phone |
+| **Getting audio 65%**, with a line filling along the bottom of the button | The app is downloading the recording and has 65% of it | The download is cancelled and nothing is played |
+| **Pause**, on a solid teal button | The verse is being read aloud | The reading pauses where it is |
+| **Resume**, with a play icon | The reading is paused | The reading continues from the place where you paused it |
 
-## The words light up
-While the meaning is read, a soft orange tint moves from word to word. Words
-still to come are a little fainter. It shows only where the Plain meaning is
-on screen; with Faithful, 1922 or Sanskrit showing, you hear Plain but nothing
-is lit. In linked verses the verse being read is marked.
+You will see "Getting audio" only when the recording is not on your phone yet.
+Once it has been downloaded, the same verse starts straight away, even without
+the internet.
 
-## Choices, in Settings
-| Setting | Choices | At first |
-|---|---|---|
-| Sanskrit reading | **Spoken** (clear, like speech) or **Chanted** (sung) | Spoken |
-| Soft background sound | On or off, with its own volume | On, full |
+## Choosing how it sounds
+You can change two things in Settings.
 
-The background sound is quiet even at full volume. Changing the Sanskrit
-reading stops Listen; the next tap uses the new voice.
+- **Sanskrit reading** lets you choose how the Sanskrit is read. **Spoken** reads
+  it clearly, as in ordinary speech, and is used when you first install the app.
+  **Chanted** sings it in the traditional way.
+- **Soft background sound** turns the tanpura on or off. It is on when you first
+  install the app. A slider below the switch sets how loud it is. Even at its
+  loudest, it stays well below the voice.
 
-## What stops it, what doesn't
-| This happens | Listen |
+If you change the Sanskrit reading while a verse is playing, Listen stops. Tap
+Listen again to hear the verse in the new voice.
+
+## When Listen stops, pauses or carries on
+
+| What you do, or what happens | What Listen does |
 |---|---|
-| You go to another verse in the app | Stops |
-| You press Next or Previous in the phone's player | Plays that verse, and the page turns with it |
-| You leave the verse page | Stops |
-| You change language, view or Sanskrit reading | Stops |
-| You swipe the app away from recent apps | Stops |
-| You press Home, open another app or lock the phone | **Plays on** ([lesson 12](12-player-and-downloads.md)) |
-| You answer a call, the phone rings aloud, or another app plays sound | Pauses |
-| You unplug or disconnect headphones | Pauses |
-| The verse ends | Stops, and counts as read |
+| You move to another verse in the app | It stops, and waits for you to tap Listen on the new verse. |
+| You leave the verse page | It stops. |
+| You change the language, the view or the Sanskrit reading | It stops, so that the next verse is read with your new choice. |
+| You press Home, open another app or lock the phone | It carries on. You can control it from the player that appears in your notifications and on your lock screen ([lesson 12](12-player-and-downloads.md)). |
+| You press Next or Previous in that player | It reads that verse, and the page in the app changes with it. |
+| You answer a call, the phone rings aloud, or another app plays sound | It pauses. |
+| You unplug or disconnect your headphones | It pauses, so that the voice does not suddenly come out of the phone's speaker. |
+| You swipe Shashwat away in your list of recent apps | It stops. |
+| It reaches the end of the page | It stops, and the app counts the verse as read. |
 
-The phone's volume keys always change the sound volume, even before you tap
-Listen.
+While Shashwat is open, the volume buttons on your phone change the volume of
+Listen, not the ringtone, even before you start playing a verse.
 
 ## Messages you may see
-<img src="img/note-volume.jpg" width="210" alt="Volume is low"> <img src="img/note-offline.jpg" width="210" alt="Connect once"> <img src="img/note-mobile.jpg" width="210" alt="On mobile data">
+Sometimes a short message appears at the bottom of the screen for a few seconds.
 
-| Message | What it means |
+<img src="img/note-volume.jpg" width="210" alt="Your volume is low"> <img src="img/note-offline.jpg" width="210" alt="Connect once to get this chapter's audio"> <img src="img/note-mobile.jpg" width="210" alt="On mobile data, Listen gets the next 3 verses">
+
+| The message | Why you see it, and what to do |
 |---|---|
-| "Your volume is low. Turn it up to listen." | The phone is below 15% volume. It plays anyway. |
-| "Connect once to get this chapter's audio. Reading still works." | This verse is not on the phone and there is no internet. |
-| "On mobile data, Listen gets the next 3 verses. Whole chapters wait for Wi-Fi." | Shown once. See [lesson 12](12-player-and-downloads.md). |
-| "Audio could not load just now. Please try again later." | The connection or the audio server failed. |
-| "Part of this verse's audio isn't ready yet. The rest will play." | One of its files is missing; you hear the others. |
+| "Your volume is low. Turn it up to listen." | Your phone's volume is below 15%. The verse is playing, but you may not hear it until you press the volume up button. |
+| "Connect once to get this chapter's audio. Reading still works." | This verse has not been downloaded, and your phone is offline. Connect to the internet and tap Listen again. |
+| "On mobile data, Listen gets the next 3 verses. Whole chapters wait for Wi-Fi." | You are using mobile data, so the app downloads only a few verses ahead. It tells you this once. You can change it in Settings, under Advanced. |
+| "Audio could not load just now. Please try again later." | The recording could not be downloaded, usually because the connection is weak. Wait a little and tap Listen again. |
+| "Part of this verse's audio isn't ready yet. The rest will play." | One of the recordings for this page is missing. The app plays the others. |
 
-## Whose voices
-The voices are made by computer from our own text and checked. The Bengali one
-is made from the app maker's own voice. Details are in Settings, About the
-texts.
+## Whose voices you hear
+The voices are made by computer from our own text and then checked. The Bengali
+voice is based on the app maker's own voice. You can read more in Settings,
+under About the texts.
 
 ## Try this
-Open 2.47, tap Listen and follow the lit words. Pause halfway, then Resume.
+Open verse 2.47 and tap Listen. When the English, Hindi or Bengali meaning
+begins, follow the highlighted words with your eyes. Tap Pause halfway through,
+wait a moment, and then tap Resume. The voice continues from the same place.

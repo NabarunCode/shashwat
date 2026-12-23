@@ -30,6 +30,8 @@ import 'package:shashwat/audio/word_times.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/reminder/reminder.dart';
 import 'package:shashwat/screens/feelings_screen.dart';
+import 'package:shashwat/screens/full_home.dart';
+import 'package:shashwat/screens/read_screen.dart';
 import 'package:shashwat/share/share_card.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/update/update_banner.dart';
@@ -184,6 +186,14 @@ Future<void> turns(WidgetTester t, [int n = 8]) async {
   }
 }
 
+/// The icon of a link such as "Chapters", so that its number sits beside it.
+Finder iconOf(Finder link) =>
+    find.descendant(of: link, matching: find.byType(Icon));
+
+/// The card that [inside] is on.
+Finder cardOf(Finder inside) =>
+    find.ancestor(of: inside, matching: find.byType(Card));
+
 Finder k(String key) => find.byKey(ValueKey(key));
 
 Future<void> tapKey(WidgetTester t, String key) async {
@@ -255,8 +265,13 @@ void main() {
         12: find.byTooltip('Previous'),
         13: find.byType(ListenButton),
         14: find.byTooltip('Next'),
-        15: k('simple-chapters'),
-        16: find.text('Full view'),
+        15: iconOf(k('simple-chapters')),
+        16: iconOf(
+          find.ancestor(
+            of: find.text('Full view'),
+            matching: find.bySubtype<TextButton>(),
+          ),
+        ),
       },
     );
     await scroll(t, 500);
@@ -265,7 +280,11 @@ void main() {
 
   testWidgets('Simple, a new day', (t) async {
     await start(t, reader('simple', {'simple_day': '2026-12-22'}));
-    await snap(t, 'simple-new-day', marks: {1: k('simple-continue')});
+    await snap(
+      t,
+      'simple-new-day',
+      marks: {1: find.textContaining('Continue at')},
+    );
   });
 
   testWidgets('Full Daily verse', (t) async {
@@ -289,7 +308,7 @@ void main() {
         3: find.byType(SpokenText),
         4: find.byType(TranslationModeSwitch),
         5: find.byType(ListenButton),
-        6: k('full-to-simple'),
+        6: iconOf(k('full-to-simple')),
         7: k('full-nav'),
       },
     );
@@ -300,8 +319,8 @@ void main() {
       marks: {
         1: k('read-today'),
         2: k('daily-passage'),
-        3: find.byType(ChapterWheel),
-        4: find.byType(WeeklyRhythm),
+        3: cardOf(find.byType(ChapterWheel)),
+        4: cardOf(find.byType(WeeklyRhythm)),
       },
     );
   });
@@ -319,7 +338,7 @@ void main() {
         1: find.byType(BackButton),
         2: find.text('Knowledge and Action'),
         3: find.byType(TranslationModeSwitch),
-        4: k('verse-to-simple'),
+        4: iconOf(k('verse-to-simple')),
         5: k('full-nav'),
       },
     );
@@ -385,9 +404,9 @@ void main() {
       'read-parts',
       marks: {
         1: k('verse-search'),
-        2: find.textContaining('Continue where'),
-        3: find.text('Wisdom path'),
-        4: find.text('Favourites'),
+        2: find.byType(ContinueCard),
+        3: find.byType(ReadingPathSwitch),
+        4: cardOf(find.text('Favourites')),
         5: k('chapter-1'),
       },
     );
