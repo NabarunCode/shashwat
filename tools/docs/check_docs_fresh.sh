@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Docs freshness check (D49). Run on a pull request:
 #   tools/docs/check_docs_fresh.sh <base-sha>
-# 1. A PR that changes lib/ must also change docs/STATUS.md.
+# 1. A PR that changes lib/ must also change docs/STATUS.md, and the
+#    manual (docs/GUIDE.md or docs/guide/, D94).
 # 2. A PR whose added lines (outside docs/) mention a decision number above
 #    the highest one in the base docs/DECISIONS.md must add that "### D<n>."
 #    entry to docs/DECISIONS.md.
@@ -13,6 +14,10 @@ fail=0
 if echo "$changed" | grep -q '^lib/'; then
   if ! echo "$changed" | grep -qx 'docs/STATUS.md'; then
     echo "::error file=docs/STATUS.md::This PR changes lib/ but not docs/STATUS.md. Say what this PR moves forward (Done or In progress)."
+    fail=1
+  fi
+  if ! echo "$changed" | grep -qE '^docs/(GUIDE\.md|guide/)'; then
+    echo "::error file=docs/GUIDE.md::This PR changes lib/ but not the manual. Update the lesson in docs/guide/ that describes what changed (D94)."
     fail=1
   fi
 fi
