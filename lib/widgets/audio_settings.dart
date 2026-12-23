@@ -1,3 +1,4 @@
+import 'play_on.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../audio/audio_store.dart';
@@ -90,6 +91,7 @@ class _AudioSettingsState extends State<AudioSettings> {
             _refresh();
           },
         ),
+        if (PlayOnProto.settingsSwitch) ...[const SizedBox(height: 8), const ContinuousSwitch()],
         if (_hasBed) ...[
           const SizedBox(height: 8),
           SwitchListTile(

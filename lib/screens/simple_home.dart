@@ -11,6 +11,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/play_on.dart';
 import '../widgets/bleed.dart';
 import '../widgets/first_use_hints.dart';
 import '../audio/listen_controller.dart';
@@ -768,7 +769,7 @@ class VerseControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
+    final row = Row(
       children: [
         BigButton(
           key: prevKey,
@@ -789,6 +790,12 @@ class VerseControls extends StatelessWidget {
           onTap: onNext,
         ),
       ],
+    );
+    if (!PlayOnProto.on) return row;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [const SessionLine(), row],
     );
   }
 }

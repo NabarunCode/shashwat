@@ -7,6 +7,7 @@ import '../search/verse_search.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/play_on.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
@@ -235,7 +236,7 @@ class ChapterScreen extends StatelessWidget {
                   // The chapter summary and verse count head the list (D45).
                   if (j == 0) {
                     final note = chapterNote(chapter.number, lang);
-                    return Padding(
+                    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                       child: Text(
                         [
@@ -257,7 +258,7 @@ class ChapterScreen extends StatelessWidget {
                           color: Palette.muted,
                         ),
                       ),
-                    );
+                    ), if (PlayOnProto.chapterButton) const ChapterListenButton()]);
                   }
                   final i = j - 1;
                   return VerseListTile(
