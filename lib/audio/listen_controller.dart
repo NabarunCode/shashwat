@@ -114,8 +114,11 @@ class JustAudioBackend
   set onExternalChange(void Function(bool playing)? callback) {
     _onExternal = callback;
     _playingSub ??= _voice.playingStream.listen((playing) {
+      playerLog(() => 'voice ${playing ? 'on' : 'off'} held=$_held');
       final d = _done;
       if (d == null || d.isCompleted || playing == _want) return;
+      // Held for a call or headphones out: only [resume] lifts that.
+      if (playing && _held) return unawaited(_voice.pause());
       _want = playing;
       _held = !playing;
       _onExternal?.call(playing);
@@ -261,9 +264,20 @@ class JustAudioBackend
     }
   }
 
+  AudioPlayer _newBed() {
+    final bed = AudioPlayer(handleInterruptions: false);
+    if (playerLogOn) {
+      bed.playingStream.listen(
+        (playing) =>
+            playerLog(() => 'tanpura ${playing ? 'on' : 'off'} held=$_held'),
+      );
+    }
+    return bed;
+  }
+
   @override
   Future<void> startBed(File file, double volume) async {
-    final bed = _bed ??= AudioPlayer(handleInterruptions: false);
+    final bed = _bed ??= _newBed();
     await bed.setFilePath(file.path);
     await bed.setLoopMode(LoopMode.one);
     await bed.setVolume(volume);
@@ -523,6 +537,7 @@ class ListenController extends ChangeNotifier {
   /// A call, another app's sound or headphones out: holds Listen whatever it
   /// is doing, also between two verses and while the first one downloads.
   void _onPhoneSound(PhoneSound sound) {
+    playerLog(() => 'phone ${sound.name} ${_status.name} paused=$_paused');
     if (_status == ListenStatus.idle) return;
     switch (sound) {
       case PhoneSound.borrowed:
@@ -870,7 +885,12 @@ class ListenController extends ChangeNotifier {
           _loadProgress = null;
           _setStatus(ListenStatus.playing);
           debugLog('listen: first sound at ${sw.elapsedMilliseconds} ms');
-          unawaited(_startBed(manifest, settings, run));
+          unawaited(
+            _startBed(manifest, settings, run).catchError((Object e) {
+              // Stopped while the track was loading: nothing to play.
+              debugLog('listen: background $e');
+            }),
+          );
           // The rest of each chapter on this page, in the background; it
           // waits while this page's own files download.
           unawaited(

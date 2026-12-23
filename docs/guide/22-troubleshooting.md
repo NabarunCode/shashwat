@@ -7,6 +7,7 @@
 | Next verses don't play offline | On mobile data only the next 3 were fetched | Listen once on Wi-Fi, or allow mobile data in Advanced |
 | "Audio could not load just now" | The connection is weak, the server is busy, or the phone's date is wrong by more than 3 days | Try again later; set the date to automatic |
 | Listen stopped by itself | It reads one page; or a call, other sound, or unplugged headphones | Tap Listen or Resume |
+| A button on the lock screen does nothing | Android can take a press there for an accidental touch | Press it again |
 | Words don't light up | You are not on Plain, or the Sanskrit is being read | Tap Plain; wait for the meaning |
 | The meaning I hear differs from the one I see | Listen reads Plain; you have Faithful or 1922 on screen | Tap Plain |
 | Download all won't start | No Wi-Fi | Connect, or allow mobile data in Advanced |

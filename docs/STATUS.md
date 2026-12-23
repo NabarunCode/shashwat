@@ -26,9 +26,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - After code 41, for the next build: headphones out or a call exactly
   between two verses paused only the tanpura, not the voice; fixed, with
   tests (D92). Found by repeating a failed check of the code 41 walkthrough.
-- Known issue, moved to the release after that by Nabarun (23 Dec):
-  headphones out right after a phone call sometimes leaves the sound on
-  (D92). The player check prints it as "KNOWN"; everything else must pass.
+- For the release after code 42: headphones out right after a call twice left
+  a sound on (test phones, 23 Dec). Not seen again in 98 repeats, cause not
+  found; the pause now also stops a voice that starts by itself, every order
+  has a test, and the player check logs both sounds (D92).
+- A press of Next missed on the Android 16 lock screen is Android's guard
+  against accidental touches, not the app (D92).
 - PR #94, in code 41: the phone's player has a moving bar that can
   be dragged, Previous and Next instead of Stop, and the chapter's name
   (D92, approved by Nabarun on 23 Dec from pictures and a video).

@@ -1744,12 +1744,18 @@ Updates D47.
   code 42 only the background paused and the voice read on (found on the
   Android 13 test phone, 23 Dec). The app now holds both itself. After headphones out, Listen stays paused until the reader taps,
   also when a call ends later.
-- Known issue, for the release after code 42 (Nabarun, 23 Dec): headphones
-  out right after a phone call can leave the sound on (seen once on the
-  Android 16 test phone, still sounding 15 s later; it also failed once on
-  Android 13 before the fix above). The cause is being measured. The player
-  check marks only this one check "KNOWN", not FAIL; the same check with no
-  call before it must pass.
+- Headphones out right after a phone call: twice on 23 Dec a sound stayed
+  on (Android 13 on code 41, Android 16 on PR 97). Cause not found: 98
+  repeats on test phones all fell silent, and so do both sounds in every
+  order of call, call end and headphones out on the real player code with a
+  simulated phone (`test/phone_order_test.dart`). For the release after code
+  42 the app also stops a voice that starts by itself while held, and the
+  player check logs both sounds, so a next failure names its cause.
+- Next or Pause on the lock screen can need a second press: Android 16 holds
+  back presses it takes for accidental touches. On the test phone 8 of 24
+  presses of Next and 3 of 8 of Pause never reached the app; with that guard
+  off, all 32 did. The app can't change it. How often it happens with a real
+  finger is not verified. The player check turns the guard off.
 - Why the tests missed it: they pressed only the buttons we had listed, and
   nobody compared the player with what any audio player does. Our own
   pictures of it had no moving bar either.

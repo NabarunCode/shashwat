@@ -26,9 +26,12 @@ Harmless, never seen by readers:
   features now" switch (`revealAll`, `revealAllHint`).
 
 ## Worth a look
-- **Headphones out right after a phone call.** The sound sometimes stays on
-  (seen on test phones, 23 Dec 2026). The fix is planned for the next
-  release (D92). Unplugging at other times pauses Listen.
+- **Headphones out right after a phone call.** Twice a sound stayed on (test
+  phones, 23 Dec 2026). It did not happen again in 98 repeats, so the cause
+  is not known (D92). The app now guards its pause more strictly.
+- **Buttons on the lock screen.** Android 16 sometimes takes a press for an
+  accidental touch and doesn't pass it on (D92). Seen with a script's
+  presses; how often it happens with a real finger is not checked.
 
 ## Not checked for this manual
 Everything else here was read in the code or seen in a picture of the running
