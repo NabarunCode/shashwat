@@ -1,54 +1,44 @@
 # Status: where things stand
 
-Updated 22 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 23 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
 unless it updates this file, and every Play bundle build writes its code
 and version into the "Latest build" line below.
 
-## Where we are (checked 17 Dec 2026)
-The app is in a **closed test on Google Play**, not public yet. Opt-in link:
+## Where we are (checked 23 Dec 2026)
+The app is in a **closed test on Google Play**, not public yet.
+**Production access applied for on 23 Dec, 08:47 IST** (Google: "usually
+7 days or less"). Opt-in link:
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
 - **Latest build: code 40** (1.1.62, 22 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
-- **Live with testers:** code 28 is the last upload recorded in
-  `docs/CHANGELOG.md`. Whether codes 29, 30 or 32 were uploaded since is
-  not verified; update the CHANGELOG line after each upload.
-- Tester count: 6 on the list when last checked (8 Dec); not verified since.
-  Production access needs 12 or more opted in for 14 days in a row, then
-  "Apply for production" in Play Console; Google's review "usually takes
-  seven days or less" (Play Console Help 14151465, read 22 Dec).
+- **Live with testers: code 40** (1.1.62), uploaded by Nabarun 23 Dec and
+  on his phone; the player shows in the shade and on the lock screen (his
+  check). Codes 38 and 39 were never uploaded; the next notes start after 40.
+- Testers: 12 opted in for 13 days on 22 Dec (his Play dashboard), then all
+  three production steps green on 23 Dec.
 
 ## In progress
-- 22 Dec: Listen's player (Pause, Stop) was missing from the notification
-  shade and lock screen in release builds; fixed and checked on Android 13
-  and 16 emulators (D90). It also shows the app's name, logo and the
-  verse's picture (D91). Needs a build after code 38; the Play foreground
-  service video should be recorded on that build.
-  Known and left for after the launch: if another app's sound interrupts
-  Listen while Shashwat is in the background, Listen carries on with its
-  player, but Android refuses to protect it again as a foreground service,
-  so a phone short of memory could stop it (seen on the Android 13
-  emulator). Keeping it protected while paused would cost battery.
-- 22 Dec: hosted privacy policy page: Play still links to the 8 Dec text.
-  Nabarun pastes in `store/privacy-policy.md` (approved 22 Dec).
-- 22 Dec: pre-launch review (Claude Duet). Fixes on branch
-  `claude/pre-launch-fixes`, PR open, waiting for Nabarun's merge OK:
-  "Download all" Stop or Pause then a quick restart no longer runs two
-  downloads or clears the new run's bar; rhythm week, "tomorrow" and the
-  cards unlock count calendar days across daylight-saving changes (review
-  M2). No screen changes (goldens unchanged).
-- Before going public (22 Dec review, Nabarun's to do): 12+ testers for 14
-  days, apply for production; update the hosted privacy policy for Listen
-  (Cloudflare Worker), the update check, helpline links and sharing; Data
-  safety answers to match; foreground service (media playback)
-  declaration; turn on GitHub secret scanning, push protection and
-  Dependabot alerts.
+- PR #94: the phone's player shows time played and a moving bar, with
+  Previous and Next (its thread logs the decision).
+- Nabarun's to do on Play: the foreground service (media playback)
+  declaration with a short video of Listen and its player, on code 40.
+- From the 22 Dec pre-launch review, not verified as done: Data safety
+  answers to match the privacy policy; GitHub secret scanning, push
+  protection and Dependabot alerts. Nabarun says the hosted privacy policy
+  page is updated (22 Dec; the public page not checked here).
+- Verse of the day list (D48) and all translations wait for the scholar.
+- Planned for after launch, not built: continuous listening (D93), play on
+  with a sleep timer, tips. See `docs/GUIDE.md` section 8.
 
 ## Done
+- Code 40 (22 Dec, PRs #89 to #93): privacy policy in the app (D89),
+  gentler verse picks (D88), Download all restarts cleanly, the phone's
+  player in the shade and lock screen (D90) looking like Shashwat (D91).
 - 22 Dec (PR #90, for code 38): privacy policy inside the app, in Settings,
   and a corrections email in About the texts, both with tappable links
   (D89, approved by Nabarun).
@@ -162,13 +152,12 @@ https://play.google.com/apps/testing/in.shashwat.gita
   scholar's review.
 - Recruiting testers: need 12+ opted in for 14 days.
 
-## Open pull requests (checked 18 Dec)
-- PRs #71, #73, #74, #75: see "In review" above.
-- PR #32: audio loudness tools (`tools/audio/`, D38). The gate itself ran
-  on every file before upload; the PR brings the tools into the repo.
-- PR #8: store listing text, privacy policy and graphics into the repo.
-- PR #4 (test APK workflow) is superseded: `build-apk.yml` reached main
-  through PR #6. It can be closed.
+## Open pull requests (checked 23 Dec)
+- PR #94: player progress bar, Previous and Next (in progress).
+- PR #85: decision only, header buttons stay as they are.
+- PR #32: audio loudness tools (`tools/audio/`, D38).
+- PR #8: store listing text, privacy policy and graphics.
+- PR #4 is superseded by PR #6 and can be closed.
 
 ## Audio (Listen) so far
 - Listen and the Cloudflare side (D42) first shipped in code 21 (10 Dec).
@@ -186,10 +175,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - None beyond the Next list.
 
 ## Next
-- After 14 days with 12+ testers: apply for production access.
+- When Google approves production access: release to production.
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
 - Everyday English and word meanings; Faithful Hindi and Bengali.
-- Gita Jayanti, Sun 20 Dec 2026: announce and recruit more testers.
 
 ## Housekeeping
 - The screenshots below are from 8 Dec and show the old screens (Today

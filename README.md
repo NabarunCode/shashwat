@@ -6,6 +6,7 @@ no tracking.
 - `CLAUDE.md`: the rules every change must follow.
 - `docs/architecture/`: design notes for reviewers, one per flow (app,
   content, audio, picture cards, releases, UI guard).
+- `docs/GUIDE.md`: the owner's guide: screens, settings, releases, where things live.
 - `docs/STATUS.md`: what is done, in progress and next.
 - `docs/DECISIONS.md`: every locked decision, dated.
 - `docs/HANDOFF-CHATGPT.md`: self-contained brief for ChatGPT.

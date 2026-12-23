@@ -5,6 +5,7 @@ Store title: "Shashwat: Bhagavad Gita Daily". Repo: NabarunCode/shashwat.
 Read `docs/HANDOFF.md` first: it holds the full research, every decision and its
 reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual plan.
 `design/` holds the home screen mockups (Full mode and Simple mode).
+`docs/GUIDE.md` is the owner's one-sitting guide to the app.
 `docs/DECISIONS.md` is the log of every locked decision. When a decision is
 locked, add a dated entry there and update this file to match.
 `docs/STATUS.md` shows progress: update it whenever work lands or starts.
@@ -241,6 +242,16 @@ change nothing; the emulator run includes Android 16 and real adb Back.
 Gentle picks (D88): Feelings, the daily verse and the reminder never show a
 verse that shames, threatens, dismisses grief or urges a fight when read
 alone; the full text keeps every verse (test/gentle_picks_test.dart).
+Privacy policy in the app (D89): last Settings row, bundled text in en, hi,
+bn; `store/privacy-policy.md` is the hosted page's text; corrections email
+in About the texts.
+Phone player proven on a release build (D90): `res/raw/keep.xml` keeps
+audio_service's icons; every release walkthrough checks the shade and lock
+screen. The player shows "Shashwat · Bhagavad Gita", the diya and the
+verse's picture (D91).
+Continuous listening (D93): planned for after launch, not built.
+Owner's guide: `docs/GUIDE.md` (screens, settings, release steps, where
+things live, rules, planned work). Update it when any of those change.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)
