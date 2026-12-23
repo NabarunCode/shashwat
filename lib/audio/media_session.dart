@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'audio_store.dart' show playerLog;
+import 'device_checks.dart';
 import 'listen_controller.dart';
 
 /// Listen in the phone's media controls (11 Dec 2026): while it plays, the
@@ -18,6 +19,8 @@ class ListenMediaSession extends BaseAudioHandler {
     required this.appLine,
     this.artFor,
     this.clearPlayer,
+    this.keepProtected,
+    this.keepFor = const Duration(minutes: 10),
   }) {
     listen.addListener(_update);
     listen.moved.addListener(_update);
@@ -38,6 +41,58 @@ class ListenMediaSession extends BaseAudioHandler {
 
   /// Removes the player's notification; null in tests.
   final Future<void> Function()? clearPlayer;
+
+  /// Tells Android's side whether a pause keeps the player protected; null
+  /// in tests.
+  final Future<void> Function(bool keep)? keepProtected;
+
+  /// How long a call may keep it, Google's own limit for a passing pause.
+  final Duration keepFor;
+
+  /// What Android's side was last told, null when a new player may have
+  /// started since.
+  bool? _keeps;
+
+  /// Paused with the protection kept, and when that ends.
+  Timer? _keptUntil;
+  bool _keptTooLong = false;
+
+  /// A call or another app's sound only borrows the sound, so Listen keeps
+  /// Android's protection meanwhile (D97): in the background Android gives
+  /// it back only for a tap, and without it Android 17 plays the rest of the
+  /// verse in silence. Any other pause gives it up, so that the player can be
+  /// swiped away. Called before the pause is passed on.
+  void _protect({required bool paused}) {
+    if (!paused) {
+      _keptUntil?.cancel();
+      _keptUntil = null;
+      _keptTooLong = false;
+      return;
+    }
+    if (!listen.borrowed) _keptTooLong = false;
+    final keep = listen.borrowed && !_keptTooLong;
+    if (keep != _keeps) {
+      _keeps = keep;
+      playerLog(() => 'protection ${keep ? 'kept' : 'given up'}');
+      unawaited(keepProtected?.call(keep));
+    }
+    if (keep) {
+      _keptUntil ??= Timer(keepFor, () {
+        _keptTooLong = true;
+        _update();
+      });
+    } else if (_keptUntil != null) {
+      _keptUntil!.cancel();
+      _keptUntil = null;
+      // audio_service gives it up only as playing turns into paused.
+      playbackState.add(
+        playbackState.value.copyWith(
+          playing: true,
+          processingState: AudioProcessingState.buffering,
+        ),
+      );
+    }
+  }
 
   /// audio_service's own notification id (AudioService.java).
   static const _notificationId = 1124;
@@ -82,6 +137,7 @@ class ListenMediaSession extends BaseAudioHandler {
           artFor: artFor,
           clearPlayer: () =>
               FlutterLocalNotificationsPlugin().cancel(id: _notificationId),
+          keepProtected: const DeviceChecks().keepProtected,
         ),
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'in.shashwat.gita.listen',
@@ -151,6 +207,8 @@ class ListenMediaSession extends BaseAudioHandler {
       _item = null;
       _next?.cancel();
       _next = null;
+      _protect(paused: false);
+      _keeps = null;
       playbackState.add(
         playbackState.value.copyWith(
           controls: const [],
@@ -180,6 +238,7 @@ class ListenMediaSession extends BaseAudioHandler {
     // While "Getting audio" the service already counts as playing, so it
     // starts while the app is in front (review AUD2-03).
     final playing = loading || (s == ListenStatus.playing && !listen.paused);
+    _protect(paused: !playing);
     // No Stop (D92): paused, the player can be swiped away, as in any app.
     final controls = [
       if (listen.canSkip(-1)) MediaControl.skipToPrevious,

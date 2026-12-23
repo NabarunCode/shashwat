@@ -77,7 +77,7 @@ Listen again to hear the verse in the new voice.
 | You change the language, the view or the Sanskrit reading | It stops, so that the next verse is read with your new choice. |
 | You press Home, open another app or lock the phone | It carries on. You can control it from the player that appears in your notifications and on your lock screen ([lesson 12](12-player-and-downloads.md)). |
 | You press Next or Previous in that player | It reads that verse, and the page in the app changes with it. |
-| You answer a call, the phone rings aloud, or another app plays sound | It pauses. |
+| You answer a call, the phone rings aloud, or another app plays sound for a moment | It pauses, and carries on by itself afterwards. If you unplug your headphones meanwhile, it waits for you to tap Resume. |
 | You unplug or disconnect your headphones | It pauses, so that the voice does not suddenly come out of the phone's speaker. |
 | You swipe Shashwat away in your list of recent apps | It stops. |
 | It reaches the end of the page | It stops, and the app counts the verse as read. |

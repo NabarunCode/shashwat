@@ -254,6 +254,10 @@ Phone's player (D92): a moving bar that can be dragged, one per verse;
 Previous, Play/Pause, Next, no Stop; title "Verse 4.25 · Knowledge and
 Action", "Shashwat · Bhagavad Gita" fixed below. Any player change runs the
 emulator suite "player" (tools/player_test.sh).
+A call keeps the player protected (D97): when a call or another app only
+borrows the sound, Listen keeps its foreground service for up to 10 minutes,
+or Android 17 could bring it back silent; any other pause gives it up.
+`KeepPlayer.kt` does it; audio_service is pinned for it.
 Download all bar (D96): done solid teal, rest pale, like the Listen button's line.
 Manual: `docs/GUIDE.md` + `docs/guide/` (lessons for readers in plain words,
 owner's pages apart). RULE (D94, Nabarun 23 Dec): every decision change and

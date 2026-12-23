@@ -518,7 +518,7 @@ class ListenController extends ChangeNotifier {
 
   /// Pause from the notification, lock screen or a headset button.
   Future<void> pause() async {
-    _borrowed = false;
+    _notBorrowed();
     if (_status != ListenStatus.playing) return;
     await _hold();
   }
@@ -532,7 +532,14 @@ class ListenController extends ChangeNotifier {
   }
 
   /// Held for a call; Listen carries on by itself when it ends.
+  bool get borrowed => _borrowed;
   bool _borrowed = false;
+
+  void _notBorrowed() {
+    if (!_borrowed) return;
+    _borrowed = false;
+    notifyListeners();
+  }
 
   /// A call, another app's sound or headphones out: holds Listen whatever it
   /// is doing, also between two verses and while the first one downloads.
@@ -542,10 +549,10 @@ class ListenController extends ChangeNotifier {
     switch (sound) {
       case PhoneSound.borrowed:
         if (_paused) return;
-        unawaited(_hold());
         _borrowed = true;
+        unawaited(_hold());
       case PhoneSound.gone:
-        _borrowed = false;
+        _notBorrowed();
         unawaited(_hold());
       case PhoneSound.returned:
         if (_borrowed) unawaited(resume());
