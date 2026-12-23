@@ -299,12 +299,17 @@ void main() {
         final fetch = SlowFetcher(server(10));
         final c = controller(fetch, FakeDevice());
         await listenTo(c, '2.3');
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-        final verses = {
+        Set<String> verses() => {
           for (final p in fetch.asked)
             if (p.endsWith('.opus')) p.split('/').last,
         };
-        expect(verses.length, 10);
+        // Real time, and a busy CI machine is slow: wait for the result, not
+        // for a fixed moment.
+        final limit = Stopwatch()..start();
+        while (verses().length < 10 && limit.elapsed.inSeconds < 10) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        expect(verses().length, 10);
       },
     );
 
