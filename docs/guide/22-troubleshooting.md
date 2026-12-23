@@ -1,31 +1,52 @@
 # Lesson 22. When something is not right
 
-| What you see | Why | What to do |
-|---|---|---|
-| Listen is silent | Volume low, or sound is going to a Bluetooth device | Press volume up; check Bluetooth |
-| "Connect once to get this chapter's audio" | This verse is not on the phone yet | Connect, tap Listen once |
-| Next verses don't play offline | On mobile data only the next 3 were fetched | Listen once on Wi-Fi, or allow mobile data in Advanced |
-| "Audio could not load just now" | The connection is weak, the server is busy, or the phone's date is wrong by more than 3 days | Try again later; set the date to automatic |
-| Listen stopped by itself | It reads one page; or a call, other sound, or unplugged headphones | Tap Listen or Resume |
-| Words don't light up | You are not on Plain, or the Sanskrit is being read | Tap Plain; wait for the meaning |
-| The meaning I hear differs from the one I see | Listen reads Plain; you have Faithful or 1922 on screen | Tap Plain |
-| Download all won't start | No Wi-Fi | Connect, or allow mobile data in Advanced |
-| Download all stopped | The app was closed, or the phone is full | Free space; tap it again, it carries on |
-| Audio is gone after changing language or voice | Each language and voice is its own set | Download again; the old set is still there |
-| No reminder came | Off; notifications blocked; 7 days without opening; or the phone's battery saver holds the app back | Open the app; check the switch; allow notifications; exclude Shashwat from battery saving |
-| The reminder is late | Android groups notifications to save battery | Normal |
-| A verse is missing from a chapter | You are on the Wisdom path | Switch to Every verse, or search its number |
-| Chapter says "12 of 47 verses" | Same | Same |
-| Faithful and 1922 are missing | They are English only | Switch to English |
-| No translation switch, no bar | You are in Simple view | Tap Full view |
-| I can't find "Simple view" | At big text or on a short phone it is at the end of the page | Scroll down |
-| The picture vanished | Biggest text on a short phone | Make the text smaller with A+ or a pinch |
-| The bar at the bottom vanished | It hides while you read down | Scroll up a little |
-| The app opened on another verse | A new day starts on today's verse in Simple | Tap "Continue at ..."; or turn it off in Advanced |
-| Verses change without sliding | "Remove animations" is on in the phone | Phone settings, Accessibility |
-| The week card is missing | It appears after 3 days of reading | Keep reading |
-| Favourites and progress are gone | The app was removed or its storage cleared | They cannot be brought back |
-| No update bar | It comes only on installs from Google Play, and Google may take a while | Open Shashwat's page in Play |
+**You will learn:** what to do when the app does not behave as you expect. Find what you
+see in the left column.
 
-Still stuck, or found a mistake in a text? Write to the address in Settings,
-About the texts. Mention the version number at the bottom of Settings.
+## Listening
+
+| What you notice | Why it happens | What you can do |
+|---|---|---|
+| You tap Listen but hear nothing | The volume is very low, or the sound is going to a Bluetooth speaker or headphones | Turn up the volume, and check which Bluetooth devices are connected |
+| "Connect once to get this chapter's audio" | The recording of this verse is not on your phone, and you have no internet | Connect to the internet and tap Listen once more |
+| "Audio could not load just now" | Your connection is weak, our server is busy, or the date on your phone is wrong by more than 3 days | Try again a little later. In your phone's settings, let the date be set automatically. |
+| Without the internet, only a few verses play | You listened on mobile data, where the app downloads only the next 3 verses | Tap Listen once while you are on Wi-Fi, or allow mobile data in Settings, under Advanced |
+| The reading stopped by itself | The page was finished, a call came in, another app started to play sound, or your headphones were unplugged | Tap Listen or Resume |
+| The words are not highlighted | The Sanskrit is being read, or another translation than Plain is on the screen | Wait for the meaning to begin, or tap Plain |
+| The voice says something else than the text | The recordings always read the Plain translation, and you have Faithful or 1922 on the screen | Tap Plain |
+
+## Downloads
+
+| What you notice | Why it happens | What you can do |
+|---|---|---|
+| Download all audio does not start | You are not on Wi-Fi | Connect to Wi-Fi, or allow mobile data in Settings, under Advanced |
+| Download all audio stopped before the end | The app was closed, or your phone has no more space | Free some space if needed, and tap it again. It continues with what is missing. |
+| You changed the language or the Sanskrit voice, and verses need the internet again | Each language and each voice has its own recordings | Download the new ones too. The old ones are still on your phone. |
+
+## The reminder
+
+| What you notice | Why it happens | What you can do |
+|---|---|---|
+| No reminder came | The reminder is off, notifications are blocked, you have not opened the app for more than 7 days, or your phone's battery saver is holding the app back | Open the app and check the reminder in Settings. Allow notifications for Shashwat, and exclude it from battery saving. |
+| The reminder came late | Android groups notifications together to save battery | Nothing. A few minutes are normal. |
+
+## Reading
+
+| What you notice | Why it happens | What you can do |
+|---|---|---|
+| Some verses are missing, and a chapter says "12 of 47 verses" | You are on the Wisdom path, which leaves out the parts that tell only the story | Switch to Every verse, or search for the number of the verse |
+| You cannot find Faithful or 1922 | They exist only in English | Change the language to English |
+| There is no switch for translations, and no bar at the bottom | You are in Simple view | Tap **Full view** |
+| You cannot find the link "Simple view" | On a short phone, or with large text, it is at the end of the page | Scroll down to the end of the verse |
+| The picture above the verse is gone | The text is very large and your phone is short, so the app gives the space to the text | Make the text smaller with the A+ button |
+| The bar at the bottom is gone | It hides while you scroll down, to give you more room | Scroll up a little |
+| In Simple view, the app opened on a different verse than the one you were reading | Each new day begins with the verse of the day | Tap "Continue at", followed by the number of your verse, to go back to it. You can turn this off in Settings, under Advanced. |
+| Verses change without sliding | "Remove animations" is turned on in your phone | Turn it off in your phone's accessibility settings, if you would like to see the movement |
+| The card for this week is missing | It appears once you have read on 3 different days | Keep reading |
+| Your Favourites and progress are gone | The app was removed, or its storage was cleared | Unfortunately, they cannot be brought back |
+| You do not see the bar for a new version | It appears only if you installed the app from Google Play, and Google may need some time to offer the new version to you | Open the page of Shashwat in Google Play |
+
+## If this did not help
+Write to the email address in Settings, under About the texts. Please mention the version
+number, which is at the end of Settings. You can use the same address if you find a
+mistake in a text.

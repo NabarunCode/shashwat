@@ -1,37 +1,42 @@
 # Owner 3. Where things live
 
-Names only. This repo is public: no keys, passwords, addresses or tester
-names, ever.
+This page tells you where everything belonging to Shashwat is kept. It gives only names of
+places. Our repository is public, so keys, passwords, private addresses and the names of testers
+must never be written here.
+
+*The repository, or repo, is the folder on GitHub that holds the whole project.*
 
 ## Accounts and services
 | What | Where |
 |---|---|
-| Code, docs, this manual | GitHub `NabarunCode/shashwat`, branch `main` (public, D67) |
-| Play Console | The app's own Google account, developer "Shashwat App" (D6, D12, D14) |
-| Upload key, which signs builds | A private folder on your PC, and GitHub's repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_STORE_PASSWORD` (D13). Google holds the final signing key; a lost upload key can be reset in Play Console. |
-| Audio files | Cloudflare R2, private bucket `shashwat-audio`, behind a free Worker (D42). Free plan only. Its admin key is on your PC. |
-| Audio work files | A private Hugging Face dataset |
-| Privacy policy | In the app, and a hosted page linked in Play Console |
-| Corrections from readers | The email shown in About the texts |
+| The code, the documents and this manual | GitHub `NabarunCode/shashwat`, branch `main` (public, D67) |
+| Play Console | The Google account made for the app, with the developer name "Shashwat App" (D6, D12, D14) |
+| The upload key, which proves to Google that a build is ours | A private folder on your PC, and two secrets in the GitHub repository, `ANDROID_KEYSTORE_BASE64` and `ANDROID_STORE_PASSWORD` (D13). Google keeps the final signing key, so a lost upload key can be replaced in Play Console. |
+| The recordings | Cloudflare R2, a storage service, in the private bucket `shashwat-audio`. A small free program, called a Worker, hands them to the app (D42). We use only the free plan. The administrator key is on your PC. |
+| The files we worked with while making the recordings | A private dataset on Hugging Face |
+| The privacy policy | Inside the app, and on a web page that is linked in Play Console |
+| Corrections from readers | The mailbox of the email address shown in the app, under About the texts |
 
-## In the repo
-| Folder or file | What |
+## In the repository
+| Folder or file | What you will find there |
 |---|---|
 | `docs/GUIDE.md`, `docs/guide/` | This manual |
-| `docs/DECISIONS.md` | Every decision and its reason |
-| `docs/STATUS.md` | What is live, in progress and done |
-| `docs/DESIGN.md` | Exact sizes, colours and layouts |
-| `docs/architecture/` | How it works, for reviewers |
-| `docs/CHANGELOG.md` | What's new, per build |
-| `data/gita.json` | All texts |
-| `assets/` | Pictures, fonts, word timings |
-| `lib/` | The app |
-| `test/` | Tests; `test/goldens/` the approved pictures of screens |
-| `cloudflare/audio-worker/` | The small program in front of the audio |
-| `store/` | Play listing texts and the privacy policy |
-| `tools/` | Scripts: audio, pictures, upload, icon, fonts, review, this manual |
+| `docs/DECISIONS.md` | Every decision with its reason |
+| `docs/STATUS.md` | What is live, what is being worked on and what is finished |
+| `docs/DESIGN.md` | The exact sizes, colours and layouts of the screens |
+| `docs/architecture/` | How the app works inside, written for people who review the code |
+| `docs/CHANGELOG.md` | The release notes of every build |
+| `data/gita.json` | All verses and translations |
+| `assets/` | The pictures, the fonts and the times of the spoken words |
+| `lib/` | The code of the app |
+| `test/` | The automatic tests. `test/goldens/` holds the approved pictures of the screens |
+| `cloudflare/audio-worker/` | The small program that hands the recordings to the app |
+| `store/` | The texts for our page on Google Play, and the privacy policy |
+| `tools/` | Scripts for the recordings, pictures, uploads, icon, fonts, reviews and this manual |
 
-## The app's code, file by file
+## The code of the app, file by file
+You need this only if you want to look something up in the code, or show someone where to start.
+
 | Part | Files in `lib/` |
 |---|---|
 | Start-up, colours | `main.dart`, `app.dart`, `theme.dart` |
@@ -43,21 +48,22 @@ names, ever.
 | Parts of screens | `widgets/` |
 | Words on screen, three languages | `l10n/app_en.arb`, `app_hi.arb`, `app_bn.arb` |
 
-## Numbers behind Listen
-For when something goes wrong.
+## The limits behind Listen
+These numbers help when recordings do not arrive and someone has to find out why.
 
-| | |
+| What | The limit |
 |---|---|
-| Wait for a file | 25 seconds each, 3 files at a time, 3 tries |
-| Wait for the first file list | 4 seconds, then it goes on without |
-| File list refreshed | At most once a day, or when a page needs a file it lacks |
-| Every file checked | By size and checksum; a damaged one is thrown away and fetched again |
-| Requests allowed | 100,000 a day for all readers; resets 5:30 AM India time |
-| A request is valid for | 3 days either side of the phone's clock, so a phone with a wrong date gets no audio |
-| Low volume note | Below 15% |
+| How long the app waits for a recording | 25 seconds for each file. It gets up to 3 files at the same time and tries each one 3 times. |
+| How long it waits for its first list of recordings | 4 seconds. After that it continues without the list. |
+| How often it gets a new list | At most once a day, or when a page needs a recording that the list does not have |
+| How it checks a recording | It compares the size and a checksum, which is a kind of fingerprint of the file. A damaged file is deleted and downloaded again. |
+| How many requests the free server allows | 100,000 a day for all readers together. The count starts again at 5:30 AM, India time. |
+| How far the clock of a phone may be wrong | 3 days. A phone with a date further off gets no recordings. |
+| When the app warns that the volume is low | Below 15% |
 
 ## What the phone saves
-Values the app keeps, by their name in the code (`state/app_state.dart`).
+These are the values the app remembers, with the names they have in the code
+(`state/app_state.dart`).
 
 | Group | Names |
 |---|---|
@@ -68,6 +74,6 @@ Values the app keeps, by their name in the code (`state/app_state.dart`).
 | Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `wheel_seen_full`, `wheel_seen_wisdom` |
 | Test builds only | `reveal_all` |
 
-Audio sits beside them in the app's own folder, with the file list
-(`manifest.json`) and a record of what is there (`local.json`). Android's
-backup is switched off.
+The recordings are kept in the app's own folder, together with the list of all recordings
+(`manifest.json`) and a note of which ones are on the phone (`local.json`). Android's backup is
+switched off for this app, so nothing of this is copied to a Google account.

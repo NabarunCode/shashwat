@@ -1,47 +1,59 @@
 # Lesson 3. Simple view and Full view
 
-**You will learn:** what each view has, and what happens to your verse when
-you switch.
+**You will learn:** what each view offers, how to switch between them, and what
+happens to the verse you are reading when you do.
 
-<img src="img/simple-parts.jpg" width="260" alt="Simple view"> <img src="img/verse-parts.jpg" width="260" alt="Full view's verse page">
+<img src="img/simple-parts.jpg" width="260" alt="A verse in Simple view"> <img src="img/verse-parts.jpg" width="260" alt="A verse page in Full view">
 
-Both views use the same text size, pictures, header and swipes. They differ
-only in which features they show.
+*Left: Simple view. Right: Full view.*
 
-| | Simple | Full |
+Shashwat shows the same verses in two ways. **Simple view** keeps the screen as
+quiet as possible: one verse, and large buttons to listen and to move on. **Full
+view** adds features for readers who want to explore. The text size, the
+pictures and the way you swipe are the same in both, so you give up nothing in
+comfort by choosing either.
+
+## What each view offers
+
+| | In Simple view | In Full view |
 |---|---|---|
-| Opens on | Today's verse each new day, then where you left off | Daily verse |
-| Getting around | Chapters link under Listen | Bar: Daily verse, Read, Feelings |
-| Meaning | Plain only | Sanskrit, Faithful, Plain, 1922 |
-| Sanskrit line, "Show full verse" | Yes | Yes |
-| Roman letters under the Sanskrit | No | Yes, can be turned off |
-| Listen, share, favourites | Yes | Yes |
-| Chapters, search, reading paths | Yes | Yes |
-| Continue card | "Continue at 2.47" on a new day | Card on the Read tab |
-| Feelings and helplines | No | Yes |
-| Chapter wheel and week | No | Yes, under the daily verse |
-| Settings | All of them | All of them |
+| What you see when you open the app | Today's verse, the first time you open it each day. After that, the verse you were last reading. | The Daily verse section, with today's verse. |
+| How you move around the app | The Chapters button below Listen opens the list of chapters. | A bar at the bottom takes you to Daily verse, Read and Feelings. |
+| Translations | The Plain translation. | You can choose between Sanskrit, Faithful, Plain and 1922. |
+| The Sanskrit verse | One line is shown, and you can open the rest. | The same. |
+| The Sanskrit in roman letters | Not shown. | Shown below the Sanskrit. You can turn it off. |
+| Listen, Share and Favourites | Yes. | Yes. |
+| Chapters, search and reading paths | Yes. | Yes. |
+| Returning to where you stopped | On a new day, a link such as "Continue at 2.47" appears beside "Today's verse". | A card at the top of the Read section takes you back to your last verse. |
+| Verses for how you feel, and helplines | Not shown. | In the Feelings section. |
+| Your progress: the chapter wheel and the week | Not shown, but your reading is still counted. | Below the daily verse. |
+| Settings | All settings are available. | All settings are available. |
 
 ## How to switch
-- Simple to Full: tap **Full view** under Listen.
-- Full to Simple: tap **Simple view** under Listen, on any verse screen.
-- Or Settings, **View**.
+- To go from Simple view to Full view, tap **Full view** below the Listen button.
+- To go from Full view to Simple view, tap **Simple view** below the Listen
+  button on any verse.
+- You can also open Settings and choose under **View**.
 
-## The verse stays with you
-| You switch from | You land on |
+## Your verse stays with you
+Switching changes how much you see around the verse. It does not take you to a
+different verse.
+
+| When you switch | What you see next |
 |---|---|
-| Daily verse to Simple | That same verse in Simple |
-| A verse page to Simple | That verse, still in the same list (chapter, passage, feeling or favourites) |
-| Simple, on today's verse, to Full | Daily verse |
-| Simple, on any other verse, to Full | That verse's page; Back goes to Read |
+| From Daily verse in Full view to Simple view | The same verse, on Simple view's home screen. |
+| From a verse page in Full view to Simple view | The same verse. If you were reading a passage, a feeling or your Favourites, the Next button still follows that list. |
+| From today's verse in Simple view to Full view | The Daily verse section, with the same verse. |
+| From any other verse in Simple view to Full view | A page with that verse. The Back button takes you to the Read section. |
 
-Text size, language and favourites are shared. Switching view stops Listen.
+Your text size, language, favourites and progress are shared by both views. If a
+verse is being read aloud when you switch, Listen stops.
 
-## Good to know
-On a short phone (under 720 units tall) or with very big text, the "Simple
-view" link sits at the end of the page instead of under Listen, so the verse
-gets more room. Scroll down to find it. In Simple the "Full view" link moves
-the same way at very big text.
+## If you cannot see the link
+On a small phone, or when the text is very large, the link to the other view
+moves to the end of the page so that the verse has more room. Scroll down and you
+will find it there.
 
 ## Try this
-Star a verse in Simple, switch to Full, open Read, then Favourites. It is there.
+Tap the star beside a verse in Simple view, and then switch to Full view. Open
+Read and tap Favourites. The verse you starred is there.
