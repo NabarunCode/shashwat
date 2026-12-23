@@ -29,10 +29,6 @@ Harmless, never seen by readers:
 - **Headphones out right after a phone call.** The sound sometimes stays on
   (seen on test phones, 23 Dec 2026). The fix is planned for the next
   release (D92). Unplugging at other times pauses Listen.
-- **The Download all progress bar.** The done part is orange and the part
-  still to come is solid teal, so at 2% it looks almost full (see the
-  pictures in [lesson 12](12-player-and-downloads.md)). The Listen button's
-  line, by contrast, uses a pale teal for what is left.
 
 ## Not checked for this manual
 Everything else here was read in the code or seen in a picture of the running
