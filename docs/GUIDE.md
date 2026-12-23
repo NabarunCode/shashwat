@@ -118,8 +118,8 @@ the promise line · About the texts · Privacy policy (D89) · Version.
   default; "Listen to this chapter" on the chapter page; page and picture
   follow the audio; tanpura with no gaps; a progress bar for the whole
   session. The Daily verse plays one verse only; Listen stops at the end
-  of a chapter unless a timer runs. Still open: downloading the whole
-  chapter on mobile data (see D93).
+  of a chapter unless a timer runs; "Listen to this chapter" downloads the
+  whole chapter on mobile data too (D93).
 - **Play on with a sleep timer**: designed 19 Dec, held by you until after
   launch.
 - **Tips** (₹100 / ₹500 / ₹1,000): after launch only.
