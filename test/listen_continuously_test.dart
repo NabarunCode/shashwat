@@ -225,7 +225,10 @@ void main() {
   });
 
   test('a tap while the next page is coming pauses, it never stops', () async {
-    final (:listen, :backend, :turned) = setUpListen();
+    // 2.71 downloads slowly, so the next page is surely still coming.
+    final (:listen, :backend, :turned) = setUpListen(
+      slow: {verseFile('sa-spoken', '2.71'), verseFile('en', '2.71')},
+    );
     unawaited(
       listen.toggle(
         pages.first,
@@ -235,10 +238,16 @@ void main() {
         playOn: const PlayOn(),
       ),
     );
-    while (listen.activeKey != '2.71' ||
-        listen.status != ListenStatus.loading) {
+    for (
+      var i = 0;
+      i < 2000 &&
+          (listen.activeKey != '2.71' || listen.status != ListenStatus.loading);
+      i++
+    ) {
       await Future<void>.delayed(const Duration(milliseconds: 1));
     }
+    expect(listen.activeKey, '2.71');
+    expect(listen.status, ListenStatus.loading);
     await listen.toggle(
       pages[1],
       lang: ContentLanguage.en,
