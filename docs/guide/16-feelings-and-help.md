@@ -1,43 +1,51 @@
 # Lesson 16. Feelings, and help on a hard day
 
-**You will learn:** how to find a verse for how you feel, and who to call if a
-verse is not enough. This is in Full view.
+**You will learn:** how to find a verse for how you are feeling, and how to reach a
+helpline if you need to talk to someone.
 
-<img src="../../test/goldens/feelings-en-light-normal.png" width="240" alt="The Feelings tab"> <img src="img/helpline-india.jpg" width="240" alt="Helpline card in India"> <img src="img/helpline-world.jpg" width="240" alt="Helpline card elsewhere">
+<img src="../../test/goldens/feelings-en-light-normal.png" width="240" alt="The Feelings section"> <img src="img/helpline-india.jpg" width="240" alt="The helpline card in India"> <img src="img/helpline-world.jpg" width="240" alt="The helpline card outside India">
 
-"Having a hard day? Pick what fits. Each opens three verses."
+*Left: the Feelings section. Middle: the helplines shown in India. Right: the helpline
+link shown in other countries.*
 
-| Feeling | Its three verses |
+## Finding a verse for how you feel
+In Full view, tap **Feelings** in the bar at the bottom. You will see eight feelings.
+Tap the one that is closest to yours, and the first of three verses opens. The label
+above the verse shows the feeling you chose, and the Next button takes you to the other
+verses.
+
+| The feeling | The verses it opens |
 |---|---|
-| Anxious or worried | 2.47, 2.48, 2.14 |
-| Before an exam | 2.50, 6.5, 2.47 |
-| Grieving a loss | 2.12, 2.20, 9.18 |
-| Angry | 5.23, 6.26, 12.13 |
-| Overwhelmed | 18.66, 9.22, 2.70 |
-| Lost or unsure | 2.7, 18.63, 6.40 |
-| Hurt by someone close | 9.22, 5.29, 12.13 |
-| Tired and low | 2.40, 9.26, 6.17 |
+| Anxious or worried | 2.47, 2.48 and 2.14 |
+| Before an exam | 2.50, 6.5 and 2.47 |
+| Grieving a loss | 2.12, 2.20 and 9.18 |
+| Angry | 5.23, 6.26 and 12.13 |
+| Overwhelmed | 18.66, 9.22 and 2.70 |
+| Lost or unsure | 2.7, 18.63 and 6.40 |
+| Hurt by someone close | 9.22, 5.29 and 12.13 |
+| Tired and low | 2.40, 9.26 and 6.17 |
 
-Tap one and its first verse opens. The label shows the feeling, and Next takes
-you through the three. Where a verse belongs to a group, you get the group.
-These verses were chosen so that none of them scolds, threatens or makes light
-of grief when read alone.
+We chose these verses with care. None of them blames, threatens or makes little of
+someone's grief when it is read alone. If a verse belongs to a group that shares a
+page, you will see the whole group.
 
-## Need to talk to someone now?
-The card at the bottom of the page.
+## If you need to talk to someone
+Below the feelings is a card with the question "Need to talk to someone now?".
 
-- **In India:** Tele-MANAS, the free mental health helpline, open 24 hours.
-  **Call 14416** or **Call 1800-891-4416** opens your phone's dialler with the
-  number filled in. You still press call yourself.
-- **Elsewhere:** **Find a helpline near you** opens findahelpline.com, with free,
-  confidential helplines in over 100 countries. This needs internet.
+- **In India**, it shows Tele-MANAS, a free mental health helpline that is open 24
+  hours a day. Tap **Call 14416** or **Call 1800-891-4416**. Your phone opens with the
+  number already filled in, and you decide whether to make the call.
+- **In other countries**, it shows **Find a helpline near you**. This opens the website
+  findahelpline.com, which lists free and confidential helplines in more than 100
+  countries. You need the internet for this.
 
-The app decides which to show from your phone's region or clock (India time).
-It does not ask for your location, and nobody is told that you tapped.
+The app chooses between the two by looking at your phone's region and clock. It does
+not ask for your location, and nobody is told that you tapped a button here.
 
-## In Simple view
-There is no Feelings tab. Tap **Full view**, then **Feelings**. The verse you
-pick can then be opened in Simple with **Simple view**.
+## If you use Simple view
+Simple view does not have the Feelings section. Tap **Full view**, and then tap
+**Feelings** in the bar. When you have opened a verse, you can tap **Simple view** to
+read it there.
 
 ## Try this
-Open "Tired and low" and read the three verses with Next.
+Tap "Tired and low" and read its three verses with the Next button.

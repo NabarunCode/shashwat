@@ -2,7 +2,7 @@
 
 This manual explains everything the Shashwat app does, from the first time you
 open it to the last setting. It was written on 23 December 2026 from the app's
-own code, for version 1.1.63 (code 41).
+own code, for version 1.1.65 (code 42).
 
 **If you are coming back after a few months**, read the short introduction
 below first. Then open [the map of the app](guide/02-map-of-the-app.md), which

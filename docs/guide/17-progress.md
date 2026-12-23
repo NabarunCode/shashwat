@@ -1,39 +1,53 @@
-# Lesson 17. Progress: the wheel and the week
+# Lesson 17. Your progress: the wheel and the week
 
-**You will learn:** how the app shows how far you are, and what it never does.
+**You will learn:** how the app shows how far you have read, and what counts as a
+good week.
 
-<img src="img/daily-bottom.jpg" width="260" alt="The chapter wheel (3) and this week (4)">
+<img src="img/daily-bottom.jpg" width="260" alt="The chapter wheel, marked 3, and this week, marked 4">
 
-Both cards are in Full view, at the bottom of the Daily verse page.
+You will find your progress in Full view, at the bottom of the Daily verse page. There
+are two cards: the chapter wheel, marked **3** in the picture, and your week, marked
+**4**.
 
-## The chapter wheel (3)
-- 18 spokes, one for each chapter. A spoke fills with teal as you read, and
-  turns **orange** when the chapter is finished.
-- Beside it: "2 of 18 chapters", the chapter you are in, and how much of it
-  you have read.
-- Tap the wheel to open that chapter.
-- It counts by your reading path. On the Wisdom path chapter 1 is finished
-  after its 12 verses. If you change to Every verse it needs the rest.
-- When you finish a chapter, its spoke draws itself once, with a soft glow,
-  the next time you see the wheel. Not if animations are off on your phone.
+## The chapter wheel
+The Gita has 18 chapters, and the wheel has one spoke for each of them. As you read a
+chapter, its spoke slowly fills with teal. When you have read the whole chapter, the
+spoke turns **orange**.
 
-## This week (4)
-- Appears after you have read on 3 different days.
-- A dot fills for each day you read or listen to at least one verse.
-- **5 of 7 days keep the week.** Two days off are fine.
-- Your first week starts on the day you installed the app; after that weeks
-  start on Monday.
+Beside the wheel you can read how many chapters you have finished, for example "2 of 18
+chapters", which chapter you are in, and how many of its verses you have read. Tap the
+wheel to open that chapter.
 
-## What the app never does
-- There is no streak that falls back to zero.
-- No scolding, no leaderboard, nothing to buy to "repair" a week.
-- A new week simply starts empty.
+The next time you look at the wheel after finishing a chapter, its spoke draws itself
+once with a soft glow. If you have turned off animations on your phone, the spoke is
+simply orange.
 
-## In Simple view
-The wheel and the week are not shown, but your reading there counts all the
-same. Switch to Full view and it is all there.
+**The wheel follows your reading path.** On the Wisdom path, chapter 1 is finished when
+you have read the 12 verses that this path includes. If you later change to Every
+verse, the chapter is no longer finished until you have read the others too.
+[Lesson 7](07-chapters-and-paths.md) explains the two paths.
 
-What makes a verse "read" is in [lesson 5](05-the-verse-screen.md).
+## This week
+This card appears once you have read on three different days. It has one dot for each
+day of the week, and a dot fills when you read or listen to at least one verse that
+day.
+
+**Five days out of seven make a good week**, so you can miss two days without losing
+anything. Your very first week begins on the day you installed the app. After that,
+every week begins on a Monday, with empty dots.
+
+## What the app will never do
+- It does not count a streak of days that falls back to zero when you miss one.
+- It does not scold you, and it does not compare you with other readers.
+- It never offers to repair a missed week for money.
+
+## If you use Simple view
+Simple view does not show the wheel or the week. Your reading there is still counted,
+and you will find it all when you switch to Full view.
+
+The app counts a verse as read after you have spent some time on it.
+[Lesson 5](05-the-verse-screen.md) explains exactly when.
 
 ## Try this
-Read three verses in Full view and watch "of 69 verses read" go up.
+In Full view, read three verses and return to the Daily verse page. The number of
+verses read, beside the wheel, has gone up.

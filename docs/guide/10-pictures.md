@@ -1,30 +1,41 @@
 # Lesson 10. The pictures
 
-**You will learn:** where the picture on each verse comes from and how it
-behaves.
+**You will learn:** where the picture behind each verse comes from, and how it
+behaves as you read.
 
-<img src="img/simple-scrolled.jpg" width="260" alt="A picture card"> <img src="img/verse-scrolled.jpg" width="260" alt="The picture while scrolling">
+<img src="img/simple-scrolled.jpg" width="260" alt="Verse 2.47 with a farmer sowing seeds"> <img src="img/verse-scrolled.jpg" width="260" alt="Verse 4.7 with a peacock feather, while scrolling">
 
-- **108 well-known verses have their own picture**, taken from the verse's own
-  image where it has one: the farmer who works without holding on to the
-  harvest (2.47), the peacock feather (4.7). Each looks different so that it helps
-  you remember.
-- **All other verses** show a scene from their chapter. There are 90 of these.
-- Krishna is never shown with a face, only through symbols such as the flute
-  or the feather.
-- The pictures are made with open image models and checked by hand.
+*Left: the farmer of verse 2.47. Right: the peacock feather of verse 4.7, while the
+page is being scrolled.*
 
-## How they behave
-- The picture fills the top of the screen, edge to edge, and a soft copy of it
-  sits behind the text.
-- As you scroll it moves a little slower than the text and fades.
-- They are inside the app: no download, and they work offline.
-- Tapping the picture does nothing by itself; the two arrows change the verse.
+Every verse in the app has a picture. Its purpose is to help you remember the verse.
 
-## Good to know
-- The picture is part of what you share ([lesson 15](15-share.md)) and shows
-  on the phone's player while you listen ([lesson 12](12-player-and-downloads.md)).
-- There is no gallery of all pictures yet.
+- **108 well-known verses have a picture of their own.** Where the verse itself
+  describes something, the picture shows it. For others we chose a symbol. Verse
+  2.47, about working without holding on to the results, shows a farmer sowing seeds.
+  Each picture looks different from the rest, so that you do not mix them up.
+- **All other verses show a scene that belongs to their chapter.** There are 90 such
+  scenes.
+- **Krishna's face is never shown.** He appears only through symbols, such as his
+  flute or a peacock feather.
+
+The pictures were made with open image-making software, and each of them was checked
+by a person before it went into the app.
+
+## What the picture does as you read
+- It fills the top of the screen from edge to edge. A softer copy of it lies behind
+  the text.
+- When you scroll down, the picture moves a little more slowly than the text and
+  fades, so that the words stay easy to read.
+- The two arrows on the picture take you to the previous and the next verse. Tapping
+  anywhere else on it does nothing.
+- All pictures are part of the app. They do not have to be downloaded, and you see
+  them without the internet too.
+
+## Where else you will see it
+The same picture appears when you share the verse ([lesson 15](15-share.md)), and in
+the player on your phone while you listen ([lesson 12](12-player-and-downloads.md)).
+There is no page yet that shows all the pictures together.
 
 ## Try this
-Scroll a verse slowly and watch the picture fall behind the text.
+Open a verse and scroll down slowly. Watch how the picture falls behind the text.
