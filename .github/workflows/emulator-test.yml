@@ -37,9 +37,9 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: 'robot (tap every button), scenarios (fixed walk) or player (Listen controls only)'
+        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only) or player (Listen controls only)'
         type: choice
-        options: [robot, scenarios, player]
+        options: [robot, scenarios, back, player]
         default: robot
       gate:
         description: 'Fail the run on problems (only once stable)'
@@ -55,7 +55,7 @@ on:
         default: false
 
 concurrency:
-  group: emulator-${{ github.ref }}
+  group: emulator-${{ github.ref }}-${{ inputs.suite }}
   cancel-in-progress: true
 
 jobs:
