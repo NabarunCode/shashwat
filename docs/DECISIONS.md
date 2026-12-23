@@ -1648,7 +1648,7 @@ logo change carries over, and for the verse's picture. Updates D47.
   copied to the cache when the verse starts playing, after the sound and
   controls, so it never delays Listen (D86).
 
-### D92. The phone's Listen player shows time played and can be dragged (23 Dec 2026)
+### D92. The phone's Listen player: a moving bar, Previous and Next (23 Dec 2026)
 Nabarun on 23 Dec, with code 40 on his phone: the bar in the notification
 does not move. He wants to see how much has played and how much is left.
 Updates D47.
@@ -1665,10 +1665,18 @@ Updates D47.
   ones.
 - Later, a longer session (play on, on hold) can report its own total
   through the same `verseLength`, `versePosition` and `seek`.
-- Stop is a smaller square with soft corners (half the icon's width), as the
-  old one outweighed Pause; the tap area is the same. It stays left of the
-  bar: Android fills that place first, and moving it right would leave a
-  gap there (read in Android 14's own code, not tried).
+- Buttons are Previous, Play/Pause and Next, the places Android sets for
+  them; no Stop (Nabarun: "Play/pause is all that we need"). Paused, the
+  player can be swiped away. A headset's own Stop still works.
+- Next plays the next verse, also when it is on another page: the app's page
+  turns with it, so it shows the verse being read when the reader comes back.
+  Previous starts the verse again; within its first 3 seconds it goes to the
+  verse before. At either end of a list that button is not shown. A page
+  that ends by itself still ends Listen (playing on is on hold).
+- The title adds the chapter's name, as on the verse page: "Verse 4.25 ·
+  Knowledge and Action". Single verses have no names. "Shashwat · Bhagavad
+  Gita" stays on its own line. Whether a long title scrolls is up to the
+  phone.
 - Why the tests missed it: they pressed only the buttons we had listed, and
   nobody compared the player with what any audio player does. Our own
   pictures of it had no moving bar either.

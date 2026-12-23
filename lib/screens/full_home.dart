@@ -186,11 +186,26 @@ class _TodayTabState extends State<TodayTab> {
     _pager.animateToPage(target, duration: swipeDuration, curve: swipeCurve);
   }
 
+  /// The verses on page [i].
+  List<Verse> _groupAt(int i) {
+    final library = AppScope.library(context);
+    final now = AppScope.state(context).now;
+    return library.groupOf(library.today(now, offset: i - _base));
+  }
+
+  /// Previous and Next on the phone's player (D92).
+  List<Verse>? _turn(List<Verse> from, int by, {bool look = false}) {
+    if (!mounted || !_pager.hasClients) return null;
+    final to = _chain.stepFrom(_pager, by, _base + _offset.value);
+    if (!look) _chain.turnTo(context, _pager, to);
+    return _groupAt(to);
+  }
+
   /// A swipe or button landed on page [i].
   void _landed(int i) {
     // Listen belongs to the verse on screen, as in Simple view: a step
     // stops it, so the old verse never plays under a new card.
-    ListenScope.read(context)?.stop();
+    ListenScope.read(context)?.leave(_groupAt(i));
     _offset.value = i - _base;
     _precacheAround(i - _base);
   }
@@ -407,7 +422,7 @@ class _TodayTabState extends State<TodayTab> {
           // same order and sizes as Simple view and the verse screen
           // (D55), so the three verse screens work the same way.
           Divider(height: 1, thickness: 1, color: Palette.line),
-          DailyControls(offset: _offset, onStep: _go),
+          DailyControls(offset: _offset, onStep: _go, turn: _turn),
         ],
       ),
     );
@@ -417,10 +432,16 @@ class _TodayTabState extends State<TodayTab> {
 /// Verse of the day's Previous, Next and Listen, pinned above the bar like
 /// Simple view's (D55). Listen follows the card on screen.
 class DailyControls extends StatelessWidget {
-  const DailyControls({super.key, required this.offset, required this.onStep});
+  const DailyControls({
+    super.key,
+    required this.offset,
+    required this.onStep,
+    this.turn,
+  });
 
   final ValueNotifier<int> offset;
   final void Function(int dir) onStep;
+  final ListenTurn? turn;
 
   @override
   Widget build(BuildContext context) {
@@ -449,7 +470,11 @@ class DailyControls extends StatelessWidget {
                 final verse = library.today(state.now, offset: step);
                 // For Settings' view switch (D78).
                 state.dailyShown = verse.id;
-                return ListenButton(big: true, group: library.groupOf(verse));
+                return ListenButton(
+                  big: true,
+                  group: library.groupOf(verse),
+                  turn: turn,
+                );
               },
             ),
           ),

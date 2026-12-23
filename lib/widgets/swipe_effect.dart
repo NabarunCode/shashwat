@@ -36,6 +36,24 @@ class SwipeChain {
     return (moving && last != null ? last : page.round()) + delta;
   }
 
+  /// Turns [controller] to page [to] for the phone's player (D92). With the
+  /// app on screen the verse slides over as with Next; behind another app
+  /// nothing moves, so it goes straight there and draws once, ready for
+  /// when the reader comes back.
+  void turnTo(BuildContext context, PageController controller, int to) {
+    final binding = WidgetsBinding.instance;
+    final seen = binding.lifecycleState;
+    lastTarget = to;
+    if ((seen == null || seen == AppLifecycleState.resumed) &&
+        !reduceMotion(context) &&
+        !controller.position.isScrollingNotifier.value) {
+      controller.animateToPage(to, duration: swipeDuration, curve: swipeCurve);
+      return;
+    }
+    controller.jumpToPage(to);
+    binding.scheduleForcedFrame();
+  }
+
   /// Wrap a pager in this to record where each drag starts.
   Widget listen({required Widget child}) =>
       NotificationListener<ScrollStartNotification>(

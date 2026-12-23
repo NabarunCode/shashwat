@@ -131,6 +131,16 @@ class _SimpleHomeState extends State<SimpleHome> {
     return _controller = PageController(initialPage: index);
   }
 
+  /// Previous and Next on the phone's player (D92).
+  List<Verse>? _turn(List<Verse> from, int by, {bool look = false}) {
+    final controller = _controller;
+    final to = _pages.indexWhere((g) => g.first.id == from.first.id) + by;
+    if (!mounted || controller == null || !controller.hasClients) return null;
+    if (to < 0 || to >= _pages.length) return null;
+    if (!look) _chain.turnTo(context, controller, to);
+    return _pages[to];
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = AppScope.state(context);
@@ -229,7 +239,7 @@ class _SimpleHomeState extends State<SimpleHome> {
         return;
       }
       _afterSettle = null;
-      ListenScope.read(context)?.stop();
+      ListenScope.read(context)?.leave(to);
       _shownId = to.first.id;
       state.quietly(() {
         state.swipeHintSeen = true;
@@ -350,7 +360,11 @@ class _SimpleHomeState extends State<SimpleHome> {
                       VerseControls(
                         onPrev: hasPrev ? goPrev : null,
                         onNext: hasNext ? goNext : null,
-                        listen: ListenButton(big: true, group: group),
+                        listen: ListenButton(
+                          big: true,
+                          group: group,
+                          turn: _turn,
+                        ),
                       ),
                       // Chapters and Full view, one tap each, under
                       // Listen (D23, D73).

@@ -2,6 +2,7 @@
 // review: in Full view's Verse of the day, Next, Previous, a swipe or the
 // Today button left the old verse playing under the new card, with the new
 // card's button saying "Listen". Simple view and the verse screen stop it.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +12,9 @@ import 'package:shashwat/app.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/screens/simple_home.dart';
+import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
+import 'package:shashwat/widgets/listen_button.dart';
 
 import 'listen_test.dart' show FakeBackend, FakeFetcher, serverFiles;
 import 'support/ui_harness.dart';
@@ -111,4 +114,90 @@ void main() {
     await _tap(t, find.byType(BigButton).last);
     expect(listen.status, ListenStatus.idle);
   });
+
+  // Previous and Next on the phone's player, a headset or the lock screen
+  // (D92): the page follows, with the app on screen or behind another one,
+  // and Listen never goes idle, or Android would take its player away.
+  final screens = <String, (String, Future<void> Function(WidgetTester))>{
+    'Simple home': ('simple', (t) async {}),
+    'Full Verse of the day': ('full', (t) async {}),
+    'Full verse screen': (
+      'full',
+      (t) async {
+        await t.tap(find.byIcon(Icons.menu_book_outlined).last);
+        await t.pumpAndSettle();
+        await t.tap(find.byIcon(Icons.bookmark_outline));
+        await t.pumpAndSettle();
+        expect(find.byType(VerseScreen), findsOneWidget);
+      },
+    ),
+  };
+  for (final MapEntry(key: name, value: (mode, open)) in screens.entries) {
+    for (final away in [false, true]) {
+      testWidgets('$name: the player\'s Next and Previous turn the page'
+          '${away ? ' behind another app' : ''}', (t) async {
+        final listen = await _start(t, mode);
+        await open(t);
+        await _play(t, listen);
+        if (away) {
+          for (final s in [
+            AppLifecycleState.inactive,
+            AppLifecycleState.hidden,
+            AppLifecycleState.paused,
+          ]) {
+            t.binding.handleAppLifecycleStateChanged(s);
+          }
+          addTearDown(
+            () => t.binding.handleAppLifecycleStateChanged(
+              AppLifecycleState.resumed,
+            ),
+          );
+        }
+        var idle = false;
+        listen.addListener(() => idle |= listen.status == ListenStatus.idle);
+        Future<void> skip(int by) async {
+          await t.runAsync(() async {
+            unawaited(listen.skip(by));
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+          });
+          await t.pumpAndSettle();
+        }
+
+        // The button of the page on screen, which must be the one playing.
+        String shown() => t
+            .widgetList<ListenButton>(find.byType(ListenButton))
+            .last
+            .group
+            .first
+            .id;
+        final first = shown();
+        final seen = {first};
+        for (var i = 0; i < 3; i++) {
+          await skip(1);
+          expect(shown(), listen.activeKey);
+          expect(listen.status, ListenStatus.playing);
+          // More than one verse on the page: go on to its last.
+          final group = t
+              .widgetList<ListenButton>(find.byType(ListenButton))
+              .last
+              .group;
+          for (final v in group.skip(1)) {
+            await skip(1);
+            expect(listen.currentVerseId, v.id);
+            expect(shown(), listen.activeKey);
+          }
+          seen.add(shown());
+        }
+        expect(seen, hasLength(4));
+        while (shown() != first) {
+          await skip(-1);
+          expect(seen, contains(shown()));
+          expect(shown(), listen.activeKey);
+        }
+        expect(idle, isFalse);
+        expect(t.takeException(), isNull);
+        await t.runAsync(listen.stop);
+      });
+    }
+  }
 }

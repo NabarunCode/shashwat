@@ -7,7 +7,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'listen_controller.dart';
 
 /// Listen in the phone's media controls (11 Dec 2026): while it plays, the
-/// notification and lock screen show the verse with Pause and Stop, and
+/// notification and lock screen show the verse with Previous, Pause and Next
+/// (D92), and
 /// Listen keeps playing after leaving the app. A headset button pauses too.
 class ListenMediaSession extends BaseAudioHandler {
   ListenMediaSession(
@@ -22,14 +23,6 @@ class ListenMediaSession extends BaseAudioHandler {
   }
 
   final ListenController listen;
-
-  /// Stop with our own, lighter square (D92). Android puts it left of the
-  /// progress bar.
-  static const stopControl = MediaControl(
-    androidIcon: 'drawable/ic_listen_stop',
-    label: 'Stop',
-    action: MediaAction.stop,
-  );
 
   /// The verse's name in the app language, such as "Verse 2.47".
   final String Function(String verseId) titleFor;
@@ -153,13 +146,18 @@ class ListenMediaSession extends BaseAudioHandler {
     // While "Getting audio" the service already counts as playing, so it
     // starts while the app is in front (review AUD2-03).
     final playing = loading || (s == ListenStatus.playing && !listen.paused);
+    // No Stop (D92): paused, the player can be swiped away, as in any app.
+    final controls = [
+      if (listen.canSkip(-1)) MediaControl.skipToPrevious,
+      playing ? MediaControl.pause : MediaControl.play,
+      if (listen.canSkip(1)) MediaControl.skipToNext,
+    ];
     playbackState.add(
       playbackState.value.copyWith(
-        controls: [
-          if (!loading) playing ? MediaControl.pause : MediaControl.play,
-          stopControl,
+        controls: controls,
+        androidCompactActionIndices: [
+          for (var i = 0; i < controls.length; i++) i,
         ],
-        androidCompactActionIndices: loading ? const [0] : const [0, 1],
         // Makes the progress bar draggable (D92).
         systemActions: length == null ? const {} : const {MediaAction.seek},
         updatePosition: listen.versePosition,
@@ -175,7 +173,15 @@ class ListenMediaSession extends BaseAudioHandler {
   Future<void> play() => listen.resume();
 
   @override
-  Future<void> pause() => listen.pause();
+  Future<void> pause() =>
+      // Still fetching the audio: give up on it, as the button in the app.
+      listen.status == ListenStatus.loading ? listen.stop() : listen.pause();
+
+  @override
+  Future<void> skipToNext() => listen.skip(1);
+
+  @override
+  Future<void> skipToPrevious() => listen.skip(-1);
 
   /// The progress bar was dragged (D92).
   @override

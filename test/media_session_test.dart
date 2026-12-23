@@ -83,7 +83,7 @@ void main() {
   setUp(() => tmp = Directory.systemTemp.createTempSync('media'));
   tearDown(() => tmp.deleteSync(recursive: true));
 
-  test('phone controls show the verse with Pause/Play and Stop', () async {
+  test('phone controls show the verse with Pause and Play', () async {
     final paths = ['sa-spoken/02/2.47.opus', 'en/02/2.47.opus'];
     final backend = FakeBackend(verseLength: const Duration(milliseconds: 300));
     final listen = ListenController(
@@ -108,12 +108,12 @@ void main() {
     expect(session.mediaItem.value!.artist, 'Shashwat · Bhagavad Gita');
     var s = session.playbackState.value;
     expect(s.playing, isTrue);
-    expect(s.controls, [MediaControl.pause, ListenMediaSession.stopControl]);
+    expect(s.controls, [MediaControl.pause]);
 
     await session.pause();
     s = session.playbackState.value;
     expect(s.playing, isFalse);
-    expect(s.controls, [MediaControl.play, ListenMediaSession.stopControl]);
+    expect(s.controls, [MediaControl.play]);
     expect(backend.pauses, 1);
 
     await session.play();
@@ -124,7 +124,7 @@ void main() {
     backend.external(false);
     s = session.playbackState.value;
     expect(s.playing, isFalse);
-    expect(s.controls, [MediaControl.play, ListenMediaSession.stopControl]);
+    expect(s.controls, [MediaControl.play]);
     backend.external(true);
     expect(session.playbackState.value.playing, isTrue);
 
@@ -236,6 +236,89 @@ void main() {
     await run;
   });
 
+  test('Previous and Next on the player step through verses (D92)', () async {
+    Duration ms(int n) => Duration(milliseconds: n);
+    final backend = SeekBackend();
+    final ids = ['2.47', '2.48', '2.49'];
+    final listen = ListenController(
+      store: AudioStore(
+        root: tmp,
+        fetcher: FakeFetcher(
+          opusServer({
+            for (final id in ids) ...{
+              'sa-spoken/02/$id.opus': 8000,
+              'en/02/$id.opus': 12000,
+            },
+          }),
+        ),
+      ),
+      backend: backend,
+      chapterVerseIds: (_) => ids,
+    );
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => id,
+      appLine: () => 'Shashwat',
+    );
+    // Two pages: 2.47 and 2.48 together, then 2.49.
+    final pages = [
+      [verse('2.47'), verse('2.48')],
+      [verse('2.49')],
+    ];
+    var page = 0;
+    List<Verse>? turn(List<Verse> from, int by, {bool look = false}) {
+      final to = page + by;
+      if (to < 0 || to >= pages.length) return null;
+      if (!look) {
+        page = to;
+        unawaited(listen.leave(pages[to]));
+      }
+      return pages[to];
+    }
+
+    Future<void> playing(String id) async {
+      while (session.mediaItem.value?.title != id ||
+          session.playbackState.value.systemActions.isEmpty ||
+          listen.status != ListenStatus.playing) {
+        await Future<void>.delayed(ms(5));
+      }
+      await Future<void>.delayed(ms(5));
+    }
+
+    List<MediaControl> controls() => session.playbackState.value.controls;
+    unawaited(
+      listen.toggle(
+        pages.first,
+        lang: ContentLanguage.en,
+        settings: Settings()..bedOn = false,
+        turn: turn,
+      ),
+    );
+    await playing('2.47');
+    // Nothing before the first verse: no button that does nothing.
+    expect(controls(), [MediaControl.pause, MediaControl.skipToNext]);
+    await session.skipToNext().timeout(ms(50), onTimeout: () {});
+    await playing('2.48');
+    expect(page, 0);
+    // Next while paused plays the next verse.
+    await session.pause();
+    await session.skipToNext().timeout(ms(50), onTimeout: () {});
+    await playing('2.49');
+    expect(page, 1);
+    expect(listen.paused, isFalse);
+    expect(controls(), [MediaControl.skipToPrevious, MediaControl.pause]);
+
+    // Well into the verse, Previous starts it again; then it goes back.
+    backend.at(2, 1000);
+    await session.skipToPrevious();
+    expect(backend.place, (index: 0, position: Duration.zero));
+    expect(listen.currentVerseId, '2.49');
+    await session.skipToPrevious().timeout(ms(50), onTimeout: () {});
+    await playing('2.48');
+    expect(page, 0);
+    await session.stop();
+  });
+
   test('a file that is not Ogg Opus has no length, and no bar', () async {
     final f = File('${tmp.path}/x')..writeAsStringSync('OggS not audio');
     expect(await opusLength(f), isNull);
@@ -271,7 +354,7 @@ void main() {
     final s = session.playbackState.value;
     expect(s.playing, isTrue);
     expect(s.processingState, AudioProcessingState.loading);
-    expect(s.controls, [ListenMediaSession.stopControl]);
+    expect(s.controls, [MediaControl.pause]);
     await run;
   });
 
@@ -366,7 +449,8 @@ void main() {
     for (final icon in [
       MediaControl.pause.androidIcon,
       MediaControl.play.androidIcon,
-      ListenMediaSession.stopControl.androidIcon,
+      MediaControl.skipToNext.androidIcon,
+      MediaControl.skipToPrevious.androidIcon,
       'drawable/ic_stat_listen',
     ]) {
       expect(

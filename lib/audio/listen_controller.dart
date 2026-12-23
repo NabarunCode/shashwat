@@ -254,6 +254,25 @@ enum ListenNote {
   partial,
 }
 
+/// Turns the screen's page for the phone's Previous (-1) and Next (+1), from
+/// the page [from] being read, and gives the page it turns to; null at the
+/// end of the list. With [look] it only tells, without turning (D92).
+typedef ListenTurn = List<Verse>? Function(
+  List<Verse> from,
+  int by, {
+  bool look,
+});
+
+/// What a Listen tap started, kept so Previous and Next can carry on.
+typedef _Session = ({
+  List<Verse> group,
+  ContentLanguage lang,
+  ListenSettings settings,
+  void Function(ListenNote note)? onNote,
+  void Function(List<Verse> heard)? onListened,
+  ListenTurn? turn,
+});
+
 /// Settings that Listen reads. [AppState] provides them in the app.
 abstract class ListenSettings {
   SanskritVoice get sanskritVoice;
@@ -494,6 +513,7 @@ class ListenController extends ChangeNotifier {
     required ListenSettings settings,
     void Function(ListenNote note)? onNote,
     void Function(List<Verse> heard)? onListened,
+    ListenTurn? turn,
   }) async {
     if (isActive(group)) {
       // Still getting the audio: a tap gives up on it (review M4). Before,
@@ -505,19 +525,115 @@ class ListenController extends ChangeNotifier {
       return pause();
     }
     await stop();
-    final run = ++_run;
+    _session = (
+      group: group,
+      lang: lang,
+      settings: settings,
+      onNote: onNote,
+      onListened: onListened,
+      turn: turn,
+    );
+    await _start(++_run);
+  }
+
+  _Session? _session;
+
+  /// The background track is playing; it runs on through Previous and Next.
+  bool _bedPlaying = false;
+
+  Future<void> _stopBed() {
+    _bedPlaying = false;
+    return backend.stopBed();
+  }
+
+  /// Plays the session's page from its verse number [from] on.
+  Future<void> _start(int run, {int from = 0, bool skipped = false}) async {
+    final (:group, :lang, :settings, :onNote, :onListened, turn: _) = _session!;
     try {
-      await _listen(run, group, lang, settings, onNote, onListened);
+      await _listen(
+        run,
+        group,
+        group.sublist(from),
+        lang,
+        settings,
+        onNote,
+        onListened,
+        checkVolume: !skipped,
+      );
     } catch (e) {
       // Anything unexpected (a full disk, a player fault): never leave the
       // button stuck on "Getting audio".
       debugLog('listen: $e');
       if (run == _run) {
-        await backend.stopBed();
+        await _stopBed();
         _reset();
         onNote?.call(ListenNote.failed);
       }
     }
+  }
+
+  // Previous and Next on the phone's player or a headset (D92) --------------
+
+  /// Previous further into a verse than this starts the verse again.
+  static const restartAfter = Duration(seconds: 3);
+
+  /// Whether there is a verse before (-1) or after (+1) the one playing, on
+  /// this page or the next.
+  bool canSkip(int by) {
+    final s = _session;
+    if (s == null || _status == ListenStatus.idle) return false;
+    final at = s.group.indexWhere((v) => v.id == _currentVerseId) + by;
+    return (at >= 0 && at < s.group.length) ||
+        s.turn?.call(s.group, by, look: true) != null;
+  }
+
+  /// Plays the verse before (-1) or after (+1), turning the page on screen
+  /// when it is on another one. Listen never goes idle in between: Android
+  /// would take the player away, and not let it back from the background.
+  Future<void> skip(int by) async {
+    final s = _session;
+    if (s == null || _status == ListenStatus.idle) return;
+    if (by < 0 && (versePosition > restartAfter || !canSkip(by))) {
+      await seek(Duration.zero);
+      return resume();
+    }
+    if (!canSkip(by)) return;
+    var from = s.group.indexWhere((v) => v.id == _currentVerseId) + by;
+    var group = s.group;
+    if (from < 0 || from >= group.length) {
+      group = s.turn!(s.group, by, look: true)!;
+      from = by < 0 ? group.length - 1 : 0;
+      _session = (
+        group: group,
+        lang: s.lang,
+        settings: s.settings,
+        onNote: s.onNote,
+        onListened: s.onListened,
+        turn: s.turn,
+      );
+    }
+    final run = ++_run;
+    final wasPaused = _paused;
+    _clearPause();
+    _endWords();
+    _lengths = const [];
+    _seekable = false;
+    _activeKey = group.first.id;
+    _currentVerseId = group[from].id;
+    _loadProgress = 0;
+    _setStatus(ListenStatus.loading);
+    // Active already, so the page turning does not stop it (see [leave]).
+    if (group != s.group) s.turn!(s.group, by);
+    await backend.stop();
+    // Only the background track is left to carry on.
+    if (wasPaused && run == _run) await backend.resume();
+    if (run == _run) await _start(run, from: from, skipped: true);
+  }
+
+  /// The screen turned to the page [to]: Listen belongs to its page, so it
+  /// stops, unless it is the one that turned it (D92).
+  Future<void> leave(List<Verse> to) async {
+    if (!isActive(to)) await stop();
   }
 
   /// Longest a page waits for one file before playing what it has.
@@ -529,14 +645,16 @@ class ListenController extends ChangeNotifier {
   Future<void> _listen(
     int run,
     List<Verse> group,
+    List<Verse> verses,
     ContentLanguage lang,
     ListenSettings settings,
     void Function(ListenNote note)? onNote,
-    void Function(List<Verse> heard)? onListened,
-  ) async {
+    void Function(List<Verse> heard)? onListened, {
+    bool checkVolume = true,
+  }) async {
     final sw = Stopwatch()..start();
     _activeKey = group.first.id;
-    _currentVerseId = group.first.id;
+    _currentVerseId = verses.first.id;
     _loadProgress = 0;
     _setStatus(ListenStatus.loading);
     _foreground++;
@@ -547,15 +665,17 @@ class ListenController extends ChangeNotifier {
       _endForeground();
     }
 
-    unawaited(
-      device.mediaVolume().then((v) {
-        if (v < lowVolume && run == _run) onNote?.call(ListenNote.lowVolume);
-      }),
-    );
+    if (checkVolume) {
+      unawaited(
+        device.mediaVolume().then((v) {
+          if (v < lowVolume && run == _run) onNote?.call(ListenNote.lowVolume);
+        }),
+      );
+    }
 
     final voice = settings.sanskritVoice;
     List<String> wanted(AudioManifest? m) => [
-      for (final p in filesFor(group, lang, voice))
+      for (final p in filesFor(verses, lang, voice))
         if (m == null || m.files.containsKey(p)) p,
     ];
     // The copy on the phone, at once; the server is asked in the background.
@@ -569,7 +689,7 @@ class ListenController extends ChangeNotifier {
     // Files uploaded since: ask the server again, at most once a minute, and
     // never wait more than 4 s for it.
     if (manifest != null &&
-        wanted(manifest).length < group.length * 2 &&
+        wanted(manifest).length < verses.length * 2 &&
         DateTime.now().difference(store.manifestTried ?? DateTime(2000)) >
             const Duration(minutes: 1)) {
       final before = manifest;
@@ -618,7 +738,7 @@ class ListenController extends ChangeNotifier {
     }
     final firstVerse = [
       for (final p in paths)
-        if (p.endsWith('/${group.first.id}.opus')) p,
+        if (p.endsWith('/${verses.first.id}.opus')) p,
     ];
     final ticker = Timer.periodic(const Duration(milliseconds: 150), (_) async {
       await _updateProgress(firstVerse, manifest);
@@ -631,7 +751,7 @@ class ListenController extends ChangeNotifier {
     var started = false;
     var finished = false;
     try {
-      for (final v in group) {
+      for (final v in verses) {
         final mine = [
           verseFile(sanskritSet(voice), v.id),
           verseFile(lang.name, v.id),
@@ -709,7 +829,7 @@ class ListenController extends ChangeNotifier {
       _noted = false;
     }
     if (run != _run) return;
-    await backend.stopBed();
+    await _stopBed();
     _reset();
     if (!started) {
       onNote?.call(
@@ -751,15 +871,15 @@ class ListenController extends ChangeNotifier {
     int run,
   ) async {
     final bed = manifest?.bed;
-    if (bed == null || !settings.bedOn) return;
+    // Already playing: Next was pressed, and it carries on.
+    if (bed == null || !settings.bedOn || _bedPlaying) return;
     try {
       final f = await store.ensure(bed);
       if (run != _run || _status != ListenStatus.playing) return;
+      _bedPlaying = true;
       await backend.startBed(f, settings.bedVolume);
       // Stopped while the track was loading: don't leave it playing.
-      if (run != _run || _status != ListenStatus.playing) {
-        await backend.stopBed();
-      }
+      if (_status == ListenStatus.idle) await _stopBed();
     } on AudioFetchError {
       // Plays without the background track.
     } on FileSystemException catch (e) {
@@ -808,11 +928,11 @@ class ListenController extends ChangeNotifier {
     if (_status == ListenStatus.idle) return;
     _reset();
     await backend.stop();
-    await backend.stopBed();
+    await _stopBed();
   }
 
   /// Settings: background sound switched off while it plays.
-  Future<void> stopBed() => backend.stopBed();
+  Future<void> stopBed() => _stopBed();
 
   /// Settings: the background volume changes while it plays.
   Future<void> setBedVolume(double v) => backend.setBedVolume(v);
@@ -995,6 +1115,7 @@ class ListenController extends ChangeNotifier {
     _loadProgress = null;
     _activeKey = null;
     _currentVerseId = null;
+    _session = null;
     _lengths = const [];
     _seekable = false;
     _endWords();

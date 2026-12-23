@@ -233,6 +233,15 @@ class _VerseScreenState extends State<VerseScreen> {
           );
   }
 
+  /// Previous and Next on the phone's player (D92).
+  List<Verse>? _turn(List<Verse> from, int by, {bool look = false}) {
+    final to = _pages.indexWhere((g) => g.first.id == from.first.id) + by;
+    if (!mounted || !_controller.hasClients) return null;
+    if (to < 0 || to >= _pages.length) return null;
+    if (!look) _chain.turnTo(context, _controller, to);
+    return _pages[to];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -276,7 +285,7 @@ class _VerseScreenState extends State<VerseScreen> {
                   VerseControls(
                     onPrev: _page > 0 ? () => _go(-1) : null,
                     onNext: _page < _pages.length - 1 ? () => _go(1) : null,
-                    listen: ListenButton(big: true, group: group),
+                    listen: ListenButton(big: true, group: group, turn: _turn),
                   ),
                   // The view link under Listen (D71, D73); at big text or
                   // on a short phone it ends the page instead (D68).
@@ -382,7 +391,7 @@ class _VerseScreenState extends State<VerseScreen> {
                         if (i > _page) _markGroupRead(_pages[_page]);
                         AppScope.state(context).swipeHintSeen = true;
                         // Listen belongs to its page: a new page stops it.
-                        ListenScope.read(context)?.stop();
+                        ListenScope.read(context)?.leave(_pages[i]);
                         setState(() => _page = i);
                         _markRead();
                       },

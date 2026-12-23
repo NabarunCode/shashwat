@@ -104,33 +104,35 @@ void main() {
       );
     });
 
-    test('Pause keeps the place, Resume finishes, nothing counted missing',
-        () async {
-      late final ListenController c;
-      late final SlowFetcher fetch;
-      var paused = false;
-      fetch = SlowFetcher(
-        server(10),
-        onGet: (_) {
-          if (!paused && opus(fetch).length == 6) {
-            paused = true;
-            c.stopDownload(pause: true);
-          }
-        },
-      );
-      c = controller(fetch, FakeDevice());
-      await c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken);
-      expect(c.downloadProgress, isNull);
-      expect(c.pausedAt, isNotNull);
-      expect(c.downloadMissing, isNull);
-      final before = opus(fetch).length;
-      expect(before, lessThan(20));
-      await c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken);
-      expect(c.pausedAt, isNull);
-      expect(c.downloadMissing, 0);
-      // Files already on the phone are not fetched again.
-      expect(fetch.asked.where((p) => p.endsWith('.opus')).length, 20);
-    });
+    test(
+      'Pause keeps the place, Resume finishes, nothing counted missing',
+      () async {
+        late final ListenController c;
+        late final SlowFetcher fetch;
+        var paused = false;
+        fetch = SlowFetcher(
+          server(10),
+          onGet: (_) {
+            if (!paused && opus(fetch).length == 6) {
+              paused = true;
+              c.stopDownload(pause: true);
+            }
+          },
+        );
+        c = controller(fetch, FakeDevice());
+        await c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken);
+        expect(c.downloadProgress, isNull);
+        expect(c.pausedAt, isNotNull);
+        expect(c.downloadMissing, isNull);
+        final before = opus(fetch).length;
+        expect(before, lessThan(20));
+        await c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken);
+        expect(c.pausedAt, isNull);
+        expect(c.downloadMissing, 0);
+        // Files already on the phone are not fetched again.
+        expect(fetch.asked.where((p) => p.endsWith('.opus')).length, 20);
+      },
+    );
 
     test('Stop then Download all again: one run owns the bar', () async {
       // Pre-launch review (22 Dec 2026): a Stop lets the old loop finish its
