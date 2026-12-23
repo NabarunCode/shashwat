@@ -28,7 +28,7 @@ DECISIONS.md is missing here.
 | Listen button: ready, getting audio, playing, paused | [11](11-listen.md) |
 | Listen messages: low volume, offline, mobile data, failed, part missing | [11](11-listen.md) |
 | Words lighting up | [11](11-listen.md) |
-| Phone player: shade, lock screen, headphones; next build | [12](12-player-and-downloads.md) |
+| Phone player: shade, lock screen, headphones | [12](12-player-and-downloads.md) |
 | Share: making, sent, failed | [15](15-share.md) |
 | Tips: swipe, text size, language | [20](20-tips-and-updates.md), [6](06-swiping.md) |
 | Update bar: ready, downloading, restart | [20](20-tips-and-updates.md) |
@@ -47,6 +47,7 @@ DECISIONS.md is missing here.
 | `audio/device_checks.dart` | [11](11-listen.md), [12](12-player-and-downloads.md) |
 | `audio/listen_controller.dart` | [11](11-listen.md), [12](12-player-and-downloads.md) |
 | `audio/media_session.dart` | [12](12-player-and-downloads.md) |
+| `audio/opus_length.dart` | [12](12-player-and-downloads.md) |
 | `audio/player_art.dart` | [12](12-player-and-downloads.md) |
 | `audio/word_times.dart` | [11](11-listen.md) |
 | `data/card_images.dart` | [10](10-pictures.md) |
@@ -149,7 +150,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 
 ## Decisions
 From [DECISIONS.md](../DECISIONS.md). D58 was never used. D84 (header buttons kept as they are)
-and D92 (the player in PR 94) have no entry there yet.
+has no entry there yet.
 
 | Decision | Lesson |
 |---|---|
@@ -242,4 +243,5 @@ and D92 (the player in PR 94) have no entry there yet.
 | D89. Privacy policy inside the app | [21](21-privacy.md) |
 | D90. The phone's Listen player must be proven on a release build | [12](12-player-and-downloads.md), [Owner 2](owner-2-releases.md) |
 | D91. The phone's Listen player looks like Shashwat | [12](12-player-and-downloads.md) |
+| D92. The phone's Listen player: a moving bar, Previous and Next | [12](12-player-and-downloads.md), [Owner 1](owner-1-why.md) |
 | D93. Continuous listening: planned for after launch, not built | [Owner 4](owner-4-not-built-and-unchecked.md) |

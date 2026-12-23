@@ -84,7 +84,9 @@ changed an earlier one, only what holds today is told here.
   it costs nothing while playing.
 - Playing on after leaving the app needs a player (D47), and it must be proven
   on a release build (D90) after it once vanished there. It looks like
-  Shashwat (D91). The bar with Previous and Next is in PR 94.
+  Shashwat (D91). A bar that
+  can be dragged, Previous and Next instead of Stop, and the chapter's name
+  (D92).
 
 ## Keeping readers without pressure (lessons 14 to 18)
 - The wheel and a 5-of-7 week, no streaks (project rules, D61): missing a day

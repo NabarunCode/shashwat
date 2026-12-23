@@ -71,13 +71,14 @@ Future<void> main() async {
     ),
   );
   PlayerArt? playerArt;
-  // Pause and Stop in the notification and on the lock screen; Listen
+  // Previous, Pause and Next in the notification and on the lock screen; Listen
   // keeps playing after leaving the app (11 Dec 2026).
   unawaited(
     ListenMediaSession.start(
       listen,
       titleFor: (id) {
-        final code = (state.language ?? phoneLanguage()).name;
+        final lang = state.language ?? phoneLanguage();
+        final code = lang.name;
         const bn = '০১২৩৪৫৬৭৮৯';
         final shown = code == 'bn'
             ? id.replaceAllMapped(
@@ -85,7 +86,13 @@ Future<void> main() async {
                 (m) => bn[int.parse(m.group(0)!)],
               )
             : id;
-        return lookupAppLocalizations(Locale(code)).verseTitle(shown);
+        // Single verses have no names; the chapter's is on the verse page
+        // too (D92).
+        final chapter = library.byId(id)?.chapter;
+        return [
+          lookupAppLocalizations(Locale(code)).verseTitle(shown),
+          if (chapter != null) ?library.chapter(chapter)?.displayName(lang),
+        ].join(' · ');
       },
       appLine: () => lookupAppLocalizations(
         Locale((state.language ?? phoneLanguage()).name),

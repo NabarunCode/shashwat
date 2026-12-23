@@ -250,6 +250,10 @@ audio_service's icons; every release walkthrough checks the shade and lock
 screen. The player shows "Shashwat · Bhagavad Gita", the diya and the
 verse's picture (D91).
 Continuous listening (D93): planned for after launch, not built.
+Phone's player (D92): a moving bar that can be dragged, one per verse;
+Previous, Play/Pause, Next, no Stop; title "Verse 4.25 · Knowledge and
+Action", "Shashwat · Bhagavad Gita" fixed below. Any player change runs the
+emulator suite "player" (tools/player_test.sh).
 Manual: `docs/GUIDE.md` + `docs/guide/` (lessons for readers in plain words,
 owner's pages apart). When the app changes, update its lesson, retake the
 pictures (`tools/guide/`) and run `python3 tools/guide/check.py`: it fails if

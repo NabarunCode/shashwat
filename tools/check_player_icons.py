@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fails if a built app bundle (.aab) lacks an icon that Listen's player in
-the notification shade and on the lock screen needs (D90). Without the Stop
+the notification shade and on the lock screen needs (D90). Without an
 icon, Android 13 and later refuse the whole player, silently. (APKs shorten file names, so only
 bundles can be checked this way; tools/player_test.sh checks the APK.)
 
@@ -13,7 +13,8 @@ import zipfile
 NEEDED = (
     'audio_service_pause',
     'audio_service_play_arrow',
-    'audio_service_stop',
+    'audio_service_skip_next',
+    'audio_service_skip_previous',
     'ic_stat_listen',
     'ic_stat_reminder',
 )

@@ -7,7 +7,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'listen_controller.dart';
 
 /// Listen in the phone's media controls (11 Dec 2026): while it plays, the
-/// notification and lock screen show the verse with Pause and Stop, and
+/// notification and lock screen show the verse with Previous, Pause and Next
+/// (D92), and
 /// Listen keeps playing after leaving the app. A headset button pauses too.
 class ListenMediaSession extends BaseAudioHandler {
   ListenMediaSession(
@@ -18,6 +19,7 @@ class ListenMediaSession extends BaseAudioHandler {
     this.clearPlayer,
   }) {
     listen.addListener(_update);
+    listen.moved.addListener(_update);
   }
 
   final ListenController listen;
@@ -95,6 +97,36 @@ class ListenMediaSession extends BaseAudioHandler {
 
   String? _shownVerse;
 
+  /// The verse as the phone's player should show it.
+  MediaItem? _item;
+  Timer? _next;
+  final _sinceSent = Stopwatch();
+
+  /// Gives [item] to the phone, at once or [itemGap] after the last one, and
+  /// then only the newest. audio_service hands each one over on a thread of
+  /// its own, so two close together can arrive the wrong way round: the
+  /// verse's length was lost that way, and the bar stayed empty (seen once
+  /// in four on the Android 13 emulator, D92).
+  void _show(MediaItem item) {
+    _item = item;
+    if (_next != null) return;
+    final wait = _sinceSent.isRunning
+        ? itemGap - _sinceSent.elapsed
+        : Duration.zero;
+    void send() {
+      _next = null;
+      _sinceSent
+        ..reset()
+        ..start();
+      final latest = _item;
+      if (latest != null) mediaItem.add(latest);
+    }
+
+    wait > Duration.zero ? _next = Timer(wait, send) : send();
+  }
+
+  static const itemGap = Duration(milliseconds: 300);
+
   /// The picture follows a moment later: the player never waits for it.
   Future<void> _addArt(MediaItem item) async {
     final Uri? art;
@@ -104,8 +136,9 @@ class ListenMediaSession extends BaseAudioHandler {
       debugPrint('no picture for the player: $e');
       return;
     }
-    if (art != null && _shownVerse == item.id) {
-      mediaItem.add(item.copyWith(artUri: art));
+    final shown = _item;
+    if (art != null && _shownVerse == item.id && shown != null) {
+      _show(shown.copyWith(artUri: art));
     }
   }
 
@@ -114,6 +147,9 @@ class ListenMediaSession extends BaseAudioHandler {
     if (s == ListenStatus.idle) {
       if (_shownVerse != null) _clearLeftover();
       _shownVerse = null;
+      _item = null;
+      _next?.cancel();
+      _next = null;
       playbackState.add(
         playbackState.value.copyWith(
           controls: const [],
@@ -124,24 +160,40 @@ class ListenMediaSession extends BaseAudioHandler {
       return;
     }
     final id = listen.currentVerseId;
+    final length = listen.verseLength;
     if (id != null && id != _shownVerse) {
       _shownVerse = id;
-      final item = MediaItem(id: id, title: titleFor(id), artist: appLine());
-      mediaItem.add(item);
+      final item = MediaItem(
+        id: id,
+        title: titleFor(id),
+        artist: appLine(),
+        duration: length,
+      );
+      _show(item);
       unawaited(_addArt(item));
+    } else if (length != null && _item?.duration != length) {
+      // Known once the verse's files are on the phone (D92).
+      _show(_item!.copyWith(duration: length));
     }
     final loading = s == ListenStatus.loading;
     // While "Getting audio" the service already counts as playing, so it
     // starts while the app is in front (review AUD2-03).
     final playing = loading || (s == ListenStatus.playing && !listen.paused);
+    // No Stop (D92): paused, the player can be swiped away, as in any app.
+    final controls = [
+      if (listen.canSkip(-1)) MediaControl.skipToPrevious,
+      playing ? MediaControl.pause : MediaControl.play,
+      if (listen.canSkip(1)) MediaControl.skipToNext,
+    ];
     playbackState.add(
       playbackState.value.copyWith(
-        controls: [
-          if (!loading) playing ? MediaControl.pause : MediaControl.play,
-          MediaControl.stop,
+        controls: controls,
+        androidCompactActionIndices: [
+          for (var i = 0; i < controls.length; i++) i,
         ],
-        androidCompactActionIndices: loading ? const [0] : const [0, 1],
-        systemActions: const {},
+        // Makes the progress bar draggable (D92).
+        systemActions: length == null ? const {} : const {MediaAction.seek},
+        updatePosition: listen.versePosition,
         playing: playing,
         processingState: loading
             ? AudioProcessingState.loading
@@ -154,7 +206,19 @@ class ListenMediaSession extends BaseAudioHandler {
   Future<void> play() => listen.resume();
 
   @override
-  Future<void> pause() => listen.pause();
+  Future<void> pause() =>
+      // Still fetching the audio: give up on it, as the button in the app.
+      listen.status == ListenStatus.loading ? listen.stop() : listen.pause();
+
+  @override
+  Future<void> skipToNext() => listen.skip(1);
+
+  @override
+  Future<void> skipToPrevious() => listen.skip(-1);
+
+  /// The progress bar was dragged (D92).
+  @override
+  Future<void> seek(Duration position) => listen.seek(position);
 
   @override
   Future<void> stop() async {

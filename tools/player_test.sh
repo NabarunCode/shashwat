@@ -2,14 +2,16 @@
 # Checks Listen's player in the notification shade and on the lock screen of
 # a real Android system (D90), on the release build. Runs inside the emulator
 # job (.github/workflows/emulator-test.yml).
-# Usage: tools/player_test.sh <name>   (needs build/player.apk)
-# Starts Listen, leaves the app, then presses Pause, Play and Stop where a
-# reader would, with notifications off (a fresh install) and on. After each
+# Usage: tools/player_test.sh <name> <part>   (needs build/player.apk)
+# Parts, run on two emulators at once: "buttons" and "everyday".
+# Starts Listen, leaves the app, then presses Pause, Play, Next and Previous
+# where a reader would, with notifications off (a fresh install) and on. After each
 # press it asks Android whether the sound really stopped or carried on.
 # Findings: build/emulator/player-<name>/player.txt, "PLAYER ok ..." or
 # "PLAYER FAIL ..."; any FAIL exits 1.
 set -uo pipefail
 PKG=in.shashwat.gita
+PART=$2
 OUT="build/emulator/player-$1"
 mkdir -p "$OUT"
 R="$OUT/player.txt"
@@ -24,16 +26,31 @@ adb shell settings put secure lock_screen_lock_after_timeout 0
 adb shell locksettings set-disabled false > /dev/null 2>&1
 
 # Centre of the thing on screen named $1, exactly with --exact (a few tries:
-# the screen may still be moving).
+# the screen may still be moving). While Listen plays, the player's bar never
+# stops moving and Android won't list the screen, so hold the sound with the
+# headset keys meanwhile; the Pause button is then called Play.
 find_xy() {
-  local xy
+  local xy want=$1 held=
+  shift
+  if sounding; then
+    held=1
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE
+    wait_sound off 10 > /dev/null; sleep 1
+    [ "$want" = Pause ] && want=Play
+  fi
   for _ in 1 2 3; do
     adb shell rm -f /sdcard/ui.xml
     adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
-    xy=$(adb shell cat /sdcard/ui.xml 2>/dev/null | python3 tools/emulator_find.py "$@")
-    [ -n "$xy" ] && { echo "$xy"; return; }
+    xy=$(adb shell cat /sdcard/ui.xml 2>/dev/null | python3 tools/emulator_find.py "$want" "$@")
+    [ -n "$xy" ] && break
     sleep 1
   done
+  if [ -n "$held" ]; then
+    adb shell input keyevent KEYCODE_MEDIA_PLAY
+    # The button needs a moment to turn from Play back to Pause.
+    wait_sound on 10 > /dev/null; sleep 1
+  fi
+  echo "$xy"
 }
 # Is the app making sound now? Asks Android's audio service, not the app.
 sounding() {
@@ -51,7 +68,13 @@ wait_sound() {
   done
   return 1
 }
-# Starts Listen in the app on a long page (4.25 to 4.30), then goes Home.
+# Every sound Android is playing now, to see which one went wrong.
+players() {
+  adb shell dumpsys audio | grep "AudioPlaybackConfiguration"
+  adb shell dumpsys audio | grep -iE "focus" | tail -25
+}
+# Starts Listen in the app on a long page (4.25 to 4.30, or on $2), then goes
+# Home.
 listen_and_leave() {
   local today xy owner
   adb shell cmd statusbar collapse
@@ -63,7 +86,7 @@ listen_and_leave() {
     <string name="flutter.mode">simple</string>
     <string name="flutter.language">en</string>
     <string name="flutter.first_launch">2026-12-07</string>
-    <string name="flutter.last_verse">4.25</string>
+    <string name="flutter.last_verse">${2:-4.25}</string>
     <string name="flutter.simple_day">$today</string>
     <boolean name="flutter.swipe_hint_seen" value="true" />
 </map>
@@ -110,7 +133,7 @@ press() {
   if [ -z "$xy" ]; then say "FAIL $1: no $2 button"; return 1; fi
   adb shell input tap $xy
   if wait_sound "$3" 15; then say "ok $1: $2 works (sound $3)"
-  else shot "${1// /-}-$2-failed"; say "FAIL $1: $2 pressed, sound is not $3"; return 1; fi
+  else shot "${1// /-}-$2-failed"; say "FAIL $1: $2 pressed, sound is not $3"; players; return 1; fi
 }
 # After Stop the player must leave the phone, notification included.
 gone() {
@@ -128,7 +151,99 @@ evidence() {
   grep "NotificationRecord(" "$OUT/$1-notification.txt" | grep "pkg=$PKG" || echo "none"
 }
 
-for perm in off on; do
+# The position in ms the app last gave the phone's player.
+position() {
+  adb shell dumpsys media_session | grep -A12 "$PKG/media-session" \
+    | grep -oE ' position=[0-9]+' | head -1 | cut -d= -f2
+}
+# The verse the phone's player names now.
+verse_shown() {
+  adb shell dumpsys media_session | grep -A20 "$PKG/media-session" \
+    | grep -oE 'Verse [0-9]+\.[0-9]+' | head -1
+}
+# What the bar on screen says, such as "0:12 of 0:45": played and total.
+bar_time() { find_xy media_progress_bar --id --label; }
+# While Listen plays, the bar on screen has a length and moves (D92).
+bar_moves() {
+  local a b
+  a=$(bar_time); sleep 4; b=$(bar_time)
+  if ! grep -qE '[1-9]' <<< "${b##* of }"; then
+    shot "${1// /-}-bar"; say "FAIL $1: the bar shows no length ('$b')"
+  elif [ "$a" = "$b" ]; then
+    shot "${1// /-}-bar"; say "FAIL $1: the bar stands still at '$a'"
+  else say "ok $1: the bar moves ('$a' then '$b')"; fi
+}
+# Drags the bar's handle to $1 percent of the verse, as a finger would.
+# Android only follows a drag that starts on the handle. Call while paused.
+drag_to() {
+  local x1 y1 x2 y2 y from times
+  read -r x1 y1 x2 y2 <<< "$(find_xy media_progress_bar --id)"
+  times=$(bar_time)
+  [ -n "${y2:-}" ] || { adb shell dumpsys media_session | grep -A20 "$PKG/media-session" | grep -E 'state=|metadata'; return 1; }
+  # The line is inset a little on each side of its box.
+  x1=$((x1 + 40)); x2=$((x2 - 40)); y=$(((y1 + y2) / 2))
+  # "0:12 of 0:45", or "12 seconds of 45 seconds" on newer Android.
+  from=$(python3 -c '
+import re, sys
+def seconds(t):
+    m = re.search(r"(\d+):(\d+)", t)
+    if m: return int(m[1]) * 60 + int(m[2])
+    return sum(int(n) * (60 if u == "m" else 1) for n, u in re.findall(r"(\d+) (m|s)", t))
+a, b = map(seconds, sys.argv[1].split(" of "))
+print(a * 100 // b)' "$times") || return 1
+  echo "bar $x1-$x2 at $y, '$times', from $from to $1 percent"
+  adb shell input swipe $((x1 + (x2 - x1) * from / 100)) $y $((x1 + (x2 - x1) * $1 / 100)) $y 1000
+  sleep 2
+}
+# The bar follows a finger. Run while paused, so the position only changes
+# when the bar is used.
+drag_bar() {
+  local before after to=90
+  before=$(position)
+  # Far from where it is: these verses play for 15 seconds or more.
+  [ "${before:-0}" -gt 9000 ] && to=10
+  drag_to $to || { shot "${1// /-}-no-bar"; say "FAIL $1: no progress bar to drag"; return; }
+  after=$(position)
+  shot "${1// /-}-dragged"
+  if [ $((after - before)) -gt 1000 ] || [ $((before - after)) -gt 1000 ]; then
+    say "ok $1: dragging the bar jumps ($before to $after ms)"
+  else say "FAIL $1: dragging the bar did nothing ($before to $after ms)"; fi
+}
+
+# Presses Next or Previous: another verse, still playing, its bar at 0.
+# Previous is pressed twice: past 3 seconds the first press goes back to the
+# start of this verse, as in any player.
+turn() {
+  local xy from to at
+  xy=$(find_xy "action${2/Previous/Prev}" --id)
+  if [ -z "$xy" ]; then shot "${1// /-}-no-$2"; say "FAIL $1: no $2 button"; return; fi
+  set -- "$1" "$2" $xy
+  from=$(verse_shown)
+  adb shell input tap $((($3 + $5) / 2)) $((($4 + $6) / 2))
+  if [ "$2" = Previous ]; then
+    sleep 1; adb shell input tap $((($3 + $5) / 2)) $((($4 + $6) / 2))
+  fi
+  sleep 3
+  to=$(verse_shown); at=$(position)
+  if [ "$to" != "$from" ] && sounding && [ "${at:-99999}" -lt 5000 ]; then
+    say "ok $1: $2 plays $to after $from"
+  else shot "${1// /-}-$2-failed"; say "FAIL $1: $2 went from $from to $to, at '$at' ms"; fi
+}
+# Paused, the player can be swiped off the shade, as in any app. On the lock
+# screen the same swipe did nothing on both test phones (23 Dec 2026), so
+# there it is only noted.
+swipe_away() {
+  local y
+  y=$(find_xy 'Verse ' | cut -d' ' -f2)
+  for _ in 1 2; do
+    adb shell input swipe 850 "$y" 60 "$y" 120; sleep 2
+  done
+  [ -z "$(find_xy 'Verse ')" ] && say "ok $1: a paused player can be swiped away" \
+    || { [ "${1##* }" = lock ] && say "note $1: the paused player stays after a swipe"; } \
+    || say "FAIL $1: the paused player stays after a swipe"
+}
+
+[ "$PART" = buttons ] && for perm in off on; do
   # Off is what a fresh install has: the app has never asked.
   if [ $perm = on ]; then adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
   else adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS; fi
@@ -145,36 +260,142 @@ for perm in off on; do
       || say "FAIL $n: no player naming the verse"
     [ -n "$(find_xy 'Shashwat · Bhagavad Gita')" ] && say "ok $n: the player names the app" \
       || say "FAIL $n: the player does not name the app"
+    bar_moves "$n"
     if press "$n" Pause off; then
       # Long enough for Android to treat the app as idle in the background.
       sleep 20
       if [ $place = lock ]; then open_lock; fi
       shot "$f-paused"
+      drag_bar "$n"
       press "$n" Play on
-      press "$n" Stop off
-      gone "$n"
-      shot "$f-stopped"
+      turn "$n" Next
+      turn "$n" Previous
+      press "$n" Pause off
+      swipe_away "$n"
+      shot "$f-swiped"
     fi
   done
 done
+# What people expect of any audio player, from outside the app (D92).
+expect_sound() { # <name> <on/off>
+  if wait_sound "$2" 15; then say "ok $1 (sound $2)"
+  else shot "${1// /-}"; say "FAIL $1: sound is not $2"; players; fi
+}
+# How often the phone itself has asked for the sound, to ring or for a call.
+phone_asks() {
+  adb shell dumpsys audio | grep "requestAudioFocus()" \
+    | grep -c "AudioFocus_For_Phone_Ring_And_Calls"
+}
+if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
+  adb shell input keyevent KEYCODE_HEADSETHOOK
+  expect_sound "headset button pauses" off
+  adb shell input keyevent KEYCODE_HEADSETHOOK
+  expect_sound "headset button plays again" on
+  adb shell input keyevent KEYCODE_MEDIA_PAUSE
+  expect_sound "Bluetooth pause button" off
+  adb shell input keyevent KEYCODE_MEDIA_PLAY
+  expect_sound "Bluetooth play button" on
+  # A call. Android tells apps to pause when its ringing or the call itself
+  # takes the sound. A ring without sound takes nothing, so apps play on
+  # until the call is answered (Android 13 emulator, 23 Dec 2026).
+  for wait in 1 6; do
+    sleep $wait
+    asked=$(phone_asks)
+    adb emu gsm call 5551234 > /dev/null
+    if wait_sound off 8; then say "ok a ringing phone pauses Listen (sound off)"
+    elif [ "$(phone_asks)" != "$asked" ]; then
+      players; say "FAIL a ringing phone took the sound, Listen played on"
+    else say "note: Android rang without taking the sound"; fi
+    [ $wait = 1 ] && shot "call"
+    adb shell input keyevent KEYCODE_CALL
+    # Answering can take a few seconds.
+    for _ in 1 2 3 4 5 6 7 8; do
+      sleep 1
+      adb shell dumpsys telephony.registry | grep -q "mCallState=2" && break
+    done
+    adb shell dumpsys telephony.registry | grep -q "mCallState=2" \
+      || say "FAIL the test call was not answered"
+    expect_sound "an answered call pauses Listen" off
+    adb emu gsm cancel 5551234 > /dev/null
+    sleep 2
+    expect_sound "Listen carries on after the call" on
+  done
+  # What Android sends when headphones are pulled out.
+  adb shell am broadcast -a android.media.AUDIO_BECOMING_NOISY > /dev/null
+  expect_sound "headphones out pauses" off
+  adb shell input keyevent KEYCODE_MEDIA_PLAY
+  expect_sound "playing on after headphones out" on
+  # Near the end of the verse: the next one starts, named, from its start.
+  # Started afresh, so that the page has a next verse left.
+  listen_and_leave "next-verse-start"
+  open_shade
+  first=$(verse_shown)
+  adb shell input keyevent KEYCODE_MEDIA_PAUSE
+  wait_sound off 10
+  drag_to 95 || say "FAIL next verse: no progress bar to drag"
+  adb shell input keyevent KEYCODE_MEDIA_PLAY
+  next=$first
+  for _ in $(seq 20); do
+    next=$(verse_shown); [ "$next" != "$first" ] && break; sleep 1
+  done
+  at=$(position)
+  if [ "$next" != "$first" ] && [ "${at:-99999}" -lt 5000 ]; then
+    say "ok next verse: $first then $next, the bar starts again (at $at ms)"
+  else say "FAIL next verse: $first then $next, the bar at '$at' ms"; fi
+  bar_moves "next verse"
+  shot "next-verse"
+  # Pause pressed just as one verse ends and the next starts.
+  for wait in 0.4 0.8 1.2 1.6 2; do
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10
+    drag_to 97
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep "$wait"
+    adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
+    expect_sound "Pause as the verse changes, after $wait s" off
+    adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 10
+  done
+  # Swiping the app away from recent apps ends Listen.
+  adb shell cmd statusbar collapse; sleep 1
+  adb shell input keyevent KEYCODE_APP_SWITCH; sleep 3
+  shot "recent-apps"
+  # The first swipe may only close Android's own tip.
+  adb shell input swipe 540 1200 540 100 200; sleep 2
+  sounding && adb shell input swipe 540 1200 540 100 200
+  expect_sound "swiping the app away stops Listen" off
+  gone "swiped away"
+fi
 # Blocked, Listen started, then allowed without restarting the app (Nabarun's
 # order on 22 Dec 2026).
 adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS
-if listen_and_leave "allowed-while-playing"; then
+if [ "$PART" = everyday ] && listen_and_leave "allowed-while-playing"; then
   adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
   sleep 2
   open_shade
   shot "allowed-while-playing"
   press "allowed while playing" Pause off \
-    && press "allowed while playing" Stop off \
-    && gone "allowed while playing"
+    && press "allowed while playing" Play on
 fi
-# Stop straight after starting, a few times: a leftover player once stayed.
-for i in 1 2 3 4; do
+# Ended straight after starting (a headset's Stop), a few times: a leftover
+# player once stayed.
+[ "$PART" = everyday ] && for i in 1 2 3; do
   listen_and_leave "quick-stop-$i" || continue
-  open_shade
-  press "quick stop $i" Stop off && gone "quick stop $i"
+  adb shell input keyevent KEYCODE_MEDIA_STOP
+  expect_sound "quick stop $i" off
+  gone "quick stop $i"
 done
+# A film of the longest title, with Next pressed, to see it on a phone.
+if [ "$PART" = buttons ] && listen_and_leave "film" 11.33; then
+  open_shade
+  xy=$(find_xy actionNext --id)
+  adb shell screenrecord --size 540x1200 --bit-rate 900000 --time-limit 22 /sdcard/film.mp4 &
+  sleep 13
+  set -- $xy
+  [ $# = 4 ] && adb shell input tap $((($1 + $3) / 2)) $((($2 + $4) / 2))
+  wait $!
+  adb pull /sdcard/film.mp4 "$OUT/film.mp4" > /dev/null
+  shot "film"
+  # Cloud sessions can't fetch artifacts, so the film goes into the log.
+  base64 -w 4000 "$OUT/film.mp4" | sed 's/^/FILM /'
+fi
 adb shell cmd statusbar collapse
 adb logcat -d > "$OUT/logcat.txt"
 echo "--- phone log"

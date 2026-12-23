@@ -1669,3 +1669,50 @@ logo change carries over, and for the verse's picture. Updates D47.
 - The verse's own picture, the same as on its page, fills the player. It is
   copied to the cache when the verse starts playing, after the sound and
   controls, so it never delays Listen (D86).
+
+### D92. The phone's Listen player: a moving bar, Previous and Next (23 Dec 2026)
+Nabarun on 23 Dec, with code 40 on his phone: the bar in the notification
+does not move. He wants to see how much has played and how much is left.
+Updates D47.
+- Cause: the app never told Android how long a verse is, where Listen is in
+  it, or that it can jump.
+- One bar covers the whole verse: Sanskrit, the short pause and the
+  meaning. On a page of several verses each verse has its own bar, like its
+  own title. Dragging jumps anywhere in the verse, playing or paused.
+- The length is read from the audio files' own first and last page
+  (`lib/audio/opus_length.dart`), a few milliseconds before the first
+  sound. The app then reports the position only when something changes;
+  Android moves the bar by itself, so nothing extra runs (D86).
+- If a length can't be read, the player shows no times rather than wrong
+  ones.
+- Later, a longer session (play on, on hold) can report its own total
+  through the same `verseLength`, `versePosition` and `seek`.
+- Buttons are Previous, Play/Pause and Next, the places Android sets for
+  them; no Stop (Nabarun: "Play/pause is all that we need"). Paused, the
+  player can be swiped away. A headset's own Stop still works.
+- Next plays the next verse, also when it is on another page: the app's page
+  turns with it, so it shows the verse being read when the reader comes back.
+  Previous starts the verse again; within its first 3 seconds it goes to the
+  verse before. At either end of a list that button is not shown. A page
+  that ends by itself still ends Listen (playing on is on hold).
+- The title adds the chapter's name, as on the verse page: "Verse 4.25 ·
+  Knowledge and Action". Single verses have no names. "Shashwat · Bhagavad
+  Gita" stays on its own line. Whether a long title scrolls is up to the
+  phone.
+- On Google's own Android 13 and 16 a long title does not scroll; it is cut:
+  "Verse 11.33 · The Vision of the Cosmi…". Nabarun saw this in a video and
+  approved the chapter's name all the same (23 Dec).
+- Two updates sent to the phone's player close together could arrive in the
+  wrong order and lose the verse's length, so they are spaced 300 ms apart.
+- Calls: Listen pauses when Android says the ringing or the call has taken
+  the sound, and carries on after. A phone that rings without sound takes
+  nothing, so Listen plays until the call is answered (seen on Android 13
+  and 16 test phones).
+- Why the tests missed it: they pressed only the buttons we had listed, and
+  nobody compared the player with what any audio player does. Our own
+  pictures of it had no moving bar either.
+- Checks: test/media_session_test.dart; on Android 13 and 16,
+  tools/player_test.sh now fails if the bar has no length, stands still or
+  can't be dragged, and tests the headset and Bluetooth buttons, a call,
+  headphones pulled out, the next verse's bar and name, and swiping the app
+  away.

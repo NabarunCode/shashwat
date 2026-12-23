@@ -5,7 +5,6 @@ Written 23 December 2026, from the code on `main` (code 40, 1.1.62).
 ## Decided, not in the app yet
 | What | Where it stands |
 |---|---|
-| Player with a moving bar, Previous and Next | PR 94, open. Lesson 12 describes both |
 | Continuous listening (D93) | After launch. A switch in Settings, off at first; "Listen to this chapter" on the chapter page, which downloads the whole chapter on mobile data too; the page follows the voice; the tanpura fills the gaps; a bar for the whole session. The daily verse plays one verse only. Stops at the end of the chapter unless a timer runs |
 | Sleep timer | Designed with it, held until after launch |
 | Tips to support the app (₹100, ₹500, ₹1,000) | After launch |

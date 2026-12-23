@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- The Listen player in your notifications and on the lock screen now has Previous and Next, the chapter's name, and a moving bar you can drag.
 
 ## 1.1.62 (code 40), 22 Dec 2026
 - The Listen player outside the app now shows the name Shashwat, our diya and the picture of the verse.

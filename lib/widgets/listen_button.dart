@@ -9,12 +9,20 @@ import 'l10n_ext.dart';
 /// Listen for one page (a verse, or a linked group played verse by verse).
 /// Same size and place as the old quiet button (D23: 48 dp, 52 in Simple);
 /// now teal because it works (teal = tappable). Tap again to pause, and
-/// once more to carry on (D68); Stop is in the notification.
+/// once more to carry on (D68).
 class ListenButton extends StatelessWidget {
-  const ListenButton({super.key, required this.group, this.big = false});
+  const ListenButton({
+    super.key,
+    required this.group,
+    this.big = false,
+    this.turn,
+  });
 
   final List<Verse> group;
   final bool big;
+
+  /// Turns this screen's page for Previous and Next on the phone's player.
+  final ListenTurn? turn;
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +120,7 @@ class ListenButton extends StatelessWidget {
       group,
       lang: lang,
       settings: state,
+      turn: turn,
       onNote: (note) {
         final text = switch (note) {
           ListenNote.none => null,

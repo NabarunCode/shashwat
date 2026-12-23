@@ -78,9 +78,7 @@ void main() {
     await pump(tester, FakeUpdates(available: true));
     await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
-    final state = AppScope.state(
-      tester.element(find.byType(Scaffold).first),
-    );
+    final state = AppScope.state(tester.element(find.byType(Scaffold).first));
     state.themeChoice = ThemeChoice.light;
     await tester.pumpAndSettle();
     state.themeChoice = ThemeChoice.dark;

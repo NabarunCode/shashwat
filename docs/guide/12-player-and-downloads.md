@@ -9,21 +9,23 @@ notification shade or the lock screen.
 
 <img src="img/player-shade.jpg" width="300" alt="The player in the notification shade"> <img src="img/player-lock.jpg" width="300" alt="The player on the lock screen">
 
-It shows the verse number, "Shashwat · Bhagavad Gita" and the verse's picture.
+It shows the verse and its chapter ("Verse 4.25 · Knowledge and Action"),
+"Shashwat · Bhagavad Gita" and the verse's picture. A long chapter name may be
+cut short with dots.
 
 - **Pause / Play**: the round button. A button on your headphones works too.
-- **Stop**: the square. It ends Listen and removes the player.
+- **The bar**: how much of the verse has played. Drag its handle to jump.
+- **Next**: plays the next verse. The page in the app turns with it.
+- **Previous**: starts the verse again if more than 3 seconds have played, and
+  goes to the verse before otherwise.
+- **To remove the player**: pause, then swipe it away in the notification
+  shade.
+
+At the first or last verse of a list, the button that leads nowhere is not
+shown.
 
 These pictures are from a test phone with Android 16. Other makers draw the
 player in their own style.
-
-> **Coming in the next build.** The player gets a moving bar you can drag, with
-> the time played, and **Previous** and **Next** in place of Stop. The title
-> adds the chapter: "Verse 4.25 · Knowledge and Action". Previous restarts the
-> verse if more than 3 seconds have played, and goes to the previous verse
-> otherwise. The page in the app follows.
->
-> <img src="img/player-shade-next-build.jpg" width="300" alt="The player in the next build">
 
 ## What works with no internet
 | Works offline | Needs a connection |

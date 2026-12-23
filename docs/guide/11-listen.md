@@ -42,12 +42,13 @@ reading stops Listen; the next tap uses the new voice.
 ## What stops it, what doesn't
 | This happens | Listen |
 |---|---|
-| You go to another verse | Stops |
+| You go to another verse in the app | Stops |
+| You press Next or Previous in the phone's player | Plays that verse, and the page turns with it |
 | You leave the verse page | Stops |
 | You change language, view or Sanskrit reading | Stops |
 | You swipe the app away from recent apps | Stops |
 | You press Home, open another app or lock the phone | **Plays on** ([lesson 12](12-player-and-downloads.md)) |
-| A phone call comes, or another app plays sound | Pauses |
+| You answer a call, the phone rings aloud, or another app plays sound | Pauses |
 | You unplug or disconnect headphones | Pauses |
 | The verse ends | Stops, and counts as read |
 

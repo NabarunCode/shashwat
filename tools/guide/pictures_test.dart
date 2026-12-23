@@ -8,6 +8,10 @@
 //
 // The clock is 23 Dec 2026, 9 AM. Audio is a stand-in, so file sizes and
 // percentages in the download pictures are examples.
+//
+// Lives outside test/, so the analyzer doesn't see it is a test.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
