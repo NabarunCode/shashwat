@@ -249,7 +249,12 @@ Phone player proven on a release build (D90): `res/raw/keep.xml` keeps
 audio_service's icons; every release walkthrough checks the shade and lock
 screen. The player shows "Shashwat · Bhagavad Gita", the diya and the
 verse's picture (D91).
-Continuous listening (D93): planned for after launch, not built.
+Continuous listening (D93, built for code 43): Settings switch "Listen
+continuously" (off) + one-time tip; "Listen to this chapter" on chapter
+pages (whole chapter, mobile data too); plays on with the page and picture,
+tanpura without gaps, fades out; stops at chapter end unless a timer
+(15/30/60 min, moon on the Listen button) runs; Daily verse one verse;
+phone player keeps the verse bar, line "18 min left · Shashwat" (his pick A).
 Phone's player (D92): a moving bar that can be dragged, one per verse;
 Previous, Play/Pause, Next, no Stop; title "Verse 4.25 · Knowledge and
 Action", "Shashwat · Bhagavad Gita" fixed below. Any player change runs the

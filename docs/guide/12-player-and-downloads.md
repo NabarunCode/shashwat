@@ -19,6 +19,12 @@ The player shows the verse and its chapter, for example "Verse 4.25 · Knowledge
 Action", the name of the app, and the picture of the verse. If the name of the
 chapter is long, your phone may cut it short.
 
+While Listen plays on through a chapter ([lesson 11](11-listen.md)), the line
+under the verse shows about how much time the whole session has left, for example
+"18 min left · Shashwat". It changes once a minute. The bar still belongs to the
+verse being read, so that you can drag within that verse. Next and Previous move
+the session to another verse, and it carries on from there.
+
 | Control | What it does |
 |---|---|
 | **Pause and Play**, the round button | Pauses the reading and starts it again from the same place. The button on your headphones does the same. |

@@ -90,6 +90,19 @@ class _AudioSettingsState extends State<AudioSettings> {
             _refresh();
           },
         ),
+        // Plays on, verse after verse (D93). Off by default.
+        const SizedBox(height: 8),
+        SwitchListTile(
+          key: const ValueKey('listen-continuously'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.listenContinuously),
+          subtitle: Text(
+            l10n.listenContinuouslyHint,
+            style: TextStyle(color: Palette.muted),
+          ),
+          value: state.listenContinuously,
+          onChanged: (v) => state.listenContinuously = v,
+        ),
         if (_hasBed) ...[
           const SizedBox(height: 8),
           SwitchListTile(

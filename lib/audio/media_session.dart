@@ -17,6 +17,7 @@ class ListenMediaSession extends BaseAudioHandler {
     this.listen, {
     required this.titleFor,
     required this.appLine,
+    this.sessionLine,
     this.artFor,
     this.clearPlayer,
     this.keepProtected,
@@ -34,6 +35,11 @@ class ListenMediaSession extends BaseAudioHandler {
   /// The line under the verse, naming the app in the app language:
   /// "Shashwat · Bhagavad Gita". Android names no app on its player (D91).
   final String Function() appLine;
+
+  /// The same line while Listen plays on (D93, his pick 23 Dec): time left
+  /// for the whole session, such as "18 min left · Shashwat". The bar stays
+  /// the verse's own (D92). Null: the app line throughout.
+  final String Function(int minutes)? sessionLine;
 
   /// A file holding the verse's own picture, shown behind the player (D91),
   /// or null for a player without one.
@@ -120,6 +126,7 @@ class ListenMediaSession extends BaseAudioHandler {
     ListenController listen, {
     required String Function(String verseId) titleFor,
     required String Function() appLine,
+    String Function(int minutes)? sessionLine,
     Future<Uri?> Function(String verseId)? artFor,
   }) async {
     // Android refusing the player is not thrown at us: audio_service only
@@ -134,6 +141,7 @@ class ListenMediaSession extends BaseAudioHandler {
           listen,
           titleFor: titleFor,
           appLine: appLine,
+          sessionLine: sessionLine,
           artFor: artFor,
           clearPlayer: () =>
               FlutterLocalNotificationsPlugin().cancel(id: _notificationId),
@@ -220,24 +228,33 @@ class ListenMediaSession extends BaseAudioHandler {
     }
     final id = listen.currentVerseId;
     final length = listen.verseLength;
+    final left = listen.playingOn ? listen.minutesLeft : null;
+    final line = left != null && sessionLine != null
+        ? sessionLine!(left)
+        : appLine();
     if (id != null && id != _shownVerse) {
       _shownVerse = id;
       final item = MediaItem(
         id: id,
         title: titleFor(id),
-        artist: appLine(),
+        artist: line,
         duration: length,
       );
       _show(item);
       unawaited(_addArt(item));
-    } else if (length != null && _item?.duration != length) {
-      // Known once the verse's files are on the phone (D92).
-      _show(_item!.copyWith(duration: length));
+    } else if (_item != null &&
+        ((length != null && _item!.duration != length) ||
+            _item!.artist != line)) {
+      // The length is known once the verse's files are on the phone (D92);
+      // the time left changes once a minute while playing on (D93).
+      _show(_item!.copyWith(duration: length ?? _item!.duration, artist: line));
     }
     final loading = s == ListenStatus.loading;
     // While "Getting audio" the service already counts as playing, so it
     // starts while the app is in front (review AUD2-03).
-    final playing = loading || (s == ListenStatus.playing && !listen.paused);
+    // A continuous session paused while its next page loads counts as
+    // paused (D93).
+    final playing = (loading || s == ListenStatus.playing) && !listen.paused;
     _protect(paused: !playing);
     // No Stop (D92): paused, the player can be swiped away, as in any app.
     final controls = [
@@ -263,12 +280,20 @@ class ListenMediaSession extends BaseAudioHandler {
   }
 
   @override
-  Future<void> play() => listen.resume();
+  Future<void> play() {
+    playerLog(() => 'player play');
+    return listen.resume();
+  }
 
   @override
-  Future<void> pause() =>
-      // Still fetching the audio: give up on it, as the button in the app.
-      listen.status == ListenStatus.loading ? listen.stop() : listen.pause();
+  Future<void> pause() {
+    playerLog(() => 'player pause');
+    // Still fetching the audio: give up on it, as the button in the app.
+    // Playing on (D93), the next page may be coming: that is a pause.
+    return listen.status == ListenStatus.loading && !listen.playingOn
+        ? listen.stop()
+        : listen.pause();
+  }
 
   @override
   Future<void> skipToNext() {

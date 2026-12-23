@@ -24,17 +24,24 @@ HintKind? nextHint(AppState s, HintPlace place, {bool dwelled = false}) {
   if (s.mode == null || s.listening) return null;
   final language = s.opens >= 2 && !s.hintSeen(HintKind.language);
   final size = !s.hintSeen(HintKind.textSize);
+  // After a verse was heard to the end, on a verse screen (D93).
+  // Only where a Listen button that plays on is on screen: today's verse
+  // plays one verse, so the tip waits for a verse that plays on.
+  final listenOn =
+      s.hintPending(HintKind.listenOn) && s.hasHintTarget(HintKind.listenOn);
   switch (place) {
     case HintPlace.simpleHome:
       if (!s.swipeHintSeen) return null;
       if (size) return HintKind.textSize;
       if (language) return HintKind.language;
+      if (listenOn) return HintKind.listenOn;
     case HintPlace.fullHome:
       if (language) return HintKind.language;
       if (size && s.opens >= 3) return HintKind.textSize;
     case HintPlace.verse:
       if (!s.swipeHintSeen) return null;
       if (size && dwelled) return HintKind.textSize;
+      if (listenOn) return HintKind.listenOn;
   }
   return null;
 }
@@ -73,7 +80,7 @@ class _FirstUseHintsState extends State<FirstUseHints> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final s = AppScope.state(context);
-    final pending = HintKind.values.any((k) => !s.hintSeen(k));
+    final pending = s.anyHintPending;
     if (!_started && pending) {
       _started = true;
       _quiet = Timer(AppState.hintQuietStart, () {
@@ -161,11 +168,16 @@ class _HintTargetState extends State<HintTarget>
   final _key = GlobalKey();
   Timer? _hide;
   bool _on = false;
+  AppState? _state;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final s = AppScope.state(context);
+    if (_state == null) {
+      _state = s;
+      s.hintTargetMounted(widget.kind);
+    }
     final on =
         s.activeHint == widget.kind &&
         (ModalRoute.of(context)?.isCurrent ?? true);
@@ -196,6 +208,7 @@ class _HintTargetState extends State<HintTarget>
 
   @override
   void dispose() {
+    _state?.hintTargetGone(widget.kind);
     _hide?.cancel();
     _pulse.dispose();
     super.dispose();
@@ -218,10 +231,17 @@ class _HintTargetState extends State<HintTarget>
                   builder: (context, _) {
                     final t = _pulse.value;
                     return Transform.scale(
-                      scale: 1 + 0.35 * t,
+                      scale:
+                          1 +
+                          (widget.kind == HintKind.listenOn ? 0.08 : 0.35) * t,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
+                          shape: widget.kind == HintKind.listenOn
+                              ? BoxShape.rectangle
+                              : BoxShape.circle,
+                          borderRadius: widget.kind == HintKind.listenOn
+                              ? BorderRadius.circular(16)
+                              : null,
                           border: Border.all(
                             color: Palette.teal.withValues(
                               alpha: reduceMotion(context) ? 1 : 1 - t,
@@ -253,6 +273,7 @@ class _HintTargetState extends State<HintTarget>
     final text = switch (widget.kind) {
       HintKind.language => l10n.hintLanguage,
       HintKind.textSize => l10n.hintTextSize,
+      HintKind.listenOn => l10n.hintListenOn,
     };
     const side = 16.0, arrow = 10.0;
     final maxW = math.min(340.0, width - 2 * side);
@@ -262,22 +283,28 @@ class _HintTargetState extends State<HintTarget>
       -1.0,
       1.0,
     );
+    // A button low on the screen (Listen, D93) gets its bubble above it.
+    final above = rect.center.dy > overlay.size.height / 2;
+    final pointer = CustomPaint(
+      size: const Size(2 * arrow, arrow),
+      painter: _Arrow(fill: Palette.surface, edge: Palette.teal),
+    );
     return Stack(
       children: [
         Positioned(
-          top: rect.bottom + 4,
+          top: above ? rect.top - 4 - arrow : rect.bottom + 4,
           left: rect.center.dx - arrow,
-          child: CustomPaint(
-            size: const Size(2 * arrow, arrow),
-            painter: _Arrow(fill: Palette.surface, edge: Palette.teal),
-          ),
+          child: above ? RotatedBox(quarterTurns: 2, child: pointer) : pointer,
         ),
         Positioned(
-          top: rect.bottom + 4 + arrow - 1.5,
+          top: above ? null : rect.bottom + 4 + arrow - 1.5,
+          bottom: above
+              ? overlay.size.height - (rect.top - 4 - arrow + 1.5)
+              : null,
           left: side,
           right: side,
           child: Align(
-            alignment: Alignment(ax, -1),
+            alignment: Alignment(ax, above ? 1 : -1),
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: maxW),
               child: Semantics(

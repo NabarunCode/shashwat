@@ -1,3 +1,5 @@
+import '../audio/listen_controller.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/chapter_notes.dart';
@@ -235,28 +237,35 @@ class ChapterScreen extends StatelessWidget {
                   // The chapter summary and verse count head the list (D45).
                   if (j == 0) {
                     final note = chapterNote(chapter.number, lang);
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                      child: Text(
-                        [
-                          ?note,
-                          // On the Wisdom path, "69 of 72 verses", as the
-                          // chapter list says (D80, review M11).
-                          verses.length < chapter.verseCount
-                              ? l10n.chapterVersesOf(
-                                  context.digits(verses.length),
-                                  context.digits(chapter.verseCount),
-                                )
-                              : l10n.chapterVerses(
-                                  context.digits(chapter.verseCount),
-                                ),
-                        ].join('\n'),
-                        style: TextStyle(
-                          fontSize: 16,
-                          height: 1.4,
-                          color: Palette.muted,
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                          child: Text(
+                            [
+                              ?note,
+                              // On the Wisdom path, "69 of 72 verses", as the
+                              // chapter list says (D80, review M11).
+                              verses.length < chapter.verseCount
+                                  ? l10n.chapterVersesOf(
+                                      context.digits(verses.length),
+                                      context.digits(chapter.verseCount),
+                                    )
+                                  : l10n.chapterVerses(
+                                      context.digits(chapter.verseCount),
+                                    ),
+                            ].join('\n'),
+                            style: TextStyle(
+                              fontSize: 16,
+                              height: 1.4,
+                              color: Palette.muted,
+                            ),
+                          ),
                         ),
-                      ),
+                        // Plays the chapter verse after verse (D93).
+                        _ListenToChapter(verses: verses),
+                      ],
                     );
                   }
                   final i = j - 1;
@@ -596,6 +605,98 @@ class ReadingPathSwitch extends StatelessWidget {
             style: TextStyle(fontSize: 13, color: Palette.muted),
           ),
       ],
+    );
+  }
+}
+
+/// "Listen to this chapter" (D93): opens the chapter's first verse and plays
+/// on to the chapter's end, the whole chapter downloading in the
+/// background, also on mobile data. Shows about how long it plays and its
+/// size, from the audio list.
+class _ListenToChapter extends StatelessWidget {
+  const _ListenToChapter({required this.verses});
+  final List<Verse> verses;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final listen = ListenScope.read(context);
+    if (listen == null || verses.isEmpty) return const SizedBox.shrink();
+    final state = AppScope.state(context);
+    final lang = AppScope.language(context);
+    final font = bodyFontOf(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      child: OutlinedButton(
+        key: const ValueKey('listen-chapter'),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Palette.teal,
+          minimumSize: const Size.fromHeight(56),
+          side: BorderSide(color: Palette.teal, width: 1.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        ),
+        onPressed: () {
+          final first = verses.first;
+          state.chapterListenAt = AppScope.library(context)
+              .groupOf(first)
+              .first
+              .id;
+          openVerse(context, first);
+        },
+        child: Row(
+          children: [
+            const Icon(Icons.headphones_outlined, size: 24),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.listenChapter,
+                    style: TextStyle(
+                      fontFamily: font,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  FutureBuilder<int?>(
+                    future: listen.downloadSize(
+                      [for (final v in verses) v.id],
+                      lang,
+                      state.sanskritVoice,
+                    ),
+                    builder: (context, snap) {
+                      final bytes = snap.data;
+                      if (bytes == null) return const SizedBox.shrink();
+                      final minutes =
+                          (listen.estimate(bytes, verses.length).inSeconds / 60)
+                              .ceil();
+                      final mb = bytes / (1024 * 1024);
+                      final size = mb < 10
+                          ? '${mb.toStringAsFixed(1)} MB'
+                          : '${mb.round()} MB';
+                      return Text(
+                        l10n.listenChapterAbout(
+                          context.digits('$minutes'),
+                          context.digits(size),
+                        ),
+                        style: TextStyle(
+                          fontFamily: font,
+                          fontSize: 15,
+                          color: Palette.muted,
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

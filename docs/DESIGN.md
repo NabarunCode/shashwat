@@ -157,6 +157,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 │     permission refused: switch stays off + one saffron line
 ├── Light or dark: Phone · Dark · Light
 ├── Sanskrit reading: Spoken · Chanted   (D39, D42; Spoken default)
+├── Listen continuously [switch]   (D93; off by default)
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
 ├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" / "Wi-Fi only." + space used;
 │     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop)
@@ -332,7 +333,12 @@ Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23). It slide
 
 ### S7 Chapter verse list / S8 Favourites
 App bar with back and the chapter name (or "Favourites"). S7 opens with the
-chapter note and verse count, 16 px muted (D45). One row per verse
+chapter note and verse count, 16 px muted (D45), then "Listen to this
+chapter" (D93): a 56 dp outlined teal button, 16 dp margins, radius 16,
+headphones icon, title 17 px semi-bold, under it "About 22 min · 4.5 MB"
+15 px muted (from the audio list; hidden until it is known). Tap opens the
+chapter's first verse on the current path and starts Listen playing on,
+downloading the whole chapter, mobile data too. One row per verse
 or linked group (D10): number (teal, saffron once read; "to 1.30" under a
 group), two lines of meaning 16 px, first Sanskrit line 13 px, star if
 favourite. Tap → S9, swiping within this list.
@@ -420,6 +426,11 @@ a screen, never while audio plays, never while the swipe hint is up.
 - **Text size** (A+): Simple view on the first open, once the swipe hint is
   gone. Full view after 30 s on one verse (S9), or from the third open (S3).
 - **Language** (অ A अ): from the second open, S2 or S3.
+- **Listen continuously** (D93): above the big Listen button (bubble above
+  targets in the lower half, rounded-rectangle ring, scale 1.08), after a
+  verse was heard to the end, while the switch is off; only where that
+  Listen button plays on (not on today's verse in Simple view). Copy:
+  "Listen can play on, verse after verse. Turn it on in Settings."
 - Look: a teal ring pulses around the button (still ring with "Remove
   animations"), and a bubble with a small pointer sits under the header:
   surface fill, teal 1.5 dp edge, 16 px (19 px in Simple) semi-bold, at
@@ -507,6 +518,27 @@ copy in `docs/design/audio-plan.html`)
   one-time note (D80).
   The percentage counts files already on the phone from the start, so a
   download stopped by closing the app resumes where it got to (D70).
+- Playing on (D93, built for code 43): with the Settings switch on, or
+  from "Listen to this chapter", a page heard to the end turns the screen to
+  the next page (the D81 slide) and plays it; the tanpura runs on without a
+  gap and covers a slow download; it follows the reading path; stops at the
+  chapter's end unless a timer runs (then it crosses chapters), or at the end
+  of a list (Feelings, Favourites); the Daily verse, and today's verse in
+  Simple view, play one verse. The verse playing always finishes; the
+  tanpura fades out over 3 s. Moving to another verse while playing on
+  continues from there with the same timer.
+- Playing-on button (D93): same size and place as Listen. Left part:
+  pause icon + time left ("18 min"), solid teal (outlined while paused),
+  the session's progress as a 4 dp line along the bottom edge; tap pauses.
+  Right part behind a divider: a 48 dp moon that opens a bottom sheet
+  "When should Listen stop?" with big rows: at the end of the chapter
+  (default), in 15 / 30 / 60 minutes, and the note "The verse playing always
+  finishes, then the tanpura fades out." One tap picks and closes; the sheet
+  scrolls on small phones; the timer is forgotten when Listen stops. The
+  phone's player keeps D92's per-verse bar; its second line reads "18 min
+  left · Shashwat" during a session (his pick A, 23 Dec).
+- Time left: file sizes from the manifest times seconds per byte (learned
+  from the files played, about 32 kbit/s before), plus the gaps.
 - Listen and Cards return to the Full bottom bar when they work (D23).
 - Storage on Cloudflare R2 (D42, bucket created 10 Dec). One private bucket,
   behind the free Worker `shashwat-audio` on workers.dev (signed requests only),

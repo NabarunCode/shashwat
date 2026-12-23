@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,7 +17,7 @@ enum ThemeChoice { phone, dark, light }
 
 /// First-use hints on header buttons (D41). The swipe hint (D30) keeps its
 /// own flag.
-enum HintKind { language, textSize }
+enum HintKind { language, textSize, listenOn }
 
 /// Settings and reading progress. Everything lives on the phone in
 /// SharedPreferences: no account, no server, nothing leaves the device.
@@ -84,6 +86,8 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kOpens = 'opens';
   static const _kSanskritVoice = 'sanskrit_voice';
   static const _kBedOn = 'bed_on';
+  static const _kListenOn = 'listen_continuously';
+  static const _kListened = 'listened_count';
   static const _kBedVolume = 'bed_volume';
   static const _kReminderOn = 'reminder_on';
   static const _kReminderMinutes = 'reminder_minutes';
@@ -399,6 +403,27 @@ class AppState extends ChangeNotifier implements ListenSettings {
     notifyListeners();
   }
 
+  /// Settings "Listen continuously" (D93): Listen plays on, verse after
+  /// verse, to the end of the chapter. Off by default.
+  bool get listenContinuously => _prefs.getBool(_kListenOn) ?? false;
+  set listenContinuously(bool v) {
+    _prefs.setBool(_kListenOn, v);
+    if (v && _activeHint == HintKind.listenOn) _activeHint = null;
+    notifyListeners();
+  }
+
+  /// "Listen to this chapter" (D93): the verse page it opened starts
+  /// Listen as soon as its button is on screen. Not saved.
+  String? chapterListenAt;
+
+  /// Verses heard to the end, for the "Listen continuously" tip (D93).
+  int get listenedCount => _prefs.getInt(_kListened) ?? 0;
+  void countListened() {
+    final n = listenedCount;
+    // Only the first few matter: the tip waits for one.
+    if (n < 3) _prefs.setInt(_kListened, n + 1);
+  }
+
   /// The quiet background track under the voice, once one is chosen (D31).
   @override
   bool get bedOn => _prefs.getBool(_kBedOn) ?? true;
@@ -453,11 +478,36 @@ class AppState extends ChangeNotifier implements ListenSettings {
     // Only the first-use hints care. Once every hint is seen, Listen
     // starting or stopping changes nothing on screen, so it no longer
     // rebuilds the app (perf audit, 11 Dec 2026).
-    if (hiding || HintKind.values.any((k) => !hintSeen(k))) notifyListeners();
+    if (hiding || anyHintPending) notifyListeners();
   }
 
   bool hintSeen(HintKind k) =>
       (_prefs.getStringList(_kHintsSeen) ?? const []).contains(k.name);
+
+  /// [k] can still show: not seen, and for the Listen tip (D93), the reader
+  /// has heard a verse to the end and has not turned the switch on.
+  bool hintPending(HintKind k) =>
+      !hintSeen(k) &&
+      (k != HintKind.listenOn || (!listenContinuously && listenedCount > 0));
+
+  bool get anyHintPending => HintKind.values.any(hintPending);
+
+  // How many of each hint's targets are on screen. The Listen tip (D93)
+  // only shows where a Listen button that plays on is mounted.
+  final Map<HintKind, int> _hintTargets = {};
+  bool hasHintTarget(HintKind k) => (_hintTargets[k] ?? 0) > 0;
+
+  void hintTargetMounted(HintKind k) {
+    _hintTargets[k] = (_hintTargets[k] ?? 0) + 1;
+    // A target that comes later (Next to a verse that plays on) asks the
+    // screen to look again, after this build.
+    if (k == HintKind.listenOn && _activeHint == null && hintPending(k)) {
+      scheduleMicrotask(notifyListeners);
+    }
+  }
+
+  void hintTargetGone(HintKind k) =>
+      _hintTargets[k] = ((_hintTargets[k] ?? 1) - 1).clamp(0, 1 << 20);
 
   /// Shows [k] if it was never shown, nothing else is showing, no other hint
   /// showed in this open, and audio is not playing. It counts as seen from
@@ -498,7 +548,7 @@ class AppState extends ChangeNotifier implements ListenSettings {
 
   /// Settings, "Show tips" switch: on while any tip is still to come.
   /// Turning it on shows every tip again; off marks them all seen.
-  bool get tipsOn => !swipeHintSeen || HintKind.values.any((k) => !hintSeen(k));
+  bool get tipsOn => !swipeHintSeen || anyHintPending;
   set tipsOn(bool v) {
     if (v) return resetHints();
     _prefs.setStringList(_kHintsSeen, [

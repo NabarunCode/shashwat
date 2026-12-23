@@ -778,4 +778,51 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get addressCopied => 'ঠিকানা কপি হয়েছে';
+
+  @override
+  String get listenContinuously => 'একটানা শুনুন';
+
+  @override
+  String get listenContinuouslyHint =>
+      'একটার পর একটা শ্লোক, অধ্যায়ের শেষ পর্যন্ত। বন্ধ থাকলে প্রতিবার একটা শ্লোক।';
+
+  @override
+  String minutesLeft(String minutes) {
+    return '$minutes মিনিট';
+  }
+
+  @override
+  String get sleepTimerTitle => 'শোনা কখন থামবে?';
+
+  @override
+  String get stopAtChapterEnd => 'অধ্যায়ের শেষে';
+
+  @override
+  String stopInMinutes(String minutes) {
+    return '$minutes মিনিট পরে';
+  }
+
+  @override
+  String get stopInHour => '১ ঘণ্টা পরে';
+
+  @override
+  String get stopSheetNote =>
+      'চলতি শ্লোকটা শেষ হবে, তারপর তানপুরা আস্তে থামবে।';
+
+  @override
+  String get listenChapter => 'পুরো অধ্যায় শুনুন';
+
+  @override
+  String listenChapterAbout(String minutes, String size) {
+    return 'প্রায় $minutes মিনিট · $size';
+  }
+
+  @override
+  String get hintListenOn =>
+      'শোনা একটানা চলতে পারে, শ্লোকের পর শ্লোক। সেটিংসে চালু করুন।';
+
+  @override
+  String playerMinutesLeft(String minutes) {
+    return 'আর $minutes মিনিট · শাশ্বত';
+  }
 }

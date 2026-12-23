@@ -3,7 +3,8 @@
 # a real Android system (D90), on the release build. Runs inside the emulator
 # job (.github/workflows/emulator-test.yml).
 # Usage: tools/player_test.sh <name> <part>   (needs build/player.apk)
-# Parts, run on two emulators at once: "buttons" and "everyday".
+# Parts, run on two emulators at once: "buttons" and "everyday"; by hand,
+# "continuous" (D93): Listen playing on through the end of chapter 12.
 # Starts Listen, leaves the app, then presses Pause, Play, Next and Previous
 # where a reader would, with notifications off (a fresh install) and on. After each
 # press it asks Android whether the sound really stopped or carried on.
@@ -91,6 +92,7 @@ listen_and_leave() {
     <string name="flutter.last_verse">${2:-4.25}</string>
     <string name="flutter.simple_day">$today</string>
     <boolean name="flutter.swipe_hint_seen" value="true" />
+${EXTRA_PREFS:-}
 </map>
 XML
   owner=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')
@@ -448,6 +450,98 @@ fi
   expect_sound "quick stop $i" off
   gone "quick stop $i"
 done
+# Continuous listening (D93), in the background: from 12.15 to the end of
+# chapter 12 (12.15, 12.16, 12.17, 12.18 with 12.19, 12.20), with Pause,
+# Play and Next from the shade during the session, then the stop at the
+# chapter's end. Gaps between verses come from the app's own log.
+if [ "$PART" = continuous ]; then
+  adb logcat -c
+  EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="true" />'
+  if listen_and_leave "continuous" 12.15; then
+    t0=$SECONDS
+    seen="$(verse_shown)"; say "note continuous: started on $seen"
+    left_first=$(adb shell dumpsys media_session | grep -A20 "$PKG/media-session" | grep -oE '[0-9]+ min left' | head -1)
+    if [ -n "$left_first" ]; then say "ok continuous: the player shows '$left_first · Shashwat'"
+    else say "FAIL continuous: no time left on the player"; evidence continuous-no-left; fi
+    # Waits for the page to move on by itself, screen off.
+    adb shell input keyevent KEYCODE_SLEEP
+    next_by_itself() { # <name> <from> <seconds>
+      local end=$((SECONDS + $3)) now
+      while [ $SECONDS -lt $end ]; do
+        now=$(verse_shown)
+        if [ -n "$now" ] && [ "$now" != "$2" ]; then
+          if sounding; then say "ok $1: $now follows $2 by itself, still sounding"
+          else say "FAIL $1: $now follows $2, but no sound"; fi
+          echo "$now"; return 0
+        fi
+        sleep 1
+      done
+      say "FAIL $1: stayed on $2 for $3 s"; players; return 1
+    }
+    next_by_itself "continuous screen off" "$seen" 120 > /dev/null
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+    open_shade
+    press "continuous shade" Pause off
+    sleep 3
+    press "continuous shade" Play on
+    turn "continuous shade" Next
+    adb shell cmd statusbar collapse
+    seen=$(verse_shown)
+    # Now on 12.17: plays on, by itself, to 12.20, then stops.
+    adb shell input keyevent KEYCODE_SLEEP
+    for _ in 1 2 3; do
+      now=$(next_by_itself "continuous to the end" "$seen" 120 | tail -1)
+      case "$now" in "Verse "*) seen="$now" ;; *) break ;; esac
+      [ "$seen" = "Verse 12.20" ] && break
+    done
+    # Minutes are rounded up, so by the last verse it must say less.
+    left_later=$(adb shell dumpsys media_session | grep -A20 "$PKG/media-session" | grep -oE '[0-9]+ min left' | head -1)
+    if [ -n "$left_later" ] && [ "${left_later%% *}" -lt "${left_first%% *}" ]; then
+      say "ok continuous: time left went down ('$left_first' at 12.15, '$left_later' at $seen)"
+    else say "FAIL continuous: time left '$left_first' at 12.15, '$left_later' at $seen"; fi
+    [ "$seen" = "Verse 12.20" ] && say "ok continuous: reached $seen by itself" \
+      || say "FAIL continuous: stopped at $seen, not 12.20"
+    if wait_sound off 150; then
+      say "ok continuous: stopped after 12.20, at the chapter's end ($((SECONDS - t0)) s in all)"
+      sleep 8
+      v=$(verse_shown)
+      if sounding || [[ "$v" == "Verse 13."* ]]; then
+        say "FAIL continuous: went on into chapter 13 ($v)"
+      else say "ok continuous: did not go on into chapter 13"; fi
+    else say "FAIL continuous: still sounding after 12.20"; players; fi
+    adb shell input keyevent KEYCODE_WAKEUP
+    # Gaps: from one verse's voice ending to the next one's starting.
+    adb logcat -v epoch -d | grep PLAYERLOG > "$OUT/continuous-log.txt"
+    python3 - "$OUT/continuous-log.txt" <<'PY' | while read -r line; do say "$line"; done
+import re, sys
+rows = []
+for l in open(sys.argv[1]):
+    m = re.match(r"\s*(\d+\.\d+).*PLAYERLOG (.*)", l)
+    if m: rows.append((float(m[1]), m[2].strip()))
+if not rows:
+    print("note continuous: no lines in the app's log"); sys.exit()
+t0 = rows[0][0]
+for t, what in rows:
+    print(f"note log {t - t0:6.1f} s  {what}")
+# Silence from one verse's voice ending to the next one's starting; a
+# pause asked for in the test (phone pause) is left out.
+# Counted from the first sound: the wait for the first download is not a
+# gap between verses.
+off = None; gaps = []; asked = False; started = False
+for t, what in rows:
+    if what.startswith("voice on"): started = True
+    if not started: continue
+    if what.startswith("voice off"): off = t
+    elif what.startswith("voice on") and off is not None:
+        if not asked: gaps.append(t - off)
+        off = None; asked = False
+    elif "pause" in what.lower() or what.startswith("Next"): asked = True
+if gaps:
+    print("note continuous: gaps between verses (s): " + ", ".join(f"{g:.1f}" for g in gaps))
+    print(("ok" if max(gaps) < 3 else "FAIL") + f" continuous: longest gap {max(gaps):.1f} s")
+PY
+  fi
+fi
 # A film of the longest title, with Next pressed, to see it on a phone.
 if [ "$PART" = buttons ] && listen_and_leave "film" 11.33; then
   open_shade

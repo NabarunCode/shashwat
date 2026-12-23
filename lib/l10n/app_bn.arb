@@ -217,5 +217,17 @@
   "privacyChangesBody": "এই নীতি বদলালে আমরা এই পাতা আর ওপরের তারিখ বদলে দেব।",
   "privacyContactTitle": "যোগাযোগ",
   "privacyContactBody": "গোপনীয়তা নিয়ে প্রশ্ন থাকলে লিখুন: shashwatgitaapp@gmail.com। আপনি লিখলে আপনার ইমেল ঠিকানা শুধু উত্তর দেওয়ার কাজেই লাগে। আপনি বললেই আমরা আপনার চিঠি মুছে দেব।",
-  "addressCopied": "ঠিকানা কপি হয়েছে"
+  "addressCopied": "ঠিকানা কপি হয়েছে",
+  "listenContinuously": "একটানা শুনুন",
+  "listenContinuouslyHint": "একটার পর একটা শ্লোক, অধ্যায়ের শেষ পর্যন্ত। বন্ধ থাকলে প্রতিবার একটা শ্লোক।",
+  "minutesLeft": "{minutes} মিনিট",
+  "sleepTimerTitle": "শোনা কখন থামবে?",
+  "stopAtChapterEnd": "অধ্যায়ের শেষে",
+  "stopInMinutes": "{minutes} মিনিট পরে",
+  "stopInHour": "১ ঘণ্টা পরে",
+  "stopSheetNote": "চলতি শ্লোকটা শেষ হবে, তারপর তানপুরা আস্তে থামবে।",
+  "listenChapter": "পুরো অধ্যায় শুনুন",
+  "listenChapterAbout": "প্রায় {minutes} মিনিট · {size}",
+  "hintListenOn": "শোনা একটানা চলতে পারে, শ্লোকের পর শ্লোক। সেটিংসে চালু করুন।",
+  "playerMinutesLeft": "আর {minutes} মিনিট · শাশ্বত"
 }

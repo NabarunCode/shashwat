@@ -3,8 +3,8 @@
 **You will learn:** which hints the app shows in the first days, and how you get a new
 version.
 
-## The three tips
-When the app is new to you, it points out three things that are easy to miss. A button
+## The four tips
+When the app is new to you, it points out four things that are easy to miss. A button
 glows softly, and one line beside it explains what it does.
 
 <img src="../../test/goldens/hint-language-full-en-light-normal.png" width="250" alt="The tip about the language button"> <img src="../../test/goldens/hint-size-simple-bn-dark-small.png" width="220" alt="The tip about the text size, in Bengali">
@@ -17,6 +17,7 @@ Bengali.*
 | "Swipe to see the next verse" | On the first verse you see |
 | "Tap here for bigger text, or spread two fingers on the verse" | In Simple view, after the tip about swiping. In Full view, from the third time you open the app, or after 30 seconds on the same verse. |
 | "Tap here to change the language: English, বাংলা, हिन्दी" | From the second time you open the app |
+| "Listen can play on, verse after verse. Turn it on in Settings." | Above the Listen button, after you have heard a verse to the end, while Listen continuously is off. Not on today's verse in Simple view, which plays one verse only. ([Lesson 11](11-listen.md)) |
 
 The tips are meant to help without disturbing you. None appears in the first 10
 seconds, or while a verse is being read aloud. You see at most one tip about a button

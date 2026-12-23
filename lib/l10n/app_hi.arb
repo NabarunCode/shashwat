@@ -217,5 +217,17 @@
   "privacyChangesBody": "अगर यह नीति बदलती है, तो हम यह पन्ना और ऊपर की तारीख़ बदल देंगे।",
   "privacyContactTitle": "संपर्क",
   "privacyContactBody": "गोपनीयता से जुड़े सवाल: shashwatgitaapp@gmail.com। आप हमें लिखें, तो आपका ईमेल पता सिर्फ़ जवाब देने के काम आता है। आप जब कहें, हम आपका संदेश मिटा देंगे।",
-  "addressCopied": "पता कॉपी हो गया"
+  "addressCopied": "पता कॉपी हो गया",
+  "listenContinuously": "लगातार सुनें",
+  "listenContinuouslyHint": "एक के बाद एक श्लोक, अध्याय के अंत तक। बंद: हर बार एक श्लोक।",
+  "minutesLeft": "{minutes} मिनट",
+  "sleepTimerTitle": "सुनना कब रुके?",
+  "stopAtChapterEnd": "अध्याय के अंत में",
+  "stopInMinutes": "{minutes} मिनट में",
+  "stopInHour": "1 घंटे में",
+  "stopSheetNote": "चल रहा श्लोक पूरा होगा, फिर तानपूरा धीरे से थमेगा।",
+  "listenChapter": "यह अध्याय सुनें",
+  "listenChapterAbout": "लगभग {minutes} मिनट · {size}",
+  "hintListenOn": "सुनना एक के बाद एक श्लोक चल सकता है। सेटिंग्स में चालू करें।",
+  "playerMinutesLeft": "{minutes} मिनट बाकी · शाश्वत"
 }

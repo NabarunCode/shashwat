@@ -781,4 +781,51 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get addressCopied => 'पता कॉपी हो गया';
+
+  @override
+  String get listenContinuously => 'लगातार सुनें';
+
+  @override
+  String get listenContinuouslyHint =>
+      'एक के बाद एक श्लोक, अध्याय के अंत तक। बंद: हर बार एक श्लोक।';
+
+  @override
+  String minutesLeft(String minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String get sleepTimerTitle => 'सुनना कब रुके?';
+
+  @override
+  String get stopAtChapterEnd => 'अध्याय के अंत में';
+
+  @override
+  String stopInMinutes(String minutes) {
+    return '$minutes मिनट में';
+  }
+
+  @override
+  String get stopInHour => '1 घंटे में';
+
+  @override
+  String get stopSheetNote =>
+      'चल रहा श्लोक पूरा होगा, फिर तानपूरा धीरे से थमेगा।';
+
+  @override
+  String get listenChapter => 'यह अध्याय सुनें';
+
+  @override
+  String listenChapterAbout(String minutes, String size) {
+    return 'लगभग $minutes मिनट · $size';
+  }
+
+  @override
+  String get hintListenOn =>
+      'सुनना एक के बाद एक श्लोक चल सकता है। सेटिंग्स में चालू करें।';
+
+  @override
+  String playerMinutesLeft(String minutes) {
+    return '$minutes मिनट बाकी · शाश्वत';
+  }
 }

@@ -343,7 +343,29 @@ typedef _Session = ({
   void Function(ListenNote note)? onNote,
   void Function(List<Verse> heard)? onListened,
   ListenTurn? turn,
+  PlayOn? playOn,
 });
+
+/// How a continuous Listen (D93) carries on from page to page.
+class PlayOn {
+  const PlayOn({
+    this.chapterStops = true,
+    this.listEnd,
+    this.wholeChapter = false,
+  });
+
+  /// Stops where the chapter ends, unless a sleep timer runs. Off for lists
+  /// (Feelings, favourites, a passage), which stop at their own end.
+  final bool chapterStops;
+
+  /// True for a page past the end of the list being read (Simple view's
+  /// lists carry on into the path, but Listen stops there).
+  final bool Function(List<Verse> next)? listEnd;
+
+  /// "Listen to this chapter": the whole chapter downloads, also on mobile
+  /// data (D93).
+  final bool wholeChapter;
+}
 
 /// Settings that Listen reads. [AppState] provides them in the app.
 abstract class ListenSettings {
@@ -519,7 +541,7 @@ class ListenController extends ChangeNotifier {
   /// Pause from the notification, lock screen or a headset button.
   Future<void> pause() async {
     _notBorrowed();
-    if (_status != ListenStatus.playing) return;
+    if (_status != ListenStatus.playing && !playingOn) return;
     await _hold();
   }
 
@@ -622,11 +644,13 @@ class ListenController extends ChangeNotifier {
     void Function(ListenNote note)? onNote,
     void Function(List<Verse> heard)? onListened,
     ListenTurn? turn,
+    PlayOn? playOn,
   }) async {
     if (isActive(group)) {
       // Still getting the audio: a tap gives up on it (review M4). Before,
       // it did nothing on a slow network.
-      if (_status == ListenStatus.loading) return stop();
+      // Playing on, the next page may still be coming: that is a pause.
+      if (_status == ListenStatus.loading && !playingOn) return stop();
       // The button pauses and carries on (D68); Stop is in the
       // notification and lock screen.
       if (_paused) return resume();
@@ -640,7 +664,9 @@ class ListenController extends ChangeNotifier {
       onNote: onNote,
       onListened: onListened,
       turn: turn,
+      playOn: turn == null ? null : playOn,
     );
+    _startSession();
     await _start(++_run);
   }
 
@@ -656,18 +682,34 @@ class ListenController extends ChangeNotifier {
 
   /// Plays the session's page from its verse number [from] on.
   Future<void> _start(int run, {int from = 0, bool skipped = false}) async {
-    final (:group, :lang, :settings, :onNote, :onListened, turn: _) = _session!;
+    final (
+      :lang,
+      :settings,
+      :onNote,
+      :onListened,
+      turn: _,
+      playOn: _,
+      group: _,
+    ) = _session!;
     try {
-      await _listen(
-        run,
-        group,
-        group.sublist(from),
-        lang,
-        settings,
-        onNote,
-        onListened,
-        checkVolume: !skipped,
-      );
+      var check = !skipped;
+      // Plays on page after page (D93) while [_listen] says to.
+      while (true) {
+        final group = _session!.group;
+        final on = await _listen(
+          run,
+          group,
+          group.sublist(from),
+          lang,
+          settings,
+          onNote,
+          onListened,
+          checkVolume: check,
+        );
+        if (!on || run != _run) return;
+        from = 0;
+        check = false;
+      }
     } catch (e) {
       // Anything unexpected (a full disk, a player fault): never leave the
       // button stuck on "Getting audio".
@@ -711,14 +753,7 @@ class ListenController extends ChangeNotifier {
     if (from < 0 || from >= group.length) {
       group = s.turn!(s.group, by, look: true)!;
       from = by < 0 ? group.length - 1 : 0;
-      _session = (
-        group: group,
-        lang: s.lang,
-        settings: s.settings,
-        onNote: s.onNote,
-        onListened: s.onListened,
-        turn: s.turn,
-      );
+      _session = _withGroup(s, group);
     }
     final run = ++_run;
     final wasPaused = _paused;
@@ -741,8 +776,41 @@ class ListenController extends ChangeNotifier {
   /// The screen turned to the page [to]: Listen belongs to its page, so it
   /// stops, unless it is the one that turned it (D92).
   Future<void> leave(List<Verse> to) async {
-    if (!isActive(to)) await stop();
+    if (isActive(to)) return;
+    final s = _session;
+    // Playing on, Previous or Next on screen moves Listen with the page,
+    // like any audio player's skip (D93).
+    if (s != null && s.playOn != null && _status != ListenStatus.idle) {
+      return _jump(s, to);
+    }
+    await stop();
   }
+
+  Future<void> _jump(_Session s, List<Verse> to) async {
+    _session = _withGroup(s, to);
+    final run = ++_run;
+    final wasPaused = _paused;
+    _clearPause();
+    _endWords();
+    _lengths = const [];
+    _seekable = false;
+    _activeKey = to.first.id;
+    _currentVerseId = to.first.id;
+    _setStatus(ListenStatus.loading);
+    await backend.stop();
+    if (wasPaused && run == _run && !_paused) await backend.resume();
+    if (run == _run) await _start(run, skipped: true);
+  }
+
+  static _Session _withGroup(_Session s, List<Verse> group) => (
+    group: group,
+    lang: s.lang,
+    settings: s.settings,
+    onNote: s.onNote,
+    onListened: s.onListened,
+    turn: s.turn,
+    playOn: s.playOn,
+  );
 
   /// Longest a page waits for one file before playing what it has.
   static const fileDeadline = Duration(seconds: 25);
@@ -750,7 +818,9 @@ class ListenController extends ChangeNotifier {
   /// Longest wait for the server's file list when the phone has none.
   static const firstListWait = Duration(seconds: 4);
 
-  Future<void> _listen(
+  /// Plays [verses] of the page [group]. True when Listen plays on: the
+  /// session's page has turned to the next one, which plays next.
+  Future<bool> _listen(
     int run,
     List<Verse> group,
     List<Verse> verses,
@@ -805,14 +875,19 @@ class ListenController extends ChangeNotifier {
           .manifest(refresh: true)
           .timeout(const Duration(seconds: 4), onTimeout: () => before);
     }
-    if (run != _run) return endForeground();
+    if (run != _run) {
+      endForeground();
+      return false;
+    }
     debugLog('listen: manifest ready at ${sw.elapsedMilliseconds} ms');
     final paths = wanted(manifest);
     if (paths.isEmpty) {
       endForeground();
-      _reset();
+      // Playing on: a page with no audio yet is passed over.
+      if (playingOn && _turnOn(run, group)) return true;
+      await _endSession();
       onNote?.call(ListenNote.partial);
-      return;
+      return false;
     }
 
     // Downloads in reading order, three at a time; each verse waits only
@@ -856,10 +931,18 @@ class ListenController extends ChangeNotifier {
           .whenComplete(endForeground),
     );
 
+    // Playing on, the page started sounding long ago: the bar and the
+    // tanpura carry on, and the button keeps its look.
     var started = false;
     var finished = false;
+    var timeUp = false;
     try {
       for (final v in verses) {
+        // The sleep timer ran out: the verse that was playing has finished.
+        if (_timerLeft != null && _timerLeft! <= Duration.zero) {
+          timeUp = true;
+          break;
+        }
         final mine = [
           verseFile(sanskritSet(voice), v.id),
           verseFile(lang.name, v.id),
@@ -871,7 +954,8 @@ class ListenController extends ChangeNotifier {
           if (f != null) files.add(f);
           if (p == verseFile(lang.name, v.id)) meaningFile = f;
         }
-        if (run != _run) return;
+        if (run != _run) return false;
+        playerLog(() => 'verse ${v.id}: ${files.length} files ready');
         if (files.isEmpty) continue;
         final items = <QueueItem>[
           if (started) PauseItem(v.id, gap),
@@ -884,12 +968,16 @@ class ListenController extends ChangeNotifier {
         final lengths = backend is AudioSeeking
             ? await _lengthsOf(items)
             : const <Duration>[];
-        if (run != _run) return;
+        if (run != _run) return false;
         _lengths = lengths;
+        _learnRate(items, lengths);
         if (!started) {
           started = true;
           ticker.cancel();
           _loadProgress = null;
+          // Before the status: the player's first line already has the
+          // time left (D93).
+          _ahead = _aheadOf(group, manifest, voice, lang);
           _setStatus(ListenStatus.playing);
           debugLog('listen: first sound at ${sw.elapsedMilliseconds} ms');
           unawaited(
@@ -901,7 +989,12 @@ class ListenController extends ChangeNotifier {
           // The rest of each chapter on this page, in the background; it
           // waits while this page's own files download.
           unawaited(
-            _prefetchChapters(group, lang, voice).then((limited) {
+            _prefetchChapters(
+              group,
+              lang,
+              voice,
+              whole: _session?.playOn?.wholeChapter ?? false,
+            ).then((limited) {
               if (limited && run == _run) onNote?.call(ListenNote.mobileData);
             }),
           );
@@ -923,7 +1016,7 @@ class ListenController extends ChangeNotifier {
         // Paused between verses: wait here, not in the middle of a file.
         while (_paused) {
           await _resumed?.future;
-          if (run != _run) return;
+          if (run != _run) return false;
         }
         await backend.play(items, (i) {
           if (run == _run && i < items.length) {
@@ -932,19 +1025,24 @@ class ListenController extends ChangeNotifier {
             _moved.fire();
           }
         });
-        if (run != _run) return;
+        if (run != _run) return false;
         _seekable = false;
         _endWords();
       }
-      finished = started;
+      finished = started && !timeUp;
     } finally {
       ticker.cancel();
       _noted = false;
     }
-    if (run != _run) return;
-    await _stopBed();
-    _reset();
-    if (!started) {
+    if (run != _run) return false;
+    if (finished) onListened?.call(group);
+    if (finished && playingOn && _turnOn(run, group)) return true;
+    // Nothing played on this page, but earlier pages did: end softly.
+    if (!started && playingOn && !timeUp && _turnOn(run, group)) return true;
+    final wasOn = started || playingOn;
+    await _endSession(fade: wasOn && _session?.playOn != null);
+    if (run != _run) return false;
+    if (!started && !timeUp) {
       onNote?.call(
         error == null
             ? ListenNote.partial
@@ -952,9 +1050,8 @@ class ListenController extends ChangeNotifier {
             ? ListenNote.offline
             : ListenNote.failed,
       );
-      return;
     }
-    if (finished) onListened?.call(group);
+    return false;
   }
 
   bool _noted = false;
@@ -986,6 +1083,14 @@ class ListenController extends ChangeNotifier {
     final bed = manifest?.bed;
     // Already playing: Next was pressed, and it carries on.
     if (bed == null || !settings.bedOn || _bedPlaying) return;
+    // Still being started for the page before (playing on, D93, or a quick
+    // second tap): wait for that, so the tanpura never begins twice.
+    while (_bedStarting != null) {
+      await _bedStarting;
+      if (_bedPlaying) return;
+    }
+    final starting = Completer<void>();
+    _bedStarting = starting.future;
     try {
       final f = await store.ensure(bed);
       if (run != _run || _status != ListenStatus.playing) return;
@@ -999,8 +1104,13 @@ class ListenController extends ChangeNotifier {
       // Saved audio deleted or the disk full mid-download: carry on
       // without the track instead of an unhandled error.
       debugLog('listen: background track not saved: $e');
+    } finally {
+      _bedStarting = null;
+      starting.complete();
     }
   }
+
+  Future<void>? _bedStarting;
 
   /// Listen taps in progress; the background chapter download waits for 0.
   int _foreground = 0;
@@ -1044,6 +1154,235 @@ class ListenController extends ChangeNotifier {
     await _stopBed();
   }
 
+  // Playing on (D93) ---------------------------------------------------------
+
+  /// Listen plays on to the next page by itself: a continuous session that
+  /// has started sounding.
+  bool get playingOn =>
+      _session?.playOn != null && _status != ListenStatus.idle && _sounded;
+  bool _sounded = false;
+
+  /// The sleep timer's time left, or null when Listen stops at the end of
+  /// the chapter (the default). Counts only while Listen plays.
+  Duration? get timerLeft => _timerLeft;
+  Duration? _timerLeft;
+  Duration _timerTotal = Duration.zero;
+
+  /// The choices on the moon's sheet, in minutes.
+  static const timerChoices = [15, 30, 60];
+
+  /// The minutes of the timer that runs, for the sheet's mark.
+  int? get timerChoice => _timerLeft == null ? null : _timerTotal.inMinutes;
+
+  /// Sets the sleep timer, or back to the end of the chapter with null.
+  void setTimer(Duration? length) {
+    _timerLeft = length;
+    _timerTotal = length ?? Duration.zero;
+    _playedAtTimer = _played;
+    notifyListeners();
+  }
+
+  /// Time played in this session (pauses don't count).
+  Duration _played = Duration.zero;
+  Duration _playedAtTimer = Duration.zero;
+  Timer? _clock;
+  DateTime? _tickAt;
+
+  /// Bytes still to play after the page now playing, until Listen stops.
+  int _ahead = 0;
+
+  /// Seconds of audio per byte, learned from the files played (about
+  /// 32 kbit/s before the first one is measured).
+  double _rate = 1 / 4000;
+  double _ratedSeconds = 0;
+  int _ratedBytes = 0;
+
+  void _learnRate(List<QueueItem> items, List<Duration> lengths) {
+    if (lengths.length != items.length) return;
+    for (final (i, item) in items.indexed) {
+      if (item is! FileItem) continue;
+      try {
+        _ratedBytes += item.file.lengthSync();
+      } on FileSystemException {
+        continue;
+      }
+      _ratedSeconds += lengths[i].inMilliseconds / 1000;
+    }
+    if (_ratedBytes > 0) _rate = _ratedSeconds / _ratedBytes;
+  }
+
+  void _startSession() {
+    _sounded = false;
+    _played = Duration.zero;
+    _playedAtTimer = Duration.zero;
+    _timerLeft = null;
+    _timerTotal = Duration.zero;
+    _ahead = 0;
+    _clock?.cancel();
+    _clock = null;
+    if (_session?.playOn == null) return;
+    _tickAt = null;
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  /// Once a second while a continuous session is on: counts time played
+  /// and the timer, and redraws the button when what it shows changes.
+  void _tick() {
+    final now = DateTime.now();
+    final last = _tickAt;
+    _tickAt = now;
+    final running = _status != ListenStatus.idle && _sounded && !_paused;
+    if (!running || last == null) return;
+    final step = now.difference(last);
+    _played += step;
+    final t = _timerLeft;
+    if (t != null) _timerLeft = t > step ? t - step : Duration.zero;
+    final shown = (minutesLeft, (sessionProgress * 100).floor());
+    if (shown != _shown) {
+      _shown = shown;
+      notifyListeners();
+    }
+  }
+
+  (int?, int)? _shown;
+
+  /// Time left in this session: the sleep timer, or the rest of the chapter
+  /// (or list) estimated from the files' sizes. Null when not playing on.
+  Duration? get sessionLeft {
+    if (!playingOn) return null;
+    final t = _timerLeft;
+    if (t != null) return t;
+    final verse = verseLength;
+    var left = verse == null ? Duration.zero : verse - versePosition;
+    if (left < Duration.zero) left = Duration.zero;
+    final s = _session!;
+    final at = s.group.indexWhere((v) => v.id == _currentVerseId);
+    var bytes = _ahead;
+    var verses = 0;
+    for (final v in s.group.skip(at + 1)) {
+      bytes += _sizes[v.id] ?? 0;
+      verses++;
+    }
+    verses += _aheadVerses;
+    final ms = (bytes * _rate * 1000).round() + verses * 3 * gap.inMilliseconds;
+    return left + Duration(milliseconds: ms);
+  }
+
+  /// About how long [verses] play, from their files' [bytes]: for the
+  /// "Listen to this chapter" line.
+  Duration estimate(int bytes, int verses) => Duration(
+    milliseconds:
+        (bytes * _rate * 1000).round() + verses * 3 * gap.inMilliseconds,
+  );
+
+  /// Whole minutes left, rounded up, for the button.
+  int? get minutesLeft {
+    final l = sessionLeft;
+    if (l == null) return null;
+    return (l.inSeconds / 60).ceil().clamp(1, 999);
+  }
+
+  /// How far through the session Listen is, 0 to 1.
+  double get sessionProgress {
+    if (!playingOn) return 0;
+    final t = _timerLeft;
+    if (t != null) {
+      final total = _timerTotal.inMilliseconds;
+      return total == 0 ? 1 : 1 - t.inMilliseconds / total;
+    }
+    final played = (_played - _playedAtTimer).inMilliseconds;
+    final left = sessionLeft?.inMilliseconds ?? 0;
+    return played + left == 0 ? 0 : played / (played + left);
+  }
+
+  /// Sizes of the current page's verses (Sanskrit + meaning), by id.
+  Map<String, int> _sizes = const {};
+  int _aheadVerses = 0;
+
+  /// Bytes of the pages after [group] that will play before Listen stops,
+  /// following the screen's own order (the reading path or the list).
+  int _aheadOf(
+    List<Verse> group,
+    AudioManifest? manifest,
+    SanskritVoice voice,
+    ContentLanguage lang,
+  ) {
+    int size(String id) =>
+        (manifest?.files[verseFile(sanskritSet(voice), id)]?.size ?? 0) +
+        (manifest?.files[verseFile(lang.name, id)]?.size ?? 0);
+    _sizes = {for (final v in group) v.id: size(v.id)};
+    _aheadVerses = 0;
+    final s = _session;
+    if (s == null || s.playOn == null || s.turn == null) return 0;
+    var bytes = 0;
+    var page = group;
+    // At most one chapter's worth (the longest has 78 verses).
+    for (var i = 0; i < 80; i++) {
+      final next = s.turn!(page, 1, look: true);
+      if (next == null || _stopsBefore(s, page, next, timer: false)) break;
+      for (final v in next) {
+        bytes += size(v.id);
+        _aheadVerses++;
+      }
+      page = next;
+    }
+    return bytes;
+  }
+
+  /// Whether Listen stops before [next], coming from [page].
+  bool _stopsBefore(
+    _Session s,
+    List<Verse> page,
+    List<Verse> next, {
+    bool timer = true,
+  }) {
+    final on = s.playOn!;
+    if (on.listEnd?.call(next) ?? false) return true;
+    final t = _timerLeft;
+    if (timer && t != null) return t <= Duration.zero;
+    return on.chapterStops && next.first.chapter != page.last.chapter;
+  }
+
+  /// Turns the screen to the page after [group] when Listen plays on, and
+  /// makes it the session's page. False when it stops here.
+  bool _turnOn(int run, List<Verse> group) {
+    final s = _session;
+    if (s == null || s.playOn == null || run != _run) return false;
+    final next = s.turn?.call(group, 1, look: true);
+    if (next == null || _stopsBefore(s, group, next)) return false;
+    playerLog(() => 'page ${next.first.id} follows ${group.first.id}');
+    _session = _withGroup(s, next);
+    _activeKey = next.first.id;
+    _currentVerseId = next.first.id;
+    _lengths = const [];
+    _seekable = false;
+    _endWords();
+    notifyListeners();
+    // Active already, so the page turning does not stop it (see [leave]).
+    s.turn!(group, 1);
+    return true;
+  }
+
+  /// How long the tanpura takes to fade at the end of a session.
+  static const fadeOut = Duration(seconds: 3);
+
+  Future<void> _endSession({bool fade = false}) async {
+    final run = _run;
+    if (fade && _bedPlaying) {
+      final volume = _session?.settings.bedVolume ?? 0.3;
+      const steps = 12;
+      for (var i = steps - 1; i >= 0; i--) {
+        await Future<void>.delayed(fadeOut ~/ steps);
+        if (run != _run) return;
+        await backend.setBedVolume(volume * i / steps);
+      }
+    }
+    if (run != _run) return;
+    await _stopBed();
+    if (fade) await backend.setBedVolume(_session?.settings.bedVolume ?? 0.3);
+    _reset();
+  }
+
   /// Settings: background sound switched off while it plays.
   Future<void> stopBed() => _stopBed();
 
@@ -1059,14 +1398,15 @@ class ListenController extends ChangeNotifier {
   Future<bool> _prefetchChapters(
     List<Verse> group,
     ContentLanguage lang,
-    SanskritVoice voice,
-  ) async {
+    SanskritVoice voice, {
+    bool whole = false,
+  }) async {
     final manifest = await store.manifest();
     final gen = ++_prefetchGen;
     // The whole chapter only on Wi-Fi; on mobile data just the next few
     // verses, so a tap never costs a prepaid reader megabytes they did not
     // ask for (review H6), unless they allowed mobile data (D80).
-    final wifi = await _mayDownload();
+    final wifi = whole || await _mayDownload();
     if (gen != _prefetchGen) return false;
     var limited = false;
     // Start from the page and read forward, then wrap to the chapter start.
@@ -1096,7 +1436,7 @@ class ListenController extends ChangeNotifier {
         // Wi-Fi gone mid-way: stop rather than go on over mobile data.
         if (wifi && !await _mayDownload()) leftWifi = true;
       },
-      cancelled: () => gen != _prefetchGen || leftWifi,
+      cancelled: () => gen != _prefetchGen || (leftWifi && !whole),
     );
     return limited;
   }
@@ -1232,16 +1572,22 @@ class ListenController extends ChangeNotifier {
     _lengths = const [];
     _seekable = false;
     _endWords();
+    _clock?.cancel();
+    _clock = null;
+    _sounded = false;
+    _timerLeft = null;
     notifyListeners();
   }
 
   void _setStatus(ListenStatus s) {
     _status = s;
+    if (s == ListenStatus.playing) _sounded = true;
     notifyListeners();
   }
 
   @override
   void dispose() {
+    _clock?.cancel();
     _positionSub?.cancel();
     spokenWord.dispose();
     _moved.dispose();

@@ -37,9 +37,9 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only) or player (Listen controls only)'
+        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only), player (Listen controls only) or continuous (Listen playing on, D93, Android 16 only)'
         type: choice
-        options: [robot, scenarios, back, player]
+        options: [robot, scenarios, back, player, continuous]
         default: robot
       gate:
         description: 'Fail the run on problems (only once stable)'
@@ -60,7 +60,7 @@ concurrency:
 
 jobs:
   emulator:
-    if: inputs.suite != 'player'
+    if: inputs.suite != 'player' && inputs.suite != 'continuous'
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -215,11 +215,11 @@ jobs:
         # 33 is Android 13, the first with today's player rules; 36 is
         # Android 16, as on Nabarun's phones. 37.0 is Android 17, which
         # silences an app that comes back wrongly after a call (D97).
-        api: [33, 36]
-        part: [buttons, everyday]
-        include:
-          - api: '37.0'
-            part: everyday
+        # "continuous" runs only Listen playing on (D93), on Android 16.
+        api: ${{ fromJSON(inputs.suite == 'continuous' && '[36]' || '[33, 36]') }}
+        part: ${{ fromJSON(inputs.suite == 'continuous' && '["continuous"]' || '["buttons", "everyday"]') }}
+        include: >-
+          ${{ fromJSON(inputs.suite == 'continuous' && '[]' || '[{"api": "37.0", "part": "everyday"}]') }}
     steps:
       - uses: actions/checkout@v5
 

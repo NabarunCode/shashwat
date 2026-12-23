@@ -97,6 +97,18 @@ Future<void> main() async {
       appLine: () => lookupAppLocalizations(
         Locale((state.language ?? phoneLanguage()).name),
       ).playerAppLine,
+      // While Listen plays on: "18 min left · Shashwat" (D93).
+      sessionLine: (minutes) {
+        final code = (state.language ?? phoneLanguage()).name;
+        const bn = '০১২৩৪৫৬৭৮৯';
+        final digits = code == 'bn'
+            ? '$minutes'.replaceAllMapped(
+                RegExp(r'[0-9]'),
+                (m) => bn[int.parse(m.group(0)!)],
+              )
+            : '$minutes';
+        return lookupAppLocalizations(Locale(code)).playerMinutesLeft(digits);
+      },
       artFor: (id) async => (playerArt ??= PlayerArt(
         Directory('${(await getTemporaryDirectory()).path}/player_art'),
       )).fileFor(id),
