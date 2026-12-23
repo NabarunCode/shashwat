@@ -86,6 +86,19 @@ void main() {
         await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
       }
       await settle(t);
+      if (after) {
+        await t.tap(find.byKey(const ValueKey('sleep-timer')));
+        await settle(t);
+        final sh = t.renderObject<RenderRepaintBoundary>(find.ancestor(of: find.byType(BottomSheet), matching: find.byType(RepaintBoundary)).last);
+        await t.runAsync(() async {
+          final img = await sh.toImage(pixelRatio: 2);
+          final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+          File('build/proto2/5-sheet-top.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+        });
+        await snap(t, '5-sheet-base');
+        Navigator.of(t.element(find.byType(BottomSheet))).pop();
+        await settle(t);
+      }
       await snap(t, '4-simple-$tag');
       await listen.stop();
       tmp.deleteSync(recursive: true);

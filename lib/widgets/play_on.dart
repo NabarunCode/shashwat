@@ -189,7 +189,7 @@ class PlayingOnButton extends StatelessWidget {
               Container(width: 1.5, height: 32, color: fg.withValues(alpha: 0.45)),
               InkWell(
                 key: const ValueKey('sleep-timer'),
-                onTap: () {},
+                onTap: () => showTimerSheet(context),
                 child: SizedBox(
                   width: 48,
                   height: 56,
@@ -213,4 +213,48 @@ class PlayingOnButton extends StatelessWidget {
       ),
     );
   }
+}
+
+const _sheet = {
+  ContentLanguage.en: ['When should Listen stop?', 'At the end of the chapter', 'In 15 minutes', 'In 30 minutes', 'In 1 hour', 'The verse playing always finishes, then the tanpura fades out.'],
+  ContentLanguage.hi: ['सुनना कब रुके', 'अध्याय के अंत में', '15 मिनट में', '30 मिनट में', '1 घंटे में', 'चल रहा श्लोक पूरा होगा, फिर तानपूरा धीरे से थमेगा।'],
+  ContentLanguage.bn: ['শোনা কখন থামবে', 'অধ্যায়ের শেষে', '১৫ মিনিট পরে', '৩০ মিনিট পরে', '১ ঘণ্টা পরে', 'চলতি শ্লোকটা শেষ হবে, তারপর তানপুরা আস্তে থামবে।'],
+};
+
+Future<void> showTimerSheet(BuildContext context) {
+  final s = _sheet[AppScope.language(context)]!;
+  final font = bodyFontOf(context);
+  return showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (c) => SafeArea(
+      child: SingleChildScrollView(child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s[0], style: TextStyle(fontFamily: font, fontSize: 22, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            for (var i = 1; i <= 4; i++)
+              InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => Navigator.pop(c),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 56),
+                  child: Row(children: [
+                    Icon(i == 1 ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded, color: Palette.teal),
+                    const SizedBox(width: 16),
+                    Expanded(child: Text(s[i], style: TextStyle(fontFamily: font, fontSize: 19))),
+                  ]),
+                ),
+              ),
+            const SizedBox(height: 6),
+            Text(s[5], style: TextStyle(fontFamily: font, fontSize: 16, color: Palette.muted)),
+          ],
+        ),
+      )),
+    ),
+  );
 }
