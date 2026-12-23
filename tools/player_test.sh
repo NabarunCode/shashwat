@@ -290,13 +290,23 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "Bluetooth pause button" off
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "Bluetooth play button" on
-  # Several times, from soon after starting to later: once, on Android 13, the
-  # sound went on under the ringing (23 Dec 2026).
-  for wait in 0 1 4 8; do
+  # A call. Android tells apps to pause when its ringing or the call itself
+  # takes the sound. A ring without sound takes nothing, so apps play on
+  # until the call is answered (Android 13 emulator, 23 Dec 2026).
+  for wait in 1 6; do
     sleep $wait
     adb emu gsm call 5551234 > /dev/null
-    expect_sound "a call pauses Listen, after $wait s" off
-    [ $wait = 0 ] && shot "call"
+    if wait_sound off 8; then say "ok a ringing phone pauses Listen (sound off)"
+    elif adb shell dumpsys audio | grep "requestAudioFocus()" \
+      | grep -q "AudioFocus_For_Phone_Ring_And_Calls"; then
+      players; say "FAIL a ringing phone took the sound, Listen played on"
+    else say "note: Android rang without taking the sound"; fi
+    [ $wait = 1 ] && shot "call"
+    adb shell input keyevent KEYCODE_CALL
+    sleep 3
+    adb shell dumpsys telephony.registry | grep -q "mCallState=2" \
+      || say "FAIL the test call was not answered"
+    expect_sound "an answered call pauses Listen" off
     adb emu gsm cancel 5551234 > /dev/null
     sleep 2
     expect_sound "Listen carries on after the call" on
@@ -307,6 +317,8 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   adb shell input keyevent KEYCODE_MEDIA_PLAY
   expect_sound "playing on after headphones out" on
   # Near the end of the verse: the next one starts, named, from its start.
+  # Started afresh, so that the page has a next verse left.
+  listen_and_leave "next-verse-start"
   open_shade
   first=$(verse_shown)
   adb shell input keyevent KEYCODE_MEDIA_PAUSE
