@@ -26,8 +26,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - 22 Dec: Listen's player (Pause, Stop) was missing from the notification
   shade and lock screen in release builds; fixed and checked on Android 13
   and 16 emulators (D90). It also shows the app's name, logo and the
-  verse's picture (D91). Needs a build after code 38; the Play foreground
-  service video should be recorded on that build.
+  verse's picture (D91). Nabarun confirmed Play and Pause on his phone with
+  code 40 (23 Dec). Its progress bar stayed empty there; fixed after code
+  40, with dragging (D92), needs a new build.
   Known and left for after the launch: if another app's sound interrupts
   Listen while Shashwat is in the background, Listen carries on with its
   player, but Android refuses to protect it again as a foreground service,

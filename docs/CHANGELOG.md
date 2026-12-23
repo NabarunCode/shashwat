@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- The Listen player outside the app now shows how far the verse has played and how long it is, and you can drag the bar to go back or ahead.
 
 ## 1.1.62 (code 40), 22 Dec 2026
 - The Listen player outside the app now shows the name Shashwat, our diya and the picture of the verse.

@@ -1647,3 +1647,23 @@ logo change carries over, and for the verse's picture. Updates D47.
 - The verse's own picture, the same as on its page, fills the player. It is
   copied to the cache when the verse starts playing, after the sound and
   controls, so it never delays Listen (D86).
+
+### D92. The phone's Listen player shows time played and can be dragged (23 Dec 2026)
+Nabarun on 23 Dec, with code 40 on his phone: the bar in the notification
+does not move. He wants to see how much has played and how much is left.
+Updates D47.
+- Cause: the app never told Android how long a verse is, where Listen is in
+  it, or that it can jump.
+- One bar covers the whole verse: Sanskrit, the short pause and the
+  meaning. On a page of several verses each verse has its own bar, like its
+  own title. Dragging jumps anywhere in the verse, playing or paused.
+- The length is read from the audio files' own first and last page
+  (`lib/audio/opus_length.dart`), a few milliseconds before the first
+  sound. The app then reports the position only when something changes;
+  Android moves the bar by itself, so nothing extra runs (D86).
+- If a length can't be read, the player shows no times rather than wrong
+  ones.
+- Later, a longer session (play on, on hold) can report its own total
+  through the same `verseLength`, `versePosition` and `seek`.
+- Checks: test/media_session_test.dart; tools/player_test.sh drags the bar
+  on Android 13 and 16.

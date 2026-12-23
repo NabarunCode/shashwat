@@ -1,4 +1,7 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/widgets.dart' show Locale;
@@ -6,11 +9,56 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/media_session.dart';
+import 'package:shashwat/audio/opus_length.dart';
 import 'package:shashwat/audio/player_art.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/l10n/app_localizations.dart';
 
 import 'listen_test.dart';
+
+/// The smallest Ogg Opus file that says it plays for [ms].
+List<int> opus(int ms) {
+  Uint8List page(int samples, List<int> body) {
+    final b = Uint8List(28 + body.length);
+    b.setAll(0, 'OggS'.codeUnits);
+    ByteData.sublistView(b).setInt64(6, samples, Endian.little);
+    b[26] = 1;
+    b[27] = body.length;
+    b.setAll(28, body);
+    return b;
+  }
+
+  return [
+    ...page(0, [...'OpusHead'.codeUnits, 1, 1, 0x38, 1, 0, 0, 0, 0, 0, 0, 0]),
+    ...page(ms * 48 + 312, List.filled(40, 7)),
+  ];
+}
+
+/// A backend with a position, moved by the test.
+class SeekBackend extends FakeBackend implements AudioSeeking {
+  SeekBackend() : super(verseLength: Duration.zero);
+  final ended = Completer<void>();
+  late void Function(int) item;
+  @override
+  var place = (index: 0, position: Duration.zero);
+
+  void at(int index, int ms) =>
+      place = (index: index, position: Duration(milliseconds: ms));
+
+  @override
+  Future<void> play(List<QueueItem> items, void Function(int) onItem) {
+    item = onItem;
+    onItem(0);
+    return ended.future;
+  }
+
+  @override
+  Future<void> seek(int index, Duration position) async =>
+      place = (index: index, position: position);
+
+  @override
+  Future<void> stop() async => ended.isCompleted ? null : ended.complete();
+}
 
 void main() {
   late Directory tmp;
@@ -67,6 +115,77 @@ void main() {
     s = session.playbackState.value;
     expect(s.processingState, AudioProcessingState.idle);
     expect(listen.status, ListenStatus.idle);
+  });
+
+  test('the progress bar covers the verse and can be dragged (D92)', () async {
+    Duration ms(int n) => Duration(milliseconds: n);
+    final backend = SeekBackend();
+    final files = {
+      'sa-spoken/02/2.47.opus': opus(8000),
+      'en/02/2.47.opus': opus(12000),
+    };
+    files['manifest.json'] = utf8.encode(
+      jsonEncode({
+        'files': {
+          for (final e in files.entries)
+            e.key: [e.value.length, AudioStore.shortHash(e.value)],
+        },
+      }),
+    );
+    final listen = ListenController(
+      store: AudioStore(root: tmp, fetcher: FakeFetcher(files)),
+      backend: backend,
+      chapterVerseIds: (_) => ['2.47'],
+    );
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat',
+    );
+    PlaybackState state() => session.playbackState.value;
+    final run = listen.toggle(
+      [verse('2.47')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (listen.status != ListenStatus.playing) {
+      await Future<void>.delayed(ms(5));
+    }
+    // Sanskrit, half a second, then the meaning.
+    expect(session.mediaItem.value!.duration, ms(20500));
+    expect(state().systemActions, {MediaAction.seek});
+
+    // The meaning starts: the bar is at its place in the whole verse.
+    backend.at(2, 0);
+    backend.item(2);
+    expect(state().updatePosition, ms(8500));
+
+    // Paused half way through it, then dragged back into the Sanskrit.
+    backend.at(2, 4000);
+    await session.pause();
+    expect(state().updatePosition, ms(12500));
+    await session.seek(ms(3000));
+    expect(backend.place, (index: 0, position: ms(3000)));
+    expect(state().updatePosition, ms(3000));
+    expect(state().playing, isFalse);
+
+    await session.seek(ms(10000));
+    expect(backend.place, (index: 2, position: ms(1500)));
+    // To the very end: the last moment still plays, so the verse ends itself.
+    await session.seek(ms(99999));
+    expect(backend.place, (index: 2, position: ms(11700)));
+
+    await session.stop();
+    await run;
+    expect(listen.verseLength, isNull);
+  });
+
+  test('a file that is not Ogg Opus has no length, and no bar', () async {
+    final f = File('${tmp.path}/x')..writeAsStringSync('OggS not audio');
+    expect(await opusLength(f), isNull);
+    expect(await opusLength(File('${tmp.path}/none')), isNull);
+    f.writeAsBytesSync(opus(1234));
+    expect(await opusLength(f), const Duration(milliseconds: 1234));
   });
 
   test('while audio downloads the service already counts as playing', () async {

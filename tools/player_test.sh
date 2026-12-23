@@ -128,6 +128,31 @@ evidence() {
   grep "NotificationRecord(" "$OUT/$1-notification.txt" | grep "pkg=$PKG" || echo "none"
 }
 
+# The position in ms the app last gave the phone's player.
+position() {
+  adb shell dumpsys media_session | grep -A12 "$PKG/media-session" \
+    | grep -oE ' position=[0-9]+' | head -1 | cut -d= -f2
+}
+# The progress bar moves by itself and follows a finger (D92). Run while
+# paused, so the position only changes when the bar is used.
+drag_bar() {
+  local box x1 y1 x2 y2 y before after
+  box=$(find_xy media_progress_bar --id)
+  if [ -z "$box" ]; then shot "${1// /-}-no-bar"; say "FAIL $1: no progress bar"; return; fi
+  read -r x1 y1 x2 y2 <<< "$box"
+  y=$(((y1 + y2) / 2))
+  before=$(position)
+  [ "${before:-0}" -gt 0 ] && say "ok $1: the bar moved on while playing ($before ms)" \
+    || say "FAIL $1: the bar is at '$before' after playing"
+  adb shell input swipe $((x1 + (x2 - x1) / 4)) $y $((x1 + (x2 - x1) * 3 / 4)) $y 800
+  sleep 2
+  after=$(position)
+  shot "${1// /-}-dragged"
+  [ "${after:-0}" -gt $((${before:-0} + 1000)) ] \
+    && say "ok $1: dragging the bar jumps ($before to $after ms)" \
+    || say "FAIL $1: dragging the bar did nothing ($before to $after ms)"
+}
+
 for perm in off on; do
   # Off is what a fresh install has: the app has never asked.
   if [ $perm = on ]; then adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
@@ -150,6 +175,7 @@ for perm in off on; do
       sleep 20
       if [ $place = lock ]; then open_lock; fi
       shot "$f-paused"
+      drag_bar "$n"
       press "$n" Play on
       press "$n" Stop off
       gone "$n"

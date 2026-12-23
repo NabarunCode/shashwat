@@ -18,6 +18,7 @@ class ListenMediaSession extends BaseAudioHandler {
     this.clearPlayer,
   }) {
     listen.addListener(_update);
+    listen.moved.addListener(_update);
   }
 
   final ListenController listen;
@@ -104,8 +105,9 @@ class ListenMediaSession extends BaseAudioHandler {
       debugPrint('no picture for the player: $e');
       return;
     }
-    if (art != null && _shownVerse == item.id) {
-      mediaItem.add(item.copyWith(artUri: art));
+    final shown = mediaItem.value;
+    if (art != null && _shownVerse == item.id && shown != null) {
+      mediaItem.add(shown.copyWith(artUri: art));
     }
   }
 
@@ -124,11 +126,20 @@ class ListenMediaSession extends BaseAudioHandler {
       return;
     }
     final id = listen.currentVerseId;
+    final length = listen.verseLength;
     if (id != null && id != _shownVerse) {
       _shownVerse = id;
-      final item = MediaItem(id: id, title: titleFor(id), artist: appLine());
+      final item = MediaItem(
+        id: id,
+        title: titleFor(id),
+        artist: appLine(),
+        duration: length,
+      );
       mediaItem.add(item);
       unawaited(_addArt(item));
+    } else if (length != null && mediaItem.value?.duration != length) {
+      // Known once the verse's files are on the phone (D92).
+      mediaItem.add(mediaItem.value!.copyWith(duration: length));
     }
     final loading = s == ListenStatus.loading;
     // While "Getting audio" the service already counts as playing, so it
@@ -141,7 +152,9 @@ class ListenMediaSession extends BaseAudioHandler {
           MediaControl.stop,
         ],
         androidCompactActionIndices: loading ? const [0] : const [0, 1],
-        systemActions: const {},
+        // Makes the progress bar draggable (D92).
+        systemActions: length == null ? const {} : const {MediaAction.seek},
+        updatePosition: listen.versePosition,
         playing: playing,
         processingState: loading
             ? AudioProcessingState.loading
@@ -155,6 +168,10 @@ class ListenMediaSession extends BaseAudioHandler {
 
   @override
   Future<void> pause() => listen.pause();
+
+  /// The progress bar was dragged (D92).
+  @override
+  Future<void> seek(Duration position) => listen.seek(position);
 
   @override
   Future<void> stop() async {

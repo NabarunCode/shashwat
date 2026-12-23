@@ -8,6 +8,7 @@ import '../data/models.dart';
 import 'word_times.dart';
 import 'audio_store.dart';
 import 'device_checks.dart';
+import 'opus_length.dart';
 
 /// One step of a Listen playlist: a file, or a short pause.
 sealed class QueueItem {
@@ -57,8 +58,18 @@ abstract interface class AudioPositions {
   Stream<Duration> get positions;
 }
 
+/// A backend that can jump within the items it plays, for the progress bar
+/// of the phone's player (D92).
+abstract interface class AudioSeeking {
+  /// The item playing now and the position in it.
+  ({int index, Duration position}) get place;
+
+  /// Jumps to [position] in item [index]; playing or paused stays as it is.
+  Future<void> seek(int index, Duration position);
+}
+
 /// Android playback with just_audio (ExoPlayer; no Google services).
-class JustAudioBackend implements AudioBackend, AudioPositions {
+class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
   final _voice = AudioPlayer();
   AudioPlayer? _bed;
   Completer<void>? _done;
@@ -93,6 +104,17 @@ class JustAudioBackend implements AudioBackend, AudioPositions {
     minPeriod: const Duration(milliseconds: 40),
     maxPeriod: const Duration(milliseconds: 40),
   );
+
+  @override
+  ({int index, Duration position}) get place =>
+      (index: _voice.currentIndex ?? 0, position: _voice.position);
+
+  @override
+  Future<void> seek(int index, Duration position) async {
+    final d = _done;
+    if (d == null || d.isCompleted) return;
+    await _voice.seek(position, index: index);
+  }
 
   @override
   Future<void> play(
@@ -298,6 +320,71 @@ class ListenController extends ChangeNotifier {
   void _endWords() {
     _meaning = null;
     spokenWord.value = null;
+  }
+
+  // The phone's progress bar (D92) -------------------------------------------
+
+  /// Tells the phone's player that the position moved on: a new item
+  /// started or the bar was dragged. Between these it counts by itself, so
+  /// nothing runs while Listen plays. Screens don't listen to it.
+  Listenable get moved => _moved;
+  final _moved = _Signal();
+
+  /// Lengths of the current verse's items (Sanskrit, pause, meaning); empty
+  /// when one is not known, and the phone then shows no bar.
+  List<Duration> _lengths = const [];
+
+  /// True while those items are the ones the player holds.
+  bool _seekable = false;
+
+  /// How long the current verse plays, Sanskrit and meaning together.
+  Duration? get verseLength =>
+      _lengths.isEmpty ? null : _lengths.reduce((a, b) => a + b);
+
+  /// Where Listen is in the current verse.
+  Duration get versePosition {
+    final b = backend;
+    if (!_seekable || b is! AudioSeeking) return Duration.zero;
+    final (:index, :position) = (b as AudioSeeking).place;
+    var at = position;
+    for (final l in _lengths.take(index)) {
+      at += l;
+    }
+    final end = verseLength ?? Duration.zero;
+    return at > end ? end : at;
+  }
+
+  /// Dragging to the very end leaves this much to hear, so the verse ends
+  /// by itself, also when paused.
+  static const _seekEnd = Duration(milliseconds: 300);
+
+  /// Jumps to [position] in the current verse.
+  Future<void> seek(Duration position) async {
+    final b = backend;
+    final length = verseLength;
+    if (!_seekable || length == null || b is! AudioSeeking) return;
+    var left = position > length - _seekEnd ? length - _seekEnd : position;
+    if (left < Duration.zero) left = Duration.zero;
+    var index = 0;
+    while (index < _lengths.length - 1 && left >= _lengths[index]) {
+      left -= _lengths[index++];
+    }
+    final seeking = b as AudioSeeking;
+    // Into another file: no word is marked until it starts.
+    if (index != seeking.place.index) _endWords();
+    await seeking.seek(index, left);
+    _moved.fire();
+  }
+
+  static Future<List<Duration>> _lengthsOf(List<QueueItem> items) async {
+    final all = await Future.wait([
+      for (final i in items)
+        switch (i) {
+          FileItem(:final file) => opusLength(file),
+          PauseItem(:final duration) => Future.value(duration),
+        },
+    ]);
+    return all.contains(null) ? const [] : all.cast<Duration>();
   }
 
   final AudioStore store;
@@ -565,6 +652,12 @@ class ListenController extends ChangeNotifier {
             FileItem(v.id, f),
           ],
         ];
+        // From the files' own headers: a few milliseconds.
+        final lengths = backend is AudioSeeking
+            ? await _lengthsOf(items)
+            : const <Duration>[];
+        if (run != _run) return;
+        _lengths = lengths;
         if (!started) {
           started = true;
           ticker.cancel();
@@ -602,10 +695,13 @@ class ListenController extends ChangeNotifier {
         await backend.play(items, (i) {
           if (run == _run && i < items.length) {
             _onItem(items[i], meaningFile, lang.name);
+            _seekable = true;
+            _moved.fire();
           }
         });
-        _endWords();
         if (run != _run) return;
+        _seekable = false;
+        _endWords();
       }
       finished = started;
     } finally {
@@ -899,6 +995,8 @@ class ListenController extends ChangeNotifier {
     _loadProgress = null;
     _activeKey = null;
     _currentVerseId = null;
+    _lengths = const [];
+    _seekable = false;
     _endWords();
     notifyListeners();
   }
@@ -912,9 +1010,14 @@ class ListenController extends ChangeNotifier {
   void dispose() {
     _positionSub?.cancel();
     spokenWord.dispose();
+    _moved.dispose();
     backend.dispose();
     super.dispose();
   }
+}
+
+class _Signal extends ChangeNotifier {
+  void fire() => notifyListeners();
 }
 
 /// Gives screens the Listen controller. Absent in most widget tests, where
