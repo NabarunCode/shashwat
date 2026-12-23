@@ -583,12 +583,13 @@ fi
 # shows once; switched off, Listen stops after one verse.
 if [ "$PART" = continuous ]; then
   EXTRA_PREFS=''
-  if listen_and_leave "default-on" 12.19; then
+  if listen_and_leave "default-on" 2.23; then
     v1=$(verse_shown); v2=$v1; end=$((SECONDS + 120))
     while [ $SECONDS -lt $end ] && [ "$v2" = "$v1" ]; do sleep 2; v2=$(verse_shown); done
     if [ "$v2" != "$v1" ] && sounding; then say "ok default on: $v2 follows $v1 by itself, still sounding"
     else say "FAIL default on: stayed on '$v1'"; fi
     adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10 > /dev/null
+    adb shell am force-stop $PKG; sleep 2
     adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 14
     shot "default-tip-first"
     if [ -n "$(find_xy 'turn this off in Settings')" ]; then say "ok default on: the tip shows"
@@ -600,7 +601,7 @@ if [ "$PART" = continuous ]; then
     else say "FAIL default on: the tip shows a second time"; fi
   fi
   EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="false" />'
-  if listen_and_leave "switched-off" 12.19; then
+  if listen_and_leave "switched-off" 2.23; then
     v1=$(verse_shown)
     if wait_sound off 120; then
       sleep 10
