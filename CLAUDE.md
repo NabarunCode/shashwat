@@ -5,7 +5,7 @@ Store title: "Shashwat: Bhagavad Gita Daily". Repo: NabarunCode/shashwat.
 Read `docs/HANDOFF.md` first: it holds the full research, every decision and its
 reasons, from the planning chat on 7 Dec 2026. `docs/plan.html` is the visual plan.
 `design/` holds the home screen mockups (Full mode and Simple mode).
-`docs/GUIDE.md` is the owner's one-sitting guide to the app.
+`docs/GUIDE.md` is the complete manual: 22 lessons for readers, then the owner's part.
 `docs/DECISIONS.md` is the log of every locked decision. When a decision is
 locked, add a dated entry there and update this file to match.
 `docs/STATUS.md` shows progress: update it whenever work lands or starts.
@@ -250,12 +250,14 @@ audio_service's icons; every release walkthrough checks the shade and lock
 screen. The player shows "Shashwat · Bhagavad Gita", the diya and the
 verse's picture (D91).
 Continuous listening (D93): planned for after launch, not built.
-Owner's guide: `docs/GUIDE.md` (screens, settings, release steps, where
-things live, rules, planned work). Update it when any of those change.
 Phone's player (D92): a moving bar that can be dragged, one per verse;
 Previous, Play/Pause, Next, no Stop; title "Verse 4.25 · Knowledge and
 Action", "Shashwat · Bhagavad Gita" fixed below. Any player change runs the
 emulator suite "player" (tools/player_test.sh).
+Manual: `docs/GUIDE.md` + `docs/guide/` (lessons for readers in plain words,
+owner's pages apart). When the app changes, update its lesson, retake the
+pictures (`tools/guide/`) and run `python3 tools/guide/check.py`: it fails if
+a file, text, saved value or decision has no lesson.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

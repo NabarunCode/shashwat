@@ -1252,9 +1252,12 @@ Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
 - The Daily verse plays its one verse only (his "yes", 23 Dec).
 - With the switch on, Listen stops at the end of the chapter, unless a
   timer is running (his "I agree", 23 Dec).
-Still open: whether "Listen to this chapter" downloads the whole chapter
-on mobile data too (proposed, not decided). Real-screen pictures in both views and on
-both paths before any build.
+- "Listen to this chapter" downloads the whole chapter on mobile data too
+  (chapter 2 is about 4.8 MB; his "yes", 23 Dec). The Settings switch path
+  keeps today's rule: whole chapter on Wi-Fi, the next few verses on mobile
+  data unless Advanced allows mobile data (D80).
+Nothing is left open. Real-screen pictures in both views and on both paths
+come before any build.
 
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).

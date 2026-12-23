@@ -1,127 +1,74 @@
-# Owner's guide: Shashwat in one sitting
+# The Shashwat manual
 
-For Nabarun, coming back after months away. It says what the app does, how a
-release goes out, where things live and which rules we keep. The reasons
-are in [DECISIONS.md](DECISIONS.md) (D-numbers below); progress is in
-[STATUS.md](STATUS.md); every screen in detail is in [DESIGN.md](DESIGN.md).
-Written 23 Dec 2026 from the code on `main` (code 40, 1.1.62).
+Everything the app does, in lessons, from the first tap to the last setting.
+Written 23 December 2026 for version 1.1.62 (code 40) from the code itself.
 
-The repo is public: never put keys, passwords, private addresses, tester
-names or personal details in it.
+**Coming back after months away?** Read the ten lines below, then
+[the map](guide/02-map-of-the-app.md), then whatever you need.
 
-## 1. What the app is
-A free Bhagavad Gita app for Android on Google Play only (D66). Free
-forever, no ads, no account, no tracking; reading works offline. All 700
-verses (plus 13.0) in Sanskrit (Devanagari, Bengali script, roman), with
-our own English, Hindi and Bengali meanings (drafts until your mother
-reviews them, D8, D22) and Annie Besant's 1922 English.
+## The app in ten lines
+1. A free Bhagavad Gita for Android: all 700 verses in English, Hindi and
+   Bengali, with the Sanskrit. No ads, no account, no tracking.
+2. **Simple view** is one verse with big buttons. **Full view** adds a bar
+   (Daily verse, Read, Feelings), four translations, and progress.
+3. Everyone gets the same verse each day, changed at midnight.
+4. Swipe, or use Previous and Next. A new verse slides over the old one.
+5. **Wisdom path** skips 45 story verses. **Every verse** skips none.
+6. **Listen** reads the Sanskrit, then the meaning, and lights up the words.
+7. Audio is fetched as needed and kept: whole chapters on Wi-Fi, 3 verses
+   ahead on mobile data. **Download all** gets everything.
+8. Reading always works offline. So does any audio already on the phone.
+9. Star a verse to keep it, share it as a picture, search by word or number.
+10. One gentle reminder a day, if you want it, that stops when you stay away.
 
-## 2. The screens
-Two views, chosen at first launch, switchable any time (D44, D78: the verse
-on screen comes along).
-- **Simple view**: one verse at a time, big text, Previous / Next, Listen,
-  swipe. Chapters and "Full view" links under the buttons. Opens on
-  today's verse each new day (D76).
-- **Full view**: a bottom bar with Daily verse, Read and Feelings (D48,
-  D52).
-  - *Daily verse*: one hand-picked, self-contained verse a day, the same
-    for everyone (D75), with the chapter wheel and the week rhythm below.
-  - *Read*: "Continue where you left off", verse search (D85), Favourites,
-    the 18 chapters. A chapter opens its verse list, a verse opens the
-    verse screen.
-  - *Feelings*: 8 feelings, 3 gentle verses each (D88), and the Tele-MANAS
-    helpline.
-- **Every verse screen** (both views look the same, D56): full-bleed picture
-  (D63), meaning first, Sanskrit folded to one line (D18), translation
-  switch under the meaning (D64), star, share as a picture (D60), Listen.
-- **Header**: Language (অ A अ), text size A+ (1x to 1.75x, also pinch),
-  Settings (D25, D41).
-- **Reading paths**: Wisdom path (655 verses, the default) or Every verse
-  (D9, D45).
-- **First-use tips**: a pulse and one line on a button, a few per launch
-  (D41).
+## Part 1. Using the app
+Plain words for any reader. Each lesson has steps, pictures, the exact rules
+and something to try.
 
-## 3. Settings, top to bottom (D62, D80)
-Language · Daily reminder (one a day, eases off after 3 skipped days, stops
-after 7, D59) · Light or dark · Sanskrit reading: Spoken (default) or
-Chanted (D39) · Soft background sound (tanpura) and volume (D43) · Download
-all audio · Reading mode (Simple / Full) · Reading path · **Advanced**
-(chapter audio on Wi-Fi only or mobile data too, open on today's verse,
-always full Sanskrit, roman letters, show tips, delete downloaded audio) ·
-the promise line · About the texts · Privacy policy (D89) · Version.
+| | Lesson | What is in it |
+|---|---|---|
+| 1 | [First launch](guide/01-first-launch.md) | Language, view, what you start with |
+| 2 | [Map of the app](guide/02-map-of-the-app.md) | Every screen, how to get there, where Back goes |
+| 3 | [Simple view and Full view](guide/03-simple-and-full.md) | What each has, switching |
+| 4 | [The daily verse](guide/04-daily-verse.md) | How it is chosen, when it changes |
+| 5 | [The verse screen, part by part](guide/05-the-verse-screen.md) | Every button and line |
+| 6 | [Swiping, arrows and Next](guide/06-swiping.md) | What moves and where it leads |
+| 7 | [Chapters, passages, two paths](guide/07-chapters-and-paths.md) | Finding your way in the book |
+| 8 | [Languages and translations](guide/08-languages-and-translations.md) | Sanskrit, Faithful, Plain, 1922 |
+| 9 | [Text size and comfort](guide/09-text-size-and-comfort.md) | A+, pinch, dark mode, accessibility |
+| 10 | [The pictures](guide/10-pictures.md) | Where they come from |
+| 11 | [Listen](guide/11-listen.md) | What plays, what stops it, every message |
+| 12 | [Player, downloads, offline](guide/12-player-and-downloads.md) | Outside the app; Wi-Fi and mobile data |
+| 13 | [Search](guide/13-search.md) | By number, by word |
+| 14 | [Favourites](guide/14-favourites.md) | Keeping verses |
+| 15 | [Share a verse](guide/15-share.md) | As a picture |
+| 16 | [Feelings and help](guide/16-feelings-and-help.md) | Verses for a hard day, helplines |
+| 17 | [Progress](guide/17-progress.md) | The wheel and the week |
+| 18 | [The daily reminder](guide/18-reminder.md) | On, off, and why it goes quiet |
+| 19 | [Every setting](guide/19-settings.md) | In order, with first values |
+| 20 | [Tips and updates](guide/20-tips-and-updates.md) | Small hints, new versions |
+| 21 | [Privacy](guide/21-privacy.md) | What is kept, what leaves the phone |
+| 22 | [When something is not right](guide/22-troubleshooting.md) | What you see, why, what to do |
 
-## 4. Listen
-- Plays the Sanskrit, then the meaning in the chosen language, with the
-  tanpura under it; the words light up as they are read (D82).
-- Voices: Sanskrit spoken by Aryan or chanted by Vagdhenu, English and
-  Hindi by Indic Parler, Bengali in your own voice through IndicF5 (D31,
-  D39, D40). Every file -16 LUFS, peak -1.5 dB, checked before upload (D38).
-- Audio is never in the app. The first Listen fetches that verse, then the
-  chapter's pack in the background, and keeps it offline (D42, D74).
-- Keeps playing after you leave the app, with the player in the
-  notification shade and on the lock screen (D47, D90, D91).
+## Part 2. Running the app
+For the owner. Not needed to use the app, and to be left out of a public
+user guide.
 
-## 5. A release, from code to testers
-1. Every change goes through a pull request. App PRs must add one plain
-   line per change under "Unreleased" in `docs/CHANGELOG.md` (max 500
-   characters in all, no em dashes, D32) and update STATUS.md (D49).
-2. Checks on the PR: tests, the UI guard (design lock + golden pictures,
-   D27) and the notes check. Visual changes need your OK in chat on
-   before/after pictures before merging.
-3. Before a build: a department-head review of main and a walkthrough on a
-   release build, including the phone's player in the shade and lock
-   screen. The emulator robot (D53) for builds with many visual changes.
-4. Build: GitHub, Actions tab, **Build Play bundle**, Run workflow on main.
-   It names the version (D28), signs the .aab, files the notes, tags it and
-   writes "Latest build" in STATUS.md.
-5. Upload: download the .aab from that run and upload it in Play Console
-   (Closed testing, Alpha), pasting the notes. Notes are cumulative since
-   the last code you uploaded. Google reviews, then testers get it, and the
-   app shows "a new version is ready" (D19).
-6. Play forms that need you: the foreground service declaration for Listen
-   (a short video of Listen playing with its player) and Data safety must
-   match what the app does.
+| | Page | What is in it |
+|---|---|---|
+| 1 | [Why it is the way it is](guide/owner-1-why.md) | The reasons, by subject, with decision numbers |
+| 2 | [Changing and releasing it](guide/owner-2-releases.md) | From an idea to phones; audio; texts; this manual |
+| 3 | [Where things live](guide/owner-3-where-things-live.md) | Accounts, folders, code, saved values |
+| 4 | [Not built, left over, not checked](guide/owner-4-not-built-and-unchecked.md) | Plans and honest gaps |
+| | [Coverage](guide/coverage.md) | Every screen, text, value and decision, and its lesson |
 
-## 6. Where things live (names only, no secrets)
-| What | Where |
-|---|---|
-| Code and docs | GitHub `NabarunCode/shashwat`, branch `main` (public, D67) |
-| Upload key (signs the .aab) | a private folder on your PC; on GitHub only as repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_STORE_PASSWORD` (D13). Google holds the real app signing key. |
-| Play Console | the app's own Google account, developer "Shashwat App" (D6) |
-| Audio files | Cloudflare R2 bucket `shashwat-audio`, private, behind a free Worker on workers.dev (D42, D74). Free plan only, never billed. Its keys: on your PC and as Worker secrets, never in the repo. |
-| Audio renders | a private Hugging Face dataset on your account |
-| Privacy policy | inside the app (Settings), and a hosted page linked in Play Console; text in `store/privacy-policy.md` |
-| Pictures | bundled in the app (`assets/`), 108 cards + 90 chapter murals (D26) |
-
-## 7. Rules we keep
+## Rules we keep
 - **The promise**: free, no ads, no account, no tracking, offline reading.
-  Tips may come after launch only, through Play Billing, unlocking nothing.
-- **Content**: Sanskrit, our own translations, public domain only; never a
-  modern copyrighted translation or commentary (D5). The app's own picks
-  never show a verse that can hurt read alone (D88).
-- **Quality** (D50): right on the first pass; judge by real screens and
-  touch; Simple and Full behave alike; test edge cases; never let you be
-  the one to find a flaw. Performance over features (D86).
-- **Testing** (23 Dec): for each feature, first list what users expect
-  from any good app of that kind, including outside the app (notification
-  shade, lock screen, headphones), then test against that list. Say plainly
-  what was not checked on a real phone.
-- **UI**: no visual change without your OK on before/after pictures; an
-  approved size never changes by accident (D27).
-- **Money**: nothing may ever be charged to your card (Cloudflare free plan
-  only, D42). Flag anything that costs tokens or money.
-- **Docs**: every decision logged in DECISIONS.md the same day; replaced
-  entries carry a "Now:" line.
-
-## 8. Decided but not built yet
-- **Continuous listening** (D93, after launch): a Settings toggle, off by
-  default; "Listen to this chapter" on the chapter page; page and picture
-  follow the audio; tanpura with no gaps; a progress bar for the whole
-  session. The Daily verse plays one verse only; Listen stops at the end
-  of a chapter unless a timer runs. Still open: downloading the whole
-  chapter on mobile data (see D93).
-- **Play on with a sleep timer**: designed 19 Dec, held by you until after
-  launch.
-- **Tips** (₹100 / ₹500 / ₹1,000): after launch only.
-- Picture-card collection and recall game; Word and Everyday modes;
-  Faithful Hindi and Bengali; your mother's review of all three languages.
+- **Quality** (D50): right the first time, judged on real screens; Simple and
+  Full behave alike; speed before features (D86).
+- **Before testing a feature**, list what people expect of any good app of its
+  kind, also outside the app, and test against that list. Say plainly what was
+  not checked on a real phone.
+- **Nothing visible changes** without your OK on before and after pictures (D27).
+- **Nothing is ever charged** to your card (D42).
+- **This repo is public**: no keys, passwords, private addresses or tester names.
