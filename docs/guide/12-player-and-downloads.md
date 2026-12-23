@@ -26,7 +26,8 @@ chapter is long, your phone may cut it short.
 | **Next** | Reads the next verse. When you return to the app, its page has moved to that verse too. |
 | **Previous** | Starts the verse from the beginning. If you tap it within the first 3 seconds of a verse, it goes to the verse before. |
 
-At the first verse of a list there is no Previous, and at the last there is no Next.
+At the first verse of the Gita, or of a list such as your Favourites, there is no Previous
+button. At the last one there is no Next button.
 
 To remove the player, tap Pause and then swipe it away in your notifications.
 

@@ -1,8 +1,8 @@
 # Owner 4. Not built yet, left over, and not checked
 
 This page is an honest list of what the app does not have yet, what is left over in its code, and
-what nobody has checked. It was written on 23 December 2026 from the code on `main`. The app was
-then at code 40, version 1.1.62.
+what nobody has checked. It was written on 23 December 2026 from the code on `main`. The newest
+build was then code 42, version 1.1.65.
 
 ## Decided, but not in the app yet
 
