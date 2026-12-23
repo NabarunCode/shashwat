@@ -34,10 +34,26 @@ List<int> opus(int ms) {
   ];
 }
 
+/// A server with audio files of these lengths in ms.
+Map<String, List<int>> opusServer(Map<String, int> lengths) {
+  final files = {for (final e in lengths.entries) e.key: opus(e.value)};
+  files['manifest.json'] = utf8.encode(
+    jsonEncode({
+      'files': {
+        for (final e in files.entries)
+          e.key: [e.value.length, AudioStore.shortHash(e.value)],
+      },
+    }),
+  );
+  return files;
+}
+
 /// A backend with a position, moved by the test.
 class SeekBackend extends FakeBackend implements AudioSeeking {
   SeekBackend() : super(verseLength: Duration.zero);
-  final ended = Completer<void>();
+
+  /// Completed by the test when the verse has played.
+  var ended = Completer<void>();
   late void Function(int) item;
   @override
   var place = (index: 0, position: Duration.zero);
@@ -48,6 +64,8 @@ class SeekBackend extends FakeBackend implements AudioSeeking {
   @override
   Future<void> play(List<QueueItem> items, void Function(int) onItem) {
     item = onItem;
+    ended = Completer<void>();
+    at(0, 0);
     onItem(0);
     return ended.future;
   }
@@ -120,18 +138,10 @@ void main() {
   test('the progress bar covers the verse and can be dragged (D92)', () async {
     Duration ms(int n) => Duration(milliseconds: n);
     final backend = SeekBackend();
-    final files = {
-      'sa-spoken/02/2.47.opus': opus(8000),
-      'en/02/2.47.opus': opus(12000),
-    };
-    files['manifest.json'] = utf8.encode(
-      jsonEncode({
-        'files': {
-          for (final e in files.entries)
-            e.key: [e.value.length, AudioStore.shortHash(e.value)],
-        },
-      }),
-    );
+    final files = opusServer({
+      'sa-spoken/02/2.47.opus': 8000,
+      'en/02/2.47.opus': 12000,
+    });
     final listen = ListenController(
       store: AudioStore(root: tmp, fetcher: FakeFetcher(files)),
       backend: backend,
@@ -178,6 +188,52 @@ void main() {
     await session.stop();
     await run;
     expect(listen.verseLength, isNull);
+  });
+
+  test('the next verse on the page starts its own bar (D92)', () async {
+    final backend = SeekBackend();
+    final listen = ListenController(
+      store: AudioStore(
+        root: tmp,
+        fetcher: FakeFetcher(
+          opusServer({
+            'sa-spoken/02/2.47.opus': 8000,
+            'en/02/2.47.opus': 12000,
+            'sa-spoken/02/2.48.opus': 5000,
+            'en/02/2.48.opus': 6000,
+          }),
+        ),
+      ),
+      backend: backend,
+      chapterVerseIds: (_) => ['2.47', '2.48'],
+    );
+    final session = ListenMediaSession(
+      listen,
+      titleFor: (id) => 'Verse $id',
+      appLine: () => 'Shashwat',
+      artFor: (id) async => Uri.file('/$id.webp'),
+    );
+    final run = listen.toggle(
+      [verse('2.47'), verse('2.48')],
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = false,
+    );
+    while (session.playbackState.value.systemActions.isEmpty ||
+        listen.versePosition == Duration.zero) {
+      backend.at(2, 11900);
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    backend.ended.complete();
+    while (session.mediaItem.value!.artUri != Uri.file('/2.48.webp')) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    final item = session.mediaItem.value!;
+    expect(item.title, 'Verse 2.48');
+    // It opens with the pause after the verse before.
+    expect(item.duration, const Duration(milliseconds: 12000));
+    expect(session.playbackState.value.updatePosition, Duration.zero);
+    await session.stop();
+    await run;
   });
 
   test('a file that is not Ogg Opus has no length, and no bar', () async {

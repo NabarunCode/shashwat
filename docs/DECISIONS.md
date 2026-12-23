@@ -1665,5 +1665,11 @@ Updates D47.
   ones.
 - Later, a longer session (play on, on hold) can report its own total
   through the same `verseLength`, `versePosition` and `seek`.
-- Checks: test/media_session_test.dart; tools/player_test.sh drags the bar
-  on Android 13 and 16.
+- Why the tests missed it: they pressed only the buttons we had listed, and
+  nobody compared the player with what any audio player does. Our own
+  pictures of it had no moving bar either.
+- Checks: test/media_session_test.dart; on Android 13 and 16,
+  tools/player_test.sh now fails if the bar has no length, stands still or
+  can't be dragged, and tests the headset and Bluetooth buttons, a call,
+  headphones pulled out, the next verse's bar and name, and swiping the app
+  away.
