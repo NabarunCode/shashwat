@@ -139,3 +139,78 @@ class ContinuousSwitch extends StatelessWidget {
     );
   }
 }
+
+const _btn = {
+  ContentLanguage.en: '18 min',
+  ContentLanguage.hi: '18 मिनट',
+  ContentLanguage.bn: '১৮ মিনিট',
+};
+
+/// Listen while playing on: time left in the label, the session along the
+/// bottom edge, and a separate moon part at the end for the sleep timer.
+class PlayingOnButton extends StatelessWidget {
+  const PlayingOnButton({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final fg = Theme.of(context).colorScheme.surface;
+    final radius = BorderRadius.circular(16);
+    return SizedBox(
+      height: 56,
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Material(
+          color: Palette.teal,
+          child: Stack(children: [
+            Row(children: [
+              Expanded(
+                child: InkWell(
+                  onTap: () {},
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(Icons.pause_rounded, size: 24, color: fg),
+                          const SizedBox(width: 6),
+                          Text(_btn[AppScope.language(context)]!,
+                              maxLines: 1,
+                              style: TextStyle(
+                                  fontFamily: bodyFontOf(context),
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: fg)),
+                        ]),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Container(width: 1.5, height: 32, color: fg.withValues(alpha: 0.45)),
+              InkWell(
+                key: const ValueKey('sleep-timer'),
+                onTap: () {},
+                child: SizedBox(
+                  width: 48,
+                  height: 56,
+                  child: Icon(Icons.bedtime_outlined, size: 24, color: fg),
+                ),
+              ),
+            ]),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: LinearProgressIndicator(
+                value: 0.14,
+                minHeight: 4,
+                color: fg,
+                backgroundColor: fg.withValues(alpha: 0.25),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}

@@ -64,6 +64,32 @@ void main() {
       await listen.stop();
       tmp.deleteSync(recursive: true);
     });
+    testWidgets('4-simple-$tag', (t) async {
+      await loadAppFonts();
+      PlayOnProto.on = after;
+      final tmp = Directory.systemTemp.createTempSync('po');
+      final listen = ListenController(
+        store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles([
+          for (final s in ['sa-spoken', 'bn']) '$s/02/2.47.opus',
+        ]))),
+        backend: FakeBackend(verseLength: const Duration(seconds: 30)),
+        chapterVerseIds: (_) => ['2.47'],
+      );
+      await startApp(t, Phone.small, readerPrefs(mode: 'simple', lang: 'bn', dark: false),
+          pixelRatio: 2, listen: listen);
+      await t.runAsync(() async {
+        await t.tap(find.byKey(const ValueKey('listen-button')).last);
+        await Future<void>.delayed(const Duration(milliseconds: 600));
+      });
+      for (var i = 0; i < 20 && listen.status != ListenStatus.playing; i++) {
+        await t.pump(const Duration(milliseconds: 200));
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      }
+      await settle(t);
+      await snap(t, '4-simple-$tag');
+      await listen.stop();
+      tmp.deleteSync(recursive: true);
+    });
     testWidgets('2-chapter-$tag', (t) async {
       await loadAppFonts();
       PlayOnProto.chapterButton = after;

@@ -795,7 +795,7 @@ class VerseControls extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [const SessionLine(), row],
+      children: [row],
     );
   }
 }

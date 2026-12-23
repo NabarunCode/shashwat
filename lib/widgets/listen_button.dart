@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'play_on.dart';
 import '../audio/listen_controller.dart';
 import '../data/models.dart';
 import '../state/scope.dart';
@@ -28,6 +29,7 @@ class ListenButton extends StatelessWidget {
     // a tap carries on.
     final paused =
         active && listen.status == ListenStatus.playing && listen.paused;
+    if (PlayOnProto.on && playing && big) return const PlayingOnButton();
     final iconSize = big ? 24.0 : 20.0;
     final radius = BorderRadius.circular(big ? 16 : 14);
     final button = OutlinedButton.icon(
