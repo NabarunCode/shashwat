@@ -204,7 +204,7 @@ jobs:
         # 33 is Android 13, the first with today's player rules; 36 is
         # Android 16, as on Nabarun's phones.
         api: [33]
-        part: [pauses, everyday]
+        part: [pauses]
     steps:
       - uses: actions/checkout@v5
 

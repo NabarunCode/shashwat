@@ -72,7 +72,7 @@ abstract interface class AudioSeeking {
 class JustAudioBackend implements AudioBackend, AudioPositions, AudioSeeking {
   // TEMPORARY
   JustAudioBackend() {
-    Timer.periodic(const Duration(milliseconds: 500), (_) {
+    Timer.periodic(const Duration(milliseconds: 250), (_) {
       final b = _bed;
       // ignore: avoid_print
       print(

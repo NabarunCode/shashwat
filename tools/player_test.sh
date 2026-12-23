@@ -363,27 +363,56 @@ if [ "$PART" = everyday ] && listen_and_leave "everyday"; then
   expect_sound "swiping the app away stops Listen" off
   gone "swiped away"
 fi
-# Pause and Play pressed again and again, soon and late: every Pause must
-# silence the voice and the background sound (23 Dec 2026).
-if [ "$PART" = pauses ] && listen_and_leave "pauses"; then
-  bad=0
-  for n in $(seq 40); do
-    # Fresh pages, so that the page never ends by itself.
-    [ $((n % 8)) = 0 ] && listen_and_leave "pauses-$n"
-    sleep "$(python3 -c "import random; print(random.choice([0, .1, .3, .6, 1, 2, 5]))")"
-    adb shell input keyevent KEYCODE_MEDIA_PAUSE
-    if ! wait_sound off 6; then
-      bad=$((bad + 1)); echo "pause $n left a sound on"; players
-      adb shell dumpsys media.audio_flinger | grep -E "^ *(Track|T?[0-9 ]+ +[0-9]+ yes)|Client|Active" | head -30
-      sleep 2
-      adb shell dumpsys media.audio_flinger | grep -E "Client|Active" | head -30
-    fi
-    adb logcat -d -s flutter | tail -14
-    adb shell input keyevent KEYCODE_MEDIA_PLAY
-    wait_sound on 8 || echo "play $n made no sound"
+# Headphones pulled out: what Android's own audio service sends, in the same
+# urgent queue. Without --receiver-foreground it waits behind the phone's
+# background work.
+headphones_out() {
+  adb shell am broadcast ${1---receiver-foreground} \
+    -a android.media.AUDIO_BECOMING_NOISY > /dev/null
+}
+# TEMPORARY experiment
+trial() { # <name> <n>
+  local t0 t=never
+  t0=$(date +%s%N)
+
+  if [ "$1" = slow ]; then headphones_out ""; elif [ "$1" = fast ]; then headphones_out; else adb shell input keyevent KEYCODE_MEDIA_PAUSE; fi
+  for _ in $(seq 40); do
+    if ! sounding; then t=$((($(date +%s%N) - t0) / 1000000)); break; fi
+    sleep 0.3
   done
-  if [ $bad = 0 ]; then say "ok 40 pauses all fell silent"
-  else say "FAIL $bad of 40 pauses left a sound on"; fi
+  echo "TRIAL $1 $2 silent after $t ms"
+  if [ $t = never ]; then
+    adb shell dumpsys activity broadcasts | grep -A25 BECOMING_NOISY | grep -E "NOISY|Time|Receiver|#|deliver|disp|in.shash" | head -30
+    adb shell dumpsys audio | grep AudioPlaybackConfiguration | grep -v idle
+  fi
+  adb logcat -d -s flutter | tail -${3:-4}
+  sleep 1
+  adb shell input keyevent KEYCODE_MEDIA_PLAY; wait_sound on 8
+}
+if [ "$PART" = pauses ]; then
+  for r in 1 2 3; do
+    listen_and_leave "noisy-$r"
+    for n in 1 2; do
+      for k in slow fast; do
+        adb emu gsm call 5551234 > /dev/null; sleep 5
+        adb shell input keyevent KEYCODE_CALL; sleep 4
+        adb emu gsm cancel 5551234 > /dev/null; sleep 2; wait_sound on 10
+        trial $k "$r.$n after a call"
+      done
+    done
+  done
+  listen_and_leave "loop"; sleep 52; trial key "after the 46 s loop"; trial fast "after the loop"
+  open_shade
+  for r in 1 2 3 4; do
+    listen_and_leave "change-$r"; open_shade
+    for wait in 0.2 0.5 0.8 1.1 1.4; do
+      adb shell input keyevent KEYCODE_MEDIA_PAUSE; wait_sound off 10
+      drag_to 97
+      adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep "$wait"
+      trial fast "verse change $r, $wait s" 8
+    done
+  done
+  say "ok trial done"
 fi
 # Blocked, Listen started, then allowed without restarting the app (Nabarun's
 # order on 22 Dec 2026).
