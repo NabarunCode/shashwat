@@ -1237,6 +1237,25 @@ before/after pictures, he chose "Yes, every verse screen" (decision card).
   allow-list gains one line: the view link shows the same verse on purpose.
 - Updates D44 and D55.
 
+### D93. Continuous listening: planned for after launch, not built (23 Dec 2026)
+Nabarun, 23 Dec, brainstorming for after the public launch. Agreed so far:
+- "Listen continuously", a Settings switch, off by default.
+- Announced by a first-use tip (D41), with at most 2 tips per launch.
+- "Listen to this chapter" on the chapter page, because a Settings switch
+  is easy to miss.
+- While it plays on, the page and its picture move to the next verse
+  without stopping the audio.
+- The tanpura keeps playing between verses, with no dead silence; if the
+  next verse is slow to download, the tanpura covers the wait.
+- A moving progress bar with time played and time left for the whole
+  session, in the notification and on the lock screen.
+- The Daily verse plays its one verse only (his "yes", 23 Dec).
+- With the switch on, Listen stops at the end of the chapter, unless a
+  timer is running (his "I agree", 23 Dec).
+Still open: whether "Listen to this chapter" downloads the whole chapter
+on mobile data too (proposed, not decided). Real-screen pictures in both views and on
+both paths before any build.
+
 ## Pending (not locked)
 - On-device build route (how test APKs are built on the PC).
 
@@ -1677,6 +1696,11 @@ Updates D47.
   Knowledge and Action". Single verses have no names. "Shashwat · Bhagavad
   Gita" stays on its own line. Whether a long title scrolls is up to the
   phone.
+- On Google's own Android 13 and 16 a long title does not scroll; it is cut:
+  "Verse 11.33 · The Vision of the Cosmi…". Nabarun saw this in a video and
+  approved the chapter's name all the same (23 Dec).
+- Two updates sent to the phone's player close together could arrive in the
+  wrong order and lose the verse's length, so they are spaced 300 ms apart.
 - Why the tests missed it: they pressed only the buttons we had listed, and
   nobody compared the player with what any audio player does. Our own
   pictures of it had no moving bar either.
