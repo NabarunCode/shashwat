@@ -83,6 +83,11 @@ listen_and_leave() {
   adb shell cmd statusbar collapse
   adb shell am force-stop $PKG
   today=$(adb shell date +%Y-%m-%d | tr -d '\r')
+  # Off unless a check says otherwise. Kept out of the here-document: there,
+  # bash drops the quotes inside ${...:-...}, and Android then can't read
+  # the file at all (the app opens on its first-launch screen).
+  local extra='    <boolean name="flutter.listen_continuously" value="false" />'
+  extra=${EXTRA_PREFS:-$extra}
   cat > /tmp/player-prefs.xml <<XML
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
@@ -93,7 +98,7 @@ listen_and_leave() {
     <string name="flutter.simple_day">$today</string>
     <boolean name="flutter.swipe_hint_seen" value="true" />
     <boolean name="flutter.listen_on_reset" value="true" />
-${EXTRA_PREFS:-    <boolean name="flutter.listen_continuously" value="false" />}
+${extra}
 </map>
 XML
   owner=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')
