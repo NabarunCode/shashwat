@@ -34,6 +34,8 @@ Future<ListenController> _start(
     'swipe_hint_seen': true,
     ...readerPrefs(mode: mode, lang: 'en', dark: false),
     'listen_continuously': ?playsOn,
+    // The one-time reset (D99) has run.
+    'listen_on_reset': true,
   });
   final state = AppState(
     await SharedPreferences.getInstance(),

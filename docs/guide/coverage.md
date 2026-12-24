@@ -254,3 +254,4 @@ has no entry there yet.
 | D96. The "Download all audio" bar shows what is done | [12](12-player-and-downloads.md) |
 | D97. Listen keeps Android's protection during a call | [12](12-player-and-downloads.md) |
 | D98. "Listen continuously" is on by default | [11](11-listen.md), [19](19-settings.md), [20](20-tips-and-updates.md) |
+| D99. "Listen continuously" switched on once for everyone | [11](11-listen.md) |

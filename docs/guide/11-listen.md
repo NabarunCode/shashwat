@@ -83,15 +83,17 @@ like a chapter of an audiobook. There are two ways to start this.
   The rest of the chapter then downloads in the background, on mobile data too,
   so that the next verses are ready in time.
 - **Listen continuously**, a switch in Settings, makes every Listen button play
-  on. It is on when you install the app (D98); if you set it yourself, the app
-  keeps your choice. When it is on, the app downloads the whole chapter on
+  on. It is on when you install the app (D98). When the app is updated to the
+  version after code 44, it is switched on once for everyone, also if you had
+  turned it off (D99); after that, the app keeps whatever you choose. When it is on, the app downloads the whole chapter on
   Wi-Fi, and only the next 3 verses at a time on mobile data, unless you allow
   mobile data under Advanced.
 
 After you have listened to a verse to the end at least once, a tip appears once
 above the Listen button: "Listen plays on, verse after verse, to the end of the
 chapter. You can turn this off in Settings." It never appears again, never while
-a verse is playing, and not at all if you have set the switch yourself.
+a verse is playing, and not at all if you have set the switch yourself since
+that update.
 
 <img src="img/listen-on.jpg" width="230" alt="The Listen button shows a pause icon with 8 min, numbered 1, and a moon, numbered 2"> <img src="img/listen-timer.jpg" width="230" alt="The sheet When should Listen stop?">
 

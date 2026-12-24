@@ -145,7 +145,7 @@ class _SimpleHomeState extends State<SimpleHome> {
   Widget build(BuildContext context) {
     final state = AppScope.state(context);
     final library = AppScope.library(context);
-    final today = library.today(state.now);
+    final today = library.today(state.simpleNow);
     final last = state.lastVerseId;
     // A new day starts on today's verse, the last one offered as
     // "Continue at 4.5" (D76).
@@ -222,7 +222,7 @@ class _SimpleHomeState extends State<SimpleHome> {
     final hasNext = index < pages.length - 1;
     final locale = Localizations.localeOf(context).toLanguageTag();
     // Short form so the date always fits on one line ("Tue, 8 Dec").
-    final date = DateFormat('EEE, d MMM', locale).format(state.now);
+    final date = DateFormat('EEE, d MMM', locale).format(state.simpleNow);
 
     /// A swipe or button moved the pager to [i]: save it straight away, so
     /// the next flick is never waiting for the last one to settle.
@@ -827,7 +827,7 @@ Widget _toFullLink(BuildContext context) => ViewLink(
 /// Simple to Full, from the link or Settings (D78): the verse Simple shows
 /// opens as Full's verse page unless it is today's daily item.
 void simpleToFull(AppState state, VerseLibrary library) {
-  final today = library.today(state.now);
+  final today = library.today(state.simpleNow);
   final last = state.lastVerseId;
   final shown = state.continueFrom != null || last == null ? null : last;
   state.fullOpensAt =

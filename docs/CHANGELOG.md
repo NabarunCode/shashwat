@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- "Listen continuously" is switched on once for everyone with this update. You can still turn it off in Settings, and the app keeps your choice after that.
+- Listen playing past midnight no longer makes Simple view jump to the next day's verse.
 
 ## 1.1.70 (code 44), 23 Dec 2026
 - "Listen continuously" is now on from the start: Listen plays on to the end of the chapter. You can turn it off in Settings. On mobile data, Listen now fetches only the next few verses, as it should.
