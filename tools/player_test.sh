@@ -92,7 +92,7 @@ listen_and_leave() {
     <string name="flutter.last_verse">${2:-4.25}</string>
     <string name="flutter.simple_day">$today</string>
     <boolean name="flutter.swipe_hint_seen" value="true" />
-    <boolean name="flutter.listen_on_reset" value="true" />
+$( [ -n "${NO_RESET:-}" ] || echo '    <boolean name="flutter.listen_on_reset" value="true" />')
 ${EXTRA_PREFS:-    <boolean name="flutter.listen_continuously" value="false" />}
 </map>
 XML
@@ -581,6 +581,39 @@ if gaps:
     print(("ok" if max(gaps) < 3 else "FAIL") + f" continuous: longest gap {max(gaps):.1f} s")
 PY
   fi
+fi
+# Release check (D98): with no saved switch, as on a fresh install or an
+# update from code 43 where it was never touched, Listen plays on; switched
+# off, Listen stops after one verse.
+if [ "$PART" = continuous ]; then
+  EXTRA_PREFS=''
+  if listen_and_leave "default-on" 2.23; then
+    v1=$(verse_shown); v2=$v1; end=$((SECONDS + 120))
+    while [ $SECONDS -lt $end ] && [ "$v2" = "$v1" ]; do sleep 2; v2=$(verse_shown); done
+    if [ "$v2" != "$v1" ] && sounding; then say "ok default on: $v2 follows $v1 by itself, still sounding"
+    else say "FAIL default on: stayed on '$v1'"; fi
+  fi
+  EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="false" />'
+  if listen_and_leave "switched-off" 2.23; then
+    v1=$(verse_shown)
+    if wait_sound off 120; then
+      sleep 10
+      v2=$(verse_shown)
+      if sounding; then say "FAIL switched off: sound came back after the verse ($v2)"
+      elif [ "$v2" = "$v1" ]; then say "ok switched off: stopped after $v1, did not go on"
+      else say "FAIL switched off: moved on to $v2"; fi
+    else say "FAIL switched off: still sounding after 120 s"; fi
+  fi
+  # D99: an update from code 43 with the switch saved as off, before the
+  # one-time reset: the first open turns it on.
+  EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="false" />'
+  if NO_RESET=1 listen_and_leave "update-from-43-off" 2.23; then
+    v1=$(verse_shown); v2=$v1; end=$((SECONDS + 120))
+    while [ $SECONDS -lt $end ] && [ "$v2" = "$v1" ]; do sleep 2; v2=$(verse_shown); done
+    if [ "$v2" != "$v1" ] && sounding; then say "ok update from 43, saved off: $v2 follows $v1 by itself (switched on once)"
+    else say "FAIL update from 43, saved off: stayed on '$v1'"; fi
+  fi
+  EXTRA_PREFS=''
 fi
 # A film of the longest title, with Next pressed, to see it on a phone.
 if [ "$PART" = buttons ] && listen_and_leave "film" 11.33; then
