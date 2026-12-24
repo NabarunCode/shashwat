@@ -23,6 +23,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For the update after code 45: the Daily verse plays on for 5 minutes
+  (D101), tanpura carrying on between verses; merged (PR 112).
 - For the build after code 45: Listen waits for a lost connection instead of
   skipping verses, stays paused on a swipe, follows its Settings switch at
   once, and stops when a passage is opened over it (D102). Tests only, not

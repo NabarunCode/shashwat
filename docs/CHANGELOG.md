@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- The verse of the day now plays on for 5 minutes, verse after verse. Tap the moon to choose 10, 15, 30 minutes or an hour.
 - If the connection drops while Listen plays on, it now waits on its verse and tries again, instead of skipping verses.
 - Listen stays paused when you move to another verse, and stops after the verse playing if you turn off "Listen continuously".
 

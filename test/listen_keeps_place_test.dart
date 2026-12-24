@@ -64,6 +64,7 @@ void main() {
     Duration verse = const Duration(seconds: 2),
     Duration wait = const Duration(minutes: 1),
     String at = '2.47',
+    bool daily = false,
   }) async {
     final tmp = Directory.systemTemp.createTempSync('keeps-place');
     addTearDown(() => tmp.deleteSync(recursive: true));
@@ -82,13 +83,12 @@ void main() {
       waitForNetwork: wait,
       retryEvery: const Duration(milliseconds: 500),
     );
-    state = await startApp(
-      t,
-      Phone.normal,
-      readerPrefs(mode: mode, lang: 'en', dark: false),
-      listen: listen,
-    );
-    if (mode == 'full') {
+    state = await startApp(t, Phone.normal, {
+      ...readerPrefs(mode: mode, lang: 'en', dark: false),
+      // Another day, so Simple opens on today's verse (D76).
+      if (daily) 'simple_day': '2026-12-12',
+    }, listen: listen);
+    if (mode == 'full' && !daily) {
       unawaited(
         Navigator.of(t.element(find.byType(Scaffold).first)).push(
           MaterialPageRoute<void>(
@@ -167,6 +167,30 @@ void main() {
       await tick(t, 5);
       expect(listen.paused, isFalse);
       expect(voice.heard, ['2.47', '2.48']);
+      await end(t);
+    });
+  }
+
+  // The daily verse plays on by a 5 minute timer (D101); Full's daily list
+  // has no end, so a lost connection there used to be able to flip on until
+  // the time was up.
+  for (final mode in ['simple', 'full']) {
+    testWidgets('$mode Daily verse: a lost connection waits on the next '
+        'verse, and only the timer or a minute ends it', (t) async {
+      await start(t, mode, daily: true);
+      expect(listen.timerChoice, 5);
+      // The next verses may be on the phone already: those still play.
+      server.offline = true;
+      await tick(t, 150);
+      final waiting = shown(t);
+      final heard = [...voice.heard];
+      expect(heard, isNot(contains(waiting)));
+      await tick(t, 80);
+      expect(shown(t), waiting);
+      expect(voice.heard, heard);
+      server.offline = false;
+      await tick(t, 15);
+      expect(voice.heard, [...heard, waiting]);
       await end(t);
     });
   }

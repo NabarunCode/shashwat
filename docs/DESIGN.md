@@ -525,7 +525,8 @@ copy in `docs/design/audio-plan.html`)
   gap and covers a slow download; it follows the reading path; stops at the
   chapter's end unless a timer runs (then it crosses chapters), or at the end
   of a list (Feelings, Favourites); the Daily verse, and today's verse in
-  Simple view, play one verse. The verse playing always finishes; the
+  Simple view, play on for 5 minutes into what Next shows, with a timer
+  sheet of 5/10/15/30/60 min and no chapter end (D101). The verse playing always finishes; the
   tanpura fades out over 3 s. Moving to another verse while playing on
   continues from there with the same timer; paused, it stays paused there.
   Without a connection it waits on its verse for up to 1 minute, then ends

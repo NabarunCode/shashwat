@@ -17,7 +17,7 @@ Bengali.*
 | "Swipe to see the next verse" | On the first verse you see |
 | "Tap here for bigger text, or spread two fingers on the verse" | In Simple view, after the tip about swiping. In Full view, from the third time you open the app, or after 30 seconds on the same verse. |
 | "Tap here to change the language: English, বাংলা, हिन्दी" | From the second time you open the app |
-| "Listen plays on, verse after verse, to the end of the chapter. You can turn this off in Settings." | Above the Listen button, after you have heard a verse to the end, while Listen continuously is on and you have never set the switch yourself. Not on today's verse in Simple view, which plays one verse only. ([Lesson 11](11-listen.md)) |
+| "Listen plays on, verse after verse. You can turn this off in Settings." | Above the Listen button, after you have heard a verse to the end, while Listen continuously is on and you have never set the switch yourself. Also on the verse of the day, which plays on for 5 minutes (D101). ([Lesson 11](11-listen.md)) |
 
 The tips are meant to help without disturbing you. None appears in the first 10
 seconds, or while a verse is being read aloud. You see at most one tip about a button

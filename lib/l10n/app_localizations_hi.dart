@@ -787,7 +787,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get listenContinuouslyHint =>
-      'एक के बाद एक श्लोक, अध्याय के अंत तक। बंद: हर बार एक श्लोक।';
+      'एक के बाद एक श्लोक: अध्याय के अंत तक, या आज के श्लोक से 5 मिनट। बंद: हर बार एक श्लोक।';
 
   @override
   String minutesLeft(String minutes) {
@@ -822,7 +822,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hintListenOn =>
-      'सुनें दबाने पर अध्याय के अंत तक एक के बाद एक श्लोक चलते रहते हैं। चाहें तो सेटिंग्स में बंद कर सकते हैं।';
+      'सुनें दबाने पर एक के बाद एक श्लोक चलते रहते हैं। चाहें तो सेटिंग्स में बंद कर सकते हैं।';
 
   @override
   String playerMinutesLeft(String minutes) {

@@ -115,6 +115,7 @@ class AppState extends ChangeNotifier implements ListenSettings {
     }
     return now;
   }
+
   DateTime get firstLaunch => _firstLaunch;
 
   /// Null until the person picks Simple or Full at first launch.

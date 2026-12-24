@@ -196,7 +196,17 @@ class _TodayTabState extends State<TodayTab> {
   /// Previous and Next on the phone's player (D92).
   List<Verse>? _turn(List<Verse> from, int by, {bool look = false}) {
     if (!mounted || !_pager.hasClients) return null;
-    final to = _chain.stepFrom(_pager, by, _base + _offset.value);
+    final here = _base + _offset.value;
+    if (look && from.isNotEmpty) {
+      // Looking ahead from a page not on screen (Listen fetching the next
+      // verses, D101): step from that page, not from the one shown.
+      for (var d = 1; d <= 8; d++) {
+        for (final i in [here + d, here - d]) {
+          if (_groupAt(i).first.id == from.first.id) return _groupAt(i + by);
+        }
+      }
+    }
+    final to = _chain.stepFrom(_pager, by, here);
     if (!look) _chain.turnTo(context, _pager, to);
     return _groupAt(to);
   }
@@ -474,6 +484,11 @@ class DailyControls extends StatelessWidget {
                   big: true,
                   group: library.groupOf(verse),
                   turn: turn,
+                  // Plays on through the daily list for 5 minutes (D101).
+                  playOn: const PlayOn(
+                    chapterStops: false,
+                    timer: ListenController.dailyTimer,
+                  ),
                 );
               },
             ),

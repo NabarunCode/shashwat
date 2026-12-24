@@ -131,10 +131,15 @@ While Listen plays on:
 The verse that is playing always finishes. Then the tanpura fades out softly over
 3 seconds, instead of stopping at once.
 
-The verse of the day plays its one verse only, in both views, because it is a
-verse picked for the day and not part of a reading. In Simple view, the same is
-true while today's verse is on the screen. From the next verse on, Listen plays
-on if the switch is on.
+On the verse of the day, in both views, Listen plays on for **5 minutes** (D101).
+It reads the day's verse, then whatever Next would show, and the tanpura keeps
+playing between them, also while the next verse downloads. In Full view that is
+the next verse in the daily list, which can be in another chapter; in Simple view
+it is the next verse on your reading path. The moon there offers "In 5 minutes",
+"In 10 minutes", "In 15 minutes", "In 30 minutes" and "In 1 hour", and no "At the
+end of the chapter", because the daily verse is not part of a chapter reading.
+The verse playing when the time is up still finishes. When the switch is off, the
+verse of the day plays its one verse, as every other verse does.
 
 ## When Listen stops, pauses or carries on
 
