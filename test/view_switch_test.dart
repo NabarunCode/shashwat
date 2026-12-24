@@ -4,6 +4,7 @@
 // the page end at big text, and Settings.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/screens/verse_screen.dart';
 import 'package:shashwat/state/app_state.dart';
 import 'package:shashwat/widgets/full_nav_bar.dart';
@@ -199,4 +200,37 @@ void main() {
       expect(showsNumber('4.5'), isTrue);
     });
   });
+
+  // Release probe, 24 Dec: midnight passed while Listen played in Simple
+  // view; Back showed the new day's verse while the old one still sounded.
+  test(
+    'midnight while Listen plays: Simple stays on its day until it ends',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'mode': 'simple',
+        'last_verse': '4.5',
+      });
+      var clock = DateTime(2026, 12, 23, 23, 59);
+      final state = AppState(
+        await SharedPreferences.getInstance(),
+        clock: () => clock,
+      );
+      final library = realLibrary;
+      final day1 = library.today(state.simpleNow).id;
+      state.simpleStartsToday(day1);
+      state.listening = true;
+      clock = DateTime(2026, 12, 24, 0, 1);
+      expect(library.today(state.simpleNow).id, day1);
+      state.simpleStartsToday(library.today(state.simpleNow).id);
+      expect(state.simpleDay, '2026-12-23');
+      var told = 0;
+      state.addListener(() => told++);
+      state.listening = false;
+      expect(told, greaterThan(0));
+      final day2 = library.today(state.simpleNow).id;
+      expect(day2, library.today(clock).id);
+      expect(state.simpleStartsToday(day2), day2 != '4.5');
+      expect(state.simpleDay, '2026-12-24');
+    },
+  );
 }

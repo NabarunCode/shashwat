@@ -42,6 +42,13 @@ class AppState extends ChangeNotifier implements ListenSettings {
         _prefs.setString(_kPath, ReadingPath.wisdom.name);
       }
     }
+    // Once, on the first open of the version that has this (D99, his call
+    // 24 Dec): "Listen continuously" goes back to on for everyone, also for
+    // a tester who had switched it off. Any choice made after that is kept.
+    if (!(_prefs.getBool(_kListenOnReset) ?? false)) {
+      _prefs.remove(_kListenOn);
+      _prefs.setBool(_kListenOnReset, true);
+    }
     _shownDay = today;
   }
 
@@ -89,12 +96,25 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kSanskritVoice = 'sanskrit_voice';
   static const _kBedOn = 'bed_on';
   static const _kListenOn = 'listen_continuously';
+  static const _kListenOnReset = 'listen_on_reset';
   static const _kListened = 'listened_count';
   static const _kBedVolume = 'bed_volume';
   static const _kReminderOn = 'reminder_on';
   static const _kReminderMinutes = 'reminder_minutes';
 
   DateTime get now => _clock();
+
+  /// The day Simple view shows: today, except while Listen still plays a
+  /// verse from before midnight (release probe, 24 Dec). Then the page,
+  /// its date and Back stay on that day until Listen ends.
+  DateTime get simpleNow {
+    final held = simpleDay;
+    if (_listening && held != null && held != todayKey) {
+      final d = DateTime.tryParse(held);
+      if (d != null) return DateTime(d.year, d.month, d.day, 12);
+    }
+    return now;
+  }
   DateTime get firstLaunch => _firstLaunch;
 
   /// Null until the person picks Simple or Full at first launch.
@@ -231,6 +251,11 @@ class AppState extends ChangeNotifier implements ListenSettings {
       simpleDay = day;
       continueFrom = null;
       return false;
+    }
+    // Midnight while Listen plays (release probe, 24 Dec): the page stays on
+    // the verse that is sounding; the new day starts once Listen ends.
+    if (simpleDay != day && _listening && simpleDay != null) {
+      return continueFrom != null;
     }
     if (simpleDay != day) {
       simpleDay = day;
@@ -481,7 +506,9 @@ class AppState extends ChangeNotifier implements ListenSettings {
     // Only the first-use hints care. Once every hint is seen, Listen
     // starting or stopping changes nothing on screen, so it no longer
     // rebuilds the app (perf audit, 11 Dec 2026).
-    if (hiding || anyHintPending) notifyListeners();
+    // Listen ended after midnight: Simple view moves to the new day now.
+    final heldDay = !v && simpleDay != null && simpleDay != todayKey;
+    if (hiding || anyHintPending || heldDay) notifyListeners();
   }
 
   bool hintSeen(HintKind k) =>

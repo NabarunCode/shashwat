@@ -141,7 +141,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `full_sanskrit`, `show_roman` | [5](05-the-verse-screen.md), [19](19-settings.md), [Owner 3](owner-3-where-things-live.md) |
 | `mobile_data`, `mobile_note_seen` | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | `sanskrit_voice`, `bed_on`, `bed_volume` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
-| `listen_continuously`, `listened_count` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
+| `listen_continuously`, `listen_on_reset`, `listened_count` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
 | `reminder_on`, `reminder_minutes` | [18](18-reminder.md), [Owner 3](owner-3-where-things-live.md) |
 | `last_verse` | [6](06-swiping.md), [Owner 3](owner-3-where-things-live.md) |
 | `favourites` | [14](14-favourites.md), [Owner 3](owner-3-where-things-live.md) |
@@ -254,3 +254,4 @@ has no entry there yet.
 | D96. The "Download all audio" bar shows what is done | [12](12-player-and-downloads.md) |
 | D97. Listen keeps Android's protection during a call | [12](12-player-and-downloads.md) |
 | D98. "Listen continuously" is on by default | [11](11-listen.md), [19](19-settings.md), [20](20-tips-and-updates.md) |
+| D99. "Listen continuously" switched on once for everyone | [11](11-listen.md) |

@@ -250,7 +250,7 @@ audio_service's icons; every release walkthrough checks the shade and lock
 screen. The player shows "Shashwat · Bhagavad Gita", the diya and the
 verse's picture (D91).
 Continuous listening (D93, built for code 43): Settings switch "Listen
-continuously" (on by default since D98; a reader's own setting kept) + one-time tip; "Listen to this chapter" on chapter
+continuously" (on by default since D98; switched on once for everyone on the first open after code 44, then the reader's choice is kept, D99) + one-time tip; "Listen to this chapter" on chapter
 pages (whole chapter, mobile data too); plays on with the page and picture,
 tanpura without gaps, fades out; stops at chapter end unless a timer
 (15/30/60 min, moon on the Listen button) runs; Daily verse one verse;
@@ -276,6 +276,10 @@ no lesson, or a broken link or picture, fails.
 "Listen continuously" on by default (D98, next release after code 43):
 the tip says it can be turned off; on mobile data a tap fetches only the
 next 3 verses (no chapter packs).
+One-time switch-on (D99, 24 Dec): the first open of the version after
+code 44 sets "Listen continuously" back to on for everyone (saved value
+`listen_on_reset`); Simple view stays on its day while Listen plays past
+midnight.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

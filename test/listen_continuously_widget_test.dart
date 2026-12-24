@@ -104,6 +104,7 @@ void main() {
     await startApp(t, Phone.small, {
       ...readerPrefs(mode: 'simple', lang: 'en', dark: false),
       'listen_continuously': false,
+      'listen_on_reset': true,
     }, listen: listen);
     await t.runAsync(() async {
       await t.tap(find.byKey(const ValueKey('listen-button')).last);
@@ -204,6 +205,45 @@ void main() {
     await t.pumpAndSettle();
   });
 
+  // D99 (his call, 24 Dec): on the first open of the new version the switch
+  // goes back on for everyone, once; a choice made after that is kept.
+  test(
+    'one-time reset: on after the update, then the reader decides',
+    () async {
+      // A tester on code 43 who had switched it off.
+      SharedPreferences.setMockInitialValues({
+        'mode': 'simple',
+        'listen_continuously': false,
+        'listened_count': 3,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final updated = AppState(prefs);
+      expect(updated.listenContinuously, isTrue);
+      // They never set it since, so the tip saying it can be turned off shows.
+      expect(updated.hintPending(HintKind.playsOn), isTrue);
+      // Switched off again: kept through a restart, and the reset never
+      // runs a second time.
+      updated.listenContinuously = false;
+      expect(AppState(prefs).listenContinuously, isFalse);
+      expect(AppState(prefs).listenContinuously, isFalse);
+      // And switched on again, also kept.
+      AppState(prefs).listenContinuously = true;
+      expect(AppState(prefs).listenContinuously, isTrue);
+    },
+  );
+
+  test(
+    'one-time reset: a new install starts on and never resets later',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final fresh = AppState(prefs);
+      expect(fresh.listenContinuously, isTrue);
+      fresh.listenContinuously = false;
+      expect(AppState(prefs).listenContinuously, isFalse);
+    },
+  );
+
   test('the tip waits for a verse heard to the end, never once set', () async {
     Future<AppState> app(Map<String, Object> extra) async {
       SharedPreferences.setMockInitialValues({
@@ -227,7 +267,11 @@ void main() {
     // On by default (D98): a reader who set the switch, either way, knows
     // it, and gets no tip.
     for (final set in [true, false]) {
-      final own = await app({'listened_count': 1, 'listen_continuously': set});
+      final own = await app({
+        'listened_count': 1,
+        'listen_continuously': set,
+        'listen_on_reset': true,
+      });
       own.hintTargetMounted(HintKind.playsOn);
       expect(nextHint(own, HintPlace.verse), isNull);
     }

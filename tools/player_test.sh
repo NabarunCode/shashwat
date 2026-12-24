@@ -92,7 +92,8 @@ listen_and_leave() {
     <string name="flutter.last_verse">${2:-4.25}</string>
     <string name="flutter.simple_day">$today</string>
     <boolean name="flutter.swipe_hint_seen" value="true" />
-${EXTRA_PREFS:-}
+    <boolean name="flutter.listen_on_reset" value="true" />
+${EXTRA_PREFS:-    <boolean name="flutter.listen_continuously" value="false" />}
 </map>
 XML
   owner=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')

@@ -1830,6 +1830,7 @@ screen changes, and it is easy to undo.
   after a call, now on Android 17 too.
 
 ### D98. "Listen continuously" is on by default (23 Dec 2026)
+Now: anyone's earlier choice is reset once, to on (D99).
 Nabarun, 23 Dec, after code 43 on his phone: "I somehow feel this is a killer
 feature, and it should stay on by default." For the next release.
 - On for new installs and for anyone who never set the switch. Anyone who set
@@ -1848,4 +1849,22 @@ feature, and it should stay on by default." For the next release.
   (test/review_fixes_test.dart). "Listen to this chapter" still fetches the
   whole chapter on mobile data, as agreed in D93.
 - Unchanged: the Daily verse plays one verse; lists stop at their end.
+
+### D99. "Listen continuously" is switched on once for everyone (24 Dec 2026)
+Nabarun, 24 Dec, on the coordinator's question whether testers who had
+switched it off should get it back on: "add the reset". Replaces D98's "a
+reader who set it keeps their choice" for the first open of the new version.
+- The first time the version after code 44 opens, the saved switch is cleared,
+  so it reads as on, and `listen_on_reset` is saved so this never runs again.
+  New installs save it too. Any choice made after that is kept.
+- The tip "You can turn this off in Settings" then shows once to those readers,
+  as to anyone who has not set the switch since.
+- Checks: test/listen_continuously_widget_test.dart (a code 43 reader with the
+  switch off gets it on; off again survives restarts; a new install never
+  resets later). The emulator suites save `listen_on_reset` so their own
+  choice of the switch holds.
+- Same PR, a bug seen once by the release probe: midnight passing while Listen
+  played in Simple view made the page and Back show the new day's verse while
+  the old one still sounded. Simple view now stays on its day until Listen
+  ends, then moves to the new day (test/view_switch_test.dart).
 
