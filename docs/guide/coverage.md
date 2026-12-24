@@ -141,7 +141,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `full_sanskrit`, `show_roman` | [5](05-the-verse-screen.md), [19](19-settings.md), [Owner 3](owner-3-where-things-live.md) |
 | `mobile_data`, `mobile_note_seen` | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | `sanskrit_voice`, `bed_on`, `bed_volume` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
-| `listen_continuously`, `listened_count` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
+| `listen_continuously`, `listen_on_reset`, `listened_count` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
 | `reminder_on`, `reminder_minutes` | [18](18-reminder.md), [Owner 3](owner-3-where-things-live.md) |
 | `last_verse` | [6](06-swiping.md), [Owner 3](owner-3-where-things-live.md) |
 | `favourites` | [14](14-favourites.md), [Owner 3](owner-3-where-things-live.md) |
