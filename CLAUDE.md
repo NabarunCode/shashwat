@@ -283,6 +283,10 @@ midnight.
 The page follows the word being read (D100): when it nears the bottom of a
 long verse the page glides up, every few lines; a scroll by hand always wins.
 `lib/widgets/follow_spoken.dart`, test/follow_spoken_test.dart.
+Every verse lights up in all three languages (D103): the 13 Bengali ones
+Whisper could not time come from `tools/audio/word_times/second_pass.py`; a
+test fails if any verse has no times. Anything left out of a batch is logged
+in docs/STATUS.md as open work.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

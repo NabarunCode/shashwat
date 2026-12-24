@@ -42,8 +42,7 @@ If the meaning is longer than the screen, the page moves up by itself every few
 lines, so the word you are hearing stays in view. You can still scroll by hand at
 any time. The page then stays where you put it, and moves with the voice again
 once the highlighted word is back on the screen, when the next meaning begins, or
-when you pause and tap Resume. In Bengali, 13 verses have no highlighting yet, and
-on those the page does not move by itself.
+when you pause and tap Resume.
 
 The recordings always use the translation called **Plain**, which is our own
 translation in everyday words. In Full view you can choose to read a different

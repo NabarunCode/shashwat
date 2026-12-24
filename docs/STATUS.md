@@ -26,7 +26,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - For the release after code 45: the page follows the word Listen reads
   (D100, Nabarun's find of 24 Dec on code 45); PR open, waiting for his OK
   on the pictures (project files listen-follow/). Not verified on a real
-  phone yet.
+  phone yet. Same PR: word times for the 13 Bengali verses that had none
+  (D103), so all 701 light up in each language.
 - For code 45: "Listen continuously" switched on once for everyone (D99),
   and Simple view staying on its day while Listen plays past midnight.
 - For the release after code 43: "Listen continuously" on by default (D98),

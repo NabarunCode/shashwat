@@ -1886,11 +1886,27 @@ views and all three languages, worse at bigger text.
   (lib/widgets/follow_spoken.dart, used by scroll_fade.dart). Sizes, layout and
   Full view's bar are unchanged.
 - It follows the lit word, so it does nothing where no word is lit: during the
-  Sanskrit, on another translation (Faithful, 1922), and on the 13 Bengali
-  verses without word timings (2.45, 3.1, 4.31, 5.22, 6.1, 8.9, 10.29, 10.37,
-  11.25, 11.37, 12.15, 15.2, 17.8).
+  Sanskrit and on another translation (Faithful, 1922).
 - Speed (D86): a few sums per word; a glide is a plain scroll and rebuilds
   neither the page nor the meaning.
 - Checks: test/follow_spoken_test.dart reads every word of long passages at the
   voice's own pace and measures that it is on screen (18 of 18 failed before);
   also hand scrolling, a resting finger, resume, screen off, the next page.
+
+### D103. Every Bengali verse lights up (25 Dec 2026)
+D82 left 13 Bengali verses without word timings (2.45, 3.1, 4.31, 5.22, 6.1,
+8.9, 10.29, 10.37, 11.25, 11.37, 12.15, 15.2, 17.8): Whisper lost its place in
+them, and build.py rightly refused its times. That was said in one line on
+19 Dec and never followed up; Nabarun, 25 Dec: "Why are you telling me this so
+late? What is it waiting on?" Nothing was. They are now timed:
+- tools/audio/word_times/second_pass.py uses a Bengali recogniser
+  (arijitx/wav2vec2-xls-r-300m-bengali, Apache 2.0) on a plain CPU, at no cost.
+  A word whose start falls in a silence moves to where the voice comes back.
+- Checked: on 30 Bengali verses that already had times, the two methods are
+  0.04 s apart at the median (567 words, 90% within 0.31 s). In all 13, the
+  voice comes back after each pause within 0.25 s of a word's start. Not
+  checked by ear.
+- Now 701 of 701 in each language, and test/spoken_text_test.dart fails if any
+  verse is without times. The other verses' times are unchanged.
+- Working rule: anything left out of a batch goes into docs/STATUS.md as open
+  work with its reason, not only into a message.

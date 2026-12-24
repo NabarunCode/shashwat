@@ -10,7 +10,7 @@ never marked (that verse is then read with no mark):
 - the recogniser must be fairly sure: mean confidence at least 0.5 and
   under 30% of the words below 0.3.
 Prints what it kept and left out per language; exits 1 if more than 5% of
-any language is left out.
+any language is left out. Then run second_pass.py for the Bengali ones (D103).
 """
 import json
 import sys

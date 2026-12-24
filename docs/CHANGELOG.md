@@ -19,6 +19,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
 - When a verse is longer than the screen, the page now moves along with the voice, so the word being read always stays in view. Scroll by hand and the page waits for you.
+- In Bengali, the last 13 verses without word highlighting now have it too, such as 2.45 and 3.1.
 
 ## 1.1.71 (code 45), 24 Dec 2026
 - "Listen continuously" is switched on once for everyone with this update. You can still turn it off in Settings, and the app keeps your choice after that.
