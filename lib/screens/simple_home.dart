@@ -364,10 +364,14 @@ class _SimpleHomeState extends State<SimpleHome> {
                           big: true,
                           group: group,
                           turn: _turn,
-                          // Today's verse plays one verse only (D93); a
-                          // list opened here stops at its own end.
+                          // Today's verse plays on for 5 minutes, then
+                          // what Next shows (D101, replacing one verse,
+                          // D93); a list opened here stops at its own end.
                           playOn: group.any((v) => v.id == today.id)
-                              ? null
+                              ? const PlayOn(
+                                  chapterStops: false,
+                                  timer: ListenController.dailyTimer,
+                                )
                               : PlayOn(
                                   listEnd: scoped
                                       ? (next) => !scope.contains(next.first.id)

@@ -474,6 +474,11 @@ class DailyControls extends StatelessWidget {
                   big: true,
                   group: library.groupOf(verse),
                   turn: turn,
+                  // Plays on through the daily list for 5 minutes (D101).
+                  playOn: const PlayOn(
+                    chapterStops: false,
+                    timer: ListenController.dailyTimer,
+                  ),
                 );
               },
             ),

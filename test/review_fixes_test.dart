@@ -342,10 +342,13 @@ void main() {
       await listenTo(c, '2.3');
       await Future<void>.delayed(const Duration(milliseconds: 300));
       expect(fetch.asked.where((p) => p.startsWith('packs/')), isEmpty);
-      expect({
-        for (final p in fetch.asked)
-          if (p.endsWith('.opus')) p.split('/').last,
-      }, {'2.3.opus', '2.4.opus', '2.5.opus', '2.6.opus'});
+      expect(
+        {
+          for (final p in fetch.asked)
+            if (p.endsWith('.opus')) p.split('/').last,
+        },
+        {'2.3.opus', '2.4.opus', '2.5.opus', '2.6.opus'},
+      );
     });
 
     test('a tap while "Getting audio" stops it (M4)', () async {

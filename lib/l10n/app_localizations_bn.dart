@@ -784,7 +784,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get listenContinuouslyHint =>
-      'একটার পর একটা শ্লোক, অধ্যায়ের শেষ পর্যন্ত। বন্ধ থাকলে প্রতিবার একটা শ্লোক।';
+      'একটার পর একটা শ্লোক: অধ্যায়ের শেষ পর্যন্ত, বা আজকের শ্লোক থেকে ৫ মিনিট। বন্ধ থাকলে প্রতিবার একটা শ্লোক।';
 
   @override
   String minutesLeft(String minutes) {
@@ -819,7 +819,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hintListenOn =>
-      'শুনুন চাপলে অধ্যায়ের শেষ পর্যন্ত একটার পর একটা শ্লোক চলতে থাকে। চাইলে সেটিংসে বন্ধ করতে পারেন।';
+      'শুনুন চাপলে একটার পর একটা শ্লোক চলতে থাকে। চাইলে সেটিংসে বন্ধ করতে পারেন।';
 
   @override
   String playerMinutesLeft(String minutes) {

@@ -280,6 +280,10 @@ One-time switch-on (D99, 24 Dec): the first open of the version after
 code 44 sets "Listen continuously" back to on for everyone (saved value
 `listen_on_reset`); Simple view stays on its day while Listen plays past
 midnight.
+Daily verse plays on (D101, 24 Dec): with the switch on, Listen on the
+Daily verse and Simple's today plays on for 5 minutes into what Next
+shows; moon offers 5/10/15/30/60 min, no chapter end; one tanpura
+throughout. Switch off: one verse.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

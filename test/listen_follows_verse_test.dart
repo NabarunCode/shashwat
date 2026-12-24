@@ -106,14 +106,48 @@ void main() {
       await t.pumpAndSettle();
     },
   };
+  // With "Listen continuously" off, the daily verse plays one verse and a
+  // move stops it; with it on (D101), Listen plays on from the verse moved
+  // to, like a chapter.
   for (final e in steps.entries) {
-    testWidgets('Full Verse of the day: ${e.key} stops Listen', (t) async {
-      final listen = await _start(t, 'full');
+    testWidgets('Full Verse of the day, switch off: ${e.key} stops Listen', (
+      t,
+    ) async {
+      final listen = await _start(t, 'full', playsOn: false);
       await _play(t, listen);
       await e.value(t);
       expect(listen.status, ListenStatus.idle);
     });
   }
+
+  testWidgets('Full Verse of the day, switch on: Next plays on there (D101)', (
+    t,
+  ) async {
+    final listen = await _start(t, 'full');
+    await _play(t, listen);
+    final before = listen.activeKey;
+    expect(listen.timerOnly, isTrue);
+    final next = find.byKey(const ValueKey('daily-next'));
+    await t.ensureVisible(next);
+    await t.pumpAndSettle();
+    // Tapped in real time, so the new verse's download runs for real.
+    await t.runAsync(() async {
+      await t.tap(next);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    for (var i = 0; i < 30 && listen.activeKey == before; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+    }
+    expect(listen.activeKey, isNot(before));
+    expect(listen.status, isNot(ListenStatus.idle));
+    expect(listen.timerOnly, isTrue);
+    await t.runAsync(listen.stop);
+    // The new verse's 8 s read timer (D77) runs out.
+    await t.pump(const Duration(seconds: 9));
+  });
 
   // With "Listen continuously" switched off (on by default since D98).
   testWidgets('Simple home: Next stops Listen (the reference)', (t) async {

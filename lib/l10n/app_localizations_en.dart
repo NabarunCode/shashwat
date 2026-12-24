@@ -786,7 +786,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listenContinuouslyHint =>
-      'Plays on, verse after verse, to the end of the chapter. Off: one verse each time.';
+      'Plays on, verse after verse: to the end of the chapter, or for 5 minutes from the daily verse. Off: one verse each time.';
 
   @override
   String minutesLeft(String minutes) {
@@ -821,7 +821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintListenOn =>
-      'Listen plays on, verse after verse, to the end of the chapter. You can turn this off in Settings.';
+      'Listen plays on, verse after verse. You can turn this off in Settings.';
 
   @override
   String playerMinutesLeft(String minutes) {

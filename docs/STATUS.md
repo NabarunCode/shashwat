@@ -23,6 +23,8 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For the update after code 45: the Daily verse plays on for 5 minutes
+  (D101), tanpura carrying on between verses; PR open.
 - For code 45: "Listen continuously" switched on once for everyone (D99),
   and Simple view staying on its day while Listen plays past midnight.
 - For the release after code 43: "Listen continuously" on by default (D98),

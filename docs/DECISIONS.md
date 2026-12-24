@@ -1849,6 +1849,7 @@ feature, and it should stay on by default." For the next release.
   (test/review_fixes_test.dart). "Listen to this chapter" still fetches the
   whole chapter on mobile data, as agreed in D93.
 - Unchanged: the Daily verse plays one verse; lists stop at their end.
+  Now: the Daily verse plays on for 5 minutes (D101).
 
 ### D99. "Listen continuously" is switched on once for everyone (24 Dec 2026)
 Nabarun, 24 Dec, on the coordinator's question whether testers who had
@@ -1868,3 +1869,23 @@ reader who set it keeps their choice" for the first open of the new version.
   the old one still sounded. Simple view now stays on its day until Listen
   ends, then moves to the new day (test/view_switch_test.dart).
 
+### D101. The daily verse plays on for 5 minutes (24 Dec 2026)
+Nabarun, 24 Dec: testers open on the Daily verse and never meet continuous
+listening, so it should play on there too, with a timer instead of "end of the
+chapter"; 5 minutes as the default ("I'm okay with 5 minutes"). Replaces D93's
+"the Daily verse plays one verse only".
+- With "Listen continuously" on, Listen on the Daily verse (Full view) and on
+  today's verse (Simple view) plays on with a 5 minute timer
+  (`ListenController.dailyTimer`, one value to change). It plays what Next
+  shows: the daily list in Full view (it can jump chapters), the reading path
+  in Simple view. The verse playing when time is up finishes.
+- Same split Listen button and moon. The moon there offers 5, 10, 15, 30
+  minutes and 1 hour, no "end of the chapter"; the chapter sheet is unchanged.
+- One tanpura through the whole session, also while the next verse (in
+  another chapter) is still downloading; the next 3 verses are fetched ahead
+  as single files, never whole chapter packs.
+- Switch off: one verse, as before.
+- Tip and Settings line no longer say "to the end of the chapter" only.
+- Checks: test/listen_continuously_test.dart (crosses into chapter 3 through a
+  slow download with one tanpura, never stopped between verses; the timer
+  starts at 5 minutes).

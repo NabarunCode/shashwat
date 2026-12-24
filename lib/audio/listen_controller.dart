@@ -352,7 +352,12 @@ class PlayOn {
     this.chapterStops = true,
     this.listEnd,
     this.wholeChapter = false,
+    this.timer,
   });
+
+  /// Plays on from the start for this long, with no "end of the chapter":
+  /// the daily verse (D101), whose next verse may be in another chapter.
+  final Duration? timer;
 
   /// Stops where the chapter ends, unless a sleep timer runs. Off for lists
   /// (Feelings, favourites, a passage), which stop at their own end.
@@ -997,16 +1002,25 @@ class ListenController extends ChangeNotifier {
           );
           // The rest of each chapter on this page, in the background; it
           // waits while this page's own files download.
-          unawaited(
-            _prefetchChapters(
-              group,
-              lang,
-              voice,
-              whole: _session?.playOn?.wholeChapter ?? false,
-            ).then((limited) {
-              if (limited && run == _run) onNote?.call(ListenNote.mobileData);
-            }),
-          );
+          final s = _session;
+          if (s != null && s.playOn?.timer != null && s.turn != null) {
+            // The daily verse on a timer (D101): its next verses are those
+            // Next shows, often in other chapters, so only the next few.
+            unawaited(_prefetchPages(s, group, lang, voice));
+          } else {
+            unawaited(
+              _prefetchChapters(
+                group,
+                lang,
+                voice,
+                whole: _session?.playOn?.wholeChapter ?? false,
+              ).then((limited) {
+                if (limited && run == _run) {
+                  onNote?.call(ListenNote.mobileData);
+                }
+              }),
+            );
+          }
         }
         if (files.length < mine.length || mine.length < 2) {
           // Part of this verse is missing: say so once, keep playing.
@@ -1180,6 +1194,17 @@ class ListenController extends ChangeNotifier {
   /// The choices on the moon's sheet, in minutes.
   static const timerChoices = [15, 30, 60];
 
+  /// The daily verse plays on for this long unless the reader picks another
+  /// time (D101, his call 24 Dec: everyone should meet "Listen
+  /// continuously"). One value, easy to change.
+  static const dailyTimer = Duration(minutes: 5);
+
+  /// The moon's choices on the daily verse: no "end of the chapter" (D101).
+  static const dailyTimerChoices = [5, 10, 15, 30, 60];
+
+  /// True for a session that runs on a timer only (the daily verse).
+  bool get timerOnly => _session?.playOn?.timer != null;
+
   /// The minutes of the timer that runs, for the sheet's mark.
   int? get timerChoice => _timerLeft == null ? null : _timerTotal.inMinutes;
 
@@ -1230,6 +1255,11 @@ class ListenController extends ChangeNotifier {
     _clock?.cancel();
     _clock = null;
     if (_session?.playOn == null) return;
+    final timer = _session!.playOn!.timer;
+    if (timer != null) {
+      _timerLeft = timer;
+      _timerTotal = timer;
+    }
     _tickAt = null;
     _clock = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -1323,6 +1353,8 @@ class ListenController extends ChangeNotifier {
     _aheadVerses = 0;
     final s = _session;
     if (s == null || s.playOn == null || s.turn == null) return 0;
+    // On a timer only, the timer is the time left.
+    if (s.playOn!.timer != null) return 0;
     var bytes = 0;
     var page = group;
     // At most one chapter's worth (the longest has 78 verses).
@@ -1453,6 +1485,39 @@ class ListenController extends ChangeNotifier {
 
   /// Verses fetched ahead after a Listen tap on mobile data (review H6).
   static const mobileAhead = 3;
+
+  /// The next [mobileAhead] pages Next would show, single files only.
+  Future<void> _prefetchPages(
+    _Session s,
+    List<Verse> group,
+    ContentLanguage lang,
+    SanskritVoice voice,
+  ) async {
+    final manifest = await store.manifest();
+    final gen = ++_prefetchGen;
+    final paths = <String>[];
+    var page = group;
+    for (var i = 0; i < mobileAhead; i++) {
+      final next = s.turn!(page, 1, look: true);
+      if (next == null) break;
+      for (final v in next) {
+        paths.add(verseFile(sanskritSet(voice), v.id));
+        paths.add(verseFile(lang.name, v.id));
+      }
+      page = next;
+    }
+    _prefetchList = [
+      for (final p in paths)
+        if (manifest == null || manifest.files.containsKey(p)) p,
+    ];
+    await store.fetchMissing(
+      _prefetchList,
+      workers: 2,
+      usePacks: false,
+      waitTurn: _waitTurn,
+      cancelled: () => gen != _prefetchGen,
+    );
+  }
 
   // Settings: download all and delete ----------------------------------------
 
