@@ -112,7 +112,6 @@ const knownBreaks = <String>{
   'read: text 13 px "Feelings"',
   'read: text 13 px "Read"',
   'read: text 13 px "Daily verse"',
-  'settings: text 13 px "Every verse, in order, w"',
   // Fixed 19 Dec (D80): the translation switch is 48 dp with 15 px labels.
   'simple: text 13 px "1×"',
   'verse: text 13 px "1×"',

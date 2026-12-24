@@ -164,6 +164,67 @@ void main() {
     expect(backend.bedStops, greaterThanOrEqualTo(1));
   });
 
+  // D101 (his call, 24 Dec): the daily verse plays on for 5 minutes, into
+  // whatever Next shows, also another chapter; the tanpura carries on
+  // while the next verse is still downloading.
+  test('daily verse: plays on into the next chapter on a timer, one tanpura '
+      'through a slow download', () async {
+    final (:listen, :backend, :turned) = setUpListen(
+      slow: {verseFile('sa-spoken', '3.1'), verseFile('en', '3.1')},
+      wait: 400,
+    );
+    final waits = <int>[];
+    listen.addListener(() {
+      // While 3.1 downloads, the session is still on and nothing stopped
+      // the tanpura.
+      if (listen.activeKey == '3.1' && listen.status == ListenStatus.loading) {
+        waits.add(backend.bedStops);
+      }
+    });
+    await listen.toggle(
+      pages.first,
+      lang: ContentLanguage.en,
+      settings: Settings()..bedOn = true,
+      turn: turnFor(listen, turned),
+      playOn: const PlayOn(
+        chapterStops: false,
+        timer: ListenController.dailyTimer,
+      ),
+    );
+    expect(listen.timerOnly, isFalse); // the session has ended
+    await idle(listen);
+    expect(heardVerses(backend), ids);
+    expect(turned, [1, 2, 3, 4]);
+    expect(backend.bedStarts, 1);
+    // Stopped once, at the very end, never between verses.
+    expect(backend.bedStops, 1);
+    expect(waits, isNotEmpty);
+    expect(waits.every((n) => n == 0), isTrue);
+  });
+
+  test('daily verse: the timer runs from the first tap, 5 minutes', () async {
+    final (:listen, backend: _, :turned) = setUpListen(
+      slow: {verseFile('sa-spoken', '2.70')},
+      wait: 300,
+    );
+    final session = listen.toggle(
+      pages.first,
+      lang: ContentLanguage.en,
+      settings: Settings(),
+      turn: turnFor(listen, turned),
+      playOn: const PlayOn(
+        chapterStops: false,
+        timer: ListenController.dailyTimer,
+      ),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(listen.timerOnly, isTrue);
+    expect(listen.timerChoice, 5);
+    expect(listen.timerLeft, ListenController.dailyTimer);
+    await listen.stop();
+    await session;
+  });
+
   test('with the switch off, Listen plays its one page only', () async {
     final (:listen, :backend, :turned) = setUpListen();
     await listen.toggle(

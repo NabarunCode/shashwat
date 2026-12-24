@@ -1414,7 +1414,7 @@ abstract class AppLocalizations {
   /// No description provided for @listenContinuouslyHint.
   ///
   /// In en, this message translates to:
-  /// **'Plays on, verse after verse, to the end of the chapter. Off: one verse each time.'**
+  /// **'Plays on, verse after verse: to the end of the chapter, or for 5 minutes from the daily verse. Off: one verse each time.'**
   String get listenContinuouslyHint;
 
   /// No description provided for @minutesLeft.
@@ -1468,7 +1468,7 @@ abstract class AppLocalizations {
   /// No description provided for @hintListenOn.
   ///
   /// In en, this message translates to:
-  /// **'Listen plays on, verse after verse, to the end of the chapter. You can turn this off in Settings.'**
+  /// **'Listen plays on, verse after verse. You can turn this off in Settings.'**
   String get hintListenOn;
 
   /// Second line of the phone's player while Listen plays on (D93).
