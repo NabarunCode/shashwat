@@ -101,7 +101,10 @@ class _AudioSettingsState extends State<AudioSettings> {
             style: TextStyle(color: Palette.muted),
           ),
           value: state.listenContinuously,
-          onChanged: (v) => state.listenContinuously = v,
+          onChanged: (v) {
+            state.listenContinuously = v;
+            listen?.playsOnChanged();
+          },
         ),
         if (_hasBed) ...[
           const SizedBox(height: 8),

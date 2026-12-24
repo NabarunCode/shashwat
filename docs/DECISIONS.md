@@ -1868,3 +1868,26 @@ reader who set it keeps their choice" for the first open of the new version.
   the old one still sounded. Simple view now stays on its day until Listen
   ends, then moves to the new day (test/view_switch_test.dart).
 
+### D102. Listen never leaves the reader behind (24 Dec 2026)
+Nabarun, 24 Dec, after the highlight ran off the screen (D100), asked whether
+anything similar should be checked before the build. The check reproduced four
+faults on code 45; fixing them for this release was the coordinator's call,
+within the "real faults only" scope he had set.
+- Connection lost while Listen plays on: pages flipped about once a second
+  with no voice, were marked read, and the place was lost (with a timer, to
+  18.78). Now Listen waits on its verse, tries again every 3 seconds, and the
+  tanpura covers the wait. After 1 minute without a connection it ends there,
+  on that verse, with the "Connect once" note. A pause doesn't count towards
+  the minute. A verse the server doesn't have (404) is still passed over.
+- Paused stays paused: moving to another verse in the app while paused no
+  longer starts the voice; Resume reads the new verse. Next and Previous on
+  the phone's player still play at once.
+- "Listen continuously" switched off while it plays: ends after the verse
+  playing. "Listen to this chapter" is its own choice and plays on.
+- A verse page opened over the one being read (a passage) stops Listen, as
+  every other pick of a verse does.
+- No new look or wording. Tests: test/listen_keeps_place_test.dart, which
+  asks what is heard, shown and marked read. Not verified on a real phone.
+- Left for later, as it changes the look: in Simple view a message at the
+  bottom covers the Listen row while it shows.
+

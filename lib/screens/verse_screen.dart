@@ -156,6 +156,14 @@ class _VerseScreenState extends State<VerseScreen> {
     _controller = PageController(initialPage: _page);
     _ready = true;
     _state!.versePages++;
+    // A verse opened over a page Listen still reads (a passage, say) stops
+    // it, as every other pick does: a swipe here would move that page's
+    // voice (D102). "Listen to this chapter" starts itself and stops it too.
+    if (_state!.chapterListenAt == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _listen?.stop();
+      });
+    }
     _markRead();
   }
 

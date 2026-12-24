@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- If the connection drops while Listen plays on, it now waits on its verse and tries again, instead of skipping verses.
+- Listen stays paused when you move to another verse, and stops after the verse playing if you turn off "Listen continuously".
 
 ## 1.1.71 (code 45), 24 Dec 2026
 - "Listen continuously" is switched on once for everyone with this update. You can still turn it off in Settings, and the app keeps your choice after that.

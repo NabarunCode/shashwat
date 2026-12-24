@@ -23,6 +23,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For the build after code 45: Listen waits for a lost connection instead of
+  skipping verses, stays paused on a swipe, follows its Settings switch at
+  once, and stops when a passage is opened over it (D102). Tests only, not
+  verified on a real phone.
 - For code 45: "Listen continuously" switched on once for everyone (D99),
   and Simple view staying on its day while Listen plays past midnight.
 - For the release after code 43: "Listen continuously" on by default (D98),

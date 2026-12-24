@@ -280,6 +280,11 @@ One-time switch-on (D99, 24 Dec): the first open of the version after
 code 44 sets "Listen continuously" back to on for everyone (saved value
 `listen_on_reset`); Simple view stays on its day while Listen plays past
 midnight.
+Listen never leaves the reader behind (D102, 24 Dec): a lost connection
+makes it wait on its verse up to 1 minute, never skip; paused stays paused on
+a swipe; its Settings switch works while it plays; a passage opened over it
+stops it. Listen tests ask what is heard, shown and marked read
+(test/listen_keeps_place_test.dart).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

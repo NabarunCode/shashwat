@@ -150,7 +150,12 @@ class ListenButton extends StatelessWidget {
             wholeChapter: true,
           )
         : state.listenContinuously
-        ? on
+        ? PlayOn(
+            chapterStops: on.chapterStops,
+            listEnd: on.listEnd,
+            // Switched off in Settings meanwhile: ends after this verse.
+            stillOn: () => state.listenContinuously,
+          )
         : null;
     if (state.activeHint == HintKind.playsOn) {
       state.dismissHint(HintKind.playsOn);
