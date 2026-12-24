@@ -14,7 +14,7 @@ The app is in a **closed test on Google Play**, not public yet.
 https://play.google.com/apps/testing/in.shashwat.gita
 
 <!-- build:latest -->
-- **Latest build: code 44** (1.1.70, 23 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
+- **Latest build: code 45** (1.1.71, 24 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **Live with testers: code 40** (1.1.62), uploaded by Nabarun 23 Dec and
   on his phone; the player shows in the shade and on the lock screen (his

@@ -83,6 +83,11 @@ listen_and_leave() {
   adb shell cmd statusbar collapse
   adb shell am force-stop $PKG
   today=$(adb shell date +%Y-%m-%d | tr -d '\r')
+  # Off unless a check says otherwise. Kept out of the here-document: there,
+  # bash drops the quotes inside ${...:-...}, and Android then can't read
+  # the file at all (the app opens on its first-launch screen).
+  local extra='    <boolean name="flutter.listen_continuously" value="false" />'
+  extra=${EXTRA_PREFS:-$extra}
   cat > /tmp/player-prefs.xml <<XML
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
@@ -92,8 +97,13 @@ listen_and_leave() {
     <string name="flutter.last_verse">${2:-4.25}</string>
     <string name="flutter.simple_day">$today</string>
     <boolean name="flutter.swipe_hint_seen" value="true" />
+<<<<<<< HEAD
 $( [ -n "${NO_RESET:-}" ] || echo '    <boolean name="flutter.listen_on_reset" value="true" />')
 ${EXTRA_PREFS:-    <boolean name="flutter.listen_continuously" value="false" />}
+=======
+    <boolean name="flutter.listen_on_reset" value="true" />
+${extra}
+>>>>>>> origin/main
 </map>
 XML
   owner=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')
@@ -586,7 +596,7 @@ fi
 # update from code 43 where it was never touched, Listen plays on; switched
 # off, Listen stops after one verse.
 if [ "$PART" = continuous ]; then
-  EXTRA_PREFS=''
+  EXTRA_PREFS=' '
   if listen_and_leave "default-on" 2.23; then
     v1=$(verse_shown); v2=$v1; end=$((SECONDS + 120))
     while [ $SECONDS -lt $end ] && [ "$v2" = "$v1" ]; do sleep 2; v2=$(verse_shown); done
