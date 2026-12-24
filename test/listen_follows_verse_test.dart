@@ -22,6 +22,8 @@ import 'support/ui_harness.dart';
 String _file(String dir, String id) =>
     '$dir/${id.split('.').first.padLeft(2, '0')}/$id.opus';
 
+FakeFetcher? _lastFetcher;
+
 Future<ListenController> _start(
   WidgetTester t,
   String mode, {
@@ -43,18 +45,16 @@ Future<ListenController> _start(
   );
   final tmp = Directory.systemTemp.createTempSync('listen-follows');
   addTearDown(() => tmp.deleteSync(recursive: true));
+  final fetcher = _lastFetcher = FakeFetcher(
+    serverFiles([
+      for (final v in realLibrary.verses) ...[
+        _file('sa-spoken', v.id),
+        _file('en', v.id),
+      ],
+    ]),
+  );
   final listen = ListenController(
-    store: AudioStore(
-      root: tmp,
-      fetcher: FakeFetcher(
-        serverFiles([
-          for (final v in realLibrary.verses) ...[
-            _file('sa-spoken', v.id),
-            _file('en', v.id),
-          ],
-        ]),
-      ),
-    ),
+    store: AudioStore(root: tmp, fetcher: fetcher),
     backend: FakeBackend(verseLength: const Duration(seconds: 30)),
     chapterVerseIds: (_) => const [],
   );
@@ -147,6 +147,25 @@ void main() {
     await t.runAsync(listen.stop);
     // The new verse's 8 s read timer (D77) runs out.
     await t.pump(const Duration(seconds: 9));
+  });
+
+  testWidgets('Full Verse of the day: fetches the next 3 daily verses ahead '
+      '(D101)', (t) async {
+    final listen = await _start(t, 'full');
+    await _play(t, listen);
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 800)),
+    );
+    final now = DateTime(2026, 12, 13, 9);
+    final ahead = [
+      for (var o = 1; o <= 3; o++)
+        realLibrary.groupOf(realLibrary.today(now, offset: o)).last.id,
+    ];
+    final asked = _lastFetcher!.asked.join(' ');
+    for (final id in ahead) {
+      expect(asked, contains('/$id.opus'), reason: 'next daily verse $id');
+    }
+    await t.runAsync(listen.stop);
   });
 
   // With "Listen continuously" switched off (on by default since D98).
