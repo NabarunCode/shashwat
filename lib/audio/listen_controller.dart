@@ -1107,8 +1107,9 @@ class ListenController extends ChangeNotifier {
     if (finished) onListened?.call(group);
     if (finished && playingOn && _turnOn(run, group)) return true;
     // Nothing played on this page, but earlier pages did: end softly.
-    if (!started && playingOn && !timeUp && !lost && _turnOn(run, group))
+    if (!started && playingOn && !timeUp && !lost && _turnOn(run, group)) {
       return true;
+    }
     final wasOn = started || playingOn;
     await _endSession(fade: wasOn && _session?.playOn != null);
     if (run != _run) return false;
