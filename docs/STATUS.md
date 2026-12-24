@@ -23,6 +23,10 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For the release after code 45: the page follows the word Listen reads
+  (D100, Nabarun's find of 24 Dec on code 45); PR open, waiting for his OK
+  on the pictures (project files listen-follow/). Not verified on a real
+  phone yet.
 - For code 45: "Listen continuously" switched on once for everyone (D99),
   and Simple view staying on its day while Listen plays past midnight.
 - For the release after code 43: "Listen continuously" on by default (D98),

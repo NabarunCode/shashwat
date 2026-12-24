@@ -1868,3 +1868,29 @@ reader who set it keeps their choice" for the first open of the new version.
   the old one still sounded. Simple view now stays on its day until Listen
   ends, then moves to the new day (test/view_switch_test.dart).
 
+### D100. The page follows the word being read (24 Dec 2026)
+Nabarun found on code 45 that when a meaning is longer than the screen, the
+words went on lighting up (D82) below the visible part and the page never
+moved: "How do I see it?" Checked on main: at his phone's size, 1.26 to 1.30
+in Bengali in Full view, 23 of 71 words were read off screen; the same in both
+views and all three languages, worse at bigger text.
+- When the word being read comes within two lines of the bottom (less on a
+  small screen with big text), the page glides up in 450 ms so its line sits
+  about a third down. One glide every few lines, not one per line, so the text
+  rests while it is read. With "Remove animations" it goes there at once.
+- The reader's hand wins: nothing moves while a finger is on the page or for 2
+  seconds after a scroll by hand, and then the page stays where the reader put
+  it until the word being read is on the screen again, the next meaning
+  starts, or they resume or start Listen. No new button.
+- Same on every verse screen, both views: it sits in the page's shared scroll
+  (lib/widgets/follow_spoken.dart, used by scroll_fade.dart). Sizes, layout and
+  Full view's bar are unchanged.
+- It follows the lit word, so it does nothing where no word is lit: during the
+  Sanskrit, on another translation (Faithful, 1922), and on the 13 Bengali
+  verses without word timings (2.45, 3.1, 4.31, 5.22, 6.1, 8.9, 10.29, 10.37,
+  11.25, 11.37, 12.15, 15.2, 17.8).
+- Speed (D86): a few sums per word; a glide is a plain scroll and rebuilds
+  neither the page nor the meaning.
+- Checks: test/follow_spoken_test.dart reads every word of long passages at the
+  voice's own pace and measures that it is on screen (18 of 18 failed before);
+  also hand scrolling, a resting finger, resume, screen off, the next page.

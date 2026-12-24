@@ -280,6 +280,9 @@ One-time switch-on (D99, 24 Dec): the first open of the version after
 code 44 sets "Listen continuously" back to on for everyone (saved value
 `listen_on_reset`); Simple view stays on its day while Listen plays past
 midnight.
+The page follows the word being read (D100): when it nears the bottom of a
+long verse the page glides up, every few lines; a scroll by hand always wins.
+`lib/widgets/follow_spoken.dart`, test/follow_spoken_test.dart.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

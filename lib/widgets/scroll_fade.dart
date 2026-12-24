@@ -1,6 +1,8 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'follow_spoken.dart';
+
 /// Fades the bottom edge of a scroll view only while there is more below,
 /// so it reads as "scroll for more" and never dims the last line (D55: the
 /// passage link at the end of a Simple page looked switched off).
@@ -79,7 +81,12 @@ class _ScrollFadeState extends State<ScrollFade> {
             ],
             stops: const [0.96, 1],
           ).createShader(rect),
-          child: _child ??= widget.builder(_controller),
+          // The page follows the word Listen reads (D100): here, so every
+          // verse screen has it.
+          child: _child ??= FollowSpoken(
+            controller: _controller,
+            child: widget.builder(_controller),
+          ),
         ),
       ),
     );
