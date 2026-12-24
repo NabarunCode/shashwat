@@ -176,10 +176,8 @@ void main() {
   // The longest single verses and groups, wherever they are.
   for (final lang in ['en', 'hi', 'bn']) {
     testWidgets('$lang: the five longest pages, both views', (t) async {
-      int length(List<Verse> g) => plainsOf(
-        g,
-        ContentLanguage.values.byName(lang),
-      )!.values.join().length;
+      int length(List<Verse> g) =>
+          plainsOf(g, ContentLanguage.values.byName(lang)).values.join().length;
       final pages = groupPages(realLibrary, realLibrary.verses)
         ..sort((a, b) => length(b) - length(a));
       final timed = _times[lang] as Map;
