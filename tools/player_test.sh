@@ -273,7 +273,10 @@ fi
     else say "FAIL $n: the sound stopped after leaving the app"; fi
     [ -n "$(find_xy 'Verse 4.')" ] && say "ok $n: the player names the verse" \
       || say "FAIL $n: no player naming the verse"
-    [ -n "$(find_xy 'Shashwat · Bhagavad Gita')" ] && say "ok $n: the player names the app" \
+    # "Shashwat · Bhagavad Gita", or "6 min left · Shashwat" while Listen
+    # plays on (D93), which is the default since D98.
+    { [ -n "$(find_xy 'Shashwat · Bhagavad Gita')" ] || [ -n "$(find_xy 'min left · Shashwat')" ]; } \
+      && say "ok $n: the player names the app" \
       || say "FAIL $n: the player does not name the app"
     bar_moves "$n"
     if press "$n" Pause off; then
