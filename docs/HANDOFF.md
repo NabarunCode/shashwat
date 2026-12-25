@@ -208,6 +208,19 @@ someone on a hard day; elder Bengali reader in Kolkata (large text, no accounts)
   believers. Maybe later as a separate sister app with scholars from each faith.
 - Family voice recordings of verses: Nabarun wants a read-only app.
 - AI chat in the MVP: running token cost conflicts with free forever.
+- Festival greetings (Nabarun, 25 Dec 2026: "at the back burner"). On about
+  eight Hindu festival days a year the home screen greets the reader, with a
+  picture and a matching Gita verse. Not agreed for a release, not built.
+  Samples in `design/festivals/`, with checked verses: Saraswati Puja 4.38,
+  Janmashtami 4.7, Diwali 10.11. Two layouts: a small card with a close
+  button, or (Claude's suggestion) the festival's verse and picture take the
+  place of the verse of the day. No choice made yet.
+  - Dates change every year. Proposal: put about ten years of checked dates
+    in the app, separate for Bengali and Hindi where the customs differ, so it
+    works offline and without updates. Corrections could come with the audio
+    list the app already fetches. After the last known date, no greeting.
+  - The dates need a check against a printed panjika. Example: for Kolkata in
+    2028, Saraswati Puja could be 31 January or 1 February.
 
 ## 6. Tech plan (pending confirmation)
 - Flutter recommended (iPhone later from the same code; the open-source
