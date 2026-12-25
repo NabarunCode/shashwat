@@ -66,8 +66,8 @@ the last uploaded code, which the changelog records at the top.
 - **Version names are automatic** so no two Play builds share a name, and
   PR titles feed "What's new", so they are written in plain words (D28).
 - **Production stays manual.** Automation reaches the closed test only.
-  Moving to production is a click in Play Console by Nabarun, after 12 or
-  more testers have stayed opted in for 14 days (D15).
+  Nabarun releases to production in Play Console. The app has been public
+  since 24 Dec 2026 (code 45), after the 14-day closed test (D15).
 - **Emulator tests** (`emulator-test.yml`: a small phone with big text, and a
   Pixel 7) and the tap-every-button robot (D53) are run by hand before a
   release that changes layout. Report-only, not a gate.

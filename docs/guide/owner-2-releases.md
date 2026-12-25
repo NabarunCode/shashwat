@@ -1,9 +1,9 @@
 # Owner 2. Changing the app and releasing it
 
-This page describes how an idea becomes a new version on your testers' phones, and what to
+This page describes how an idea becomes a new version on readers' phones, and what to
 do when a recording or a text has to change.
 
-## From an idea to the testers' phones
+## From an idea to readers' phones
 1. **Decide.** Every decision is written into [DECISIONS.md](../DECISIONS.md) on the same day.
    If it replaces an older one, the older entry gets a line that begins with "Now:".
 2. **Look at pictures first.** For any change you can see, you get two or three pairs of
@@ -35,10 +35,11 @@ do when a recording or a text has to change.
    keep `main` as the branch. GitHub chooses the version number (D28), signs the file, stores
    the release notes with it, and writes the new build into STATUS.md.
 7. **Upload it.** Download the file that ends in .aab from that run. In Play Console, open the
-   test track, create a release, upload the file and paste the release notes. If you skipped
+   track (Production since the app went public on 24 December 2026; a test track if testers
+   should try it first), create a release, upload the file and paste the release notes. If you skipped
    a build, the notes must cover everything since the last one you uploaded.
-8. **Wait for Google.** Google reviews the release. After that the testers' phones receive it,
-   and the app shows them the bar for a new version (D19).
+8. **Wait for Google.** Google reviews the release. After that phones receive it, and the app
+   shows the bar for a new version (D19).
 
 The upload can also happen automatically once a secret key is set up.
 [PLAY-AUTO-UPLOAD.md](../PLAY-AUTO-UPLOAD.md) explains how. It was not in use when code 40 was
@@ -49,8 +50,8 @@ released.
   because Listen continues to play when the app is closed.
 - **The data safety form and the privacy policy on the web.** Both must say the same as the app.
   The text is in `store/privacy-policy.md`.
-- **Access to production**, which means a public release. We applied for it on 23 December 2026.
-  [STATUS.md](../STATUS.md) shows where it stands.
+- **Access to production**, which means a public release: applied for on 23 December 2026,
+  granted, and the app has been public since 24 December 2026 (code 45).
 
 ## When a recording changes
 1. Make the new file and run the check for loudness, `tools/audio/loudness.py`. A file that fails

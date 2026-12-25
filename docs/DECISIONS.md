@@ -125,6 +125,8 @@ Reasons and research behind the early decisions are in `docs/HANDOFF.md`.
   (`store/graphics/`). Assets declared as AI-made where they are.
 
 ### D15. Closed test on Google Play (8 Dec 2026)
+> **Now:** the closed test did its job: production access was applied for on 23 Dec and the app has been public on Google Play since 24 Dec 2026, with code 45 (1.1.71).
+
 - Track "Closed testing - Alpha", available in all 178 countries.
 - Release "1.0.0 closed test" (version code 3) approved by Google on
   8 Dec 2026 and live for testers.

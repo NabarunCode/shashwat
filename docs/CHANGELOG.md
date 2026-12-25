@@ -13,12 +13,14 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code live with testers on Play: **28** (closed test). Update this
+Last code live on Play: **45** (1.1.71, public since 24 Dec 2026). Update this
 line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
 - New choice in Settings, under Sanskrit reading: "Off, meaning only". Listen then reads just the meaning.
+
+## 1.1.74 (code 46), 25 Dec 2026
 - On a long verse, the page now moves with the voice, so the word being read stays in view.
 - 13 more Bengali verses light up word by word.
 - The verse of the day plays on for 5 minutes. Tap the moon for 10, 15, 30 minutes or an hour.
