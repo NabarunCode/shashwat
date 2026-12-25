@@ -16,10 +16,10 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 <!-- build:latest -->
 - **Latest build: code 48** (1.1.77, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
-- **Live on Play: code 45** (1.1.71). The build line above is written by
+- **Live on Play: code 48** (1.1.77). Checked 25 Dec, 15:33 UTC: the public
+  page is dated 25 Dec and its "What's new" lists the changes of code 48; the
+  page itself shows no version number. The build line above is written by
   the build itself, before upload, so it always says "not uploaded yet".
-- **Next release: code 46** (1.1.74), built from main 7dc2fe1 on 25 Dec,
-  not uploaded yet; its notes cover everything since 45.
 
 ## In progress
 - For code 49: Listen after the sleep timer goes on to the next verse (D111),
@@ -34,8 +34,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   the 10-inch ones are taken again after D109.
 - New Play Store screenshots from the current app (25 Dec): eight pictures
   made with `tools/store/`, and new listing text (`store/listing.md`), both
-  approved by Nabarun. Sent for Google's review together with code 48
-  for Production on 25 Dec (Nabarun's screenshot). Not live yet when written.
+  approved by Nabarun. **Live** on the public Store page since 25 Dec (checked
+  15:33 UTC: new text, eight pictures).
 - For the release after code 48: saved audio that was re-recorded is
   replaced on Wi-Fi, and the old take plays offline (D107). It must be out
   before the new Bengali recordings are uploaded. Not verified on a real phone.
