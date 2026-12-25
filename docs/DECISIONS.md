@@ -2038,3 +2038,25 @@ the server's list, but only when Listen was tapped. Now:
   upload, so few phones meet the new files with the old app.
 - Cost: one pass over the saved list when the app opens, no screen waits for
   it. test/audio_refresh_test.dart. Not verified on a real phone.
+
+### D108. A real layout for 10 and 11-inch tablets, in the release after code 49 (25 Dec 2026)
+Nabarun, 25 Dec, on the 10-inch pictures: "it is looking like this app was only
+made for a mobile ... We need to be able to utilize the whole screen." He
+suggested the picture on one half and the text on the other. After the
+mock-ups in `design/tablet/`: "Sure, whatever you feel good about ... push it
+to the next release, but please keep in mind: don't forget this."
+Agreed design, **not built yet**:
+- Sideways, when the app's window is at least 840 dp wide and tall enough: the
+  picture fills the left side, the verse is on the right in larger text, with
+  the full Sanskrit open. Previous, Listen and Next stay pinned under it.
+- Full view's bottom bar moves to the left edge there.
+- Chapters: the list on the left, the chosen chapter's verses on the right.
+  Feelings the same way.
+- Upright: the picture across the full width, one wide column of text below.
+- Phones, and 7-inch tablets held upright, stay exactly as they are.
+- Decided by the window's width, never by "is it a tablet" (Google's guidance).
+- Pictures stay within 1.5x (D63): their top is softly extended upwards. About
+  six of the 108 need their own framing (5.10, 5.18, 7.16, 17.3, 18.37, 18.78);
+  the chapter murals are still to be checked.
+- Replaces the 600 dp column of D27 on wide screens once built. The 10-inch
+  Play Store pictures are taken again after it.
