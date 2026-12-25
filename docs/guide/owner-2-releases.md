@@ -60,8 +60,11 @@ released.
    makes the chapter files again, and sends the list of recordings last.
 3. If you made a new recording of a meaning, also measure its words again with the tools in
    `tools/audio/word_times/`. Otherwise the highlighted word no longer matches the voice (D82).
-4. There is nothing to do on the phones. Each phone gets the new recording the next time that verse
-   is played.
+   For a Bengali meaning, `tools/audio/bengali/full.py` makes, checks and times it in one go, and
+   `add_takes.py` puts the new timings beside the old ones, so words light up with both files (D108).
+   Release the app with the new timings before you upload the recordings.
+4. There is nothing to do on the phones. Each phone replaces its saved copy by itself on Wi-Fi when
+   the app opens (D107).
 
 You will find the details in [listen.md](../architecture/listen.md).
 

@@ -309,6 +309,11 @@ Re-recorded audio (D107, 25 Dec): saved files whose checksum changed are
 replaced when the app opens on Wi-Fi, only those; offline the old take plays;
 a list from before an upload is asked for again. Release the app before
 uploading re-recorded audio, with word timings for both takes (`bn`, `bn+`).
+Bengali recorded again (D108, 25 Dec): all 701 meanings, commas pause and full
+stops never rise; `tools/audio/bengali/full.py` makes and checks them,
+spoken spellings in `spell.py`, his vowel rules by meaning in `vowels.json`
+(দেখে dyakhe = sees, dekhe = having seen; করে the same way), vowels short
+(`length.py`). Upload only after the app with `bn+` is out.
 Shared verse links to the app (D110, 25 Dec): the message adds "Read it in the
 Shashwat app:" and the plain Play link (no tracking tag); the diya and name sit
 on the verse number's row of the picture, inside a 4:5 trim.

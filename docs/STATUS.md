@@ -14,12 +14,20 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 (not opened from here; public status as reported in the project chat).
 
 <!-- build:latest -->
-- **Latest build: code 48** (1.1.77, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
+- **Latest build: code 49** (1.1.81, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **Live on Play: code 48** (1.1.77). Checked 25 Dec, 15:33 UTC: the public
   page is dated 25 Dec and its "What's new" lists the changes of code 48; the
   page itself shows no version number. The build line above is written by
   the build itself, before upload, so it always says "not uploaded yet".
+- Codes 46 and 47 were skipped. **Code 49** (1.1.81, main 4b9db6b) is built; its notes cover everything since 48.
+
+## Known issues (moved to the next release by Nabarun, 25 Dec)
+- Android 13 test phone, code 49's changes (run 51803390472): pulling out the
+  headphones just as the verse changes left the sound on in 11 of 12 tries,
+  and swiping the app away did not stop Listen. Both passed on code 48
+  (c535ac3). Being compared on both versions to find whether PR 117 is the
+  cause. Not in the public notes.
 
 ## In progress
 - For code 49: Listen after the sleep timer goes on to the next verse (D111),
@@ -39,9 +47,13 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - For the release after code 48: saved audio that was re-recorded is
   replaced on Wi-Fi, and the old take plays offline (D107). It must be out
   before the new Bengali recordings are uploaded. Not verified on a real phone.
-- Bengali meanings are being re-recorded in Nabarun's voice (comma pauses,
-  full stops that fall, missing "o" sounds). He approved the samples on
-  25 Dec. Nothing is uploaded yet; the new word timings are still to be made.
+- Bengali meanings made again in Nabarun's voice (D108): all 701 done, 693 pass
+  every check, and their word timings are in the app. The audio is NOT uploaded
+  yet: first release the app with D107 and these timings, then upload.
+- Open: বলে in 8.3 is still a little long (170 ms; trimming it closes the "o"),
+  and মরে in 2.20 and করে in 5.16 are 105 to 110 ms.
+- Open: one doubtful word each in 3.24, 6.46, 10.30, 13.20, 14.15, 17.5, 18.11
+  and 18.27 of the new Bengali audio (D108).
 - For the release after code 46: "Off, meaning only" under
   Sanskrit reading, so Listen reads just the meaning (D104, PR 113).
   Nabarun approved the Settings pictures on 25 Dec. Not verified on a real phone.

@@ -18,10 +18,13 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.81 (code 49), 25 Dec 2026
 - After the sleep timer ends, Listen goes on to the next verse instead of repeating the last one.
 - When you share a verse, the message now has a link to the app, so your friends can find it.
 - When we improve a recording, the app now replaces the old one on your phone by itself, on Wi-Fi.
 - Saved audio always plays offline, even when a newer recording is waiting.
+- Words light up with the new Bengali recordings that are on their way.
 
 ## 1.1.77 (code 48), 25 Dec 2026
 - New choice in Settings, under Sanskrit reading: "Off, meaning only". Listen then reads just the meaning.
