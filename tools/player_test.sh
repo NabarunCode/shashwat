@@ -587,6 +587,26 @@ if gaps:
 PY
   fi
 fi
+# Release check (D104): "Off, meaning only": Listen plays on from one verse
+# to the next and the phone's player names the verse and the app.
+if [ "$PART" = continuous ]; then
+  EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="true" />
+    <string name="flutter.sanskrit_voice">off</string>'
+  if listen_and_leave "meaning-only" 2.23; then
+    open_shade
+    shot "meaning-only-shade"
+    [ -n "$(find_xy 'Verse 2.2')" ] && say "ok meaning only: the player names the verse" \
+      || say "FAIL meaning only: no player naming the verse"
+    { [ -n "$(find_xy 'Shashwat · Bhagavad Gita')" ] || [ -n "$(find_xy 'min left · Shashwat')" ]; } \
+      && say "ok meaning only: the player names the app" || say "FAIL meaning only: the player does not name the app"
+    adb shell cmd statusbar collapse
+    v1=$(verse_shown); v2=$v1; end=$((SECONDS + 120))
+    while [ $SECONDS -lt $end ] && [ "$v2" = "$v1" ]; do sleep 2; v2=$(verse_shown); done
+    if [ "$v2" != "$v1" ] && sounding; then say "ok meaning only: $v2 follows $v1 by itself, still sounding"
+    else say "FAIL meaning only: stayed on '$v1'"; fi
+  fi
+  EXTRA_PREFS=''
+fi
 # A film of the longest title, with Next pressed, to see it on a phone.
 if [ "$PART" = buttons ] && listen_and_leave "film" 11.33; then
   open_shade
