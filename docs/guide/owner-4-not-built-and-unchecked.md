@@ -41,6 +41,9 @@ These pieces do no harm, and readers never see them.
 - **Listen after a phone call longer than 10 minutes.** In one 12-minute call on our Android 17
   test phone, Listen stayed paused afterwards and Play brought the sound back (D97). We have not
   tested a call that ends just after 10 minutes, opening the app later, or a real phone.
+- **A headset's Play button after the sleep timer.** When the timer stops Listen, the phone's
+  player is removed, so a headset press then does nothing in the app (D111 covers only the Listen
+  button). We have not checked whether Android still passes that press to the app.
 - **Buttons on the lock screen.** Android 16 sometimes takes a press for an accidental touch and
   does not pass it on to the app (D92). We saw this with presses made by a script, and have not
   checked how often it happens with a real finger.

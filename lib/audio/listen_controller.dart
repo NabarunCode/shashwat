@@ -678,6 +678,7 @@ class ListenController extends ChangeNotifier {
       if (_paused) return resume();
       return pause();
     }
+    final upNext = _upNext;
     await stop();
     playerLog(
       () =>
@@ -698,8 +699,36 @@ class ListenController extends ChangeNotifier {
       playOn: turn == null ? null : playOn,
     );
     _startSession();
+    // The timer stopped Listen after a finished verse, still on screen:
+    // carry on with the next one, with the same timer again (D111).
+    final s = _session!;
+    if (upNext != null &&
+        s.playOn != null &&
+        upNext.page == group.first.id &&
+        upNext.lang == lang) {
+      if (s.playOn!.timer == null) setTimer(upNext.timer);
+      if (upNext.next < group.length) {
+        return _start(++_run, from: upNext.next, skipped: true);
+      }
+      final next = s.turn!(group, 1, look: true);
+      if (next != null && !(s.playOn!.listEnd?.call(next) ?? false)) {
+        playerLog(() => 'after the timer: ${next.first.id}');
+        _session = _withGroup(s, next);
+        _activeKey = next.first.id;
+        _currentVerseId = next.first.id;
+        _setStatus(ListenStatus.loading);
+        // Active already, so the page turning does not stop it.
+        s.turn!(group, 1);
+        return _start(++_run, skipped: true);
+      }
+    }
     await _start(++_run);
   }
+
+  /// Where Listen carries on when the sleep timer stopped it after a
+  /// finished verse (D111): the page's first verse, the verse number on
+  /// that page to play next (its length: the next page), and the timer.
+  ({String page, int next, ContentLanguage lang, Duration timer})? _upNext;
 
   _Session? _session;
 
@@ -811,6 +840,9 @@ class ListenController extends ChangeNotifier {
   /// stops, unless it is the one that turned it (D92).
   Future<void> leave(List<Verse> to) async {
     if (isActive(to)) return;
+    // Moved away by hand: Listen reads the verse on screen, even after
+    // coming back (D111).
+    if (_upNext?.page != to.first.id) _upNext = null;
     final s = _session;
     // Playing on, Previous or Next on screen moves Listen with the page,
     // like any audio player's skip (D93).
@@ -1004,11 +1036,15 @@ class ListenController extends ChangeNotifier {
     var finished = false;
     var timeUp = false;
     var lost = false;
+    // After a timer stop at the end of a verse: the verse on this page to
+    // carry on with (D111).
+    int? upNext;
     try {
       for (final v in verses) {
         // The sleep timer ran out: the verse that was playing has finished.
         if (_timerLeft != null && _timerLeft! <= Duration.zero) {
           timeUp = true;
+          if (started) upNext = group.indexWhere((x) => x.id == v.id);
           break;
         }
         final all = listenFiles(v.id, lang.name, voice);
@@ -1131,6 +1167,10 @@ class ListenController extends ChangeNotifier {
     if (run != _run) return false;
     if (finished) onListened?.call(group);
     if (finished && playingOn && _turnOn(run, group)) return true;
+    if (finished && _timerLeft != null && _timerLeft! <= Duration.zero) {
+      upNext = group.length;
+    }
+    final total = _timerTotal;
     // Nothing played on this page, but earlier pages did: end softly.
     if (!started && playingOn && !timeUp && !lost && _turnOn(run, group)) {
       return true;
@@ -1138,6 +1178,9 @@ class ListenController extends ChangeNotifier {
     final wasOn = started || playingOn;
     await _endSession(fade: wasOn && _session?.playOn != null);
     if (run != _run) return false;
+    if (upNext != null && total > Duration.zero) {
+      _upNext = (page: group.first.id, next: upNext, lang: lang, timer: total);
+    }
     if (lost || (!started && !timeUp)) {
       onNote?.call(
         error == null
@@ -1282,6 +1325,7 @@ class ListenController extends ChangeNotifier {
 
   Future<void> stop() async {
     _run++;
+    _upNext = null;
     _loadProgress = null;
     _clearPause();
     if (_status == ListenStatus.idle) return;
@@ -1333,6 +1377,12 @@ class ListenController extends ChangeNotifier {
   int? get timerChoice => _timerLeft == null ? null : _timerTotal.inMinutes;
 
   /// Sets the sleep timer, or back to the end of the chapter with null.
+  /// The sleep timer runs out now, as its countdown would (tests).
+  @visibleForTesting
+  void debugTimeUp() {
+    if (_timerLeft != null) _timerLeft = Duration.zero;
+  }
+
   void setTimer(Duration? length) {
     _timerLeft = length;
     _timerTotal = length ?? Duration.zero;

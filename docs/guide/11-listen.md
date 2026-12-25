@@ -139,6 +139,21 @@ While Listen plays on:
 The verse that is playing always finishes. Then the tanpura fades out softly over
 3 seconds, instead of stopping at once.
 
+When the sleep timer stopped Listen at the end of a verse and you tap Listen
+again on that same verse, Listen does not read it again: it goes on to the next
+verse, the page slides to it, and the same timer starts again (D111). On the
+verse of the day that is its 5 minutes, or the time you picked there. On a page
+of linked verses it carries on with the next verse on the page. It reads the
+verse on the screen instead when:
+- you moved to another verse, or moved away and came back, or left the verse page;
+- you stopped Listen yourself in the middle of a verse;
+- nothing comes after the verse, such as the last verse of the Gita or of a list
+  from Feelings or your Favourites;
+- "Listen continuously" is off, because then each tap is one verse.
+
+This is only the Listen button in the app. After the timer, the phone's player
+leaves the shade and the lock screen, as always.
+
 On the verse of the day, in both views, Listen plays on for **5 minutes** (D101).
 It reads the day's verse, then whatever Next would show, and the tanpura keeps
 playing between them, also while the next verse downloads. In Full view that is
