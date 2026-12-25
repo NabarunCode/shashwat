@@ -1994,8 +1994,23 @@ scroll by hand; since D100 every long verse scrolls there by itself.
 - The soft ground behind the header and verse heading (D63) used to shrink
   away with the heading. It now never gets shorter than the fixed header.
 - At rest nothing changes: the pictures in test/goldens are the same.
+- **Now:** the band turns see-through once the heading is gone (D106).
 - Cost: one plain gradient while the page is scrolled, which was already
   drawn at rest; no new widget, layer or picture (test/perf_test.dart).
 - test/header_over_picture_test.dart measures the title against what is
   behind it, 12 dp at a time, on Simple, Full's Daily verse and the verse
   screen, light and dark: at least 4.5:1 everywhere.
+
+### D106. A see-through band behind the header while scrolling (25 Dec 2026)
+Nabarun on D105, 25 Dec: "do we really need to make that gradient so dark or
+so light ... cant we make it bit transparent to be able to see the image as
+well". Once the verse heading has scrolled away:
+- the band behind the header thins from 88% to 60% in dark and 93% to 65% in
+  light, and its bottom edge fades out over about twice the length;
+- a soft pool of ground stays behind the name and date only, so they keep
+  their contrast. It melts away to the right and has no outline.
+- Measured once on 182 pictures Simple view shows, at eight scroll places,
+  light and dark: name and date at least 4.6:1 (5.1:1 in dark). Thinner than
+  this fell below 4.5:1 on some pictures, more often in light.
+- At rest nothing changes. Cost: one more plain gradient while scrolled, no
+  layer. test/header_over_picture_test.dart checks name and date every 6 dp.
