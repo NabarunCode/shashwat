@@ -17,6 +17,11 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 | The Faithful translation in Hindi and Bengali | Not written yet. |
 | The review of our translations by a Sanskrit scholar | Under way. Until it is finished, the app calls them a draft. |
 
+## Ideas on the back burner
+- **Festival greetings.** On days such as Saraswati Puja, Janmashtami and Diwali, the home screen
+  would greet the reader with a picture and a matching verse. Nothing is decided or built. The
+  samples are in `design/festivals/`, and `docs/HANDOFF.md` explains how the dates could be kept right.
+
 ## Left over in the code
 These pieces do no harm, and readers never see them.
 - 16 texts are not used by any screen: `navListen`, `navCards`, `listenSoon`, `cardsCount`,
