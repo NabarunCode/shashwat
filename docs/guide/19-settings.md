@@ -38,7 +38,7 @@ every verse ([lesson 9](09-text-size-and-comfort.md)).
 |---|---|---|
 | **Download chapter audio on** | Decides whether whole chapters may also be downloaded on mobile data. ([Lesson 12](12-player-and-downloads.md)) | Wi-Fi only |
 | **Open on today's verse each day** | In Simple view, shows you the verse of the day when you open the app for the first time each day. If you turn this off, the app opens where you stopped reading. ([Lesson 4](04-daily-verse.md)) | On |
-| **Always show the full Sanskrit** | Shows the whole Sanskrit verse. When this is off, you see its first line and can tap "Show full verse". | Off |
+| **Always show the full Sanskrit** | Shows the whole Sanskrit verse. When this is off, you see its first line and can tap "Show full verse". On a big tablet the verse is always open, so this switch is not there. | Off |
 | **Show the verse in roman letters too** | In Full view, adds the Sanskrit in roman letters, so that you can pronounce it even if you do not read the script. | On |
 | **Show tips** | Shows the small hints again that you saw when the app was new. ([Lesson 20](20-tips-and-updates.md)) | On, until you have seen them all |
 | **Delete downloaded audio** | Removes all recordings from your phone. You see it only when there are recordings to delete. | |

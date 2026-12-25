@@ -23,7 +23,9 @@ import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
 import '../widgets/sanskrit_text.dart';
+import '../widgets/screen_shape.dart';
 import '../widgets/scroll_fade.dart';
+import '../widgets/side_picture.dart';
 import '../widgets/swipe_effect.dart';
 import '../widgets/verse_frame.dart';
 import '../widgets/weekly_rhythm.dart';
@@ -69,6 +71,7 @@ class _FullHomeState extends State<FullHome> {
       const ReadTab(),
       const FeelingsScreen(),
     ];
+    final sideways = ScreenShape.of(context) == ScreenShape.sideways;
     return ValueListenableBuilder<int>(
       valueListenable: fullTab,
       // The phone's Back on Read or Feelings goes to Daily verse; only
@@ -86,10 +89,23 @@ class _FullHomeState extends State<FullHome> {
           child: AutoHideLinks(
             child: Scaffold(
               backgroundColor: Colors.transparent,
-              body: SafeArea(
-                child: IndexedStack(index: tab, children: pages),
+              // On a tablet held sideways the bar is at the side (D109).
+              body: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (sideways) const FullSideBar(),
+                  Expanded(
+                    key: const ValueKey('full-tabs'),
+                    child: SafeArea(
+                      left: !sideways,
+                      child: IndexedStack(index: tab, children: pages),
+                    ),
+                  ),
+                ],
               ),
-              bottomNavigationBar: const HidingNavBar(child: FullNavBar()),
+              bottomNavigationBar: sideways
+                  ? null
+                  : const HidingNavBar(child: FullNavBar()),
             ),
           ),
         ),
@@ -309,6 +325,12 @@ class _TodayTabState extends State<TodayTab> {
                 // Read tab is already in the bar (D55).
                 onTap: currentInfo == null
                     ? onBrowse
+                    : ScreenShape.of(context) == ScreenShape.sideways
+                    ? () {
+                        // Its verses show beside the chapters (D109).
+                        openPane.value = current;
+                        fullTab.value = 1;
+                      }
                     : () => Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) => ChapterScreen(chapter: currentInfo),
@@ -392,48 +414,64 @@ class _TodayTabState extends State<TodayTab> {
     // Hints (D41) and pinch for text size (D41) on the Today screen.
     return FirstUseHints(
       place: HintPlace.fullHome,
-      child: Column(
-        children: [
-          // The same header as Simple view, pinned above the pages as
-          // there (D56).
-          HomeHeader(date: date),
-          Expanded(
-            // Two fingers change the text size (D41); one swipes (D48).
-            child: VerseSteps(
+      child: SpreadFrame(
+        picture: ValueListenableBuilder<int>(
+          valueListenable: _offset,
+          builder: (context, step, _) {
+            final group = _groupAt(_base + step);
+            return SidePicture(
+              controller: _pager,
+              chain: _chain,
+              verseId: group.first.id,
+              label: context.verseLabel(group),
               onPrev: () => _go(-1),
               onNext: () => _go(1),
-              child: PinchTextSize(
-                child: _chain.listen(
-                  child: PageView.builder(
-                    key: const ValueKey('daily-swipe'),
-                    controller: _pager,
-                    // Our physics snaps, as on every verse screen (code 28).
-                    pageSnapping: false,
-                    physics: VersePagePhysics(chain: _chain),
-                    onPageChanged: _landed,
-                    itemBuilder: (context, i) => SwipePageEffect(
-                      key: ValueKey('daily-page-$i'),
+            );
+          },
+        ),
+        child: Column(
+          children: [
+            // The same header as Simple view, pinned above the pages as
+            // there (D56).
+            HomeHeader(date: date),
+            Expanded(
+              // Two fingers change the text size (D41); one swipes (D48).
+              child: VerseSteps(
+                onPrev: () => _go(-1),
+                onNext: () => _go(1),
+                child: PinchTextSize(
+                  child: _chain.listen(
+                    child: PageView.builder(
+                      key: const ValueKey('daily-swipe'),
                       controller: _pager,
-                      index: i,
-                      child: _DailyPage(
-                        step: i - _base,
-                        sampleNotice: library.isSample
-                            ? l10n.sampleNotice
-                            : null,
-                        below: wheelRow,
+                      // Our physics snaps, as on every verse screen (code 28).
+                      pageSnapping: false,
+                      physics: VersePagePhysics(chain: _chain),
+                      onPageChanged: _landed,
+                      itemBuilder: (context, i) => SwipePageEffect(
+                        key: ValueKey('daily-page-$i'),
+                        controller: _pager,
+                        index: i,
+                        child: _DailyPage(
+                          step: i - _base,
+                          sampleNotice: library.isSample
+                              ? l10n.sampleNotice
+                              : null,
+                          below: wheelRow,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          // Previous, Next and Listen stay put under the scroll, in the
-          // same order and sizes as Simple view and the verse screen
-          // (D55), so the three verse screens work the same way.
-          Divider(height: 1, thickness: 1, color: Palette.line),
-          DailyControls(offset: _offset, onStep: _go, turn: _turn),
-        ],
+            // Previous, Next and Listen stay put under the scroll, in the
+            // same order and sizes as Simple view and the verse screen
+            // (D55), so the three verse screens work the same way.
+            Divider(height: 1, thickness: 1, color: Palette.line),
+            DailyControls(offset: _offset, onStep: _go, turn: _turn),
+          ],
+        ),
       ),
     );
   }
@@ -460,9 +498,9 @@ class DailyControls extends StatelessWidget {
     // One row like every verse screen (D73); the view link under it.
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        VerseFrame.side,
+        VerseFrame.sideOf(context),
         VerseFrame.controlsTop,
-        VerseFrame.side,
+        VerseFrame.sideOf(context),
         // The link's own 48 dp give the room below (D73).
         VerseFrame.linkAtEnd(context) ? VerseFrame.controlsBottom : 0,
       ),
@@ -530,31 +568,34 @@ class _DailyPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.state(context);
     final verse = AppScope.library(context).today(state.now, offset: step);
-    return ScrollFade(
-      builder: (controller) => ListView(
-        controller: controller,
-        padding: const EdgeInsets.fromLTRB(
-          VerseFrame.side,
-          VerseFrame.gap,
-          VerseFrame.side,
-          16,
-        ),
-        children: [
-          if (sampleNotice != null) ...[
-            Text(
-              sampleNotice!,
-              style: TextStyle(fontSize: 12, color: Palette.muted),
-            ),
-            const SizedBox(height: 8),
-          ],
-          TodayVerseCard(
-            key: ValueKey('daily-${verse.id}'),
-            verse: verse,
-            stepped: step != 0,
+    return PagePicture(
+      verseId: verse.id,
+      child: ScrollFade(
+        builder: (controller) => ListView(
+          controller: controller,
+          padding: EdgeInsets.fromLTRB(
+            VerseFrame.sideOf(context),
+            VerseFrame.gap,
+            VerseFrame.sideOf(context),
+            16,
           ),
-          const SizedBox(height: 12),
-          below,
-        ],
+          children: [
+            if (sampleNotice != null) ...[
+              Text(
+                sampleNotice!,
+                style: TextStyle(fontSize: 12, color: Palette.muted),
+              ),
+              const SizedBox(height: 8),
+            ],
+            TodayVerseCard(
+              key: ValueKey('daily-${verse.id}'),
+              verse: verse,
+              stepped: step != 0,
+            ),
+            const SizedBox(height: 12),
+            below,
+          ],
+        ),
       ),
     );
   }
@@ -700,24 +741,25 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
       children: [
         // The same heading as Simple view (D55). No tag on the picture: it
         // looked like a button and repeated the bar's label.
-        VerseHeading(
-          label: stepped ? l10n.verseLabel : l10n.todayLabel,
-          number: id,
-          size: state.simpleTextSize,
-          favouriteId: group.first.id,
-          minNumberRow: 48,
-        ),
-        const SizedBox(height: VerseFrame.gap),
-        PictureArrows(
-          child: PictureCard(
-            motif: verse.pictureMotif,
-            seed: verse.id,
-            semanticLabel: l10n.pictureLabel(id),
-            borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
-            chapter: verse.chapter,
+        ...verseTop(
+          context,
+          heading: VerseHeading(
+            label: stepped ? l10n.verseLabel : l10n.todayLabel,
+            number: id,
+            size: VerseFrame.sanskritOf(context),
+            favouriteId: group.first.id,
+            minNumberRow: 48,
+          ),
+          picture: PictureArrows(
+            child: PictureCard(
+              motif: verse.pictureMotif,
+              seed: verse.id,
+              semanticLabel: l10n.pictureLabel(id),
+              borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
+              chapter: verse.chapter,
+            ),
           ),
         ),
-        const SizedBox(height: VerseFrame.gap),
         // The meaning first, right under the picture as in Simple; the
         // translation switch under it (D55). Same size and credit line as
         // Simple (D56).
@@ -737,7 +779,7 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
               fontFamily: lang == ContentLanguage.bn && bengali != null
                   ? bodyFontFor(lang)
                   : titleFont,
-              fontSize: VerseFrame.sanskrit(state),
+              fontSize: VerseFrame.sanskritOf(context),
               height: VerseFrame.sanskritHeight,
               color: Palette.sanskrit,
             ),

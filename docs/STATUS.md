@@ -16,10 +16,11 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 <!-- build:latest -->
 - **Latest build: code 49** (1.1.81, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
-- **Live on Play: code 45** (1.1.71). The build line above is written by
+- **Live on Play: code 48** (1.1.77). Checked 25 Dec, 15:33 UTC: the public
+  page is dated 25 Dec and its "What's new" lists the changes of code 48; the
+  page itself shows no version number. The build line above is written by
   the build itself, before upload, so it always says "not uploaded yet".
-- **Code 48** (1.1.77) went to Play on 25 Dec; codes 46 and 47 were skipped.
-  **Code 49** (1.1.81, main 4b9db6b) is built; its notes cover everything since 48.
+- Codes 46 and 47 were skipped. **Code 49** (1.1.81, main 4b9db6b) is built; its notes cover everything since 48.
 
 ## Known issues (moved to the next release by Nabarun, 25 Dec)
 - Android 13 test phone, run 51803390472 on a9ac29a: once, pulling out the
@@ -34,15 +35,16 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - For code 49: the message sent with a shared verse has the Play Store link,
   and the name sits beside the verse number on the picture (D110). Approved by
   Nabarun on 25 Dec. Not verified in WhatsApp or Facebook on a real phone.
-- **Next after code 49, do not forget:** the layout for 10 and 11-inch tablets
-  (D109, mock-ups in `design/tablet/`). Agreed by Nabarun on 25 Dec, not built.
+- For the release after code 49: the layout for 10 and 11-inch tablets (D109),
+  built, waiting for Nabarun's OK on the pictures. Not tried on a real tablet.
 - Tablet pictures for the Play Store (25 Dec), made by
-  `tools/store/screens_test.dart`: the 7-inch ones can go on Play with code 49;
+  `tools/store/screens_test.dart`: the 7-inch ones and the new banner went to
+  Google for review on 25 Dec with code 49 (closed test);
   the 10-inch ones are taken again after D109.
 - New Play Store screenshots from the current app (25 Dec): eight pictures
   made with `tools/store/`, and new listing text (`store/listing.md`), both
-  approved by Nabarun. Sent for Google's review together with code 48
-  for Production on 25 Dec (Nabarun's screenshot). Not live yet when written.
+  approved by Nabarun. **Live** on the public Store page since 25 Dec (checked
+  15:33 UTC: new text, eight pictures).
 - For the release after code 48: saved audio that was re-recorded is
   replaced on Wi-Fi, and the old take plays offline (D107). It must be out
   before the new Bengali recordings are uploaded. Not verified on a real phone.

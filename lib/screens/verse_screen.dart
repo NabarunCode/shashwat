@@ -21,6 +21,8 @@ import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
+import '../widgets/screen_shape.dart';
+import '../widgets/side_picture.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/swipe_effect.dart';
@@ -260,7 +262,8 @@ class _VerseScreenState extends State<VerseScreen> {
       _pageWidgets.clear();
       _pageWidgetsFor = pagesFor;
     }
-    final controls = GestureDetector(
+    // The page's own context: beside the picture its margins are its half's.
+    Widget controls(BuildContext context) => GestureDetector(
       key: const ValueKey('verse-controls-swipe'),
       behavior: HitTestBehavior.translucent,
       onHorizontalDragStart: (d) =>
@@ -276,9 +279,9 @@ class _VerseScreenState extends State<VerseScreen> {
             Divider(height: 1, thickness: 1, color: Palette.line),
             Padding(
               padding: EdgeInsets.fromLTRB(
-                VerseFrame.side,
+                VerseFrame.sideOf(context),
                 VerseFrame.controlsTop,
-                VerseFrame.side,
+                VerseFrame.sideOf(context),
                 // The link's own 48 dp give the room below (D73).
                 full && !VerseFrame.linkAtEnd(context)
                     ? 0
@@ -319,116 +322,136 @@ class _VerseScreenState extends State<VerseScreen> {
     );
     return AutoHideLinks(
       child: BleedBackdrop(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            // See-through: the picture runs behind the header (D63).
-            backgroundColor: Colors.transparent,
-            surfaceTintColor: Colors.transparent,
-            scrolledUnderElevation: 0,
-            // The verse number on top (it changes as you swipe), the chapter or
-            // passage under it, small.
-            titleSpacing: 0,
-            // The same header as the home screens: the list it came from, then
-            // Language, A+ and Settings (D44, D46). The verse number and star
-            // sit in the page, as in Simple view.
-            // Each part sits 14 px down, so the buttons line up with the home
-            // header's to the pixel (D56).
-            leading: const Padding(
-              padding: EdgeInsets.only(top: 14),
-              child: BackButton(),
-            ),
-            // The app name, as on the home screens (D73); the chapter or list
-            // name moved down to the verse heading, where it has room.
-            // Centred on Back and the round buttons, 14 px down like them.
-            // With no date under it, it would float above them if it sat
-            // where the home header's name sits.
-            title: Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  l10n.appName,
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: VerseFrame.titleSize,
-                    fontWeight: FontWeight.w700,
-                    height: 1.1,
-                    color: Palette.saffron,
-                  ),
+        child: SpreadFrame(
+          bar: full ? const FullSideBar(closesRoute: true) : null,
+          picture: SidePicture(
+            controller: _controller,
+            chain: _chain,
+            verseId: group.first.id,
+            label: context.verseLabel(group),
+            onPrev: _page > 0 ? () => _go(-1) : null,
+            onNext: _page < _pages.length - 1 ? () => _go(1) : null,
+          ),
+          child: Builder(
+            builder: (context) => Scaffold(
+              backgroundColor: Colors.transparent,
+              appBar: AppBar(
+                // See-through: the picture runs behind the header (D63).
+                backgroundColor: Colors.transparent,
+                surfaceTintColor: Colors.transparent,
+                scrolledUnderElevation: 0,
+                // The verse number on top (it changes as you swipe), the chapter or
+                // passage under it, small.
+                titleSpacing: 0,
+                // The same header as the home screens: the list it came from, then
+                // Language, A+ and Settings (D44, D46). The verse number and star
+                // sit in the page, as in Simple view.
+                // Each part sits 14 px down, so the buttons line up with the home
+                // header's to the pixel (D56).
+                leading: const Padding(
+                  padding: EdgeInsets.only(top: 14),
+                  child: BackButton(),
                 ),
-              ),
-            ),
-            toolbarHeight: 70,
-            actions: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 14, VerseFrame.side, 0),
-                child: Row(
-                  children: [
-                    const LanguageButton(),
-                    const SizedBox(width: 8),
-                    const TextSizeButton(),
-                    const SizedBox(width: 8),
-                    SettingsButton(
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const SettingsScreen(),
-                        ),
+                // The app name, as on the home screens (D73); the chapter or list
+                // name moved down to the verse heading, where it has room.
+                // Centred on Back and the round buttons, 14 px down like them.
+                // With no date under it, it would float above them if it sat
+                // where the home header's name sits.
+                title: Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      l10n.appName,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: VerseFrame.titleSize,
+                        fontWeight: FontWeight.w700,
+                        height: 1.1,
+                        color: Palette.saffron,
                       ),
                     ),
-                  ],
+                  ),
                 ),
+                toolbarHeight: 70,
+                actions: [
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      8,
+                      14,
+                      VerseFrame.sideOf(context),
+                      0,
+                    ),
+                    child: Row(
+                      children: [
+                        const LanguageButton(),
+                        const SizedBox(width: 8),
+                        const TextSizeButton(),
+                        const SizedBox(width: 8),
+                        SettingsButton(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const SettingsScreen(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          // Text size hint after 30 s on one verse (D41); pinch to resize.
-          body: FirstUseHints(
-            place: HintPlace.verse,
-            pageKey: _page,
-            child: SwipeHint(
-              controller: _controller,
-              hasNext: _page < _pages.length - 1,
-              child: VerseSteps(
-                onPrev: _page > 0 ? () => _go(-1) : null,
-                onNext: _page < _pages.length - 1 ? () => _go(1) : null,
-                child: PinchTextSize(
-                  child: _chain.listen(
-                    child: PageView.builder(
-                      controller: _controller,
-                      // Our physics snaps (PageView's would lose a quick second
-                      // flick by rounding from where the page is in flight).
-                      pageSnapping: false,
-                      physics: VersePagePhysics(chain: _chain),
-                      itemCount: _pages.length,
-                      onPageChanged: (i) {
-                        // Moving forward counts the verses just left as read.
-                        if (i > _page) _markGroupRead(_pages[_page]);
-                        AppScope.state(context).swipeHintSeen = true;
-                        // Listen belongs to its page: a new page stops it.
-                        ListenScope.read(context)?.leave(_pages[i]);
-                        setState(() => _page = i);
-                        _markRead();
-                      },
-                      itemBuilder: (context, i) => _pageWidgets.putIfAbsent(
-                        i,
-                        () => SwipePageEffect(
+              // Text size hint after 30 s on one verse (D41); pinch to resize.
+              body: FirstUseHints(
+                place: HintPlace.verse,
+                pageKey: _page,
+                child: SwipeHint(
+                  controller: _controller,
+                  hasNext: _page < _pages.length - 1,
+                  child: VerseSteps(
+                    onPrev: _page > 0 ? () => _go(-1) : null,
+                    onNext: _page < _pages.length - 1 ? () => _go(1) : null,
+                    child: PinchTextSize(
+                      child: _chain.listen(
+                        child: PageView.builder(
                           controller: _controller,
-                          index: i,
-                          child: _VersePage(
-                            group: _pages[i],
-                            // A list's own name (passage, feeling, Favourites),
-                            // else the chapter of this verse (D73).
-                            place:
-                                widget.title ??
-                                AppScope.library(context)
-                                    .chapter(_pages[i].first.chapter)
-                                    ?.displayName(AppScope.language(context)) ??
-                                l10n.chapterTitle(
-                                  context.digits(_pages[i].first.chapter),
-                                ),
-                            inList: widget.within != null,
-                            toSimple: full ? _toSimple : null,
+                          // Our physics snaps (PageView's would lose a quick second
+                          // flick by rounding from where the page is in flight).
+                          pageSnapping: false,
+                          physics: VersePagePhysics(chain: _chain),
+                          itemCount: _pages.length,
+                          onPageChanged: (i) {
+                            // Moving forward counts the verses just left as read.
+                            if (i > _page) _markGroupRead(_pages[_page]);
+                            AppScope.state(context).swipeHintSeen = true;
+                            // Listen belongs to its page: a new page stops it.
+                            ListenScope.read(context)?.leave(_pages[i]);
+                            setState(() => _page = i);
+                            _markRead();
+                          },
+                          itemBuilder: (context, i) => _pageWidgets.putIfAbsent(
+                            i,
+                            () => SwipePageEffect(
+                              controller: _controller,
+                              index: i,
+                              child: _VersePage(
+                                group: _pages[i],
+                                // A list's own name (passage, feeling, Favourites),
+                                // else the chapter of this verse (D73).
+                                place:
+                                    widget.title ??
+                                    AppScope.library(context)
+                                        .chapter(_pages[i].first.chapter)
+                                        ?.displayName(
+                                          AppScope.language(context),
+                                        ) ??
+                                    l10n.chapterTitle(
+                                      context.digits(_pages[i].first.chapter),
+                                    ),
+                                inList: widget.within != null,
+                                toSimple: full ? _toSimple : null,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -436,24 +459,28 @@ class _VerseScreenState extends State<VerseScreen> {
                   ),
                 ),
               ),
+              // The same controls as Simple view: big Previous and Next, Listen.
+              // Full view keeps its own bar under them (D52), so every Full screen
+              // has Today, Read and Feelings one tap away.
+              // On a tablet held sideways the bar is at the side (D109).
+              bottomNavigationBar:
+                  full && ScreenShape.of(context) != ScreenShape.sideways
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        MediaQuery.removePadding(
+                          context: context,
+                          removeBottom: true,
+                          child: controls(context),
+                        ),
+                        const HidingNavBar(
+                          child: FullNavBar(closesRoute: true),
+                        ),
+                      ],
+                    )
+                  : controls(context),
             ),
           ),
-          // The same controls as Simple view: big Previous and Next, Listen.
-          // Full view keeps its own bar under them (D52), so every Full screen
-          // has Today, Read and Feelings one tap away.
-          bottomNavigationBar: full
-              ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    MediaQuery.removePadding(
-                      context: context,
-                      removeBottom: true,
-                      child: controls,
-                    ),
-                    const HidingNavBar(child: FullNavBar(closesRoute: true)),
-                  ],
-                )
-              : controls,
         ),
       ),
     );
@@ -503,161 +530,165 @@ class _VersePage extends StatelessWidget {
 
     // Simple's frame (D56): margins, gaps, picture corners, text sizes and
     // the fade while there is more below.
-    return ScrollFade(
-      builder: (controller) => ListView(
-        controller: controller,
-        padding: const EdgeInsets.fromLTRB(
-          VerseFrame.side,
-          VerseFrame.gap,
-          VerseFrame.side,
-          24,
+    return PagePicture(
+      verseId: verse.id,
+      child: ScrollFade(
+        builder: (controller) => ListView(
+          controller: controller,
+          padding: EdgeInsets.fromLTRB(
+            VerseFrame.sideOf(context),
+            VerseFrame.gap,
+            VerseFrame.sideOf(context),
+            24,
+          ),
+          children: [
+            ...verseTop(
+              context,
+              heading: VerseHeading(
+                label: place,
+                number: id,
+                size: VerseFrame.sanskritOf(context),
+                favouriteId: group.first.id,
+                minNumberRow: 48,
+              ),
+              picture: PictureArrows(
+                child: PictureCard(
+                  motif: verse.pictureMotif,
+                  seed: verse.id,
+                  semanticLabel: l10n.pictureLabel(id),
+                  borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
+                  chapter: verse.chapter,
+                ),
+              ),
+            ),
+            // No "Read together" line: the heading shows the range (D73).
+            if (speaker != null && verse.speakerLine != null) ...[
+              Text(
+                speaker,
+                style: TextStyle(
+                  // Grows with A+ up to 1.3x (D80, review M10).
+                  fontSize: 14 * smallScale,
+                  fontWeight: FontWeight.w600,
+                  color: Palette.saffron,
+                ),
+              ),
+              const SizedBox(height: 6),
+            ],
+            // The meaning first, as in Simple view; the switch under it (D55).
+            if (group.length == 1)
+              VerseTextView(
+                text: textFor(verse, mode, lang),
+                dropSpeaker: speaker != null && verse.speakerLine != null,
+                plains: plainsOf(group, lang),
+                lang: lang,
+              )
+            else
+              GroupTextView(
+                parts: [
+                  for (final v in group)
+                    (
+                      id: v.id,
+                      label: context.digits(v.id),
+                      text: textFor(v, mode, lang),
+                    ),
+                ],
+                dropSpeaker: speaker != null && verse.speakerLine != null,
+                plains: plainsOf(group, lang),
+                lang: lang,
+              ),
+            const SizedBox(height: 14),
+            TranslationModeSwitch(
+              value: mode,
+              onChanged: (m) => state.translationMode = m,
+            ),
+            if (script != null) ...[
+              const SizedBox(height: 16),
+              SanskritBlock(
+                script,
+                selectable: true,
+                style: TextStyle(
+                  fontFamily: useBengali ? bodyFontFor(lang) : titleFont,
+                  fontSize: VerseFrame.sanskritOf(context),
+                  height: VerseFrame.sanskritHeight,
+                  color: Palette.sanskrit,
+                ),
+              ),
+            ],
+            if (state.showRoman &&
+                mode != TranslationMode.sanskrit &&
+                roman != null) ...[
+              const SizedBox(height: 8),
+              SelectableText(
+                roman,
+                key: const ValueKey('roman-line'),
+                style: TextStyle(
+                  fontSize: 15 * smallScale,
+                  height: 1.5,
+                  fontStyle: FontStyle.italic,
+                  color: Palette.muted,
+                ),
+              ),
+            ],
+            // The same link and words as Simple view (D55), shown where Simple
+            // shows it, and not inside a passage already.
+            if (!inList &&
+                verse.hasPassage &&
+                !group.any((v) => v.id == verse.passageStart)) ...[
+              const SizedBox(height: 8),
+              TextButton(
+                key: const ValueKey('verse-passage'),
+                style: TextButton.styleFrom(
+                  foregroundColor: Palette.teal,
+                  minimumSize: const Size.fromHeight(48),
+                  textStyle: TextStyle(
+                    fontFamily: bodyFontOf(context),
+                    fontSize: 17,
+                  ),
+                ),
+                onPressed: () => TodayVerseCard.openPassage(context, verse),
+                child: Text(
+                  l10n.readFullPassage(
+                    context.digits(verse.passageStart!),
+                    context.digits(verse.passageEnd!),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+            if (mode != TranslationMode.word && words.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              Text(
+                l10n.wordMeanings,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Palette.saffron,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final w in words)
+                    _WordChip(
+                      scale: scale,
+                      sa: w.sa,
+                      meaning: w.meaning[lang.name] ?? w.meaning['en'] ?? '',
+                    ),
+                ],
+              ),
+            ],
+            if (toSimple != null && VerseFrame.linkAtEnd(context)) ...[
+              const SizedBox(height: 8),
+              ViewLink(
+                key: const ValueKey('verse-to-simple'),
+                toSimple: true,
+                before: toSimple,
+              ),
+            ],
+          ],
         ),
-        children: [
-          VerseHeading(
-            label: place,
-            number: id,
-            size: state.simpleTextSize,
-            favouriteId: group.first.id,
-            minNumberRow: 48,
-          ),
-          const SizedBox(height: VerseFrame.gap),
-          PictureArrows(
-            child: PictureCard(
-              motif: verse.pictureMotif,
-              seed: verse.id,
-              semanticLabel: l10n.pictureLabel(id),
-              borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
-              chapter: verse.chapter,
-            ),
-          ),
-          const SizedBox(height: VerseFrame.gap),
-          // No "Read together" line: the heading shows the range (D73).
-          if (speaker != null && verse.speakerLine != null) ...[
-            Text(
-              speaker,
-              style: TextStyle(
-                // Grows with A+ up to 1.3x (D80, review M10).
-                fontSize: 14 * smallScale,
-                fontWeight: FontWeight.w600,
-                color: Palette.saffron,
-              ),
-            ),
-            const SizedBox(height: 6),
-          ],
-          // The meaning first, as in Simple view; the switch under it (D55).
-          if (group.length == 1)
-            VerseTextView(
-              text: textFor(verse, mode, lang),
-              dropSpeaker: speaker != null && verse.speakerLine != null,
-              plains: plainsOf(group, lang),
-              lang: lang,
-            )
-          else
-            GroupTextView(
-              parts: [
-                for (final v in group)
-                  (
-                    id: v.id,
-                    label: context.digits(v.id),
-                    text: textFor(v, mode, lang),
-                  ),
-              ],
-              dropSpeaker: speaker != null && verse.speakerLine != null,
-              plains: plainsOf(group, lang),
-              lang: lang,
-            ),
-          const SizedBox(height: 14),
-          TranslationModeSwitch(
-            value: mode,
-            onChanged: (m) => state.translationMode = m,
-          ),
-          if (script != null) ...[
-            const SizedBox(height: 16),
-            SanskritBlock(
-              script,
-              selectable: true,
-              style: TextStyle(
-                fontFamily: useBengali ? bodyFontFor(lang) : titleFont,
-                fontSize: VerseFrame.sanskrit(state),
-                height: VerseFrame.sanskritHeight,
-                color: Palette.sanskrit,
-              ),
-            ),
-          ],
-          if (state.showRoman &&
-              mode != TranslationMode.sanskrit &&
-              roman != null) ...[
-            const SizedBox(height: 8),
-            SelectableText(
-              roman,
-              key: const ValueKey('roman-line'),
-              style: TextStyle(
-                fontSize: 15 * smallScale,
-                height: 1.5,
-                fontStyle: FontStyle.italic,
-                color: Palette.muted,
-              ),
-            ),
-          ],
-          // The same link and words as Simple view (D55), shown where Simple
-          // shows it, and not inside a passage already.
-          if (!inList &&
-              verse.hasPassage &&
-              !group.any((v) => v.id == verse.passageStart)) ...[
-            const SizedBox(height: 8),
-            TextButton(
-              key: const ValueKey('verse-passage'),
-              style: TextButton.styleFrom(
-                foregroundColor: Palette.teal,
-                minimumSize: const Size.fromHeight(48),
-                textStyle: TextStyle(
-                  fontFamily: bodyFontOf(context),
-                  fontSize: 17,
-                ),
-              ),
-              onPressed: () => TodayVerseCard.openPassage(context, verse),
-              child: Text(
-                l10n.readFullPassage(
-                  context.digits(verse.passageStart!),
-                  context.digits(verse.passageEnd!),
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
-          if (mode != TranslationMode.word && words.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            Text(
-              l10n.wordMeanings,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: Palette.saffron,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final w in words)
-                  _WordChip(
-                    scale: scale,
-                    sa: w.sa,
-                    meaning: w.meaning[lang.name] ?? w.meaning['en'] ?? '',
-                  ),
-              ],
-            ),
-          ],
-          if (toSimple != null && VerseFrame.linkAtEnd(context)) ...[
-            const SizedBox(height: 8),
-            ViewLink(
-              key: const ValueKey('verse-to-simple'),
-              toSimple: true,
-              before: toSimple,
-            ),
-          ],
-        ],
       ),
     );
   }
@@ -722,7 +753,7 @@ class VerseTextView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     // One reading size on every verse screen (D56).
-    final size = VerseFrame.meaning(AppScope.state(context));
+    final size = VerseFrame.meaningOf(context);
     if (text.isEmpty) {
       return Text(
         text.isWords ? l10n.wordsNotReady : l10n.noTranslationYet,
@@ -799,7 +830,7 @@ class GroupTextView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final size = VerseFrame.meaning(AppScope.state(context));
+    final size = VerseFrame.meaningOf(context);
     final present = parts.where((p) => !p.text.isEmpty).toList();
     if (present.isEmpty) return VerseTextView(text: parts.first.text);
     final fallback = present

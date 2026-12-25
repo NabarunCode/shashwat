@@ -6,6 +6,7 @@ import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/screen_shape.dart';
 
 /// Settings > Advanced (D80): the rarely changed settings, out of the main
 /// list. Network for chapter audio, Simple view opening on today's verse
@@ -63,7 +64,12 @@ class _AdvancedScreenState extends State<AdvancedScreen> {
       appBar: AppBar(title: Text(l10n.advancedTitle)),
       body: ListView(
         key: const ValueKey('advanced-list'),
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        padding: EdgeInsets.fromLTRB(
+          pageSide(context, phone: 20),
+          8,
+          pageSide(context, phone: 20),
+          32,
+        ),
         children: [
           Text(
             l10n.downloadOnLabel,
@@ -93,13 +99,15 @@ class _AdvancedScreenState extends State<AdvancedScreen> {
             value: state.todayEachDay,
             onChanged: (v) => state.todayEachDay = v,
           ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.alwaysFullSanskrit),
-            subtitle: Text(l10n.alwaysFullSanskritHint, style: muted),
-            value: state.fullSanskrit,
-            onChanged: (v) => state.fullSanskrit = v,
-          ),
+          // On a tablet the verse is always open (D109).
+          if (!ScreenShape.of(context).tablet)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.alwaysFullSanskrit),
+              subtitle: Text(l10n.alwaysFullSanskritHint, style: muted),
+              value: state.fullSanskrit,
+              onChanged: (v) => state.fullSanskrit = v,
+            ),
           // Simple view never shows the roman line, so no switch there.
           if (state.mode != AppMode.simple)
             SwitchListTile(

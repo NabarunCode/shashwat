@@ -25,6 +25,7 @@ import 'package:shashwat/screens/simple_home.dart';
 import 'package:shashwat/widgets/language_picker.dart';
 import 'package:shashwat/widgets/listen_button.dart';
 import 'package:shashwat/widgets/picture_card.dart';
+import 'package:shashwat/widgets/screen_shape.dart';
 import 'package:shashwat/widgets/reading_controls.dart';
 import 'package:shashwat/widgets/sanskrit_text.dart';
 
@@ -310,8 +311,27 @@ void main() {
     });
   });
 
-  group('Tablets keep phone-like line lengths (D27)', () {
-    for (final phone in [Phone.tablet7, Phone.tablet10]) {
+  // Tablets use the whole screen (D109); a 7 inch tablet held upright and a
+  // phone held sideways keep one column of phone-like lines (D27).
+  group('Screen shapes (D27, D109)', () {
+    test('which window gets which layout', () {
+      ScreenShape shape(double w, double h) =>
+          ScreenShape.forWindow(Size(w, h));
+      expect(shape(360, 640), ScreenShape.phone);
+      expect(shape(448, 998), ScreenShape.phone);
+      expect(shape(600, 960), ScreenShape.phone, reason: '7 inch upright');
+      expect(shape(998, 448), ScreenShape.phone, reason: 'phone sideways');
+      expect(shape(800, 1280), ScreenShape.upright);
+      expect(shape(1280, 800), ScreenShape.sideways);
+      expect(shape(960, 600), ScreenShape.sideways, reason: '7 in. sideways');
+      expect(shape(640, 800), ScreenShape.upright, reason: 'split screen');
+      expect(shape(400, 800), ScreenShape.phone, reason: 'split screen');
+    });
+    for (final (phone, width) in [
+      (Phone.tablet7, maxReadingWidthPx),
+      (const Phone('phone sideways', Size(998, 448), 1), maxReadingWidthPx),
+      (Phone.tablet10, 800.0),
+    ]) {
       for (final mode in ['simple', 'full']) {
         testWidgets('$mode ${phone.name}', (t) async {
           await startApp(
@@ -320,7 +340,7 @@ void main() {
             readerPrefs(mode: mode, lang: 'en', dark: true),
           );
           final rect = t.getRect(find.byType(Scaffold).first);
-          expect(rect.width, lessThanOrEqualTo(maxReadingWidthPx));
+          expect(rect.width, width);
           expect(
             rect.center.dx,
             closeTo(phone.size.width / 2, 1),
@@ -426,15 +446,19 @@ void main() {
 
   group('Pictures 2:1 on every screen size (D26)', () {
     void checkPicture(WidgetTester t, String where, {double textScale = 1}) {
-      final screenH = (t.view.physicalSize / t.view.devicePixelRatio).height;
+      final screen = t.view.physicalSize / t.view.devicePixelRatio;
+      final screenH = screen.height, screenW = screen.width;
       final size = t.getSize(find.byType(PictureCard).first);
       final fraction = screenH < pictureShortScreenPx && textScale > 1
           ? pictureMaxScreenFraction / textScale
           : pictureMaxScreenFraction;
-      final want = math.min(
-        size.width / pictureAspect,
-        math.min(pictureMaxPx, screenH * fraction),
-      );
+      // An upright tablet's picture runs across the full width (D109).
+      final want = size.width > maxReadingWidthPx
+          ? math.min(screenW / pictureAspect, screenH * 0.32)
+          : math.min(
+              size.width / pictureAspect,
+              math.min(pictureMaxPx, screenH * fraction),
+            );
       expect(
         size.height,
         closeTo(want, 1),

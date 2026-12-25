@@ -201,7 +201,7 @@ Verse screen (S9, Full view only) app bar: Back · List or chapter name · Langu
 | Share (D60) | outline share icon, muted; small teal spinner while the picture is made | share the verse (or group) as a 1080 x 1920 full-bleed picture (D69; diya and "Shashwat" on the verse number's row, D110) with the verse number, "Read it in the Shashwat app:" and the Play Store link as its message, to the phone's share sheet | left of the star, same row, 48 dp |
 | Listen | outlined teal, headphones icon, "Listen"; "Getting audio 45%" while fetching, with a 4 dp teal line filling along the bottom edge (D47); pause icon and "Pause" on a solid teal fill while playing (D68; was Stop, D47); play icon and "Resume" while paused (from the notification, a call or headphones out) | plays Sanskrit then meaning; tap again pauses, once more carries on (D68); keeps playing after leaving the app, with Previous, Pause/Play, Next and a progress bar in the notification and on the lock screen (D47, D92); heard to the end counts as read | 48 dp (56 in the verse screens' one row, D73), same place as before (D23, D42) |
 | Colours | teal = tappable or chosen, saffron = brand and the one main button | | light teal #0B6E72, saffron #9A5000, muted #4A6564, contrast 4.5:1 (D23) |
-| Width | on tablets and sideways phones the app is at most 600 dp wide, centred | | D27 |
+| Width | tablets use the whole window (D109, see Tablet below); a phone held sideways keeps at most 600 dp, centred | | D27, D109 |
 | Tap targets / text | at least 48 x 48 dp; supporting text at least 14 px | | D23 (40 older breaks listed in the lock test) |
 
 ---
@@ -472,7 +472,9 @@ ends instead of wrapping. One finger still swipes, scrolls and taps.
 | Full-bleed picture (D63) | On every verse screen the picture runs edge to edge from the screen top to its 2:1 slot; a soft copy glows through a see-through reading card (93% light, 86% dark) under the text; scrim behind header and heading, never shorter than the header while the page scrolls (D105); then it thins to 60% dark, 65% light, with a soft pool behind the name and date only (D106). Never above 1.5x the picture's pixels (fades at the top on sharp phones, at the sides on wide tablets). Scroll: picture rises at half speed and fades; Remove animations: plain scroll. |
 | Big text | 4 steps; picture shrinks on short screens so the meaning starts above the fold (D29). |
 | Remove animations | Swipes and buttons jump instead of sliding; hint shows without motion. |
-| Tablet / landscape | Content 600 dp wide, centred; picture at most 280 dp high. |
+| Phone held sideways | Content 600 dp wide, centred; picture at most 280 dp high (D27). A 7 inch tablet held upright gets the phone layout. |
+| Tablet sideways (D109) | From 840 dp wide and at least 540 dp high. Verse screens: picture on the left half, full height, with arrows 10 dp from its sides; the page (header, heading, meaning, Sanskrit in full, Previous / Listen / Next) on the right half. Full's bar is an 88 dp side bar on the left. Chapters and Feelings: list on the left (37%, 320 to 460 dp), the chosen one on the right, outlined teal in the list. Settings and Welcome: two columns. A swipe on the picture turns the verse. |
+| Tablet upright (D109) | Over 600 dp wide. The picture first, across the full width, 2:1 and at most 32% of the height; then heading and text on a full-width ground. Bottom bar as on phones; lists at most 680 dp wide, centred. |
 
 ---
 

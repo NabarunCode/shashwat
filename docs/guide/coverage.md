@@ -58,6 +58,7 @@ DECISIONS.md is missing here.
 | `data/daily_verses.dart` | [4](04-daily-verse.md) |
 | `data/models.dart` | [5](05-the-verse-screen.md), [Owner 3](owner-3-where-things-live.md) |
 | `data/mural_images.dart` | [10](10-pictures.md) |
+| `data/picture_crops.dart` | [9](09-text-size-and-comfort.md), [10](10-pictures.md) |
 | `data/verse_library.dart` | [7](07-chapters-and-paths.md) |
 | `data/verse_text.dart` | [8](08-languages-and-translations.md) |
 | `reminder/reminder.dart` | [18](18-reminder.md) |
@@ -94,7 +95,9 @@ DECISIONS.md is missing here.
 | `widgets/reading_controls.dart` | [5](05-the-verse-screen.md), [6](06-swiping.md) |
 | `widgets/reminder_settings.dart` | [18](18-reminder.md) |
 | `widgets/sanskrit_text.dart` | [5](05-the-verse-screen.md) |
+| `widgets/screen_shape.dart` | [9](09-text-size-and-comfort.md) |
 | `widgets/scroll_fade.dart` | [10](10-pictures.md) |
+| `widgets/side_picture.dart` | [9](09-text-size-and-comfort.md) |
 | `widgets/spoken_text.dart` | [11](11-listen.md) |
 | `widgets/swipe_effect.dart` | [6](06-swiping.md) |
 | `widgets/swipe_hint.dart` | [6](06-swiping.md) |
@@ -265,6 +268,6 @@ has no entry there yet.
 | D106. A see-through band behind the header while scrolling | [10](10-pictures.md) |
 | D107. Re-recorded audio replaces the saved one | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | D108. The Bengali meanings recorded again | [11](11-listen.md), [Owner 2](owner-2-releases.md) |
-| D109. A layout for 10 and 11-inch tablets, not built yet | [Owner 4](owner-4-not-built-and-unchecked.md) |
+| D109. A layout for 10 and 11-inch tablets | [9](09-text-size-and-comfort.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D110. A shared verse carries a link to the app | [15](15-share.md) |
 | D111. Listen after the sleep timer goes on to the next verse | [11](11-listen.md), [owner 4](owner-4-not-built-and-unchecked.md) |

@@ -42,6 +42,10 @@ class Phone {
   /// A 10 inch tablet, portrait.
   static const tablet10 = Phone('tablet10', Size(800, 1280), 1.0);
 
+  /// The same 10 inch tablet and a 7 inch one held sideways (D109).
+  static const wide10 = Phone('wide10', Size(1280, 800), 1.0);
+  static const wide7 = Phone('wide7', Size(960, 600), 1.0);
+
   /// Phones and tablets beyond the two main ones.
   static const others = [tiny, large, tablet7, tablet10];
 }

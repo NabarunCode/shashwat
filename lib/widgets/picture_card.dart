@@ -7,6 +7,7 @@ import '../data/mural_images.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'bleed.dart';
+import 'screen_shape.dart';
 import 'verse_frame.dart';
 
 /// Picture card. The 108 best-known verses show their hand-checked halftone
@@ -59,9 +60,18 @@ class PictureCard extends StatelessWidget {
   static const darkDim = 0.15;
   final BorderRadius borderRadius;
 
+  /// The bundled picture of verse [id]: its own card, else its chapter's
+  /// mural.
+  static String? assetFor(String? id) => cardImageAsset(id) ?? muralAsset(id);
+
+  /// On an upright tablet the picture runs across the full width (D109), so
+  /// its slot is taller: 2:1 of the page, at most this share of the height.
+  static const uprightFraction = 0.32;
+
   @override
   Widget build(BuildContext context) {
-    final screenH = MediaQuery.sizeOf(context).height;
+    final screen = MediaQuery.sizeOf(context);
+    final screenH = screen.height;
     final textScale =
         context
             .dependOnInheritedWidgetOfExactType<AppScope>()
@@ -80,6 +90,8 @@ class PictureCard extends StatelessWidget {
             // Big text on a short phone: the slot folds away (D68).
             height: VerseFrame.compact(context)
                 ? 0
+                : ScreenShape.of(context) == ScreenShape.upright
+                ? math.min(screen.width / aspect, screenH * uprightFraction)
                 : math.min(
                     box.maxWidth / aspect,
                     math.min(
@@ -88,14 +100,13 @@ class PictureCard extends StatelessWidget {
                     ),
                   ),
             width: double.infinity,
-            child: switch ((bleed, cardImageAsset(seed) ?? muralAsset(seed))) {
+            child: switch ((bleed, assetFor(seed))) {
               // Full bleed (D63): the slot stays, the screen paints the picture.
               (_?, final asset?) => BleedWindow(asset: asset),
               _ => Stack(
                 fit: StackFit.expand,
                 children: [
-                  if ((cardImageAsset(seed) ?? muralAsset(seed))
-                      case final asset?)
+                  if ((assetFor(seed)) case final asset?)
                     Image.asset(
                       asset,
                       fit: BoxFit.cover,

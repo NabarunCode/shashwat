@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import 'l10n_ext.dart';
+import 'screen_shape.dart';
 
 /// Shows a Sanskrit verse so a line never breaks in the middle of a pada.
 ///
@@ -181,6 +182,10 @@ class SanskritBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A tablet has room for the whole verse, always open (D109).
+    if (ScreenShape.of(context).tablet) {
+      return SanskritText(text, style: style, selectable: selectable);
+    }
     final state = AppScope.state(context);
     final l10n = context.l10n;
     final full = state.fullSanskrit;

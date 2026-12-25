@@ -9,7 +9,6 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 ### Everything else
 | What | Where it stands |
 |---|---|
-| A layout for 10 and 11-inch tablets (D109) | The design is agreed, and it is planned for the release after code 49. The picture will be on the left and the verse on the right. Today the app stays in a narrow column in the middle of these tablets. The pictures are in `design/tablet/`. |
 | A help page for readers (D95) | Planned for after the launch. It will be short and visual, and Settings will link to it. This manual stays separate and complete. The design is not approved yet, and you will see pictures first. |
 | Tips to support the app (₹100, ₹500 and ₹1,000) | Planned for after the launch. |
 | A collection of picture cards, and a game to recall verses | Planned. Nothing of it is in the app. |
@@ -35,6 +34,8 @@ These pieces do no harm, and readers never see them.
   features now" switch (`revealAll`, `revealAllHint`).
 
 ## Worth a look
+- **The tablet layout on a real tablet.** We checked it on drawn screens of 7 and 10-inch tablets, in
+  all three languages and both ways up (D109). Nobody has tried it on a real tablet yet.
 - **Unplugging the headphones right after a phone call.** On 23 December 2026 a sound continued
   twice on test phones when Listen should have paused. It did not happen again in 98 repeats, so we
   do not know the cause (D92). The app now guards its pause more strictly.

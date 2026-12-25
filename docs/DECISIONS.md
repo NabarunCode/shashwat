@@ -2083,7 +2083,7 @@ made for a mobile ... We need to be able to utilize the whole screen." He
 suggested the picture on one half and the text on the other. After the
 mock-ups in `design/tablet/`: "Sure, whatever you feel good about ... push it
 to the next release, but please keep in mind: don't forget this."
-Agreed design, **not built yet**:
+Agreed design (built 25 Dec, see below):
 - Sideways, when the app's window is at least 840 dp wide and tall enough: the
   picture fills the left side, the verse is on the right in larger text, with
   the full Sanskrit open. Previous, Listen and Next stay pinned under it.
@@ -2096,8 +2096,23 @@ Agreed design, **not built yet**:
 - Pictures stay within 1.5x (D63): their top is softly extended upwards. About
   six of the 108 need their own framing (5.10, 5.18, 7.16, 17.3, 18.37, 18.78);
   the chapter murals are still to be checked.
-- Replaces the 600 dp column of D27 on wide screens once built. The 10-inch
+- Replaces the 600 dp column of D27 on wide screens. The 10-inch
   Play Store pictures are taken again after it.
+
+Built 25 Dec, with these details:
+- `ScreenShape` (`lib/widgets/screen_shape.dart`): up to 600 dp wide, or under
+  540 dp high, is the phone layout; from 840 dp wide and wider than tall is
+  sideways; anything else is upright. It follows the window, so split screen
+  gets the layout that fits. Turning the tablet keeps the verse and the page.
+- Sideways, a swipe on the picture turns the verse too, and the arrows sit at
+  its sides. Settings and Welcome use two columns.
+- Sanskrit is always open on tablets, so "Show full verse" and its switch
+  in Advanced are not shown there.
+- All 108 cards and 90 murals were looked at; those whose subject is not in the
+  middle have their own position in `lib/data/picture_crops.dart`.
+- The murals are now their 1408 x 704 originals (they were 1024 x 512), so they
+  stay sharp on a tablet. The app grows by about 3.8 MB. Phones draw them at
+  the same size as before.
 
 ### D110. A shared verse carries a link to the app (25 Dec 2026)
 Nabarun asked on 25 Dec whether sharing needed a redesign. Answer: no, the

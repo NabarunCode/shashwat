@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../widgets/info_section.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/screen_shape.dart';
 
 /// "About the texts" (D21): where every text comes from, in plain words.
 /// File paths and build details stay in data/SOURCES.md, not in the app.
@@ -17,7 +18,12 @@ class AboutTextsScreen extends StatelessWidget {
       // Selectable, so any line can be copied (D89).
       body: SelectionArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: EdgeInsets.fromLTRB(
+            pageSide(context),
+            8,
+            pageSide(context),
+            24,
+          ),
           children: [
             InfoSection(l10n.aboutSanskritTitle, l10n.aboutSanskritBody),
             InfoSection(l10n.aboutOursTitle, l10n.aboutOursBody),

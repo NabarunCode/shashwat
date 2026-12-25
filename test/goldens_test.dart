@@ -8,7 +8,7 @@
 // font 1.3) and a normal phone (411x837); the same three at the biggest app
 // text (1.75x); a very small phone (320x568), a very large phone (448x998)
 // and 7 and 10 inch tablets in English dark and Bengali light; Read,
-// Feelings and Settings; Welcome.
+// Feelings and Settings; Welcome. Tablets held sideways (D109).
 //
 // Check:   flutter test --tags golden
 // Approve: flutter test --tags golden --update-goldens   (then commit
@@ -174,6 +174,45 @@ void main() {
       );
       await t.tap(find.byType(SettingsButton));
       await _snap(t, 'settings-$tag');
+    });
+  }
+
+  // Tablets held sideways: picture left, verse right, lists in two panes
+  // (D109).
+  for (final (phone, lang, dark) in [
+    (Phone.wide10, 'en', false),
+    (Phone.wide10, 'bn', true),
+    (Phone.wide7, 'hi', false),
+  ]) {
+    final tag = '$lang-${dark ? 'dark' : 'light'}-${phone.name}';
+    testWidgets('tablet screens $tag', (t) async {
+      final full = readerPrefs(mode: 'full', lang: lang, dark: dark);
+      // The pictures decode in real time.
+      Future<void> snap(String name) async {
+        await t.pumpAndSettle();
+        await t.runAsync(
+          () => Future.delayed(const Duration(milliseconds: 500)),
+        );
+        await _snap(t, '$name-$tag');
+      }
+
+      await startApp(t, phone, full);
+      await snap('full');
+      await t.tap(find.byIcon(Icons.menu_book_outlined).first);
+      await snap('read');
+      await t.tap(find.byIcon(Icons.favorite_border).first);
+      await snap('feelings');
+      await startApp(t, phone, full);
+      await _openVerse(t);
+      await snap('verse');
+      await t.tap(find.byType(SettingsButton).last);
+      await snap('settings');
+      await startApp(
+        t,
+        phone,
+        readerPrefs(mode: 'simple', lang: lang, dark: dark),
+      );
+      await snap('simple');
     });
   }
 
