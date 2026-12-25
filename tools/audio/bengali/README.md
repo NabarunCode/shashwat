@@ -9,6 +9,8 @@ Run as a Hugging Face GPU job (A100; see D108 for the cost). Each verse is tried
   the same letters can be said two ways: AE (দেখে, sees), E (দেখে, having seen),
   OO (করে, does), O (করে, having done). Nabarun's rules, 25 Dec 2026.
 - `spell.py`: spellings given to the voice only. The app's text never changes.
+- `length.py`: run it after `full.py`. It lists first vowels held too long and
+  shortens them without recording again.
 - `oggcut.py`: cuts silence from the start of an Opus file without encoding again.
 - `../loudness.py` is needed beside `full.py`.
 

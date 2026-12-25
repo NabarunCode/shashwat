@@ -2060,6 +2060,11 @@ raised to $10 the same day.
   ("kore") for having done; গেছে "gyachhe"; দেওয়া, নেওয়া "deoa", "neoa"; একই
   "aek ee"; এঁটো "aento". 150 verses were recorded again for these. The rules
   sit by place in the verse in `tools/audio/bengali/vowels.json`.
+- Vowels must be short: he heard "kaaawre" in 13.29 and "jwooolchho" in 11.24.
+  The open "o" of করে is about 70 ms in most verses; in 13.29 it was 155.
+  `tools/audio/bengali/length.py` measures this for the "does" verbs and for
+  জ্বল words, and takes whole pitch periods out of a long vowel, so nothing is
+  recorded again. 78 verses were shortened this way, free.
 - Spoken spellings go to the voice only, never to the text: বশে was said like
   বসে (sitting) and needed several spellings (tools/audio/bengali/spell.py).
 - Evenness, old and new: pitch 146 and 154 Hz (spread 5.9 and 5.6), speed 12.1
