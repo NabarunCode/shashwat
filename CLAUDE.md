@@ -309,7 +309,7 @@ Re-recorded audio (D107, 25 Dec): saved files whose checksum changed are
 replaced when the app opens on Wi-Fi, only those; offline the old take plays;
 a list from before an upload is asked for again. Release the app before
 uploading re-recorded audio, with word timings for both takes (`bn`, `bn+`).
-Tablet layout (D108, 25 Dec, NOT BUILT: do it in the release after code 49):
+Tablet layout (D109, 25 Dec, NOT BUILT: do it in the release after code 49):
 from 840 dp wide, picture left and verse right, side bar, Chapters list beside
 its verses; upright, full-width picture; phones unchanged. Mock-ups in
 `design/tablet/`.

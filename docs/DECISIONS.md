@@ -2039,7 +2039,7 @@ the server's list, but only when Listen was tapped. Now:
 - Cost: one pass over the saved list when the app opens, no screen waits for
   it. test/audio_refresh_test.dart. Not verified on a real phone.
 
-### D108. A real layout for 10 and 11-inch tablets, in the release after code 49 (25 Dec 2026)
+### D109. A real layout for 10 and 11-inch tablets, in the release after code 49 (25 Dec 2026)
 Nabarun, 25 Dec, on the 10-inch pictures: "it is looking like this app was only
 made for a mobile ... We need to be able to utilize the whole screen." He
 suggested the picture on one half and the text on the other. After the

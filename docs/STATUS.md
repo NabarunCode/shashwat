@@ -23,10 +23,10 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 
 ## In progress
 - **Next after code 49, do not forget:** the layout for 10 and 11-inch tablets
-  (D108, mock-ups in `design/tablet/`). Agreed by Nabarun on 25 Dec, not built.
+  (D109, mock-ups in `design/tablet/`). Agreed by Nabarun on 25 Dec, not built.
 - Tablet pictures for the Play Store (25 Dec), made by
   `tools/store/screens_test.dart`: the 7-inch ones can go on Play with code 49;
-  the 10-inch ones are taken again after D108.
+  the 10-inch ones are taken again after D109.
 - New Play Store screenshots from the current app (25 Dec): eight pictures
   made with `tools/store/`, and new listing text (`store/listing.md`), both
   approved by Nabarun. Sent for Google's review together with code 48
