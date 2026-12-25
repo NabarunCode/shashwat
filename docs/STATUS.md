@@ -22,6 +22,10 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   not uploaded yet; its notes cover everything since 45.
 
 ## In progress
+- New Play Store screenshots from the current app (25 Dec): eight pictures
+  made with `tools/store/`, and new listing text (`store/listing.md`), both
+  approved by Nabarun. Sent for Google's review together with code 48
+  for Production on 25 Dec (Nabarun's screenshot). Not live yet when written.
 - For the release after code 48: saved audio that was re-recorded is
   replaced on Wi-Fi, and the old take plays offline (D107). It must be out
   before the new Bengali recordings are uploaded. Not verified on a real phone.
