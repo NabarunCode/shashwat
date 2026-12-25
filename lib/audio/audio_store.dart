@@ -408,6 +408,10 @@ class AudioStore {
 
   Future<AudioManifest?>? _manifestFetch;
 
+  /// Called when a new manifest has arrived from the server, so that saved
+  /// audio that has changed since can be replaced (D107).
+  void Function()? onManifest;
+
   Future<AudioManifest?> _diskManifest() async {
     try {
       return AudioManifest.fromJson(
@@ -428,7 +432,9 @@ class AudioStore {
       await _dir.create(recursive: true);
       await _manifestFile.writeAsBytes(bytes);
       _manifestFetched = DateTime.now();
-      return _manifest = m;
+      _manifest = m;
+      onManifest?.call();
+      return m;
     } catch (e) {
       // Offline, a bad answer or a full disk: keep what the phone has.
       debugLog('audio: manifest refresh failed: $e');
@@ -446,9 +452,52 @@ class AudioStore {
     return want == null || want.hash == local;
   }
 
+  /// Files on the phone that the server has in a newer take, by checksum
+  /// (D107). Nothing else is compared, so there is no date or version to
+  /// keep: whatever changed since a file was saved is found.
+  Future<List<String>> changed() async {
+    final files = _manifest?.files;
+    if (files == null) return const [];
+    final index = await _loadIndex();
+    return [
+      for (final e in index.entries)
+        if (files[e.key] case final want? when want.hash != e.value) e.key,
+    ];
+  }
+
+  /// How long a Listen tap waits for the newer take of a verse whose older
+  /// take is on the phone, before the older one plays (D107).
+  static const newTakeWait = Duration(seconds: 5);
+
   /// The file for [path], downloading it first when needed. Throws
   /// [AudioFetchError] when it is not on the phone and can't be fetched.
-  Future<File> ensure(String path) {
+  ///
+  /// When the phone has an older take and the newer one can't be fetched
+  /// (offline, slow, phone full), the older take is returned, so audio that
+  /// was saved for offline use always plays (D107).
+  Future<File> ensure(String path) async {
+    if (await has(path)) return _file(path);
+    final older = await _hasOlder(path);
+    final fresh = _fresh(path);
+    if (!older) return fresh;
+    try {
+      // The download goes on after the wait, and is kept for the next time.
+      return await fresh.timeout(newTakeWait);
+    } on AudioFetchError catch (e) {
+      debugLog('audio: older take of $path: $e');
+    } on TimeoutException {
+      debugLog('audio: older take of $path: the newer one is slow');
+    } on FileSystemException catch (e) {
+      debugLog('audio: older take of $path: $e');
+    }
+    return _file(path);
+  }
+
+  Future<bool> _hasOlder(String path) async =>
+      (await _loadIndex())[path] != null && await _file(path).exists();
+
+  /// The newest take of [path], or an error.
+  Future<File> _fresh(String path) {
     // The background chapter download and a Listen tap can ask for the same
     // file at once: share one download.
     final running = _inflight[path];
@@ -483,10 +532,34 @@ class AudioStore {
       _received.remove(path);
     }
     final hash = shortHash(bytes);
-    if (want != null && (want.size != bytes.length || want.hash != hash)) {
-      throw AudioFetchError('checksum mismatch for $path');
+    bool wrong(ManifestEntry? e) =>
+        e != null && (e.size != bytes.length || e.hash != hash);
+    if (wrong(want)) {
+      // Re-recorded since this phone's list was fetched (up to a day ago)?
+      // Then the file is right and the list is old (D107).
+      await _newerList();
+      if (wrong(_manifest?.files[path])) {
+        throw AudioFetchError('checksum mismatch for $path');
+      }
     }
     return _keep(path, bytes, hash);
+  }
+
+  /// Asks the server for its list again after a file did not match it, at
+  /// most once a minute however many files say so.
+  Future<void> _newerList() async {
+    final running = _manifestFetch;
+    if (running != null) {
+      await running;
+      return;
+    }
+    final tried = _manifestTried;
+    if (tried != null &&
+        _manifestFetched != null &&
+        DateTime.now().difference(tried) < const Duration(minutes: 1)) {
+      return;
+    }
+    await manifest(refresh: true);
   }
 
   /// Writes a checked file and records it in the index.
@@ -525,9 +598,14 @@ class AudioStore {
   ) async {
     final want = _manifest?.packs[key];
     final bytes = await _fetcher.get(packFile(key), onBytes: onBytes);
-    if (want != null &&
-        (want.size != bytes.length || want.hash != shortHash(bytes))) {
-      throw AudioFetchError('checksum mismatch for ${packFile(key)}');
+    final packHash = shortHash(bytes);
+    bool wrong(ManifestEntry? e) =>
+        e != null && (e.size != bytes.length || e.hash != packHash);
+    if (wrong(want)) {
+      await _newerList(); // rebuilt since this phone's list (D107)
+      if (wrong(_manifest?.packs[key])) {
+        throw AudioFetchError('checksum mismatch for ${packFile(key)}');
+      }
     }
     final List<({String path, String hash, Uint8List bytes})> entries;
     try {
@@ -559,6 +637,10 @@ class AudioStore {
   /// Anything a pack doesn't cover (a newer take, a failed pack) is then
   /// fetched on its own.
   ///
+  /// With [onlyListed] (replacing changed files, D107) a pack is used only
+  /// when the listed files are at least half of it, so a few changed verses
+  /// never bring down a whole chapter.
+  ///
   /// Files already on the phone count as done from the start, so a download
   /// that was stopped (app closed) shows where it got to, not 0% (18 Dec
   /// 2026, D70). Returns how many of [paths] are on the phone at the end
@@ -570,6 +652,7 @@ class AudioStore {
     Future<void> Function()? waitTurn,
     int workers = 1,
     bool usePacks = true,
+    bool onlyListed = false,
   }) async {
     final all = paths.toList();
     final list = <String>[];
@@ -599,7 +682,9 @@ class AudioStore {
     for (final p in list) {
       final k = packKeyOf(p);
       final group = k == null ? null : byPack[k];
-      if (group != null && group.length >= 2) {
+      if (group != null &&
+          group.length >= 2 &&
+          (!onlyListed || _mostOf(k!, group))) {
         if (queued.add(k!)) jobs.add(group);
       } else {
         jobs.add([p]);
@@ -639,7 +724,7 @@ class AudioStore {
           }
           if (job.length > 1) await waitTurn?.call();
           try {
-            await ensure(p);
+            await _fresh(p);
             kept++;
           } on AudioFetchError catch (e) {
             if (e.offline) stop = true;
@@ -656,6 +741,12 @@ class AudioStore {
 
     await Future.wait([for (var i = 0; i < workers; i++) worker()]);
     return kept;
+  }
+
+  bool _mostOf(String pack, List<String> paths) {
+    final m = _manifest!;
+    final bytes = paths.fold(0, (sum, p) => sum + (m.files[p]?.size ?? 0));
+    return bytes * 2 >= m.packs[pack]!.size;
   }
 
   /// Bytes used by downloaded audio.

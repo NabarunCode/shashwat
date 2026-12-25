@@ -45,10 +45,17 @@ class WordTimes {
   /// Word starts and the last word's end (hundredths), for the meaning file
   /// of [verseId] in [lang] when it is [bytes] long; null when unknown.
   List<int>? times(String lang, String verseId, int bytes) {
-    final t = _data[lang]?[verseId];
-    if (t == null || t.length < 3 || t.first != bytes) return null;
-    return t.sublist(1);
+    for (final set in [lang, '$lang$nextTake']) {
+      final t = _data[set]?[verseId];
+      if (t != null && t.length >= 3 && t.first == bytes) return t.sublist(1);
+    }
+    return null;
   }
+
+  /// Ending of the key for a language's re-recorded takes (`bn+`). While
+  /// phones move from the old take to the new one, both have timings, so
+  /// words light up with whichever is on the phone (D107).
+  static const nextTake = '+';
 
   /// The word being spoken at [position] given [times]: the last word that
   /// has started, kept lit through the short pause after it, and null

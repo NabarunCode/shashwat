@@ -2014,3 +2014,27 @@ well". Once the verse heading has scrolled away:
   this fell below 4.5:1 on some pictures, more often in light.
 - At rest nothing changes. Cost: one more plain gradient while scrolled, no
   layer. test/header_over_picture_test.dart checks name and date every 6 dp.
+
+### D107. Re-recorded audio reaches phones that already have it (25 Dec 2026)
+Nabarun, 25 Dec, before the new Bengali recordings: "Suppose I have already
+downloaded all the audio on my phone ... The application will never know if
+it needs to be refreshing those audios". The app did compare checksums with
+the server's list, but only when Listen was tapped. Now:
+- When the app opens, or a new list arrives, files saved on the phone whose
+  checksum differs from the list are replaced quietly, on Wi-Fi only unless
+  the reader allowed mobile data (D80). Files never saved are not fetched. A
+  chapter pack is used only when at least half of it changed.
+- No date, version or one-time push: whatever changed since a file was saved
+  is found, for this re-recording and every later one. On mobile data a
+  Listen tap still gets the new take of that verse and the next 3.
+- When the new take can't be fetched (offline, or not there within 5 s), the
+  old one plays. Before, a changed verse did not play at all offline.
+- A phone whose list is from before an upload (up to a day old) refused every
+  new file as damaged. It now asks for the list again, at most once a minute,
+  and accepts the file if the new list agrees.
+- Word timings can hold two takes of a verse (`bn` and `bn+` in
+  word_times.json), so words light up with the old file and the new one.
+- Order for the Bengali re-recording: this app update first, then the
+  upload, so few phones meet the new files with the old app.
+- Cost: one pass over the saved list when the app opens, no screen waits for
+  it. test/audio_refresh_test.dart. Not verified on a real phone.
