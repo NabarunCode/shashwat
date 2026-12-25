@@ -1187,6 +1187,7 @@ after before/after pictures ("all approved").
   শ্লোক), so "Full" means only the view. Chosen over an extra explainer line.
 
 ### D69. Shared verse picture: full bleed, 9:16 (18 Dec 2026)
+> **Now, partly replaced:** the diya and "Shashwat" sit beside the verse number, not at the bottom, and only 4.25 grows (at most 2096 px) (D110).
 Nabarun said on 13 Dec that the shared picture looked basic once posted on
 WhatsApp or Facebook. On 18 Dec he saw three options (full bleed, a Status
 style 9:16 with a blurred copy, a light paper print) and picked the full
@@ -2060,3 +2061,21 @@ Agreed design, **not built yet**:
   the chapter murals are still to be checked.
 - Replaces the 600 dp column of D27 on wide screens once built. The 10-inch
   Play Store pictures are taken again after it.
+
+### D110. A shared verse carries a link to the app (25 Dec 2026)
+Nabarun asked on 25 Dec whether sharing needed a redesign. Answer: no, the
+picture stays; two small changes, shown as now/proposed pictures, and he
+said "yes, all good". He then asked for both in code 49.
+- **The message** sent with the picture was only "Bhagavad Gita 2.47", so
+  someone who liked it could not find the app. It now adds "Read it in the
+  Shashwat app:" in the reader's language and the plain Google Play link. No
+  campaign tag or referrer: we do not track. No "free" line (his 12 Dec call).
+- **The diya and "Shashwat"** move from the bottom of the picture to the
+  verse number's row, so an app that trims the tall picture to 4:5 in its
+  preview keeps the name. The room saved lets the longest groups use slightly
+  larger text: only 4.25 to 4.30 still grows past 9:16 (at most 2096 px).
+- Not verified on a real phone: how WhatsApp and Facebook trim the picture.
+  Facebook asks apps not to pre-fill captions, so the link may show only in chats.
+- `shareCaption` in `lib/share/share_card.dart`; `test/share_test.dart`
+  checks the message in all three languages, and that the name stays inside
+  the middle 4:5 on every verse and group.

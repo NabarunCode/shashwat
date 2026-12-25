@@ -22,6 +22,9 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   not uploaded yet; its notes cover everything since 45.
 
 ## In progress
+- For code 49: the message sent with a shared verse has the Play Store link,
+  and the name sits beside the verse number on the picture (D110). Approved by
+  Nabarun on 25 Dec. Not verified in WhatsApp or Facebook on a real phone.
 - **Next after code 49, do not forget:** the layout for 10 and 11-inch tablets
   (D109, mock-ups in `design/tablet/`). Agreed by Nabarun on 25 Dec, not built.
 - Tablet pictures for the Play Store (25 Dec), made by

@@ -30,7 +30,7 @@ audio" in Settings, under Advanced.
 | You open the app | The same kind of request, for the list of recordings and the tanpura sound | Our file server |
 | You open the app | A question whether there is a new version | Google Play |
 | You tap a helpline button | Your phone opens with the number filled in, or your browser opens the website | The helpline, if you make the call, or findahelpline.com |
-| You share a verse | The picture of the verse | The app you choose |
+| You share a verse | The picture of the verse, its number and a link to the app | The app you choose |
 | You write to us | Your email | Only us, so that we can answer you |
 
 The app never sends what you search for, which verses you read or save, or which

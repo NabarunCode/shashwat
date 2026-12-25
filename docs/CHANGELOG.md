@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- When you share a verse, the message now has a link to the app, so your friends can find it.
 - When we improve a recording, the app now replaces the old one on your phone by itself, on Wi-Fi.
 - Saved audio always plays offline, even when a newer recording is waiting.
 

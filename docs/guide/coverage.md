@@ -120,7 +120,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadWifiOnly`, `downloadAnyNetwork`, `downloadNeedsWifi`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
 | `searchHint`, `searchOneVerse`, `searchNone`, `clearSearch` | [13](13-search.md) |
 | `favourites`, `addFavourite`, `removeFavourite`, `favouritesEmpty` | [14](14-favourites.md) |
-| `shareVerse`, `shareTitle`, `shareFailed` | [15](15-share.md) |
+| `shareVerse`, `shareTitle`, `shareAppLine`, `shareFailed` | [15](15-share.md) |
 | `feelingsIntro`, `feelAnxious`, `feelExam`, `feelGrieving`, `feelAngry`, `feelOverwhelmed`, `feelLost`, `feelHurt`, `feelTired`, `helplineTitle`, `helplineIndia`, `callNumber`, `helplineWorld`, `findHelpline`, `opensHelplineSite` | [16](16-feelings-and-help.md) |
 | `chaptersDone`, `chaptersWord`, `nowChapter`, `chapterWheelLabel`, `versesReadOf`, `thisWeek`, `rhythmDays`, `rhythmNeed`, `weekDayKept`, `weekDayOpen` | [17](17-progress.md) |
 | `reminderLabel`, `reminderSwitch`, `reminderHint`, `reminderTime`, `reminderRule`, `reminderAction`, `reminderBlocked` | [18](18-reminder.md) |
@@ -265,3 +265,4 @@ has no entry there yet.
 | D106. A see-through band behind the header while scrolling | [10](10-pictures.md) |
 | D107. Re-recorded audio replaces the saved one | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | D109. A layout for 10 and 11-inch tablets, not built yet | [Owner 4](owner-4-not-built-and-unchecked.md) |
+| D110. A shared verse carries a link to the app | [15](15-share.md) |

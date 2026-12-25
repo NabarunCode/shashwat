@@ -54,7 +54,8 @@ things were not checked:
   pictures comes from files that were made only for the test.
 - **How TalkBack sounds.** The spoken names are in the code, but nobody listened to them for this
   manual.
-- **What other apps do with a shared verse.** WhatsApp and Instagram may or may not show the caption.
+- **What other apps do with a shared verse.** WhatsApp and Instagram may or may not show the message and
+  its link (D110), or may trim the tall picture.
 - **The privacy policy on the web and the forms in Play Console.** We did not compare them with the
   app as it is today.
 - **A complete update through Google Play.** The three messages come from the code, and only the

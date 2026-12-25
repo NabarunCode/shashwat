@@ -407,6 +407,10 @@
   "reminderBlocked": "Notifications are off for Shashwat. Turn them on in your phone's settings.",
   "shareFailed": "Could not share. Please try again.",
   "shareVerse": "Share",
+  "shareAppLine": "Read it in the Shashwat app:",
+  "@shareAppLine": {
+    "description": "Second line of the message sent with a shared picture, above the Play Store link (D110)."
+  },
   "shareTitle": "Bhagavad Gita {id}",
   "@shareTitle": {
     "description": "Top line of the share picture and its caption (D60).",

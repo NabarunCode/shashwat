@@ -60,6 +60,27 @@ void main() {
     );
   });
 
+  // D110: who gets the picture can find the app, in the reader's language,
+  // and the link carries nothing that tracks.
+  test('the message names the verse and links to the app', () {
+    final v = library.byId('2.47')!;
+    String caption(ContentLanguage l) => shareCaption(shareCardFor([v], l), l);
+    const link =
+        'https://play.google.com/store/apps/details?id=in.shashwat.gita';
+    expect(
+      caption(ContentLanguage.en),
+      'Bhagavad Gita 2.47\nRead it in the Shashwat app:\n$link',
+    );
+    expect(
+      caption(ContentLanguage.hi),
+      'भगवद्गीता 2.47\nशाश्वत ऐप में पढ़ें:\n$link',
+    );
+    expect(
+      caption(ContentLanguage.bn),
+      'গীতা ২.৪৭\nশাশ্বত অ্যাপে পড়ুন:\n$link',
+    );
+  });
+
   for (final (mode, lang) in [('simple', 'en'), ('full', 'bn')]) {
     testWidgets('share from the $mode verse heading ($lang)', (t) async {
       t.view.physicalSize = const Size(390, 844) * 2;
@@ -105,8 +126,9 @@ void main() {
       // Simple reopens at 2.47; Full shows the Daily verse.
       expect(
         caption,
-        lang == 'bn' ? startsWith('গীতা ') : 'Bhagavad Gita 2.47',
+        lang == 'bn' ? startsWith('গীতা ') : startsWith('Bhagavad Gita 2.47\n'),
       );
+      expect(caption, endsWith('\n$playStoreLink'));
       final image = await t.runAsync(() async {
         final codec = await ui.instantiateImageCodec(sent!);
         return (await codec.getNextFrame()).image;
@@ -148,6 +170,15 @@ void main() {
           ),
         );
         final h = t.getSize(find.byType(ShareCard)).height;
+        // The name shares the verse number's row (D110): one line, no wrap,
+        // and inside the middle 4:5 that a trimmed preview keeps.
+        final titleBox = t.getRect(find.text(card.title));
+        final nameBox = t.getRect(find.text(card.appName));
+        expect(titleBox.height, lessThan(32), reason: card.title);
+        expect(nameBox.center.dy, closeTo(titleBox.center.dy, 2));
+        final trimmed = ShareCard.width * 5 / 4;
+        expect(nameBox.top, greaterThan((h - trimmed) / 2), reason: card.title);
+        expect(nameBox.bottom, lessThan((h + trimmed) / 2));
         expect(h, greaterThanOrEqualTo(ShareCard.height));
         if (h > ShareCard.height) grown.add('${group.first.id} ${lang.name}');
         if (h > tallest) tallest = h;
