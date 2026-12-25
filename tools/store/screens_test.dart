@@ -5,6 +5,9 @@
 // It writes build/store/raw/*.png; compose.js adds the frame and the caption
 // and writes the pictures for Play to build/store/.
 //
+// The tablet screens (raw/tablet7, raw/tablet10) go on Play as they are:
+// Google asks for no added text on them.
+//
 // Audio is a stand-in, so the Listen screen shows no real download.
 //
 // Lives outside test/, so the analyzer doesn't see it is a test.
@@ -28,6 +31,27 @@ const out = 'build/store/raw';
 
 /// Shown at exactly this many pixels in the store picture (two per dp).
 const phone = Phone('store', Size(412, 760), 1);
+
+/// A folder under [out], the screen in dp, the pixels per dp, and the room
+/// the system bars take. Play wants 9:16 or 16:9 for tablets.
+typedef Device = (String folder, Phone screen, double ratio, FakeViewPadding);
+const devices = <Device>[
+  ('', phone, 2, FakeViewPadding(top: 64, bottom: 32)),
+  // 1080 x 1920, held upright.
+  (
+    'tablet7/',
+    Phone('tablet7', Size(600, 1066.6), 1),
+    1.8,
+    FakeViewPadding(top: 43, bottom: 29),
+  ),
+  // 2560 x 1440, on its side.
+  (
+    'tablet10/',
+    Phone('tablet10', Size(1280, 720), 1),
+    2,
+    FakeViewPadding(top: 48, bottom: 32),
+  ),
+];
 
 /// The day whose verse of the day is 2.47.
 DateTime clock() => DateTime(2027, 1, 5, 9);
@@ -76,8 +100,8 @@ Future<void> snap(WidgetTester t, String name) async {
       Offset.zero & t.view.physicalSize,
     );
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    Directory(out).createSync(recursive: true);
-    File('$out/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+    final file = File('$out/$name.png')..parent.createSync(recursive: true);
+    file.writeAsBytesSync(bytes!.buffer.asUint8List());
   });
   debugDisableShadows = true;
   repaint(root);
@@ -86,6 +110,13 @@ Future<void> snap(WidgetTester t, String name) async {
 
 void main() {
   setUpAll(loadAppFonts);
+  for (final device in devices) {
+    screens(device);
+  }
+}
+
+void screens(Device device) {
+  final (folder, screen, ratio, bars) = device;
 
   Future<void> start(
     WidgetTester t,
@@ -93,13 +124,13 @@ void main() {
     ListenController? listen,
   }) async {
     // Room for the phone's own bars, as on a real phone.
-    t.view.padding = const FakeViewPadding(top: 64, bottom: 32);
-    t.view.viewPadding = const FakeViewPadding(top: 64, bottom: 32);
+    t.view.padding = bars;
+    t.view.viewPadding = bars;
     await startApp(
       t,
-      phone,
+      screen,
       prefs,
-      pixelRatio: 2,
+      pixelRatio: ratio,
       listen: listen,
       clock: clock,
     );
@@ -110,13 +141,13 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  testWidgets('1 the verse of the day', (t) async {
+  testWidgets('${folder}1 the verse of the day', (t) async {
     await start(t, reader('simple', '2.47'));
     expect(find.text("Today's verse"), findsOneWidget);
-    await snap(t, '1-daily');
+    await snap(t, '${folder}1-daily');
   });
 
-  testWidgets('2 Listen, words lighting up', (t) async {
+  testWidgets('${folder}2 Listen, words lighting up', (t) async {
     final tmp = Directory.systemTemp.createTempSync('store');
     addTearDown(() => tmp.deleteSync(recursive: true));
     final listen = ListenController(
@@ -138,32 +169,41 @@ void main() {
     listen.spokenWord.value = const SpokenWord('5.10', 'en', 6);
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
-    await snap(t, '2-listen');
+    await snap(t, '${folder}2-listen');
     await listen.stop();
   });
 
-  testWidgets('3 at night', (t) async {
+  testWidgets('${folder}3 at night', (t) async {
     await start(t, reader('simple', '6.19', dark: true));
-    await snap(t, '3-night');
+    await snap(t, '${folder}3-night');
   });
 
-  testWidgets('4 Bengali, larger text', (t) async {
-    await start(t, reader('simple', '10.20', lang: 'bn', textStep: 1));
-    await snap(t, '4-bengali');
+  testWidgets('${folder}4 Bengali, larger text', (t) async {
+    await start(
+      t,
+      reader(
+        'simple',
+        '10.20',
+        lang: 'bn',
+        // At the larger step a link is cut in half on a tablet on its side.
+        textStep: folder == 'tablet10/' ? 0 : 1,
+      ),
+    );
+    await snap(t, '${folder}4-bengali');
   });
 
-  testWidgets('5 Hindi', (t) async {
+  testWidgets('${folder}5 Hindi', (t) async {
     await start(t, reader('simple', '9.26', lang: 'hi'));
-    await snap(t, '5-hindi');
+    await snap(t, '${folder}5-hindi');
   });
 
-  testWidgets('6 Feelings', (t) async {
+  testWidgets('${folder}6 Feelings', (t) async {
     await start(t, reader('full', '2.47'));
     await tab(t, 2);
-    await snap(t, '6-feelings');
+    await snap(t, '${folder}6-feelings');
   });
 
-  testWidgets('7 chapters', (t) async {
+  testWidgets('${folder}7 chapters', (t) async {
     await start(
       t,
       reader(
@@ -175,13 +215,15 @@ void main() {
       ),
     );
     await tab(t, 1);
-    await snap(t, '7-chapters');
+    await snap(t, '${folder}7-chapters');
   });
 
-  testWidgets('8 the Sanskrit', (t) async {
+  // The last link is cut in half on a tablet on its side: seven pictures there.
+  if (folder == 'tablet10/') return;
+  testWidgets('${folder}8 the Sanskrit', (t) async {
     await start(t, reader('simple', '10.41'));
     await t.tap(find.text('Show full verse'));
     await t.pumpAndSettle();
-    await snap(t, '8-sanskrit');
+    await snap(t, '${folder}8-sanskrit');
   });
 }
