@@ -75,8 +75,8 @@ The Store page shows eight screenshots. Make them again when the look of the app
 1. `flutter test tools/store/screens_test.dart` takes the eight screens from the real app.
 2. `NODE_PATH=$(npm root -g) node tools/store/compose.js` adds the phone frame and the caption, and
    saves the finished pictures in `build/store/`, in the size Google Play asks for.
-3. In Play Console, open Grow users > Store presence > Store listings, and replace the phone
-   screenshots there.
+3. In Play Console, open Grow users > Store presence > Main store listing (the path in Google's
+   help page), and replace the phone screenshots under Graphics.
 
 ## Keeping this manual up to date
 1. `flutter test tools/guide/pictures_test.dart` takes the pictures again from the real app.
