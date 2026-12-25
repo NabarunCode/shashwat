@@ -24,7 +24,11 @@ https://play.google.com/apps/testing/in.shashwat.gita
 
 ## In progress
 - For the update after code 45: the Daily verse plays on for 5 minutes
-  (D101), tanpura carrying on between verses; PR open.
+  (D101), tanpura carrying on between verses; merged (PR 112).
+- For the build after code 45: Listen waits for a lost connection instead of
+  skipping verses, stays paused on a swipe, follows its Settings switch at
+  once, and stops when a passage is opened over it (D102). Tests only, not
+  verified on a real phone.
 - For code 45: "Listen continuously" switched on once for everyone (D99),
   and Simple view staying on its day while Listen plays past midnight.
 - For the release after code 43: "Listen continuously" on by default (D98),

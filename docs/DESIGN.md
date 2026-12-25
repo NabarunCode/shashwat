@@ -528,7 +528,10 @@ copy in `docs/design/audio-plan.html`)
   Simple view, play on for 5 minutes into what Next shows, with a timer
   sheet of 5/10/15/30/60 min and no chapter end (D101). The verse playing always finishes; the
   tanpura fades out over 3 s. Moving to another verse while playing on
-  continues from there with the same timer.
+  continues from there with the same timer; paused, it stays paused there.
+  Without a connection it waits on its verse for up to 1 minute, then ends
+  there with the "Connect once" note (D102). Switched off in Settings, it
+  ends after the verse playing.
 - Playing-on button (D93): same size and place as Listen. Left part:
   pause icon + time left ("18 min"), solid teal (outlined while paused),
   the session's progress as a 4 dp line along the bottom edge; tap pauses.

@@ -284,6 +284,11 @@ Daily verse plays on (D101, 24 Dec): with the switch on, Listen on the
 Daily verse and Simple's today plays on for 5 minutes into what Next
 shows; moon offers 5/10/15/30/60 min, no chapter end; one tanpura
 throughout. Switch off: one verse.
+Listen never leaves the reader behind (D102, 24 Dec): a lost connection
+makes it wait on its verse up to 1 minute, never skip; paused stays paused on
+a swipe; its Settings switch works while it plays; a passage opened over it
+stops it. Listen tests ask what is heard, shown and marked read
+(test/listen_keeps_place_test.dart).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

@@ -352,8 +352,13 @@ class PlayOn {
     this.chapterStops = true,
     this.listEnd,
     this.wholeChapter = false,
+    this.stillOn,
     this.timer,
   });
+
+  /// False once the reader has switched "Listen continuously" off: Listen
+  /// then ends after the verse playing (D102). Null: always on.
+  final bool Function()? stillOn;
 
   /// Plays on from the start for this long, with no "end of the chapter":
   /// the daily verse (D101), whose next verse may be in another chapter.
@@ -391,6 +396,8 @@ class ListenController extends ChangeNotifier {
     this.device = const DeviceChecks(),
     bool Function()? allowMobileData,
     WordTimes? wordTimes,
+    this.waitForNetwork = const Duration(minutes: 1),
+    this.retryEvery = const Duration(seconds: 3),
   }) : allowMobileData = allowMobileData ?? (() => false),
        wordTimes = wordTimes ?? WordTimes.empty() {
     backend.onExternalChange = _onExternal;
@@ -400,6 +407,11 @@ class ListenController extends ChangeNotifier {
       _positionSub = (b as AudioPositions).positions.listen(_onPosition);
     }
   }
+
+  /// How long Listen, once it sounds, waits on a verse whose audio can't be
+  /// fetched before it ends there (D102), and how often it tries again.
+  final Duration waitForNetwork;
+  final Duration retryEvery;
 
   /// When each word of the meaning audio is spoken (D82).
   final WordTimes wordTimes;
@@ -794,17 +806,17 @@ class ListenController extends ChangeNotifier {
     final s = _session;
     // Playing on, Previous or Next on screen moves Listen with the page,
     // like any audio player's skip (D93).
-    if (s != null && s.playOn != null && _status != ListenStatus.idle) {
+    if (s != null && _playsOn && _status != ListenStatus.idle) {
       return _jump(s, to);
     }
     await stop();
   }
 
+  /// Moves Listen to the page [to]. Paused stays paused (D102): the page is
+  /// made ready, and sounds when the reader taps Resume or the call ends.
   Future<void> _jump(_Session s, List<Verse> to) async {
     _session = _withGroup(s, to);
     final run = ++_run;
-    final wasPaused = _paused;
-    _clearPause();
     _endWords();
     _lengths = const [];
     _seekable = false;
@@ -812,7 +824,8 @@ class ListenController extends ChangeNotifier {
     _currentVerseId = to.first.id;
     _setStatus(ListenStatus.loading);
     await backend.stop();
-    if (wasPaused && run == _run && !_paused) await backend.resume();
+    // Stopping the voice lifts the backend's hold; put it back.
+    if (run == _run && _paused) await backend.pause();
     if (run == _run) await _start(run, skipped: true);
   }
 
@@ -908,8 +921,10 @@ class ListenController extends ChangeNotifier {
     // for its own two files.
     final futures = <String, Future<File?>>{};
     AudioFetchError? error;
+    final failed = <String>{};
     final pool = _Pool(3);
-    for (final p in paths) {
+    void fetch(String p) {
+      failed.remove(p);
       // The deadline starts when the file's download starts, not while it
       // waits its turn behind the first three (review M5).
       futures[p] = pool
@@ -926,13 +941,41 @@ class ListenController extends ChangeNotifier {
             (f) => f,
             onError: (Object e) {
               if (e is AudioFetchError) {
-                if (!e.notFound) error ??= e;
+                if (!e.notFound) {
+                  error ??= e;
+                  failed.add(p);
+                }
                 return null;
               }
               throw e;
             },
           );
     }
+
+    paths.forEach(fetch);
+
+    /// Once Listen sounds, a verse whose audio can't be fetched is waited
+    /// for, never passed over (D102): the page stays and the tanpura covers
+    /// the wait. False when the network stayed away or the timer ran out.
+    Future<bool> waitFor(List<String> mine) async {
+      final waited = Stopwatch()..start();
+      while (mine.any(failed.contains)) {
+        // A pause doesn't count: it can last as long as the reader likes.
+        if (_paused) {
+          waited.stop();
+          await _resumed?.future;
+          waited.start();
+        }
+        if (run != _run || waited.elapsed >= waitForNetwork) return false;
+        if (_timerLeft != null && _timerLeft! <= Duration.zero) return false;
+        mine.where(failed.contains).toList().forEach(fetch);
+        await Future.wait([for (final p in mine) futures[p]!]);
+        if (run != _run) return false;
+        if (mine.any(failed.contains)) await Future<void>.delayed(retryEvery);
+      }
+      return true;
+    }
+
     final firstVerse = [
       for (final p in paths)
         if (p.endsWith('/${verses.first.id}.opus')) p,
@@ -950,6 +993,7 @@ class ListenController extends ChangeNotifier {
     var started = false;
     var finished = false;
     var timeUp = false;
+    var lost = false;
     try {
       for (final v in verses) {
         // The sleep timer ran out: the verse that was playing has finished.
@@ -969,6 +1013,22 @@ class ListenController extends ChangeNotifier {
           if (p == verseFile(lang.name, v.id)) meaningFile = f;
         }
         if (run != _run) return false;
+        if ((started || playingOn) && mine.any(failed.contains)) {
+          playerLog(() => 'verse ${v.id}: waiting for the network');
+          final came = await waitFor(mine);
+          if (run != _run) return false;
+          if (!came) {
+            timeUp = _timerLeft != null && _timerLeft! <= Duration.zero;
+            lost = !timeUp;
+            break;
+          }
+          files.clear();
+          for (final p in mine) {
+            final f = await futures[p]!;
+            if (f != null) files.add(f);
+            if (p == verseFile(lang.name, v.id)) meaningFile = f;
+          }
+        }
         playerLog(() => 'verse ${v.id}: ${files.length} files ready');
         if (files.isEmpty) continue;
         final items = <QueueItem>[
@@ -1052,7 +1112,7 @@ class ListenController extends ChangeNotifier {
         _seekable = false;
         _endWords();
       }
-      finished = started && !timeUp;
+      finished = started && !timeUp && !lost;
     } finally {
       ticker.cancel();
       _noted = false;
@@ -1061,11 +1121,13 @@ class ListenController extends ChangeNotifier {
     if (finished) onListened?.call(group);
     if (finished && playingOn && _turnOn(run, group)) return true;
     // Nothing played on this page, but earlier pages did: end softly.
-    if (!started && playingOn && !timeUp && _turnOn(run, group)) return true;
+    if (!started && playingOn && !timeUp && !lost && _turnOn(run, group)) {
+      return true;
+    }
     final wasOn = started || playingOn;
     await _endSession(fade: wasOn && _session?.playOn != null);
     if (run != _run) return false;
-    if (!started && !timeUp) {
+    if (lost || (!started && !timeUp)) {
       onNote?.call(
         error == null
             ? ListenNote.partial
@@ -1181,9 +1243,20 @@ class ListenController extends ChangeNotifier {
 
   /// Listen plays on to the next page by itself: a continuous session that
   /// has started sounding.
-  bool get playingOn =>
-      _session?.playOn != null && _status != ListenStatus.idle && _sounded;
+  bool get playingOn => _playsOn && _status != ListenStatus.idle && _sounded;
   bool _sounded = false;
+
+  /// The session plays on, and the reader has not switched that off since.
+  bool get _playsOn {
+    final on = _session?.playOn;
+    return on != null && (on.stillOn?.call() ?? true);
+  }
+
+  /// "Listen continuously" was switched in Settings: the button and the
+  /// phone's player follow at once.
+  void playsOnChanged() {
+    if (_session?.playOn != null) notifyListeners();
+  }
 
   /// The sleep timer's time left, or null when Listen stops at the end of
   /// the chapter (the default). Counts only while Listen plays.
@@ -1388,7 +1461,7 @@ class ListenController extends ChangeNotifier {
   /// makes it the session's page. False when it stops here.
   bool _turnOn(int run, List<Verse> group) {
     final s = _session;
-    if (s == null || s.playOn == null || run != _run) return false;
+    if (s == null || !_playsOn || run != _run) return false;
     final next = s.turn?.call(group, 1, look: true);
     if (next == null || _stopsBefore(s, group, next)) return false;
     playerLog(() => 'page ${next.first.id} follows ${group.first.id}');
