@@ -26,8 +26,8 @@ by a person before it went into the app.
 - It fills the top of the screen from edge to edge. A softer copy of it lies behind
   the text.
 - When you scroll down, the picture moves a little more slowly than the text and
-  fades, so that the words stay easy to read. The name and buttons at the top keep
-  a plain background, so the picture never runs through them.
+  fades, so that the words stay easy to read. Behind the name and
+  buttons at the top it shows only faintly, so they stay easy to read.
 - The two arrows on the picture take you to the previous and the next verse. Tapping
   anywhere else on it does nothing.
 - All pictures are part of the app. They do not have to be downloaded, and you see

@@ -39,6 +39,14 @@ class Bleed {
   /// test/bleed_test.dart).
   static double scrimAlpha(bool dark) => dark ? 0.88 : 0.93;
 
+  /// The same behind the header once the page has scrolled (D106): this
+  /// see-through, plus [poolAlpha] behind the name and date alone.
+  static double bandAlpha(bool dark) => dark ? 0.6 : 0.65;
+
+  /// Strong enough, with [bandAlpha] under it, that the name and date keep
+  /// 4.5:1 over the pictures (182 measured, D106).
+  static double poolAlpha(bool dark) => dark ? 0.5 : 0.88;
+
   /// The sharp band's size on a page [pageWidth] wide whose slot ends
   /// [needed] dp from the top, for a picture of [imageW] x [imageH] pixels
   /// on a screen with [dpr]. Never enlarged past [maxUpscale].
@@ -616,14 +624,21 @@ class _RenderBleed extends RenderBox {
 
     // Behind the header and the verse heading: keeps their text readable.
     // The heading scrolls away with the page but the header stays, so the
-    // scrim never gets shorter than the header needs (D105). At rest its
-    // size is unchanged.
-    final scrimH = math.max(
-      r.top + 6,
-      math.min(r.top + s + 6, _headerBottom(w) / _scrimSolid),
-    );
+    // scrim never gets shorter than the header needs (D105). Once the
+    // heading has gone it turns see-through, with a soft pool of ground
+    // behind the name and date, so the picture shows around them (D106).
+    // At rest ([gone] is 0) it is unchanged.
+    final header = _headerBottom(w);
+    final floor = math.min(r.top + s + 6, header / _scrimSolid);
+    final gone = ((floor - (r.top + 6)) / 48).clamp(0.0, 1.0);
+    final scrimH = math.max(r.top + 6, floor) * (1 + 0.15 * gone);
     if (scrimH > 0) {
       final scrim = Rect.fromLTWH(page.left, 0, page.width, scrimH);
+      final alpha = ui.lerpDouble(
+        Bleed.scrimAlpha(dark),
+        Bleed.bandAlpha(dark),
+        gone,
+      )!;
       canvas.drawRect(
         scrim,
         Paint()
@@ -631,12 +646,36 @@ class _RenderBleed extends RenderBox {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              ground.withValues(alpha: Bleed.scrimAlpha(dark)),
-              ground.withValues(alpha: Bleed.scrimAlpha(dark)),
+              ground.withValues(alpha: alpha),
+              ground.withValues(alpha: alpha),
               ground.withValues(alpha: 0),
             ],
-            stops: const [0, _scrimSolid, 1],
+            stops: [0, ui.lerpDouble(_scrimSolid, 0.45, gone)!, 1],
           ).createShader(scrim),
+      );
+    }
+    if (gone > 0) {
+      // In full before the band has thinned much, so nothing dips between.
+      final pool = ground.withValues(
+        alpha: Bleed.poolAlpha(dark) * math.min(1, gone * 3),
+      );
+      // A quarter oval from the top left corner, so it has no outline of
+      // its own: it only melts away to the right and downwards.
+      final corner = Offset(math.max(page.left, r.left - 20), 0);
+      final reach = Size(360, header * 1.6);
+      canvas.drawRect(
+        Rect.fromLTRB(page.left, 0, corner.dx + reach.width, reach.height),
+        Paint()
+          ..shader = ui.Gradient.radial(
+            corner,
+            reach.width,
+            [pool, pool, ground.withValues(alpha: 0)],
+            const [0, 0.72, 1],
+            TileMode.clamp,
+            (Matrix4.identity()
+                  ..scaleByDouble(1, reach.height / reach.width, 1, 1))
+                .storage,
+          ),
       );
     }
 

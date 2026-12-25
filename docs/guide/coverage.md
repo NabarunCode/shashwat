@@ -262,3 +262,4 @@ has no entry there yet.
 | D103. Every Bengali verse lights up | [11](11-listen.md) |
 | D104. Listen can leave the Sanskrit out | [11](11-listen.md), [12](12-player-and-downloads.md), [19](19-settings.md) |
 | D105. The header stays readable while the page scrolls | [10](10-pictures.md) |
+| D106. A see-through band behind the header while scrolling | [10](10-pictures.md) |
