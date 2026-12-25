@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.74 (code 46), 25 Dec 2026
 - On a long verse, the page now moves with the voice, so the word being read stays in view.
 - 13 more Bengali verses light up word by word.
 - The verse of the day plays on for 5 minutes. Tap the moon for 10, 15, 30 minutes or an hour.
