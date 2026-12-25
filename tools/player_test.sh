@@ -92,7 +92,7 @@ listen_and_leave() {
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <string name="flutter.mode">simple</string>
-    <string name="flutter.language">en</string>
+    <string name="flutter.language">${PLAYER_LANG:-en}</string>
     <string name="flutter.first_launch">2026-12-07</string>
     <string name="flutter.last_verse">${2:-4.25}</string>
     <string name="flutter.simple_day">$today</string>
@@ -463,6 +463,25 @@ done
 # chapter 12 (12.15, 12.16, 12.17, 12.18 with 12.19, 12.20), with Pause,
 # Play and Next from the shade during the session, then the stop at the
 # chapter's end. Gaps between verses come from the app's own log.
+if [ "$PART" = continuous ]; then
+  # PROBE (code 50, not for main): Bengali Listen on a fresh install plays
+  # the new recording listed in manifest-2.json.
+  adb shell pm clear $PKG > /dev/null
+  if PLAYER_LANG=bn listen_and_leave "bn fresh" 2.23; then
+    sleep 45
+    d=$(adb shell "find /data/data/$PKG -path '*v1/bn/02/2.23.opus' | head -1" | tr -d '\r')
+    m=$(adb shell "find /data/data/$PKG -name 'manifest*.json'" | tr -d '\r')
+    say "note bn fresh: lists on phone: $(echo $m | tr '\n' ' ')"
+    if [ -z "$d" ]; then say "FAIL bn fresh: no Bengali file for 2.23 saved"; else
+      h=$(adb shell "sha256sum '$d'" | cut -c1-16)
+      sz=$(adb shell "stat -c %s '$d'" | tr -d '\r')
+      want=$(adb shell "cat $(echo "$m" | grep manifest-2 | head -1)" | python3 -c "import json,sys; e=json.load(sys.stdin)['files'].get('bn/02/2.23.opus'); print(e)")
+      say "note bn fresh: saved $sz bytes, hash $h; manifest-2 entry $want"
+      case "$want" in *"$h"*) say "ok bn fresh: the saved Bengali 2.23 is the new recording";; *) say "FAIL bn fresh: saved file is not manifest-2's take";; esac
+    fi
+    adb shell am force-stop $PKG
+  fi
+fi
 if [ "$PART" = continuous ]; then
   adb logcat -c
   EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="true" />'
