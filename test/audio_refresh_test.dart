@@ -1,0 +1,248 @@
+// Re-recorded audio reaches phones that already have the old take (D107,
+// Nabarun 25 Dec 2026: "the application will never know"). Only files that
+// changed are fetched, saved audio always plays offline, and a phone whose
+// file list is from before the upload still gets the new take.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_store.dart';
+import 'package:shashwat/audio/listen_controller.dart';
+import 'package:shashwat/audio/word_times.dart';
+
+import 'audio_packs_test.dart';
+import 'listen_test.dart' show FakeBackend;
+import 'review_fixes_test.dart' show FakeDevice;
+
+/// The server after [changed] were re-recorded.
+Map<String, List<int>> rerecorded(List<String> all, Iterable<String> changed) {
+  List<int> take(String p) => changed.contains(p)
+      ? utf8.encode('NEW audio of $p'.padRight(900))
+      : audio(p);
+  final groups = <String, List<String>>{};
+  for (final p in all) {
+    (groups[packKeyOf(p)!] ??= []).add(p);
+  }
+  final packs = {
+    for (final e in groups.entries)
+      e.key: buildPack([for (final p in e.value) (p, take(p))]),
+  };
+  List<Object> entry(List<int> b) => [b.length, AudioStore.shortHash(b)];
+  return {
+    for (final p in all) p: take(p),
+    for (final e in packs.entries) packFile(e.key): e.value,
+    'manifest.json': utf8.encode(
+      jsonEncode({
+        'files': {for (final p in all) p: entry(take(p))},
+        'packs': {for (final e in packs.entries) e.key: entry(e.value)},
+      }),
+    ),
+  };
+}
+
+void main() {
+  late Directory tmp;
+  setUp(() => tmp = Directory.systemTemp.createTempSync('refresh'));
+  tearDown(() => tmp.deleteSync(recursive: true));
+
+  final all = [...chapter('bn', 1, 20), ...chapter('bn', 2, 20)];
+  String saved(String p) => File('${tmp.path}/v1/$p').readAsStringSync();
+
+  /// A phone that downloaded [have] before the re-recording.
+  Future<CountingFetcher> phoneWith(List<String> have) async {
+    final fetch = CountingFetcher(server(all));
+    final store = AudioStore(root: tmp, fetcher: fetch);
+    await store.manifest();
+    await store.fetchMissing(have, usePacks: false);
+    await store.flushIndex();
+    fetch.asked.clear();
+    return fetch;
+  }
+
+  /// The saved list turns a day old, so the next open asks the server.
+  void aDayLater() => File('${tmp.path}/v1/manifest.json').setLastModifiedSync(
+    DateTime.now().subtract(const Duration(days: 1, minutes: 1)),
+  );
+
+  ListenController open(
+    CountingFetcher fetch, {
+    bool wifi = true,
+    bool mobile = false,
+  }) => ListenController(
+    store: AudioStore(root: tmp, fetcher: fetch),
+    backend: FakeBackend(),
+    device: FakeDevice(wifi: wifi),
+    allowMobileData: () => mobile,
+    chapterVerseIds: (_) => const [],
+  );
+
+  Future<void> settle() =>
+      Future<void>.delayed(const Duration(milliseconds: 300));
+
+  test('opening the app on Wi-Fi replaces only what changed', () async {
+    final fetch = await phoneWith(all);
+    final changed = [all[3], all[30]];
+    fetch.files.addAll(rerecorded(all, changed));
+    aDayLater();
+    final c = open(fetch);
+    await c.warmUp();
+    await settle();
+    expect(fetch.asked, unorderedEquals(['manifest.json', ...changed]));
+    for (final p in changed) {
+      expect(saved(p), startsWith('NEW'), reason: p);
+    }
+    expect(saved(all[4]), 'audio of ${all[4]}');
+    await c.store.flushIndex();
+    c.dispose();
+    // Nothing left to do the next time.
+    fetch.asked.clear();
+    final again = open(fetch);
+    await again.warmUp();
+    await settle();
+    expect(fetch.asked, isEmpty);
+    again.dispose();
+  });
+
+  test('a whole re-recorded chapter comes as one pack', () async {
+    final fetch = await phoneWith(all);
+    fetch.files.addAll(rerecorded(all, chapter('bn', 1, 20)));
+    aDayLater();
+    final c = open(fetch);
+    await c.warmUp();
+    await settle();
+    expect(fetch.asked, unorderedEquals(['manifest.json', 'packs/bn/01.pack']));
+    expect(saved('bn/01/1.7.opus'), startsWith('NEW'));
+    c.dispose();
+  });
+
+  test('changed verses that were never saved are not fetched', () async {
+    final fetch = await phoneWith([all.first]);
+    fetch.files.addAll(rerecorded(all, all));
+    aDayLater();
+    final c = open(fetch);
+    await c.warmUp();
+    await settle();
+    expect(fetch.asked, unorderedEquals(['manifest.json', all.first]));
+    c.dispose();
+  });
+
+  test('nothing on mobile data, unless the reader allowed it', () async {
+    final fetch = await phoneWith(all);
+    fetch.files.addAll(rerecorded(all, [all[3]]));
+    aDayLater();
+    final c = open(fetch, wifi: false);
+    await c.warmUp();
+    await settle();
+    expect(fetch.asked, ['manifest.json']);
+    c.dispose();
+    fetch.asked.clear();
+    // The list is known now; the next open on allowed data goes on from it.
+    final d = open(fetch, wifi: false, mobile: true);
+    await d.warmUp();
+    await settle();
+    expect(fetch.asked, [all[3]]);
+    d.dispose();
+  });
+
+  test('a Listen tap plays the new take online, also on mobile data, and '
+      'the old one offline', () async {
+    final fetch = await phoneWith(all);
+    fetch.files.addAll(rerecorded(all, [all[3], all[4]]));
+    final store = AudioStore(root: tmp, fetcher: fetch);
+    await store.manifest(refresh: true);
+    expect(
+      await (await store.ensure(all[3])).readAsString(),
+      startsWith('NEW'),
+    );
+    fetch.offline = true;
+    expect(
+      await (await store.ensure(all[4])).readAsString(),
+      'audio of ${all[4]}',
+    );
+    // Back online: the new take.
+    fetch.offline = false;
+    expect(
+      await (await store.ensure(all[4])).readAsString(),
+      startsWith('NEW'),
+    );
+  });
+
+  test('a new take that hangs: the old one plays after 5 seconds', () async {
+    final fetch = await phoneWith(all);
+    fetch.files.addAll(rerecorded(all, [all[3]]));
+    final slow = _Hanging(fetch, all[3]);
+    final store = AudioStore(root: tmp, fetcher: slow);
+    await store.manifest(refresh: true);
+    final sw = Stopwatch()..start();
+    final f = await store.ensure(all[3]);
+    expect(await f.readAsString(), 'audio of ${all[3]}');
+    expect(sw.elapsed, lessThan(const Duration(seconds: 6)));
+    // It arrives after all, and is kept for the next time.
+    slow.release.complete();
+    await settle();
+    expect(saved(all[3]), startsWith('NEW'));
+  });
+
+  test('offline, replacing stops at the first try and counts nothing '
+      'as done', () async {
+    final fetch = await phoneWith(all);
+    fetch.files.addAll(rerecorded(all, all));
+    final store = AudioStore(root: tmp, fetcher: fetch);
+    await store.manifest(refresh: true);
+    fetch
+      ..offline = true
+      ..asked.clear();
+    expect(await store.fetchMissing(all), 0);
+    expect(fetch.asked, hasLength(1));
+  });
+
+  test('a list from before the upload: the new take is still accepted, '
+      'and the list is asked for once', () async {
+    final fetch = await phoneWith(const []);
+    fetch.files.addAll(rerecorded(all, all));
+    final store = AudioStore(root: tmp, fetcher: fetch);
+    await store.manifest(); // yesterday's list, still "fresh"
+    expect(fetch.asked, isEmpty);
+    final got = await Future.wait([
+      for (final p in all.take(3)) store.ensure(p),
+    ]);
+    for (final f in got) {
+      expect(await f.readAsString(), startsWith('NEW'));
+    }
+    expect(fetch.asked.where((p) => p == 'manifest.json'), hasLength(1));
+  });
+
+  test('a damaged file is still refused', () async {
+    final fetch = await phoneWith(const []);
+    final store = AudioStore(root: tmp, fetcher: fetch);
+    await store.manifest();
+    fetch.files[all.first] = utf8.encode('half a fi');
+    await expectLater(store.ensure(all.first), throwsA(isA<AudioFetchError>()));
+  });
+
+  test('words light up with the old take and with the new one', () {
+    final t = WordTimes.parse(
+      '{"bn": {"1.1": [900, 10, 50, 90]}, "bn+": {"1.1": [950, 12, 60, 99]}}',
+    );
+    expect(t.times('bn', '1.1', 900), [10, 50, 90]);
+    expect(t.times('bn', '1.1', 950), [12, 60, 99]);
+    expect(t.times('bn', '1.1', 901), isNull);
+  });
+}
+
+/// Holds back [slow] until [release], as a dead connection would.
+class _Hanging implements AudioFetcher {
+  _Hanging(this.inner, this.slow);
+  final CountingFetcher inner;
+  final String slow;
+  final release = Completer<void>();
+  @override
+  Future<List<int>> get(
+    String path, {
+    void Function(int received)? onBytes,
+  }) async {
+    if (path == slow) await release.future;
+    return inner.get(path);
+  }
+}

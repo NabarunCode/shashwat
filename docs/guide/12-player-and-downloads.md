@@ -54,6 +54,12 @@ The recordings would make the app very large, so they are not part of it. Instea
 the app downloads them when you need them and then keeps them on your phone. It
 never downloads the same recording twice, unless we have improved it.
 
+**When we improve a recording**, you do not have to do anything. The next time you
+open the app on Wi-Fi, it replaces the old recordings on your phone, and only those
+that have changed. On mobile data, tapping Listen gets the improved recording of that
+verse and the next 3. If you are offline, the old recording plays until the new one
+can be downloaded.
+
 **When you open the app**, it downloads two small things so that Listen can start
 quickly: a list of the recordings, at most once a day, and the tanpura that plays
 behind the voice.

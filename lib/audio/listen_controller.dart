@@ -401,6 +401,7 @@ class ListenController extends ChangeNotifier {
   }) : allowMobileData = allowMobileData ?? (() => false),
        wordTimes = wordTimes ?? WordTimes.empty() {
     backend.onExternalChange = _onExternal;
+    store.onManifest = () => unawaited(replaceChanged());
     final b = backend;
     if (b is PhoneSounds) (b as PhoneSounds).onPhoneSound = _onPhoneSound;
     if (b is AudioPositions) {
@@ -1229,6 +1230,7 @@ class ListenController extends ChangeNotifier {
   /// so the first tap only waits for its own verse.
   Future<void> warmUp() async {
     final m = await store.manifest();
+    unawaited(replaceChanged());
     final bed = m?.bed;
     if (bed != null) {
       try {
@@ -1238,6 +1240,45 @@ class ListenController extends ChangeNotifier {
       }
     }
   }
+
+  /// Audio on this phone that we have re-recorded since is replaced by the
+  /// new take, quietly and on Wi-Fi only (or mobile data, if the reader
+  /// allowed it, D80). Only files already saved here are fetched. Runs when
+  /// the app opens and when a new file list arrives (D107).
+  Future<void> replaceChanged() async {
+    // Already at it, perhaps from an older list: look once more after.
+    _replaceAgain = true;
+    if (_replacing) return;
+    _replacing = true;
+    try {
+      while (_replaceAgain) {
+        _replaceAgain = false;
+        final gen = _deleteGen;
+        final paths = await store.changed();
+        if (paths.isEmpty || !await _mayDownload()) continue;
+        var leftWifi = false;
+        await store.fetchMissing(
+          paths,
+          workers: 2,
+          onlyListed: true,
+          // A Listen tap goes first, and Wi-Fi is asked again each time.
+          waitTurn: () async {
+            await _waitTurn();
+            if (!await _mayDownload()) leftWifi = true;
+          },
+          cancelled: () => leftWifi || gen != _deleteGen,
+        );
+      }
+    } finally {
+      _replacing = false;
+    }
+  }
+
+  bool _replacing = false;
+  bool _replaceAgain = false;
+
+  /// Counts "Delete downloaded audio", which also ends [replaceChanged].
+  int _deleteGen = 0;
 
   Future<void> stop() async {
     _run++;
@@ -1723,6 +1764,7 @@ class ListenController extends ChangeNotifier {
     _cancelDownload = true;
     _pausedAt = null;
     _prefetchGen++; // stops the background chapter download too
+    _deleteGen++;
     await stop();
     await store.deleteAll();
     notifyListeners();

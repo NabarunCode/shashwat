@@ -305,6 +305,10 @@ Listen can leave the Sanskrit out (D104, 25 Dec): third choice "Off, meaning
 only" under Settings > Sanskrit reading (Spoken stays the default); then no
 Sanskrit is played or downloaded, 1 s between pages when playing on; the text
 stays on the page (test/listen_meaning_only_test.dart).
+Re-recorded audio (D107, 25 Dec): saved files whose checksum changed are
+replaced when the app opens on Wi-Fi, only those; offline the old take plays;
+a list from before an upload is asked for again. Release the app before
+uploading re-recorded audio, with word timings for both takes (`bn`, `bn+`).
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)
