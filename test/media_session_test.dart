@@ -539,7 +539,9 @@ void main() {
       ];
       final listen = ListenController(
         store: AudioStore(root: tmp, fetcher: FakeFetcher(serverFiles(paths))),
-        backend: FakeBackend(verseLength: const Duration(milliseconds: 300)),
+        // Real time: long enough that a busy computer checks the bar while
+        // the first verse still plays.
+        backend: FakeBackend(verseLength: const Duration(milliseconds: 2000)),
         chapterVerseIds: (_) => ids,
       );
       final session = ListenMediaSession(
