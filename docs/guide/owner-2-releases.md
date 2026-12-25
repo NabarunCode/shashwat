@@ -77,6 +77,10 @@ The Store page shows eight screenshots. Make them again when the look of the app
    saves the finished pictures in `build/store/`, in the size Google Play asks for.
 3. In Play Console, open Grow users > Store presence > Main store listing (the path in Google's
    help page), and replace the phone screenshots under Graphics.
+4. On the Review step, label the new pictures as made with AI, because the verse pictures are. Then
+   save, and send the change from Publishing overview.
+
+The text of the page is kept in [listing.md](../../store/listing.md). Change it there too.
 
 ## Keeping this manual up to date
 1. `flutter test tools/guide/pictures_test.dart` takes the pictures again from the real app.

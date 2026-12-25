@@ -23,7 +23,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 
 ## In progress
 - New Play Store screenshots from the current app (25 Dec): eight pictures
-  made with `tools/store/`, approved by Nabarun the same day. Not on Play yet.
+  made with `tools/store/`, and new listing text (`store/listing.md`), both
+  approved by Nabarun. Saved in Play Console, to be sent for review with code 48.
 - For the release after code 46: "Off, meaning only" under
   Sanskrit reading, so Listen reads just the meaning (D104, PR 113).
   Nabarun approved the Settings pictures on 25 Dec. Not verified on a real phone.
