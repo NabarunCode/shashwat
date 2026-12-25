@@ -239,7 +239,10 @@ Three fixed bands; only the middle one moves.
      38.5 px at 1.75x; translation credit 17 px. While Listen reads it, the
      spoken word sits on a soft saffron tint that slides word to word
      (120 ms) and the words ahead are at 66% (D82; same on every verse
-     screen and inside reading groups).
+     screen and inside reading groups). Once its line is past 55% of the
+     page, the page moves up about a line at a time (1.4 s, soft start and
+     end) until the end of the meaning is in view; a scroll by hand always
+     wins (D100).
    - Sanskrit (Bengali script for Bengali readers), body size 20 px.
    - "Read the full passage (2.11 to 2.30)" teal link, 48 dp, when the
      verse has a passage and is not its first verse; it goes to the first

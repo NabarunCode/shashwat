@@ -1869,6 +1869,40 @@ reader who set it keeps their choice" for the first open of the new version.
   the old one still sounded. Simple view now stays on its day until Listen
   ends, then moves to the new day (test/view_switch_test.dart).
 
+### D100. The page follows the word being read (24 Dec 2026)
+Nabarun found on code 45 that when a meaning is longer than the screen, the
+words went on lighting up (D82) below the visible part and the page never
+moved: "How do I see it?" Checked on main: at his phone's size, 1.26 to 1.30
+in Bengali in Full view, 23 of 71 words were read off screen; the same in both
+views and all three languages, worse at bigger text.
+- Once the line being read is past the middle of the page (55% down), the page
+  moves up with the voice about one line at a time, each move taking 1.4 s and
+  starting and ending softly, with rest in between. It stops when the end of
+  the meaning is in view. With "Remove animations" it goes there at once.
+- The first version moved a third of the page in 450 ms every few lines.
+  Nabarun on its video, 25 Dec: "It jerks a lot. Can you make it better,
+  maybe?" On 1.26 to 1.30 in Bengali its top speed was 1,855 dp a second; now
+  60. A move asked for during another carries on at its speed, so there is no
+  kink, and the page moves by whole screen pixels, so letters keep their shape.
+- LOCKED by Nabarun on the second video, 25 Dec: "This smoother scrolling is
+  much better. Let's lock it." The timings and the 55% change only with his OK
+  (test/follow_spoken_test.dart holds them).
+- The reader's hand wins: nothing moves while a finger is on the page or for 2
+  seconds after a scroll by hand, and then the page stays where the reader put
+  it until the word being read is on the screen again, the next meaning
+  starts, or they resume or start Listen. No new button.
+- Same on every verse screen, both views: it sits in the page's shared scroll
+  (lib/widgets/follow_spoken.dart, used by scroll_fade.dart). Sizes, layout and
+  Full view's bar are unchanged.
+- It follows the lit word, so it does nothing where no word is lit: during the
+  Sanskrit and on another translation (Faithful, 1922).
+- Speed (D86): a few sums per word; a move is a plain scroll and rebuilds
+  neither the page nor the meaning.
+- Checks: test/follow_spoken_test.dart reads every word of long passages at the
+  voice's own pace and measures that it is on screen (18 of 18 failed before);
+  also top speed and sudden changes of speed, hand scrolling, a resting finger,
+  resume, screen off, the next page. Not measured on a real phone.
+
 ### D101. The daily verse plays on for 5 minutes (24 Dec 2026)
 Nabarun, 24 Dec: testers open on the Daily verse and never meet continuous
 listening, so it should play on there too, with a timer instead of "end of the
@@ -1912,3 +1946,21 @@ within the "real faults only" scope he had set.
   asks what is heard, shown and marked read, on the Daily verse (D101) too. Not verified on a real phone.
 - Left for later, as it changes the look: in Simple view a message at the
   bottom covers the Listen row while it shows.
+
+### D103. Every Bengali verse lights up (25 Dec 2026)
+D82 left 13 Bengali verses without word timings (2.45, 3.1, 4.31, 5.22, 6.1,
+8.9, 10.29, 10.37, 11.25, 11.37, 12.15, 15.2, 17.8): Whisper lost its place in
+them, and build.py rightly refused its times. That was said in one line on
+19 Dec and never followed up; Nabarun, 25 Dec: "Why are you telling me this so
+late? What is it waiting on?" Nothing was. They are now timed:
+- tools/audio/word_times/second_pass.py uses a Bengali recogniser
+  (arijitx/wav2vec2-xls-r-300m-bengali, Apache 2.0) on a plain CPU, at no cost.
+  A word whose start falls in a silence moves to where the voice comes back.
+- Checked: on 30 Bengali verses that already had times, the two methods are
+  0.04 s apart at the median (567 words, 90% within 0.31 s). In all 13, the
+  voice comes back after each pause within 0.25 s of a word's start. Not
+  checked by ear.
+- Now 701 of 701 in each language, and test/spoken_text_test.dart fails if any
+  verse is without times. The other verses' times are unchanged.
+- Working rule: anything left out of a batch goes into docs/STATUS.md as open
+  work with its reason, not only into a message.

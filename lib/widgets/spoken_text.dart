@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../audio/listen_controller.dart';
 import '../audio/word_times.dart';
 import '../theme.dart';
+import 'follow_spoken.dart';
 import 'swipe_effect.dart';
 
 /// One run of a meaning text: verses' words, or a label between them.
@@ -52,6 +53,8 @@ class SpokenText extends StatelessWidget {
   Widget build(BuildContext context) {
     final listen = ListenScope.of(context);
     if (listen == null) return _plain();
+    // The page scrolls along with the word (D100).
+    FollowSpoken.of(context)?.attach((word) => _locate(word) != null);
     return ValueListenableBuilder<SpokenWord?>(
       valueListenable: listen.spokenWord,
       builder: (context, word, _) {
@@ -237,6 +240,9 @@ class _MarkedState extends State<_Marked> with SingleTickerProviderStateMixin {
           _from = _to == null || reduce ? target : _current();
           _to = target;
           if (!reduce) _slide.forward(from: 0);
+        }
+        if (target != null) {
+          FollowSpoken.of(context)?.report(this.context, target);
         }
         return CustomPaint(
           painter: _TintPainter(this, spokenTint(dark: Palette.isDark)),

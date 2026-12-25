@@ -3,6 +3,8 @@
 # Last run 12 Dec 2026: 10 of 14 caught. Missed: F1 (both views shrank alike; the
 # design lock test guards it), F4 F5 (feel and speed; simple_full_parity_test), F6
 # (missing Full bar; screen_map_test). Those guards were written after each find.
+# 24 Dec, code 45 (not replayed here): Listen read on below the screen, the page
+# never followed; test/follow_spoken_test.dart guards it (D100).
 # id	commit	regex over the test output	what he found
 F1	f7dc72f	size: button "(A\+|\[icon f36e\]|অ अ A)[^"]*" (56x56 in \w+, 48x48|48x48 in \w+, 56x56)	9 Dec: PR 17 shrank header buttons 56 to 48 px
 F2	6e522a2	only in Full: (icon|button) "(icon )?\[icon e649\]|only in Full: icon "icon e649"	10 Dec: bare Tt icon on the Full verse screen

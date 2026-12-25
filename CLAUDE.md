@@ -280,6 +280,10 @@ One-time switch-on (D99, 24 Dec): the first open of the version after
 code 44 sets "Listen continuously" back to on for everyone (saved value
 `listen_on_reset`); Simple view stays on its day while Listen plays past
 midnight.
+The page follows the word being read (D100): on a long verse the page moves up
+softly, about a line at a time (never a big jump: "It jerks a lot", 25 Dec); a
+scroll by hand always wins. Motion locked by him 25 Dec.
+`lib/widgets/follow_spoken.dart`, test/follow_spoken_test.dart.
 Daily verse plays on (D101, 24 Dec): with the switch on, Listen on the
 Daily verse and Simple's today plays on for 5 minutes into what Next
 shows; moon offers 5/10/15/30/60 min, no chapter end; one tanpura
@@ -289,6 +293,10 @@ makes it wait on its verse up to 1 minute, never skip; paused stays paused on
 a swipe; its Settings switch works while it plays; a passage opened over it
 stops it. Listen tests ask what is heard, shown and marked read
 (test/listen_keeps_place_test.dart).
+Every verse lights up in all three languages (D103): the 13 Bengali ones
+Whisper could not time come from `tools/audio/word_times/second_pass.py`; a
+test fails if any verse has no times. Anything left out of a batch is logged
+in docs/STATUS.md as open work.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

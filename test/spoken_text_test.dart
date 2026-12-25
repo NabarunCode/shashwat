@@ -1,6 +1,7 @@
 // Words light up with the voice (D82): timings, which word is marked, and
 // readable colours in both themes.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -10,11 +11,13 @@ import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/word_times.dart';
 import 'package:shashwat/data/models.dart';
+import 'package:shashwat/data/verse_text.dart';
 import 'package:shashwat/theme.dart';
 import 'package:shashwat/widgets/bleed.dart';
 import 'package:shashwat/widgets/spoken_text.dart';
 
 import 'listen_test.dart' show FakeBackend, FakeFetcher, serverFiles, verse;
+import 'support/ui_harness.dart' show realLibrary;
 
 double _contrast(Color a, Color b) {
   final la = a.computeLuminance(), lb = b.computeLuminance();
@@ -46,6 +49,31 @@ void main() {
     expect(w.times('en', '2.47', 1234), [20, 50, 90]);
     expect(w.times('en', '2.47', 1235), isNull);
     expect(w.times('hi', '2.47', 1234), isNull);
+  });
+
+  // 13 Bengali verses had none until 25 Dec 2026, and only one line said so.
+  test('every verse has times for every word, in all three languages', () {
+    final times = WordTimes.parse(File(WordTimes.asset).readAsStringSync());
+    final raw = jsonDecode(
+      File(WordTimes.asset).readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final missing = <String>[];
+    for (final lang in ContentLanguage.values) {
+      for (final v in realLibrary.verses) {
+        final plain = plainsOf([v], lang)[v.id];
+        final bytes = ((raw[lang.name] as Map)[v.id] as List?)?.first as int?;
+        final t = bytes == null ? null : times.times(lang.name, v.id, bytes);
+        final words = plain?.trim().split(RegExp(r'\s+')).length;
+        if (t == null || t.length != (words ?? -1) + 1) {
+          missing.add('${lang.name} ${v.id}');
+          continue;
+        }
+        for (var i = 1; i < t.length; i++) {
+          expect(t[i], greaterThanOrEqualTo(t[i - 1]), reason: v.id);
+        }
+      }
+    }
+    expect(missing, isEmpty);
   });
 
   group('which word is marked', () {

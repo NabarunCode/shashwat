@@ -81,6 +81,7 @@ DECISIONS.md is missing here.
 | `widgets/chapter_wheel.dart` | [17](17-progress.md) |
 | `widgets/choice_row.dart` | [19](19-settings.md) |
 | `widgets/first_use_hints.dart` | [20](20-tips-and-updates.md) |
+| `widgets/follow_spoken.dart` | [11](11-listen.md) |
 | `widgets/full_nav_bar.dart` | [2](02-map-of-the-app.md), [5](05-the-verse-screen.md) |
 | `widgets/info_section.dart` | [19](19-settings.md) |
 | `widgets/l10n_ext.dart` | [8](08-languages-and-translations.md) |
@@ -255,5 +256,7 @@ has no entry there yet.
 | D97. Listen keeps Android's protection during a call | [12](12-player-and-downloads.md) |
 | D98. "Listen continuously" is on by default | [11](11-listen.md), [19](19-settings.md), [20](20-tips-and-updates.md) |
 | D99. "Listen continuously" switched on once for everyone | [11](11-listen.md) |
+| D100. The page follows the word being read | [11](11-listen.md) |
 | D101. The daily verse plays on for 5 minutes | [11](11-listen.md), [19](19-settings.md), [20](20-tips-and-updates.md) |
 | D102. Listen never leaves the reader behind | [11](11-listen.md) |
+| D103. Every Bengali verse lights up | [11](11-listen.md) |
