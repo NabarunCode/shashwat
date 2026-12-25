@@ -56,7 +56,7 @@ later replaced carries a "Now:" line saying what replaced it. In short:
   review pending (D22); Hindi and Bengali chips show Sanskrit and Plain only
   (D51).
 - Play: created (D12), signed .aab built by hand on main (D13, D37),
-  declarations (D14), closed test since 8 Dec, not public (D15), update
+  declarations (D14), closed test from 8 Dec (D15), public on Play since 24 Dec (code 45), update
   banner (D19), release notes in docs/CHANGELOG.md for every app PR (D32),
   automatic version names (D28).
 - Screens: meaning first, Sanskrit folded but never hidden (D18); round
@@ -111,7 +111,7 @@ Current progress is in `docs/STATUS.md`: read it first. On `main`:
   lock, parity and screen-map tests).
   Package `in.shashwat.gita` (D11). The app bundles `data/gita.json`.
 
-Live: closed test on Play (D15). Play bundles are built by hand on main
+Live: public on Google Play since 24 Dec 2026 (code 45). Play bundles are built by hand on main
 when an upload is wanted (D37). See `docs/STATUS.md` for the current picture.
 
 ## 7. Data schema (data/gita.json, schema_version 1)

@@ -55,7 +55,7 @@ account created ("Shashwat App", personal); this repo is the source
 of truth (public since 11 Dec, D67); app id `in.shashwat.gita` (D11); app created in Play Console
 8 Dec 2026 (D12); Play builds are .aab bundles from GitHub Actions, signed
 with our upload key held in repo secrets (D13); Play setup and declarations
-done (D14); closed test live 8 Dec 2026, app not public yet (D15); phone-test fixes
+done (D14); closed test live 8 Dec 2026 (D15); public on Google Play since 24 Dec 2026 (code 45); phone-test fixes
 (D17); meaning-first verse layout, Sanskrit collapsed but never hidden (D18).
 In-app update banner via Play (D19). Google Play only, no F-Droid (D66).
 Play bundles are built by hand on main when an upload is wanted; PR checks run only for app changes, emulator tests by hand (D37, saves Actions minutes; replaces D20's build on every merge).

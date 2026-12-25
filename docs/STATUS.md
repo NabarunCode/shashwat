@@ -1,79 +1,57 @@
 # Status: where things stand
 
-Updated 23 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 25 Dec 2026 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
 unless it updates this file, and every Play bundle build writes its code
 and version into the "Latest build" line below.
 
-## Where we are (checked 23 Dec 2026)
-The app is in a **closed test on Google Play**, not public yet.
-**Production access applied for on 23 Dec, 08:47 IST** (Google: "usually
-7 days or less"). Opt-in link:
-https://play.google.com/apps/testing/in.shashwat.gita
+## Where we are (checked 25 Dec 2026)
+**Shashwat is public on Google Play** since 24 Dec 2026, with code 45
+(1.1.71), after production access was granted (applied for 23 Dec).
+Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
+(not opened from here; public status as reported in the project chat).
 
 <!-- build:latest -->
 - **Latest build: code 46** (1.1.74, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
-- **Live with testers: code 40** (1.1.62), uploaded by Nabarun 23 Dec and
-  on his phone; the player shows in the shade and on the lock screen (his
-  check). Codes 38 and 39 were never uploaded; the next notes start after 40.
-- Testers: 12 opted in for 13 days on 22 Dec (his Play dashboard), then all
-  three production steps green on 23 Dec.
+- **Live on Play: code 45** (1.1.71). The build line above is written by
+  the build itself, before upload, so it always says "not uploaded yet".
+- **Next release: code 46**, being built from main 7dc2fe1 on 25 Dec; notes
+  cover everything since 45.
 
 ## In progress
-- For the release after code 45: the page follows the word Listen reads
-  (D100, Nabarun's find of 24 Dec on code 45); movement made
-  softer after he found it jerky, and locked by him on 25 Dec (PR 110). Not verified on a real
-  phone yet. Same PR: word times for the 13 Bengali verses that had none
-  (D103), so all 701 light up in each language.
-- For the update after code 45: the Daily verse plays on for 5 minutes
-  (D101), tanpura carrying on between verses; merged (PR 112).
-- For the build after code 45: Listen waits for a lost connection instead of
-  skipping verses, stays paused on a swipe, follows its Settings switch at
-  once, and stops when a passage is opened over it (D102). Tests only, not
-  verified on a real phone.
-- For code 45: "Listen continuously" switched on once for everyone (D99),
-  and Simple view staying on its day while Listen plays past midnight.
-- For the release after code 43: "Listen continuously" on by default (D98),
-  tip reworded, mobile data no longer pulls whole chapter packs; draft PR,
-  waiting for Nabarun's OK on the pictures (project files
-  play-on/default-on/).
-- For code 43: continuous listening with its sleep timer (D93), built on
-  branch `claude/project-thread-zwoglm`: Settings switch, "Listen to this
-  chapter", the split Listen button with time left and the moon, the
-  phone's player line "18 min left · Shashwat". Merged (PR 103). Release
-  check finds of 23 Dec in a follow-up PR: the shade Pause failure was the
-  test script on the lock screen (fixed there); Back on the moon's sheet and
-  on the tip now have tests; the emulator log times each Listen tap. Not
-  verified on a real phone yet.
-- After code 41, for the next build: headphones out or a call exactly
-  between two verses paused only the tanpura, not the voice; fixed, with
-  tests (D92). Found by repeating a failed check of the code 41 walkthrough.
-- For the release after code 42: headphones out right after a call twice left
-  a sound on (test phones, 23 Dec). Not seen again in 98 repeats, cause not
-  found; the pause now also stops a voice that starts by itself, every order
-  has a test, and the player check logs both sounds (D92).
-- A press of Next missed on the Android 16 lock screen is Android's guard
-  against accidental touches, not the app (D92).
-- PR #94, in code 41: the phone's player has a moving bar that can
-  be dragged, Previous and Next instead of Stop, and the chapter's name
-  (D92, approved by Nabarun on 23 Dec from pictures and a video).
-- For the release after code 42: a call or another app's sound no longer
-  costs Listen Android's protection in the background; without it an Android
-  17 test phone silenced Listen after a call (D97).
-- Nabarun's to do on Play: the foreground service (media playback)
-  declaration with a short video of Listen and its player, on code 40.
+- Code 46 (building 25 Dec, main 7dc2fe1): the page follows the word Listen
+  reads, with softer movement (D100, PR 110); word times for the 13 Bengali
+  verses that had none (D103); the Daily verse plays on for 5 minutes with
+  the tanpura between verses (D101, PR 112); Listen waits for a lost
+  connection, stays paused on a swipe, follows its switch at once, and
+  stops when a passage opens over it (D102, PR 111). Tests and emulators
+  only; not verified on a real phone.
 - From the 22 Dec pre-launch review, not verified as done: Data safety
-  answers to match the privacy policy; GitHub secret scanning, push
-  protection and Dependabot alerts. Nabarun says the hosted privacy policy
-  page is updated (22 Dec; the public page not checked here).
+  answers match the privacy policy; GitHub secret scanning, push
+  protection and Dependabot alerts.
 - Verse of the day list (D48) and all translations wait for the scholar.
-- Planned for after launch, not built: tips. See
+- Planned, not built: tips; a short help page for readers (D95). See
   `docs/guide/owner-4-not-built-and-unchecked.md`.
 
 ## Done
+- 24 Dec: **public on Google Play with code 45** (1.1.71): "Listen
+  continuously" switched on once for everyone (D99, PR 108); Simple view
+  stays on its day while Listen plays past midnight.
+- Codes 41 to 44 (23 Dec): continuous listening with its sleep timer (D93,
+  PR 103, fixes PR 104), on by default (D98); the phone's player with a
+  moving bar, Previous and Next and the chapter name (D92, PR 94); calls,
+  headphones and other apps' sound pause Listen cleanly and keep Android's
+  background protection (D92, D97).
+- 23 Dec: foreground service (media playback) declaration with its video
+  submitted in Play Console (Nabarun's screenshot); production access
+  applied for at 08:47 IST.
+- 18 to 19 Dec, all merged: one row of verse controls (D73, PR 76),
+  smoother swipes with no blink (D79, PR 79), reader changes from
+  ChatGPT's review (D68, PR 73), "Simple view" on every Full verse screen
+  (D71, PR 75), full-bleed shared picture (D69, PR 71).
 - 23 Dec, for the build after code 41: the "Download all audio" bar is solid
   for what is done and pale for what is left (D96, approved by Nabarun).
 - 23 Dec: the complete manual, `docs/GUIDE.md` with `docs/guide/`: 22
@@ -170,33 +148,7 @@ https://play.google.com/apps/testing/in.shashwat.gita
   slide and swipe anywhere (PR #51; code 26).
 - App screenshots in `docs/screenshots/` (from 8 Dec, before PRs 10 to 16).
 
-## In progress
-- Smoother swipes and no blink as a verse lands (19 Dec, his report of a
-  half-line flicker): each slide used to throw away the verse on screen
-  and build it again as it started and as it landed, and the new copy's
-  bottom fade came a frame late (half a line showed unfaded for one
-  frame). The Full verse screen also rebuilt both verses halfway through
-  each slide (885 widgets in one frame, now 268). Guards in
-  `test/perf_test.dart`. Also no dimming while verses slide (D79, his
-  call 19 Dec, OK on pictures). PR 79, merging.
-- One row of verse controls (D73, 18 Dec): [<] Listen [>] pinned, see-through arrows on the picture, view link under Listen, Full's bar hides while reading down, Shashwat header, chapter name on the label, no own credit or Read together lines. PR 76, waiting for Nabarun's OK.
-- Faster Previous/Next (18 Dec, his 13 Dec report): the full-bleed
-  picture's faded band is baked once per verse instead of a layer and
-  fades every frame, and Simple's Next no longer rebuilds both verses
-  mid-slide. Guards in `test/perf_test.dart`. Side margins stay at 20 dp
-  (he preferred them after seeing 16 and 12 dp).
-- Reader changes from ChatGPT's review (D68, 18 Dec): more meaning at big
-  text, Pause, Continue on Read, "Every verse" path. PR open.
-- "Simple view" under Listen on every Full verse screen (D71, 18 Dec): PR 75,
-  approved by Nabarun 18 Dec, merging.
-- Shared verse picture, full bleed at 9:16 (D69, 18 Dec): PR 71, approved
-  by Nabarun 18 Dec, merging.
-- Verse of the day (D48): the daily list of 150 items waits for the
-  scholar's review.
-- Recruiting testers: need 12+ opted in for 14 days.
-
-## Open pull requests (checked 23 Dec)
-- PR #94: player progress bar, Previous and Next (in progress).
+## Open pull requests (checked 25 Dec)
 - PR #85: decision only, header buttons stay as they are.
 - PR #32: audio loudness tools (`tools/audio/`, D38).
 - PR #8: store listing text, privacy policy and graphics.
@@ -218,7 +170,6 @@ https://play.google.com/apps/testing/in.shashwat.gita
 - None beyond the Next list.
 
 ## Next
-- When Google approves production access: release to production.
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
 - Everyday English and word meanings; Faithful Hindi and Bengali.
 
