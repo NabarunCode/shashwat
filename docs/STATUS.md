@@ -18,8 +18,15 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 <!-- /build:latest -->
 - **Live on Play: code 45** (1.1.71). The build line above is written by
   the build itself, before upload, so it always says "not uploaded yet".
-- **Next release: code 46** (1.1.74), built from main 7dc2fe1 on 25 Dec,
-  not uploaded yet; its notes cover everything since 45.
+- **Code 48** (1.1.77) went to Play on 25 Dec; codes 46 and 47 were skipped.
+  **Code 49** (1.1.81, main 4b9db6b) is built; its notes cover everything since 48.
+
+## Known issues (moved to the next release by Nabarun, 25 Dec)
+- Android 13 test phone, code 49's changes (run 51803390472): pulling out the
+  headphones just as the verse changes left the sound on in 11 of 12 tries,
+  and swiping the app away did not stop Listen. Both passed on code 48
+  (c535ac3). Being compared on both versions to find whether PR 117 is the
+  cause. Not in the public notes.
 
 ## In progress
 - For code 49: Listen after the sleep timer goes on to the next verse (D111),
