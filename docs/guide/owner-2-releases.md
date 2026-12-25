@@ -70,6 +70,14 @@ All texts are in the file `data/gita.json`, and [verse-data-format.md](../verse-
 explains how it is built. After you change the Plain meaning or the Sanskrit of a verse, its
 recording has to be made again too. Otherwise the voice says something else than the screen.
 
+## New pictures for the Play Store page
+The Store page shows eight screenshots. Make them again when the look of the app changes.
+1. `flutter test tools/store/screens_test.dart` takes the eight screens from the real app.
+2. `NODE_PATH=$(npm root -g) node tools/store/compose.js` adds the phone frame and the caption, and
+   saves the finished pictures in `build/store/`, in the size Google Play asks for.
+3. In Play Console, open Grow users > Store presence > Store listings, and replace the phone
+   screenshots there.
+
 ## Keeping this manual up to date
 1. `flutter test tools/guide/pictures_test.dart` takes the pictures again from the real app.
 2. `python3 tools/guide/finish.py` adds the numbers to the pictures and saves them.
