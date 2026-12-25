@@ -524,6 +524,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get sanskritChant => 'সুরে পাঠ';
 
   @override
+  String get sanskritOff => 'বন্ধ, শুধু মানে';
+
+  @override
   String get bedOn => 'হালকা পিছনের সুর';
 
   @override
@@ -601,6 +604,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String shareTitle(String id) {
     return 'গীতা $id';
+  }
+
+  @override
+  String downloadAllSizeMeaning(String language, String size) {
+    return '$language, প্রায় $size';
   }
 
   @override

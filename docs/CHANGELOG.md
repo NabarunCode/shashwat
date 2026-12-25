@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- New choice in Settings, under Sanskrit reading: "Off, meaning only". Listen then reads just the meaning.
 
 ## 1.1.74 (code 46), 25 Dec 2026
 - On a long verse, the page now moves with the voice, so the word being read stays in view.

@@ -116,8 +116,8 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `languageLabel`, `phoneLanguage`, `translationMode`, `modeSanskrit`, `modeFaithful`, `modePlain`, `modeClassic`, `translationCredit` | [8](08-languages-and-translations.md) |
 | `textSizeLevel`, `themeLabel`, `themePhone`, `themeDark`, `themeLight` | [9](09-text-size-and-comfort.md) |
 | `pictureLabel` | [10](10-pictures.md) |
-| `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn` | [11](11-listen.md) |
-| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadWifiOnly`, `downloadAnyNetwork`, `downloadNeedsWifi`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
+| `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `sanskritOff`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn` | [11](11-listen.md) |
+| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadWifiOnly`, `downloadAnyNetwork`, `downloadNeedsWifi`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
 | `searchHint`, `searchOneVerse`, `searchNone`, `clearSearch` | [13](13-search.md) |
 | `favourites`, `addFavourite`, `removeFavourite`, `favouritesEmpty` | [14](14-favourites.md) |
 | `shareVerse`, `shareTitle`, `shareFailed` | [15](15-share.md) |
@@ -260,3 +260,4 @@ has no entry there yet.
 | D101. The daily verse plays on for 5 minutes | [11](11-listen.md), [19](19-settings.md), [20](20-tips-and-updates.md) |
 | D102. Listen never leaves the reader behind | [11](11-listen.md) |
 | D103. Every Bengali verse lights up | [11](11-listen.md) |
+| D104. Listen can leave the Sanskrit out | [11](11-listen.md), [12](12-player-and-downloads.md), [19](19-settings.md) |

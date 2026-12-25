@@ -625,6 +625,7 @@ listened to audio. From now on:
 - All 2,103 rendered files (sa, en, hi) re-normalised on 10 Dec.
 
 ### D39. Spoken Sanskrit by default, chant as an option (10 Dec 2026)
+> **Now:** Settings has a third choice, "Off, meaning only" (D104).
 Nabarun found the Vagdhenu chant too much like a South Indian puja
 recitation. Vagdhenu cannot change style (slower, more even and plain
 versions measured the same). He compared spoken Sanskrit samples and chose
@@ -1966,3 +1967,21 @@ late? What is it waiting on?" Nothing was. They are now timed:
   verse is without times. The other verses' times are unchanged.
 - Working rule: anything left out of a batch goes into docs/STATUS.md as open
   work with its reason, not only into a message.
+
+### D104. Listen can leave the Sanskrit out (25 Dec 2026)
+Nabarun, 25 Dec: "There can be users who would just like to listen to the
+meaning in whatever language they have selected, right?" He agreed to a third
+choice in the setting that is already there, not a new switch.
+- Settings, Sanskrit reading: Spoken (still the default), Chanted, **Off,
+  meaning only**. Same in both views. The Sanskrit text stays on the page.
+- Listen then reads only the meaning, everywhere: a verse, a passage, a whole
+  chapter, the daily verse. On a passage the usual 0.5 s stays between verses.
+- Playing on from page to page there is 1 second between two meanings, while
+  the page turns. With Sanskrit, the change of voice did that job.
+- No Sanskrit is downloaded: not on a tap, not for the chapter, not by
+  "Download all", whose line and size then leave it out. Sanskrit already on
+  the phone stays, so switching back works offline.
+- Changing the setting stops Listen, as before, and now also stops fetching
+  the old choice. A running "Download all" goes on with the new choice; a
+  paused one goes back to its first line, as its percentage counted other files.
+- Tests: test/listen_meaning_only_test.dart. Not verified on a real phone.

@@ -8,13 +8,16 @@ import 'package:crypto/crypto.dart';
 import 'audio_config.dart';
 
 /// Which Sanskrit reading plays first (D39): Aryan's spoken Sanskrit by
-/// default, or the Vagdhenu chant.
-enum SanskritVoice { spoken, chant }
+/// default, the Vagdhenu chant, or none, so Listen reads only the meaning
+/// (D104).
+enum SanskritVoice { spoken, chant, off }
 
-/// Folder names inside `v1/` on the server and on the phone (DESIGN.md 8).
-String sanskritSet(SanskritVoice v) => switch (v) {
+/// Folder names inside `v1/` on the server and on the phone (DESIGN.md 8);
+/// null when the Sanskrit is off.
+String? sanskritSet(SanskritVoice v) => switch (v) {
   SanskritVoice.spoken => 'sa-spoken',
   SanskritVoice.chant => 'sa-chant',
+  SanskritVoice.off => null,
 };
 
 /// `en/02/2.47.opus` for set `en` and verse `2.47`.
@@ -22,6 +25,13 @@ String verseFile(String set, String verseId) {
   final chapter = verseId.split('.').first.padLeft(2, '0');
   return '$set/$chapter/$verseId.opus';
 }
+
+/// What Listen reads for a verse, in order: the Sanskrit, unless it is off
+/// (D104), then the meaning in [lang].
+List<String> listenFiles(String verseId, String lang, SanskritVoice voice) => [
+  if (sanskritSet(voice) case final set?) verseFile(set, verseId),
+  verseFile(lang, verseId),
+];
 
 /// The chapter pack holding [path] (`en/02/2.47.opus` -> `en/02`), or null
 /// for files that are not verse audio (the background track). D74.

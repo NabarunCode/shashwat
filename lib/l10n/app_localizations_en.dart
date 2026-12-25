@@ -526,6 +526,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sanskritChant => 'Chanted';
 
   @override
+  String get sanskritOff => 'Off, meaning only';
+
+  @override
   String get bedOn => 'Soft background sound';
 
   @override
@@ -603,6 +606,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String shareTitle(String id) {
     return 'Bhagavad Gita $id';
+  }
+
+  @override
+  String downloadAllSizeMeaning(String language, String size) {
+    return '$language, about $size';
   }
 
   @override

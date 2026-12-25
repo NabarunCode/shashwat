@@ -71,13 +71,15 @@ You can change two things in Settings.
 
 - **Sanskrit reading** lets you choose how the Sanskrit is read. **Spoken** reads
   it clearly, as in ordinary speech, and is used when you first install the app.
-  **Chanted** sings it in the traditional way.
+  **Chanted** sings it in the traditional way. **Off, meaning only** leaves the
+  Sanskrit out, so you hear just the meaning in your language. The Sanskrit is
+  still there on the page to read.
 - **Soft background sound** turns the tanpura on or off. It is on when you first
   install the app. A slider below the switch sets how loud it is. Even at its
   loudest, it stays well below the voice.
 
 If you change the Sanskrit reading while a verse is playing, Listen stops. Tap
-Listen again to hear the verse in the new voice.
+Listen again to hear the verse with your new choice.
 
 ## Listening to a whole chapter
 Normally Listen reads one page and stops. It can also play on, verse after verse,

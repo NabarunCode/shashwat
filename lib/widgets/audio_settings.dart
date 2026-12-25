@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../audio/audio_store.dart';
@@ -8,7 +10,7 @@ import 'choice_row.dart';
 import 'language_picker.dart';
 import 'l10n_ext.dart';
 
-/// Settings, "Listening" (D31, D39): which Sanskrit reading plays, the
+/// Settings, "Listening" (D31, D39): which Sanskrit reading plays or none, the
 /// background sound once there is one, and "Download all audio" with its
 /// size, the network it uses and the space used; while it runs, MB done,
 /// Pause and Stop (D80). "Delete downloaded audio" is in Settings >
@@ -81,13 +83,17 @@ class _AudioSettingsState extends State<AudioSettings> {
           choices: [
             Choice(SanskritVoice.spoken, l10n.sanskritSpoken),
             Choice(SanskritVoice.chant, l10n.sanskritChant),
+            Choice(SanskritVoice.off, l10n.sanskritOff),
           ],
           selected: state.sanskritVoice,
-          onChanged: (v) {
-            listen?.stop();
+          onChanged: (v) async {
+            if (v == state.sanskritVoice) return;
             state.sanskritVoice = v;
-            // "Download all" size follows the reading (D80).
-            _refresh();
+            // "Download all" and its size follow the reading (D80, D104).
+            final downloading = await listen?.sanskritChanged() ?? false;
+            if (!mounted) return;
+            unawaited(_refresh());
+            if (downloading) await _downloadAll(listen!);
           },
         ),
         // Plays on, verse after verse (D93). On by default (D98).
@@ -226,7 +232,12 @@ class _DownloadRow extends StatelessWidget {
         subtitle: Text(
           [
             if (total != null)
-              l10n.downloadAllSize(languageNames[lang]!, size(total))
+              state.sanskritVoice == SanskritVoice.off
+                  ? l10n.downloadAllSizeMeaning(
+                      languageNames[lang]!,
+                      size(total),
+                    )
+                  : l10n.downloadAllSize(languageNames[lang]!, size(total))
             else
               l10n.downloadAllHint,
             [

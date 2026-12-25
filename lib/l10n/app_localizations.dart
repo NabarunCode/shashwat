@@ -967,6 +967,12 @@ abstract class AppLocalizations {
   /// **'Chanted'**
   String get sanskritChant;
 
+  /// No description provided for @sanskritOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off, meaning only'**
+  String get sanskritOff;
+
   /// No description provided for @bedOn.
   ///
   /// In en, this message translates to:
@@ -1104,6 +1110,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bhagavad Gita {id}'**
   String shareTitle(String id);
+
+  /// No description provided for @downloadAllSizeMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'{language}, about {size}'**
+  String downloadAllSizeMeaning(String language, String size);
 
   /// No description provided for @downloadAllSize.
   ///

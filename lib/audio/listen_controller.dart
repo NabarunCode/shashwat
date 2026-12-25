@@ -537,6 +537,15 @@ class ListenController extends ChangeNotifier {
   static const lowVolume = 0.15;
   static const gap = Duration(milliseconds: 500);
 
+  /// With the Sanskrit off, one page's meaning would run straight into the
+  /// next one's: a breath between them, while the page turns (D104).
+  static const pageGap = Duration(seconds: 1);
+
+  /// Pauses per verse, for the time left: with Sanskrit there is one inside
+  /// the verse too.
+  static Duration _pauses(SanskritVoice voice) =>
+      voice == SanskritVoice.off ? pageGap : gap * 3;
+
   ListenStatus get status => _status;
   ListenStatus _status = ListenStatus.idle;
 
@@ -631,17 +640,12 @@ class ListenController extends ChangeNotifier {
   bool isActive(List<Verse> group) =>
       _activeKey == group.first.id && _status != ListenStatus.idle;
 
-  /// Files for [group]: Sanskrit then meaning, per verse.
+  /// Files for [group]: Sanskrit (unless off) then meaning, per verse.
   List<String> filesFor(
     List<Verse> group,
     ContentLanguage lang,
     SanskritVoice voice,
-  ) => [
-    for (final v in group) ...[
-      verseFile(sanskritSet(voice), v.id),
-      verseFile(lang.name, v.id),
-    ],
-  ];
+  ) => [for (final v in group) ...listenFiles(v.id, lang.name, voice)];
 
   /// Download progress of the page being fetched, 0 to 1, while loading.
   double? get loadProgress => _loadProgress;
@@ -719,6 +723,7 @@ class ListenController extends ChangeNotifier {
     ) = _session!;
     try {
       var check = !skipped;
+      var follows = false;
       // Plays on page after page (D93) while [_listen] says to.
       while (true) {
         final group = _session!.group;
@@ -731,10 +736,12 @@ class ListenController extends ChangeNotifier {
           onNote,
           onListened,
           checkVolume: check,
+          follows: follows,
         );
         if (!on || run != _run) return;
         from = 0;
         check = false;
+        follows = true;
       }
     } catch (e) {
       // Anything unexpected (a full disk, a player fault): never leave the
@@ -846,7 +853,8 @@ class ListenController extends ChangeNotifier {
   static const firstListWait = Duration(seconds: 4);
 
   /// Plays [verses] of the page [group]. True when Listen plays on: the
-  /// session's page has turned to the next one, which plays next.
+  /// session's page has turned to the next one, which plays next. [follows]:
+  /// the page before has just been read to its end.
   Future<bool> _listen(
     int run,
     List<Verse> group,
@@ -856,6 +864,7 @@ class ListenController extends ChangeNotifier {
     void Function(ListenNote note)? onNote,
     void Function(List<Verse> heard)? onListened, {
     bool checkVolume = true,
+    bool follows = false,
   }) async {
     final sw = Stopwatch()..start();
     _activeKey = group.first.id;
@@ -894,7 +903,7 @@ class ListenController extends ChangeNotifier {
     // Files uploaded since: ask the server again, at most once a minute, and
     // never wait more than 4 s for it.
     if (manifest != null &&
-        wanted(manifest).length < verses.length * 2 &&
+        wanted(manifest).length < filesFor(verses, lang, voice).length &&
         DateTime.now().difference(store.manifestTried ?? DateTime(2000)) >
             const Duration(minutes: 1)) {
       final before = manifest;
@@ -1001,10 +1010,8 @@ class ListenController extends ChangeNotifier {
           timeUp = true;
           break;
         }
-        final mine = [
-          verseFile(sanskritSet(voice), v.id),
-          verseFile(lang.name, v.id),
-        ].where(futures.containsKey).toList();
+        final all = listenFiles(v.id, lang.name, voice);
+        final mine = all.where(futures.containsKey).toList();
         final files = <File>[];
         File? meaningFile;
         for (final p in mine) {
@@ -1032,7 +1039,10 @@ class ListenController extends ChangeNotifier {
         playerLog(() => 'verse ${v.id}: ${files.length} files ready');
         if (files.isEmpty) continue;
         final items = <QueueItem>[
-          if (started) PauseItem(v.id, gap),
+          if (started)
+            PauseItem(v.id, gap)
+          else if (follows && voice == SanskritVoice.off)
+            PauseItem(v.id, pageGap),
           for (final (i, f) in files.indexed) ...[
             if (i > 0) PauseItem(v.id, gap),
             FileItem(v.id, f),
@@ -1082,7 +1092,7 @@ class ListenController extends ChangeNotifier {
             );
           }
         }
-        if (files.length < mine.length || mine.length < 2) {
+        if (files.length < all.length) {
           // Part of this verse is missing: say so once, keep playing.
           if (!_noted) {
             _noted = true;
@@ -1376,15 +1386,17 @@ class ListenController extends ChangeNotifier {
       verses++;
     }
     verses += _aheadVerses;
-    final ms = (bytes * _rate * 1000).round() + verses * 3 * gap.inMilliseconds;
+    final ms =
+        (bytes * _rate * 1000).round() +
+        verses * _pauses(s.settings.sanskritVoice).inMilliseconds;
     return left + Duration(milliseconds: ms);
   }
 
   /// About how long [verses] play, from their files' [bytes]: for the
   /// "Listen to this chapter" line.
-  Duration estimate(int bytes, int verses) => Duration(
+  Duration estimate(int bytes, int verses, SanskritVoice voice) => Duration(
     milliseconds:
-        (bytes * _rate * 1000).round() + verses * 3 * gap.inMilliseconds,
+        (bytes * _rate * 1000).round() + verses * _pauses(voice).inMilliseconds,
   );
 
   /// Whole minutes left, rounded up, for the button.
@@ -1407,7 +1419,7 @@ class ListenController extends ChangeNotifier {
     return played + left == 0 ? 0 : played / (played + left);
   }
 
-  /// Sizes of the current page's verses (Sanskrit + meaning), by id.
+  /// Sizes of what is read of the current page's verses, by id.
   Map<String, int> _sizes = const {};
   int _aheadVerses = 0;
 
@@ -1419,9 +1431,10 @@ class ListenController extends ChangeNotifier {
     SanskritVoice voice,
     ContentLanguage lang,
   ) {
-    int size(String id) =>
-        (manifest?.files[verseFile(sanskritSet(voice), id)]?.size ?? 0) +
-        (manifest?.files[verseFile(lang.name, id)]?.size ?? 0);
+    int size(String id) => [
+      for (final p in listenFiles(id, lang.name, voice))
+        manifest?.files[p]?.size ?? 0,
+    ].fold(0, (a, b) => a + b);
     _sizes = {for (final v in group) v.id: size(v.id)};
     _aheadVerses = 0;
     final s = _session;
@@ -1533,8 +1546,7 @@ class ListenController extends ChangeNotifier {
           : ids.skip(at).take(mobileAhead);
       if (!wifi && ids.length > at + mobileAhead) limited = true;
       for (final id in next) {
-        paths.add(verseFile(sanskritSet(voice), id));
-        paths.add(verseFile(lang.name, id));
+        paths.addAll(listenFiles(id, lang.name, voice));
       }
     }
     _prefetchList = [
@@ -1574,8 +1586,7 @@ class ListenController extends ChangeNotifier {
       final next = s.turn!(page, 1, look: true);
       if (next == null) break;
       for (final v in next) {
-        paths.add(verseFile(sanskritSet(voice), v.id));
-        paths.add(verseFile(lang.name, v.id));
+        paths.addAll(listenFiles(v.id, lang.name, voice));
       }
       page = next;
     }
@@ -1633,10 +1644,7 @@ class ListenController extends ChangeNotifier {
     if (manifest == null) return null;
     var total = 0;
     for (final id in verseIds) {
-      for (final p in [
-        verseFile(sanskritSet(voice), id),
-        verseFile(lang.name, id),
-      ]) {
+      for (final p in listenFiles(id, lang.name, voice)) {
         total += manifest.files[p]?.size ?? 0;
       }
     }
@@ -1664,13 +1672,11 @@ class ListenController extends ChangeNotifier {
     _cancelDownload = false;
     _downloadProgress = _pausedAt ?? 0;
     _pausedAt = null;
+    downloadMissing = null;
     notifyListeners();
     final manifest = await store.manifest(refresh: true);
     final paths = [
-      for (final id in verseIds) ...[
-        verseFile(sanskritSet(voice), id),
-        verseFile(lang.name, id),
-      ],
+      for (final id in verseIds) ...listenFiles(id, lang.name, voice),
     ].where((p) => manifest == null || manifest.files.containsKey(p)).toList();
     var leftWifi = false;
     final kept = await store.fetchMissing(
@@ -1696,6 +1702,18 @@ class ListenController extends ChangeNotifier {
     _downloadProgress = null;
     notifyListeners();
     return true;
+  }
+
+  /// Settings: another Sanskrit reading, or none, was chosen (D104). Listen
+  /// stops, and nothing more of the old choice is fetched. True when
+  /// "Download all" was running: the caller starts it for the new choice.
+  Future<bool> sanskritChanged() async {
+    _prefetchGen++;
+    final downloading = _downloadProgress != null;
+    // A paused percentage counted other files, so it goes too.
+    stopDownload();
+    await stop();
+    return downloading;
   }
 
   /// Bytes on the phone, for Settings.

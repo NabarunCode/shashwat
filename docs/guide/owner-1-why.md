@@ -80,7 +80,7 @@ today.
   slower (D86).
 
 ## Listen and downloads (lessons 11 and 12)
-- **The Sanskrit is spoken, and chanting is a choice** (D39). The Bengali is in your own voice
+- **The Sanskrit is spoken, and chanting is a choice** (D39). A third choice leaves it out, for people who only want the meaning (D104). The Bengali is in your own voice
   (D35, D40), because the ready-made voices sounded artificial or did not sound like
   Kolkata.
 - **All recordings are equally loud, and a script checks this** (D38). We added the check after
