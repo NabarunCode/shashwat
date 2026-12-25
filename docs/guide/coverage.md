@@ -264,3 +264,4 @@ has no entry there yet.
 | D105. The header stays readable while the page scrolls | [10](10-pictures.md) |
 | D106. A see-through band behind the header while scrolling | [10](10-pictures.md) |
 | D107. Re-recorded audio replaces the saved one | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
+| D108. The Bengali meanings recorded again | [11](11-listen.md), [Owner 2](owner-2-releases.md) |

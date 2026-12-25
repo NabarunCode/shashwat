@@ -309,6 +309,9 @@ Re-recorded audio (D107, 25 Dec): saved files whose checksum changed are
 replaced when the app opens on Wi-Fi, only those; offline the old take plays;
 a list from before an upload is asked for again. Release the app before
 uploading re-recorded audio, with word timings for both takes (`bn`, `bn+`).
+Bengali recorded again (D108, 25 Dec): all 701 meanings, commas pause and full
+stops never rise; `tools/audio/bengali/full.py` makes and checks them,
+spoken spellings in `spell.py`. Upload only after the app with `bn+` is out.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

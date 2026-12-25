@@ -2038,3 +2038,27 @@ the server's list, but only when Listen was tapped. Now:
   upload, so few phones meet the new files with the old app.
 - Cost: one pass over the saved list when the app opens, no screen waits for
   it. test/audio_refresh_test.dart. Not verified on a real phone.
+
+### D108. The Bengali meanings recorded again (25 Dec 2026)
+Nabarun, 25 Dec: Bengali ran past commas (1.26 "ভাই, ছেলে") and full stops
+ended on a rise. Rule (his): every comma gets a pause; at a full stop the voice
+falls or stays level. He approved samples of 1.26, 5.8, 6.27, 7.10, 8.16 and
+18.28 ("perfect in the new"; তেজস্বী must be "tejosshi") and a limit of $8.
+- All 701 made again with IndicF5 in his voice, from a clip that ends on a
+  fall, with extra time for each comma. Every try is checked for pauses, pitch
+  at full stops, dropped or added "o", e/ae, open and closed o, r/ড়, swallowed
+  words, pitch, speed, his voice and loudness. The best of up to 59 is kept; 120
+  verses join the best phrases of several tries.
+- Result: 694 of 701 pass every check (before: 156). Seven have one doubtful
+  word: ড় close to র in 5.12, 10.30, 13.20, 17.5, 18.27; মরে in 11.34; ত্যাগী
+  in 18.11. Six of the seven had that doubt before too (not 11.34).
+- Spoken spellings go to the voice only, never to the text: বশে was said like
+  বসে (sitting) and needed several spellings (tools/audio/bengali/spell.py).
+- Evenness, old and new: pitch 146 and 154 Hz (spread 5.9 and 5.8), speed 12.1
+  and 12.6 letters a second, match with his own clips 0.98. Loudness gate
+  passed by all 701.
+- Word timings were measured on the same finished files, and sit beside the
+  old ones as `bn+` (D107). The timings file grows from 211 to 272 KB.
+- Order: release the app with `bn+` first, then upload the audio. Not uploaded.
+- Cost: about $6.80 on Hugging Face, from the running times.
+- His voice clip is not in this public repository.

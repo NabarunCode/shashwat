@@ -181,7 +181,9 @@ Sometimes a short message appears at the bottom of the screen for a few seconds.
 
 ## Whose voices you hear
 The voices are made by computer from our own text and then checked. The Bengali
-voice is based on the app maker's own voice. You can read more in Settings,
+voice is based on the app maker's own voice. All the Bengali meanings were recorded
+again in December 2026, so that the voice pauses at commas and comes to rest at the end of a
+sentence. Your phone gets the new recordings by itself (D108). You can read more in Settings,
 under About the texts.
 
 ## Try this
