@@ -528,6 +528,19 @@ class _RenderBleed extends RenderBox {
     _paintPage(canvas, w, r, page);
   }
 
+  /// Share of the scrim that is at full strength; below it, it fades out.
+  static const _scrimSolid = 0.8;
+
+  /// Bottom of the fixed header: where the page's own scroll view starts.
+  double _headerBottom(_RenderWindow w) {
+    final viewport = RenderAbstractViewport.maybeOf(w);
+    if (viewport == null) return 0;
+    return MatrixUtils.transformPoint(
+      viewport.getTransformTo(this),
+      Offset.zero,
+    ).dy;
+  }
+
   void _paintPage(Canvas canvas, _RenderWindow w, Rect r, Rect page) {
     final full = w._full!;
     final s = math.max(
@@ -602,7 +615,13 @@ class _RenderBleed extends RenderBox {
     }
 
     // Behind the header and the verse heading: keeps their text readable.
-    final scrimH = r.top + 6;
+    // The heading scrolls away with the page but the header stays, so the
+    // scrim never gets shorter than the header needs (D105). At rest its
+    // size is unchanged.
+    final scrimH = math.max(
+      r.top + 6,
+      math.min(r.top + s + 6, _headerBottom(w) / _scrimSolid),
+    );
     if (scrimH > 0) {
       final scrim = Rect.fromLTWH(page.left, 0, page.width, scrimH);
       canvas.drawRect(
@@ -616,7 +635,7 @@ class _RenderBleed extends RenderBox {
               ground.withValues(alpha: Bleed.scrimAlpha(dark)),
               ground.withValues(alpha: 0),
             ],
-            stops: const [0, 0.8, 1],
+            stops: const [0, _scrimSolid, 1],
           ).createShader(scrim),
       );
     }
