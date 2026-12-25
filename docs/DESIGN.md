@@ -515,6 +515,8 @@ copy in `docs/design/audio-plan.html`)
   Hindi; Nabarun's own cloned voice for Bengali, D40). With Sanskrit
   reading "Off, meaning only" just the meaning is read and downloaded, with
   1 s between pages when playing on (D104).
+- Re-recorded audio (D107): saved files that changed are replaced when the
+  app opens on Wi-Fi, with nothing shown; offline the old take plays.
 - Offline with nothing downloaded: "Connect once to get this chapter's
   audio. Reading still works."
 - Settings: "Download all audio" (Wi-Fi only unless Advanced allows mobile

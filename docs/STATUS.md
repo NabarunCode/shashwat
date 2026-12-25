@@ -22,6 +22,12 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   not uploaded yet; its notes cover everything since 45.
 
 ## In progress
+- For the release after code 48: saved audio that was re-recorded is
+  replaced on Wi-Fi, and the old take plays offline (D107). It must be out
+  before the new Bengali recordings are uploaded. Not verified on a real phone.
+- Bengali meanings are being re-recorded in Nabarun's voice (comma pauses,
+  full stops that fall, missing "o" sounds). He approved the samples on
+  25 Dec. Nothing is uploaded yet; the new word timings are still to be made.
 - For the release after code 46: "Off, meaning only" under
   Sanskrit reading, so Listen reads just the meaning (D104, PR 113).
   Nabarun approved the Settings pictures on 25 Dec. Not verified on a real phone.
