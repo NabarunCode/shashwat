@@ -28,6 +28,7 @@ Future<ListenController> _start(
   WidgetTester t,
   String mode, {
   bool? playsOn,
+  Duration verseLength = const Duration(seconds: 30),
 }) async {
   t.view.physicalSize = Phone.normal.size;
   t.view.devicePixelRatio = 1;
@@ -55,7 +56,7 @@ Future<ListenController> _start(
   );
   final listen = ListenController(
     store: AudioStore(root: tmp, fetcher: fetcher),
-    backend: FakeBackend(verseLength: const Duration(seconds: 30)),
+    backend: FakeBackend(verseLength: verseLength),
     chapterVerseIds: (_) => const [],
   );
   addTearDown(listen.stop);
@@ -167,6 +168,51 @@ void main() {
     }
     await t.runAsync(listen.stop);
   });
+
+  // His find on code 48 (D111): after the timer ran out at the end of a
+  // verse, Listen read the same verse again. Both views go on to the next.
+  for (final mode in ['simple', 'full']) {
+    testWidgets('$mode: Listen after the timer ran out plays the next verse '
+        '(D111)', (t) async {
+      final listen = await _start(
+        t,
+        mode,
+        verseLength: const Duration(milliseconds: 600),
+      );
+      String shown() => t
+          .widgetList<ListenButton>(find.byType(ListenButton))
+          .last
+          .group
+          .first
+          .id;
+      final first = shown();
+      await _play(t, listen);
+      // Today's verse has its 5 minutes; another verse gets a timer from
+      // the moon.
+      if (listen.timerLeft == null) {
+        listen.setTimer(const Duration(minutes: 15));
+      }
+      final minutes = listen.timerChoice;
+      listen.debugTimeUp();
+      for (var i = 0; i < 60 && listen.status != ListenStatus.idle; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+      }
+      expect(listen.status, ListenStatus.idle);
+      await t.pump(const Duration(seconds: 4));
+      // Still on the verse that finished.
+      expect(shown(), first);
+      await _play(t, listen);
+      await t.pumpAndSettle();
+      expect(listen.activeKey, isNot(first));
+      expect(shown(), listen.activeKey);
+      expect(listen.timerChoice, minutes);
+      await t.runAsync(listen.stop);
+      await t.pump(const Duration(seconds: 9));
+    });
+  }
 
   // With "Listen continuously" switched off (on by default since D98).
   testWidgets('Simple home: Next stops Listen (the reference)', (t) async {

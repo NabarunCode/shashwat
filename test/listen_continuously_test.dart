@@ -279,6 +279,187 @@ void main() {
     expect(heardVerses(backend), ['2.70']);
   });
 
+  // His find on code 48 (25 Dec, D111): the timer ran out at the end of a
+  // verse, and Listen read that same verse again. A timer stop after a
+  // finished verse goes on to the next one, with the same timer again.
+  group('after the timer ran out at the end of a verse (D111)', () {
+    Future<void> timeUpAfterFirst(
+      ListenController listen,
+      ListenTurn turn, {
+      List<Verse>? page,
+      PlayOn playOn = const PlayOn(),
+      Duration timer = const Duration(minutes: 15),
+    }) async {
+      unawaited(
+        listen.toggle(
+          page ?? pages.first,
+          lang: ContentLanguage.en,
+          settings: Settings(),
+          turn: turn,
+          playOn: playOn,
+        ),
+      );
+      while (listen.status != ListenStatus.playing) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      if (playOn.timer == null) listen.setTimer(timer);
+      // Runs out while the first verse plays: it finishes, then stops.
+      listen.debugTimeUp();
+      await idle(listen);
+    }
+
+    Future<void> again(
+      ListenController listen,
+      ListenTurn turn, {
+      List<Verse>? page,
+      PlayOn? playOn = const PlayOn(),
+    }) async {
+      unawaited(
+        listen.toggle(
+          page ?? pages.first,
+          lang: ContentLanguage.en,
+          settings: Settings(),
+          turn: turn,
+          playOn: playOn,
+        ),
+      );
+      for (var i = 0; i < 200 && listen.status != ListenStatus.playing; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+    }
+
+    test('Listen again plays the next verse, with a fresh timer', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      await timeUpAfterFirst(listen, turn);
+      expect(heardVerses(backend), ['2.70']);
+      expect(turned, isEmpty);
+      backend.played = null;
+      await again(listen, turn);
+      expect(listen.activeKey, '2.71');
+      expect(turned, [1]);
+      // The same 15 minutes again.
+      expect(listen.timerChoice, 15);
+      await listen.stop();
+      expect(heardVerses(backend).first, '2.71');
+    });
+
+    test('the daily verse gets its own 5 minutes again', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      const daily = PlayOn(
+        chapterStops: false,
+        timer: ListenController.dailyTimer,
+      );
+      await timeUpAfterFirst(listen, turn, playOn: daily);
+      await again(listen, turn, playOn: daily);
+      expect(listen.activeKey, '2.71');
+      expect(listen.timerChoice, 5);
+      await listen.stop();
+    });
+
+    test('across the chapter\'s end too', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      await timeUpAfterFirst(listen, turn, page: pages[2]);
+      await again(listen, turn, page: pages[2]);
+      expect(listen.activeKey, '3.1');
+      await listen.stop();
+    });
+
+    test('the last verse of all plays again: nothing comes after', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      await timeUpAfterFirst(listen, turn, page: pages.last);
+      await again(listen, turn, page: pages.last);
+      expect(listen.activeKey, '3.2');
+      expect(turned, isEmpty);
+      await listen.stop();
+    });
+
+    test('at the end of a list it plays that verse again', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      final list = PlayOn(
+        chapterStops: false,
+        listEnd: (next) => next.first.id == '2.71',
+      );
+      await timeUpAfterFirst(listen, turn, playOn: list);
+      await again(listen, turn, playOn: list);
+      expect(listen.activeKey, '2.70');
+      await listen.stop();
+    });
+
+    test('after moving away and back, the verse on screen plays', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      await timeUpAfterFirst(listen, turn);
+      await listen.leave(pages[1]);
+      await listen.leave(pages.first);
+      await again(listen, turn);
+      expect(listen.activeKey, '2.70');
+      await listen.stop();
+    });
+
+    test('another verse on screen plays itself', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      await timeUpAfterFirst(listen, turn);
+      await listen.leave(pages[3]);
+      await again(listen, turn, page: pages[3]);
+      expect(listen.activeKey, '3.1');
+      await listen.stop();
+    });
+
+    test(
+      'with the switch off, a verse plays again (one verse each tap)',
+      () async {
+        final (:listen, :backend, :turned) = setUpListen();
+        final turn = turnFor(listen, turned);
+        await timeUpAfterFirst(listen, turn);
+        await again(listen, turn, playOn: null);
+        expect(listen.activeKey, '2.70');
+        expect(turned, isEmpty);
+        await listen.stop();
+      },
+    );
+
+    test('stopped by hand mid-verse, the same verse plays', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final turn = turnFor(listen, turned);
+      unawaited(
+        listen.toggle(
+          pages.first,
+          lang: ContentLanguage.en,
+          settings: Settings(),
+          turn: turn,
+          playOn: const PlayOn(),
+        ),
+      );
+      while (listen.status != ListenStatus.playing) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      listen.setTimer(const Duration(minutes: 15));
+      await listen.stop();
+      await again(listen, turn);
+      expect(listen.activeKey, '2.70');
+      await listen.stop();
+    });
+
+    test('on a page of two verses, it carries on with the second', () async {
+      final (:listen, :backend, :turned) = setUpListen();
+      final two = [verse('2.71'), verse('2.72')];
+      List<Verse>? turn(List<Verse> from, int by, {bool look = false}) => null;
+      await timeUpAfterFirst(listen, turn, page: two);
+      expect(heardVerses(backend), ['2.71']);
+      backend.played = null;
+      await again(listen, turn, page: two);
+      expect(listen.activeKey, '2.71');
+      expect(listen.currentVerseId, '2.72');
+      await listen.stop();
+    });
+  });
+
   test('a list stops at its own end, across chapters', () async {
     final (:listen, :backend, :turned) = setUpListen();
     await listen.toggle(

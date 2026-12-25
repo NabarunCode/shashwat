@@ -22,6 +22,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   not uploaded yet; its notes cover everything since 45.
 
 ## In progress
+- For code 49: Listen after the sleep timer goes on to the next verse (D111),
+  his find on code 48; PR open.
 - For code 49: the message sent with a shared verse has the Play Store link,
   and the name sits beside the verse number on the picture (D110). Approved by
   Nabarun on 25 Dec. Not verified in WhatsApp or Facebook on a real phone.

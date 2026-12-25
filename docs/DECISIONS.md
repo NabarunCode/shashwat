@@ -2079,3 +2079,24 @@ said "yes, all good". He then asked for both in code 49.
 - `shareCaption` in `lib/share/share_card.dart`; `test/share_test.dart`
   checks the message in all three languages, and that the name stays inside
   the middle 4:5 on every verse and group.
+
+### D111. Listen after the sleep timer goes on to the next verse (25 Dec 2026)
+Nabarun's find on code 48: the timer ran out, the verse playing finished, the
+button went back to Listen, and a tap on it read that same verse again. He
+expected the next one; he agreed ("yes, go ahead") to the rules below.
+- The sleep timer stopped Listen after a finished verse, and the reader taps
+  Listen on that same verse: Listen plays the next verse (the next one on a
+  page of linked verses, else the page Next shows, turning the screen), with
+  the same timer length again; on the Daily verse its own 5 minutes (D101) or
+  the time picked there.
+- The verse on screen plays as before when the reader moved to another page
+  (even back again), left the screen, stopped Listen mid-verse, when nothing
+  comes after (last verse of the Gita, end of a list), or with "Listen
+  continuously" off (one verse each tap).
+- In-app Listen button only. After the timer the phone's player leaves the
+  shade and lock screen (D90), so there is no Play there; a headset Play then
+  is not handled and not verified (owner-4).
+- Checks: test/listen_continuously_test.dart (reproduced the code 48 repeat
+  first; next verse, fresh timer, chapter end, last verse, list end, moved
+  away and back, switch off, stopped by hand, linked verses) and
+  test/listen_follows_verse_test.dart (Simple and Full on screen).
