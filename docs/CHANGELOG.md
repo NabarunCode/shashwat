@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.81 (code 49), 25 Dec 2026
 - After the sleep timer ends, Listen goes on to the next verse instead of repeating the last one.
 - When you share a verse, the message now has a link to the app, so your friends can find it.
 - When we improve a recording, the app now replaces the old one on your phone by itself, on Wi-Fi.
