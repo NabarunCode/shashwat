@@ -73,6 +73,20 @@ All texts are in the file `data/gita.json`, and [verse-data-format.md](../verse-
 explains how it is built. After you change the Plain meaning or the Sanskrit of a verse, its
 recording has to be made again too. Otherwise the voice says something else than the screen.
 
+## New pictures for the Play Store page
+The Store page shows eight screenshots. Make them again when the look of the app changes.
+1. `flutter test tools/store/screens_test.dart` takes the eight screens from the real app.
+2. `NODE_PATH=$(npm root -g) node tools/store/compose.js` adds the phone frame and the caption, and
+   saves the finished pictures in `build/store/`, in the size Google Play asks for. The first
+   command also saves the tablet pictures in `build/store/raw/tablet7/` and `tablet10/`. They go
+   on Play without a frame or caption, because Google asks for no added text on tablet pictures.
+3. In Play Console, open Grow users > Store presence > Main store listing (the path in Google's
+   help page), and replace the phone screenshots under Graphics.
+4. On the Review step, label the new pictures as made with AI, because the verse pictures are. Then
+   save, and send the change from Publishing overview.
+
+The text of the page is kept in [listing.md](../../store/listing.md). Change it there too.
+
 ## Keeping this manual up to date
 1. `flutter test tools/guide/pictures_test.dart` takes the pictures again from the real app.
 2. `python3 tools/guide/finish.py` adds the numbers to the pictures and saves them.

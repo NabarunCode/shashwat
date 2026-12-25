@@ -150,6 +150,16 @@ if __name__=='__main__':
             except Exception as e:print('upload',repr(e)[:150],flush=True);time.sleep(5)
     pool=ProcessPoolExecutor(int(os.environ.get('WORKERS','3')),mp_context=mp.get_context('spawn'));th=ThreadPoolExecutor(int(os.environ.get('WORKERS','3'))+1);up=None;tu=t0
     N0=int(os.environ.get('BATCH','4'));stop=False;tg=0
+    if os.environ.get('RECHECK'):
+        # every file carried on is checked again, with the checks as they are now
+        q=[]
+        BAD=set(json.load(open(f'{H}/bad.json')))
+        for v in ids:
+            if S[v]['best'] and v in BAD:a=dec(path(v));q.append((v,pool.submit(score,a,G[v],ems(a),True)))
+        for v,fu in q:
+            fl,i=fu.result();b=S[v]['best'];b.update(flags=fl+[z for z in b['flags'] if z[0]=='voice'],times=i['times'],f0=i['f0'],speed=i['speed'],stop=i['stop']);b['score']=round(sum(z[2] for z in b['flags'])+abs(b['f0']-152)/40+abs(b['speed']-12)/4,2)
+            done.pop(v,None) if b['flags'] else done.update({v:1})
+        print('checked again:',len(q),'clean',len(done),[(v,[z[:2] for z in S[v]['best']['flags']]) for v in ids if v not in done],round(time.time()-t0),flush=True)
     def settle(v,ws,fs):
         """Finish the good raw tries of one verse and keep the best encoded one."""
         s=S[v];R=[f.result() for f in fs];C=[]
@@ -204,7 +214,7 @@ if __name__=='__main__':
                     for k in sorted(ks,reverse=True):b=spell.with_o(b,k)
                 ov[w]=b
             for w,x in spell.ALT.items():ov[w]=x[rd%len(x)]
-            text=spell.spoken(G[v],{**(spell.R1 if rd%2 else spell.R0),**ov});tg0=time.time()
+            text=spell.spoken(spell.vowels(G[v],rd),{**(spell.R1 if rd%2 else spell.R0),**ov});tg0=time.time()
             ws=syn(text,[1000*rd+n%997+7],s['ex']*text.count(',')+.25) if N==1 else syn(text,[1000*rd+7+k for k in range(N)],s['ex']*text.count(',')+.25)
             s['tries']+=N;tg+=time.time()-tg0
             ws=[w for w in ws if np.isfinite(w).all()]

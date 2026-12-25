@@ -20,3 +20,20 @@ def with_o(w,k):
             n+=1
             if n==k:return w[:i+1]+'ো'+w[i+1:]
     return w
+import json,os
+VOW=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vowels.json')))
+VERB=set(norm('করে বলে চলে ধরে পড়ে মরে সরে বসে ভরে').split())
+def vowels(t,rd=0):
+    """The verse with its first vowels spelt by sense: দেখে "sees" as দ্যাখে, করে "having done" as কোরে."""
+    ws=norm(t).split()
+    for i,k in VOW.get(t,{}).items():
+        i=int(i);w=ws[i]
+        if k=='AE':
+            if re.match('["\']*এ',w):w=re.sub('এ','অ্যা',w,count=1)
+            elif re.match('["\']*[ক-হ]ে',w):w=re.sub('([ক-হ])ে',r'\1্যা',w,count=1)
+            w=w.replace('ত্যামনি','ত্যামোনি').replace('অ্যামনিই','অ্যামোনিই')
+        elif re.sub('[^\u0980-\u09ff]','',w) in VERB:
+            if k=='O':w=re.sub('([ক-হ])',r'\1ো',w,count=1)
+            elif rd%2:w=re.sub('([ক-হ])',r'\1অ',w,count=1)
+        ws[i]=w
+    return ' '.join(ws)

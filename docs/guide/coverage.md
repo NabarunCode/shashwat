@@ -265,3 +265,4 @@ has no entry there yet.
 | D106. A see-through band behind the header while scrolling | [10](10-pictures.md) |
 | D107. Re-recorded audio replaces the saved one | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | D108. The Bengali meanings recorded again | [11](11-listen.md), [Owner 2](owner-2-releases.md) |
+| D109. A layout for 10 and 11-inch tablets, not built yet | [Owner 4](owner-4-not-built-and-unchecked.md) |

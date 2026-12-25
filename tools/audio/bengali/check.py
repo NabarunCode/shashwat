@@ -26,6 +26,8 @@ def vit(lp,T):
     k=n-1 if s[-1]>s[-2] else n-2;o=[]
     for t in range(len(lp)-1,-1,-1): o.append(k);k-=int(bk[t,k])
     return o[::-1]
+# first vowel of each word by its place in the verse: the same letters can be said two ways (দেখে: dyakhe, sees; dekhe, having seen)
+VOW=json.load(open(H+'/vowels.json'))
 def lse(a):m=a.max(-1);return m+np.log(np.exp(a-m[...,None]).sum(-1))
 def ctc(E,seq,gar):
     n=2*len(seq)+3;T=len(gar);lab=np.empty((T,n));lab[:,0]=gar;lab[:,-1]=gar
@@ -104,7 +106,7 @@ def faults(a,text,detail=False,ems=None):
             if (i2-i1)-(j2-j1)>=5:out.append(('missing_sound','',4,at))
     if db[-8:].max()>p90-14:out.append(('cut',ws[-1],4,n-1))
     E={k:lse(lx[:,ix]) for k,ix in IDX.items()};E['_']=lx[:,PX];gx=lx.max(1)-1;dx=dur/len(lx);gb=lb.max(1)-1
-    fo=None
+    fo=None;VW=VOW.get(text,{})
     for i,w in enumerate(clean):
         A,B=W[i]
         if A is None or not w:continue
@@ -141,7 +143,7 @@ def faults(a,text,detail=False,ems=None):
                 if ls[k+1:k+2]==['\u09bc']:
                     if c!='\u09af' and ok-ctc(e,ls[:k]+['র']+ls[k+2:],g)<-2:out.append(('rr',w,1.5,i))
                 elif c in SW and ok-ctc(e,ls[:k]+[SW[c]]+ls[k+1:],g)<-2:out.append(('aspirate',w,2,i))
-        kind='AE' if w in lex.AE else 'E' if w in lex.E else 'OO' if w in lex.OO else 'O' if w in lex.O else None
+        kind=VW.get(str(i))
         t=LT[i]
         if kind and t:
             LL=[x[0] for x in t]
