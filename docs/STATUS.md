@@ -23,8 +23,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 
 ## In progress
 - For the release after code 46: "Off, meaning only" under
-  Sanskrit reading, so Listen reads just the meaning (D104). Waiting for
-  Nabarun's OK on the Settings pictures. Not verified on a real phone.
+  Sanskrit reading, so Listen reads just the meaning (D104, PR 113).
+  Nabarun approved the Settings pictures on 25 Dec. Not verified on a real phone.
 - Code 46 (built 25 Dec, main 7dc2fe1, not uploaded yet): the page follows the word Listen
   reads, with softer movement (D100, PR 110); word times for the 13 Bengali
   verses that had none (D103); the Daily verse plays on for 5 minutes with
