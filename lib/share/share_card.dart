@@ -17,7 +17,8 @@ import '../l10n/app_localizations.dart';
 /// verse's own picture (card or chapter mural) runs edge to edge across the
 /// top and melts into the night colour, like the app's full-bleed pictures
 /// (D63); below it the Plain meaning in the reader's language, the Sanskrit
-/// in the reader's script and a small "Shashwat" line with the diya. Long
+/// in the reader's script. The diya and "Shashwat" sit beside the verse
+/// number, so an app that trims the tall picture keeps them (D110). Long
 /// groups step down in size (see [steps]) and only grow taller than 9:16
 /// when even the smallest step does not fit. Always dark, whatever the app theme, so it looks
 /// the same in every chat.
@@ -103,8 +104,8 @@ class ShareCard extends StatelessWidget {
       if (sanskrit != null) {
         text += 22 + _measure(sanskrit!, _sanskritStyle(sanskritSize));
       }
-      // Top 4 + bottom 30 padding, 24 gap and the 30 px diya line.
-      final needed = (picture == null ? 72 : band) + 4 + text + 24 + 30 + 30;
+      // Top 4 + bottom 30 padding.
+      final needed = (picture == null ? 72 : band) + 4 + text + 30;
       if (needed <= height) return s;
     }
     return steps.last;
@@ -165,25 +166,20 @@ class ShareCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Spacer(),
-                        Text(
-                          title,
-                          style: _style(
-                            21,
-                            const Color(0xFFF5A83A),
-                            weight: FontWeight.w700,
-                            height: 1.4,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(meaning, style: _meaningStyle(meaningSize)),
-                        if (sanskrit != null) ...[
-                          const SizedBox(height: 22),
-                          Text(sanskrit!, style: _sanskritStyle(sanskritSize)),
-                        ],
-                        const Spacer(flex: 2),
-                        const SizedBox(height: 24),
                         Row(
                           children: [
+                            Expanded(
+                              child: Text(
+                                title,
+                                style: _style(
+                                  21,
+                                  const Color(0xFFF5A83A),
+                                  weight: FontWeight.w700,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(8),
                               child: Image.asset(
@@ -204,6 +200,13 @@ class ShareCard extends StatelessWidget {
                             ),
                           ],
                         ),
+                        const SizedBox(height: 10),
+                        Text(meaning, style: _meaningStyle(meaningSize)),
+                        if (sanskrit != null) ...[
+                          const SizedBox(height: 22),
+                          Text(sanskrit!, style: _sanskritStyle(sanskritSize)),
+                        ],
+                        const Spacer(flex: 2),
                       ],
                     ),
                   ),
@@ -245,6 +248,17 @@ ShareCard shareCardFor(List<Verse> group, ContentLanguage lang) {
     appName: l10n.appName,
     bengali: bn,
   );
+}
+
+/// The app's page on Google Play, sent with a shared picture (D110). Plain:
+/// no referrer or campaign tag, because we do not track (the promise).
+const playStoreLink =
+    'https://play.google.com/store/apps/details?id=in.shashwat.gita';
+
+/// The message sent with [card]: the verse, then where to read it.
+String shareCaption(ShareCard card, ContentLanguage lang) {
+  final l10n = lookupAppLocalizations(Locale(lang.name));
+  return '${card.title}\n${l10n.shareAppLine}\n$playStoreLink';
 }
 
 /// Paints [card] off screen into PNG bytes at 2x (1080 x 1920 px, taller

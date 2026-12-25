@@ -168,6 +168,7 @@
   "reminderBlocked": "শাশ্বতের নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংসে চালু করুন।",
   "shareFailed": "শেয়ার করা গেল না। আবার চেষ্টা করুন।",
   "shareVerse": "শেয়ার করুন",
+  "shareAppLine": "শাশ্বত অ্যাপে পড়ুন:",
   "shareTitle": "গীতা {id}",
   "downloadAllSizeMeaning": "{language}, প্রায় {size}",
   "downloadAllSize": "{language} + সংস্কৃত, প্রায় {size}",

@@ -604,6 +604,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareVerse => 'शेयर करें';
 
   @override
+  String get shareAppLine => 'शाश्वत ऐप में पढ़ें:';
+
+  @override
   String shareTitle(String id) {
     return 'भगवद्गीता $id';
   }

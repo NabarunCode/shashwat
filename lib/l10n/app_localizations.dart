@@ -1105,6 +1105,12 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get shareVerse;
 
+  /// Second line of the message sent with a shared picture, above the Play Store link (D110).
+  ///
+  /// In en, this message translates to:
+  /// **'Read it in the Shashwat app:'**
+  String get shareAppLine;
+
   /// Top line of the share picture and its caption (D60).
   ///
   /// In en, this message translates to:

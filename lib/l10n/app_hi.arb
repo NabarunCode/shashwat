@@ -168,6 +168,7 @@
   "reminderBlocked": "शाश्वत के नोटिफ़िकेशन बंद हैं। फ़ोन की सेटिंग में चालू करें।",
   "shareFailed": "शेयर नहीं हो सका। फिर से कोशिश करें।",
   "shareVerse": "शेयर करें",
+  "shareAppLine": "शाश्वत ऐप में पढ़ें:",
   "shareTitle": "भगवद्गीता {id}",
   "downloadAllSizeMeaning": "{language}, लगभग {size}",
   "downloadAllSize": "{language} + संस्कृत, लगभग {size}",

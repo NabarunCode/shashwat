@@ -602,6 +602,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shareVerse => 'শেয়ার করুন';
 
   @override
+  String get shareAppLine => 'শাশ্বত অ্যাপে পড়ুন:';
+
+  @override
   String shareTitle(String id) {
     return 'গীতা $id';
   }
