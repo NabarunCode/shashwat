@@ -18,8 +18,11 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
-- When a verse is longer than the screen, the page now moves along with the voice, so the word being read always stays in view. Scroll by hand and the page waits for you.
-- In Bengali, the last 13 verses without word highlighting now have it too, such as 2.45 and 3.1.
+- On a long verse, the page now moves with the voice, so the word being read stays in view.
+- 13 more Bengali verses light up word by word.
+- The verse of the day plays on for 5 minutes. Tap the moon for 10, 15, 30 minutes or an hour.
+- If the connection drops, Listen waits on its verse instead of skipping.
+- Listen stays paused when you change verse, stops when you open a passage, and ends after the current verse if you turn off "Listen continuously".
 
 ## 1.1.71 (code 45), 24 Dec 2026
 - "Listen continuously" is switched on once for everyone with this update. You can still turn it off in Settings, and the app keeps your choice after that.

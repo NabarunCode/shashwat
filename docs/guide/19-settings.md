@@ -21,7 +21,7 @@ every verse ([lesson 9](09-text-size-and-comfort.md)).
 | **Time** | Sets when the reminder comes. You see it only when the reminder is on. | 7:30 AM |
 | **Light or dark** | Chooses light or dark colours, or follows your phone. ([Lesson 9](09-text-size-and-comfort.md)) | Follows your phone |
 | **Sanskrit reading** | Chooses whether the Sanskrit is spoken or chanted when you tap Listen. ([Lesson 11](11-listen.md)) | Spoken |
-| **Listen continuously** | Lets Listen play on, verse after verse, to the end of the chapter, with a sleep timer on the Listen button. When it is off, Listen reads one page each time. ([Lesson 11](11-listen.md)) | On (D98) |
+| **Listen continuously** | Lets Listen play on, verse after verse, to the end of the chapter (from the verse of the day: for 5 minutes), with a sleep timer on the Listen button. When it is off, Listen reads one page each time. ([Lesson 11](11-listen.md)) | On (D98) |
 | **Soft background sound** | Plays a tanpura, a soft and steady string sound, behind the voice. | On |
 | **Background volume** | Makes the tanpura louder or quieter. You see it only when the background sound is on. | Full |
 | **Download all audio** | Downloads the recordings of all 700 verses, so that you can listen without the internet. ([Lesson 12](12-player-and-downloads.md)) | Nothing is downloaded until you tap it |

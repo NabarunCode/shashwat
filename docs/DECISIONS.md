@@ -1849,6 +1849,7 @@ feature, and it should stay on by default." For the next release.
   (test/review_fixes_test.dart). "Listen to this chapter" still fetches the
   whole chapter on mobile data, as agreed in D93.
 - Unchanged: the Daily verse plays one verse; lists stop at their end.
+  Now: the Daily verse plays on for 5 minutes (D101).
 
 ### D99. "Listen continuously" is switched on once for everyone (24 Dec 2026)
 Nabarun, 24 Dec, on the coordinator's question whether testers who had
@@ -1892,6 +1893,50 @@ views and all three languages, worse at bigger text.
 - Checks: test/follow_spoken_test.dart reads every word of long passages at the
   voice's own pace and measures that it is on screen (18 of 18 failed before);
   also hand scrolling, a resting finger, resume, screen off, the next page.
+
+### D101. The daily verse plays on for 5 minutes (24 Dec 2026)
+Nabarun, 24 Dec: testers open on the Daily verse and never meet continuous
+listening, so it should play on there too, with a timer instead of "end of the
+chapter"; 5 minutes as the default ("I'm okay with 5 minutes"). Replaces D93's
+"the Daily verse plays one verse only".
+- With "Listen continuously" on, Listen on the Daily verse (Full view) and on
+  today's verse (Simple view) plays on with a 5 minute timer
+  (`ListenController.dailyTimer`, one value to change). It plays what Next
+  shows: the daily list in Full view (it can jump chapters), the reading path
+  in Simple view. The verse playing when time is up finishes.
+- Same split Listen button and moon. The moon there offers 5, 10, 15, 30
+  minutes and 1 hour, no "end of the chapter"; the chapter sheet is unchanged.
+- One tanpura through the whole session, also while the next verse (in
+  another chapter) is still downloading; the next 3 verses are fetched ahead
+  as single files, never whole chapter packs.
+- Switch off: one verse, as before.
+- Tip and Settings line no longer say "to the end of the chapter" only.
+- Checks: test/listen_continuously_test.dart (crosses into chapter 3 through a
+  slow download with one tanpura, never stopped between verses; the timer
+  starts at 5 minutes).
+
+### D102. Listen never leaves the reader behind (24 Dec 2026)
+Nabarun, 24 Dec, after the highlight ran off the screen (D100), asked whether
+anything similar should be checked before the build. The check reproduced four
+faults on code 45; fixing them for this release was the coordinator's call,
+within the "real faults only" scope he had set.
+- Connection lost while Listen plays on: pages flipped about once a second
+  with no voice, were marked read, and the place was lost (with a timer, to
+  18.78). Now Listen waits on its verse, tries again every 3 seconds, and the
+  tanpura covers the wait. After 1 minute without a connection it ends there,
+  on that verse, with the "Connect once" note. A pause doesn't count towards
+  the minute. A verse the server doesn't have (404) is still passed over.
+- Paused stays paused: moving to another verse in the app while paused no
+  longer starts the voice; Resume reads the new verse. Next and Previous on
+  the phone's player still play at once.
+- "Listen continuously" switched off while it plays: ends after the verse
+  playing. "Listen to this chapter" is its own choice and plays on.
+- A verse page opened over the one being read (a passage) stops Listen, as
+  every other pick of a verse does.
+- No new look or wording. Tests: test/listen_keeps_place_test.dart, which
+  asks what is heard, shown and marked read, on the Daily verse (D101) too. Not verified on a real phone.
+- Left for later, as it changes the look: in Simple view a message at the
+  bottom covers the Listen row while it shows.
 
 ### D103. Every Bengali verse lights up (25 Dec 2026)
 D82 left 13 Bengali verses without word timings (2.45, 3.1, 4.31, 5.22, 6.1,

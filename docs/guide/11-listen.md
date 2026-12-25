@@ -111,6 +111,9 @@ While Listen plays on:
   next verse begins. You do not need to touch anything.
 - The tanpura keeps playing between the verses, so there is no silence. If the
   next verse is still downloading, the tanpura fills the wait.
+- If the connection is lost before the next verse is on your phone, Listen waits on
+  that verse and keeps trying for a minute. Then it stops there and tells you, so
+  you never lose your place (D102).
 - The Listen button has two parts. The left part (1) shows a pause icon and about
   how much time is left, and a line along its bottom edge grows as the session
   goes on. Tap it to pause, and again to continue. The moon (2) opens the sleep
@@ -127,23 +130,29 @@ While Listen plays on:
   chapter until the time is up. You can change the choice at any time while it
   plays, and the button then shows the timer's time left. The timer is forgotten
   when Listen stops.
+- **After the verse playing, if you turn off Listen continuously** in Settings.
 - **At the end of a list.** A verse opened from Feelings or your Favourites plays
   on only to the end of that list.
 
 The verse that is playing always finishes. Then the tanpura fades out softly over
 3 seconds, instead of stopping at once.
 
-The verse of the day plays its one verse only, in both views, because it is a
-verse picked for the day and not part of a reading. In Simple view, the same is
-true while today's verse is on the screen. From the next verse on, Listen plays
-on if the switch is on.
+On the verse of the day, in both views, Listen plays on for **5 minutes** (D101).
+It reads the day's verse, then whatever Next would show, and the tanpura keeps
+playing between them, also while the next verse downloads. In Full view that is
+the next verse in the daily list, which can be in another chapter; in Simple view
+it is the next verse on your reading path. The moon there offers "In 5 minutes",
+"In 10 minutes", "In 15 minutes", "In 30 minutes" and "In 1 hour", and no "At the
+end of the chapter", because the daily verse is not part of a chapter reading.
+The verse playing when the time is up still finishes. When the switch is off, the
+verse of the day plays its one verse, as every other verse does.
 
 ## When Listen stops, pauses or carries on
 
 | What you do, or what happens | What Listen does |
 |---|---|
-| You move to another verse in the app | It stops, and waits for you to tap Listen on the new verse. While it plays on through a chapter, it carries on from the verse you moved to, and keeps your sleep timer. |
-| You leave the verse page | It stops. |
+| You move to another verse in the app | It stops, and waits for you to tap Listen on the new verse. While it plays on through a chapter, it carries on from the verse you moved to, and keeps your sleep timer. If it was paused, it stays paused until you tap Resume. |
+| You leave the verse page, or open a passage from it | It stops. |
 | You change the language, the view or the Sanskrit reading | It stops, so that the next verse is read with your new choice. |
 | You press Home, open another app or lock the phone | It carries on. You can control it from the player that appears in your notifications and on your lock screen ([lesson 12](12-player-and-downloads.md)). |
 | You press Next or Previous in that player | It reads that verse, and the page in the app changes with it. |
@@ -163,7 +172,7 @@ Sometimes a short message appears at the bottom of the screen for a few seconds.
 | The message | Why you see it, and what to do |
 |---|---|
 | "Your volume is low. Turn it up to listen." | Your phone's volume is below 15%. The verse is playing, but you may not hear it until you press the volume up button. |
-| "Connect once to get this chapter's audio. Reading still works." | This verse has not been downloaded, and your phone is offline. Connect to the internet and tap Listen again. |
+| "Connect once to get this chapter's audio. Reading still works." | This verse has not been downloaded, and your phone is offline, or the connection was lost for more than a minute while Listen was playing on. Connect to the internet and tap Listen again. |
 | "On mobile data, Listen gets the next 3 verses. Whole chapters wait for Wi-Fi." | You are using mobile data, so the app downloads only a few verses ahead. It tells you this once. You can change it in Settings, under Advanced. |
 | "Audio could not load just now. Please try again later." | The recording could not be downloaded, usually because the connection is weak. Wait a little and tap Listen again. |
 | "Part of this verse's audio isn't ready yet. The rest will play." | One of the recordings for this page is missing. The app plays the others. |

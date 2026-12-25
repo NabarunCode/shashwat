@@ -283,6 +283,15 @@ midnight.
 The page follows the word being read (D100): when it nears the bottom of a
 long verse the page glides up, every few lines; a scroll by hand always wins.
 `lib/widgets/follow_spoken.dart`, test/follow_spoken_test.dart.
+Daily verse plays on (D101, 24 Dec): with the switch on, Listen on the
+Daily verse and Simple's today plays on for 5 minutes into what Next
+shows; moon offers 5/10/15/30/60 min, no chapter end; one tanpura
+throughout. Switch off: one verse.
+Listen never leaves the reader behind (D102, 24 Dec): a lost connection
+makes it wait on its verse up to 1 minute, never skip; paused stays paused on
+a swipe; its Settings switch works while it plays; a passage opened over it
+stops it. Listen tests ask what is heard, shown and marked read
+(test/listen_keeps_place_test.dart).
 Every verse lights up in all three languages (D103): the 13 Bengali ones
 Whisper could not time come from `tools/audio/word_times/second_pass.py`; a
 test fails if any verse has no times. Anything left out of a batch is logged

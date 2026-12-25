@@ -150,7 +150,13 @@ class ListenButton extends StatelessWidget {
             wholeChapter: true,
           )
         : state.listenContinuously
-        ? on
+        ? PlayOn(
+            chapterStops: on.chapterStops,
+            listEnd: on.listEnd,
+            timer: on.timer,
+            // Switched off in Settings meanwhile: ends after this verse.
+            stillOn: () => state.listenContinuously,
+          )
         : null;
     if (state.activeHint == HintKind.playsOn) {
       state.dismissHint(HintKind.playsOn);
@@ -319,15 +325,20 @@ class _PlayingOn extends StatelessWidget {
 }
 
 /// "When should Listen stop?" (D93): end of the chapter, or a sleep timer.
+/// On the daily verse only timers, from 5 minutes (D101).
 /// Big rows; one tap picks and closes. Scrolls on a small phone with big
 /// text.
 Future<void> showSleepTimer(BuildContext context, ListenController listen) {
   final l10n = context.l10n;
   final font = bodyFontOf(context);
   final current = listen.timerLeft == null ? null : listen.timerChoice;
+  final daily = listen.timerOnly;
   final choices = <(int?, String)>[
-    (null, l10n.stopAtChapterEnd),
-    for (final m in ListenController.timerChoices)
+    if (!daily) (null, l10n.stopAtChapterEnd),
+    for (final m
+        in daily
+            ? ListenController.dailyTimerChoices
+            : ListenController.timerChoices)
       (m, m == 60 ? l10n.stopInHour : l10n.stopInMinutes(context.digits('$m'))),
   ];
   return showModalBottomSheet<void>(

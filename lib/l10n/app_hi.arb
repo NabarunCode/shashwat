@@ -219,7 +219,7 @@
   "privacyContactBody": "गोपनीयता से जुड़े सवाल: shashwatgitaapp@gmail.com। आप हमें लिखें, तो आपका ईमेल पता सिर्फ़ जवाब देने के काम आता है। आप जब कहें, हम आपका संदेश मिटा देंगे।",
   "addressCopied": "पता कॉपी हो गया",
   "listenContinuously": "लगातार सुनें",
-  "listenContinuouslyHint": "एक के बाद एक श्लोक, अध्याय के अंत तक। बंद: हर बार एक श्लोक।",
+  "listenContinuouslyHint": "एक के बाद एक श्लोक: अध्याय के अंत तक, या आज के श्लोक से 5 मिनट। बंद: हर बार एक श्लोक।",
   "minutesLeft": "{minutes} मिनट",
   "sleepTimerTitle": "सुनना कब रुके?",
   "stopAtChapterEnd": "अध्याय के अंत में",
@@ -228,6 +228,6 @@
   "stopSheetNote": "चल रहा श्लोक पूरा होगा, फिर तानपूरा धीरे से थमेगा।",
   "listenChapter": "यह अध्याय सुनें",
   "listenChapterAbout": "लगभग {minutes} मिनट · {size}",
-  "hintListenOn": "सुनें दबाने पर अध्याय के अंत तक एक के बाद एक श्लोक चलते रहते हैं। चाहें तो सेटिंग्स में बंद कर सकते हैं।",
+  "hintListenOn": "सुनें दबाने पर एक के बाद एक श्लोक चलते रहते हैं। चाहें तो सेटिंग्स में बंद कर सकते हैं।",
   "playerMinutesLeft": "{minutes} मिनट बाकी · शाश्वत"
 }
