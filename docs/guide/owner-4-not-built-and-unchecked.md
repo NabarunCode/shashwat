@@ -41,6 +41,9 @@ These pieces do no harm, and readers never see them.
 - **Listen after a phone call longer than 10 minutes.** In one 12-minute call on our Android 17
   test phone, Listen stayed paused afterwards and Play brought the sound back (D97). We have not
   tested a call that ends just after 10 minutes, opening the app later, or a real phone.
+- **A headset's Play button after the sleep timer.** When the timer stops Listen, the phone's
+  player is removed, so a headset press then does nothing in the app (D111 covers only the Listen
+  button). We have not checked whether Android still passes that press to the app.
 - **Buttons on the lock screen.** Android 16 sometimes takes a press for an accidental touch and
   does not pass it on to the app (D92). We saw this with presses made by a script, and have not
   checked how often it happens with a real finger.
@@ -54,7 +57,8 @@ things were not checked:
   pictures comes from files that were made only for the test.
 - **How TalkBack sounds.** The spoken names are in the code, but nobody listened to them for this
   manual.
-- **What other apps do with a shared verse.** WhatsApp and Instagram may or may not show the caption.
+- **What other apps do with a shared verse.** WhatsApp and Instagram may or may not show the message and
+  its link (D110), or may trim the tall picture.
 - **The privacy policy on the web and the forms in Play Console.** We did not compare them with the
   app as it is today.
 - **A complete update through Google Play.** The three messages come from the code, and only the

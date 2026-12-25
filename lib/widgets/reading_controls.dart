@@ -160,7 +160,7 @@ class _ShareVerseButtonState extends State<ShareVerseButton> {
     try {
       final card = shareCardFor(library.groupOf(verse), lang);
       final png = await renderShareCard(context, card);
-      await ShareVerseButton.sender(png, card.title);
+      await ShareVerseButton.sender(png, shareCaption(card, lang));
     } catch (e) {
       // Say so on the spot instead of the spinner just stopping (review L3).
       debugPrint('Share failed: $e');

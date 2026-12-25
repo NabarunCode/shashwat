@@ -5,7 +5,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show ChoiceChip, Locale, Size, Text, ValueKey;
+import 'package:material_ui/material_ui.dart'
+    show ChoiceChip, Locale, Size, Text, ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/device_checks.dart';

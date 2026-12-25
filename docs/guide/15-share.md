@@ -17,13 +17,19 @@
 - The Plain meaning in the language you are using. This is so even if you have another
   translation on the screen.
 - The Sanskrit verse, in Bengali or Devanagari letters.
-- A small lamp and the name Shashwat at the bottom.
+- A small lamp and the name Shashwat, beside the verse number.
 
 The picture has the tall shape of a phone screen, so it fits a WhatsApp status or an
 Instagram story. It is always dark, whichever colours you use in the app. For long
 groups of verses the text is made smaller, and in a few cases the picture is a little
-taller. The app also passes on the title, such as "Bhagavad Gita 2.47", as a caption.
-Whether it is shown depends on the app you send the picture to.
+taller.
+
+## The message that goes with it
+The app also passes on a short message: "Bhagavad Gita 2.47", then "Read it in the
+Shashwat app:" and a link to the app on Google Play. It is in the language you are
+using. Whether the message is shown, and whether you can change it before you send it,
+depends on the app you choose. The link only opens the store page. It does not tell us
+who shared it or who opened it.
 
 ## Good to know
 - The picture is made on your phone, without the internet. It goes only where you send
