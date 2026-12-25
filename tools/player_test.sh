@@ -111,7 +111,7 @@ XML
   xy=
   for _ in 1 2 3 4 5 6 7 8; do
     sleep 5
-    xy=$(find_xy Listen --exact)
+    xy=$(find_xy "${LISTEN_LABEL:-Listen}" --exact)
     [ -n "$xy" ] && break
     adb shell wm dismiss-keyguard
   done
@@ -467,7 +467,7 @@ if [ "$PART" = continuous ]; then
   # PROBE (code 50, not for main): Bengali Listen on a fresh install plays
   # the new recording listed in manifest-2.json.
   adb shell pm clear $PKG > /dev/null
-  if PLAYER_LANG=bn listen_and_leave "bn fresh" 2.23; then
+  if PLAYER_LANG=bn LISTEN_LABEL=শুনুন listen_and_leave "bn fresh" 2.23; then
     sleep 45
     d=$(adb shell "find /data/data/$PKG -path '*v1/bn/02/2.23.opus' | head -1" | tr -d '\r')
     m=$(adb shell "find /data/data/$PKG -name 'manifest*.json'" | tr -d '\r')
