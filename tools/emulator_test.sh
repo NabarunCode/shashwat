@@ -28,12 +28,25 @@ adb logcat -c || true
 STATUS=0
 : > "$OUT/robot.txt"
 if [ "$SUITE" != back ]; then
+# PROBE (test only): every 20 s, the app's memory (dumpsys meminfo TOTAL PSS,
+# in KB), the runner's free memory and the emulator process's size, so a
+# run that dies shows whether memory grew before it.
+(
+  while sleep 20; do
+    app=$(timeout 10 adb shell dumpsys meminfo in.shashwat.gita 2>/dev/null | grep -m1 -E "TOTAL PSS|^ *TOTAL" | tr -s ' ' | cut -c1-80)
+    host=$(free -m | awk '/Mem:/{print "used "$3" free "$4" avail "$7}')
+    emu=$(ps -C qemu-system-x86_64 -o rss= 2>/dev/null | awk '{s+=$1} END{print s}')
+    echo "MEM $(date -u +%H:%M:%S) app[$app] host[$host MB] emulator_rss[${emu} KB]"
+  done
+) &
+MEMPID=$!
 flutter drive --no-pub \
   --dart-define=ROBOT_GATE="$GATE" \
   --dart-define=ROBOT_DEBUG=true \
   --driver=test_driver/integration_test.dart \
   --target="$TARGET" 2>&1 | tee "$OUT/test-log.txt"
 STATUS=${PIPESTATUS[0]}
+kill $MEMPID 2>/dev/null || true
 # The robot's findings, one line each, for the run summary.
 grep -aoE 'ROBOT .*' "$OUT/test-log.txt" > "$OUT/robot.txt" || true
 # On 23 Dec 2026 every test passed on the small phone, then the connection
