@@ -76,6 +76,27 @@ void main() {
     expect(missing, isEmpty);
   });
 
+  // The Bengali meanings re-recorded on 25 Dec 2026: phones hold the old file
+  // or the new one, and words light up with both.
+  test('every re-recorded Bengali verse has times for its new file', () {
+    final raw = jsonDecode(
+      File(WordTimes.asset).readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final times = WordTimes.parse(File(WordTimes.asset).readAsStringSync());
+    final old = raw['bn'] as Map, fresh = raw['bn+'] as Map;
+    for (final v in realLibrary.verses) {
+      final t = (fresh[v.id] as List).cast<int>();
+      expect(t.first, isNot((old[v.id] as List).first), reason: v.id);
+      expect(times.times('bn', v.id, t.first), t.sublist(1), reason: v.id);
+      final plain = plainsOf([v], ContentLanguage.bn)[v.id]!;
+      final words = plain.trim().split(RegExp(r'\s+')).length;
+      expect(t.length, words + 2, reason: v.id);
+      for (var i = 2; i < t.length; i++) {
+        expect(t[i], greaterThan(t[i - 1]), reason: v.id);
+      }
+    }
+  });
+
   group('which word is marked', () {
     const plain = 'Arjuna said: Krishna, I will not fight.';
     SpokenText view(String shown, {Map<String, String>? plains}) => SpokenText(

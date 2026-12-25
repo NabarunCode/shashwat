@@ -2040,6 +2040,43 @@ the server's list, but only when Listen was tapped. Now:
 - Cost: one pass over the saved list when the app opens, no screen waits for
   it. test/audio_refresh_test.dart. Not verified on a real phone.
 
+### D108. The Bengali meanings recorded again (25 Dec 2026)
+Nabarun, 25 Dec: Bengali ran past commas (1.26 "ভাই, ছেলে") and full stops
+ended on a rise. Rule (his): every comma gets a pause; at a full stop the voice
+falls or stays level. He approved samples of 1.26, 5.8, 6.27, 7.10, 8.16 and
+18.28 ("perfect in the new"; তেজস্বী must be "tejosshi") and a limit of $8,
+raised to $10 the same day.
+- All 701 made again with IndicF5 in his voice, from a clip that ends on a
+  fall, with extra time for each comma. Every try is checked for pauses, pitch
+  at full stops, dropped or added "o", e/ae, open and closed o, r/ড়, swallowed
+  words, pitch, speed, his voice and loudness. The best of up to 115 is kept; 122
+  verses join the best phrases of several tries.
+- Result: 693 of 701 pass every check. Eight have one doubtful word: ড়
+  close to র in 10.30, 13.20, 17.5 and 18.27, ঢ় close to র in 14.15; ধ্বংস in
+  3.24 and বড় in 6.46 a little closed; ত্যাগী in 18.11.
+- More of his finds the same day (2.16 দেখেন, 2.13 তেমনি), so every word's first
+  vowel now has a rule, not only the ones known to go wrong. His rules:
+  দেখেন "dyakhen"; দেখে "dyakhe" when it means sees, "dekhe" when it means having
+  seen; তেমনি "tyamoni"; করে, বলে, ধরে, পড়ে open ("kawre") for does, closed
+  ("kore") for having done; গেছে "gyachhe"; দেওয়া, নেওয়া "deoa", "neoa"; একই
+  "aek ee"; এঁটো "aento". 150 verses were recorded again for these. The rules
+  sit by place in the verse in `tools/audio/bengali/vowels.json`.
+- Vowels must be short: he heard "kaaawre" in 13.29 and "jwooolchho" in 11.24.
+  The open "o" of করে is about 70 ms in most verses; in 13.29 it was 155.
+  `tools/audio/bengali/length.py` measures this for the "does" verbs and for
+  জ্বল words, and takes whole pitch periods out of a long vowel, so nothing is
+  recorded again. 78 verses were shortened this way, free.
+- Spoken spellings go to the voice only, never to the text: বশে was said like
+  বসে (sitting) and needed several spellings (tools/audio/bengali/spell.py).
+- Evenness, old and new: pitch 146 and 154 Hz (spread 5.9 and 5.6), speed 12.1
+  and 12.5 letters a second, match with his own clips 0.98. Loudness gate
+  passed by all 701.
+- Word timings were measured on the same finished files, and sit beside the
+  old ones as `bn+` (D107). The timings file grows from 211 to 272 KB.
+- Order: release the app with `bn+` first, then upload the audio. Not uploaded.
+- Cost: about $9.50 on Hugging Face, from the running times.
+- His voice clip is not in this public repository.
+
 ### D109. A real layout for 10 and 11-inch tablets, in the release after code 49 (25 Dec 2026)
 Nabarun, 25 Dec, on the 10-inch pictures: "it is looking like this app was only
 made for a mobile ... We need to be able to utilize the whole screen." He

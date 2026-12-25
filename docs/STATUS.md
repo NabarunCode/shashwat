@@ -39,9 +39,13 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - For the release after code 48: saved audio that was re-recorded is
   replaced on Wi-Fi, and the old take plays offline (D107). It must be out
   before the new Bengali recordings are uploaded. Not verified on a real phone.
-- Bengali meanings are being re-recorded in Nabarun's voice (comma pauses,
-  full stops that fall, missing "o" sounds). He approved the samples on
-  25 Dec. Nothing is uploaded yet; the new word timings are still to be made.
+- Bengali meanings made again in Nabarun's voice (D108): all 701 done, 693 pass
+  every check, and their word timings are in the app. The audio is NOT uploaded
+  yet: first release the app with D107 and these timings, then upload.
+- Open: বলে in 8.3 is still a little long (170 ms; trimming it closes the "o"),
+  and মরে in 2.20 and করে in 5.16 are 105 to 110 ms.
+- Open: one doubtful word each in 3.24, 6.46, 10.30, 13.20, 14.15, 17.5, 18.11
+  and 18.27 of the new Bengali audio (D108).
 - For the release after code 46: "Off, meaning only" under
   Sanskrit reading, so Listen reads just the meaning (D104, PR 113).
   Nabarun approved the Settings pictures on 25 Dec. Not verified on a real phone.
