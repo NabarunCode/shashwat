@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 
@@ -47,7 +48,7 @@ Map<String, List<int>> serverWithBed() {
     'bed/tanpura.opus': utf8.encode('bed'),
     'en/02/2.47.opus': utf8.encode('audio'),
   };
-  files['manifest.json'] = utf8.encode(
+  files[audioList] = utf8.encode(
     jsonEncode({
       'files': {
         for (final e in files.entries)

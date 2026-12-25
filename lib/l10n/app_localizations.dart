@@ -1000,14 +1000,14 @@ abstract class AppLocalizations {
   /// No description provided for @downloadAllHint.
   ///
   /// In en, this message translates to:
-  /// **'For listening offline. Wi-Fi only.'**
+  /// **'For listening offline.'**
   String get downloadAllHint;
 
-  /// No description provided for @downloadNeedsWifi.
+  /// No description provided for @downloadNeedsInternet.
   ///
   /// In en, this message translates to:
-  /// **'Connect to Wi-Fi to download all audio.'**
-  String get downloadNeedsWifi;
+  /// **'Connect to the internet to download all audio.'**
+  String get downloadNeedsInternet;
 
   /// No description provided for @deleteAudio.
   ///
@@ -1129,11 +1129,11 @@ abstract class AppLocalizations {
   /// **'{language} + Sanskrit, about {size}'**
   String downloadAllSize(String language, String size);
 
-  /// No description provided for @downloadWifiOnly.
+  /// No description provided for @downloadOnMobile.
   ///
   /// In en, this message translates to:
-  /// **'Wi-Fi only.'**
-  String get downloadWifiOnly;
+  /// **'Downloading on mobile data. You can change this under Advanced.'**
+  String get downloadOnMobile;
 
   /// No description provided for @downloadAnyNetwork.
   ///

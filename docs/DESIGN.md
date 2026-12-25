@@ -159,7 +159,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Sanskrit reading: Spoken · Chanted · Off, meaning only   (D39, D42, D104; Spoken default)
 ├── Listen continuously [switch]   (D93; on by default, D98)
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
-├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" (Sanskrit off: "{language}, about ...", D104) / "Wi-Fi only." + space used;
+├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" (Sanskrit off: "{language}, about ...", D104) / "Wi-Fi or mobile data." + space used; a tap on mobile data starts it and allows mobile data (D113);
 │     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop)
 ├── Reading mode: Simple · Full            (returns to the new home; also on home)
 ├── Reading path: Every verse · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
@@ -521,8 +521,8 @@ copy in `docs/design/audio-plan.html`)
   app opens on Wi-Fi, with nothing shown; offline the old take plays.
 - Offline with nothing downloaded: "Connect once to get this chapter's
   audio. Reading still works."
-- Settings: "Download all audio" (Wi-Fi only unless Advanced allows mobile
-  data, with size, Pause and Stop, D80; the bar is solid teal for
+- Settings: "Download all audio" (Wi-Fi or mobile data, D113,
+  with size, Pause and Stop, D80; the bar is solid teal for
   what is done and pale for the rest, D96); "Delete downloaded audio" in
   Settings > Advanced. On mobile data a tap gets the next 3 verses, with a
   one-time note (D80).

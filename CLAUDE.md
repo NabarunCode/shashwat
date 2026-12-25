@@ -307,13 +307,13 @@ Sanskrit is played or downloaded, 1 s between pages when playing on; the text
 stays on the page (test/listen_meaning_only_test.dart).
 Re-recorded audio (D107, 25 Dec): saved files whose checksum changed are
 replaced when the app opens on Wi-Fi, only those; offline the old take plays;
-a list from before an upload is asked for again. Release the app before
-uploading re-recorded audio, with word timings for both takes (`bn`, `bn+`).
+a list from before an upload is asked for again. Word timings hold both
+takes (`bn`, `bn+`).
 Bengali recorded again (D108, 25 Dec): all 701 meanings, commas pause and full
 stops never rise; `tools/audio/bengali/full.py` makes and checks them,
 spoken spellings in `spell.py`, his vowel rules by meaning in `vowels.json`
 (দেখে dyakhe = sees, dekhe = having seen; করে the same way), vowels short
-(`length.py`). Upload only after the app with `bn+` is out.
+(`length.py`). Played by code 50 and later only.
 Shared verse links to the app (D110, 25 Dec): the message adds "Read it in the
 Shashwat app:" and the plain Play link (no tracking tag); the diya and name sit
 on the verse number's row of the picture, inside a 4:5 trim.
@@ -321,6 +321,13 @@ After the timer (D111, 25 Dec, his find on code 48): Listen tapped on the
 verse where the sleep timer stopped it after a finished verse plays the next
 verse with the same timer again; moved away, stopped mid-verse, nothing
 after, or switch off: the verse on screen. In-app button only.
+Every app version keeps its own recordings (D112, 25 Dec, his rule): a release
+never depends on how many people have updated. Files and lists an app in use
+reads are never replaced (the Worker refuses); new recordings get their
+checksum in their name and a new numbered list (`audioList`, `manifest-2.json`
+from code 50) with their word timings: `tools/r2/new_takes.py`.
+Download all on mobile data (D113, 25 Dec): a tap starts it and turns "Wi-Fi +
+mobile data" on, with a message; never push Wi-Fi on readers.
 Tablet layout (D109, 25 Dec, for the release after code 49): `ScreenShape`
 picks by window size. Sideways from 840 dp wide: picture left, verse right,
 side bar, Chapters and Feelings in two panes. Upright over 600 dp: full-width

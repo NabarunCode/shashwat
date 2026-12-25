@@ -23,6 +23,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/device_checks.dart';
 import 'package:shashwat/audio/listen_controller.dart';
@@ -81,7 +82,7 @@ class _StuckFetcher implements AudioFetcher {
   final double part;
   @override
   Future<List<int>> get(String path, {void Function(int received)? onBytes}) {
-    if (path == 'manifest.json') {
+    if (path == audioList) {
       return Future.value(
         utf8.encode(
           jsonEncode({
@@ -505,7 +506,7 @@ void main() {
       for (final v in realLibrary.verses)
         for (final s in ['sa-spoken', 'en']) verseFile(s, v.id): audio,
     };
-    files['manifest.json'] = utf8.encode(
+    files[audioList] = utf8.encode(
       jsonEncode({
         'files': {
           for (final p in files.keys) p: [48000, hash],
@@ -561,7 +562,7 @@ void main() {
       for (final p in paths)
         p: [...utf8.encode('audio of $p'), ...List.filled(34000, 0)],
     };
-    files['manifest.json'] = utf8.encode(
+    files[audioList] = utf8.encode(
       jsonEncode({
         'files': {
           for (final e in files.entries)

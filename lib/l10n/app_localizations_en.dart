@@ -541,10 +541,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadAll => 'Download all audio';
 
   @override
-  String get downloadAllHint => 'For listening offline. Wi-Fi only.';
+  String get downloadAllHint => 'For listening offline.';
 
   @override
-  String get downloadNeedsWifi => 'Connect to Wi-Fi to download all audio.';
+  String get downloadNeedsInternet =>
+      'Connect to the internet to download all audio.';
 
   @override
   String get deleteAudio => 'Delete downloaded audio';
@@ -622,7 +623,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get downloadWifiOnly => 'Wi-Fi only.';
+  String get downloadOnMobile =>
+      'Downloading on mobile data. You can change this under Advanced.';
 
   @override
   String get downloadAnyNetwork => 'Wi-Fi or mobile data.';

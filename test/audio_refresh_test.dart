@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/word_times.dart';
@@ -32,7 +33,7 @@ Map<String, List<int>> rerecorded(List<String> all, Iterable<String> changed) {
   return {
     for (final p in all) p: take(p),
     for (final e in packs.entries) packFile(e.key): e.value,
-    'manifest.json': utf8.encode(
+    audioList: utf8.encode(
       jsonEncode({
         'files': {for (final p in all) p: entry(take(p))},
         'packs': {for (final e in packs.entries) e.key: entry(e.value)},
@@ -61,7 +62,7 @@ void main() {
   }
 
   /// The saved list turns a day old, so the next open asks the server.
-  void aDayLater() => File('${tmp.path}/v1/manifest.json').setLastModifiedSync(
+  void aDayLater() => File('${tmp.path}/v1/$audioList').setLastModifiedSync(
     DateTime.now().subtract(const Duration(days: 1, minutes: 1)),
   );
 
@@ -88,7 +89,7 @@ void main() {
     final c = open(fetch);
     await c.warmUp();
     await settle();
-    expect(fetch.asked, unorderedEquals(['manifest.json', ...changed]));
+    expect(fetch.asked, unorderedEquals([audioList, ...changed]));
     for (final p in changed) {
       expect(saved(p), startsWith('NEW'), reason: p);
     }
@@ -111,7 +112,7 @@ void main() {
     final c = open(fetch);
     await c.warmUp();
     await settle();
-    expect(fetch.asked, unorderedEquals(['manifest.json', 'packs/bn/01.pack']));
+    expect(fetch.asked, unorderedEquals([audioList, 'packs/bn/01.pack']));
     expect(saved('bn/01/1.7.opus'), startsWith('NEW'));
     c.dispose();
   });
@@ -123,7 +124,7 @@ void main() {
     final c = open(fetch);
     await c.warmUp();
     await settle();
-    expect(fetch.asked, unorderedEquals(['manifest.json', all.first]));
+    expect(fetch.asked, unorderedEquals([audioList, all.first]));
     c.dispose();
   });
 
@@ -134,7 +135,7 @@ void main() {
     final c = open(fetch, wifi: false);
     await c.warmUp();
     await settle();
-    expect(fetch.asked, ['manifest.json']);
+    expect(fetch.asked, [audioList]);
     c.dispose();
     fetch.asked.clear();
     // The list is known now; the next open on allowed data goes on from it.
@@ -210,7 +211,7 @@ void main() {
     for (final f in got) {
       expect(await f.readAsString(), startsWith('NEW'));
     }
-    expect(fetch.asked.where((p) => p == 'manifest.json'), hasLength(1));
+    expect(fetch.asked.where((p) => p == audioList), hasLength(1));
   });
 
   test('a damaged file is still refused', () async {
@@ -219,6 +220,86 @@ void main() {
     await store.manifest();
     fetch.files[all.first] = utf8.encode('half a fi');
     await expectLater(store.ensure(all.first), throwsA(isA<AudioFetchError>()));
+  });
+
+  // D112: codes 45 to 49 keep their list and their files for good. This app
+  // has its own list, and a new recording has its own name on the server.
+  group('an update from an older app', () {
+    final path = all.first;
+    final take = utf8.encode('NEW audio of $path'.padRight(900));
+    final own = 'bn/01/1.1-${AudioStore.shortHash(take)}.opus';
+
+    /// Both lists on one server; [path] was re-recorded for the new one.
+    Map<String, List<int>> bothLists() {
+      final old = server(all);
+      final list = jsonDecode(utf8.decode(old[audioList]!)) as Map;
+      (list['files'] as Map)[path] = [
+        take.length,
+        AudioStore.shortHash(take),
+        1,
+      ];
+      return {
+        ...old,
+        oldAudioList: old[audioList]!,
+        audioList: utf8.encode(jsonEncode(list)),
+        own: take,
+      };
+    }
+
+    /// The phone as the older app left it: its list, under its name.
+    Future<void> older() async {
+      await phoneWith([path, all[1]]);
+      await File('${tmp.path}/v1/$audioList')
+          .rename('${tmp.path}/v1/$oldAudioList');
+    }
+
+    test('gets the new recording, and the older one stays there', () async {
+      await older();
+      final fetch = CountingFetcher(bothLists());
+      await open(fetch).warmUp();
+      await settle();
+      expect(fetch.asked, [audioList, own]);
+      expect(saved(path), startsWith('NEW'));
+      expect(File('${tmp.path}/v1/$oldAudioList').existsSync(), isFalse);
+      // What an older app asks for is exactly what it always was.
+      expect(fetch.files[path], audio(path));
+    });
+
+    test('on mobile data, Listen on a verse brings its new take', () async {
+      await older();
+      final fetch = CountingFetcher(bothLists());
+      final c = open(fetch, wifi: false);
+      await c.warmUp();
+      await settle();
+      expect(fetch.asked, [audioList]);
+      expect(
+        (await c.store.ensure(path)).readAsStringSync(),
+        startsWith('NEW'),
+      );
+    });
+
+    test('offline, everything saved still plays', () async {
+      await older();
+      final fetch = CountingFetcher(bothLists())..offline = true;
+      final c = open(fetch);
+      await c.warmUp();
+      await settle();
+      expect((await c.store.ensure(path)).readAsBytesSync(), audio(path));
+    });
+
+    test('a chapter pack has its own name too', () async {
+      final files = server(all);
+      final pack = files.remove(packFile('bn/01'))!;
+      final list = jsonDecode(utf8.decode(files[audioList]!)) as Map;
+      final hash = AudioStore.shortHash(pack);
+      (list['packs'] as Map)['bn/01'] = [pack.length, hash, 1];
+      files[audioList] = utf8.encode(jsonEncode(list));
+      files['packs/bn/01-$hash.pack'] = pack;
+      final fetch = CountingFetcher(files);
+      final store = AudioStore(root: tmp, fetcher: fetch);
+      await store.manifest();
+      expect(await store.fetchPack('bn/01'), 20);
+    });
   });
 
   test('words light up with the old take and with the new one', () {

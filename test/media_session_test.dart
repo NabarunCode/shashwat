@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/media_session.dart';
@@ -37,7 +38,7 @@ List<int> opus(int ms) {
 /// A server with audio files of these lengths in ms.
 Map<String, List<int>> opusServer(Map<String, int> lengths) {
   final files = {for (final e in lengths.entries) e.key: opus(e.value)};
-  files['manifest.json'] = utf8.encode(
+  files[audioList] = utf8.encode(
     jsonEncode({
       'files': {
         for (final e in files.entries)

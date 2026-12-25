@@ -2017,6 +2017,8 @@ well". Once the verse heading has scrolled away:
   layer. test/header_over_picture_test.dart checks name and date every 6 dp.
 
 ### D107. Re-recorded audio reaches phones that already have it (25 Dec 2026)
+Now: the order below is replaced by D112; new recordings never take the
+place of the ones older app versions use.
 Nabarun, 25 Dec, before the new Bengali recordings: "Suppose I have already
 downloaded all the audio on my phone ... The application will never know if
 it needs to be refreshing those audios". The app did compare checksums with
@@ -2073,7 +2075,7 @@ raised to $10 the same day.
   passed by all 701.
 - Word timings were measured on the same finished files, and sit beside the
   old ones as `bn+` (D107). The timings file grows from 211 to 272 KB.
-- Order: release the app with `bn+` first, then upload the audio. Not uploaded.
+- Order: replaced by D112. Only code 50 and later play these recordings.
 - Cost: about $9.50 on Hugging Face, from the running times.
 - His voice clip is not in this public repository.
 
@@ -2152,3 +2154,40 @@ expected the next one; he agreed ("yes, go ahead") to the rules below.
   first; next verse, fresh timer, chapter end, last verse, list end, moved
   away and back, switch off, stopped by hand, linked verses) and
   test/listen_follows_verse_test.dart (Simple and Full on screen).
+
+### D112. Every app version keeps its own recordings (25 Dec 2026)
+The plan was to upload the new Bengali recordings once most people had code 49.
+Nabarun: "a very incorrect way of dealing with this whole product release. How
+would I know how many people are on the older version? There can be some people
+who are even on version code 45 ... anything." He was right: codes 45 and 48
+would have refused or lost some saved verses, and their words would not light up.
+- Rule: a release never depends on how many people have updated. What an app
+  version in use reads on the server is never changed or replaced.
+- Codes 45 to 49 read `v1/manifest.json` and its files, for good.
+- A new recording has its checksum in its name (`bn/01/1.44-<checksum>.opus`,
+  chapter packs too) and is named only in a new numbered list. `audioList` in
+  `lib/audio/audio_config.dart` says which list an app version reads:
+  `manifest-2.json` from code 50 on. New recordings later mean a new number,
+  released together with their word timings.
+- After the update the phone uses the older list until the new one arrives, so
+  Listen works at once and offline; then D107 replaces the saved files.
+- The Worker refuses to replace anything except a numbered list.
+  `tools/r2/new_takes.py` uploads, reads everything back and checks that the
+  older list is unchanged. It replaces `upload_audio.py`.
+- Code 49 stays on the closed test and code 50 goes to Production (his call).
+  The one-verse trial of 1.44 was taken back the same evening.
+- Storage: about 51 MB more of the free 10 GB, no cost.
+- Checks: test/audio_refresh_test.dart ("an update from an older app"),
+  cloudflare/audio-worker/test.mjs.
+
+### D113. Download all works on mobile data (25 Dec 2026)
+Nabarun: "many people dont use wifi their whole life", and on the Wi-Fi rule:
+"who are we to push wifi on them?"
+- A tap on "Download all audio" is a clear choice, with the size beside it. On
+  mobile data it now starts at once and turns "Wi-Fi + mobile data" on, with a
+  short message that says so and where to change it. From then on chapters and
+  improved recordings use mobile data too.
+- Offline nothing changes; the message asks for the internet, not for Wi-Fi.
+- Without that tap or the switch, everything is as before: the verse tapped and
+  the next 3 (D77, D80).
+- Updates D31 and D80. Test: test/review_pictures_test.dart.

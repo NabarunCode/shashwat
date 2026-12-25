@@ -19,12 +19,17 @@
 
 const PATH = new RegExp(
   "^/v1/(?:(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])/" +
-    "(?:[1-9]|1[0-8])\\.(?:0|[1-9]\\d?)\\.opus" +
-    "|bed/[a-z0-9-]{1,24}\\.opus|manifest\\.json" +
+    "(?:[1-9]|1[0-8])\\.(?:0|[1-9]\\d?)(?:-[0-9a-f]{16})?\\.opus" +
+    "|bed/[a-z0-9-]{1,24}\\.opus|manifest(?:-[1-9]\\d?)?\\.json" +
     // One file per chapter of each set (D74): "Download all" and the
     // background chapter fetch take one request per chapter, not per verse.
-    "|packs/(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])\\.pack)$",
+    "|packs/(?:sa-spoken|sa-chant|en|hi|bn)/(?:0[1-9]|1[0-8])(?:-[0-9a-f]{16})?\\.pack)$",
 );
+
+// What app versions already in use rely on is never replaced (D112): a new
+// recording has its checksum in its name and a new list has a new number.
+// Only a numbered list may be sent again, to correct it before release.
+const REPLACEABLE = /^\/v1\/manifest-[1-9]\d?\.json$/;
 
 // Signatures are accepted for 3 days either side of the phone's clock, so a
 // phone with a slightly wrong date still plays.
@@ -98,6 +103,9 @@ async function upload(request, env) {
   const max = path.endsWith(".pack") ? MAX_PACK : MAX_UPLOAD;
   if (body.byteLength === 0 || body.byteLength > max) {
     return text(413, "Too large");
+  }
+  if (!REPLACEABLE.test(path) && (await env.AUDIO.head(path.slice(1)))) {
+    return text(409, "Already there, never replaced");
   }
   // One R2 write (Class A) per upload.
   await env.AUDIO.put(path.slice(1), body);

@@ -15,8 +15,8 @@ private HF dataset hinabarun/shashwat-audio-samples, v1/{sa,sa-spoken,en,hi,bn}/
   │  export zip (chant folder renamed sa -> sa-chant)
   ▼
 Nabarun's PC  OneDrive\projects\shashwat-cloudflare\upload\v1\...
-  │  tools/r2/upload_audio.py: checks every path and file, uploads changed
-  │  files with the admin key, manifest last
+  │  tools/r2/new_takes.py: puts new files beside the old ones with the
+  │  admin key, then a new numbered list (D112)
   ▼
 Worker (free workers.dev) ──▶ private R2 bucket shashwat-audio
   ▲
@@ -93,13 +93,13 @@ permissions for this alone.
 ## 3. Adding or replacing audio
 1. Render, then pass the loudness gate (D38). Never hand over an ungated file.
 2. Put the files in the HF dataset under `v1/<set>/CC/C.V.opus`.
-3. Export, copy to the PC, run `upload_audio.py --dry-run`, then for real.
-   Unchanged files are skipped. It then rebuilds and uploads the chapter
-   packs that changed (`build_packs.py`). The manifest goes last.
-   `build_packs.py <worker url>` alone rebuilds every pack from what is
-   live (first time: about 3,500 requests, 3.5% of one day's limit).
-4. Phones pick up a re-recorded verse by its new checksum the next time it
-   is played. A complete new voice set goes under `v2/` instead.
+3. Raise the number of `audioList` in `lib/audio/audio_config.dart` and add the
+   word timings, in the same release.
+4. Copy the files to the PC and run `tools/r2/new_takes.py` without `--upload`,
+   then with it. New files and packs have their checksum in their name; the
+   new list goes last; everything is read back. Older lists and files are
+   never touched, and the Worker refuses to replace them (D112).
+5. The new app version replaces saved files by their checksum (D107).
 
 ## 4. Tests
 - `test/listen_test.dart`: path layout, reuse offline, fetch again on a new

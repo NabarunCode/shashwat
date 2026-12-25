@@ -56,7 +56,8 @@ never downloads the same recording twice, unless we have improved it.
 
 **When we improve a recording**, you do not have to do anything. The next time you
 open the app on Wi-Fi, it replaces the old recordings on your phone, and only those
-that have changed. On mobile data, tapping Listen gets the improved recording of that
+that have changed. If you have allowed mobile data, it does the same there. On mobile
+data without that, tapping Listen gets the improved recording of that
 verse and the next 3. If you are offline, the old recording plays until the new one
 can be downloaded.
 
@@ -96,8 +97,10 @@ Some things are good to know before you start:
   download that set too. The one you already have stays on your phone. If Sanskrit
   reading is set to **Off, meaning only**, only your language is downloaded, which
   needs less space.
-- **It uses Wi-Fi only**, unless you have allowed mobile data. Without Wi-Fi you will
-  see "Connect to Wi-Fi to download all audio."
+- **It works on Wi-Fi and on mobile data.** If you tap it on mobile data, it starts at
+  once and also allows mobile data for later downloads. A short message says so. You can
+  change it back, as the next part explains. Without any connection you will see "Connect
+  to the internet to download all audio."
 - **It works only while the app is running.** If you close the app before it is
   finished, tap Download all audio again next time. It continues with what is
   missing.
@@ -113,7 +116,8 @@ Some things are good to know before you start:
 In Settings, open Advanced and look for **Download chapter audio on**. When you
 install the app it is set to **Wi-Fi only**. If you have plenty of mobile data, you can
 choose **Wi-Fi + mobile data**. This applies to whole chapters and to Download all
-audio. The verse you tap is always downloaded, whichever you choose.
+audio. Tapping Download all audio on mobile data makes this choice for you. The verse you
+tap is always downloaded, whichever you choose.
 
 ## Freeing the space again
 Settings shows how much space the recordings use on your phone. To remove them, open

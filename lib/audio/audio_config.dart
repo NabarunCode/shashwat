@@ -9,8 +9,18 @@ library;
 /// The Worker's address. No custom domain (free plan only, D42).
 const audioBaseUrl = 'https://shashwat-audio.shashwat-app.workers.dev';
 
-/// Audio set version: a full re-render goes under a new folder (D31).
+/// The folder of every recording, on the server and on the phone (D31).
 const audioVersion = 'v1';
+
+/// The list of recordings this version of the app reads (D112). Every app
+/// version keeps the list it was made with: codes 45 to 49 read
+/// `manifest.json`, and that list and its files are never changed. New
+/// recordings come with a new list and a new number here, together with
+/// their word timings, so an older app never meets a file it can't handle.
+const audioList = 'manifest-2.json';
+
+/// The list codes 45 to 49 saved on the phone, used until [audioList] arrives.
+const oldAudioList = 'manifest.json';
 
 /// The signing key, kept as two byte lists so it is not one plain string
 /// in the app file.

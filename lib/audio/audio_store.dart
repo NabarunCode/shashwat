@@ -243,9 +243,19 @@ void debugLog(String line) {
   }());
 }
 
-/// One entry of `v1/manifest.json`: size in bytes and the first 16 hex
-/// digits of the file's SHA-256.
-typedef ManifestEntry = ({int size, String hash});
+/// One entry of the list of recordings: size in bytes and the first 16 hex
+/// digits of the file's SHA-256. [own] is true for a recording that has its
+/// checksum in its name on the server (D112).
+typedef ManifestEntry = ({int size, String hash, bool own});
+
+/// Where [path] sits on the server. A new recording never takes the place of
+/// an older one: it has its own name, `bn/01/1.44-<checksum>.opus`, so app
+/// versions that know only the older one keep getting that (D112).
+String servedAt(String path, ManifestEntry? e) {
+  if (e == null || !e.own) return path;
+  final dot = path.lastIndexOf('.');
+  return '${path.substring(0, dot)}-${e.hash}${path.substring(dot)}';
+}
 
 class AudioManifest {
   AudioManifest(this.files, {this.bed, this.packs = const {}});
@@ -265,6 +275,7 @@ class AudioManifest {
         e.key as String: (
           size: (e.value as List)[0] as int,
           hash: (e.value as List)[1] as String,
+          own: (e.value as List).length > 2,
         ),
     };
     return AudioManifest(
@@ -279,7 +290,8 @@ class AudioManifest {
 /// paths as the server: `<root>/v1/en/02/2.47.opus` (D31). Every download is
 /// checked against the manifest's size and checksum, written to a temporary
 /// file and then renamed, so a cut-off download never plays. A verse that
-/// is re-recorded on the server has a new checksum and is fetched again.
+/// was re-recorded has a new checksum in a newer app's list and is fetched
+/// again, from its own name on the server (D112).
 class AudioStore {
   AudioStore({
     required Directory root,
@@ -300,7 +312,8 @@ class AudioStore {
 
   File _file(String path) => File('${_dir.path}/$path');
   File get _indexFile => File('${_dir.path}/local.json');
-  File get _manifestFile => File('${_dir.path}/manifest.json');
+  File get _manifestFile => File('${_dir.path}/$audioList');
+  File get _oldManifestFile => File('${_dir.path}/$oldAudioList');
 
   /// path -> checksum of the copy on the phone.
   Map<String, String>? _index;
@@ -406,26 +419,39 @@ class AudioStore {
     return fetch;
   }
 
+  /// Whether the server answers right now, asked with the list it would need
+  /// anyway.
+  Future<bool> reachable() async {
+    final asked = DateTime.now();
+    await manifest(refresh: true);
+    return !(_manifestFetched ?? DateTime(2000)).isBefore(asked);
+  }
+
   Future<AudioManifest?>? _manifestFetch;
 
   /// Called when a new manifest has arrived from the server, so that saved
   /// audio that has changed since can be replaced (D107).
   void Function()? onManifest;
 
+  /// The list saved on the phone. Right after an update that is still the
+  /// older app's list: Listen works with it until the new one arrives (D112).
   Future<AudioManifest?> _diskManifest() async {
-    try {
-      return AudioManifest.fromJson(
-        jsonDecode(await _manifestFile.readAsString()) as Map<String, dynamic>,
-      );
-    } catch (_) {
-      return null;
+    for (final f in [_manifestFile, _oldManifestFile]) {
+      try {
+        return AudioManifest.fromJson(
+          jsonDecode(await f.readAsString()) as Map<String, dynamic>,
+        );
+      } catch (_) {
+        // Not there or not readable: the next one, or none.
+      }
     }
+    return null;
   }
 
   Future<AudioManifest?> _fetchManifest() async {
     _manifestTried = DateTime.now();
     try {
-      final bytes = await _fetcher.get('manifest.json');
+      final bytes = await _fetcher.get(audioList);
       final m = AudioManifest.fromJson(
         jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>,
       );
@@ -433,6 +459,11 @@ class AudioStore {
       await _manifestFile.writeAsBytes(bytes);
       _manifestFetched = DateTime.now();
       _manifest = m;
+      try {
+        await _oldManifestFile.delete();
+      } on FileSystemException {
+        // Already gone.
+      }
       onManifest?.call();
       return m;
     } catch (e) {
@@ -527,7 +558,10 @@ class AudioStore {
     _received[path] = 0;
     final List<int> bytes;
     try {
-      bytes = await _fetcher.get(path, onBytes: (n) => _received[path] = n);
+      bytes = await _fetcher.get(
+        servedAt(path, want),
+        onBytes: (n) => _received[path] = n,
+      );
     } finally {
       _received.remove(path);
     }
@@ -597,7 +631,10 @@ class AudioStore {
     void Function(int received)? onBytes,
   ) async {
     final want = _manifest?.packs[key];
-    final bytes = await _fetcher.get(packFile(key), onBytes: onBytes);
+    final bytes = await _fetcher.get(
+      servedAt(packFile(key), want),
+      onBytes: onBytes,
+    );
     final packHash = shortHash(bytes);
     bool wrong(ManifestEntry? e) =>
         e != null && (e.size != bytes.length || e.hash != packHash);

@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/data/models.dart';
@@ -39,7 +40,7 @@ class FakeWorker {
         hang--;
         return; // never answers
       }
-      if (hangManifest && path == 'manifest.json') return;
+      if (hangManifest && path == audioList) return;
       await Future<void>.delayed(firstByte);
       final body = files[path];
       if (body == null) {
@@ -76,7 +77,7 @@ Map<String, List<int>> serverAudio() {
     }
   }
   files['bed/tanpura.opus'] = List.filled(234000, 7);
-  files['manifest.json'] = utf8.encode(
+  files[audioList] = utf8.encode(
     jsonEncode({
       'files': {
         for (final e in files.entries)
@@ -227,9 +228,9 @@ void main() {
     'a meaning not on the server yet: Sanskrit plays, with a note',
     () async {
       worker.files.remove('bn/02/2.47.opus');
-      final m = jsonDecode(utf8.decode(worker.files['manifest.json']!)) as Map;
+      final m = jsonDecode(utf8.decode(worker.files[audioList]!)) as Map;
       (m['files'] as Map).remove('bn/02/2.47.opus');
-      worker.files['manifest.json'] = utf8.encode(jsonEncode(m));
+      worker.files[audioList] = utf8.encode(jsonEncode(m));
       final backend = FakeBackend(verseLength: const Duration(seconds: 3));
       final listen = controller(backend);
       final notes = <ListenNote>[];

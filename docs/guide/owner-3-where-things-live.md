@@ -57,7 +57,8 @@ These numbers help when recordings do not arrive and someone has to find out why
 | How long it waits for its first list of recordings | 4 seconds. After that it continues without the list. |
 | How often it gets a new list | At most once a day, or when a page needs a recording that the list does not have |
 | How it checks a recording | It compares the size and a checksum, which is a kind of fingerprint of the file. A damaged file is deleted and downloaded again. |
-| How it finds recordings that have changed | It compares the checksums of the saved files with the list, when the app opens and when a new list arrives. Changed files are replaced on Wi-Fi (D107). |
+| How it finds recordings that have changed | It compares the checksums of the saved files with the list, when the app opens and when a new list arrives. Changed files are replaced on Wi-Fi, or on mobile data when allowed (D107). |
+| Which list an app version reads | Its own, for good: codes 45 to 49 `manifest.json`, code 50 and later `manifest-2.json` (D112) |
 | How long it waits for a changed recording before it plays the old one | 5 seconds |
 | How many requests the free server allows | 100,000 a day for all readers together. The count starts again at 5:30 AM, India time. |
 | How far the clock of a phone may be wrong | 3 days. A phone with a date further off gets no recordings. |
@@ -77,5 +78,5 @@ These are the values the app remembers, with the names they have in the code
 | Test builds only | `reveal_all` |
 
 The recordings are kept in the app's own folder, together with the list of all recordings
-(`manifest.json`) and a note of which ones are on the phone (`local.json`). Android's backup is
+(`manifest-2.json`) and a note of which ones are on the phone (`local.json`). Android's backup is
 switched off for this app, so nothing of this is copied to a Google account.

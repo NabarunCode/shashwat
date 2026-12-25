@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/data/models.dart';
@@ -88,7 +89,7 @@ Map<String, List<int>> serverFiles(List<String> paths, {String? bed}) {
     for (final p in paths) p: utf8.encode('audio of $p'),
     ?bed: utf8.encode('bed'),
   };
-  files['manifest.json'] = utf8.encode(
+  files[audioList] = utf8.encode(
     jsonEncode({
       'files': {
         for (final e in files.entries)
@@ -141,7 +142,7 @@ void main() {
       // The verse is re-recorded: new checksum, fetched again.
       final changed = serverFiles([])
         ..['en/02/2.47.opus'] = utf8.encode('new take');
-      changed['manifest.json'] = utf8.encode(
+      changed[audioList] = utf8.encode(
         jsonEncode({
           'files': {
             'en/02/2.47.opus': [

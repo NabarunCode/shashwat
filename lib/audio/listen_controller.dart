@@ -1747,17 +1747,25 @@ class ListenController extends ChangeNotifier {
   int? downloadMissing;
 
   /// Downloads the chosen Sanskrit reading and meanings in [lang] for every
-  /// verse. Wi-Fi only (D31) unless mobile data is allowed (D80). Returns
+  /// verse. On mobile data that is not allowed yet, [onMobileData] is called
+  /// to allow it: a tap on "Download all audio" is a clear choice (D113).
+  /// Without it, Wi-Fi or allowed mobile data only (D80). Returns
   /// false when it may not download now.
   Future<bool> downloadAll(
     List<String> verseIds,
     ContentLanguage lang,
-    SanskritVoice voice,
-  ) async {
+    SanskritVoice voice, {
+    void Function()? onMobileData,
+  }) async {
     // Already running and not being stopped: nothing to do. A run that is
     // being stopped or paused is replaced by this one.
     if (_downloadProgress != null && !_cancelDownload) return true;
-    if (!await _mayDownload()) return false;
+    if (!await _mayDownload()) {
+      // Neither Wi-Fi nor allowed mobile data: is there any connection?
+      if (onMobileData == null || !await store.reachable()) return false;
+      onMobileData();
+      if (_downloadProgress != null && !_cancelDownload) return true;
+    }
     final run = ++_downloadRun;
     bool superseded() => run != _downloadRun;
     _cancelDownload = false;
@@ -1775,7 +1783,7 @@ class ListenController extends ChangeNotifier {
       workers: 4,
       waitTurn: () async {
         await _waitTurn();
-        // Wi-Fi only (D31) for the whole download, not just its start
+        // Wi-Fi only, unless allowed, for the whole download, not just its start
         // (review L12).
         if (!await _mayDownload()) leftWifi = true;
       },
