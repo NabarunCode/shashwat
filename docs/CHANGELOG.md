@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.77 (code 48), 25 Dec 2026
 - New choice in Settings, under Sanskrit reading: "Off, meaning only". Listen then reads just the meaning.
 - The name at the top stays easy to read while a long page scrolls over its picture.
 
