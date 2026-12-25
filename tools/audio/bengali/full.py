@@ -151,15 +151,16 @@ if __name__=='__main__':
     pool=ProcessPoolExecutor(int(os.environ.get('WORKERS','3')),mp_context=mp.get_context('spawn'));th=ThreadPoolExecutor(int(os.environ.get('WORKERS','3'))+1);up=None;tu=t0
     N0=int(os.environ.get('BATCH','4'));stop=False;tg=0
     if os.environ.get('RECHECK'):
-        # every file carried on is checked again, with the checks as they are now
+        # files carried on are checked again, with the checks as they are now: those named in bad.json, or all
         q=[]
-        BAD=set(json.load(open(f'{H}/bad.json')))
+        B_=f'{H}/bad.json';BAD=set(json.load(open(B_)) if os.path.exists(B_) else ids)
         for v in ids:
             if S[v]['best'] and v in BAD:a=dec(path(v));q.append((v,pool.submit(score,a,G[v],ems(a),True)))
         for v,fu in q:
             fl,i=fu.result();b=S[v]['best'];b.update(flags=fl+[z for z in b['flags'] if z[0]=='voice'],times=i['times'],f0=i['f0'],speed=i['speed'],stop=i['stop']);b['score']=round(sum(z[2] for z in b['flags'])+abs(b['f0']-152)/40+abs(b['speed']-12)/4,2)
             done.pop(v,None) if b['flags'] else done.update({v:1})
         print('checked again:',len(q),'clean',len(done),[(v,[z[:2] for z in S[v]['best']['flags']]) for v in ids if v not in done],round(time.time()-t0),flush=True)
+    for v in os.environ.get('SKIP','').split():done[v]=1
     def settle(v,ws,fs):
         """Finish the good raw tries of one verse and keep the best encoded one."""
         s=S[v];R=[f.result() for f in fs];C=[]

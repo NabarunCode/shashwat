@@ -21,8 +21,10 @@ def with_o(w,k):
             if n==k:return w[:i+1]+'ো'+w[i+1:]
     return w
 import json,os
-VOW=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vowels.json')))
+_R=lambda f:json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f)))
+_T=_R('texts.json');VOW={_T[v]:d for v,d in _R('vowels.json').items()}
 VERB=set(norm('করে বলে চলে ধরে পড়ে মরে সরে বসে ভরে').split())
+OPEN=set(norm('দক্ষ ধ্বংস বংশে বংশের মঙ্গল মন্দ').split())  # said closed in some verses until an open vowel was written
 def vowels(t,rd=0):
     """The verse with its first vowels spelt by sense: দেখে "sees" as দ্যাখে, করে "having done" as কোরে."""
     ws=norm(t).split()
@@ -34,6 +36,7 @@ def vowels(t,rd=0):
             w=w.replace('ত্যামনি','ত্যামোনি').replace('অ্যামনিই','অ্যামোনিই')
         elif re.sub('[^\u0980-\u09ff]','',w) in VERB:
             if k=='O':w=re.sub('([ক-হ])',r'\1ো',w,count=1)
-            elif rd%2:w=re.sub('([ক-হ])',r'\1অ',w,count=1)
+            elif rd%3:w=re.sub('([ক-হ])',r'\1'+'অ'*(rd%3),w,count=1)
+        elif k=='OO' and rd%3 and re.sub('[^\u0980-\u09ff]','',w) in OPEN:w=re.sub('((?:[ক-হ]্)*[ক-হ])',r'\1'+'অ'*(rd%3),w,count=1)
         ws[i]=w
     return ' '.join(ws)

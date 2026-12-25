@@ -311,7 +311,8 @@ a list from before an upload is asked for again. Release the app before
 uploading re-recorded audio, with word timings for both takes (`bn`, `bn+`).
 Bengali recorded again (D108, 25 Dec): all 701 meanings, commas pause and full
 stops never rise; `tools/audio/bengali/full.py` makes and checks them,
-spoken spellings in `spell.py`. Upload only after the app with `bn+` is out.
+spoken spellings in `spell.py`, his vowel rules by meaning in `vowels.json`
+(দেখে dyakhe = sees, dekhe = having seen; করে the same way). Upload only after the app with `bn+` is out.
 Tablet layout (D109, 25 Dec, NOT BUILT: do it in the release after code 49):
 from 840 dp wide, picture left and verse right, side bar, Chapters list beside
 its verses; upright, full-width picture; phones unchanged. Mock-ups in

@@ -27,7 +27,7 @@ def vit(lp,T):
     for t in range(len(lp)-1,-1,-1): o.append(k);k-=int(bk[t,k])
     return o[::-1]
 # first vowel of each word by its place in the verse: the same letters can be said two ways (দেখে: dyakhe, sees; dekhe, having seen)
-VOW=json.load(open(H+'/vowels.json'))
+_T=json.load(open(H+'/texts.json'));VOW={_T[v]:d for v,d in json.load(open(H+'/vowels.json')).items()}
 def lse(a):m=a.max(-1);return m+np.log(np.exp(a-m[...,None]).sum(-1))
 def ctc(E,seq,gar):
     n=2*len(seq)+3;T=len(gar);lab=np.empty((T,n));lab[:,0]=gar;lab[:,-1]=gar
