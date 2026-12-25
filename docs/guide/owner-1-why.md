@@ -89,7 +89,10 @@ today.
   and most readers need only one language.
 - **Large downloads use only Wi-Fi unless the reader decides otherwise** (D77, D80), because
   nobody should lose mobile data to us. On mobile data, the app gets the next three verses,
-  which is enough to keep listening smooth.
+  which is enough to keep listening smooth. Tapping Download all is such a decision, so it
+  works on mobile data too (D113). Many readers never use Wi-Fi.
+- **An older app keeps its recordings** (D112). New recordings are put beside the old ones, and
+  only newer app versions play them, so nobody has to know who has updated.
 - **Each chapter can be downloaded as one file** (D74). The free server allows 100,000 requests
   a day for all readers together. With one file for each chapter, Download all needs only 36
   requests instead of 1,402.

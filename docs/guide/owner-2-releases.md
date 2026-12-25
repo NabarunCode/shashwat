@@ -56,15 +56,16 @@ released.
 ## When a recording changes
 1. Make the new file and run the check for loudness, `tools/audio/loudness.py`. A file that fails
    is never uploaded (D38).
-2. Run `tools/r2/upload_audio.py` on your PC. It checks every file, uploads the ones that changed,
-   makes the chapter files again, and sends the list of recordings last.
-3. If you made a new recording of a meaning, also measure its words again with the tools in
+2. If you made a new recording of a meaning, measure its words again with the tools in
    `tools/audio/word_times/`. Otherwise the highlighted word no longer matches the voice (D82).
    For a Bengali meaning, `tools/audio/bengali/full.py` makes, checks and times it in one go, and
    `add_takes.py` puts the new timings beside the old ones, so words light up with both files (D108).
-   Release the app with the new timings before you upload the recordings.
-4. There is nothing to do on the phones. Each phone replaces its saved copy by itself on Wi-Fi when
-   the app opens (D107).
+3. Give the new recordings a new list. Raise the number of `audioList` in
+   `lib/audio/audio_config.dart`, for example to `manifest-3.json`.
+4. Run `tools/r2/new_takes.py` on your PC. It puts the new files beside the old ones, sends the new
+   list last, and reads everything back. The recordings of older app versions stay untouched (D112).
+5. Release the app. You never have to know who has updated. People on an older version keep hearing
+   the old recordings, and the new version replaces the saved ones by itself (D107).
 
 You will find the details in [listen.md](../architecture/listen.md).
 

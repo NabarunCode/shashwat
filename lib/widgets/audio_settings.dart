@@ -145,7 +145,7 @@ class _AudioSettingsState extends State<AudioSettings> {
             total: _total,
             used: _used,
             size: _size,
-            onStart: () => _downloadAll(listen),
+            onStart: () => _downloadAll(listen, tapped: true),
             onPause: () => listen.stopDownload(pause: true),
             onStop: () {
               listen.stopDownload();
@@ -157,7 +157,10 @@ class _AudioSettingsState extends State<AudioSettings> {
     );
   }
 
-  Future<void> _downloadAll(ListenController listen) async {
+  Future<void> _downloadAll(
+    ListenController listen, {
+    bool tapped = false,
+  }) async {
     final l10n = context.l10n;
     final digits = context.digits;
     final state = AppScope.state(context);
@@ -168,10 +171,18 @@ class _AudioSettingsState extends State<AudioSettings> {
       [for (final v in library.verses) v.id],
       lang,
       state.sanskritVoice,
+      onMobileData: !tapped
+          ? null
+          : () {
+              state.mobileData = true;
+              messenger
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(content: Text(l10n.downloadOnMobile)));
+            },
     );
     final missing = listen.downloadMissing;
     final text = !ok
-        ? l10n.downloadNeedsWifi
+        ? l10n.downloadNeedsInternet
         // Finished on its own (not paused or stopped): say how it went
         // (review M3).
         : listen.pausedAt != null || missing == null
@@ -220,9 +231,6 @@ class _DownloadRow extends StatelessWidget {
     final at = progress ?? pausedAt;
     if (at == null) {
       final total = this.total;
-      final network = state.mobileData
-          ? l10n.downloadAnyNetwork
-          : l10n.downloadWifiOnly;
       return ListTile(
         key: const ValueKey('download-all-audio'),
         contentPadding: EdgeInsets.zero,
@@ -241,7 +249,7 @@ class _DownloadRow extends StatelessWidget {
             else
               l10n.downloadAllHint,
             [
-              if (total != null) network,
+              if (total != null) l10n.downloadAnyNetwork,
               if (used > 0) l10n.audioSpaceUsed(size(used)),
             ].join(' '),
           ].where((l) => l.isNotEmpty).join('\n'),

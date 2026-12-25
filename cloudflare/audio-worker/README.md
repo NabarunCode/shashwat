@@ -55,9 +55,12 @@ v1/en/ hi/ bn/CC/C.V.opus   meanings (D31, D40)
 v1/bed/tanpura.opus         background drone (D43)
 ```
 CC is the two-digit chapter: `v1/en/02/2.47.opus`, `v1/hi/13/13.0.opus`.
-A full re-render goes under `v2/` so files already on phones never break.
-The app checks every download against the manifest; a re-recorded verse has
-a new checksum and is fetched again.
+
+New recordings (D112): each has its checksum in its name
+(`v1/bn/01/1.44-<16 hex>.opus`, `v1/packs/bn/01-<16 hex>.pack`) and is named
+only in a new numbered list (`v1/manifest-2.json`, read by code 50 and later).
+Codes 45 to 49 read `v1/manifest.json`. A PUT to anything that exists is
+refused (409), except a numbered list, which may be corrected before release.
 
 ## Deploy (from a folder holding these files)
 ```
@@ -70,8 +73,7 @@ node test.mjs                                          # local checks, no networ
 ```
 
 ## Upload a batch
-`tools/r2/upload_audio.py <local v1 folder> <worker url>` with `ADMIN_KEY` in
-the environment. It refuses the whole batch if any path or file is wrong,
-skips files already uploaded unchanged, and writes the manifest last so the
-app never sees a file before it exists. Every batch must pass the loudness
+`tools/r2/new_takes.py <folder> <set> manifest.json manifest-2.json <worker url>
+--key-file ... --upload`. It refuses the whole batch if any path or file is
+wrong, writes the new list last, and reads everything back. Every batch must pass the loudness
 gate (`tools/audio/loudness.py`, D38) first.

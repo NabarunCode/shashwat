@@ -539,10 +539,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get downloadAll => 'সব অডিও ডাউনলোড করুন';
 
   @override
-  String get downloadAllHint => 'ইন্টারনেট ছাড়া শোনার জন্য। শুধু ওয়াই-ফাইতে।';
+  String get downloadAllHint => 'ইন্টারনেট ছাড়া শোনার জন্য।';
 
   @override
-  String get downloadNeedsWifi => 'সব অডিও ডাউনলোড করতে ওয়াই-ফাইতে যুক্ত হন।';
+  String get downloadNeedsInternet =>
+      'সব অডিও ডাউনলোড করতে ইন্টারনেটে যুক্ত হন।';
 
   @override
   String get deleteAudio => 'ডাউনলোড করা অডিও মুছুন';
@@ -620,7 +621,8 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get downloadWifiOnly => 'শুধু ওয়াই-ফাইতে।';
+  String get downloadOnMobile =>
+      'মোবাইল ডেটায় ডাউনলোড হচ্ছে। “আরও সেটিংস”-এ গিয়ে এটা বদলাতে পারেন।';
 
   @override
   String get downloadAnyNetwork => 'ওয়াই-ফাই বা মোবাইল ডেটায়।';

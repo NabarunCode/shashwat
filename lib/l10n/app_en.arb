@@ -364,8 +364,8 @@
   "bedOnHint": "Plays quietly under the voice.",
   "bedVolume": "Background volume",
   "downloadAll": "Download all audio",
-  "downloadAllHint": "For listening offline. Wi-Fi only.",
-  "downloadNeedsWifi": "Connect to Wi-Fi to download all audio.",
+  "downloadAllHint": "For listening offline.",
+  "downloadNeedsInternet": "Connect to the internet to download all audio.",
   "deleteAudio": "Delete downloaded audio",
   "audioDeleted": "Downloaded audio deleted.",
   "downloadingAudio": "Downloading audio: {percent}%",
@@ -433,7 +433,7 @@
       }
     }
   },
-  "downloadWifiOnly": "Wi-Fi only.",
+  "downloadOnMobile": "Downloading on mobile data. You can change this under Advanced.",
   "downloadAnyNetwork": "Wi-Fi or mobile data.",
   "downloadedOf": "{done} of about {total}",
   "@downloadedOf": {

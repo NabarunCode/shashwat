@@ -540,11 +540,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get downloadAll => 'सारा ऑडियो डाउनलोड करें';
 
   @override
-  String get downloadAllHint => 'बिना इंटरनेट सुनने के लिए। केवल वाई-फ़ाई पर।';
+  String get downloadAllHint => 'बिना इंटरनेट सुनने के लिए।';
 
   @override
-  String get downloadNeedsWifi =>
-      'सारा ऑडियो डाउनलोड करने के लिए वाई-फ़ाई से जुड़ें।';
+  String get downloadNeedsInternet =>
+      'सारा ऑडियो डाउनलोड करने के लिए इंटरनेट से जुड़ें।';
 
   @override
   String get deleteAudio => 'डाउनलोड किया ऑडियो हटाएँ';
@@ -622,7 +622,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get downloadWifiOnly => 'केवल वाई-फ़ाई पर।';
+  String get downloadOnMobile =>
+      'मोबाइल डेटा पर डाउनलोड हो रहा है। इसे “और सेटिंग” में बदल सकते हैं।';
 
   @override
   String get downloadAnyNetwork => 'वाई-फ़ाई या मोबाइल डेटा पर।';

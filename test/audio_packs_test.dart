@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 
 class CountingFetcher implements AudioFetcher {
@@ -60,7 +61,7 @@ Map<String, List<int>> server(List<String> paths, {bool withPacks = true}) {
     for (final e in groups.entries)
       e.key: buildPack([for (final p in e.value) (p, audio(p))]),
   };
-  files['manifest.json'] = utf8.encode(
+  files[audioList] = utf8.encode(
     jsonEncode({
       'files': {
         for (final p in paths)
@@ -163,14 +164,14 @@ void main() {
     final files = server(paths);
     // 3.5 is re-recorded: the manifest and single file change, the pack
     // still holds the old take.
-    final m = jsonDecode(utf8.decode(files['manifest.json']!)) as Map;
+    final m = jsonDecode(utf8.decode(files[audioList]!)) as Map;
     final fresh = utf8.encode('new take of 3.5');
     files['hi/03/3.5.opus'] = fresh;
     (m['files'] as Map)['hi/03/3.5.opus'] = [
       fresh.length,
       AudioStore.shortHash(fresh),
     ];
-    files['manifest.json'] = utf8.encode(jsonEncode(m));
+    files[audioList] = utf8.encode(jsonEncode(m));
     final fetch = CountingFetcher(files);
     final store = AudioStore(root: tmp, fetcher: fetch);
     await store.manifest();
@@ -257,7 +258,7 @@ void main() {
       final first = CountingFetcher(files);
       final store = AudioStore(root: tmp, fetcher: first);
       await store.manifest();
-      expect(first.asked, ['manifest.json']);
+      expect(first.asked, [audioList]);
 
       // Opening the app again the same day: the saved list, no request.
       final second = CountingFetcher(files);
@@ -267,19 +268,19 @@ void main() {
 
       // A day later: asked again (in the background, the saved copy at once).
       File(
-        '${tmp.path}/v1/manifest.json',
+        '${tmp.path}/v1/$audioList',
       ).setLastModifiedSync(DateTime.now().subtract(const Duration(hours: 25)));
       final third = CountingFetcher(files);
       final later = AudioStore(root: tmp, fetcher: third);
       expect(await later.manifest(), isNotNull);
       await Future<void>.delayed(Duration.zero);
-      expect(third.asked, ['manifest.json']);
+      expect(third.asked, [audioList]);
 
       // "Download all" still asks for the newest list straight away.
       final fourth = CountingFetcher(files);
       final refresh = AudioStore(root: tmp, fetcher: fourth);
       await refresh.manifest(refresh: true);
-      expect(fourth.asked, ['manifest.json']);
+      expect(fourth.asked, [audioList]);
     },
   );
 }

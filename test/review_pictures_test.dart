@@ -73,6 +73,49 @@ void main() {
       expect(notes, contains(ListenNote.mobileData));
     });
 
+    test(
+      'a tap on Download all allows mobile data and starts (D113)',
+      () async {
+        var allowed = false;
+        final fetch = SlowFetcher(server(10));
+        final c = ListenController(
+          store: AudioStore(root: tmp, fetcher: fetch),
+          backend: NoBackend(),
+          device: FakeDevice(wifi: false),
+          allowMobileData: () => allowed,
+          chapterVerseIds: (_) => const [],
+        );
+        expect(
+          await c.downloadAll(
+            ids,
+            ContentLanguage.en,
+            SanskritVoice.spoken,
+            onMobileData: () => allowed = true,
+          ),
+          isTrue,
+        );
+        expect(allowed, isTrue);
+        expect(opus(fetch).length, 20);
+        expect(c.downloadMissing, 0);
+      },
+    );
+
+    test('offline, a tap on Download all changes nothing', () async {
+      var allowed = false;
+      final c = controller(SlowFetcher(const {}), FakeDevice(wifi: false));
+      expect(
+        await c.downloadAll(
+          ids,
+          ContentLanguage.en,
+          SanskritVoice.spoken,
+          onMobileData: () => allowed = true,
+        ),
+        isFalse,
+      );
+      expect(allowed, isFalse);
+      expect(c.downloadProgress, isNull);
+    });
+
     test('Download all runs on mobile data only when allowed', () async {
       final off = controller(SlowFetcher(server(10)), FakeDevice(wifi: false));
       expect(

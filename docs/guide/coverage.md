@@ -21,7 +21,7 @@ DECISIONS.md is missing here.
 | Language list | [8](08-languages-and-translations.md) |
 | Settings, every row | [19](19-settings.md) |
 | Reminder: off, on, blocked by the phone | [18](18-reminder.md) |
-| Download all: ready, running, paused, done, some failed, no Wi-Fi, phone full | [12](12-player-and-downloads.md) |
+| Download all: ready, running, paused, done, some failed, no internet, phone full | [12](12-player-and-downloads.md) |
 | Advanced, with and without audio to delete | [19](19-settings.md), [12](12-player-and-downloads.md) |
 | About the texts | [19](19-settings.md) |
 | Privacy policy | [21](21-privacy.md) |
@@ -120,7 +120,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `textSizeLevel`, `themeLabel`, `themePhone`, `themeDark`, `themeLight` | [9](09-text-size-and-comfort.md) |
 | `pictureLabel` | [10](10-pictures.md) |
 | `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `sanskritOff`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn` | [11](11-listen.md) |
-| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadWifiOnly`, `downloadAnyNetwork`, `downloadNeedsWifi`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
+| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadOnMobile`, `downloadAnyNetwork`, `downloadNeedsInternet`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
 | `searchHint`, `searchOneVerse`, `searchNone`, `clearSearch` | [13](13-search.md) |
 | `favourites`, `addFavourite`, `removeFavourite`, `favouritesEmpty` | [14](14-favourites.md) |
 | `shareVerse`, `shareTitle`, `shareAppLine`, `shareFailed` | [15](15-share.md) |
@@ -271,3 +271,5 @@ has no entry there yet.
 | D109. A layout for 10 and 11-inch tablets | [9](09-text-size-and-comfort.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D110. A shared verse carries a link to the app | [15](15-share.md) |
 | D111. Listen after the sleep timer goes on to the next verse | [11](11-listen.md), [owner 4](owner-4-not-built-and-unchecked.md) |
+| D112. Every app version keeps its own recordings | [Owner 1](owner-1-why.md), [Owner 2](owner-2-releases.md), [Owner 3](owner-3-where-things-live.md) |
+| D113. Download all works on mobile data | [12](12-player-and-downloads.md), [22](22-troubleshooting.md) |

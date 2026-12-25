@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shashwat/app.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/state/app_state.dart';
@@ -20,7 +21,7 @@ import 'support/ui_harness.dart';
 class _HalfwayFetcher implements AudioFetcher {
   @override
   Future<List<int>> get(String path, {void Function(int received)? onBytes}) {
-    if (path == 'manifest.json') {
+    if (path == audioList) {
       return Future.value(
         utf8.encode(
           jsonEncode({

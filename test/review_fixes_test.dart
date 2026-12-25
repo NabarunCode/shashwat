@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/device_checks.dart';
 import 'package:shashwat/audio/listen_controller.dart';
@@ -100,7 +101,7 @@ Map<String, List<int>> server(int n) {
       'en/02/2.$v.opus': utf8.encode('en 2.$v'),
     },
   };
-  files['manifest.json'] = utf8.encode(
+  files[audioList] = utf8.encode(
     jsonEncode({
       'files': {
         for (final e in files.entries)
