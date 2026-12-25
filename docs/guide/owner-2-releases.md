@@ -74,7 +74,9 @@ recording has to be made again too. Otherwise the voice says something else than
 The Store page shows eight screenshots. Make them again when the look of the app changes.
 1. `flutter test tools/store/screens_test.dart` takes the eight screens from the real app.
 2. `NODE_PATH=$(npm root -g) node tools/store/compose.js` adds the phone frame and the caption, and
-   saves the finished pictures in `build/store/`, in the size Google Play asks for.
+   saves the finished pictures in `build/store/`, in the size Google Play asks for. The first
+   command also saves the tablet pictures in `build/store/raw/tablet7/` and `tablet10/`. They go
+   on Play without a frame or caption, because Google asks for no added text on tablet pictures.
 3. In Play Console, open Grow users > Store presence > Main store listing (the path in Google's
    help page), and replace the phone screenshots under Graphics.
 4. On the Review step, label the new pictures as made with AI, because the verse pictures are. Then

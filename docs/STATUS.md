@@ -22,6 +22,10 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   not uploaded yet; its notes cover everything since 45.
 
 ## In progress
+- Tablet pictures for the Play Store (25 Dec), to go on Play with code 49:
+  eight 7-inch and seven 10-inch, made by `tools/store/screens_test.dart`,
+  waiting for Nabarun's look. On 10-inch tablets the picture stops at the
+  600 dp column with empty sides; a fix is his to decide.
 - New Play Store screenshots from the current app (25 Dec): eight pictures
   made with `tools/store/`, and new listing text (`store/listing.md`), both
   approved by Nabarun. Sent for Google's review together with code 48
