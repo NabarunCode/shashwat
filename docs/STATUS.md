@@ -18,11 +18,11 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 <!-- /build:latest -->
 - **Live on Play: code 45** (1.1.71). The build line above is written by
   the build itself, before upload, so it always says "not uploaded yet".
-- **Next release: code 46**, being built from main 7dc2fe1 on 25 Dec; notes
-  cover everything since 45.
+- **Next release: code 46** (1.1.74), built from main 7dc2fe1 on 25 Dec,
+  not uploaded yet; its notes cover everything since 45.
 
 ## In progress
-- Code 46 (building 25 Dec, main 7dc2fe1): the page follows the word Listen
+- Code 46 (built 25 Dec, main 7dc2fe1, not uploaded yet): the page follows the word Listen
   reads, with softer movement (D100, PR 110); word times for the 13 Bengali
   verses that had none (D103); the Daily verse plays on for 5 minutes with
   the tanpura between verses (D101, PR 112); Listen waits for a lost
