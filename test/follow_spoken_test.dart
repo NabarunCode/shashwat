@@ -262,6 +262,14 @@ void main() {
       expect(still / (at.length / 4), greaterThan(0.6));
     });
 
+    // Approved on video, 25 Dec 2026: "much better. Let's lock it." Change
+    // these only with his OK and a new line in D100.
+    test('the approved movement is locked', () {
+      expect(FollowSpoken.lineMove, const Duration(milliseconds: 1400));
+      expect(FollowSpoken.farMove, const Duration(milliseconds: 1400));
+      expect(FollowSpoken.restAt, 0.55);
+    });
+
     test('a move asked for during another carries on at its speed', () {
       final a = SoftMove(
         from: 0,

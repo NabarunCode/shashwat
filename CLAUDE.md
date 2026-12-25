@@ -282,7 +282,7 @@ code 44 sets "Listen continuously" back to on for everyone (saved value
 midnight.
 The page follows the word being read (D100): on a long verse the page moves up
 softly, about a line at a time (never a big jump: "It jerks a lot", 25 Dec); a
-scroll by hand always wins.
+scroll by hand always wins. Motion locked by him 25 Dec.
 `lib/widgets/follow_spoken.dart`, test/follow_spoken_test.dart.
 Daily verse plays on (D101, 24 Dec): with the switch on, Listen on the
 Daily verse and Simple's today plays on for 5 minutes into what Next

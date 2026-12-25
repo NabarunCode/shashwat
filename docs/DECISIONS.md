@@ -1884,6 +1884,9 @@ views and all three languages, worse at bigger text.
   maybe?" On 1.26 to 1.30 in Bengali its top speed was 1,855 dp a second; now
   60. A move asked for during another carries on at its speed, so there is no
   kink, and the page moves by whole screen pixels, so letters keep their shape.
+- LOCKED by Nabarun on the second video, 25 Dec: "This smoother scrolling is
+  much better. Let's lock it." The timings and the 55% change only with his OK
+  (test/follow_spoken_test.dart holds them).
 - The reader's hand wins: nothing moves while a finger is on the page or for 2
   seconds after a scroll by hand, and then the page stays where the reader put
   it until the word being read is on the screen again, the next meaning
