@@ -11,9 +11,10 @@ import 'package:shashwat/audio/audio_config.dart';
 import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/word_times.dart';
+import 'package:shashwat/data/models.dart';
 
 import 'audio_packs_test.dart';
-import 'listen_test.dart' show FakeBackend;
+import 'listen_test.dart' show FakeBackend, Settings, verse;
 import 'review_fixes_test.dart' show FakeDevice;
 
 /// The server after [changed] were re-recorded.
@@ -71,7 +72,11 @@ void main() {
     bool wifi = true,
     bool mobile = false,
   }) => ListenController(
-    store: AudioStore(root: tmp, fetcher: fetch),
+    store: AudioStore(
+      root: tmp,
+      fetcher: fetch,
+      retryList: const Duration(milliseconds: 50),
+    ),
     backend: FakeBackend(),
     device: FakeDevice(wifi: wifi),
     allowMobileData: () => mobile,
@@ -299,6 +304,112 @@ void main() {
       final store = AudioStore(root: tmp, fetcher: fetch);
       await store.manifest();
       expect(await store.fetchPack('bn/01'), 20);
+    });
+  });
+
+  // The review of code 50: a phone with no list at all must not depend on
+  // the new one being there.
+  group('a fresh install', () {
+    const soon = Duration(milliseconds: 50);
+    final path = all.first;
+    final take = utf8.encode('NEW audio of $path'.padRight(900));
+    final hash = AudioStore.shortHash(take);
+
+    /// The server with only the older list, as codes 45 to 49 see it.
+    Map<String, List<int>> onlyOlder() {
+      final files = server(all);
+      files[oldAudioList] = files.remove(audioList)!;
+      return files;
+    }
+
+    /// Puts the new list, with [path] recorded again, on the server.
+    void newListArrives(Map<String, List<int>> files) {
+      final list = jsonDecode(utf8.decode(files[oldAudioList]!)) as Map;
+      (list['files'] as Map)[path] = [take.length, hash, 1];
+      files[audioList] = utf8.encode(jsonEncode(list));
+      files['bn/01/1.1-$hash.opus'] = take;
+    }
+
+    test('new list missing: the older one serves, then the new one, '
+        'without waiting a day', () async {
+      final files = onlyOlder();
+      final fetch = CountingFetcher(files);
+      final c = open(fetch);
+      await c.warmUp();
+      expect(fetch.asked, [audioList, oldAudioList]);
+      expect((await c.store.ensure(path)).readAsBytesSync(), audio(path));
+      // The older list has packs and checksums, so all of Listen works.
+      expect(await c.store.fetchPack('bn/02'), 20);
+
+      newListArrives(files);
+      await Future<void>.delayed(soon);
+      await c.store.manifest();
+      await settle();
+      expect(saved(path), startsWith('NEW'));
+      expect(File('${tmp.path}/v1/$oldAudioList').existsSync(), isFalse);
+
+      // From here on the list is asked for once a day again.
+      fetch.asked.clear();
+      await c.store.manifest();
+      await open(fetch).warmUp();
+      expect(fetch.asked, isEmpty);
+    });
+
+    test('the next open asks for the new list again', () async {
+      final files = onlyOlder();
+      await open(CountingFetcher(files)).warmUp();
+      newListArrives(files);
+      final fetch = CountingFetcher(files);
+      final c = open(fetch);
+      await c.warmUp();
+      await settle();
+      expect(fetch.asked, [audioList]);
+      expect(
+        (await c.store.ensure(path)).readAsStringSync(),
+        startsWith('NEW'),
+      );
+    });
+
+    test('no connection: one try, a clear error, then it works', () async {
+      final files = onlyOlder();
+      newListArrives(files);
+      final fetch = CountingFetcher(files)..offline = true;
+      final c = open(fetch);
+      await c.warmUp();
+      expect(fetch.asked, [audioList]);
+      await expectLater(
+        c.store.ensure(path),
+        throwsA(
+          isA<AudioFetchError>().having((e) => e.offline, 'offline', true),
+        ),
+      );
+      fetch.offline = false;
+      await Future<void>.delayed(soon);
+      expect(await c.store.manifest(), isNotNull);
+      expect(
+        (await c.store.ensure(path)).readAsStringSync(),
+        startsWith('NEW'),
+      );
+    });
+
+    test('Listen itself plays with the new list missing', () async {
+      final backend = FakeBackend();
+      final c = ListenController(
+        store: AudioStore(root: tmp, fetcher: CountingFetcher(onlyOlder())),
+        backend: backend,
+        device: FakeDevice(),
+        chapterVerseIds: (_) => const [],
+      );
+      await c.toggle(
+        [verse('1.1')],
+        lang: ContentLanguage.bn,
+        settings: Settings()..sanskritVoice = SanskritVoice.off,
+      );
+      expect(
+        (backend.played!.whereType<FileItem>().single).file.readAsBytesSync(),
+        audio(path),
+      );
+      expect(c.store.manifestFetched, isNotNull);
     });
   });
 

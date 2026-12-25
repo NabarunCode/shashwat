@@ -297,6 +297,7 @@ class AudioStore {
     required Directory root,
     required AudioFetcher fetcher,
     this.indexSaveDelay = const Duration(seconds: 1),
+    this.retryList = const Duration(seconds: 10),
   }) : _dir = Directory('${root.path}/$audioVersion'),
        _fetcher = fetcher; // ignore: prefer_initializing_formals
 
@@ -379,12 +380,20 @@ class AudioStore {
   /// free daily limit (D74).
   static const manifestMaxAge = Duration(days: 1);
 
+  /// Without this version's own list (none yet, or an older app's), a failed
+  /// try is not today's answer: the next Listen tap or page asks again.
+  final Duration retryList;
+
+  /// The list in use is an older app's, so [audioList] is still wanted.
+  bool _olderList = false;
+
   /// The manifest. The copy on the phone is used at once; the server is
   /// asked at most once a day (or when [refresh] is set, or when the
   /// last try is older than [maxAge]) and, when a copy is already on the
   /// phone, in the background, so a tap never waits on the network for it.
-  /// A failed try counts as a try. Only a first use with no copy at all
-  /// waits for the server. Null when there is no copy and no answer.
+  /// A failed try counts as a try, except while [audioList] has never
+  /// arrived ([retryList]). Only a first use with no copy at all waits for
+  /// the server. Null when there is no copy and no answer.
   Future<AudioManifest?> manifest({
     bool refresh = false,
     Duration? maxAge,
@@ -407,7 +416,9 @@ class AudioStore {
     final due =
         refresh ||
         tried == null ||
-        DateTime.now().difference(tried) >= (maxAge ?? manifestMaxAge);
+        DateTime.now().difference(tried) >=
+            (maxAge ??
+                (_manifest == null || _olderList ? retryList : manifestMaxAge));
     if (!due) return _manifest;
     final fetch = _manifestFetch ??= _fetchManifest().whenComplete(() {
       _manifestFetch = null;
@@ -438,9 +449,11 @@ class AudioStore {
   Future<AudioManifest?> _diskManifest() async {
     for (final f in [_manifestFile, _oldManifestFile]) {
       try {
-        return AudioManifest.fromJson(
+        final m = AudioManifest.fromJson(
           jsonDecode(await f.readAsString()) as Map<String, dynamic>,
         );
+        _olderList = f.path == _oldManifestFile.path;
+        return m;
       } catch (_) {
         // Not there or not readable: the next one, or none.
       }
@@ -459,6 +472,7 @@ class AudioStore {
       await _manifestFile.writeAsBytes(bytes);
       _manifestFetched = DateTime.now();
       _manifest = m;
+      _olderList = false;
       try {
         await _oldManifestFile.delete();
       } on FileSystemException {
@@ -469,7 +483,27 @@ class AudioStore {
     } catch (e) {
       // Offline, a bad answer or a full disk: keep what the phone has.
       debugLog('audio: manifest refresh failed: $e');
+      final noAnswer = e is AudioFetchError && e.offline;
+      if (_manifest == null && !noAnswer) await _fetchOlderList();
       return _manifest;
+    }
+  }
+
+  /// A new phone, and the server answers but has no good [audioList]: Listen
+  /// works with the older app's list until it has (D112).
+  Future<void> _fetchOlderList() async {
+    try {
+      final bytes = await _fetcher.get(oldAudioList);
+      final m = AudioManifest.fromJson(
+        jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>,
+      );
+      _manifest = m;
+      _olderList = true;
+      _manifestFetched = DateTime.now();
+      await _dir.create(recursive: true);
+      await _oldManifestFile.writeAsBytes(bytes);
+    } catch (e) {
+      debugLog('audio: older list failed too: $e');
     }
   }
 
@@ -488,7 +522,8 @@ class AudioStore {
   /// keep: whatever changed since a file was saved is found.
   Future<List<String>> changed() async {
     final files = _manifest?.files;
-    if (files == null) return const [];
+    // An older app's list never replaces what is saved.
+    if (files == null || _olderList) return const [];
     final index = await _loadIndex();
     return [
       for (final e in index.entries)

@@ -59,7 +59,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   real phone.
 - For code 50: every app version keeps its own list of recordings, so new ones
   never disturb codes 45 to 49 (D112), and Download all works on mobile data
-  (D113). Not verified on a real phone. The Worker must be deployed and the
+  (D113). A new phone falls back to the older list while the new one is missing.
+  Not verified on a real phone. The Worker must be deployed and the
   recordings uploaded (`manifest-2.json`) before a phone gets this build.
 - Bengali meanings made again in Nabarun's voice (D108): all 701 done, 693 pass
   every check, and their word timings are in the app. Only code 50 and later

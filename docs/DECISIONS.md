@@ -2171,6 +2171,9 @@ would have refused or lost some saved verses, and their words would not light up
   released together with their word timings.
 - After the update the phone uses the older list until the new one arrives, so
   Listen works at once and offline; then D107 replaces the saved files.
+- A new phone that finds no new list on the server uses the older one, and asks
+  for the new one again at the next tap or open, not a day later (review of
+  code 50, 25 Dec).
 - The Worker refuses to replace anything except a numbered list.
   `tools/r2/new_takes.py` uploads, reads everything back and checks that the
   older list is unchanged. It replaces `upload_audio.py`.
