@@ -69,18 +69,26 @@ void main() {
         await _behind(t, const Rect.fromLTWH(0, 0, 1, 1));
         await t.pumpAndSettle();
         final title = t.getRect(find.text('Shashwat').last);
-        final colour = Palette.saffron;
+        // Simple and the Daily verse have the date under the name.
+        final date = mode == 'verse'
+            ? null
+            : t.getRect(find.textContaining('13 Dec').first);
         var scrolled = 0.0;
-        for (var i = 0; i <= 20; i++) {
-          final worst = (await _behind(
-            t,
-            title,
-          )).map((c) => _contrast(colour, c)).reduce(math.min);
-          expect(
-            worst,
-            greaterThanOrEqualTo(4.5),
-            reason: 'scrolled ${scrolled.round()} dp',
-          );
+        for (var i = 0; i <= 40; i++) {
+          for (final (what, rect, colour) in [
+            ('name', title, Palette.saffron),
+            if (date != null) ('date', date, Palette.mutedSoft),
+          ]) {
+            final worst = (await _behind(
+              t,
+              rect,
+            )).map((c) => _contrast(colour, c)).reduce(math.min);
+            expect(
+              worst,
+              greaterThanOrEqualTo(4.5),
+              reason: '$what, scrolled ${scrolled.round()} dp',
+            );
+          }
           final position = t
               .state<ScrollableState>(
                 find
@@ -91,7 +99,7 @@ void main() {
                     .first,
               )
               .position;
-          position.jumpTo(math.min(scrolled + 12, position.maxScrollExtent));
+          position.jumpTo(math.min(scrolled + 6, position.maxScrollExtent));
           scrolled = position.pixels;
           await t.pump();
         }

@@ -299,6 +299,8 @@ test fails if any verse has no times. Anything left out of a batch is logged
 in docs/STATUS.md as open work.
 Header stays readable while the page scrolls (D105, 25 Dec): the soft
 ground behind it never gets shorter than the header; nothing changes at rest.
+Once the heading is gone that band is see-through, stronger only behind the
+name and date (D106; test/header_over_picture_test.dart keeps 4.5:1).
 Listen can leave the Sanskrit out (D104, 25 Dec): third choice "Off, meaning
 only" under Settings > Sanskrit reading (Spoken stays the default); then no
 Sanskrit is played or downloaded, 1 s between pages when playing on; the text
