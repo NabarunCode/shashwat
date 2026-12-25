@@ -22,6 +22,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 - On a tablet, Chapters and Feelings show the list and its verses side by side.
 - New Bengali recordings, with a pause at every comma and calmer sentence endings.
 - Download all audio now works on mobile data too, not only on Wi-Fi.
+- Listen starts more reliably on a new phone.
 
 ## 1.1.81 (code 49), 25 Dec 2026
 - After the sleep timer ends, Listen goes on to the next verse instead of repeating the last one.
