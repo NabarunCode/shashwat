@@ -134,40 +134,49 @@ void main() {
     await t.pumpAndSettle();
   });
 
-  testWidgets('a slide or scroll never redraws the picture fades', (t) async {
-    await startApp(
-      t,
-      Phone.normal,
-      readerPrefs(mode: 'simple', lang: 'en', dark: true),
-      pixelRatio: 2.625,
+  // Tablets too, held either way (D109).
+  for (final phone in [Phone.normal, Phone.tablet10, Phone.wide10]) {
+    testWidgets(
+      'a slide or scroll never redraws the picture fades: ${phone.name}',
+      (t) async {
+        await startApp(
+          t,
+          phone,
+          readerPrefs(mode: 'simple', lang: 'en', dark: true),
+          pixelRatio: phone == Phone.normal ? 2.625 : 2,
+        );
+        // Let the pictures decode, as they do on a phone.
+        for (var i = 0; i < 4; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 200)),
+          );
+          await t.pump(const Duration(milliseconds: 16));
+        }
+        var start = Bleed.debugBakes;
+        expect(start, greaterThan(0), reason: 'no picture was drawn');
+        await t.tap(find.byTooltip('Next').last);
+        for (var f = 0; f < 30; f++) {
+          await t.pump(const Duration(milliseconds: 16));
+        }
+        // A few bakes (the verse sliding in when first seen and once it rests,
+        // a neighbour made ready), never one per frame: the page shrinks a
+        // little mid-slide, and baking each size gave 39.
+        expect(Bleed.debugBakes - start, lessThanOrEqualTo(3));
+        await t.pumpAndSettle();
+        // Scrolling the verse moves and fades the picture: no new bake.
+        start = Bleed.debugBakes;
+        await t.dragFrom(
+          Offset(phone.size.width * 0.75, phone.size.height * 0.62),
+          const Offset(0, -150),
+        );
+        for (var f = 0; f < 10; f++) {
+          await t.pump(const Duration(milliseconds: 16));
+        }
+        expect(Bleed.debugBakes - start, 0);
+        await t.pumpAndSettle();
+      },
     );
-    // Let the pictures decode, as they do on a phone.
-    for (var i = 0; i < 4; i++) {
-      await t.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)),
-      );
-      await t.pump(const Duration(milliseconds: 16));
-    }
-    var start = Bleed.debugBakes;
-    expect(start, greaterThan(0), reason: 'no picture was drawn');
-    await t.tap(find.byTooltip('Next').last);
-    for (var f = 0; f < 30; f++) {
-      await t.pump(const Duration(milliseconds: 16));
-    }
-    // A few bakes (the verse sliding in when first seen and once it rests,
-    // a neighbour made ready), never one per frame: the page shrinks a
-    // little mid-slide, and baking each size gave 39.
-    expect(Bleed.debugBakes - start, lessThanOrEqualTo(3));
-    await t.pumpAndSettle();
-    // Scrolling the verse moves and fades the picture: no new bake.
-    start = Bleed.debugBakes;
-    await t.dragFrom(const Offset(200, 520), const Offset(0, -150));
-    for (var f = 0; f < 10; f++) {
-      await t.pump(const Duration(milliseconds: 16));
-    }
-    expect(Bleed.debugBakes - start, 0);
-    await t.pumpAndSettle();
-  });
+  }
 
   for (final screen in [
     'Simple home',

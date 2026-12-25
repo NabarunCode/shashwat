@@ -19,6 +19,8 @@ import '../widgets/listen_button.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
 import '../widgets/reading_controls.dart';
+import '../widgets/screen_shape.dart';
+import '../widgets/side_picture.dart';
 import '../widgets/scroll_fade.dart';
 import '../widgets/sanskrit_text.dart';
 import '../widgets/spoken_text.dart';
@@ -278,115 +280,128 @@ class _SimpleHomeState extends State<SimpleHome> {
     return FirstUseHints(
       place: HintPlace.simpleHome,
       child: BleedBackdrop(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: Column(
-              children: [
-                // One header for both views (D56).
-                HomeHeader(date: date),
-                Expanded(
-                  child: NotificationListener<ScrollEndNotification>(
-                    onNotification: (n) {
-                      // Only the pager itself (depth 0): once it rests, tell
-                      // the other screens what changed while it moved.
-                      if (n.depth == 0) {
-                        final after = _afterSettle;
-                        _afterSettle = null;
-                        after?.call();
-                        state.flush();
-                      }
-                      return false;
-                    },
-                    child: SwipeHint(
-                      key: ValueKey('simple-hint-$key'),
-                      controller: controller,
-                      hasNext: hasNext,
-                      // Two fingers change the text size (D41); one swipes.
-                      child: VerseSteps(
-                        onPrev: hasPrev ? goPrev : null,
-                        onNext: hasNext ? goNext : null,
-                        child: PinchTextSize(
-                          child: _chain.listen(
-                            child: PageView.builder(
-                              // A new pager (list changed, or Today) needs a new
-                              // scroll position: an old one would keep its place.
-                              key: ObjectKey(controller),
-                              controller: controller,
-                              // PageView's own snapping would override ours and
-                              // round from the in-flight position, so a quick
-                              // second flick was lost (code 28). Ours snaps.
-                              pageSnapping: false,
-                              physics: VersePagePhysics(chain: _chain),
-                              itemCount: _pages.length,
-                              onPageChanged: (i) => landed(i),
-                              itemBuilder: (context, i) =>
-                                  _pageWidgets.putIfAbsent(
-                                    i,
-                                    () => SwipePageEffect(
-                                      key: ValueKey(
-                                        'simple-page-${_pages[i].first.id}',
+        child: SpreadFrame(
+          picture: SidePicture(
+            controller: controller,
+            chain: _chain,
+            verseId: group.first.id,
+            label: context.verseLabel(group),
+            onPrev: hasPrev ? goPrev : null,
+            onNext: hasNext ? goNext : null,
+          ),
+          child: Builder(
+            builder: (context) => Scaffold(
+              backgroundColor: Colors.transparent,
+              body: SafeArea(
+                child: Column(
+                  children: [
+                    // One header for both views (D56).
+                    HomeHeader(date: date),
+                    Expanded(
+                      child: NotificationListener<ScrollEndNotification>(
+                        onNotification: (n) {
+                          // Only the pager itself (depth 0): once it rests, tell
+                          // the other screens what changed while it moved.
+                          if (n.depth == 0) {
+                            final after = _afterSettle;
+                            _afterSettle = null;
+                            after?.call();
+                            state.flush();
+                          }
+                          return false;
+                        },
+                        child: SwipeHint(
+                          key: ValueKey('simple-hint-$key'),
+                          controller: controller,
+                          hasNext: hasNext,
+                          // Two fingers change the text size (D41); one swipes.
+                          child: VerseSteps(
+                            onPrev: hasPrev ? goPrev : null,
+                            onNext: hasNext ? goNext : null,
+                            child: PinchTextSize(
+                              child: _chain.listen(
+                                child: PageView.builder(
+                                  // A new pager (list changed, or Today) needs a new
+                                  // scroll position: an old one would keep its place.
+                                  key: ObjectKey(controller),
+                                  controller: controller,
+                                  // PageView's own snapping would override ours and
+                                  // round from the in-flight position, so a quick
+                                  // second flick was lost (code 28). Ours snaps.
+                                  pageSnapping: false,
+                                  physics: VersePagePhysics(chain: _chain),
+                                  itemCount: _pages.length,
+                                  onPageChanged: (i) => landed(i),
+                                  itemBuilder: (context, i) =>
+                                      _pageWidgets.putIfAbsent(
+                                        i,
+                                        () => SwipePageEffect(
+                                          key: ValueKey(
+                                            'simple-page-${_pages[i].first.id}',
+                                          ),
+                                          controller: controller,
+                                          index: i,
+                                          child: _SimpleVersePage(
+                                            group: _pages[i],
+                                            today: today,
+                                          ),
+                                        ),
                                       ),
-                                      controller: controller,
-                                      index: i,
-                                      child: _SimpleVersePage(
-                                        group: _pages[i],
-                                        today: today,
-                                      ),
-                                    ),
-                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-                Divider(height: 1, thickness: 1, color: Palette.line),
-                // The same spacing as every verse screen (D56).
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    VerseFrame.side,
-                    VerseFrame.controlsTop,
-                    VerseFrame.side,
-                    // The links' own 48 dp give the room below (D73).
-                    0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Previous, Listen, Next in one row (D73). Sanskrit
-                      // then the meaning; heard to the end counts as read.
-                      VerseControls(
-                        onPrev: hasPrev ? goPrev : null,
-                        onNext: hasNext ? goNext : null,
-                        listen: ListenButton(
-                          big: true,
-                          group: group,
-                          turn: _turn,
-                          // Today's verse plays on for 5 minutes, then
-                          // what Next shows (D101, replacing one verse,
-                          // D93); a list opened here stops at its own end.
-                          playOn: group.any((v) => v.id == today.id)
-                              ? const PlayOn(
-                                  chapterStops: false,
-                                  timer: ListenController.dailyTimer,
-                                )
-                              : PlayOn(
-                                  listEnd: scoped
-                                      ? (next) => !scope.contains(next.first.id)
-                                      : null,
-                                ),
-                        ),
+                    Divider(height: 1, thickness: 1, color: Palette.line),
+                    // The same spacing as every verse screen (D56).
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        VerseFrame.sideOf(context),
+                        VerseFrame.controlsTop,
+                        VerseFrame.sideOf(context),
+                        // The links' own 48 dp give the room below (D73).
+                        0,
                       ),
-                      // Chapters and Full view, one tap each, under
-                      // Listen (D23, D73).
-                      // They slide away while reading down (D73).
-                      _SimpleLinks(),
-                    ],
-                  ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Previous, Listen, Next in one row (D73). Sanskrit
+                          // then the meaning; heard to the end counts as read.
+                          VerseControls(
+                            onPrev: hasPrev ? goPrev : null,
+                            onNext: hasNext ? goNext : null,
+                            listen: ListenButton(
+                              big: true,
+                              group: group,
+                              turn: _turn,
+                              // Today's verse plays on for 5 minutes, then
+                              // what Next shows (D101, replacing one verse,
+                              // D93); a list opened here stops at its own end.
+                              playOn: group.any((v) => v.id == today.id)
+                                  ? const PlayOn(
+                                      chapterStops: false,
+                                      timer: ListenController.dailyTimer,
+                                    )
+                                  : PlayOn(
+                                      listEnd: scoped
+                                          ? (next) =>
+                                                !scope.contains(next.first.id)
+                                          : null,
+                                    ),
+                            ),
+                          ),
+                          // Chapters and Full view, one tap each, under
+                          // Listen (D23, D73).
+                          // They slide away while reading down (D73).
+                          _SimpleLinks(),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
@@ -408,7 +423,7 @@ class _SimpleVersePage extends StatelessWidget {
     final state = AppScope.state(context);
     final lang = AppScope.language(context);
     final verse = group.first;
-    final size = state.simpleTextSize;
+    final size = VerseFrame.sanskritOf(context);
     final isToday = group.any((v) => v.id == today.id);
     final id = context.verseLabel(group);
     final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
@@ -428,130 +443,135 @@ class _SimpleVersePage extends StatelessWidget {
     // The text fades out above the buttons, so it reads as "scroll for more"
     // rather than cut off.
     // Only while there is more below (D55).
-    return ScrollFade(
-      builder: (controller) => ListView(
-        controller: controller,
-        padding: const EdgeInsets.fromLTRB(
-          VerseFrame.side,
-          VerseFrame.gap,
-          VerseFrame.side,
-          12,
-        ),
-        children: [
-          VerseHeading(
-            trailing: isToday && state.continueFrom != null
-                ? _ContinueLink(id: state.continueFrom!)
-                : null,
-            // Today's verse, else the chapter it is in, as on the Full
-            // verse screen (D73).
-            label: isToday
-                ? l10n.todayLabel
-                : AppScope.library(context)
-                          .chapter(verse.chapter)
-                          ?.displayName(lang) ??
-                      l10n.chapterTitle(context.digits(verse.chapter)),
-            number: id,
-            size: size,
-            favouriteId: group.first.id,
-            // A full 48 dp star for elders, as on the verse screen (D55).
-            minNumberRow: 48,
+    return PagePicture(
+      verseId: verse.id,
+      child: ScrollFade(
+        builder: (controller) => ListView(
+          controller: controller,
+          padding: EdgeInsets.fromLTRB(
+            VerseFrame.sideOf(context),
+            VerseFrame.gap,
+            VerseFrame.sideOf(context),
+            12,
           ),
-          const SizedBox(height: VerseFrame.gap),
-          PictureArrows(
-            child: PictureCard(
-              motif: verse.pictureMotif,
-              seed: verse.id,
-              semanticLabel: l10n.pictureLabel(id),
-              borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
-              chapter: verse.chapter,
-            ),
-          ),
-          const SizedBox(height: VerseFrame.gap),
-          if (fallbackNote != null) ...[
-            Text(
-              fallbackNote,
-              style: TextStyle(
-                fontSize: VerseFrame.noteSize,
-                color: Palette.mutedSoft,
+          children: [
+            ...verseTop(
+              context,
+              heading: VerseHeading(
+                trailing: isToday && state.continueFrom != null
+                    ? _ContinueLink(id: state.continueFrom!)
+                    : null,
+                // Today's verse, else the chapter it is in, as on the Full
+                // verse screen (D73).
+                label: isToday
+                    ? l10n.todayLabel
+                    : AppScope.library(context)
+                              .chapter(verse.chapter)
+                              ?.displayName(lang) ??
+                          l10n.chapterTitle(context.digits(verse.chapter)),
+                number: id,
+                size: size,
+                favouriteId: group.first.id,
+                // A full 48 dp star for elders, as on the verse screen (D55).
+                minNumberRow: 48,
+              ),
+              picture: PictureArrows(
+                child: PictureCard(
+                  motif: verse.pictureMotif,
+                  seed: verse.id,
+                  semanticLabel: l10n.pictureLabel(id),
+                  borderRadius: BorderRadius.circular(VerseFrame.pictureRadius),
+                  chapter: verse.chapter,
+                ),
               ),
             ),
-            const SizedBox(height: 6),
-          ],
-          if (speaker != null) ...[
-            Text(
-              speaker,
+            if (fallbackNote != null) ...[
+              Text(
+                fallbackNote,
+                style: TextStyle(
+                  fontSize: VerseFrame.noteSize,
+                  color: Palette.mutedSoft,
+                ),
+              ),
+              const SizedBox(height: 6),
+            ],
+            if (speaker != null) ...[
+              Text(
+                speaker,
+                style: TextStyle(
+                  // Grows with A+ up to 1.3x, as on Full (D80, D83).
+                  fontSize:
+                      14 * (state.textScale < 1.3 ? state.textScale : 1.3),
+                  fontWeight: FontWeight.w600,
+                  color: Palette.saffron,
+                ),
+              ),
+              const SizedBox(height: 6),
+            ],
+            // The word being read lights up while Listen plays (D82).
+            SpokenText(
+              pieces: [
+                SpokenPiece(
+                  // The speaker is on its own line above (D83).
+                  speaker != null
+                      ? (meaning.text ?? '').replaceFirst(speakerPrefix, '')
+                      : meaning.text ?? l10n.noTranslationYet,
+                  plains: meaning.isEmpty ? null : plainsOf(group, lang),
+                ),
+              ],
+              lang: lang.name,
               style: TextStyle(
-                // Grows with A+ up to 1.3x, as on Full (D80, D83).
-                fontSize: 14 * (state.textScale < 1.3 ? state.textScale : 1.3),
-                fontWeight: FontWeight.w600,
-                color: Palette.saffron,
+                fontSize: VerseFrame.meaningOf(context),
+                height: VerseFrame.meaningHeight,
+                color: meaning.isEmpty ? Palette.muted : Palette.textBright,
               ),
             ),
-            const SizedBox(height: 6),
-          ],
-          // The word being read lights up while Listen plays (D82).
-          SpokenText(
-            pieces: [
-              SpokenPiece(
-                // The speaker is on its own line above (D83).
-                speaker != null
-                    ? (meaning.text ?? '').replaceFirst(speakerPrefix, '')
-                    : meaning.text ?? l10n.noTranslationYet,
-                plains: meaning.isEmpty ? null : plainsOf(group, lang),
+            TranslationCredit(text: meaning, fontSize: VerseFrame.noteSize),
+            if (sanskrit != null) ...[
+              const SizedBox(height: 16),
+              SanskritBlock(
+                sanskrit,
+                style: TextStyle(
+                  fontSize: VerseFrame.sanskritOf(context),
+                  height: VerseFrame.sanskritHeight,
+                  color: Palette.sanskrit,
+                  fontFamily: lang == ContentLanguage.bn
+                      ? bodyFontFor(lang)
+                      : titleFont,
+                ),
               ),
             ],
-            lang: lang.name,
-            style: TextStyle(
-              fontSize: VerseFrame.meaning(state),
-              height: VerseFrame.meaningHeight,
-              color: meaning.isEmpty ? Palette.muted : Palette.textBright,
-            ),
-          ),
-          TranslationCredit(text: meaning, fontSize: VerseFrame.noteSize),
-          if (sanskrit != null) ...[
-            const SizedBox(height: 16),
-            SanskritBlock(
-              sanskrit,
-              style: TextStyle(
-                fontSize: VerseFrame.sanskrit(state),
-                height: VerseFrame.sanskritHeight,
-                color: Palette.sanskrit,
-                fontFamily: lang == ContentLanguage.bn
-                    ? bodyFontFor(lang)
-                    : titleFont,
-              ),
-            ),
-          ],
-          // Goes to the passage's first verse (D44), so not shown on it.
-          if (verse.hasPassage &&
-              !group.any((v) => v.id == verse.passageStart)) ...[
-            const SizedBox(height: 8),
-            TextButton(
-              style: TextButton.styleFrom(
-                foregroundColor: Palette.teal,
-                minimumSize: const Size.fromHeight(48),
-                textStyle: TextStyle(
-                  fontFamily: bodyFontOf(context),
-                  fontSize: 17,
+            // Goes to the passage's first verse (D44), so not shown on it.
+            if (verse.hasPassage &&
+                !group.any((v) => v.id == verse.passageStart)) ...[
+              const SizedBox(height: 8),
+              TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: Palette.teal,
+                  minimumSize: const Size.fromHeight(48),
+                  textStyle: TextStyle(
+                    fontFamily: bodyFontOf(context),
+                    fontSize: 17,
+                  ),
+                ),
+                onPressed: () => TodayVerseCard.openPassage(context, verse),
+                child: Text(
+                  l10n.readFullPassage(
+                    context.digits(verse.passageStart!),
+                    context.digits(verse.passageEnd!),
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ),
-              onPressed: () => TodayVerseCard.openPassage(context, verse),
-              child: Text(
-                l10n.readFullPassage(
-                  context.digits(verse.passageStart!),
-                  context.digits(verse.passageEnd!),
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
+            ],
+            // Big text: Full view moves here (D68).
+            if (VerseFrame.linkAtEnd(context, whenShort: false)) ...[
+              const SizedBox(height: 8),
+              _toFullLink(context),
+            ],
+            const SizedBox(height: 24),
           ],
-          // Big text: Full view moves here (D68).
-          if (VerseFrame.linkAtEnd(context, whenShort: false)) ...[
-            const SizedBox(height: 8),
-            _toFullLink(context),
-          ],
-          const SizedBox(height: 24),
-        ],
+        ),
       ),
     );
   }

@@ -49,7 +49,7 @@ The bar at the bottom of the screen has three sections: **Daily verse**, **Read*
 and **Feelings**. The bar stays with you when you open a chapter, your Favourites
 or a verse. If you tap one of the sections there, the page closes and the app
 takes you to that section. You will not see the bar in Settings or on the pages
-that open from Settings.
+that open from Settings. On a tablet held sideways, the bar is at the left edge.
 
 ## Settings, in both views
 

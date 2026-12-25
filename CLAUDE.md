@@ -321,10 +321,12 @@ After the timer (D111, 25 Dec, his find on code 48): Listen tapped on the
 verse where the sleep timer stopped it after a finished verse plays the next
 verse with the same timer again; moved away, stopped mid-verse, nothing
 after, or switch off: the verse on screen. In-app button only.
-Tablet layout (D109, 25 Dec, NOT BUILT: do it in the release after code 49):
-from 840 dp wide, picture left and verse right, side bar, Chapters list beside
-its verses; upright, full-width picture; phones unchanged. Mock-ups in
-`design/tablet/`.
+Tablet layout (D109, 25 Dec, for the release after code 49): `ScreenShape`
+picks by window size. Sideways from 840 dp wide: picture left, verse right,
+side bar, Chapters and Feelings in two panes. Upright over 600 dp: full-width
+picture. Phones unchanged. Pictures centred on their subject by
+`lib/data/picture_crops.dart` (a new or changed picture needs a look there);
+test/tablet_test.dart.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

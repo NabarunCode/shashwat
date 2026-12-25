@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/models.dart';
+import '../data/verse_text.dart';
 import '../state/scope.dart';
 import '../theme.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/screen_shape.dart';
 import 'verse_screen.dart';
 
 /// One feeling and the verses chosen for it.
@@ -48,18 +50,36 @@ String feelingLabel(BuildContext context, String key) => switch (key) {
 };
 
 /// The Feelings tab, and the page "Hard day?" on Today opens.
-class FeelingsScreen extends StatelessWidget {
+///
+/// On a tablet held sideways (D109) the verses for the chosen feeling show
+/// beside the feelings.
+class FeelingsScreen extends StatefulWidget {
   const FeelingsScreen({super.key, this.asPage = false});
 
   /// True when pushed as its own page (with a back arrow).
   final bool asPage;
 
   @override
+  State<FeelingsScreen> createState() => _FeelingsScreenState();
+}
+
+class _FeelingsScreenState extends State<FeelingsScreen> {
+  /// The feeling open beside the list (D109).
+  Feeling _open = feelings.first;
+
+  /// Keeps the list's scroll when the tablet turns.
+  final _feelings = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
+    final asPage = widget.asPage;
     final l10n = context.l10n;
     final library = AppScope.library(context);
-    final list = ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+    final beside = ScreenShape.of(context) == ScreenShape.sideways;
+    final side = beside ? 16.0 : pageSide(context);
+    final Widget list = ListView(
+      key: _feelings,
+      padding: EdgeInsets.fromLTRB(side, beside ? 16 : 12, side, 24),
       children: [
         if (!asPage) ...[
           Text(
@@ -88,8 +108,11 @@ class FeelingsScreen extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Card(
+                  shape: beside && f == _open ? openShape() : null,
                   child: ListTile(
                     minTileHeight: 64,
+                    selected: beside && f == _open,
+                    selectedColor: Palette.text,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 4,
@@ -110,6 +133,8 @@ class FeelingsScreen extends StatelessWidget {
                     trailing: Icon(Icons.chevron_right, color: Palette.teal),
                     onTap: verses.isEmpty
                         ? null
+                        : beside
+                        ? () => setState(() => _open = f)
                         : () => openVerse(
                             context,
                             verses.first,
@@ -192,10 +217,94 @@ class FeelingsScreen extends StatelessWidget {
         ),
       ],
     );
-    if (!asPage) return list;
+    final body = beside
+        ? TwoPanes(
+            left: list,
+            right: _FeelingVerses(key: ValueKey(_open.key), feeling: _open),
+          )
+        : list;
+    if (!asPage) return body;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navFeelings)),
-      body: list,
+      body: body,
+    );
+  }
+}
+
+/// The verses for one feeling, whole, ready to read (D109). A tap opens the
+/// verse, and Next goes through the others.
+class _FeelingVerses extends StatelessWidget {
+  const _FeelingVerses({super.key, required this.feeling});
+  final Feeling feeling;
+
+  @override
+  Widget build(BuildContext context) {
+    final library = AppScope.library(context);
+    final lang = AppScope.language(context);
+    final label = feelingLabel(context, feeling.key);
+    final verses = [for (final id in feeling.verseIds) library.byId(id)]
+        .whereType<Verse>()
+        .toList();
+    return ListView(
+      primary: false,
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      children: [
+        PaneTitle(label),
+        const SizedBox(height: 14),
+        for (final v in verses)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                key: ValueKey('feeling-verse-${v.id}'),
+                onTap: () =>
+                    openVerse(context, v, within: verses, title: label),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              [
+                                context.verseLabel(library.groupOf(v)),
+                                ?library.chapter(v.chapter)?.displayName(lang),
+                              ].join(' · '),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Palette.teal,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              textForGroup(
+                                    library.groupOf(v),
+                                    TranslationMode.plain,
+                                    lang,
+                                  ).text ??
+                                  '',
+                              style: TextStyle(
+                                fontSize: 20,
+                                height: 1.5,
+                                color: Palette.textBright,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Icon(Icons.chevron_right, color: Palette.teal),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

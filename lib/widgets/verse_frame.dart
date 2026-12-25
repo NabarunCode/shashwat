@@ -8,6 +8,7 @@ import '../theme.dart';
 import 'l10n_ext.dart';
 import 'language_picker.dart';
 import 'reading_controls.dart';
+import 'screen_shape.dart';
 import 'swipe_effect.dart';
 
 /// One frame for every verse screen (D56, 12 Dec 2026): Simple home, Full's
@@ -37,6 +38,42 @@ abstract final class VerseFrame {
   /// The Sanskrit under it.
   static double sanskrit(AppState s) => s.simpleTextSize;
   static const sanskritHeight = 1.5;
+
+  // On a tablet (D109) the page has room: wider margins and larger text.
+  // Phones, and a pane no wider than a phone, keep the sizes above.
+  static ({double side, double meaning, double sanskrit}) _room(
+    BuildContext context,
+  ) {
+    final shape = ScreenShape.of(context);
+    final width = shape.tablet ? MediaQuery.sizeOf(context).width : 0.0;
+    return switch (shape) {
+      ScreenShape.upright when width >= 740 => (
+        side: 56,
+        meaning: 10,
+        sanskrit: 8,
+      ),
+      ScreenShape.upright => (side: 32, meaning: 4, sanskrit: 3),
+      ScreenShape.sideways when width >= 520 => (
+        side: 44,
+        meaning: 8,
+        sanskrit: 5,
+      ),
+      ScreenShape.sideways when width >= 420 => (
+        side: 24,
+        meaning: 3,
+        sanskrit: 2,
+      ),
+      _ => (side: side, meaning: 0, sanskrit: 0),
+    };
+  }
+
+  /// [side], [meaning], [sanskrit] and the heading's text size for the page
+  /// [context] is on, with a tablet's extra room (D109).
+  static double sideOf(BuildContext context) => _room(context).side;
+  static double meaningOf(BuildContext context) =>
+      meaning(AppScope.state(context)) + _room(context).meaning;
+  static double sanskritOf(BuildContext context) =>
+      sanskrit(AppScope.state(context)) + _room(context).sanskrit;
 
   /// Notes under the meaning (translation credit, fallback note).
   static const noteSize = 17.0;
@@ -84,10 +121,10 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       key: const ValueKey('home-header'),
-      padding: const EdgeInsets.fromLTRB(
-        VerseFrame.side,
+      padding: EdgeInsets.fromLTRB(
+        VerseFrame.sideOf(context),
         14,
-        VerseFrame.side,
+        VerseFrame.sideOf(context),
         0,
       ),
       child: Row(
@@ -207,8 +244,11 @@ class VerseSteps extends InheritedWidget {
 /// picture, so they never sit on the text. TalkBack skips them: the
 /// Previous and Next buttons under the verse say the same.
 class PictureArrows extends StatelessWidget {
-  const PictureArrows({super.key, required this.child});
+  const PictureArrows({super.key, required this.child, this.inset = 0});
   final Widget child;
+
+  /// Room between the arrows and the picture's sides.
+  final double inset;
 
   static const target = 48.0;
 
@@ -217,7 +257,10 @@ class PictureArrows extends StatelessWidget {
     final steps = VerseSteps.of(context);
     // No arrows where the picture slot folds away at big text (D68): they
     // would land on the text.
-    if (steps == null || VerseFrame.compact(context)) return child;
+    final sideways = ScreenShape.of(context) == ScreenShape.sideways;
+    if (steps == null || (VerseFrame.compact(context) && !sideways)) {
+      return child;
+    }
     Widget arrow(bool next, VoidCallback? onTap) => onTap == null
         ? const SizedBox.shrink()
         : GestureDetector(
@@ -249,7 +292,7 @@ class PictureArrows extends StatelessWidget {
       children: [
         child,
         Positioned(
-          left: 0,
+          left: inset,
           top: 0,
           bottom: 0,
           child: ExcludeSemantics(
@@ -257,7 +300,7 @@ class PictureArrows extends StatelessWidget {
           ),
         ),
         Positioned(
-          right: 0,
+          right: inset,
           top: 0,
           bottom: 0,
           child: ExcludeSemantics(

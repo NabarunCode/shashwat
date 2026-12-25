@@ -12,11 +12,18 @@ import '../theme.dart';
 import '../widgets/choice_row.dart';
 import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/screen_shape.dart';
 import '../widgets/verse_frame.dart';
 import 'full_home.dart';
 import 'verse_screen.dart';
 
-/// Read tab: the 18 chapters, then the verses of one chapter.
+/// What the right pane of Chapters shows on a tablet held sideways (D109):
+/// a chapter's number, 0 for Favourites, or null for the chapter the reader
+/// is in.
+final openPane = ValueNotifier<int?>(null);
+
+/// Read tab: the 18 chapters, then the verses of one chapter. On a tablet
+/// held sideways both at once: chapters on the left, verses on the right.
 class ReadTab extends StatefulWidget {
   const ReadTab({super.key, this.initialQuery = ''});
   final String initialQuery;
@@ -43,6 +50,29 @@ class _ReadTabState extends State<ReadTab> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    openPane.value = null;
+    openPane.addListener(_reveal);
+  }
+
+  /// The chapter picked from the wheel may be far down the list.
+  void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final row = _openRow.currentContext;
+    if (!mounted || row == null) return;
+    final box = row.findRenderObject()!;
+    final position = Scrollable.of(row).position;
+    for (final p in [
+      ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+    ]) {
+      position.ensureVisible(box, alignmentPolicy: p);
+    }
+  });
+
+  final _openRow = GlobalKey();
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Build the search index in the background as the page opens (D86).
@@ -52,12 +82,50 @@ class _ReadTabState extends State<ReadTab> {
 
   @override
   void dispose() {
+    openPane.removeListener(_reveal);
     _query.dispose();
     super.dispose();
   }
 
+  /// Keeps the chapters, their scroll and the search when the tablet turns.
+  final _chapters = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
+    if (ScreenShape.of(context) != ScreenShape.sideways) {
+      return KeyedSubtree(key: _chapters, child: _list(context, null));
+    }
+    return ValueListenableBuilder<int?>(
+      valueListenable: openPane,
+      builder: (context, picked, _) {
+        final library = AppScope.library(context);
+        final last = AppScope.state(context).lastVerseId;
+        final open =
+            picked ?? (last == null ? null : library.byId(last))?.chapter ?? 1;
+        final chapter = library.chapter(open);
+        return TwoPanes(
+          left: KeyedSubtree(key: _chapters, child: _list(context, open)),
+          right: open == 0 || chapter == null
+              ? _Favourites(
+                  key: const ValueKey('pane-favourites'),
+                  title: PaneTitle(context.l10n.favourites),
+                )
+              : _ChapterVerses(
+                  // A new chapter starts at its top.
+                  key: ValueKey('pane-$open'),
+                  chapter: chapter,
+                  title: PaneTitle(
+                    chapter.displayName(AppScope.language(context)),
+                  ),
+                ),
+        );
+      },
+    );
+  }
+
+  /// The chapters. [open] is the one shown beside them (D109); null when a
+  /// tap opens the chapter's own page.
+  Widget _list(BuildContext context, int? open) {
     final l10n = context.l10n;
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
@@ -73,10 +141,19 @@ class _ReadTabState extends State<ReadTab> {
     final results = searching ? _resultsFor(lang) : const <Verse>[];
     return ListView.separated(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      // Beside a chapter all 18 rows are kept, so the open one can be
+      // brought into view.
+      scrollCacheExtent: open == null
+          ? null
+          : const ScrollCacheExtent.pixels(3000),
+      padding: EdgeInsets.symmetric(
+        vertical: 8,
+        horizontal: open == null ? pageSide(context, phone: 0) : 0,
+      ),
       itemCount: (searching ? results.length : library.chapters.length) + 1,
-      separatorBuilder: (_, i) =>
-          i == 0 ? const SizedBox.shrink() : const Divider(indent: 72),
+      separatorBuilder: (_, i) => i == 0 || (open != null && !searching)
+          ? const SizedBox.shrink()
+          : const Divider(indent: 72),
       itemBuilder: (context, i) {
         if (i == 0) {
           return Padding(
@@ -121,6 +198,7 @@ class _ReadTabState extends State<ReadTab> {
                   const SizedBox(height: 10),
                   Card(
                     margin: EdgeInsets.zero,
+                    shape: open == 0 ? openShape() : null,
                     child: ListTile(
                       leading: Icon(Icons.star_rounded, color: Palette.saffron),
                       title: Text(
@@ -133,11 +211,13 @@ class _ReadTabState extends State<ReadTab> {
                         ),
                         style: TextStyle(color: Palette.muted, fontSize: 15),
                       ),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const FavouritesScreen(),
-                        ),
-                      ),
+                      onTap: open != null
+                          ? () => openPane.value = 0
+                          : () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const FavouritesScreen(),
+                              ),
+                            ),
                     ),
                   ),
                 ],
@@ -156,7 +236,7 @@ class _ReadTabState extends State<ReadTab> {
           );
         }
         final c = library.chapters[i - 1];
-        return ListTile(
+        final row = ListTile(
           key: ValueKey('chapter-${c.number}'),
           leading: CircleAvatar(
             backgroundColor: Palette.surface,
@@ -186,9 +266,25 @@ class _ReadTabState extends State<ReadTab> {
             style: TextStyle(color: Palette.muted, height: 1.35, fontSize: 15),
           ),
           minVerticalPadding: 12,
-          onTap: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => ChapterScreen(chapter: c))),
+          onTap: open != null
+              ? () => openPane.value = c.number
+              : () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => ChapterScreen(chapter: c)),
+                ),
+        );
+        if (open == null) return row;
+        final shown = open == c.number;
+        return Padding(
+          key: shown ? _openRow : null,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Semantics(
+            selected: shown,
+            child: Material(
+              color: shown ? Palette.surface : Colors.transparent,
+              shape: shown ? openShape() : null,
+              child: row,
+            ),
+          ),
         );
       },
     );
@@ -200,6 +296,51 @@ class ChapterScreen extends StatelessWidget {
   final Chapter chapter;
 
   @override
+  Widget build(BuildContext context) => _ListPage(
+    title: chapter.displayName(AppScope.language(context)),
+    body: _ChapterVerses(chapter: chapter),
+  );
+}
+
+/// A list on a page of its own, under its title. Full view keeps its bar on
+/// every reading screen (D52), at the side on a tablet held sideways (D109).
+class _ListPage extends StatelessWidget {
+  const _ListPage({required this.title, required this.body});
+  final String title;
+  final Widget body;
+
+  @override
+  Widget build(BuildContext context) {
+    final full = AppScope.state(context).mode == AppMode.full;
+    final sideways = ScreenShape.of(context) == ScreenShape.sideways;
+    final page = Scaffold(
+      appBar: AppBar(title: Text(title)),
+      bottomNavigationBar: full && !sideways
+          ? const HidingNavBar(child: FullNavBar(closesRoute: true))
+          : null,
+      body: body,
+    );
+    return AutoHideLinks(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (full && sideways) const FullSideBar(closesRoute: true),
+          Expanded(key: const ValueKey('list-page'), child: page),
+        ],
+      ),
+    );
+  }
+}
+
+/// A chapter's verses, headed by its summary and "Listen to this chapter".
+class _ChapterVerses extends StatelessWidget {
+  const _ChapterVerses({super.key, required this.chapter, this.title});
+  final Chapter chapter;
+
+  /// Its name above the summary, where no page bar shows it (D109).
+  final Widget? title;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final library = AppScope.library(context);
@@ -208,79 +349,82 @@ class ChapterScreen extends StatelessWidget {
       chapter.number,
       wisdomOnly: AppScope.state(context).wisdomOnly,
     );
+    if (verses.isEmpty) return _EmptyList(l10n.chapterNotBundled);
     // One row per linked group (D10, D29).
     final rows = groupPages(library, verses).map((g) => g.first).toList();
     final read = AppScope.state(context).readVerses;
-    return AutoHideLinks(
-      child: Scaffold(
-        appBar: AppBar(title: Text(chapter.displayName(lang))),
-        // Full view keeps its bar on every reading screen (D52).
-        bottomNavigationBar: AppScope.state(context).mode == AppMode.full
-            ? const HidingNavBar(child: FullNavBar(closesRoute: true))
-            : null,
-        body: verses.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(
-                    l10n.chapterNotBundled,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Palette.muted, fontSize: 16),
+    return ListView.separated(
+      primary: title == null ? null : false,
+      padding: EdgeInsets.symmetric(
+        horizontal: title == null ? pageSide(context, phone: 0) : 24,
+      ),
+      itemCount: rows.length + 1,
+      separatorBuilder: (_, i) =>
+          i == 0 ? const SizedBox.shrink() : const Divider(),
+      itemBuilder: (context, j) {
+        // The chapter summary and verse count head the list (D45).
+        if (j == 0) {
+          final note = chapterNote(chapter.number, lang);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ?title,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                child: Text(
+                  [
+                    ?note,
+                    // On the Wisdom path, "69 of 72 verses", as the
+                    // chapter list says (D80, review M11).
+                    verses.length < chapter.verseCount
+                        ? l10n.chapterVersesOf(
+                            context.digits(verses.length),
+                            context.digits(chapter.verseCount),
+                          )
+                        : l10n.chapterVerses(
+                            context.digits(chapter.verseCount),
+                          ),
+                  ].join('\n'),
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: 1.4,
+                    color: Palette.muted,
                   ),
                 ),
-              )
-            : ListView.separated(
-                itemCount: rows.length + 1,
-                separatorBuilder: (_, i) =>
-                    i == 0 ? const SizedBox.shrink() : const Divider(),
-                itemBuilder: (context, j) {
-                  // The chapter summary and verse count head the list (D45).
-                  if (j == 0) {
-                    final note = chapterNote(chapter.number, lang);
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                          child: Text(
-                            [
-                              ?note,
-                              // On the Wisdom path, "69 of 72 verses", as the
-                              // chapter list says (D80, review M11).
-                              verses.length < chapter.verseCount
-                                  ? l10n.chapterVersesOf(
-                                      context.digits(verses.length),
-                                      context.digits(chapter.verseCount),
-                                    )
-                                  : l10n.chapterVerses(
-                                      context.digits(chapter.verseCount),
-                                    ),
-                            ].join('\n'),
-                            style: TextStyle(
-                              fontSize: 16,
-                              height: 1.4,
-                              color: Palette.muted,
-                            ),
-                          ),
-                        ),
-                        // Plays the chapter verse after verse (D93).
-                        _ListenToChapter(verses: verses),
-                      ],
-                    );
-                  }
-                  final i = j - 1;
-                  return VerseListTile(
-                    verse: rows[i],
-                    read: read.contains(rows[i].id),
-                    // Next runs on into the next chapter, as in Simple view (D46);
-                    // the header names the chapter of the verse on screen.
-                    onTap: () => openVerse(context, rows[i]),
-                  );
-                },
               ),
-      ),
+              // Plays the chapter verse after verse (D93).
+              _ListenToChapter(verses: verses),
+            ],
+          );
+        }
+        final i = j - 1;
+        return VerseListTile(
+          verse: rows[i],
+          read: read.contains(rows[i].id),
+          // Next runs on into the next chapter, as in Simple view (D46);
+          // the header names the chapter of the verse on screen.
+          onTap: () => openVerse(context, rows[i]),
+        );
+      },
     );
   }
+}
+
+class _EmptyList extends StatelessWidget {
+  const _EmptyList(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: TextStyle(color: Palette.muted, fontSize: 16),
+      ),
+    ),
+  );
 }
 
 /// One verse in a list: its number, the meaning in the chosen language
@@ -492,7 +636,11 @@ class VerseListTile extends StatelessWidget {
         meaning ?? sanskrit,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 16, height: 1.35, color: Palette.text),
+        style: TextStyle(
+          fontSize: ScreenShape.of(context).tablet ? 18 : 16,
+          height: 1.35,
+          color: Palette.text,
+        ),
       ),
       subtitle: meaning == null || sanskrit.isEmpty
           ? null
@@ -515,9 +663,20 @@ class VerseListTile extends StatelessWidget {
   }
 }
 
-/// The verses the person starred, in book order.
 class FavouritesScreen extends StatelessWidget {
   const FavouritesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      _ListPage(title: context.l10n.favourites, body: const _Favourites());
+}
+
+/// The verses the person starred, in book order.
+class _Favourites extends StatelessWidget {
+  const _Favourites({super.key, this.title});
+
+  /// As on [_ChapterVerses].
+  final Widget? title;
 
   @override
   Widget build(BuildContext context) {
@@ -530,40 +689,29 @@ class FavouritesScreen extends StatelessWidget {
       library,
       library.verses.where((v) => ids.contains(v.id)).toList(),
     ).map((g) => g.first).toList();
-    return AutoHideLinks(
-      child: Scaffold(
-        appBar: AppBar(title: Text(l10n.favourites)),
-        // Full view keeps its bar on every reading screen (D52).
-        bottomNavigationBar: AppScope.state(context).mode == AppMode.full
-            ? const HidingNavBar(child: FullNavBar(closesRoute: true))
-            : null,
-        body: verses.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(
-                    l10n.favouritesEmpty,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Palette.muted, fontSize: 16),
-                  ),
-                ),
-              )
-            : ListView.separated(
-                itemCount: verses.length,
-                separatorBuilder: (_, _) => const Divider(),
-                itemBuilder: (context, i) => VerseListTile(
-                  verse: verses[i],
-                  showStar: false,
-                  read: state.readVerses.contains(verses[i].id),
-                  onTap: () => openVerse(
-                    context,
-                    verses[i],
-                    within: verses,
-                    title: l10n.favourites,
-                  ),
-                ),
-              ),
+    if (verses.isEmpty) return _EmptyList(l10n.favouritesEmpty);
+    final head = title == null ? 0 : 1;
+    return ListView.separated(
+      primary: title == null ? null : false,
+      padding: EdgeInsets.symmetric(
+        horizontal: title == null ? pageSide(context, phone: 0) : 24,
       ),
+      itemCount: verses.length + head,
+      separatorBuilder: (_, i) =>
+          i < head ? const SizedBox.shrink() : const Divider(),
+      itemBuilder: (context, i) => i < head
+          ? title!
+          : VerseListTile(
+              verse: verses[i - head],
+              showStar: false,
+              read: state.readVerses.contains(verses[i - head].id),
+              onTap: () => openVerse(
+                context,
+                verses[i - head],
+                within: verses,
+                title: l10n.favourites,
+              ),
+            ),
     );
   }
 }

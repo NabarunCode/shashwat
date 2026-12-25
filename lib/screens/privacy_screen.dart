@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../widgets/info_section.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/screen_shape.dart';
 
 /// The privacy policy, inside the app and readable offline. Google Play
 /// asks for a policy link or text in the app itself, even when an app
@@ -18,7 +19,12 @@ class PrivacyScreen extends StatelessWidget {
       // Selectable, so any line can be copied.
       body: SelectionArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: EdgeInsets.fromLTRB(
+            pageSide(context),
+            8,
+            pageSide(context),
+            24,
+          ),
           children: [
             InfoSection(l10n.privacyIntroTitle, l10n.privacyIntroBody),
             InfoSection(l10n.privacyCollectTitle, l10n.privacyCollectBody),

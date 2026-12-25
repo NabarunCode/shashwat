@@ -4,7 +4,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/picture_crops.dart';
 import '../theme.dart';
+import 'screen_shape.dart';
 import 'swipe_effect.dart';
 
 /// Full-bleed pictures (D63). The verse's own bundled picture runs edge to
@@ -66,6 +68,17 @@ class Bleed {
   static double upscale(Size band, int imageW, int imageH, double dpr) =>
       math.max(band.width * dpr / imageW, band.height * dpr / imageH);
 
+  /// On a tablet held sideways the picture has its own half (D109). Its
+  /// sharp part is at most this tall for the half's width, so a tall half
+  /// never cuts the 2:1 picture down to a sliver; its sky fills the rest.
+  static const paneAspect = 0.92;
+
+  /// Height of the sharp picture in a half of [pane] size.
+  static double paneBand(Size pane, int imageH, double dpr) => math.min(
+    pane.height,
+    math.min(pane.width * paneAspect, imageH * maxUpscale / dpr),
+  );
+
   /// Soft copy of the picture behind everything, this strong.
   static const glowAlpha = 0.6;
 
@@ -91,6 +104,9 @@ class Bleed {
 
 class BleedController extends ChangeNotifier {
   final Set<_RenderWindow> _windows = {};
+
+  /// The half of the screen the pictures have to themselves (D109).
+  _RenderPane? _pane;
   void repaint() => notifyListeners();
   void _add(_RenderWindow w) {
     _windows.add(w);
@@ -232,6 +248,14 @@ class _BleedWindowState extends State<BleedWindow> {
     controller: Bleed.maybeOf(context),
     full: fullImage,
     soft: softImage,
+    // Phones show the chapter murals at the size they had there before the
+    // sharper tablet copies came (D109).
+    phoneHeight:
+        widget.asset.contains('/murals/') && !ScreenShape.of(context).tablet
+        ? 512
+        : null,
+    crop: ScreenShape.of(context).tablet ? pictureCrop(widget.asset) : 0,
+    fullWidth: ScreenShape.of(context) == ScreenShape.upright,
     scroll: Scrollable.maybeOf(context)?.position,
   );
 }
@@ -242,9 +266,15 @@ class _Window extends LeafRenderObjectWidget {
     required this.full,
     required this.soft,
     required this.scroll,
+    required this.phoneHeight,
+    required this.crop,
+    required this.fullWidth,
   });
   final BleedController? controller;
   final ui.Image? full, soft;
+  final int? phoneHeight;
+  final double crop;
+  final bool fullWidth;
   final ScrollPosition? scroll;
 
   @override
@@ -252,6 +282,9 @@ class _Window extends LeafRenderObjectWidget {
     ..controller = controller
     ..full = full
     ..soft = soft
+    ..phoneHeight = phoneHeight
+    ..crop = crop
+    ..fullWidth = fullWidth
     ..scroll = scroll;
 
   @override
@@ -259,6 +292,9 @@ class _Window extends LeafRenderObjectWidget {
     ..controller = controller
     ..full = full
     ..soft = soft
+    ..phoneHeight = phoneHeight
+    ..crop = crop
+    ..fullWidth = fullWidth
     ..scroll = scroll;
 }
 
@@ -286,9 +322,20 @@ class _RenderWindow extends RenderBox {
 
   ScrollPosition? scroll;
 
+  /// The picture counts as this many pixels tall (and twice as wide) for
+  /// [Bleed.maxUpscale]; null: its own size.
+  int? phoneHeight;
+
+  /// Where its subject stands (see [pictureCrop]).
+  double crop = 0;
+
+  /// The text under it has the page's full width (an upright tablet).
+  bool fullWidth = false;
+
   // The faded sharp band, baked once (see [_bake]).
   ui.Image? _baked;
   Object? _bakedFor;
+  Object? _paneFor;
   Size? _lastBand;
 
   /// [full] drawn to fill a [band]-sized box, its bottom (and top and
@@ -301,10 +348,11 @@ class _RenderWindow extends RenderBox {
     required bool topFade,
     required bool sideFade,
   }) {
+    _paneFor = null;
     final key = (full, band, dpr, topFade, sideFade);
     final last = _lastBand;
     _lastBand = band;
-    if (_baked != null && key != _bakedFor) {
+    if (_baked != null && _bakedFor != null && key != _bakedFor) {
       final (f, b, d, t, s) =
           _bakedFor! as (ui.Image, Size, double, bool, bool);
       // Mid-slide the page shrinks a little (SwipePageEffect), so the band
@@ -332,7 +380,7 @@ class _RenderWindow extends RenderBox {
       rect: rect,
       image: full,
       fit: BoxFit.cover,
-      alignment: const Alignment(0, 0.25),
+      alignment: Alignment(crop, 0.25),
       filterQuality: FilterQuality.medium,
     );
     void mask(Alignment from, Alignment to, double edge, double length) {
@@ -372,6 +420,65 @@ class _RenderWindow extends RenderBox {
     return _baked!;
   }
 
+  /// The picture for its own half of the screen (D109), [pane] in size: the
+  /// sharp picture stands at the bottom, and its top edge, stretched soft,
+  /// goes on above it as sky. Baked once, like [_bake].
+  ui.Image _bakePane(ui.Image full, ui.Image soft, Size pane, double dpr) {
+    final key = (full, soft, pane, dpr, crop);
+    if (_baked != null && key == _paneFor) return _baked!;
+    final h = Bleed.paneBand(pane, full.height, dpr);
+    final band = Rect.fromLTWH(0, pane.height - h, pane.width, h);
+    final recorder = ui.PictureRecorder();
+    final c = Canvas(recorder)..scale(dpr);
+    if (band.top > 0) {
+      // The part of the picture that shows, as a share of its width.
+      final share = math.min(1.0, pane.width / h * full.height / full.width);
+      final left = (1 - share) * (crop + 1) / 2;
+      // Its top edge, two soft rows, over the space above and under the
+      // picture's fade.
+      c.drawImageRect(
+        soft,
+        Rect.fromLTWH(left * soft.width, 0, share * soft.width, 2),
+        Rect.fromLTWH(0, 0, pane.width, band.top + h * 0.2),
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+    }
+    c.saveLayer(band, Paint());
+    paintImage(
+      canvas: c,
+      rect: band,
+      image: full,
+      fit: BoxFit.cover,
+      alignment: Alignment(crop, 0.25),
+      filterQuality: FilterQuality.medium,
+    );
+    if (band.top > 0) {
+      c.drawRect(
+        band,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0x00000000), Color(0xFF000000)],
+            stops: [0, 0.16],
+          ).createShader(band),
+      );
+    }
+    c.restore();
+    final picture = recorder.endRecording();
+    _baked?.dispose();
+    _baked = picture.toImageSync(
+      math.max(1, (pane.width * dpr).round()),
+      math.max(1, (pane.height * dpr).round()),
+    );
+    picture.dispose();
+    _bakedFor = null;
+    _paneFor = key;
+    Bleed.debugBakes++;
+    return _baked!;
+  }
+
   @override
   void dispose() {
     _baked?.dispose();
@@ -388,6 +495,66 @@ class _RenderWindow extends RenderBox {
   @override
   void detach() {
     _controller?._remove(this);
+    super.detach();
+  }
+
+  @override
+  bool get sizedByParent => true;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) => constraints.biggest;
+
+  @override
+  void performLayout() => _controller?.repaint();
+}
+
+/// The place the pictures have to themselves on a tablet held sideways
+/// (D109); the backdrop paints them there.
+class BleedPane extends LeafRenderObjectWidget {
+  const BleedPane({super.key});
+
+  @override
+  // ignore: library_private_types_in_public_api
+  _RenderPane createRenderObject(BuildContext context) =>
+      _RenderPane()..controller = Bleed.maybeOf(context);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    // ignore: library_private_types_in_public_api
+    _RenderPane renderObject,
+  ) => renderObject.controller = Bleed.maybeOf(context);
+}
+
+class _RenderPane extends RenderBox {
+  BleedController? _controller;
+  set controller(BleedController? c) {
+    if (c == _controller) return;
+    if (attached) _leave();
+    _controller = c;
+    if (attached) _join();
+  }
+
+  void _join() {
+    _controller?._pane = this;
+    _controller?.repaint();
+  }
+
+  void _leave() {
+    if (_controller?._pane != this) return;
+    _controller!._pane = null;
+    _controller!.repaint();
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _join();
+  }
+
+  @override
+  void detach() {
+    _leave();
     super.detach();
   }
 
@@ -468,7 +635,10 @@ class _RenderBleed extends RenderBox {
     canvas.translate(offset.dx, offset.dy);
     final screen = Offset.zero & size;
     canvas.drawRect(screen, Paint()..color = ground);
-    if (enabled) {
+    final pane = controller._pane;
+    if (enabled && pane != null && pane.attached && pane.hasSize) {
+      _paintPane(canvas, pane);
+    } else if (enabled) {
       // Pages lie like sheets (D81): the one further right is on top. Paint
       // them left to right, each only up to where the next one begins, so
       // nothing is drawn twice and the sheet on top hides the one below.
@@ -500,6 +670,92 @@ class _RenderBleed extends RenderBox {
         _maybePaint(canvas, ws[i], screen);
         canvas.restore();
       }
+    }
+    canvas.restore();
+  }
+
+  /// The pictures on a tablet held sideways (D109): each in the left half,
+  /// at the place its page has in the right half, so picture and text turn
+  /// as one. They lie on top of one another like the pages (D81).
+  void _paintPane(Canvas canvas, _RenderPane pane) {
+    final Rect half;
+    try {
+      half = MatrixUtils.transformRect(
+        pane.getTransformTo(this),
+        Offset.zero & pane.size,
+      );
+    } catch (_) {
+      return; // On another route.
+    }
+    final box = Rect.fromLTRB(half.left, 0, half.right, size.height);
+    final pageWidth = size.width - half.right;
+    if (box.isEmpty || pageWidth <= 0) return;
+    final lefts = <_RenderWindow, double>{};
+    for (final w in controller._windows) {
+      if (w._full == null || w._soft == null) continue;
+      final l = _pageLeft(w);
+      if (l == null) continue;
+      // [_pageLeft] is for a page as wide as the screen.
+      final share = (l + size.width / 2 - half.right) / pageWidth - 0.5;
+      if (share > -1 && share < 1) lefts[w] = box.left + share * box.width;
+    }
+    final ws = lefts.keys.toList()
+      ..sort((a, b) => lefts[a]!.compareTo(lefts[b]!));
+    Bleed.debugPaintedWidth = 0;
+    Bleed.debugPaintedPages = 0;
+    canvas.save();
+    canvas.clipRect(box);
+    for (var i = 0; i < ws.length; i++) {
+      final w = ws[i];
+      final left = lefts[w]!;
+      final right = i + 1 < ws.length
+          ? math.min(lefts[ws[i + 1]]!, box.right)
+          : box.right;
+      final shown = Rect.fromLTRB(
+        math.max(left, box.left),
+        0,
+        right,
+        size.height,
+      );
+      if (shown.width <= 0) continue;
+      Bleed.debugPaintedPages++;
+      Bleed.debugPaintedWidth += shown.width;
+      final baked = w._bakePane(w._full!, w._soft!, box.size, dpr);
+      canvas.save();
+      canvas.clipRect(shown);
+      canvas.drawImageRect(
+        baked,
+        Offset.zero & Size(baked.width.toDouble(), baked.height.toDouble()),
+        Rect.fromLTWH(
+          (left * dpr).roundToDouble() / dpr,
+          0,
+          baked.width / dpr,
+          baked.height / dpr,
+        ),
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      if (i + 1 < ws.length && right < box.right) {
+        // The soft shadow of the picture laid on top (D81).
+        final edge = Rect.fromLTRB(
+          right - swipeShadowWidth,
+          0,
+          right,
+          size.height,
+        );
+        canvas.drawRect(
+          edge,
+          Paint()
+            ..shader = LinearGradient(
+              colors: dark
+                  ? const [Color(0x00000000), Color(0x80000000)]
+                  : const [Color(0x00000000), Color(0x47000000)],
+            ).createShader(edge),
+        );
+      }
+      canvas.restore();
+    }
+    if (dark && ws.isNotEmpty) {
+      canvas.drawRect(box, Paint()..color = const Color(0x26000000));
     }
     canvas.restore();
   }
@@ -560,8 +816,8 @@ class _RenderBleed extends RenderBox {
     final sz = Bleed.band(
       pageWidth: page.width,
       needed: needed,
-      imageW: full.width,
-      imageH: full.height,
+      imageW: w.phoneHeight == null ? full.width : w.phoneHeight! * 2,
+      imageH: w.phoneHeight ?? full.height,
       dpr: dpr,
     );
     final h = sz.height;
@@ -677,6 +933,28 @@ class _RenderBleed extends RenderBox {
                 .storage,
           ),
       );
+    }
+
+    // On an upright tablet the text has the full width (D109): the ground
+    // rises softly over the picture's foot and covers the rest of the page.
+    if (w.fullWidth) {
+      const rise = 44.0;
+      final top = r.bottom - rise;
+      final solid = ground.withValues(alpha: Bleed.cardAlpha(dark));
+      final under = Rect.fromLTRB(page.left, top, page.right, page.bottom);
+      if (under.height > 0) {
+        canvas.drawRect(
+          under,
+          Paint()
+            ..shader = ui.Gradient.linear(
+              Offset(0, top),
+              Offset(0, r.bottom + 8),
+              [ground.withValues(alpha: 0), solid],
+            ),
+        );
+      }
+      canvas.restore();
+      return;
     }
 
     // Reading card: moves with the text.

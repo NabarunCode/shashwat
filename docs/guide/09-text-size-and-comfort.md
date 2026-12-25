@@ -39,10 +39,22 @@ at night. The picture you share with others is always dark, whatever you choose
 here.
 
 ## On a tablet, or with the phone on its side
-Very long lines are tiring to read. On a wide screen the text therefore stays in a
-column of comfortable width in the middle.
+On a big tablet the app uses the whole screen.
 
-<img src="../../test/goldens/simple-en-dark-tablet7.png" width="330" alt="A verse on a 7 inch tablet">
+- **Held sideways**, the picture is on the left and the verse on the right, with
+  the full Sanskrit open. You can swipe on either side. In Full view the bar with
+  Daily verse, Read and Feelings is at the left edge.
+- **Chapters and Feelings** show the list on the left. Tap a chapter or a feeling
+  and its verses appear beside it.
+- **Held upright**, the picture runs across the top and the verse is below it.
+
+Turn the tablet whenever you like: you stay on the same verse.
+
+<img src="../../test/goldens/simple-en-light-wide10.png" width="640" alt="A verse on a 10 inch tablet held sideways">
+
+A 7 inch tablet held upright looks like a large phone. If you turn a phone on its
+side, the text stays in a column in the middle, because very long lines are tiring
+to read.
 
 ## If you find it hard to see, hold or follow the screen
 - **TalkBack**, the Android feature that reads the screen aloud, finds a spoken name

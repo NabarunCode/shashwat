@@ -32,7 +32,8 @@ Between the meaning and the buttons you will also find:
   or "Arjuna said:". This happens on 60 verses.
 - **The Sanskrit verse.** The app shows its first line. Tap **Show full verse** to
   open the rest, and **Show less** to close it again. The app remembers which you
-  prefer and does the same on every verse.
+  prefer and does the same on every verse. On a big tablet the whole verse is
+  always open.
 - **Read the full passage.** This link opens the verse together with the verses
   around it that belong to the same thought. [Lesson 7](07-chapters-and-paths.md)
   explains passages.

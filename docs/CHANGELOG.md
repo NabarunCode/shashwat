@@ -13,11 +13,13 @@ new", English, India). Rules (D32):
 - If a build is skipped on Play, the notes to paste are every entry since
   the last code uploaded.
 
-Last code live on Play: **45** (1.1.71, public since 24 Dec 2026). Update this
+Last code live on Play: **48** (1.1.77, public since 25 Dec 2026). Update this
 line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- On a big tablet the app now fills the whole screen: held sideways, the picture is on the left and the verse on the right.
+- On a tablet, Chapters and Feelings show the list and its verses side by side.
 
 ## 1.1.81 (code 49), 25 Dec 2026
 - After the sleep timer ends, Listen goes on to the next verse instead of repeating the last one.
