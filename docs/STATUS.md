@@ -22,11 +22,11 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   **Code 49** (1.1.81, main 4b9db6b) is built; its notes cover everything since 48.
 
 ## Known issues (moved to the next release by Nabarun, 25 Dec)
-- Android 13 test phone, code 49's changes (run 51803390472): pulling out the
-  headphones just as the verse changes left the sound on in 11 of 12 tries,
-  and swiping the app away did not stop Listen. Both passed on code 48
-  (c535ac3). Being compared on both versions to find whether PR 117 is the
-  cause. Not in the public notes.
+- Android 13 test phone, run 51803390472 on a9ac29a: once, pulling out the
+  headphones as the verse changed left the sound on (11 of 12), and swiping
+  the app away did not stop Listen. The rerun passed both, and so did the
+  same test on code 48 (run 51808796043), so it was not reproduced. Not a
+  confirmed fault; watch for it in the next player runs.
 
 ## In progress
 - For code 49: Listen after the sleep timer goes on to the next verse (D111),
