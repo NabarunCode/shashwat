@@ -1985,3 +1985,17 @@ choice in the setting that is already there, not a new switch.
   the old choice. A running "Download all" goes on with the new choice; a
   paused one goes back to its first line, as its percentage counted other files.
 - Tests: test/listen_meaning_only_test.dart. Not verified on a real phone.
+
+### D105. The header stays readable while the page scrolls (25 Dec 2026)
+Seen on a test phone while checking D100: as a long verse moves up, the
+picture slid behind "Shashwat" and the date with nothing between them, and
+the title fell to 2.7:1 contrast in dark mode. It could happen before with a
+scroll by hand; since D100 every long verse scrolls there by itself.
+- The soft ground behind the header and verse heading (D63) used to shrink
+  away with the heading. It now never gets shorter than the fixed header.
+- At rest nothing changes: the pictures in test/goldens are the same.
+- Cost: one plain gradient while the page is scrolled, which was already
+  drawn at rest; no new widget, layer or picture (test/perf_test.dart).
+- test/header_over_picture_test.dart measures the title against what is
+  behind it, 12 dp at a time, on Simple, Full's Daily verse and the verse
+  screen, light and dark: at least 4.5:1 everywhere.

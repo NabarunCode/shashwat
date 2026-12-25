@@ -297,6 +297,8 @@ Every verse lights up in all three languages (D103): the 13 Bengali ones
 Whisper could not time come from `tools/audio/word_times/second_pass.py`; a
 test fails if any verse has no times. Anything left out of a batch is logged
 in docs/STATUS.md as open work.
+Header stays readable while the page scrolls (D105, 25 Dec): the soft
+ground behind it never gets shorter than the header; nothing changes at rest.
 Listen can leave the Sanskrit out (D104, 25 Dec): third choice "Off, meaning
 only" under Settings > Sanskrit reading (Spoken stays the default); then no
 Sanskrit is played or downloaded, 1 s between pages when playing on; the text

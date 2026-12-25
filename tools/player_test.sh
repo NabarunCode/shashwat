@@ -607,6 +607,18 @@ if [ "$PART" = continuous ]; then
   fi
   EXTRA_PREFS=''
 fi
+# A verse longer than the screen, app in front (D100): pictures every 3 s,
+# to see the page move up softly with the word being read. For looking at,
+# not a pass or fail: the meaning's place depends on the voice.
+if [ "$PART" = continuous ]; then
+  EXTRA_PREFS='    <boolean name="flutter.listen_continuously" value="true" />
+    <long name="flutter.text_step" value="2" />'
+  if listen_and_leave "long verse" 1.26; then
+    adb shell am start -n $PKG/.MainActivity > /dev/null
+    for i in $(seq -w 1 50); do shot "long-$i"; sleep 2; done
+    say "note long verse: 50 pictures taken, on $(verse_shown)"
+  fi
+fi
 # A film of the longest title, with Next pressed, to see it on a phone.
 if [ "$PART" = buttons ] && listen_and_leave "film" 11.33; then
   open_shade

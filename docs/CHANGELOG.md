@@ -19,6 +19,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
 - New choice in Settings, under Sanskrit reading: "Off, meaning only". Listen then reads just the meaning.
+- The name at the top stays easy to read while a long page scrolls over its picture.
 
 ## 1.1.74 (code 46), 25 Dec 2026
 - On a long verse, the page now moves with the voice, so the word being read stays in view.
