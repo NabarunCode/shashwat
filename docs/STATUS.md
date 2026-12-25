@@ -36,11 +36,12 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   and the name sits beside the verse number on the picture (D110). Approved by
   Nabarun on 25 Dec. Not verified in WhatsApp or Facebook on a real phone.
 - For the release after code 49: the layout for 10 and 11-inch tablets (D109),
-  built, waiting for Nabarun's OK on the pictures. Not tried on a real tablet.
+  approved by Nabarun and merged on 25 Dec (PR 123). Not tried on a real tablet.
 - Tablet pictures for the Play Store (25 Dec), made by
   `tools/store/screens_test.dart`: the 7-inch ones and the new banner went to
   Google for review on 25 Dec with code 49 (closed test);
-  the 10-inch ones are taken again after D109.
+  the eight 10-inch ones are taken again from the D109 layout and go on Play
+  with the release after code 49.
 - New Play Store screenshots from the current app (25 Dec): eight pictures
   made with `tools/store/`, and new listing text (`store/listing.md`), both
   approved by Nabarun. **Live** on the public Store page since 25 Dec (checked

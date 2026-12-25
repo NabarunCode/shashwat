@@ -137,7 +137,18 @@ void screens(Device device) {
   }
 
   Future<void> tab(WidgetTester t, int i) async {
-    await t.tap(find.byType(NavigationDestination).at(i));
+    // The bar along the bottom, or down the side of a tablet held sideways.
+    final bottom = find.byType(NavigationDestination);
+    await t.tap(
+      bottom.evaluate().isNotEmpty
+          ? bottom.at(i)
+          : find
+                .descendant(
+                  of: find.byType(NavigationRail),
+                  matching: find.byType(Icon),
+                )
+                .at(i),
+    );
     await t.pumpAndSettle();
   }
 
@@ -218,12 +229,14 @@ void screens(Device device) {
     await snap(t, '${folder}7-chapters');
   });
 
-  // The last link is cut in half on a tablet on its side: seven pictures there.
-  if (folder == 'tablet10/') return;
   testWidgets('${folder}8 the Sanskrit', (t) async {
     await start(t, reader('simple', '10.41'));
-    await t.tap(find.text('Show full verse'));
-    await t.pumpAndSettle();
+    // A tablet held sideways always shows it.
+    final show = find.text('Show full verse');
+    if (show.evaluate().isNotEmpty) {
+      await t.tap(show);
+      await t.pumpAndSettle();
+    }
     await snap(t, '${folder}8-sanskrit');
   });
 }
