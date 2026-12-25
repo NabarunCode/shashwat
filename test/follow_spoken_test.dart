@@ -16,6 +16,7 @@ import 'package:shashwat/audio/word_times.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/verse_text.dart';
 import 'package:shashwat/screens/verse_screen.dart';
+import 'package:shashwat/widgets/follow_spoken.dart';
 import 'package:shashwat/widgets/scroll_fade.dart';
 import 'package:shashwat/widgets/spoken_text.dart';
 
@@ -225,17 +226,82 @@ void main() {
       }
     });
 
-    testWidgets('the page rests between glides', (t) async {
+    // Nabarun, 25 Dec 2026: "It jerks a lot." The first version moved the
+    // page 316 dp in 0.45 s, 1,855 dp a second at its fastest.
+    testWidgets('the page moves softly: about a line at a time, no jerk', (
+      t,
+    ) async {
       await open(t);
-      final stops = <double>{0};
-      final lines = <double>{};
+      final line = _wordRect(t, words.first)!.height;
+      final at = <double>[];
       for (final w in words) {
-        await say(t, w);
-        stops.add(_scroll(t).pixels.roundToDouble());
-        lines.add((_wordRect(t, w)!.top + _scroll(t).pixels).roundToDouble());
+        listen.spokenWord.value = w;
+        for (var ms = _spokenFor(w).inMilliseconds; ms > 0; ms -= 16) {
+          await t.pump(const Duration(milliseconds: 16));
+          at.add(_scroll(t).pixels);
+        }
       }
-      expect(stops.length, greaterThan(1));
-      expect(stops.length, lessThan(lines.length / 2));
+      expect(at.last, greaterThan(line * 2));
+      var fastest = 0.0;
+      var kick = 0.0;
+      var still = 0;
+      double? before;
+      // Speed over 4 frames, and how much it changes from one to the next.
+      for (var i = 4; i < at.length; i += 4) {
+        final v = (at[i] - at[i - 4]) / 0.064;
+        expect(v, greaterThanOrEqualTo(0), reason: 'moved back');
+        if (v > fastest) fastest = v;
+        final change = (v - (before ?? 0)).abs();
+        if (change > kick) kick = change;
+        if (v == 0) still++;
+        before = v;
+      }
+      expect(fastest, lessThan(line * 3), reason: 'dp a second');
+      expect(kick, lessThan(line), reason: 'sudden change of speed');
+      // Most of the time the text rests.
+      expect(still / (at.length / 4), greaterThan(0.6));
+    });
+
+    test('a move asked for during another carries on at its speed', () {
+      final a = SoftMove(
+        from: 0,
+        to: 40,
+        speed: 0,
+        push: 0,
+        seconds: 1.4,
+        pixel: 0.001,
+      )..x(0.7);
+      expect(a.speedNow, greaterThan(40));
+      final b = SoftMove(
+        from: 20,
+        to: 80,
+        speed: a.speedNow,
+        push: a.pushNow,
+        seconds: 1.4,
+        pixel: 0.001,
+      );
+      expect(b.dx(0), closeTo(a.speedNow, 0.001));
+      var last = 20.0;
+      for (var s = 0.0; s <= 1.4; s += 0.016) {
+        expect(b.x(s), greaterThanOrEqualTo(last));
+        last = b.x(s);
+      }
+      expect(b.x(1.4), 80);
+      expect(b.dx(1.4), 0);
+    });
+
+    testWidgets('a button on the page works while the page moves', (t) async {
+      await open(t);
+      listen.spokenWord.value = words.last;
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 200));
+      final p = _scroll(t);
+      expect(p.isScrollingNotifier.value, isTrue);
+      expect(
+        (p as ScrollPositionWithSingleContext).activity!.shouldIgnorePointer,
+        isFalse,
+      );
+      await t.pumpAndSettle();
     });
 
     testWidgets('nothing moves under a resting finger', (t) async {
@@ -313,7 +379,7 @@ void main() {
       expect(_scroll(t).pixels, 100);
     });
 
-    testWidgets('Remove animations: straight there, no glide', (t) async {
+    testWidgets('Remove animations: straight there, no movement', (t) async {
       t.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
       addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -325,7 +391,7 @@ void main() {
       expect(_wordRect(t, words.last)!.bottom, lessThan(_window(t).bottom));
     });
 
-    testWidgets('a glide only scrolls: the page is not rebuilt (D86)', (
+    testWidgets('a move only scrolls: the page is not rebuilt (D86)', (
       t,
     ) async {
       await open(t);
@@ -387,7 +453,7 @@ void main() {
     }
 
     Future<void> settle(WidgetTester t) async {
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 300));
       }
     }

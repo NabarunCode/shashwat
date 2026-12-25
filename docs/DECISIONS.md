@@ -1875,10 +1875,15 @@ words went on lighting up (D82) below the visible part and the page never
 moved: "How do I see it?" Checked on main: at his phone's size, 1.26 to 1.30
 in Bengali in Full view, 23 of 71 words were read off screen; the same in both
 views and all three languages, worse at bigger text.
-- When the word being read comes within two lines of the bottom (less on a
-  small screen with big text), the page glides up in 450 ms so its line sits
-  about a third down. One glide every few lines, not one per line, so the text
-  rests while it is read. With "Remove animations" it goes there at once.
+- Once the line being read is past the middle of the page (55% down), the page
+  moves up with the voice about one line at a time, each move taking 1.4 s and
+  starting and ending softly, with rest in between. It stops when the end of
+  the meaning is in view. With "Remove animations" it goes there at once.
+- The first version moved a third of the page in 450 ms every few lines.
+  Nabarun on its video, 25 Dec: "It jerks a lot. Can you make it better,
+  maybe?" On 1.26 to 1.30 in Bengali its top speed was 1,855 dp a second; now
+  60. A move asked for during another carries on at its speed, so there is no
+  kink, and the page moves by whole screen pixels, so letters keep their shape.
 - The reader's hand wins: nothing moves while a finger is on the page or for 2
   seconds after a scroll by hand, and then the page stays where the reader put
   it until the word being read is on the screen again, the next meaning
@@ -1888,11 +1893,12 @@ views and all three languages, worse at bigger text.
   Full view's bar are unchanged.
 - It follows the lit word, so it does nothing where no word is lit: during the
   Sanskrit and on another translation (Faithful, 1922).
-- Speed (D86): a few sums per word; a glide is a plain scroll and rebuilds
+- Speed (D86): a few sums per word; a move is a plain scroll and rebuilds
   neither the page nor the meaning.
 - Checks: test/follow_spoken_test.dart reads every word of long passages at the
   voice's own pace and measures that it is on screen (18 of 18 failed before);
-  also hand scrolling, a resting finger, resume, screen off, the next page.
+  also top speed and sudden changes of speed, hand scrolling, a resting finger,
+  resume, screen off, the next page. Not measured on a real phone.
 
 ### D101. The daily verse plays on for 5 minutes (24 Dec 2026)
 Nabarun, 24 Dec: testers open on the Daily verse and never meet continuous

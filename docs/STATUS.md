@@ -24,8 +24,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
 
 ## In progress
 - For the release after code 45: the page follows the word Listen reads
-  (D100, Nabarun's find of 24 Dec on code 45); PR open, waiting for his OK
-  on the pictures (project files listen-follow/). Not verified on a real
+  (D100, Nabarun's find of 24 Dec on code 45); PR open, movement made
+  softer after he found it jerky (25 Dec), waiting for his OK on the new video
+  (project files listen-follow/). Not verified on a real
   phone yet. Same PR: word times for the 13 Bengali verses that had none
   (D103), so all 701 light up in each language.
 - For the update after code 45: the Daily verse plays on for 5 minutes

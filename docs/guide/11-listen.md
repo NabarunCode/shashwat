@@ -38,8 +38,8 @@ orange. The words that have not been read yet look slightly paler, so you can
 always see how far the voice has come. Words are not highlighted while the
 Sanskrit is being read.
 
-If the meaning is longer than the screen, the page moves up by itself every few
-lines, so the word you are hearing stays in view. You can still scroll by hand at
+If the meaning is longer than the screen, the page moves up gently by itself,
+about a line at a time, so the word you are hearing stays in view. You can still scroll by hand at
 any time. The page then stays where you put it, and moves with the voice again
 once the highlighted word is back on the screen, when the next meaning begins, or
 when you pause and tap Resume.

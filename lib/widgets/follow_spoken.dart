@@ -8,11 +8,11 @@ import '../audio/listen_controller.dart';
 import '../audio/word_times.dart';
 import 'swipe_effect.dart';
 
-/// Keeps the word Listen is reading on the screen (D100, 24 Dec 2026): when
-/// it comes near the bottom of a verse longer than the screen, the page
-/// glides up so its line sits about a third down, with the next lines in
-/// view. One glide every few lines, not one per line, so the text rests
-/// while it is read.
+/// Keeps the word Listen is reading on the screen (D100, 24 Dec 2026): once
+/// the voice is past the middle of the page, the page moves up with it, about
+/// a line at a time, each move starting and ending softly (Nabarun, 25 Dec:
+/// the first version moved a third of the page at once and felt jerky). It
+/// stops as soon as the end of the meaning is in view.
 ///
 /// The reader's hand always wins. Nothing moves while a finger is on the
 /// page, and after a scroll by hand the page stays where the reader put it
@@ -32,8 +32,15 @@ class FollowSpoken extends StatefulWidget {
   final ScrollController controller;
   final Widget child;
 
-  /// How long a glide takes.
-  static const duration = Duration(milliseconds: 450);
+  /// How long a move of about a line takes.
+  static const lineMove = Duration(milliseconds: 1400);
+
+  /// How long a longer move takes: back to the word from far away.
+  static const farMove = Duration(milliseconds: 1400);
+
+  /// Where the line being read stays, as a part of the page's height: past
+  /// this, the page moves.
+  static const restAt = 0.55;
 
   /// Rest after the last scroll by hand before the page may move again.
   static const handRest = Duration(seconds: 2);
@@ -69,8 +76,8 @@ class FollowSpokenState extends State<FollowSpoken> {
   /// is scrolled so far away that the list has let go of it.
   bool Function(SpokenWord)? _shows;
 
-  /// Where the glide under way ends.
-  double? _goal;
+  /// The move under way.
+  _Drift? _drift;
   bool _queued = false;
 
   @override
@@ -163,7 +170,7 @@ class FollowSpokenState extends State<FollowSpoken> {
     if (box == null || word == null || !box.attached) {
       // Scrolled so far below the meaning that the list let go of it: go
       // back up, and the word reports itself as it comes into view.
-      if (!_byHand) _glide(p, p.minScrollExtent);
+      if (!_byHand) _move(p, p.minScrollExtent, FollowSpoken.farMove);
       return;
     }
     final top = RenderAbstractViewport.of(box)
@@ -179,37 +186,59 @@ class FollowSpokenState extends State<FollowSpoken> {
       if (from < 0 || from + line > view) return;
       _byHand = false;
     }
-    // Judged from where a glide under way will rest, not from midway.
-    final at = _goal ?? p.pixels;
-    if (top >= at && top + line <= at + view - room) return;
-    final above = math.min(view * 0.3, math.max(0.0, (view - line) / 2));
-    _glide(p, top - above);
+    // Judged from where a move under way will rest, not from midway.
+    final at = _drift?.goal ?? p.pixels;
+    // Where the meaning's last line stands at the bottom of the page. Near
+    // the end there is less left to show, so less room is needed.
+    final end = RenderAbstractViewport.of(box).getOffsetToReveal(box, 1).offset;
+    final left = math.max(0.0, end + view - (top + line));
+    final need = math.min(room, left + room / 5);
+    if (top < at || top + line > at + view - need) {
+      // Out of sight, or about to be: bring it to its place.
+      final above = math.min(view * 0.3, math.max(0.0, (view - line) / 2));
+      _move(p, top - above, FollowSpoken.farMove);
+      return;
+    }
+    // In sight: along with the voice, never more than a line and a half at a
+    // time, and no further than the end of the meaning needs. Less than half
+    // a line is only words of one line differing in height.
+    final to = math.min(
+      math.min(top - view * FollowSpoken.restAt, end + room / 2),
+      at + line * 1.5,
+    );
+    if (to - at > line / 2) _move(p, to, FollowSpoken.lineMove);
   }
 
-  void _glide(ScrollPosition p, double to) {
-    final goal = to.clamp(p.minScrollExtent, p.maxScrollExtent);
-    if ((goal - (_goal ?? p.pixels)).abs() < 1) return;
+  void _move(ScrollPosition p, double to, Duration time) {
+    // Whole screen pixels, so the lines of text keep their shape on the way.
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final goal =
+        (to.clamp(p.minScrollExtent, p.maxScrollExtent) * dpr).round() / dpr;
+    if ((goal - (_drift?.goal ?? p.pixels)).abs() < 1) return;
     if (reduceMotion(context)) {
       p.jumpTo(goal);
       return;
     }
-    _goal = goal;
-    unawaited(
-      p
-          .animateTo(
-            goal,
-            duration: FollowSpoken.duration,
-            curve: Curves.easeInOutCubic,
-          )
-          // Also when a finger stops it on the way.
-          .whenComplete(() {
-            if (_goal == goal) _goal = null;
-          }),
+    if (p is! ScrollPositionWithSingleContext) return;
+    // A move asked for during another carries on at its speed: no kink.
+    final path = SoftMove(
+      from: p.pixels,
+      to: goal,
+      speed: _drift?.path.speedNow ?? 0,
+      push: _drift?.path.pushNow ?? 0,
+      seconds: time.inMilliseconds / 1000,
+      pixel: 1 / dpr,
     );
+    late final _Drift drift;
+    drift = _Drift(p, path, p.context.vsync, goal, () {
+      if (_drift == drift) _drift = null;
+    });
+    p.beginActivity(drift);
+    _drift = drift;
   }
 
   /// The page is being scrolled by the reader: finger, fling, mouse or
-  /// TalkBack. Our own glides have no user direction.
+  /// TalkBack. Our own moves have no user direction.
   bool _onScroll(ScrollNotification n) {
     if (n.metrics.axis != Axis.vertical) return false;
     final hand =
@@ -246,4 +275,93 @@ class _FollowScope extends InheritedWidget {
   final FollowSpokenState state;
   @override
   bool updateShouldNotify(_FollowScope old) => old.state != state;
+}
+
+/// From one place to another with no sudden change of speed or push: starts
+/// at the speed the page already has, ends at rest (the smoothest such path,
+/// a fifth-power curve).
+@visibleForTesting
+class SoftMove extends Simulation {
+  SoftMove({
+    required this.from,
+    required this.to,
+    required double speed,
+    required double push,
+    required this.seconds,
+    required this.pixel,
+  }) : _v = speed * seconds,
+       _a = push * seconds * seconds / 2 {
+    final d = to - from;
+    _c3 = 10 * d - 6 * _v - 3 * _a;
+    _c4 = -15 * d + 8 * _v + 3 * _a;
+    _c5 = 6 * d - 3 * _v - _a;
+  }
+
+  final double from;
+  final double to;
+  final double seconds;
+
+  /// Size of one screen pixel.
+  final double pixel;
+  final double _v;
+  final double _a;
+  late final double _c3;
+  late final double _c4;
+  late final double _c5;
+  double _last = 0;
+
+  /// Speed and push at the frame last drawn.
+  double get speedNow => dx(_last);
+  double get pushNow {
+    final s = _last / seconds;
+    if (s >= 1) return 0;
+    return (2 * _a + s * (6 * _c3 + s * (12 * _c4 + s * 20 * _c5))) /
+        (seconds * seconds);
+  }
+
+  @override
+  double x(double time) {
+    _last = time;
+    final s = time / seconds;
+    if (s >= 1) return to;
+    final x = from + s * (_v + s * (_a + s * (_c3 + s * (_c4 + s * _c5))));
+    return (x / pixel).round() * pixel;
+  }
+
+  @override
+  double dx(double time) {
+    final s = time / seconds;
+    if (s >= 1) return 0;
+    return (_v + s * (2 * _a + s * (3 * _c3 + s * (4 * _c4 + s * 5 * _c5)))) /
+        seconds;
+  }
+
+  @override
+  bool isDone(double time) => time >= seconds;
+}
+
+/// The page moving by itself. Buttons on it still work meanwhile, and a
+/// touch stops it, as it stops a fling.
+class _Drift extends BallisticScrollActivity {
+  _Drift(
+    ScrollActivityDelegate page,
+    this.path,
+    TickerProvider vsync,
+    this.goal,
+    this.onEnd,
+  ) : super(page, path, vsync, false);
+
+  final SoftMove path;
+  final double goal;
+  final VoidCallback onEnd;
+
+  /// The list learning its own length on the way is no reason to stop.
+  @override
+  void applyNewDimensions() {}
+
+  @override
+  void dispose() {
+    onEnd();
+    super.dispose();
+  }
 }

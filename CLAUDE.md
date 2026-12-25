@@ -280,8 +280,9 @@ One-time switch-on (D99, 24 Dec): the first open of the version after
 code 44 sets "Listen continuously" back to on for everyone (saved value
 `listen_on_reset`); Simple view stays on its day while Listen plays past
 midnight.
-The page follows the word being read (D100): when it nears the bottom of a
-long verse the page glides up, every few lines; a scroll by hand always wins.
+The page follows the word being read (D100): on a long verse the page moves up
+softly, about a line at a time (never a big jump: "It jerks a lot", 25 Dec); a
+scroll by hand always wins.
 `lib/widgets/follow_spoken.dart`, test/follow_spoken_test.dart.
 Daily verse plays on (D101, 24 Dec): with the switch on, Listen on the
 Daily verse and Simple's today plays on for 5 minutes into what Next
