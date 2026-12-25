@@ -359,6 +359,7 @@
   "sanskritAudio": "Sanskrit reading",
   "sanskritSpoken": "Spoken",
   "sanskritChant": "Chanted",
+  "sanskritOff": "Off, meaning only",
   "bedOn": "Soft background sound",
   "bedOnHint": "Plays quietly under the voice.",
   "bedVolume": "Background volume",
@@ -415,6 +416,8 @@
       }
     }
   },
+  "downloadAllSizeMeaning": "{language}, about {size}",
+  "@downloadAllSizeMeaning": {"placeholders": {"language": {"type": "String"}, "size": {"type": "String"}}},
   "downloadAllSize": "{language} + Sanskrit, about {size}",
   "@downloadAllSize": {
     "placeholders": {

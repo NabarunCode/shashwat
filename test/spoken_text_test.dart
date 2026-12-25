@@ -140,35 +140,45 @@ void main() {
     Palette.isDark = true;
   });
 
-  test('Listen follows the words of the meaning file only', () async {
-    final tmp = Directory.systemTemp.createTempSync('spoken');
-    addTearDown(() => tmp.deleteSync(recursive: true));
-    final files = serverFiles(['sa-spoken/02/2.47.opus', 'en/02/2.47.opus']);
-    final bytes = files['en/02/2.47.opus']!.length;
-    final backend = _TimedBackend();
-    final listen = ListenController(
-      store: AudioStore(root: tmp, fetcher: FakeFetcher(files)),
-      backend: backend,
-      chapterVerseIds: (_) => ['2.47'],
-      wordTimes: WordTimes.parse('{"en": {"2.47": [$bytes, 20, 50, 90]}}'),
+  // Also when the meaning is the first and only file (D104).
+  for (final voice in SanskritVoice.values) {
+    test(
+      'Listen follows the words of the meaning file only (${voice.name})',
+      () async {
+        final tmp = Directory.systemTemp.createTempSync('spoken');
+        addTearDown(() => tmp.deleteSync(recursive: true));
+        final files = serverFiles([
+          'sa-spoken/02/2.47.opus',
+          'sa-chant/02/2.47.opus',
+          'en/02/2.47.opus',
+        ]);
+        final bytes = files['en/02/2.47.opus']!.length;
+        final backend = _TimedBackend();
+        final listen = ListenController(
+          store: AudioStore(root: tmp, fetcher: FakeFetcher(files)),
+          backend: backend,
+          chapterVerseIds: (_) => ['2.47'],
+          wordTimes: WordTimes.parse('{"en": {"2.47": [$bytes, 20, 50, 90]}}'),
+        );
+        final seen = <SpokenWord?>[];
+        listen.spokenWord.addListener(() => seen.add(listen.spokenWord.value));
+        final played = listen.toggle(
+          [verse('2.47')],
+          lang: ContentLanguage.en,
+          settings: _Settings()..sanskritVoice = voice,
+        );
+        // FakeBackend reports every item at once: the meaning file is last.
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        backend.at(600);
+        await Future<void>.delayed(Duration.zero);
+        expect(listen.spokenWord.value, const SpokenWord('2.47', 'en', 1));
+        await listen.stop();
+        await played.catchError((_) {});
+        expect(listen.spokenWord.value, isNull);
+        expect(seen, contains(const SpokenWord('2.47', 'en', 1)));
+      },
     );
-    final seen = <SpokenWord?>[];
-    listen.spokenWord.addListener(() => seen.add(listen.spokenWord.value));
-    final played = listen.toggle(
-      [verse('2.47')],
-      lang: ContentLanguage.en,
-      settings: _Settings(),
-    );
-    // FakeBackend reports every item at once: the meaning file is last.
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    backend.at(600);
-    await Future<void>.delayed(Duration.zero);
-    expect(listen.spokenWord.value, const SpokenWord('2.47', 'en', 1));
-    await listen.stop();
-    await played.catchError((_) {});
-    expect(listen.spokenWord.value, isNull);
-    expect(seen, contains(const SpokenWord('2.47', 'en', 1)));
-  });
+  }
 }
 
 class _Settings implements ListenSettings {

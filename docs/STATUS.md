@@ -23,6 +23,9 @@ https://play.google.com/apps/testing/in.shashwat.gita
   three production steps green on 23 Dec.
 
 ## In progress
+- For the release after the one with D100 to D103: "Off, meaning only" under
+  Sanskrit reading, so Listen reads just the meaning (D104). Waiting for
+  Nabarun's OK on the Settings pictures. Not verified on a real phone.
 - For the release after code 45: the page follows the word Listen reads
   (D100, Nabarun's find of 24 Dec on code 45); movement made
   softer after he found it jerky, and locked by him on 25 Dec (PR 110). Not verified on a real

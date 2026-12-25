@@ -672,7 +672,14 @@ class _ListenToChapter extends StatelessWidget {
                       final bytes = snap.data;
                       if (bytes == null) return const SizedBox.shrink();
                       final minutes =
-                          (listen.estimate(bytes, verses.length).inSeconds / 60)
+                          (listen
+                                      .estimate(
+                                        bytes,
+                                        verses.length,
+                                        state.sanskritVoice,
+                                      )
+                                      .inSeconds /
+                                  60)
                               .ceil();
                       final mb = bytes / (1024 * 1024);
                       final size = mb < 10

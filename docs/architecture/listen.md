@@ -44,7 +44,7 @@ from Hugging Face straight to Cloudflare.
 3. Read the manifest: the copy on the phone; the server is asked at most
    once a day (D74), or at once when the page has files the copy lacks.
 4. The page's files, per verse: Sanskrit (spoken by default, chant if
-   chosen), then the meaning in the app language. Files the manifest doesn't
+   chosen, none if switched off, D104), then the meaning in the app language. Files the manifest doesn't
    list yet (a set still uploading) are left out.
 5. Any file not on the phone (or with an old checksum) is downloaded:
    signed URL, size and checksum compared with the manifest, written to
@@ -52,7 +52,8 @@ from Hugging Face straight to Cloudflare.
 6. Nothing on the phone and no connection: "Connect once to get this
    chapter's audio. Reading still works."
 7. Play: Sanskrit, 0.5 s, meaning, 0.5 s, next verse... On a grouped page
-   the verse being read is marked. The background track plays under it if
+   the verse being read is marked. With the Sanskrit off, 1 s comes between
+   pages when playing on (D104). The background track plays under it if
    one exists and is switched on.
 8. Meanwhile, the rest of the chapter downloads quietly in the same voice
    and language, as one chapter pack per set (D74): 2 requests, not one per

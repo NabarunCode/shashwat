@@ -525,6 +525,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sanskritChant => 'सस्वर पाठ';
 
   @override
+  String get sanskritOff => 'बंद, केवल अर्थ';
+
+  @override
   String get bedOn => 'हल्की पृष्ठभूमि ध्वनि';
 
   @override
@@ -603,6 +606,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String shareTitle(String id) {
     return 'भगवद्गीता $id';
+  }
+
+  @override
+  String downloadAllSizeMeaning(String language, String size) {
+    return '$language, लगभग $size';
   }
 
   @override

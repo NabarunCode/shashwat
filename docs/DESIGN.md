@@ -156,10 +156,10 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 │         + one line: skip 3 days → every other day; after 7 days → stops
 │     permission refused: switch stays off + one saffron line
 ├── Light or dark: Phone · Dark · Light
-├── Sanskrit reading: Spoken · Chanted   (D39, D42; Spoken default)
+├── Sanskrit reading: Spoken · Chanted · Off, meaning only   (D39, D42, D104; Spoken default)
 ├── Listen continuously [switch]   (D93; on by default, D98)
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
-├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" / "Wi-Fi only." + space used;
+├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" (Sanskrit off: "{language}, about ...", D104) / "Wi-Fi only." + space used;
 │     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop)
 ├── Reading mode: Simple · Full            (returns to the new home; also on home)
 ├── Reading path: Every verse · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
@@ -512,7 +512,9 @@ copy in `docs/design/audio-plan.html`)
   "Getting audio" stops it (D77).
 - Plays the Sanskrit (Aryan's spoken reading by default, Vagdhenu chant
   if chosen in Settings, D39) then the meaning (Indic Parler for English and
-  Hindi; Nabarun's own cloned voice for Bengali, D40).
+  Hindi; Nabarun's own cloned voice for Bengali, D40). With Sanskrit
+  reading "Off, meaning only" just the meaning is read and downloaded, with
+  1 s between pages when playing on (D104).
 - Offline with nothing downloaded: "Connect once to get this chapter's
   audio. Reading still works."
 - Settings: "Download all audio" (Wi-Fi only unless Advanced allows mobile

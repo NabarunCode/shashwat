@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- New choice in Settings, under Sanskrit reading: "Off, meaning only". Listen then reads just the meaning.
 - On a long verse, the page now moves with the voice, so the word being read stays in view.
 - 13 more Bengali verses light up word by word.
 - The verse of the day plays on for 5 minutes. Tap the moon for 10, 15, 30 minutes or an hour.

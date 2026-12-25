@@ -87,7 +87,9 @@ recordings of all the verses in one go.
 Some things are good to know before you start:
 - **It downloads one language and one Sanskrit voice**, the ones you have chosen at
   that moment. If you change the language or the Sanskrit voice later, you need to
-  download that set too. The one you already have stays on your phone.
+  download that set too. The one you already have stays on your phone. If Sanskrit
+  reading is set to **Off, meaning only**, only your language is downloaded, which
+  needs less space.
 - **It uses Wi-Fi only**, unless you have allowed mobile data. Without Wi-Fi you will
   see "Connect to Wi-Fi to download all audio."
 - **It works only while the app is running.** If you close the app before it is

@@ -169,13 +169,14 @@ void main() {
         // ignore: avoid_print
         print(
           'TIMING first tap ${lang.name}/${voice.name}: $ms ms '
-          '(manifest + 2 verse files, 400 ms first byte)',
+          '(manifest + the verse\'s files, 400 ms first byte)',
         );
         expect(ms, lessThan(2500));
         // The background track (234 KB) joins once it is on the phone.
         await Future<void>.delayed(const Duration(milliseconds: 2500));
+        // Only the meaning with the Sanskrit off (D104).
         expect(order(backend), [
-          '${sanskritSet(voice)}/02/2.47.opus',
+          if (voice != SanskritVoice.off) '${sanskritSet(voice)}/02/2.47.opus',
           '${lang.name}/02/2.47.opus',
         ]);
         expect(backend.bed?.path, endsWith('bed/tanpura.opus'));
