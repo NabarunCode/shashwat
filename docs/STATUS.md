@@ -14,7 +14,7 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 (not opened from here; public status as reported in the project chat).
 
 <!-- build:latest -->
-- **Latest build: code 49** (1.1.81, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
+- **Latest build: code 50** (1.1.84, 25 Dec 2026). Built and not uploaded yet (upload the .aab by hand); testers get it after Google's review.
 <!-- /build:latest -->
 - **Live on Play: code 48** (1.1.77). Checked 25 Dec, 15:33 UTC: the public
   page is dated 25 Dec and its "What's new" lists the changes of code 48; the

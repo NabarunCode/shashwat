@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.84 (code 50), 25 Dec 2026
 - On a big tablet the app now fills the whole screen: held sideways, the picture is on the left and the verse on the right.
 - On a tablet, Chapters and Feelings show the list and its verses side by side.
 - New Bengali recordings, with a pause at every comma and calmer sentence endings.
