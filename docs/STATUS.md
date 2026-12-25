@@ -21,11 +21,14 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   page itself shows no version number. The build line above is written by
   the build itself, before upload, so it always says "not uploaded yet".
 - Codes 46 and 47 were skipped. **Code 49** (1.1.81, main 4b9db6b) is on the
-  closed test and on Nabarun's phone (his word, 25 Dec 17:44 UTC); Production
-  not submitted yet. Player tests on 4b9db6b all passed (run 51810557329).
+  closed test and on Nabarun's phone (his word, 25 Dec 17:44 UTC). It stays
+  on the closed test and will NOT go to Production (his call, 17:58 UTC). Player tests on 4b9db6b all passed (run 51810557329).
   The one-verse Bengali trial (1.44) is live and checked by him on 49.
-- **Next release:** notes start after code 49; PR 123 (tablet layout) is
-  already merged for it.
+- **Next release: code 50, for the closed test and then Production.** Its
+  contents: PR 123 (tablet layout, merged) and a Bengali audio change still to
+  be built (new recordings get their own place that only 50 and later read).
+  Not built yet. Notes: since 49 for the closed test, and since 48 for
+  Production, because the public goes straight from 48 to 50.
 
 ## Known issues (moved to the next release by Nabarun, 25 Dec)
 - Android 13 test phone, run 51803390472 on a9ac29a: once, pulling out the
