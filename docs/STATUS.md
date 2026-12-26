@@ -41,8 +41,9 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - For the release after code 50: three faults from the bug hunt of 26 Dec are
   fixed in an open PR: verse numbers on one line (D114), Download all carries
   on after a lost connection (D115), Settings with a screen reader (D116).
-  D114 and the new words of D115 wait for Nabarun's OK. Checked by tests, not
-  yet on a test phone.
+  D114 and the new words of D115 wait for Nabarun's OK. Checked by tests; the
+  download also on a test phone (Android 14, 25 s without a connection: 6 of 6
+  went on to all 1,403 files). Not yet on a real phone.
 - For code 49: Listen after the sleep timer goes on to the next verse (D111),
   his find on code 48; PR open.
 - For code 49: the message sent with a shared verse has the Play Store link,
