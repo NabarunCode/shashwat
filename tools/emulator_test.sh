@@ -37,6 +37,7 @@ if [ "$SUITE" != back ]; then
     host=$(free -m | awk '/Mem:/{print "used "$3" free "$4" avail "$7}')
     emu=$(ps -C qemu-system-x86_64 -o rss= 2>/dev/null | awk '{s+=$1} END{print s}')
     echo "MEM $(date -u +%H:%M:%S) app[$app] host[$host MB] emulator_rss[${emu} KB]"
+    timeout 10 adb logcat -d -b main,system,crash -t 400 2>/dev/null | grep -E "lowmemorykiller|lmkd|ANR in|FATAL|Watchdog|Killing |kernel panic|binder.*died" | tail -3 | sed 's/^/LOG /'
   done
 ) &
 MEMPID=$!
