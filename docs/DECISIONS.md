@@ -2196,7 +2196,8 @@ Nabarun: "many people dont use wifi their whole life", and on the Wi-Fi rule:
 - Updates D31 and D80. Test: test/review_pictures_test.dart.
 
 ### D114. Verse numbers in the lists stay on one line (26 Dec 2026)
-Found in the bug hunt on code 50. **Waits for Nabarun's OK on the pictures.**
+Found in the bug hunt on code 50. Nabarun
+approved the before/after pictures in chat on 26 Dec.
 - In the chapter lists, Favourites and search, the number column had a fixed
   width. One step above normal phone text (1.15x) the Bengali 18.66 broke into
   "১৮.৬" over "৬"; from 1.5x every two-digit Bengali verse did, and some in
@@ -2209,7 +2210,7 @@ Found in the bug hunt on code 50. **Waits for Nabarun's OK on the pictures.**
 ### D115. Download all carries on by itself after a lost connection (26 Dec 2026)
 Found in the bug hunt on code 50: on a test phone a drop of 25 seconds ended it
 at 325 of about 1,400 files, and it stayed there when the connection returned.
-**Waits for Nabarun's OK on the new words.**
+Nabarun approved the new words and pictures in chat on 26 Dec.
 - It waits and carries on by itself, on Wi-Fi and on mobile data, until the
   reader taps Pause or Stop. The line above the bar says "Waiting for the
   internet: 23%".
