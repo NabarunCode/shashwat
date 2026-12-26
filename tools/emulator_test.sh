@@ -28,12 +28,26 @@ adb logcat -c || true
 STATUS=0
 : > "$OUT/robot.txt"
 if [ "$SUITE" != back ]; then
+(
+  while sleep 15; do
+    mi=$(timeout 10 adb shell dumpsys meminfo in.shashwat.gita 2>/dev/null)
+    app=$(echo "$mi" | grep -m1 -E "TOTAL PSS|^ *TOTAL" | tr -s ' ' | cut -c1-60)
+    gfx=$(echo "$mi" | grep -m1 -E "Graphics:" | tr -s ' ')
+    gl=$(echo "$mi" | grep -m1 -E "^ *GL mtrack" | tr -s ' ')
+    host=$(free -m | awk '/Mem:/{print "avail "$7}')
+    emu=$(ps -C qemu-system-x86_64 -o rss= 2>/dev/null | awk '{s+=$1} END{print s}')
+    echo "MEM $(date -u +%H:%M:%S) app[$app] gfx[$gfx] gl[$gl] host[$host MB] emu_rss[${emu} KB]"
+    timeout 10 adb logcat -d -b main,system,crash -t 300 2>/dev/null | grep -E "lowmemorykiller|lmkd|ANR in|FATAL|Watchdog|kernel panic|gralloc|EGL_BAD|OutOfMemory|GPU" | tail -3 | sed 's/^/LOG /'
+  done
+) &
+MEMPID=$!
 flutter drive --no-pub \
   --dart-define=ROBOT_GATE="$GATE" \
   --dart-define=ROBOT_DEBUG=true \
   --driver=test_driver/integration_test.dart \
   --target="$TARGET" 2>&1 | tee "$OUT/test-log.txt"
 STATUS=${PIPESTATUS[0]}
+kill $MEMPID 2>/dev/null || true
 # The robot's findings, one line each, for the run summary.
 grep -aoE 'ROBOT .*' "$OUT/test-log.txt" > "$OUT/robot.txt" || true
 # On 23 Dec 2026 every test passed on the small phone, then the connection
