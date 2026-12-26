@@ -1165,6 +1165,18 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get downloadStop;
 
+  /// No description provided for @downloadWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the internet: {percent}%'**
+  String downloadWaiting(String percent);
+
+  /// No description provided for @downloadWaitingWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi: {percent}%'**
+  String downloadWaitingWifi(String percent);
+
   /// No description provided for @downloadPaused.
   ///
   /// In en, this message translates to:

@@ -384,6 +384,15 @@ abstract class ListenSettings {
   double get bedVolume;
 }
 
+/// What a "Download all" that stands still is waiting for (D115).
+enum DownloadWait {
+  /// No connection.
+  internet,
+
+  /// Wi-Fi is gone, and mobile data is not allowed.
+  wifi,
+}
+
 /// Listen mode (D31, D39, D42): one Sanskrit reading then the meaning in the
 /// app language, verse by verse with half a second between. The page's
 /// files come first; then the rest of the chapter downloads quietly so it
@@ -1718,11 +1727,28 @@ class ListenController extends ChangeNotifier {
     if (_downloadProgress == null && _pausedAt == null) return;
     _cancelDownload = true;
     _pausedAt = pause ? (_downloadProgress ?? _pausedAt) : null;
+    _endDownloadWait();
     if (!pause) {
       _downloadProgress = null;
     }
     notifyListeners();
   }
+
+  /// Why "Download all" is standing still, or null while it moves (D115).
+  DownloadWait? get downloadWait => _downloadWait;
+  DownloadWait? _downloadWait;
+  Completer<void>? _downloadWake;
+
+  void _endDownloadWait() {
+    _downloadWait = null;
+    if (_downloadWake case final w? when !w.isCompleted) w.complete();
+  }
+
+  /// First and longest pause between two tries while the connection is gone.
+  /// A try without a connection never reaches the server, so it costs none
+  /// of the Worker's free requests.
+  Duration downloadRetry = const Duration(seconds: 3);
+  static const _longestRetry = 10;
 
   /// The total size of [lang] plus the chosen Sanskrit reading, from the
   /// file list, for the "about 65 MB" line (D80). Null when not known.
@@ -1751,6 +1777,9 @@ class ListenController extends ChangeNotifier {
   /// to allow it: a tap on "Download all audio" is a clear choice (D113).
   /// Without it, Wi-Fi or allowed mobile data only (D80). Returns
   /// false when it may not download now.
+  ///
+  /// When the connection drops it waits and carries on by itself, until the
+  /// reader pauses or stops it (D115).
   Future<bool> downloadAll(
     List<String> verseIds,
     ContentLanguage lang,
@@ -1773,32 +1802,60 @@ class ListenController extends ChangeNotifier {
     _pausedAt = null;
     downloadMissing = null;
     notifyListeners();
-    final manifest = await store.manifest(refresh: true);
-    final paths = [
-      for (final id in verseIds) ...listenFiles(id, lang.name, voice),
-    ].where((p) => manifest == null || manifest.files.containsKey(p)).toList();
-    var leftWifi = false;
-    final kept = await store.fetchMissing(
-      paths,
-      workers: 4,
-      waitTurn: () async {
-        await _waitTurn();
-        // Wi-Fi only, unless allowed, for the whole download, not just its start
-        // (review L12).
-        if (!await _mayDownload()) leftWifi = true;
-      },
-      cancelled: () => superseded() || _cancelDownload || leftWifi,
-      onProgress: (done, total) {
-        if (superseded() || _cancelDownload) return;
-        _downloadProgress = done / total;
+    var manifest = await store.manifest(refresh: true);
+    var missing = 0;
+    var before = -1;
+    var tries = 0;
+    while (!superseded() && !_cancelDownload) {
+      final paths = [
+        for (final id in verseIds) ...listenFiles(id, lang.name, voice),
+      ].where((p) => manifest?.files.containsKey(p) ?? true).toList();
+      var leftWifi = false;
+      var offline = false;
+      final kept = await store.fetchMissing(
+        paths,
+        workers: 4,
+        waitTurn: () async {
+          await _waitTurn();
+          // Wi-Fi only, unless allowed, for the whole download, not just its
+          // start (review L12).
+          if (!await _mayDownload()) leftWifi = true;
+        },
+        cancelled: () => superseded() || _cancelDownload || leftWifi,
+        onOffline: () => offline = true,
+        onProgress: (done, total) {
+          if (superseded() || _cancelDownload) return;
+          _downloadProgress = done / total;
+          // Something arrived: no longer waiting.
+          if (done > before) _downloadWait = null;
+          notifyListeners();
+        },
+      );
+      missing = paths.length - kept;
+      if (missing == 0 || !(leftWifi || offline)) break;
+      // The connection is gone: wait for it and carry on (D115).
+      tries = kept > before ? 0 : tries + 1;
+      before = kept;
+      do {
+        if (superseded() || _cancelDownload) break;
+        _downloadWait = leftWifi ? DownloadWait.wifi : DownloadWait.internet;
         notifyListeners();
-      },
-    );
+        final wake = _downloadWake = Completer<void>();
+        await wake.future.timeout(
+          downloadRetry * (tries + 1).clamp(1, _longestRetry),
+          onTimeout: () {},
+        );
+        leftWifi = !await _mayDownload();
+      } while (leftWifi);
+      // The first try may have had no list of recordings at all.
+      manifest ??= await store.manifest(refresh: true);
+    }
     // A newer run owns the bar and the count now.
     if (superseded()) return true;
     // Paused or stopped by the reader: no "could not download" count.
-    downloadMissing = _cancelDownload ? null : paths.length - kept;
+    downloadMissing = _cancelDownload ? null : missing;
     _downloadProgress = null;
+    _downloadWait = null;
     notifyListeners();
     return true;
   }
@@ -1821,6 +1878,7 @@ class ListenController extends ChangeNotifier {
   Future<void> deleteAll() async {
     _cancelDownload = true;
     _pausedAt = null;
+    _endDownloadWait();
     _prefetchGen++; // stops the background chapter download too
     _deleteGen++;
     await stop();

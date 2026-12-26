@@ -367,8 +367,8 @@ void main() {
       expect(c.status, ListenStatus.idle);
     });
 
-    test('"Download all" stops when Wi-Fi goes, and says what is missing '
-        '(L12, M3)', () async {
+    test('"Download all" fetches nothing more when Wi-Fi goes, and waits for '
+        'it (L12, D115)', () async {
       final device = FakeDevice();
       late final SlowFetcher fetch;
       fetch = SlowFetcher(
@@ -383,13 +383,16 @@ void main() {
       final c = controller(fetch, device);
       await c.store.manifest();
       final ids = [for (var v = 1; v <= 10; v++) '2.$v'];
-      expect(
-        await c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken),
-        isTrue,
-      );
+      final run = c.downloadAll(ids, ContentLanguage.en, SanskritVoice.spoken);
+      for (var i = 0; i < 100 && c.downloadWait == null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(c.downloadWait, DownloadWait.wifi);
       final files = fetch.asked.where((p) => p.endsWith('.opus')).length;
       expect(files, lessThan(20));
-      expect(c.downloadMissing, 20 - files);
+      expect(c.downloadProgress, files / 20);
+      c.stopDownload();
+      expect(await run, isTrue);
       expect(c.downloadProgress, isNull);
     });
   });

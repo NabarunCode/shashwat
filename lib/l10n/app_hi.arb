@@ -178,6 +178,8 @@
   "downloadPause": "रोकें",
   "downloadResume": "फिर शुरू करें",
   "downloadStop": "बंद करें",
+  "downloadWaiting": "इंटरनेट का इंतज़ार: {percent}%",
+  "downloadWaitingWifi": "वाई-फ़ाई का इंतज़ार: {percent}%",
   "downloadPaused": "रुका हुआ: {percent}%",
   "downloadComplete": "सारा ऑडियो अब इस फ़ोन पर है।",
   "downloadSomeMissing": "{count} फ़ाइलें डाउनलोड नहीं हो सकीं। फिर कोशिश करने के लिए \"सारा ऑडियो डाउनलोड करें\" दबाएँ।",

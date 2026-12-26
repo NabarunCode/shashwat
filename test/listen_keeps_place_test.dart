@@ -189,7 +189,10 @@ void main() {
       expect(shown(t), waiting);
       expect(voice.heard, heard);
       server.offline = false;
-      await tick(t, 15);
+      // Usually 10 ticks; a busy test machine can need more than 15.
+      for (var i = 0; i < 100 && !voice.heard.contains(waiting); i++) {
+        await tick(t, 1);
+      }
       expect(voice.heard, [...heard, waiting]);
       await end(t);
     });

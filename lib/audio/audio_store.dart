@@ -48,8 +48,12 @@ String packFile(String key) => 'packs/$key.pack';
 ///   "SHPK1\n", a 4-byte big-endian header length, a UTF-8 JSON header
 ///   {"files": [[path, size, short hash], ...]}, then the files' bytes
 ///   one after another in the header's order.
-/// Throws [FormatException] when the bytes are not a whole pack.
-List<({String path, String hash, Uint8List bytes})> readPack(List<int> raw) {
+/// Throws [FormatException] when the bytes are not a whole pack, unless
+/// [cut]: then the files that arrived whole come back.
+List<({String path, String hash, Uint8List bytes})> readPack(
+  List<int> raw, {
+  bool cut = false,
+}) {
   final b = raw is Uint8List ? raw : Uint8List.fromList(raw);
   const magic = 'SHPK1\n';
   if (b.length < 10 || String.fromCharCodes(b.sublist(0, 6)) != magic) {
@@ -65,7 +69,10 @@ List<({String path, String hash, Uint8List bytes})> readPack(List<int> raw) {
   for (final e in header['files'] as List) {
     final path = e[0] as String;
     final size = e[1] as int;
-    if (at + size > b.length) throw const FormatException('cut off');
+    if (at + size > b.length) {
+      if (cut) break;
+      throw const FormatException('cut off');
+    }
     out.add((
       path: path,
       hash: e[2] as String,
@@ -88,6 +95,7 @@ class AudioFetchError implements Exception {
     this.offline = false,
     this.retry = false,
     this.notFound = false,
+    this.received,
   });
   final String message;
 
@@ -99,6 +107,10 @@ class AudioFetchError implements Exception {
 
   /// The server has no such file (404): not recorded or uploaded yet.
   final bool notFound;
+
+  /// What had arrived when the connection broke, for a chapter pack: the
+  /// whole verses in it are kept (D115).
+  final List<int>? received;
   @override
   String toString() => 'AudioFetchError($message)';
 }
@@ -173,6 +185,9 @@ class WorkerFetcher implements AudioFetcher {
         last = e;
         // A clear answer from the server (403, 404) won't change on retry.
         if (!e.offline && !e.retry) break;
+        // A pack cut off half way: keep what came, never fetch it again from
+        // the start (D115).
+        if (e.received != null) break;
       }
     }
     throw last!;
@@ -183,6 +198,9 @@ class WorkerFetcher implements AudioFetcher {
     void Function(int received)? onBytes,
   ) async {
     final client = _client ??= _newClient();
+    final out = BytesBuilder(copy: false);
+    List<int>? cut() =>
+        path.startsWith('packs/') && out.isNotEmpty ? out.takeBytes() : null;
     try {
       final req = await client.getUrl(signedUri(path));
       // After a timeout the request may still fail later (connection reset):
@@ -198,25 +216,24 @@ class WorkerFetcher implements AudioFetcher {
           notFound: code == 404,
         );
       }
-      final out = BytesBuilder(copy: false);
       await for (final chunk in res.timeout(stallTimeout)) {
         out.add(chunk);
         onBytes?.call(out.length);
       }
       return out.takeBytes();
     } on SocketException catch (e) {
-      throw AudioFetchError(e.message, offline: true);
+      throw AudioFetchError(e.message, offline: true, received: cut());
     } on HandshakeException catch (e) {
       throw AudioFetchError(e.message, offline: true);
     } on TimeoutException {
-      throw AudioFetchError('timeout', offline: true);
+      throw AudioFetchError('timeout', offline: true, received: cut());
     } on HttpException catch (e) {
-      throw AudioFetchError(e.message, offline: true);
+      throw AudioFetchError(e.message, offline: true, received: cut());
     } on AudioFetchError {
       rethrow;
     } catch (e) {
       // Any other network fault (for example a reset connection).
-      throw AudioFetchError('$e', offline: true);
+      throw AudioFetchError('$e', offline: true, received: cut());
     }
   }
 }
@@ -666,10 +683,26 @@ class AudioStore {
     void Function(int received)? onBytes,
   ) async {
     final want = _manifest?.packs[key];
-    final bytes = await _fetcher.get(
-      servedAt(packFile(key), want),
-      onBytes: onBytes,
-    );
+    final List<int> bytes;
+    try {
+      bytes = await _fetcher.get(
+        servedAt(packFile(key), want),
+        onBytes: onBytes,
+      );
+    } on AudioFetchError catch (e) {
+      final came = e.received;
+      if (came == null) rethrow;
+      // The line broke half way: the verses that came whole are kept, and
+      // the rest of this chapter comes verse by verse from now on, so no
+      // reader pays twice for the same data (D115).
+      _cutPacks.add(key);
+      try {
+        await _keepAll(key, readPack(came, cut: true));
+      } on FormatException {
+        // Not even the pack's own list had arrived.
+      }
+      throw AudioFetchError('pack $key cut off', received: came);
+    }
     final packHash = shortHash(bytes);
     bool wrong(ManifestEntry? e) =>
         e != null && (e.size != bytes.length || e.hash != packHash);
@@ -685,6 +718,16 @@ class AudioStore {
     } on FormatException catch (e) {
       throw AudioFetchError('broken pack $key: ${e.message}');
     }
+    return _keepAll(key, entries);
+  }
+
+  /// Chapters whose pack was cut off by a bad line since the app started.
+  final _cutPacks = <String>{};
+
+  Future<int> _keepAll(
+    String key,
+    List<({String path, String hash, Uint8List bytes})> entries,
+  ) async {
     var kept = 0;
     for (final e in entries) {
       if (packKeyOf(e.path) != key) continue;
@@ -716,10 +759,12 @@ class AudioStore {
   /// Files already on the phone count as done from the start, so a download
   /// that was stopped (app closed) shows where it got to, not 0% (18 Dec
   /// 2026, D70). Returns how many of [paths] are on the phone at the end
-  /// (review M3: a failed file no longer counts as done).
+  /// (review M3: a failed file no longer counts as done). [onOffline] is
+  /// called when it stopped because the connection was gone.
   Future<int> fetchMissing(
     Iterable<String> paths, {
     void Function(int done, int total)? onProgress,
+    void Function()? onOffline,
     bool Function()? cancelled,
     Future<void> Function()? waitTurn,
     int workers = 1,
@@ -747,7 +792,9 @@ class AudioStore {
     final byPack = <String, List<String>>{};
     for (final p in list) {
       final k = packKeyOf(p);
-      if (k != null && packs.containsKey(k)) (byPack[k] ??= []).add(p);
+      if (k != null && packs.containsKey(k) && !_cutPacks.contains(k)) {
+        (byPack[k] ??= []).add(p);
+      }
     }
     final jobs = <List<String>>[];
     final queued = <String>{};
@@ -778,9 +825,10 @@ class AudioStore {
           } on AudioFetchError catch (e) {
             if (e.offline) {
               stop = true;
+              onOffline?.call();
               return;
             }
-            // A missing or broken pack: its files come one by one below.
+            // A missing, broken or cut-off pack: its files come one by one below.
           } on FileSystemException {
             stop = true; // the phone is full
             return;
@@ -799,7 +847,11 @@ class AudioStore {
             await _fresh(p);
             kept++;
           } on AudioFetchError catch (e) {
-            if (e.offline) stop = true;
+            if (e.offline) {
+              stop = true;
+              onOffline?.call();
+              return;
+            }
           } on FileSystemException {
             // The phone is full: stop, instead of leaving the download
             // stuck at its last percentage (review M3).

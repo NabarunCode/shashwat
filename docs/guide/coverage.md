@@ -120,7 +120,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `textSizeLevel`, `themeLabel`, `themePhone`, `themeDark`, `themeLight` | [9](09-text-size-and-comfort.md) |
 | `pictureLabel` | [10](10-pictures.md) |
 | `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `sanskritOff`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn` | [11](11-listen.md) |
-| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadOnMobile`, `downloadAnyNetwork`, `downloadNeedsInternet`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
+| `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadOnMobile`, `downloadWaiting`, `downloadWaitingWifi`, `downloadAnyNetwork`, `downloadNeedsInternet`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
 | `searchHint`, `searchOneVerse`, `searchNone`, `clearSearch` | [13](13-search.md) |
 | `favourites`, `addFavourite`, `removeFavourite`, `favouritesEmpty` | [14](14-favourites.md) |
 | `shareVerse`, `shareTitle`, `shareAppLine`, `shareFailed` | [15](15-share.md) |
@@ -273,3 +273,6 @@ has no entry there yet.
 | D111. Listen after the sleep timer goes on to the next verse | [11](11-listen.md), [owner 4](owner-4-not-built-and-unchecked.md) |
 | D112. Every app version keeps its own recordings | [Owner 1](owner-1-why.md), [Owner 2](owner-2-releases.md), [Owner 3](owner-3-where-things-live.md) |
 | D113. Download all works on mobile data | [12](12-player-and-downloads.md), [22](22-troubleshooting.md) |
+| D114. Verse numbers in the lists stay on one line | [9](09-text-size-and-comfort.md) |
+| D115. Download all carries on after a lost connection | [12](12-player-and-downloads.md), [22](22-troubleshooting.md) |
+| D116. Settings controls stand alone for a screen reader | [9](09-text-size-and-comfort.md) |

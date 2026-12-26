@@ -178,6 +178,8 @@
   "downloadPause": "থামান",
   "downloadResume": "আবার চালু করুন",
   "downloadStop": "বন্ধ করুন",
+  "downloadWaiting": "ইন্টারনেটের অপেক্ষায়: {percent}%",
+  "downloadWaitingWifi": "ওয়াই-ফাইয়ের অপেক্ষায়: {percent}%",
   "downloadPaused": "থামানো আছে: {percent}%",
   "downloadComplete": "সব অডিও এখন এই ফোনে আছে।",
   "downloadSomeMissing": "{count}টা ফাইল ডাউনলোড হয়নি। আবার চেষ্টা করতে \"সব অডিও ডাউনলোড করুন\" টিপুন।",

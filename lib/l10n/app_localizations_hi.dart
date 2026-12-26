@@ -643,6 +643,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get downloadStop => 'बंद करें';
 
   @override
+  String downloadWaiting(String percent) {
+    return 'इंटरनेट का इंतज़ार: $percent%';
+  }
+
+  @override
+  String downloadWaitingWifi(String percent) {
+    return 'वाई-फ़ाई का इंतज़ार: $percent%';
+  }
+
+  @override
   String downloadPaused(String percent) {
     return 'रुका हुआ: $percent%';
   }

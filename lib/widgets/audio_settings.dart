@@ -40,7 +40,7 @@ class _AudioSettingsState extends State<AudioSettings> {
 
   Future<void> _refresh() async {
     final listen = _listen;
-    if (listen == null) return;
+    if (listen == null || !mounted) return;
     final state = AppScope.state(context);
     final library = AppScope.library(context);
     final lang = AppScope.language(context);
@@ -77,7 +77,11 @@ class _AudioSettingsState extends State<AudioSettings> {
       key: const ValueKey('audio-settings'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.sanskritAudio, style: label),
+        // Each row is its own stop for a screen reader (D116).
+        Semantics(
+          container: true,
+          child: Text(l10n.sanskritAudio, style: label),
+        ),
         const SizedBox(height: 8),
         ChoiceRow<SanskritVoice>(
           choices: [
@@ -125,32 +129,38 @@ class _AudioSettingsState extends State<AudioSettings> {
             onChanged: (v) => state.bedOn = v,
           ),
           if (state.bedOn)
-            Semantics(
-              label: l10n.bedVolume,
-              child: Slider(
-                value: state.bedVolume,
-                min: 0.1,
-                onChanged: (v) {
-                  state.bedVolume = v;
-                  listen?.setBedVolume(v);
-                },
+            MergeSemantics(
+              child: Semantics(
+                label: l10n.bedVolume,
+                child: Slider(
+                  value: state.bedVolume,
+                  min: 0.1,
+                  onChanged: (v) {
+                    state.bedVolume = v;
+                    listen?.setBedVolume(v);
+                  },
+                ),
               ),
             ),
         ],
         if (listen != null) ...[
           const SizedBox(height: 8),
-          _DownloadRow(
-            progress: progress,
-            pausedAt: listen.pausedAt,
-            total: _total,
-            used: _used,
-            size: _size,
-            onStart: () => _downloadAll(listen, tapped: true),
-            onPause: () => listen.stopDownload(pause: true),
-            onStop: () {
-              listen.stopDownload();
-              _refresh();
-            },
+          Semantics(
+            container: true,
+            child: _DownloadRow(
+              progress: progress,
+              pausedAt: listen.pausedAt,
+              wait: listen.downloadWait,
+              total: _total,
+              used: _used,
+              size: _size,
+              onStart: () => _downloadAll(listen, tapped: true),
+              onPause: () => listen.stopDownload(pause: true),
+              onStop: () {
+                listen.stopDownload();
+                _refresh();
+              },
+            ),
           ),
         ],
       ],
@@ -206,6 +216,7 @@ class _DownloadRow extends StatelessWidget {
   const _DownloadRow({
     required this.progress,
     required this.pausedAt,
+    required this.wait,
     required this.total,
     required this.used,
     required this.size,
@@ -215,6 +226,7 @@ class _DownloadRow extends StatelessWidget {
   });
   final double? progress;
   final double? pausedAt;
+  final DownloadWait? wait;
   final int? total;
   final int used;
   final String Function(int bytes) size;
@@ -283,7 +295,15 @@ class _DownloadRow extends StatelessWidget {
                 Text(
                   paused
                       ? l10n.downloadPaused(percent)
-                      : l10n.downloadingAudio(percent),
+                      : switch (wait) {
+                          DownloadWait.internet => l10n.downloadWaiting(
+                            percent,
+                          ),
+                          DownloadWait.wifi => l10n.downloadWaitingWifi(
+                            percent,
+                          ),
+                          null => l10n.downloadingAudio(percent),
+                        },
                   style: const TextStyle(fontSize: 16),
                 ),
                 const SizedBox(height: 8),
