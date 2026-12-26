@@ -21,6 +21,7 @@ see in the left column.
 | What you notice | Why it happens | What you can do |
 |---|---|---|
 | Download all audio does not start | Your phone has no internet | Connect to Wi-Fi or mobile data, and tap it again |
+| Download all audio says "Waiting for the internet" or "Waiting for Wi-Fi" | The connection was lost | Nothing. It carries on by itself when the connection is back. To use mobile data instead of Wi-Fi, tap Pause, then Resume. |
 | Download all audio stopped before the end | The app was closed, or your phone has no more space | Free some space if needed, and tap it again. It continues with what is missing. |
 | You changed the language or the Sanskrit voice, and verses need the internet again | Each language and each voice has its own recordings | Download the new ones too. The old ones are still on your phone. |
 

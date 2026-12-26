@@ -2194,3 +2194,41 @@ Nabarun: "many people dont use wifi their whole life", and on the Wi-Fi rule:
 - Without that tap or the switch, everything is as before: the verse tapped and
   the next 3 (D77, D80).
 - Updates D31 and D80. Test: test/review_pictures_test.dart.
+
+### D114. Verse numbers in the lists stay on one line (26 Dec 2026)
+Found in the bug hunt on code 50. **Waits for Nabarun's OK on the pictures.**
+- In the chapter lists, Favourites and search, the number column had a fixed
+  width. One step above normal phone text (1.15x) the Bengali 18.66 broke into
+  "১৮.৬" over "৬"; from 1.5x every two-digit Bengali verse did, and some in
+  English and Hindi.
+- The column now grows with the phone's text size, from 52 to at most 84. Past
+  that the number stops growing, so the meaning keeps its room.
+- Nothing changes at normal text size.
+- Check: test/verse_number_one_line_test.dart (three languages, 1x to 2x).
+
+### D115. Download all carries on by itself after a lost connection (26 Dec 2026)
+Found in the bug hunt on code 50: on a test phone a drop of 25 seconds ended it
+at 325 of about 1,400 files, and it stayed there when the connection returned.
+**Waits for Nabarun's OK on the new words.**
+- It waits and carries on by itself, on Wi-Fi and on mobile data, until the
+  reader taps Pause or Stop. The line above the bar says "Waiting for the
+  internet: 23%".
+- Started on Wi-Fi with mobile data not allowed, it waits for Wi-Fi ("Waiting
+  for Wi-Fi: 23%"), so it never spends data nobody agreed to (D80). Pause and
+  then Resume goes on with mobile data, as a tap does (D113).
+- A try every few seconds, at most 30 seconds apart. Without a connection no
+  try reaches the server, so none counts toward its free daily limit.
+- A chapter pack cut off half way keeps the verses that arrived whole, and the
+  rest of that chapter comes verse by verse. Before, it began again from the
+  start each time and could use mobile data without keeping anything. This can
+  mean more requests to the server on a very bad line, only for the packs that
+  were cut.
+- It still works only while the app is running.
+- Check: test/download_carries_on_test.dart.
+
+### D116. Every Settings control is its own stop for a screen reader (26 Dec 2026)
+Found in the bug hunt on code 50. "Sanskrit reading", "Background volume" and
+"Download all audio" were one button, so activating the heading would start the
+download, and the volume bar said only "100%". Now each stands alone and says
+its own name. Nothing looks different. Not listened to with TalkBack itself.
+Check: test/settings_screen_reader_test.dart.

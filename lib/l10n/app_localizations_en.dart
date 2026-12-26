@@ -644,6 +644,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadStop => 'Stop';
 
   @override
+  String downloadWaiting(String percent) {
+    return 'Waiting for the internet: $percent%';
+  }
+
+  @override
+  String downloadWaitingWifi(String percent) {
+    return 'Waiting for Wi-Fi: $percent%';
+  }
+
+  @override
   String downloadPaused(String percent) {
     return 'Paused: $percent%';
   }

@@ -642,6 +642,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get downloadStop => 'বন্ধ করুন';
 
   @override
+  String downloadWaiting(String percent) {
+    return 'ইন্টারনেটের অপেক্ষায়: $percent%';
+  }
+
+  @override
+  String downloadWaitingWifi(String percent) {
+    return 'ওয়াই-ফাইয়ের অপেক্ষায়: $percent%';
+  }
+
+  @override
   String downloadPaused(String percent) {
     return 'থামানো আছে: $percent%';
   }

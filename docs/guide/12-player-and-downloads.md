@@ -101,6 +101,11 @@ Some things are good to know before you start:
   once and also allows mobile data for later downloads. A short message says so. You can
   change it back, as the next part explains. Without any connection you will see "Connect
   to the internet to download all audio."
+- **It waits when the connection is lost.** The line then says "Waiting for the
+  internet", and the download carries on by itself when the connection is back. You
+  can still pause or stop it. If you started on Wi-Fi and have not allowed mobile
+  data, it says "Waiting for Wi-Fi". To go on with mobile data instead, tap **Pause**
+  and then **Resume**.
 - **It works only while the app is running.** If you close the app before it is
   finished, tap Download all audio again next time. It continues with what is
   missing.
