@@ -17,7 +17,7 @@ for _ in $(seq 40); do n=$(count); [ "$n" -ge 80 ] && break; sleep 2; done; say 
 adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2; shot 48-listen
 # Download all, killed part-way.
 tap সেটিংস; sleep 3; for _ in 1 2 3 4 5 6; do [ -n "$(xy 'সব অডিও ডাউনলোড')" ] && break; adb shell input swipe 500 1500 500 800 400; sleep 1; done; adb shell input swipe 500 1500 500 900 400; sleep 2
-shot 48-settings; tap 'সব অডিও ডাউনলোড'
+dl 'সব অডিও ডাউনলোড'; sleep 0.5; shot 48-settings
 for _ in $(seq 200); do n=$(count); [ "$n" -ge 450 ] && break; sleep 0.3; done; adb shell am force-stop $PKG; say "48: closed by force with $n files, download half done"
 pull 48-half; adb shell cat $D/shared_prefs/FlutterSharedPreferences.xml | sort > "$OUT/prefs48.txt"
 adb shell svc wifi disable; adb shell svc data disable; sleep 5
@@ -32,7 +32,7 @@ adb shell svc data enable; sleep 15; launch 25; pull 50-mobile-open
 tap শুনুন --exact; wait_sound on 40; sleep 15; pull 50-mobile-listen; adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 1
 adb shell svc wifi enable; sleep 20; launch 10; for _ in $(seq 12); do sleep 5; done; pull 50-wifi-replaced
 tap সেটিংস; sleep 3; for _ in 1 2 3 4 5 6; do [ -n "$(xy 'সব অডিও ডাউনলোড')" ] && break; adb shell input swipe 500 1500 500 800 400; sleep 1; done; adb shell input swipe 500 1500 500 900 400; sleep 2
-tap 'সব অডিও ডাউনলোড'; sleep 2; shot 50-all-start; for _ in $(seq 60); do n=$(count); [ "$n" -ge 1403 ] && break; sleep 3; done; sleep 6; shot 50-all; pull 50-all
+dl 'সব অডিও ডাউনলোড'; sleep 2; shot 50-all-start; for _ in $(seq 60); do n=$(count); [ "$n" -ge 1403 ] && break; sleep 3; done; sleep 6; shot 50-all; pull 50-all
 adb shell svc wifi disable; adb shell svc data disable; sleep 4; launch 10; tap শুনুন --exact; wait_sound on 30 && say "50 all saved, offline: sounds" || say "FAIL 50 all saved, offline: silent"; shot 50-all-offline
 adb logcat -d | grep -E "FATAL|E/flutter|E flutter" | head -5 | sed 's/^/PROBE   error /'
 exit 0

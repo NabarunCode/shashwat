@@ -35,3 +35,7 @@ X
   adb shell "mkdir -p $D/shared_prefs && cp /data/local/tmp/p.xml $D/shared_prefs/FlutterSharedPreferences.xml && chown -R $o:$o $D/shared_prefs && restorecon -R $D/shared_prefs"; }
 launch() { adb shell am force-stop $PKG; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep ${1:-8}; }
 quiet_phone() { adb shell settings put global hide_error_dialogs 1; adb shell settings put system screen_off_timeout 1800000; }
+dl() { # label: Settings groups its rows into one node, so press just above that node's bottom edge
+  local b; adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep "$1" | grep -oE 'bounds="[^"]*"' | tail -1 | grep -oE '[0-9]+' | tr '\n' ' '); set -- $b
+  [ -z "${4:-}" ] && { say "download row not found"; return 1; }; say "download row in $b"; adb shell input tap 500 $(($4 - 90)); }
