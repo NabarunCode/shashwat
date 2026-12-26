@@ -27,6 +27,9 @@ Larger text needs more room, so the app gives up other things first:
 - On a short phone, the picture and its two arrows are no longer shown above the
   verse. You can still use the Previous and Next buttons, or swipe.
 
+In the chapter lists the verse numbers grow with your phone's text, up to a size that
+still leaves room for the words, and they always stay on one line.
+
 ## Light and dark colours
 In Settings, under **Light or dark**, you can choose:
 - **Phone**, which follows your phone. If your phone turns dark in the evening, the
@@ -58,7 +61,8 @@ to read.
 
 ## If you find it hard to see, hold or follow the screen
 - **TalkBack**, the Android feature that reads the screen aloud, finds a spoken name
-  for every button, for the pictures and for the chapter wheel.
+  for every button, for the pictures and for the chapter wheel. In Settings it stops at
+  each choice separately.
 - The buttons are large enough to tap comfortably with a thumb.
 - If you turn on **Remove animations** in your phone's accessibility settings,
   nothing in the app slides or moves by itself.

@@ -449,6 +449,10 @@
   "downloadPause": "Pause",
   "downloadResume": "Resume",
   "downloadStop": "Stop",
+  "downloadWaiting": "Waiting for the internet: {percent}%",
+  "@downloadWaiting": {"placeholders": {"percent": {"type": "String"}}},
+  "downloadWaitingWifi": "Waiting for Wi-Fi: {percent}%",
+  "@downloadWaitingWifi": {"placeholders": {"percent": {"type": "String"}}},
   "downloadPaused": "Paused: {percent}%",
   "@downloadPaused": {
     "placeholders": {

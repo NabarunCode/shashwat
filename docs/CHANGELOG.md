@@ -18,6 +18,9 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- Verse numbers in the chapter lists stay on one line when your phone's text is larger.
+- Download all audio carries on by itself when the internet comes back.
+- Settings work better with a screen reader.
 
 ## 1.1.84 (code 50), 25 Dec 2026
 - On a big tablet the app now fills the whole screen: held sideways, the picture is on the left and the verse on the right.

@@ -1,5 +1,6 @@
 import '../audio/listen_controller.dart';
 
+import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/chapter_notes.dart';
@@ -543,17 +544,7 @@ class SearchResultTile extends StatelessWidget {
       onTap: onTap,
       minVerticalPadding: 10,
       titleAlignment: ListTileTitleAlignment.top,
-      leading: SizedBox(
-        width: 52,
-        child: Text(
-          context.digits(group.first.id),
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 15,
-            color: Palette.teal,
-          ),
-        ),
-      ),
+      leading: VerseNumber(group: group, color: Palette.teal, range: false),
       title: Text.rich(
         TextSpan(style: base, children: spans),
         maxLines: 3,
@@ -566,6 +557,77 @@ class SearchResultTile extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 13, color: Palette.muted),
+        ),
+      ),
+    );
+  }
+}
+
+/// The verse number at the start of a row in a list, always on one line
+/// (D114). The column is 52 wide at normal text and grows with the phone's
+/// text size up to [_widest]; past that the number stops growing, so the
+/// meaning keeps its room. In a fixed 52 the Bengali 18.66 broke in two one
+/// step above normal text.
+class VerseNumber extends StatelessWidget {
+  const VerseNumber({
+    super.key,
+    required this.group,
+    required this.color,
+    this.range = true,
+  });
+
+  final List<Verse> group;
+  final Color color;
+
+  /// Whether a linked group shows its range: "1.26" over "to 1.30".
+  final bool range;
+
+  static const _widest = 84.0;
+
+  @override
+  Widget build(BuildContext context) {
+    // Measured on the number itself: newer phones enlarge small text more
+    // than big text.
+    final scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: _widest / 52);
+    final width = (52 * scaler.scale(15) / 15).clamp(52.0, _widest);
+    Widget line(String text, TextStyle style) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: Text(
+        text,
+        maxLines: 1,
+        softWrap: false,
+        textScaler: scaler,
+        style: style,
+      ),
+    );
+    // A list row allows its first column less height than the row itself
+    // has, so two lines of large text may reach past that limit.
+    return SizedBox(
+      width: width,
+      child: OverflowBox(
+        fit: OverflowBoxFit.deferToChild,
+        maxHeight: double.infinity,
+        alignment: Alignment.centerLeft,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            line(
+              context.digits(group.first.id),
+              TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+                color: color,
+              ),
+            ),
+            if (range && group.length > 1)
+              line(
+                context.l10n.verseRangeEnd(context.digits(group.last.id)),
+                TextStyle(fontSize: 13, color: color),
+              ),
+          ],
         ),
       ),
     );
@@ -601,36 +663,9 @@ class VerseListTile extends StatelessWidget {
     final fav = group.any((v) => AppScope.state(context).isFavourite(v.id));
     return ListTile(
       onTap: onTap,
-      leading: SizedBox(
-        width: 52,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.digits(group.first.id),
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-                color: read ? Palette.saffron : Palette.teal,
-              ),
-            ),
-            // A linked group shows its range: "1.26" over "to 1.30".
-            if (group.length > 1)
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  context.l10n.verseRangeEnd(context.digits(group.last.id)),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: read ? Palette.saffron : Palette.teal,
-                  ),
-                ),
-              ),
-          ],
-        ),
+      leading: VerseNumber(
+        group: group,
+        color: read ? Palette.saffron : Palette.teal,
       ),
       title: Text(
         meaning ?? sanskrit,

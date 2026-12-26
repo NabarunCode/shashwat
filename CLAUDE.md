@@ -328,6 +328,12 @@ checksum in their name and a new numbered list (`audioList`, `manifest-2.json`
 from code 50) with their word timings: `tools/r2/new_takes.py`.
 Download all on mobile data (D113, 25 Dec): a tap starts it and turns "Wi-Fi +
 mobile data" on, with a message; never push Wi-Fi on readers.
+Lists and downloads after the code 50 bug hunt (26 Dec; D114 and D115's words
+wait for his OK): verse numbers in lists stay on one line, the column grows
+with the phone's text size, 52 to 84 dp (D114); Download all waits for a lost
+connection and carries on by itself, Pause and Stop still rule, a cut-off
+chapter pack keeps its whole verses (D115); each Settings control is its own
+stop for a screen reader (D116).
 Tablet layout (D109, 25 Dec, for the release after code 49): `ScreenShape`
 picks by window size. Sideways from 840 dp wide: picture left, verse right,
 side bar, Chapters and Feelings in two panes. Upright over 600 dp: full-width

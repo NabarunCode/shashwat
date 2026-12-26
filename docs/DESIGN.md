@@ -160,7 +160,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Listen continuously [switch]   (D93; on by default, D98)
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
 ├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" (Sanskrit off: "{language}, about ...", D104) / "Wi-Fi or mobile data." + space used; a tap on mobile data starts it and allows mobile data (D113);
-│     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop)
+│     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop); line lost: "Waiting for the internet: 23%", or "Waiting for Wi-Fi: 23%" when mobile data is not allowed, then it carries on by itself (D115)
 ├── Reading mode: Simple · Full            (returns to the new home; also on home)
 ├── Reading path: Every verse · Wisdom path  (+ one-line hint; also on Read/Chapters; Wisdom path is the default for new installs, D45)
 ├── Advanced → (D80) teal row with a one-line hint and chevron:
@@ -528,6 +528,11 @@ copy in `docs/design/audio-plan.html`)
   one-time note (D80).
   The percentage counts files already on the phone from the start, so a
   download stopped by closing the app resumes where it got to (D70).
+  A lost connection makes it wait and carry on by itself (D115).
+- Settings with a screen reader: every control is its own stop with its own
+  name, headings are no buttons (D116).
+- Verse numbers in lists (D114): one line always; the column is 52 dp at
+  normal text and grows with the phone's text size to at most 84 dp.
 - Playing on (D93, built for code 43): with the Settings switch on, or
   from "Listen to this chapter", a page heard to the end turns the screen to
   the next page (the D81 slide) and plays it; the tanpura runs on without a
