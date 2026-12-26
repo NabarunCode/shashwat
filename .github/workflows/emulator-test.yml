@@ -127,7 +127,7 @@ jobs:
           done
           "$sdk/cmake/3.22.1/bin/cmake" --version
 
-      - run: sudo apt-get install -y gdb > /dev/null; flutter build apk --debug --no-pub > /dev/null; (cd android && ./gradlew --stop) || true
+      - run: sudo apt-get update > /dev/null; sudo apt-get install -y gdb > /dev/null; flutter build apk --debug --no-pub > /dev/null; (cd android && ./gradlew --stop) || true
       - name: Probe
         uses: reactivecircus/android-emulator-runner@v2
         with:
