@@ -84,6 +84,9 @@ dependencies {
     // To compile KeepPlayer.kt (D97) against audio_service, which brings it.
     compileOnly("androidx.media:media:1.7.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // For the widget's own test. Debug builds only, never in the app people
+    // get: integration_test asks for a much older one there, and Gradle then
+    // holds the test to it.
+    debugImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:runner:1.6.2")
-    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

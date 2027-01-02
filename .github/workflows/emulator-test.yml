@@ -400,14 +400,14 @@ jobs:
         run: |
           for wait in 0 60 180; do
             sleep "$wait"
-            flutter build apk --release --target-platform android-x64 \
-              && cp build/app/outputs/flutter-apk/app-release.apk build/widget.apk \
-              && flutter build apk --debug --target-platform android-x64 \
+            flutter build apk --debug --target-platform android-x64 \
               && cp build/app/outputs/flutter-apk/app-debug.apk build/widget-debug.apk \
-              && (cd android && ./gradlew app:assembleDebugAndroidTest) && break
+              && (cd android && ./gradlew app:assembleDebugAndroidTest) \
+              && cp "$(find build/app/outputs/apk/androidTest -name '*.apk' | head -1)" build/widget-tests.apk \
+              && flutter build apk --release --target-platform android-x64 \
+              && cp build/app/outputs/flutter-apk/app-release.apk build/widget.apk && break
             echo "Build attempt failed; retrying after a pause"
           done
-          cp "$(find build/app/outputs/apk/androidTest -name '*.apk' | head -1)" build/widget-tests.apk
           (cd android && ./gradlew --stop) || true
 
       - name: Try the widget on the emulator

@@ -8,18 +8,15 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.runner.RunWith
 import java.io.File
 
 /// The home screen widget (D119) drawn as a home screen draws it, for every
 /// daily verse in three languages and at several sizes: no verse may be cut
 /// off without "…", and a single verse at the usual sizes must be whole.
 /// Saves a few pictures. Run by tools/widget_test.sh on the test phones.
-@RunWith(AndroidJUnit4::class)
 class WidgetSweepTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val dp = context.resources.displayMetrics.density
