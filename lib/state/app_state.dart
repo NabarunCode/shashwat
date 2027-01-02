@@ -20,7 +20,8 @@ enum ThemeChoice { phone, dark, light }
 /// own flag.
 /// [playsOn] is the "Listen continuously" tip (D93, on by default since
 /// D98); a new name, so readers who saw the older "turn it on" tip see it.
-enum HintKind { language, textSize, playsOn }
+/// [fullView] points at Simple view's "Full view" link once, on day 3 (D120).
+enum HintKind { language, textSize, playsOn, fullView }
 
 /// Settings and reading progress. Everything lives on the phone in
 /// SharedPreferences: no account, no server, nothing leaves the device.
@@ -94,6 +95,7 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kSwipeHintSeen = 'swipe_hint_seen';
   static const _kHintsSeen = 'hints_seen';
   static const _kOpens = 'opens';
+  static const _kFullViewTip = 'full_view_tip';
   static const _kSanskritVoice = 'sanskrit_voice';
   static const _kBedOn = 'bed_on';
   static const _kListenOn = 'listen_continuously';
@@ -120,9 +122,21 @@ class AppState extends ChangeNotifier implements ListenSettings {
 
   DateTime get firstLaunch => _firstLaunch;
 
-  /// Null until the person picks Simple or Full at first launch.
+  /// Null until the person picks a language at first launch (D120).
   AppMode? get mode => _enum(AppMode.values, _prefs.getString(_kMode));
-  set mode(AppMode? m) => _set(_kMode, m?.name);
+  set mode(AppMode? m) {
+    // Someone who opens Full view has found it: no tip needed (D120).
+    if (m == AppMode.full) _prefs.remove(_kFullViewTip);
+    _set(_kMode, m?.name);
+  }
+
+  /// The first open asks only for the language, then shows today's verse in
+  /// Simple view (D120). Readers from before keep the view they chose.
+  void start(ContentLanguage l) {
+    _prefs.setString(_kLanguage, l.name);
+    _prefs.setBool(_kFullViewTip, true);
+    mode = AppMode.simple;
+  }
 
   /// Null means "follow the phone's language" (falling back to English).
   ContentLanguage? get language =>
@@ -573,6 +587,10 @@ class AppState extends ChangeNotifier implements ListenSettings {
   /// they spread over the first days.
   bool _hintShownThisOpen = false;
 
+  /// The day that hint showed. Phones keep an app open for days, so the Full
+  /// view tip also shows when the last hint was on an earlier day (D120).
+  String? _hintShownOn;
+
   /// True while audio plays (set by the player). Hints wait.
   bool get listening => _listening;
   bool _listening = false;
@@ -594,13 +612,22 @@ class AppState extends ChangeNotifier implements ListenSettings {
 
   /// [k] can still show: not seen, and for the Listen tip (D93, D98), the
   /// reader has heard a verse to the end, Listen plays on, and they never
-  /// set the switch themselves (then they know it).
+  /// set the switch themselves (then they know it). The Full view tip
+  /// (D120) is only for readers who were started in Simple view and have not
+  /// opened Full view yet.
   bool hintPending(HintKind k) =>
       !hintSeen(k) &&
-      (k != HintKind.playsOn ||
-          (listenContinuously &&
+      switch (k) {
+        HintKind.playsOn =>
+          listenContinuously &&
               !_prefs.containsKey(_kListenOn) &&
-              listenedCount > 0));
+              listenedCount > 0,
+        HintKind.fullView => _prefs.getBool(_kFullViewTip) ?? false,
+        HintKind.language || HintKind.textSize => true,
+      };
+
+  /// The third day since the app was first opened, or any later one (D120).
+  bool get fromDayThree => _daysBetween(_firstLaunch, _today()) >= 2;
 
   bool get anyHintPending => HintKind.values.any(hintPending);
 
@@ -625,10 +652,14 @@ class AppState extends ChangeNotifier implements ListenSettings {
   /// showed in this open, and audio is not playing. It counts as seen from
   /// the moment it shows, so it shows once.
   bool showHint(HintKind k) {
-    if (_activeHint != null || _hintShownThisOpen || _listening) return false;
+    final had =
+        _hintShownThisOpen &&
+        (k != HintKind.fullView || _hintShownOn == todayKey);
+    if (_activeHint != null || had || _listening) return false;
     if (hintSeen(k)) return false;
     _activeHint = k;
     _hintShownThisOpen = true;
+    _hintShownOn = todayKey;
     _hintSeen(k);
     notifyListeners();
     return true;
@@ -642,7 +673,9 @@ class AppState extends ChangeNotifier implements ListenSettings {
   }
 
   /// Settings, "Show tips again": every hint, swipe included, shows again.
+  /// The Full view tip only in Simple view, where its link is.
   void resetHints() {
+    _prefs.setBool(_kFullViewTip, mode == AppMode.simple);
     _prefs.remove(_kHintsSeen);
     _prefs.setBool(_kSwipeHintSeen, false);
     _activeHint = null;

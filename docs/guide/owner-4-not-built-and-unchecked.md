@@ -9,6 +9,8 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 ### Everything else
 | What | Where it stands |
 |---|---|
+| Living Listen (D119) | Picked on 2 January 2027 for code 52. While Listen plays, the picture fills the screen and the buttons fade until you touch. Its details and its speed are still being checked. |
+| The Gita in 18 days (D119) | Picked for code 52. One chapter's key verses a day, started from a card in Chapters. |
 | A help page for readers (D95) | Planned for after the launch. It will be short and visual, and Settings will link to it. This manual stays separate and complete. The design is not approved yet, and you will see pictures first. |
 | Tips to support the app (₹100, ₹500 and ₹1,000) | Planned for after the launch. |
 | A collection of picture cards, and a game to recall verses | Planned. Nothing of it is in the app. |
@@ -18,6 +20,7 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 ## Decided against
 - **The Everyday translation and the meaning of each Sanskrit word (D117).** Plain and Faithful
   already give the meaning. The app's code could still show them, but the texts will not be written.
+- **Learn by heart (D119).** Hearing a line, repeating it and hiding the words, step by step.
 
 ## Festival dates to check
 - The festival card (D118) has dates for 2027 to 2029. The years after that must be added to

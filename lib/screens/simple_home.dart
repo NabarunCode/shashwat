@@ -61,6 +61,9 @@ class _SimpleHomeState extends State<SimpleHome> {
   String? _listKey;
   List<List<Verse>> _pages = const [];
 
+  /// The pinned row of buttons: the Full view tip sits above it (D120).
+  final _controls = GlobalKey();
+
   /// Lets a flick during a settle chain on to the next page.
   final _chain = SwipeChain();
 
@@ -359,7 +362,12 @@ class _SimpleHomeState extends State<SimpleHome> {
                         ),
                       ),
                     ),
-                    Divider(height: 1, thickness: 1, color: Palette.line),
+                    Divider(
+                      key: _controls,
+                      height: 1,
+                      thickness: 1,
+                      color: Palette.line,
+                    ),
                     // The same spacing as every verse screen (D56).
                     Padding(
                       padding: EdgeInsets.fromLTRB(
@@ -405,7 +413,7 @@ class _SimpleHomeState extends State<SimpleHome> {
                           // Chapters and Full view, one tap each, under
                           // Listen (D23, D73).
                           // They slide away while reading down (D73).
-                          _SimpleLinks(),
+                          _SimpleLinks(controls: _controls),
                         ],
                       ),
                     ),
@@ -730,7 +738,8 @@ class _ContinueLink extends StatelessWidget {
 }
 
 class _SimpleLinks extends StatelessWidget {
-  const _SimpleLinks();
+  const _SimpleLinks({required this.controls});
+  final GlobalKey controls;
 
   @override
   Widget build(BuildContext context) {
@@ -762,7 +771,7 @@ class _SimpleLinks extends StatelessWidget {
         ),
         // Big text: at the end of the page instead (D68).
         if (!VerseFrame.linkAtEnd(context, whenShort: false))
-          Expanded(child: _toFullLink(context)),
+          Expanded(child: _toFullLink(context, clearOf: controls)),
       ],
     );
   }
@@ -874,10 +883,15 @@ class VerseControls extends StatelessWidget {
 
 /// Simple to Full keeps the verse on screen (D78, 19 Dec 2026): today's
 /// verse lands on Daily verse; any other opens its Full page, with the bar.
-Widget _toFullLink(BuildContext context) => ViewLink(
-  toSimple: false,
-  before: () =>
-      simpleToFull(AppScope.state(context), AppScope.library(context)),
+/// A tip points at it once, on day 3 (D120).
+Widget _toFullLink(BuildContext context, {GlobalKey? clearOf}) => HintTarget(
+  kind: HintKind.fullView,
+  clearOf: clearOf,
+  child: ViewLink(
+    toSimple: false,
+    before: () =>
+        simpleToFull(AppScope.state(context), AppScope.library(context)),
+  ),
 );
 
 /// Simple to Full, from the link or Settings (D78): the verse Simple shows
