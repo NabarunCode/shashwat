@@ -18,6 +18,7 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+- On festivals such as Saraswati Puja, Holi and Diwali, a small card greets you with a matching verse of the Gita.
 - New: today's verse on your home screen, with its picture. Add it in Settings, under Daily reminder.
 
 ## 1.1.85 (code 51), 2 Jan 2027

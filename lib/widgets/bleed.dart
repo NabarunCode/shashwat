@@ -795,6 +795,16 @@ class _RenderBleed extends RenderBox {
   /// Share of the scrim that is at full strength; below it, it fades out.
   static const _scrimSolid = 0.8;
 
+  /// Where the page's scroll view ends and its pinned buttons start.
+  double _viewportBottom(_RenderWindow w) {
+    final RenderObject? viewport = RenderAbstractViewport.maybeOf(w);
+    if (viewport is! RenderBox) return double.infinity;
+    return MatrixUtils.transformPoint(
+      viewport.getTransformTo(this),
+      Offset(0, viewport.size.height),
+    ).dy;
+  }
+
   /// Bottom of the fixed header: where the page's own scroll view starts.
   double _headerBottom(_RenderWindow w) {
     final viewport = RenderAbstractViewport.maybeOf(w);
@@ -887,7 +897,11 @@ class _RenderBleed extends RenderBox {
     final header = _headerBottom(w);
     final floor = math.min(r.top + s + 6, header / _scrimSolid);
     final gone = ((floor - (r.top + 6)) / 48).clamp(0.0, 1.0);
-    final scrimH = math.max(r.top + 6, floor) * (1 + 0.15 * gone);
+    final reach = math.max(r.top + 6, floor) * (1 + 0.15 * gone);
+    // A festival's card above the heading (D118) makes the scrim tall: then
+    // it reaches a little into the picture and fades over its last 50 dp, so
+    // the verse number and its buttons stay as clear as without the card.
+    final scrimH = reach + (reach - 250).clamp(0.0, 28.0) * (1 - gone);
     if (scrimH > 0) {
       final scrim = Rect.fromLTWH(page.left, 0, page.width, scrimH);
       final alpha = ui.lerpDouble(
@@ -906,7 +920,15 @@ class _RenderBleed extends RenderBox {
               ground.withValues(alpha: alpha),
               ground.withValues(alpha: 0),
             ],
-            stops: [0, ui.lerpDouble(_scrimSolid, 0.45, gone)!, 1],
+            stops: [
+              0,
+              ui.lerpDouble(
+                math.max(_scrimSolid, 1 - 50 / scrimH),
+                0.45,
+                gone,
+              )!,
+              1,
+            ],
           ).createShader(scrim),
       );
     }
@@ -918,18 +940,18 @@ class _RenderBleed extends RenderBox {
       // A quarter oval from the top left corner, so it has no outline of
       // its own: it only melts away to the right and downwards.
       final corner = Offset(math.max(page.left, r.left - 20), 0);
-      final reach = Size(360, header * 1.6);
+      final oval = Size(360, header * 1.6);
       canvas.drawRect(
-        Rect.fromLTRB(page.left, 0, corner.dx + reach.width, reach.height),
+        Rect.fromLTRB(page.left, 0, corner.dx + oval.width, oval.height),
         Paint()
           ..shader = ui.Gradient.radial(
             corner,
-            reach.width,
+            oval.width,
             [pool, pool, ground.withValues(alpha: 0)],
             const [0, 0.72, 1],
             TileMode.clamp,
             (Matrix4.identity()
-                  ..scaleByDouble(1, reach.height / reach.width, 1, 1))
+                  ..scaleByDouble(1, oval.height / oval.width, 1, 1))
                 .storage,
           ),
       );
@@ -957,10 +979,13 @@ class _RenderBleed extends RenderBox {
       return;
     }
 
-    // Reading card: moves with the text.
+    // Reading card: moves with the text, and always covers the pinned
+    // buttons, also where a festival's card pushes the picture down onto
+    // them on a short phone (D118).
+    final cardTop = math.min(r.bottom + 4, _viewportBottom(w));
     canvas.drawRRect(
       RRect.fromRectAndCorners(
-        Rect.fromLTRB(r.left - 8, r.bottom + 4, r.right + 8, page.bottom + 40),
+        Rect.fromLTRB(r.left - 8, cardTop, r.right + 8, page.bottom + 40),
         topLeft: const Radius.circular(22),
         topRight: const Radius.circular(22),
       ),

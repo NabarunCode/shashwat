@@ -1,6 +1,6 @@
 # Status: where things stand
 
-Updated 25 Dec 2026 (IST). Update this file whenever work lands or starts.
+Updated 2 Jan 2027 (IST). Update this file whenever work lands or starts.
 Locked decisions live in `docs/DECISIONS.md`; this file is progress only.
 Rule: write only what was checked. Anything not checked says "not verified".
 Kept current by checks, not memory (D49): a PR that changes `lib/` fails
@@ -38,6 +38,10 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   confirmed fault; it passed again on 4b9db6b. Watch the next player runs.
 
 ## In progress
+- For code 52, public before 23 January: a small card on festivals (D118). Built
+  and tested here; waiting for Nabarun's OK on the real screens. Open: check
+  Saraswati Puja 2028 against the West Bengal holiday list when it is out, and
+  add the years after 2029.
 - For code 52: the home screen widget with today's verse (D120), look chosen by
   Nabarun on 2 Jan 2027. Checked on test phones; not yet on a real phone.
 - For the release after code 50: three faults from the bug hunt of 26 Dec are
@@ -230,6 +234,7 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - None beyond the Next list.
 
 ## Next
+- For code 52 (D119): Living Listen, a simpler first open and the Gita in 18 days.
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
 - Faithful Hindi and Bengali. (Everyday and word meanings: decided against, D117.)
 

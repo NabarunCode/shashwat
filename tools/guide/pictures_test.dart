@@ -29,9 +29,9 @@ import 'package:shashwat/audio/device_checks.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/word_times.dart';
 import 'package:shashwat/data/models.dart';
+import 'package:shashwat/data/region.dart';
 import 'package:shashwat/home_widget/home_widget.dart';
 import 'package:shashwat/reminder/reminder.dart';
-import 'package:shashwat/screens/feelings_screen.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/screens/read_screen.dart';
 import 'package:shashwat/share/share_card.dart';
@@ -247,7 +247,21 @@ void main() {
     Map<String, Object> prefs, {
     ListenController? listen,
     Phone phone = Phone.normal,
-  }) => startApp(t, phone, prefs, pixelRatio: 2, listen: listen, clock: clock);
+    DateTime Function() at = clock,
+  }) => startApp(t, phone, prefs, pixelRatio: 2, listen: listen, clock: at);
+
+  testWidgets('festival card', (t) async {
+    await start(t, reader('simple'), at: () => DateTime(2027, 2, 11, 9));
+    await snap(
+      t,
+      'festival',
+      marks: {
+        1: k('festival-card'),
+        2: find.text('Verse 4.38'),
+        3: k('festival-close'),
+      },
+    );
+  });
 
   testWidgets('Simple home, marked', (t) async {
     await start(t, reader('simple'));

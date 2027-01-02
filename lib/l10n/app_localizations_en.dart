@@ -197,6 +197,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayLabel => 'Today\'s verse';
 
   @override
+  String get greetNetaji => 'Netaji Jayanti';
+
+  @override
+  String get greetRepublicDay => 'Happy Republic Day';
+
+  @override
+  String get greetSaraswatiPuja => 'Happy Saraswati Puja';
+
+  @override
+  String get greetShivaratri => 'Happy Maha Shivaratri';
+
+  @override
+  String get greetHoli => 'Happy Holi';
+
+  @override
+  String get greetRamNavami => 'Happy Ram Navami';
+
+  @override
+  String get greetJanmashtami => 'Happy Janmashtami';
+
+  @override
+  String get greetDurgaPuja => 'Happy Durga Puja';
+
+  @override
+  String get greetVijayaDashami => 'Happy Vijaya Dashami';
+
+  @override
+  String get greetDiwali => 'Happy Diwali';
+
+  @override
+  String get greetGitaJayanti => 'Happy Gita Jayanti';
+
+  @override
   String get verseLabel => 'Verse';
 
   @override

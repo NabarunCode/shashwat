@@ -13,6 +13,7 @@ import '../data/verse_text.dart';
 import '../state/app_state.dart';
 import '../state/scope.dart';
 import '../theme.dart';
+import '../widgets/festival_card.dart';
 import '../widgets/bleed.dart';
 import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
@@ -743,6 +744,7 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
         // looked like a button and repeated the bar's label.
         ...verseTop(
           context,
+          card: stepped ? null : FestivalCard(day: now),
           heading: VerseHeading(
             label: stepped ? l10n.verseLabel : l10n.todayLabel,
             number: id,

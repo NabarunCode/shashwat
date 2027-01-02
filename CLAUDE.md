@@ -341,6 +341,14 @@ side bar, Chapters and Feelings in two panes. Upright over 600 dp: full-width
 picture. Phones unchanged. Pictures centred on their subject by
 `lib/data/picture_crops.dart` (a new or changed picture needs a look there);
 test/tablet_test.dart.
+Features for 2027 (D119, 2 Jan, for code 52, not built yet): Living Listen (the
+picture fills the screen while Listen plays), a first open that asks only for the
+language, and the Gita in 18 days; Learn by heart is skipped.
+Festival card (D118, 2 Jan 2027, his pick A, for code 52): on 11 days a year a
+small card with a picture, greeting and verse sits above the verse of the day in
+both views until closed. Dates and verses in `lib/data/festivals.dart` (2027 to
+2029; add years there, checked against published calendars); 23 and 26 January
+only in India. Symbols only. test/festival_test.dart.
 Home screen widget (D120, 2 Jan 2027, for code 52): today's verse, picture
 beside the words, picture on top when stretched tall; drawn by Android without
 the app (`DailyVerseWidget.kt`, `VerseCard.kt`) from

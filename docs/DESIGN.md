@@ -234,6 +234,12 @@ Three fixed bands; only the middle one moves.
    the new one slides in over the old one with a 36 dp soft shadow on its
    leading edge, the old one moves a quarter of the way and sinks 3%
    (all verse pagers; flat with Remove animations):
+   - On a festival's day only (D118): a card above the label row, radius
+     20, 1 dp outline: picture 118 dp wide at the left (gone at big text on a
+     short phone), greeting 20 px bold saffron, a line of the Gita 17 px, its
+     verse number 16 px teal, a 48 dp cross. All text up to 1.3x with A+.
+     Tap opens the verse; the cross folds the card away (260 ms; at once with
+     Remove animations) for the day. Tablets upright: under the picture.
    - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
      17 px saffron. No "Today" button (D55): Previous goes back.
    - Verse number, body size + 6 (26 px at 1x), bold; share icon (D60) then star 30 dp at right.
@@ -284,6 +290,8 @@ above the bar, same order, sizes and colours as S2's controls (D55, D73):
 3. (D68) No Continue card here: it is at the top of the Read tab (S4).
 4. **Daily verse** (no card or border around it, D56; sits on the page as
    on S2):
+   - On a festival's day, the card of S2 above the heading, on today's item
+     only (D118).
    - Simple's heading (D55): "Today's verse" (or "Verse" after a step), the
      number and a 48 dp star; then the picture, no tag on it. One
      self-contained item a day from `lib/data/daily_verses.dart`; a

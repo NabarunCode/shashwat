@@ -9,6 +9,9 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 ### Everything else
 | What | Where it stands |
 |---|---|
+| Living Listen (D119) | Picked on 2 January 2027 for code 52. While Listen plays, the picture fills the screen and the buttons fade until you touch. Its details and its speed are still being checked. |
+| A simpler first open (D119) | Picked for code 52. The first screen asks only for the language, then today's verse opens in Simple view. |
+| The Gita in 18 days (D119) | Picked for code 52. One chapter's key verses a day, started from a card in Chapters. |
 | A help page for readers (D95) | Planned for after the launch. It will be short and visual, and Settings will link to it. This manual stays separate and complete. The design is not approved yet, and you will see pictures first. |
 | Tips to support the app (₹100, ₹500 and ₹1,000) | Planned for after the launch. |
 | A collection of picture cards, and a game to recall verses | Planned. Nothing of it is in the app. |
@@ -18,11 +21,14 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 ## Decided against
 - **The Everyday translation and the meaning of each Sanskrit word (D117).** Plain and Faithful
   already give the meaning. The app's code could still show them, but the texts will not be written.
+- **Learn by heart (D119).** Hearing a line, repeating it and hiding the words, step by step.
 
-## Ideas on the back burner
-- **Festival greetings.** On days such as Saraswati Puja, Janmashtami and Diwali, the home screen
-  would greet the reader with a picture and a matching verse. Nothing is decided or built. The
-  samples are in `design/festivals/`, and `docs/HANDOFF.md` explains how the dates could be kept right.
+## Festival dates to check
+- The festival card (D118) has dates for 2027 to 2029. The years after that must be added to
+  `lib/data/festivals.dart`, or the card shows only on 23 and 26 January.
+- Saraswati Puja 2028 is set to 31 January. Check it against the West Bengal holiday list for 2028.
+- Ram Navami 2029 is left out, because the sources do not settle the day.
+- No date was checked against a printed panjika.
 
 ## Left over in the code
 These pieces do no harm, and readers never see them.

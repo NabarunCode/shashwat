@@ -99,6 +99,7 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kListenOnReset = 'listen_on_reset';
   static const _kListened = 'listened_count';
   static const _kBedVolume = 'bed_volume';
+  static const _kFestivalClosed = 'festival_closed';
   static const _kReminderOn = 'reminder_on';
   static const _kReminderMinutes = 'reminder_minutes';
 
@@ -226,6 +227,11 @@ class AppState extends ChangeNotifier implements ListenSettings {
     continueFrom = null;
     notifyListeners();
   }
+
+  /// The festival card of [day] was closed (D118); the next one shows again.
+  bool festivalClosed(DateTime day) =>
+      _prefs.getString(_kFestivalClosed) == _dateKey(day);
+  void closeFestival(DateTime day) => _set(_kFestivalClosed, _dateKey(day));
 
   /// The day Simple view last opened, so a new day starts on today's verse.
   String? get simpleDay => _prefs.getString(_kSimpleDay);
