@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The home screen widget (D119) on a real Android system: draws every daily
+# The home screen widget (D120) on a real Android system: draws every daily
 # verse at several sizes (WidgetSweepTest.kt), then, on the release build,
 # adds the widget from Settings like a reader, and checks the verse, the
 # change at midnight, a tap, and a new language and theme.

@@ -2247,7 +2247,7 @@ always below the Sanskrit, tap a word, and a closed row.
 - The translation modes are Sanskrit, Faithful, Plain and 1922 (D51 for which
   language has which).
 
-### D119. Home screen widget with today's verse (2 Jan 2027)
+### D120. Home screen widget with today's verse (2 Jan 2027)
 Nabarun: "lets build this". He chose B from full-screen drawings: the picture
 beside the words.
 - Shows the verse of the day, the same one as the app (D75): its picture, its

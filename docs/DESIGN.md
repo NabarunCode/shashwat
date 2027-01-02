@@ -44,7 +44,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
 | O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
 | O3 | Swipe hint | `widgets/swipe_hint.dart` | First verse shown in S2 or S9 | Built (D30) |
-| O6 | Home screen widget | `android/.../VerseCard.kt`, `DailyVerseWidget.kt` | Settings > Show it on your home screen, or the phone's widget list | Built (D119) |
+| O6 | Home screen widget | `android/.../VerseCard.kt`, `DailyVerseWidget.kt` | Settings > Show it on your home screen, or the phone's widget list | Built (D120) |
 | O5 | First-use hints | `widgets/first_use_hints.dart` | Language or A+ button on S2, S3, S9, one per open (D41) | Built (D41) |
 | O4 | Listen notes (low volume, offline, could not load) | `ListenButton` | Listen | Built (D42) |
 | P1 | Listen player states (Listen, Getting audio, Pause, Resume) | `ListenButton` | Listen buttons | Built (D42) |
@@ -156,7 +156,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 │     on: Time row (7:30 AM default, teal, opens the time picker)
 │         + one line: skip 3 days → every other day; after 7 days → stops
 │     permission refused: switch stays off + one saffron line
-├── Show it on your home screen (D119): [Add] opens the phone's own box; "Added" with a tick
+├── Show it on your home screen (D120): [Add] opens the phone's own box; "Added" with a tick
 │     once the widget is there; no row where the phone cannot add it
 ├── Light or dark: Phone · Dark · Light
 ├── Sanskrit reading: Spoken · Chanted · Off, meaning only   (D39, D42, D104; Spoken default)
@@ -419,7 +419,7 @@ Slim bar above every screen: "A new version of Shashwat is ready." [Later]
 Restart to use it." [Later] [Restart]. Later hides it until next launch.
 Never blocks reading. Play builds only.
 
-### O6 Home screen widget (D119)
+### O6 Home screen widget (D120)
 Outside the app, drawn by Android (`VerseCard.kt`); 4 x 2 when added, resizable
 down to 220 x 110 dp.
 - **Under 250 dp high**: picture on the left, 36% of the width, full height,

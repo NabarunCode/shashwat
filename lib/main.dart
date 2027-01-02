@@ -121,7 +121,7 @@ Future<void> main() async {
     library: library,
     platform: LocalReminders(),
   )..start();
-  // The home screen widget (D119): opens the verse it was tapped on.
+  // The home screen widget (D120): opens the verse it was tapped on.
   HomeWidget(state: state, library: library).start();
   // First-use hints wait while audio plays (D41).
   listen.addListener(

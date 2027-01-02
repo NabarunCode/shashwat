@@ -1,4 +1,4 @@
-// The app's side of the home screen widget (D119): a tap opens its verse, a
+// The app's side of the home screen widget (D120): a tap opens its verse, a
 // new language or theme reaches it, and Settings offers it only where the
 // phone can add it. The widget itself is checked on real phones' Android by
 // tools/widget_test.sh.
