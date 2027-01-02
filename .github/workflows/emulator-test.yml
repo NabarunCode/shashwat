@@ -314,7 +314,7 @@ jobs:
         if: always()
         run: |
           pip install --quiet pillow
-          python3 tools/log_screens.py build/emulator/player-android-${{ matrix.api }}-${{ matrix.part }}
+          python3 tools/log_screens.py build/emulator/player-android-${{ matrix.api }}-${{ matrix.part }} ${{ matrix.part == 'living' && '1080' || '540' }}
 
       - uses: actions/upload-artifact@v5
         if: always()

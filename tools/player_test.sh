@@ -483,7 +483,7 @@ if [ "$PART" = living ]; then
   if awake; then say "ok living: the screen stayed on past its 15 s"
   else say "FAIL living: the screen went dark while the picture showed"; fi
   if holds; then say "ok living: the app holds the screen on"; else say "FAIL living: the app does not hold the screen on"; fi
-  touch_screen; shot living-touched
+  touch_screen; sleep 1; shot living-touched
   if sounding; then say "ok living: a touch leaves the voice on"
   else say "FAIL living: a touch stopped the voice"; fi
   sleep 8; shot living-back
