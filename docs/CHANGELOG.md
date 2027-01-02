@@ -18,6 +18,8 @@ line after each upload; the next hand-off lists every entry above it.
 Keep every note on ONE line starting "- ": the build drops wrapped lines.
 
 ## Unreleased
+
+## 1.1.85 (code 51), 2 Jan 2027
 - Verse numbers in the chapter lists stay on one line when your phone's text is larger.
 - Download all audio carries on by itself when the internet comes back.
 - Settings work better with a screen reader.
