@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen widget (D117), same values as Palette in lib/theme.dart. -->
+<resources>
+    <color name="widget_ground">#F6F1E7</color>
+    <color name="widget_title">#9A5000</color>
+    <color name="widget_text">#0A1F1E</color>
+</resources>

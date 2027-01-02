@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget in the phone's widget list (D117), in the phone's language. -->
+<resources>
+    <string name="widget_name">आज का श्लोक</string>
+    <string name="widget_description">गीता से आज का श्लोक, चित्र के साथ। आगे पढ़ने के लिए टैप करें।</string>
+    <string name="widget_sample_title">आज का श्लोक · 2.47</string>
+    <string name="widget_sample_meaning">अपना कर्म करो। फल तुम्हारे हाथ में नहीं। केवल फल के लिए काम मत करो, और काम करना छोड़ो भी मत।</string>
+</resources>

@@ -598,6 +598,18 @@ class AppLocalizationsHi extends AppLocalizations {
       'शाश्वत के नोटिफ़िकेशन बंद हैं। फ़ोन की सेटिंग में चालू करें।';
 
   @override
+  String get homeWidgetTitle => 'इसे होम स्क्रीन पर दिखाएँ';
+
+  @override
+  String get homeWidgetHint => 'आज का श्लोक, ऐप खोले बिना।';
+
+  @override
+  String get homeWidgetAdd => 'जोड़ें';
+
+  @override
+  String get homeWidgetAdded => 'जुड़ गया';
+
+  @override
   String get shareFailed => 'शेयर नहीं हो सका। फिर से कोशिश करें।';
 
   @override

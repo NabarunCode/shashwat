@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget in the phone's widget list (D117), in the phone's language. -->
+<resources>
+    <string name="widget_name">Daily verse</string>
+    <string name="widget_description">Today\'s verse from the Gita, with its picture. Tap it to read more.</string>
+    <string name="widget_sample_title">Daily verse · 2.47</string>
+    <string name="widget_sample_meaning">Do your work. The results are not in your hands. Don\'t work only for the reward, and don\'t stop working either.</string>
+</resources>

@@ -599,6 +599,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notifications are off for Shashwat. Turn them on in your phone\'s settings.';
 
   @override
+  String get homeWidgetTitle => 'Show it on your home screen';
+
+  @override
+  String get homeWidgetHint => 'Today\'s verse, without opening the app.';
+
+  @override
+  String get homeWidgetAdd => 'Add';
+
+  @override
+  String get homeWidgetAdded => 'Added';
+
+  @override
   String get shareFailed => 'Could not share. Please try again.';
 
   @override

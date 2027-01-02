@@ -12,6 +12,7 @@ import 'audio/word_times.dart';
 import 'audio/media_session.dart';
 import 'audio/player_art.dart';
 import 'data/verse_library.dart';
+import 'home_widget/home_widget.dart';
 import 'l10n/app_localizations.dart';
 import 'reminder/reminder.dart';
 import 'state/app_state.dart';
@@ -120,6 +121,8 @@ Future<void> main() async {
     library: library,
     platform: LocalReminders(),
   )..start();
+  // The home screen widget (D117): opens the verse it was tapped on.
+  HomeWidget(state: state, library: library).start();
   // First-use hints wait while audio plays (D41).
   listen.addListener(
     () => state.listening = listen.status != ListenStatus.idle,

@@ -1093,6 +1093,30 @@ abstract class AppLocalizations {
   /// **'Notifications are off for Shashwat. Turn them on in your phone\'s settings.'**
   String get reminderBlocked;
 
+  /// No description provided for @homeWidgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it on your home screen'**
+  String get homeWidgetTitle;
+
+  /// No description provided for @homeWidgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s verse, without opening the app.'**
+  String get homeWidgetHint;
+
+  /// No description provided for @homeWidgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get homeWidgetAdd;
+
+  /// No description provided for @homeWidgetAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get homeWidgetAdded;
+
   /// No description provided for @shareFailed.
   ///
   /// In en, this message translates to:
