@@ -52,6 +52,8 @@ flutter:
     - assets/data/
     - assets/cards/
     - assets/murals/
+    # Depth for the whole-screen picture while Listen plays (D120).
+    - assets/living/
     - assets/festivals/
     # The diya on the share picture (D60), same as the launcher icon.
     - assets/share/

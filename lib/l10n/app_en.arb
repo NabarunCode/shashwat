@@ -545,6 +545,9 @@
   "addressCopied": "Address copied",
   "listenContinuously": "Listen continuously",
   "listenContinuouslyHint": "Plays on, verse after verse: to the end of the chapter, or for 5 minutes from the daily verse. Off: one verse each time.",
+  "livingListen": "Whole-screen picture",
+  "livingListenHint": "While you listen, the verse's picture fills the screen and moves gently. Touch the screen to bring the buttons back.",
+  "livingTip": "Touch to bring the buttons back",
   "minutesLeft": "{minutes} min",
   "@minutesLeft": {
     "placeholders": {

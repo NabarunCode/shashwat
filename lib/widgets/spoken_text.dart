@@ -41,6 +41,7 @@ class SpokenText extends StatelessWidget {
     required this.pieces,
     required this.lang,
     required this.style,
+    this.textAlign = TextAlign.start,
   });
 
   final List<SpokenPiece> pieces;
@@ -48,6 +49,7 @@ class SpokenText extends StatelessWidget {
   /// The language of the words shown (content language name, "en").
   final String lang;
   final TextStyle style;
+  final TextAlign textAlign;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,12 @@ class SpokenText extends StatelessWidget {
       builder: (context, word, _) {
         final mark = word == null ? null : _locate(word);
         if (mark == null) return _plain();
-        return _Marked(pieces: pieces, style: style, mark: mark);
+        return _Marked(
+          pieces: pieces,
+          style: style,
+          mark: mark,
+          textAlign: textAlign,
+        );
       },
     );
   }
@@ -76,6 +83,7 @@ class SpokenText extends StatelessWidget {
       ],
     ),
     style: style,
+    textAlign: textAlign,
   );
 
   /// Character range of [word] in this text, or null (tests).
@@ -151,10 +159,12 @@ class _Marked extends StatefulWidget {
     required this.pieces,
     required this.style,
     required this.mark,
+    required this.textAlign,
   });
 
   final List<SpokenPiece> pieces;
   final TextStyle style;
+  final TextAlign textAlign;
   final _Mark mark;
 
   @override
@@ -216,13 +226,20 @@ class _MarkedState extends State<_Marked> with SingleTickerProviderStateMixin {
     final reduce = reduceMotion(context);
     return LayoutBuilder(
       builder: (context, c) {
-        final tp = TextPainter(
-          text: TextSpan(style: style, children: [span]),
-          textDirection: dir,
-          textScaler: scaler,
-          textHeightBehavior: dts.textHeightBehavior,
-          locale: Localizations.maybeLocaleOf(context),
-        )..layout(maxWidth: c.maxWidth);
+        final tp =
+            TextPainter(
+              text: TextSpan(style: style, children: [span]),
+              textDirection: dir,
+              textAlign: widget.textAlign,
+              textScaler: scaler,
+              textHeightBehavior: dts.textHeightBehavior,
+              locale: Localizations.maybeLocaleOf(context),
+            )..layout(
+              // Centred words sit where the text on screen puts them: both
+              // fill the width.
+              minWidth: widget.textAlign == TextAlign.start ? 0 : c.maxWidth,
+              maxWidth: c.maxWidth,
+            );
         final boxes = tp.getBoxesForSelection(
           TextSelection(
             baseOffset: widget.mark.start,
@@ -246,7 +263,16 @@ class _MarkedState extends State<_Marked> with SingleTickerProviderStateMixin {
         }
         return CustomPaint(
           painter: _TintPainter(this, spokenTint(dark: Palette.isDark)),
-          child: Text.rich(span, style: widget.style),
+          child: widget.textAlign == TextAlign.start
+              ? Text.rich(span, style: widget.style)
+              : SizedBox(
+                  width: c.maxWidth,
+                  child: Text.rich(
+                    span,
+                    style: widget.style,
+                    textAlign: widget.textAlign,
+                  ),
+                ),
         );
       },
     );

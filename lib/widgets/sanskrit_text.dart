@@ -16,11 +16,13 @@ class SanskritText extends StatelessWidget {
     super.key,
     required this.style,
     this.selectable = false,
+    this.textAlign,
   });
 
   final String text;
   final TextStyle style;
   final bool selectable;
+  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +55,7 @@ class SanskritText extends StatelessWidget {
         final shown = lines.join('\n');
         return selectable
             ? SelectableText(shown, style: style)
-            : Text(shown, style: style);
+            : Text(shown, style: style, textAlign: textAlign);
       },
     );
   }
@@ -103,6 +105,9 @@ List<String> splitPadas(String line) {
   if (cut >= trimmed.length || cut <= 0) return [line];
   return [trimmed.substring(0, cut), trimmed.substring(cut)];
 }
+
+/// How many syllables a line of Sanskrit has.
+int syllableCount(String line) => _syllableEnds(line).length;
 
 /// The index just after each syllable (akshara) in [s], so a break at one of
 /// these indices never splits a syllable. Devanagari and Bengali count one

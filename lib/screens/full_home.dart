@@ -19,6 +19,7 @@ import '../widgets/chapter_wheel.dart';
 import '../widgets/first_use_hints.dart';
 import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/living_listen.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/picture_card.dart';
@@ -83,30 +84,33 @@ class _FullHomeState extends State<FullHome> {
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) fullTab.value = 0;
         },
-        child: BleedBackdrop(
-          // Only Today shows its picture; the other tabs keep it mounted.
+        child: LivingListen(
           enabled: tab == 0,
-          // The bar slides away while reading down (D73).
-          child: AutoHideLinks(
-            child: Scaffold(
-              backgroundColor: Colors.transparent,
-              // On a tablet held sideways the bar is at the side (D109).
-              body: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (sideways) const FullSideBar(),
-                  Expanded(
-                    key: const ValueKey('full-tabs'),
-                    child: SafeArea(
-                      left: !sideways,
-                      child: IndexedStack(index: tab, children: pages),
+          child: BleedBackdrop(
+            // Only Today shows its picture; the other tabs keep it mounted.
+            enabled: tab == 0,
+            // The bar slides away while reading down (D73).
+            child: AutoHideLinks(
+              child: Scaffold(
+                backgroundColor: Colors.transparent,
+                // On a tablet held sideways the bar is at the side (D109).
+                body: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (sideways) const FullSideBar(),
+                    Expanded(
+                      key: const ValueKey('full-tabs'),
+                      child: SafeArea(
+                        left: !sideways,
+                        child: IndexedStack(index: tab, children: pages),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
+                bottomNavigationBar: sideways
+                    ? null
+                    : const HidingNavBar(child: FullNavBar()),
               ),
-              bottomNavigationBar: sideways
-                  ? null
-                  : const HidingNavBar(child: FullNavBar()),
             ),
           ),
         ),

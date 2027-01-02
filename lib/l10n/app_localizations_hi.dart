@@ -845,6 +845,16 @@ class AppLocalizationsHi extends AppLocalizations {
       'एक के बाद एक श्लोक: अध्याय के अंत तक, या आज के श्लोक से 5 मिनट। बंद: हर बार एक श्लोक।';
 
   @override
+  String get livingListen => 'पूरी स्क्रीन पर चित्र';
+
+  @override
+  String get livingListenHint =>
+      'सुनते समय श्लोक का चित्र पूरी स्क्रीन पर आता है और धीरे-धीरे हिलता है। बटन वापस लाने के लिए स्क्रीन छुएँ।';
+
+  @override
+  String get livingTip => 'बटन वापस लाने के लिए छुएँ';
+
+  @override
   String minutesLeft(String minutes) {
     return '$minutes मिनट';
   }

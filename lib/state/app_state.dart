@@ -96,6 +96,8 @@ class AppState extends ChangeNotifier implements ListenSettings {
   static const _kSanskritVoice = 'sanskrit_voice';
   static const _kBedOn = 'bed_on';
   static const _kListenOn = 'listen_continuously';
+  static const _kLiving = 'living_listen';
+  static const _kLivingTips = 'living_tips';
   static const _kListenOnReset = 'listen_on_reset';
   static const _kListened = 'listened_count';
   static const _kBedVolume = 'bed_volume';
@@ -445,6 +447,21 @@ class AppState extends ChangeNotifier implements ListenSettings {
     _prefs.setBool(_kListenOn, v);
     if (_activeHint == HintKind.playsOn) _activeHint = null;
     notifyListeners();
+  }
+
+  /// Settings "Whole-screen picture" (D120): while Listen plays and nobody
+  /// touches the screen, the verse's picture fills it. On by default.
+  bool get livingListen => _prefs.getBool(_kLiving) ?? true;
+  set livingListen(bool v) {
+    _prefs.setBool(_kLiving, v);
+    notifyListeners();
+  }
+
+  /// "Touch to bring the buttons back" shows the first few times only.
+  bool takeLivingTip() {
+    final n = _prefs.getInt(_kLivingTips) ?? 0;
+    if (n < 3) _prefs.setInt(_kLivingTips, n + 1);
+    return n < 3;
   }
 
   /// "Listen to this chapter" (D93): the verse page it opened starts
