@@ -2282,3 +2282,21 @@ whole screen (B, Claude's suggestion).
   there, and the reading card always covers the pinned buttons, so Listen stays
   readable on a short phone.
 - Check: test/festival_test.dart.
+
+### D119. New features for 2027: three picked, Learn by heart skipped (2 Jan 2027)
+Nabarun picked these on 2 Jan 2027 from tappable mockups on a 9:16 phone screen.
+All three aim for code 52, public before 23 Jan. None is in the app yet.
+- **Living Listen: yes.** A few seconds after Listen starts, the buttons fade,
+  the picture fills the screen with slow depth, and the words light up below.
+  A touch brings the buttons back. He has asked to see the whole journey (next
+  verse, touch, pause, the end); those details are not approved yet. It must
+  run smoothly on a cheap phone or the depth is dropped (D86).
+- **Simpler first open: yes.** The first screen asks only for the language, then
+  today's verse opens in Simple view. "Full view" stays at the bottom right of
+  Simple, one small bubble points to it on day 3, and Settings > View stays.
+- **The Gita in 18 days: yes.** One chapter's key verses a day, started any
+  time from a card on top of Chapters. Once started, a small "Day 4 of 18" sits
+  beside "Today's verse". Not in Settings. A missed day simply waits.
+- **Learn by heart: no.** Hearing a line, repeating it and hiding the words will
+  not be built. The older plan for a picture-card collection and recall game was
+  not discussed and stays as it was.
