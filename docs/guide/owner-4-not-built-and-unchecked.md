@@ -12,9 +12,12 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 | A help page for readers (D95) | Planned for after the launch. It will be short and visual, and Settings will link to it. This manual stays separate and complete. The design is not approved yet, and you will see pictures first. |
 | Tips to support the app (₹100, ₹500 and ₹1,000) | Planned for after the launch. |
 | A collection of picture cards, and a game to recall verses | Planned. Nothing of it is in the app. |
-| The Word and Everyday translations, and the meaning of each word | The app is able to show them, but the texts have not been written. |
 | The Faithful translation in Hindi and Bengali | Not written yet. |
 | The review of our translations by a Sanskrit scholar | Under way. Until it is finished, the app calls them a draft. |
+
+## Decided against
+- **The Everyday translation and the meaning of each Sanskrit word (D117).** Plain and Faithful
+  already give the meaning. The app's code could still show them, but the texts will not be written.
 
 ## Ideas on the back burner
 - **Festival greetings.** On days such as Saraswati Puja, Janmashtami and Diwali, the home screen

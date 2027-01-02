@@ -28,7 +28,7 @@ in Kolkata, India.
 - Read-only: users read and listen. No recording, no typing.
 - Today = one verse (about 1 min of audio) plus "Continue the reading" for
   the full passage (3 to 7 min).
-- Translation mode per verse: Sanskrit / Word / Faithful / Plain / Everyday.
+- Translation mode per verse: Sanskrit / Faithful / Plain / 1922 (D117).
 - Sanskrit shown in Devanagari, Bengali script and roman (IAST).
 - Picture card per verse (108 best-known verses at launch): the Gita's own
   images first (2.22 clothes, 2.58 tortoise, 2.70 ocean, 6.19 lamp, 15.1
@@ -153,8 +153,7 @@ when an upload is wanted (D37). See `docs/STATUS.md` for the current picture.
   `google_fonts` package (it downloads at runtime). Use ṃ, not ṁ.
 
 ## 8. Open work (good places to help)
-- Word meanings (`words`) for all verses: must be original or public domain.
-- Everyday English, then Faithful and Everyday in Hindi and Bengali. Any
+- Faithful in Hindi and Bengali (no Everyday, no word meanings: D117). Any
   Sanskrit wording question goes to the scholar reviewer.
 - Picture-card collection and recall game (planned, not designed yet).
 - Done already, do not redo: Listen audio (D42), daily reminder (D59),
