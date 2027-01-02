@@ -57,6 +57,7 @@ DECISIONS.md is missing here.
 | `data/chapter_notes.dart` | [7](07-chapters-and-paths.md) |
 | `data/daily_verses.dart` | [4](04-daily-verse.md) |
 | `data/festivals.dart` | [4](04-daily-verse.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
+| D119. New features for 2027: three picked, Learn by heart skipped | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | `data/models.dart` | [5](05-the-verse-screen.md), [Owner 3](owner-3-where-things-live.md) |
 | `data/mural_images.dart` | [10](10-pictures.md) |
 | `data/picture_crops.dart` | [9](09-text-size-and-comfort.md), [10](10-pictures.md) |

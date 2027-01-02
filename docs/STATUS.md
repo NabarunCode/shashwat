@@ -232,6 +232,7 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - None beyond the Next list.
 
 ## Next
+- For code 52 (D119): Living Listen, a simpler first open and the Gita in 18 days.
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
 - Faithful Hindi and Bengali. (Everyday and word meanings: decided against, D117.)
 
