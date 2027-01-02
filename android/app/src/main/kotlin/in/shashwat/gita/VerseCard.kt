@@ -24,7 +24,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/// Draws the widget for one size (D117, Nabarun's pick B): the picture beside
+/// Draws the widget for one size (D118, Nabarun's pick B): the picture beside
 /// the words; from [TALL] dp high, the picture on top and bigger words.
 object VerseCard {
     const val TALL = 250f

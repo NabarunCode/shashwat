@@ -16,7 +16,7 @@ import io.flutter.plugin.common.MethodChannel
 /// connection is Wi-Fi or another unmetered network ("Download all audio"),
 /// and whether a paused player keeps Android's protection.
 /// AudioServiceActivity lets Listen keep playing, with notification controls.
-/// Also the home screen widget (D117): which verse a tap on it asked for, and
+/// Also the home screen widget (D118): which verse a tap on it asked for, and
 /// the "Add" row in Settings.
 class MainActivity : AudioServiceActivity() {
     companion object {

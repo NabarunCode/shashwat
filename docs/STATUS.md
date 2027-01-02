@@ -38,6 +38,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   confirmed fault; it passed again on 4b9db6b. Watch the next player runs.
 
 ## In progress
+- For code 52: the home screen widget with today's verse (D118), look chosen by
+  Nabarun on 2 Jan 2027. Checked on test phones; not yet on a real phone.
 - For the release after code 50: three faults from the bug hunt of 26 Dec are
   fixed (PR 127): verse numbers on one line (D114), Download all carries
   on after a lost connection (D115), Settings with a screen reader (D116).

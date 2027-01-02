@@ -16,7 +16,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.Executors
 
-/// The home screen widget (D117): today's verse without opening the app.
+/// The home screen widget (D118): today's verse without opening the app.
 ///
 /// It stands apart from the Flutter app on purpose. The phone calls this
 /// class by itself; it reads one small file made from the app's own data

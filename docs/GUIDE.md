@@ -83,7 +83,7 @@ launch is a separate, shorter and more visual page, D95.)
 | 15 | [Share a verse](guide/15-share.md) | How to send a verse to someone as a picture |
 | 16 | [Feelings and help](guide/16-feelings-and-help.md) | How to find a verse for a difficult day, and helplines you can call |
 | 17 | [Progress](guide/17-progress.md) | How the app shows which chapters you have read and how often you read |
-| 18 | [The daily reminder](guide/18-reminder.md) | How to turn the reminder on, and why it stops when you stay away |
+| 18 | [The daily reminder and the home screen](guide/18-reminder.md) | How to turn the reminder on, why it stops when you stay away, and how to put the verse of the day on your home screen |
 | 19 | [Every setting](guide/19-settings.md) | What each setting does and how it is set when you install the app |
 | 20 | [Tips and updates](guide/20-tips-and-updates.md) | The short hints the app shows to new readers, and how a new version reaches you |
 | 21 | [Privacy](guide/21-privacy.md) | What the app saves on your phone, and the little that ever leaves it |
