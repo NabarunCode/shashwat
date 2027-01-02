@@ -41,7 +41,6 @@ object VerseCard {
         val picH = if (tall) min(w / 2, h * .56f) else h
         val views = RemoteViews(context.packageName, layout)
         views.setImageViewBitmap(R.id.widget_picture, picture(context, verse, picW * dp, picH * dp, dp, tall))
-        views.setTextViewText(R.id.widget_title, verse.title)
         views.setTextViewText(R.id.widget_meaning, verse.meaning)
 
         // The space left for the words, a few dp short of what the home
@@ -52,8 +51,9 @@ object VerseCard {
             ((if (tall) h - picH else h) * dp).toInt() - (3 * dp).toInt(),
             if (tall) 22f else 18f,
         )
-        views.setTextViewTextSize(R.id.widget_meaning, TypedValue.COMPLEX_UNIT_PX, fit.first)
-        views.setInt(R.id.widget_meaning, "setMaxLines", fit.second)
+        views.setTextViewText(R.id.widget_title, fit.title)
+        views.setTextViewTextSize(R.id.widget_meaning, TypedValue.COMPLEX_UNIT_PX, fit.size)
+        views.setInt(R.id.widget_meaning, "setMaxLines", fit.lines)
 
         // "Phone" follows the phone's own light and dark by itself (the
         // layout's colours); a theme chosen in the app is set here.
@@ -80,35 +80,41 @@ object VerseCard {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    /// The largest text size (px) at which the whole meaning fits, measured
+    private class Fit(val title: String, val size: Float, val lines: Int)
+
+    /// The title, or only its verse number where "Daily verse" has no room
+    /// beside it; and the largest text size (px) at which the whole meaning fits, measured
     /// with the widget's own layout and the phone's own fonts and text size;
     /// and the lines there is room for. At the smallest size a meaning that
     /// is still too long ends in "…".
     private fun fit(
         context: Context, layout: Int, verse: DailyVerse, width: Int, height: Int, largest: Float,
-    ): Pair<Float, Int> {
+    ): Fit {
         val words = LayoutInflater.from(context).inflate(layout, null)
             .findViewById<android.view.View>(R.id.widget_words)
         val title = words.findViewById<TextView>(R.id.widget_title)
         val meaning = words.findViewById<TextView>(R.id.widget_meaning)
-        title.text = verse.title
         meaning.text = verse.meaning
         val metrics = context.resources.displayMetrics
         val smallest = SMALLEST * metrics.density
         var size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, largest, metrics)
         val w = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY)
         val any = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        title.text = verse.title
+        words.measure(w, any)
+        val room = title.measuredWidth - title.paddingLeft - title.paddingRight
+        if (title.paint.measureText(verse.title) > room) title.text = verse.title.substringAfter("· ")
         while (true) {
             meaning.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
             words.measure(w, any)
-            if (words.measuredHeight <= height) return size to meaning.lineCount
+            if (words.measuredHeight <= height) return Fit("${title.text}", size, meaning.lineCount)
             if (size <= smallest) break
             size = max(smallest, size - metrics.density / 2)
         }
         val lines = meaning.lineCount
         val line = meaning.measuredHeight.toFloat() / lines
         val over = words.measuredHeight - height
-        return size to max(1, lines - Math.ceil((over / line).toDouble()).toInt())
+        return Fit("${title.text}", size, max(1, lines - Math.ceil((over / line).toDouble()).toInt()))
     }
 
     /// The verse's picture, cropped like the app's: around its subject. On

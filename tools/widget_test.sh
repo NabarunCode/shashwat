@@ -57,6 +57,8 @@ adb root > /dev/null; sleep 3; adb wait-for-device
 adb shell settings put system font_scale "$2"
 adb shell settings put system screen_off_timeout 1800000
 adb shell settings put global auto_time 0
+# A slow test phone says "Pixel Launcher isn't responding" over everything.
+adb shell settings put global hide_error_dialogs 1
 adb logcat -c || true
 
 # 1. Every daily verse, three languages, several sizes.
@@ -91,13 +93,25 @@ adb shell wm dismiss-keyguard
 adb shell am start -W -n $PKG/.MainActivity > /dev/null
 tap Settings 60 && sleep 2
 shot 1-settings
-if tap "Show it on your home screen" 20; then
+# The row is one thing for a screen reader; its button is at the right end,
+# 52 dp in from the edge (20 dp margin, half of the 64 dp button).
+if row=$(find_xy "Show it on your home screen" 20); then
+  px=$(adb shell wm size | grep -oE '[0-9]+x' | tail -1); px=${px%x}
+  dpi=$(adb shell wm density | grep -oE '[0-9]+' | tail -1)
+  adb shell input tap $((px - 52 * dpi / 160)) "${row#* }"
   sleep 4; shot 2-add-box
   # The phone's own box: its button's words differ between versions.
-  tap "Add to home screen" 5 || tap "ADD AUTOMATICALLY" 5 || tap "Add automatically" 5
+  for b in "Add to home screen" "ADD AUTOMATICALLY" "Add automatically" "Add to Home"; do
+    xy=$(find_xy "$b" 1) && break
+  done
+  # shellcheck disable=SC2086
+  if [ -n "$xy" ]; then adb shell input tap $xy; else
+    dump | grep -o 'text="[^"]*"' | sort -u | head -40; say "FAIL the phone's own box"
+  fi
   sleep 4
 fi
-sees "Settings shows it was added" "Added" 20
+[ -n "${row:-}" ] || say "FAIL no row in Settings"
+sees "Settings shows it was added" "Added" 20 || { shot 3-added; adb logcat -d | grep -iE "widget|FATAL|pin" | tail -30; exit 1; }
 shot 3-added
 home; home
 shot 4-home
