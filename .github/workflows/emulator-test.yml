@@ -37,9 +37,9 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only), player (Listen controls only) or continuous (Listen playing on, D93, Android 16 only)'
+        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only), player (Listen controls only) or continuous (Listen playing on, D93, Android 16 only) or widget (the home screen widget, D122)'
         type: choice
-        options: [robot, scenarios, back, player, continuous]
+        options: [robot, scenarios, back, player, continuous, widget]
         default: robot
       gate:
         description: 'Fail the run on problems (only once stable)'
@@ -60,7 +60,7 @@ concurrency:
 
 jobs:
   emulator:
-    if: inputs.suite != 'player' && inputs.suite != 'continuous'
+    if: inputs.suite != 'player' && inputs.suite != 'continuous' && inputs.suite != 'widget'
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -205,6 +205,7 @@ jobs:
 
   # The Listen player in the notification shade and on the lock screen (D90).
   player:
+    if: inputs.suite != 'widget'
     name: listen-player-android-${{ matrix.api }}-${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -321,5 +322,127 @@ jobs:
         with:
           name: player-android-${{ matrix.api }}-${{ matrix.part }}-${{ github.run_number }}
           path: build/emulator/player-android-${{ matrix.api }}-${{ matrix.part }}
+          retention-days: 14
+          if-no-files-found: warn
+
+  # The home screen widget (D122), by hand with suite "widget".
+  widget:
+    if: inputs.suite == 'widget'
+    name: widget-${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: ${{ !inputs.gate }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: small-phone-big-text, profile: Nexus 5, api: 29, font: '1.3'}
+          - {name: pixel-7, profile: pixel_7, api: 34, font: '1.0'}
+          - {name: pixel-8-android-16, profile: pixel_8, api: 36, font: '1.0'}
+    steps:
+      - uses: actions/checkout@v5
+
+      # The emulator's data partition needs about 7.4 GB, and the app build
+      # before it (cold-start APK) takes several more. Remove preinstalled
+      # tools this job never uses, or the emulator cannot start ("Not enough
+      # space to create userdata partition").
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL /usr/share/swift \
+            /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /opt/az \
+            /opt/google /usr/local/julia* /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/go \
+            /opt/hostedtoolcache/Ruby /usr/local/aws-cli /usr/local/aws-sam-cli
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+
+      - name: Enable hardware acceleration (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Keep Gradle's downloads between runs: run 3 (11 Dec) failed when
+      # Maven Central answered "429 Too Many Requests" mid-build.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+
+      - run: flutter pub get
+
+      # The app build needs CMake 3.22.1 (a plugin's native code). Gradle
+      # downloads it mid-build with no retry, and one corrupt download failed
+      # a run; install it up front and retry if the download is bad.
+      - name: Install CMake for the Android build
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          sdkm="$(command -v sdkmanager || echo "$sdk/cmdline-tools/latest/bin/sdkmanager")"
+          for i in 1 2 3; do
+            yes | "$sdkm" --install 'cmake;3.22.1' > /dev/null \
+              && [ -x "$sdk/cmake/3.22.1/bin/cmake" ] && break
+            echo "CMake install attempt $i failed, retrying"
+            rm -rf "$sdk/cmake/3.22.1"
+            sleep 10
+          done
+          "$sdk/cmake/3.22.1/bin/cmake" --version
+
+      # The release build is what readers get; the sweep needs a debug one.
+      - name: Build the apps
+        run: |
+          for wait in 0 60 180; do
+            sleep "$wait"
+            flutter build apk --debug --target-platform android-x64 \
+              && cp build/app/outputs/flutter-apk/app-debug.apk build/widget-debug.apk \
+              && (cd android && ./gradlew app:assembleDebugAndroidTest) \
+              && cp "$(find build/app/outputs/apk/androidTest -name '*.apk' | head -1)" build/widget-tests.apk \
+              && flutter build apk --release --target-platform android-x64 \
+              && cp build/app/outputs/flutter-apk/app-release.apk build/widget.apk && break
+            echo "Build attempt failed; retrying after a pause"
+          done
+          (cd android && ./gradlew --stop) || true
+
+      - name: Try the widget on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: ${{ matrix.profile }}
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          disk-size: 4096M
+          script: tools/widget_test.sh ${{ matrix.name }} ${{ matrix.font }}
+
+      - name: Findings into the run summary
+        if: always()
+        run: |
+          f=build/emulator/widget-${{ matrix.name }}/widget.txt
+          {
+            echo "### Home screen widget on ${{ matrix.name }}"
+            echo '```'
+            cat "$f" || echo "WIDGET FAIL the check did not run"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Print screenshots into the log (for review from Claude sessions)
+        if: always()
+        run: |
+          pip install --quiet pillow
+          python3 tools/log_screens.py build/emulator/widget-${{ matrix.name }}
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: widget-${{ matrix.name }}-${{ github.run_number }}
+          path: build/emulator/widget-${{ matrix.name }}
           retention-days: 14
           if-no-files-found: warn

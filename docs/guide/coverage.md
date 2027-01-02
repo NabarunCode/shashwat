@@ -64,6 +64,7 @@ DECISIONS.md is missing here.
 | `data/region.dart` | [4](04-daily-verse.md) |
 | `data/verse_library.dart` | [7](07-chapters-and-paths.md) |
 | `data/verse_text.dart` | [8](08-languages-and-translations.md) |
+| `home_widget/home_widget.dart` | [18](18-reminder.md) |
 | `reminder/reminder.dart` | [18](18-reminder.md) |
 | `screens/about_texts_screen.dart` | [19](19-settings.md) |
 | `screens/advanced_screen.dart` | [19](19-settings.md) |
@@ -97,6 +98,7 @@ DECISIONS.md is missing here.
 | `widgets/pinch_text_size.dart` | [9](09-text-size-and-comfort.md) |
 | `widgets/readable_width.dart` | [9](09-text-size-and-comfort.md) |
 | `widgets/reading_controls.dart` | [5](05-the-verse-screen.md), [6](06-swiping.md) |
+| `widgets/home_widget_settings.dart` | [18](18-reminder.md) |
 | `widgets/reminder_settings.dart` | [18](18-reminder.md) |
 | `widgets/sanskrit_text.dart` | [5](05-the-verse-screen.md) |
 | `widgets/screen_shape.dart` | [9](09-text-size-and-comfort.md) |
@@ -131,6 +133,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `shareVerse`, `shareTitle`, `shareAppLine`, `shareFailed` | [15](15-share.md) |
 | `feelingsIntro`, `feelAnxious`, `feelExam`, `feelGrieving`, `feelAngry`, `feelOverwhelmed`, `feelLost`, `feelHurt`, `feelTired`, `helplineTitle`, `helplineIndia`, `callNumber`, `helplineWorld`, `findHelpline`, `opensHelplineSite` | [16](16-feelings-and-help.md) |
 | `chaptersDone`, `chaptersWord`, `nowChapter`, `chapterWheelLabel`, `versesReadOf`, `thisWeek`, `rhythmDays`, `rhythmNeed`, `weekDayKept`, `weekDayOpen` | [17](17-progress.md) |
+| `homeWidgetTitle`, `homeWidgetHint`, `homeWidgetAdd`, `homeWidgetAdded` | [18](18-reminder.md) |
 | `reminderLabel`, `reminderSwitch`, `reminderHint`, `reminderTime`, `reminderRule`, `reminderAction`, `reminderBlocked` | [18](18-reminder.md) |
 | `advancedTitle`, `advancedHint`, `todayEachDay`, `todayEachDayHint`, `alwaysFullSanskrit`, `alwaysFullSanskritHint`, `showRoman`, `showRomanHint`, `showTipsAgain`, `showTipsAgainHint`, `promiseLine`, `appVersion`, `aboutTexts`, `aboutSanskritTitle`, `aboutSanskritBody`, `aboutOursTitle`, `aboutOursBody`, `aboutClassicTitle`, `aboutClassicBody`, `aboutPicturesTitle`, `aboutPicturesBody`, `aboutAudioTitle`, `aboutAudioBody`, `addressCopied` | [19](19-settings.md) |
 | `hintLanguage`, `hintTextSize`, `hintFullViewTitle`, `hintFullViewBody`, `updateAvailable`, `updateNow`, `updateLater`, `updateDownloading`, `updateReady`, `updateRestart` | [20](20-tips-and-updates.md) |
@@ -285,3 +288,4 @@ has no entry there yet.
 | D117. No Everyday translation and no word meanings | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D118. A small card greets readers on festivals | [4](04-daily-verse.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D120. The first open asks only for the language | [1](01-first-launch.md), [3](03-simple-and-full.md), [20](20-tips-and-updates.md) |
+| D122. Home screen widget with today's verse | [18](18-reminder.md) |

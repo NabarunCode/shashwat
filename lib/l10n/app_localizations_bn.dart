@@ -618,6 +618,18 @@ class AppLocalizationsBn extends AppLocalizations {
       'শাশ্বতের নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংসে চালু করুন।';
 
   @override
+  String get homeWidgetTitle => 'হোম স্ক্রিনে দেখান';
+
+  @override
+  String get homeWidgetHint => 'অ্যাপ না খুলেই আজকের শ্লোক।';
+
+  @override
+  String get homeWidgetAdd => 'যোগ করুন';
+
+  @override
+  String get homeWidgetAdded => 'যোগ হয়েছে';
+
+  @override
   String get shareFailed => 'শেয়ার করা গেল না। আবার চেষ্টা করুন।';
 
   @override

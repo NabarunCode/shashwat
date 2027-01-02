@@ -111,6 +111,8 @@ class _ReminderSettingsState extends State<ReminderSettings> {
             l10n.reminderRule,
             style: TextStyle(fontSize: 14, height: 1.35, color: Palette.muted),
           ),
+          // Keeps the home screen row below (D122) apart from this line.
+          const SizedBox(height: 10),
         ],
       ],
     );

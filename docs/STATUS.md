@@ -45,6 +45,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   and tested here; waiting for Nabarun's OK on the real screens. Open: check
   Saraswati Puja 2028 against the West Bengal holiday list when it is out, and
   add the years after 2029.
+- For code 52: the home screen widget with today's verse (D122), look chosen by
+  Nabarun on 2 Jan 2027. Checked on test phones; not yet on a real phone.
 - For the release after code 50: three faults from the bug hunt of 26 Dec are
   fixed (PR 127): verse numbers on one line (D114), Download all carries
   on after a lost connection (D115), Settings with a screen reader (D116).

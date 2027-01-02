@@ -10,6 +10,7 @@ import 'privacy_screen.dart';
 import 'advanced_screen.dart';
 import '../widgets/audio_settings.dart';
 import '../widgets/choice_row.dart';
+import '../widgets/home_widget_settings.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/reminder_settings.dart';
@@ -41,6 +42,8 @@ class SettingsScreen extends StatelessWidget {
       // Sanskrit display.
       // Daily reminder (D59).
       const ReminderSettings(),
+      // The same verse on the home screen (D122).
+      const HomeWidgetSettings(),
       const SizedBox(height: 24),
       Text(
         l10n.themeLabel,
