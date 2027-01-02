@@ -472,11 +472,17 @@ if [ "$PART" = living ]; then
   awake() { adb shell dumpsys power | grep -q "mWakefulness=Awake"; }
   on='    <boolean name="flutter.listen_continuously" value="true" />'
   touch_screen() { adb shell input tap 540 500; sleep 1; }
-  STAY=1 EXTRA_PREFS="$on" listen_and_leave "living" 2.47 || exit 1
+  # Does the app ask for the screen to stay on? (A charging emulator never
+  # goes dark by itself unless told to.)
+  adb shell settings put global stay_on_while_plugged_in 0
+  holds() { adb shell dumpsys window windows | grep -A30 "Window{.*$PKG" | grep -q KEEP_SCREEN_ON; }
+  STAY=1 EXTRA_PREFS="$on
+    <string name=\"flutter.theme\">dark</string>" listen_and_leave "living" 2.47 || exit 1
   adb shell settings put system screen_off_timeout 15000
   for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do sleep 2; shot "living-dark-$i"; done
   if awake; then say "ok living: the screen stayed on past its 15 s"
   else say "FAIL living: the screen went dark while the picture showed"; fi
+  if holds; then say "ok living: the app holds the screen on"; else say "FAIL living: the app does not hold the screen on"; fi
   touch_screen; shot living-touched
   if sounding; then say "ok living: a touch leaves the voice on"
   else say "FAIL living: a touch stopped the voice"; fi
@@ -489,7 +495,9 @@ if [ "$PART" = living ]; then
   if [ -n "$xy" ]; then adb shell input tap $xy; else adb shell input keyevent KEYCODE_MEDIA_PAUSE; fi
   sleep 8; shot living-paused
   if sounding; then say "FAIL living: still sounding after Pause"; else say "ok living: paused"; fi
+  if holds; then say "FAIL living: paused, but the app still holds the screen on"; else say "ok living: paused, the app lets the screen go"; fi
   sleep 20
+  adb shell dumpsys power | grep -iE "wakefulness=|stayon|screenofftimeout|Wake Locks|_LOCK" | head -12
   if awake; then say "FAIL living: paused, but the screen still stays on"
   else say "ok living: paused, the screen goes dark as the phone is set"; fi
   adb shell settings put system screen_off_timeout 1800000
@@ -499,6 +507,8 @@ if [ "$PART" = living ]; then
   STAY=1 EXTRA_PREFS="$on
     <boolean name=\"flutter.living_listen\" value=\"false\" />" listen_and_leave "living off" 2.47
   sleep 8; shot living-off
+  STAY=1 EXTRA_PREFS="$on
+    <string name=\"flutter.theme\">dark</string>" listen_and_leave "living settings" 2.47
   adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
   xy=$(find_xy Settings); [ -n "$xy" ] && adb shell input tap $xy
   sleep 2; shot living-settings
