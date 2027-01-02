@@ -340,7 +340,7 @@ side bar, Chapters and Feelings in two panes. Upright over 600 dp: full-width
 picture. Phones unchanged. Pictures centred on their subject by
 `lib/data/picture_crops.dart` (a new or changed picture needs a look there);
 test/tablet_test.dart.
-Home screen widget (D118, 2 Jan 2027, for code 52): today's verse, picture
+Home screen widget (D119, 2 Jan 2027, for code 52): today's verse, picture
 beside the words, picture on top when stretched tall; drawn by Android without
 the app (`DailyVerseWidget.kt`, `VerseCard.kt`) from
 `assets/data/widget_daily.json`: after a change to the daily list, a

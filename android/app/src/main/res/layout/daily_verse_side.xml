@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home screen widget, picture beside the words (D118). Drawn by
+<!-- The home screen widget, picture beside the words (D119). Drawn by
      VerseCard.kt. Android 12 and later round the corners (clipToOutline). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

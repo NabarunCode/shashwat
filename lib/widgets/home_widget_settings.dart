@@ -8,7 +8,7 @@ import '../theme.dart';
 import 'l10n_ext.dart';
 
 /// Settings, under the daily reminder: put today's verse on the home screen
-/// (D118). "Add" opens the phone's own box; once the widget is there, a tick
+/// (D119). "Add" opens the phone's own box; once the widget is there, a tick
 /// takes the button's place. No row where the phone cannot add it this way.
 class HomeWidgetSettings extends StatelessWidget {
   const HomeWidgetSettings({super.key});

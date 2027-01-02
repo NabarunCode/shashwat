@@ -37,7 +37,7 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only), player (Listen controls only) or continuous (Listen playing on, D93, Android 16 only) or widget (the home screen widget, D118)'
+        description: 'robot (tap every button), scenarios (fixed walk), back (Back and links only), player (Listen controls only) or continuous (Listen playing on, D93, Android 16 only) or widget (the home screen widget, D119)'
         type: choice
         options: [robot, scenarios, back, player, continuous, widget]
         default: robot
@@ -325,7 +325,7 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
 
-  # The home screen widget (D118), by hand with suite "widget".
+  # The home screen widget (D119), by hand with suite "widget".
   widget:
     if: inputs.suite == 'widget'
     name: widget-${{ matrix.name }}

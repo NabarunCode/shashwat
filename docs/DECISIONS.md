@@ -2234,7 +2234,7 @@ download, and the volume bar said only "100%". Now each stands alone and says
 its own name. Nothing looks different. Not listened to with TalkBack itself.
 Check: test/settings_screen_reader_test.dart.
 
-### D118. Home screen widget with today's verse (2 Jan 2027)
+### D119. Home screen widget with today's verse (2 Jan 2027)
 Nabarun: "lets build this". He chose B from full-screen drawings: the picture
 beside the words.
 - Shows the verse of the day, the same one as the app (D75): its picture, its

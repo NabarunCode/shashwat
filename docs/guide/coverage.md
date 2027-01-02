@@ -279,4 +279,4 @@ has no entry there yet.
 | D114. Verse numbers in the lists stay on one line | [9](09-text-size-and-comfort.md) |
 | D115. Download all carries on after a lost connection | [12](12-player-and-downloads.md), [22](22-troubleshooting.md) |
 | D116. Settings controls stand alone for a screen reader | [9](09-text-size-and-comfort.md) |
-| D118. Home screen widget with today's verse | [18](18-reminder.md) |
+| D119. Home screen widget with today's verse | [18](18-reminder.md) |

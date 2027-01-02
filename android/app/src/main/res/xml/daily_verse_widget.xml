@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home screen widget (D118): 4 x 2 when added, resizable. The phone
+<!-- The home screen widget (D119): 4 x 2 when added, resizable. The phone
      refreshes it every 6 hours as a safety net; the verse itself changes by
      an alarm just after midnight (DailyVerseWidget.kt). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"

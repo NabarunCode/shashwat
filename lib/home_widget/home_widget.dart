@@ -10,7 +10,7 @@ import '../state/app_state.dart';
 /// What the phone says about the home screen widget.
 typedef HomeWidgetStatus = ({bool canAdd, int count});
 
-/// The app's side of the home screen widget (D118). The widget itself is
+/// The app's side of the home screen widget (D119). The widget itself is
 /// Android's (DailyVerseWidget.kt) and runs without the app; here the app
 /// only opens the verse a tap asked for, passes on a new language or theme,
 /// and offers the widget in Settings.
