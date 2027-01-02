@@ -16,24 +16,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerAppLine => 'Shashwat · Bhagavad Gita';
 
   @override
-  String get welcomeTitle => 'How would you like to read?';
+  String get welcomeTitle => 'Choose your language';
 
   @override
   String get welcomeSimpleTitle => 'Simple';
 
   @override
-  String get welcomeSimpleBody =>
-      'Big text, one language. Just Listen, Previous and Next.';
-
-  @override
   String get welcomeFullTitle => 'Full';
 
   @override
-  String get welcomeFullBody =>
-      'Translation modes, the chapter wheel and more, shown a little at a time.';
-
-  @override
-  String get welcomeChangeLater => 'You can change this any time in Settings.';
+  String get welcomeChangeLater => 'You can change this any time.';
 
   @override
   String get languageLabel => 'Language';
@@ -481,9 +473,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get welcomeNotSure => 'Not sure? Start with Simple.';
-
-  @override
   String get modeClassic => '1922';
 
   @override
@@ -886,6 +875,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String listenChapterAbout(String minutes, String size) {
     return 'About $minutes min · $size';
   }
+
+  @override
+  String get hintFullViewTitle => 'Want to go deeper?';
+
+  @override
+  String get hintFullViewBody =>
+      'Full view adds other translations, your progress and verses for how you feel.';
 
   @override
   String get hintListenOn =>

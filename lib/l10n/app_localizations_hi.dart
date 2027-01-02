@@ -16,24 +16,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get playerAppLine => 'शाश्वत · भगवद्गीता';
 
   @override
-  String get welcomeTitle => 'आप कैसे पढ़ना चाहेंगे?';
+  String get welcomeTitle => 'अपनी भाषा चुनिए';
 
   @override
   String get welcomeSimpleTitle => 'सरल';
 
   @override
-  String get welcomeSimpleBody =>
-      'बड़े अक्षर, एक भाषा। बस सुनें, पिछला और अगला।';
-
-  @override
   String get welcomeFullTitle => 'पूरा';
 
   @override
-  String get welcomeFullBody =>
-      'अनुवाद के तरीके, अध्याय-चक्र और बहुत कुछ, धीरे-धीरे सामने आएगा।';
-
-  @override
-  String get welcomeChangeLater => 'इसे आप कभी भी सेटिंग्स में बदल सकते हैं।';
+  String get welcomeChangeLater => 'इसे आप कभी भी बदल सकते हैं।';
 
   @override
   String get languageLabel => 'भाषा';
@@ -480,9 +472,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get welcomeNotSure => 'तय नहीं कर पा रहे? सरल से शुरू कीजिए।';
-
-  @override
   String get modeClassic => '1922';
 
   @override
@@ -886,6 +875,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String listenChapterAbout(String minutes, String size) {
     return 'लगभग $minutes मिनट · $size';
   }
+
+  @override
+  String get hintFullViewTitle => 'और गहराई में जाना चाहेंगे?';
+
+  @override
+  String get hintFullViewBody =>
+      'पूरे रूप में आपकी प्रगति भी दिखती है, और आपके मन के भाव के अनुसार श्लोक भी।';
 
   @override
   String get hintListenOn =>

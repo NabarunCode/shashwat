@@ -112,7 +112,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'How would you like to read?'**
+  /// **'Choose your language'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeSimpleTitle.
@@ -121,28 +121,16 @@ abstract class AppLocalizations {
   /// **'Simple'**
   String get welcomeSimpleTitle;
 
-  /// No description provided for @welcomeSimpleBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Big text, one language. Just Listen, Previous and Next.'**
-  String get welcomeSimpleBody;
-
   /// No description provided for @welcomeFullTitle.
   ///
   /// In en, this message translates to:
   /// **'Full'**
   String get welcomeFullTitle;
 
-  /// No description provided for @welcomeFullBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Translation modes, the chapter wheel and more, shown a little at a time.'**
-  String get welcomeFullBody;
-
   /// No description provided for @welcomeChangeLater.
   ///
   /// In en, this message translates to:
-  /// **'You can change this any time in Settings.'**
+  /// **'You can change this any time.'**
   String get welcomeChangeLater;
 
   /// No description provided for @languageLabel.
@@ -895,12 +883,6 @@ abstract class AppLocalizations {
   /// **'{day}: not yet'**
   String weekDayOpen(String day);
 
-  /// No description provided for @welcomeNotSure.
-  ///
-  /// In en, this message translates to:
-  /// **'Not sure? Start with Simple.'**
-  String get welcomeNotSure;
-
   /// No description provided for @modeClassic.
   ///
   /// In en, this message translates to:
@@ -1584,6 +1566,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About {minutes} min · {size}'**
   String listenChapterAbout(String minutes, String size);
+
+  /// No description provided for @hintFullViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to go deeper?'**
+  String get hintFullViewTitle;
+
+  /// No description provided for @hintFullViewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full view adds other translations, your progress and verses for how you feel.'**
+  String get hintFullViewBody;
 
   /// No description provided for @hintListenOn.
   ///

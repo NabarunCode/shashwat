@@ -38,6 +38,9 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   confirmed fault; it passed again on 4b9db6b. Watch the next player runs.
 
 ## In progress
+- For code 52: the first open asks only for the language, then shows today's
+  verse in Simple view, with one tip about Full view on day 3 (D120). Checked
+  by tests, not yet on a real phone.
 - For code 52, public before 23 January: a small card on festivals (D118). Built
   and tested here; waiting for Nabarun's OK on the real screens. Open: check
   Saraswati Puja 2028 against the West Bengal holiday list when it is out, and
@@ -174,7 +177,7 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - Verse dataset (PR #1): 700 verses plus 13.0 in Devanagari, Bengali script
   and IAST; our own Faithful and Plain English; Besant 1922 as the credited
   classic; Wisdom path tags; reading groups.
-- Flutter app (PR #2, #3): Welcome (Simple or Full), both home screens,
+- Flutter app (PR #2, #3): Welcome (language only since D120), both home screens,
   verse screen, Settings, UI text in English, Hindi and Bengali, fanned
   script-card language button.
 - Play developer account active; app created (D12); signed bundle builds on
@@ -234,7 +237,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - None beyond the Next list.
 
 ## Next
-- For code 52 (D119): Living Listen, a simpler first open and the Gita in 18 days.
+- For code 52 (D119): Living Listen and the Gita in 18 days (the first open is
+  built, D120).
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
 - Faithful Hindi and Bengali. (Everyday and word meanings: decided against, D117.)
 

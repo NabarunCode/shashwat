@@ -17,7 +17,7 @@ no tracking.
 
 ## The app (Flutter)
 
-- `lib/`: the app. `lib/screens/` holds Welcome (Simple or Full), Full view
+- `lib/`: the app. `lib/screens/` holds Welcome (language), Full view
   home (Verse of the day, Read, Feelings), Simple home, the verse screen,
   Settings and About the texts. `lib/audio/` is Listen, `lib/reminder/` the
   daily reminder, `lib/share/` the share picture. Map:

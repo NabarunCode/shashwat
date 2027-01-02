@@ -17,8 +17,8 @@ Bhagavad Gita. It has all 700 verses in Sanskrit, with their meaning in
 English, Hindi and Bengali. There are no advertisements, you never need an
 account, and nothing you do in the app is tracked.
 
-**Two ways to use it.** When you first open the app, you choose between two
-views, and you can change your mind at any time.
+**Two ways to use it.** The app has two views. You start in Simple view, and
+you can change to the other at any time.
 - **Simple view** shows one verse at a time with large, clear buttons, for
   anyone who only wants to read and listen.
 - **Full view** shows the same verse and adds more around it: a bar at the

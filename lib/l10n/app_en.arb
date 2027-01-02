@@ -2,12 +2,10 @@
   "@@locale": "en",
   "appName": "Shashwat",
   "playerAppLine": "Shashwat · Bhagavad Gita",
-  "welcomeTitle": "How would you like to read?",
+  "welcomeTitle": "Choose your language",
   "welcomeSimpleTitle": "Simple",
-  "welcomeSimpleBody": "Big text, one language. Just Listen, Previous and Next.",
   "welcomeFullTitle": "Full",
-  "welcomeFullBody": "Translation modes, the chapter wheel and more, shown a little at a time.",
-  "welcomeChangeLater": "You can change this any time in Settings.",
+  "welcomeChangeLater": "You can change this any time.",
   "languageLabel": "Language",
   "navToday": "Daily verse",
   "navRead": "Read",
@@ -319,7 +317,6 @@
       }
     }
   },
-  "welcomeNotSure": "Not sure? Start with Simple.",
   "modeClassic": "1922",
   "showRoman": "Show the verse in roman letters too",
   "showRomanHint": "A line under the Sanskrit, to help with pronunciation.",
@@ -581,6 +578,8 @@
       }
     }
   },
+  "hintFullViewTitle": "Want to go deeper?",
+  "hintFullViewBody": "Full view adds other translations, your progress and verses for how you feel.",
   "hintListenOn": "Listen plays on, verse after verse. You can turn this off in Settings.",
   "playerMinutesLeft": "{minutes} min left · Shashwat",
   "@playerMinutesLeft": {
