@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/models.dart';
@@ -108,6 +109,8 @@ ThemeData _buildTheme(ContentLanguage lang, {required bool dark}) {
       displayColor: Palette.text,
     ),
     appBarTheme: AppBarTheme(
+      // The verse page's header is see-through: said, not guessed from it.
+      systemOverlayStyle: barStyle(dark: Palette.isDark),
       backgroundColor: Palette.ground,
       foregroundColor: Palette.text,
       elevation: 0,
@@ -198,3 +201,16 @@ ThemeData _buildTheme(ContentLanguage lang, {required bool dark}) {
     ),
   );
 }
+
+/// The phone's own bars over a [dark] or light top edge; the bar at the
+/// bottom follows [darkBottom], or the same.
+SystemUiOverlayStyle barStyle({required bool dark, bool? darkBottom}) =>
+    SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: darkBottom ?? dark
+          ? Brightness.light
+          : Brightness.dark,
+    );

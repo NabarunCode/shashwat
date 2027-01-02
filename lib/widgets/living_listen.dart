@@ -580,15 +580,7 @@ class _LivingViewState extends State<LivingView> with TickerProviderStateMixin {
     final light = _now.art.depth.lightTop;
     final old = _old;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: light ? Brightness.dark : Brightness.light,
-        statusBarBrightness: light ? Brightness.light : Brightness.dark,
-        systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarIconBrightness: Palette.isDark
-            ? Brightness.light
-            : Brightness.dark,
-      ),
+      value: barStyle(dark: !light, darkBottom: Palette.isDark),
       child: Semantics(
         button: true,
         label: context.l10n.livingTip,

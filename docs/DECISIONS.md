@@ -2353,4 +2353,7 @@ perfect... Please go ahead and add it". For code 52, in both views.
   A new or changed picture must go through the tool.
 - During the Sanskrit, which has no word times, the half-verse being recited is
   lit, judged by how far the recording is. It can be a moment early or late.
-- Check: test/living_listen_test.dart.
+- Found on the test phone with it: in light mode the phone's own clock was white
+  on a light page, in the public app too. Every screen now says which colour its
+  icons need (`barStyle` in `lib/theme.dart`).
+- Check: test/living_listen_test.dart; on a test phone, the suite "living".

@@ -211,6 +211,26 @@ void main() {
       await finish(t);
     });
 
+    testWidgets('$screen: the phone\'s clock stays readable, on the picture '
+        'and after it', (t) async {
+      for (final dark in [true, false]) {
+        await startListening(t, screen: screen, dark: dark);
+        Brightness? clock() =>
+            SystemChrome.latestStyle?.statusBarIconBrightness;
+        final page = dark ? Brightness.light : Brightness.dark;
+        expect(clock(), page);
+        await pass(t, 4.5);
+        await opened(t);
+        await pass(t, 1.5); // faded in
+        expect(clock(), Brightness.dark); // 2.47 is light at the top
+        await t.tapAt(const Offset(200, 300));
+        await pass(t, 1);
+        expect(living, findsNothing);
+        expect(clock(), page);
+        await finish(t);
+      }
+    });
+
     testWidgets('$screen: Pause keeps the normal screen, Resume brings the '
         'picture back, and the end closes it', (t) async {
       await startListening(t, screen: screen);

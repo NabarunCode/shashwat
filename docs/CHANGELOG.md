@@ -20,7 +20,8 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 ## Unreleased
 - On festivals such as Saraswati Puja, Holi and Diwali, a small card greets you with a matching verse of the Gita.
 - New readers choose only their language, and today's verse opens at once.
-- While you listen, the picture fills the screen and the words light up. Touch to get the buttons back. You can turn this off in Settings.
+- While you listen, the picture fills the screen. Touch to bring the buttons back, or turn it off in Settings.
+- Your phone's clock is easy to read in light mode.
 
 ## 1.1.85 (code 51), 2 Jan 2027
 - Verse numbers in the chapter lists stay on one line when your phone's text is larger.
