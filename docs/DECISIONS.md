@@ -2234,6 +2234,19 @@ download, and the volume bar said only "100%". Now each stands alone and says
 its own name. Nothing looks different. Not listened to with TalkBack itself.
 Check: test/settings_screen_reader_test.dart.
 
+### D117. No Everyday translation and no word meanings (2 Jan 2027)
+Nabarun's calls in chat, the second after seeing three samples on verse 2.47:
+always below the Sanskrit, tap a word, and a closed row.
+- Everyday: Plain already does this job, and everyday examples add ideas the
+  verse does not say.
+- Word meanings: Plain and Faithful already give the meaning. A list mostly
+  helps someone studying Sanskrit, and verse 2.47 alone needs 12 rows, almost a
+  full phone screen.
+- Nothing in the app changes: both were already hidden, as their texts were
+  never written. The unused code stays.
+- The translation modes are Sanskrit, Faithful, Plain and 1922 (D51 for which
+  language has which).
+
 ### D119. Home screen widget with today's verse (2 Jan 2027)
 Nabarun: "lets build this". He chose B from full-screen drawings: the picture
 beside the words.
