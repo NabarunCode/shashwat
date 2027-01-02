@@ -2246,3 +2246,39 @@ always below the Sanskrit, tap a word, and a closed row.
   never written. The unused code stays.
 - The translation modes are Sanskrit, Faithful, Plain and 1922 (D51 for which
   language has which).
+
+### D118. A small card greets readers on festivals (2 Jan 2027)
+Nabarun's idea of 25 Dec; on 2 Jan he asked for it in code 52, with 23 and
+26 January added, and picked the small card (A) over giving the festival the
+whole screen (B, Claude's suggestion).
+- **What shows.** On the day, above the verse of the day, in Simple and Full
+  view: a picture, the greeting, a line of the Gita and its verse number. The
+  usual verse of the day stays. A tap opens the verse; the cross closes the
+  card for that day. No notification and no setting.
+- **Days and verses:** Netaji Jayanti 23 Jan (3.21), Republic Day 26 Jan
+  (6.32), Saraswati Puja (4.38), Maha Shivaratri (10.23), Holi and Dol (10.35),
+  Ram Navami (10.31), Janmashtami (4.7), Durga Puja on Ashtami (10.41), Vijaya
+  Dashami (18.78), Diwali (10.11), Gita Jayanti (18.76). The two January days
+  show only on phones in India (region or clock); the festivals everywhere.
+- **Dates** for 2027 to 2029 are in `lib/data/festivals.dart`. Each was worked
+  out for Kolkata from the moon's position and matched with at least one
+  published calendar on 2 Jan 2027: the West Bengal holiday list for 2027
+  (wbxpress.com, qppstudio.net), timeanddate.com, prokerala.com,
+  publicholidays.in and truecalendar.com. Not checked against a printed
+  panjika.
+  - Vijaya Dashami 2027 and 2028: calendars give 9 or 10 October and 27 or 28
+    September. The later day is used, as in West Bengal, so nobody is wished
+    Bijoya before it.
+  - Saraswati Puja 2028: 31 January in the calendars found, but the lunar day
+    runs into the morning of 1 February in Kolkata. Check it against the West
+    Bengal list for 2028 when that is out.
+  - Ram Navami 2029 is left out: 22 April in a calendar, 23 April is possible.
+  - After the last date there is simply no card. Later years come with an
+    update; the January days need none.
+- **Pictures** (`assets/festivals/`): symbols only, no faces of gods or of
+  Netaji, and no national flag. Seven are drawn by code, four are cut from our
+  own picture cards.
+- The ground behind the verse number reaches a little lower while a card is
+  there, and the reading card always covers the pinned buttons, so Listen stays
+  readable on a short phone.
+- Check: test/festival_test.dart.

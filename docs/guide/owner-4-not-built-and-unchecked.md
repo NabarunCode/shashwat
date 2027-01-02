@@ -19,10 +19,12 @@ build was then code 42, version 1.1.65; it is updated with every change since (D
 - **The Everyday translation and the meaning of each Sanskrit word (D117).** Plain and Faithful
   already give the meaning. The app's code could still show them, but the texts will not be written.
 
-## Ideas on the back burner
-- **Festival greetings.** On days such as Saraswati Puja, Janmashtami and Diwali, the home screen
-  would greet the reader with a picture and a matching verse. Nothing is decided or built. The
-  samples are in `design/festivals/`, and `docs/HANDOFF.md` explains how the dates could be kept right.
+## Festival dates to check
+- The festival card (D118) has dates for 2027 to 2029. The years after that must be added to
+  `lib/data/festivals.dart`, or the card shows only on 23 and 26 January.
+- Saraswati Puja 2028 is set to 31 January. Check it against the West Bengal holiday list for 2028.
+- Ram Navami 2029 is left out, because the sources do not settle the day.
+- No date was checked against a printed panjika.
 
 ## Left over in the code
 These pieces do no harm, and readers never see them.

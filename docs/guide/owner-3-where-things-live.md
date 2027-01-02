@@ -42,7 +42,7 @@ You need this only if you want to look something up in the code, or show someone
 | Start-up, colours | `main.dart`, `app.dart`, `theme.dart` |
 | Screens | `screens/`: welcome, simple_home, full_home, read (Chapters, chapter page, Favourites), verse, feelings, settings, advanced, about_texts, privacy |
 | What is remembered | `state/app_state.dart`, `state/scope.dart` |
-| Texts and picks | `data/`: verse_library, verse_text, models, daily_verses, chapter_notes, card_images, mural_images |
+| Texts and picks | `data/`: verse_library, verse_text, models, daily_verses, festivals, region, chapter_notes, card_images, mural_images |
 | Listen | `audio/`: listen_controller, audio_store, media_session (the phone's player), player_art, word_times, device_checks, audio_config |
 | Search, share, reminder, updates | `search/`, `share/`, `reminder/`, `update/` |
 | Parts of screens | `widgets/` |
@@ -74,7 +74,7 @@ These are the values the app remembers, with the names they have in the code
 | Listen | `mobile_data`, `mobile_note_seen`, `sanskrit_voice`, `bed_on`, `bed_volume`, `listen_continuously`, `listen_on_reset` (the one-time switch-on of D99 has run), `listened_count` |
 | Reminder | `reminder_on`, `reminder_minutes` |
 | Reading | `last_verse`, `favourites`, `read_verses`, `active_days`, `first_launch`, `simple_day` |
-| Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `wheel_seen_full`, `wheel_seen_wisdom` |
+| Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `wheel_seen_full`, `wheel_seen_wisdom`, `festival_closed` (the day whose festival card was closed) |
 | Test builds only | `reveal_all` |
 
 The recordings are kept in the app's own folder, together with the list of all recordings
