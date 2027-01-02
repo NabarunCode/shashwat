@@ -258,7 +258,7 @@ to English. Nabarun chose (decision card, 8 Dec) to have Claude write them.
   modes show the Plain text with the existing "shown in Plain" note.
 
 ### D23. UX review panel changes (8 Dec 2026)
-> **Now, partly replaced:** header buttons are round, 56 px, no captions (D25); the bar reads Verse of the day ("Daily verse" on the bar) · Read · Feelings (D48, D55); Listen works (D42); the "Read the verse" button and the "Hard day?" card are gone (D48, D55); the walk from 2.11 became a hand-picked daily list (D48); the parked daily reminder and share card are built (D59, D60).
+> **Now, partly replaced:** header buttons are round, 56 px, no captions (D25); the bar reads Verse of the day ("Daily verse" on the bar) · Read · Feelings (D48, D55); Listen works (D42); the "Read the verse" button and the "Hard day?" card are gone (D48, D55); the walk from 2.11 became a hand-picked daily list (D48); the parked daily reminder and share card are built (D59, D60); the first open asks only for the language (D120).
 
 Twelve independent reviewers (seven personas and five departments) reviewed
 v1.0.1; the report is in the project files (ux-review-2026-12). Nabarun
@@ -2285,7 +2285,7 @@ whole screen (B, Claude's suggestion).
 
 ### D119. New features for 2027: three picked, Learn by heart skipped (2 Jan 2027)
 Nabarun picked these on 2 Jan 2027 from tappable mockups on a 9:16 phone screen.
-All three aim for code 52, public before 23 Jan. None is in the app yet.
+All three aim for code 52, public before 23 Jan. The first open is built (D120).
 - **Living Listen: yes.** A few seconds after Listen starts, the buttons fade,
   the picture fills the screen with slow depth, and the words light up below.
   A touch brings the buttons back. He has asked to see the whole journey (next
@@ -2300,3 +2300,57 @@ All three aim for code 52, public before 23 Jan. None is in the app yet.
 - **Learn by heart: no.** Hearing a line, repeating it and hiding the words will
   not be built. The older plan for a picture-card collection and recall game was
   not discussed and stays as it was.
+
+### D120. The first open asks only for the language (2 Jan 2027)
+Nabarun's pick on 2 Jan from full-screen mockups, for code 52. It replaces the
+"Simple or Full" question (D23, D80) for new readers.
+- **First open:** the name, the promise and three language cards, each in its
+  own words, the phone's language marked in saffron. One tap opens today's
+  verse in Simple view. Why: a new reader cannot know which view suits them
+  before seeing either.
+- **Full view is never hidden:** its link stays at the bottom right in Simple
+  view, "Simple view" stays under Listen in Full (D71), and Settings > View
+  keeps both.
+- **One tip** points at the "Full view" link, once, from the third day after
+  the first open: "Want to go deeper?" It follows the rules of the other tips
+  (D41), sits above Listen without covering it, and never shows to someone who
+  has already opened Full view. At big text it waits until the link, at the
+  end of the page, is on screen. Hindi and Bengali leave out "other
+  translations", as they have only Plain (D51).
+- **Readers from before** notice nothing: their view stays and the tip is only
+  for those who started this way (saved value `full_view_tip`), or who turn on
+  "Show tips" in Simple view.
+- Check: test/first_open_test.dart.
+
+### D123. Living Listen: the picture fills the screen (2 Jan 2027)
+Nabarun picked it from D119, saw its whole journey on a film and said "This is
+perfect... Please go ahead and add it". For code 52, in both views.
+- **Opens** 3 seconds after Listen starts sounding: the verse's picture fills
+  the top two thirds with slow depth, the words light up below it.
+- **Next verse:** slides in over the old one on the whole screen; a small label
+  such as "Verse 2.48" shows for 3 seconds. The page underneath turns too.
+- **A touch** (or Back) brings the normal screen and its buttons back while the
+  voice goes on; 5 seconds after the last touch the picture returns. **To
+  stop:** touch, then Pause. The normal screen stays. After Resume the picture
+  returns in 3 seconds. At the end of the chapter or timer the normal screen
+  comes back by itself.
+- **Settings switch** "Whole-screen picture", right under "Listen
+  continuously", on by default (his request the same day). Off: Listen works as
+  before. Saved value `living_listen`.
+- **The screen stays on** while the picture shows, for up to 10 minutes without
+  a touch, and not when the reader chose a sleep timer longer than the daily 5
+  minutes: whoever chose one is going to sleep.
+- **Stays away** with a screen reader, while a tip or a sheet is open, and when
+  the phone is in another app. "Remove animations": the picture stands still
+  and changes without sliding.
+- **Speed first (D86):** a few bundled numbers per picture bend it, no shader.
+  On two test phones a frame took about 40 to 50% less drawing work than a
+  verse swipe (run 53250578229; these phones draw on the processor, so it is a
+  comparison, not proof for a real cheap phone). If a phone still cannot keep
+  up, the picture stands still by itself.
+- **Depth files** `assets/living/` (0.8 MB) are made once by `tools/living/`;
+  23 clear subjects are cut out, the rest bend softly. All 198 were looked at.
+  A new or changed picture must go through the tool.
+- During the Sanskrit, which has no word times, the half-verse being recited is
+  lit, judged by how far the recording is. It can be a moment early or late.
+- Check: test/living_listen_test.dart.

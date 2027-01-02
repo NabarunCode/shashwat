@@ -440,7 +440,7 @@ class ListenController extends ChangeNotifier {
   ({String verseId, String lang, List<int> times})? _meaning;
 
   /// What Listen is reading now: a verse's Sanskrit or its meaning. Kept
-  /// through the short pause after it. For the whole-screen picture (D120).
+  /// through the short pause after it. For the whole-screen picture (D123).
   final ValueNotifier<ReadingPart?> reading = ValueNotifier(null);
 
   /// How much of the Sanskrit playing now has been recited, 0 to 1; null

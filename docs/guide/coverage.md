@@ -7,7 +7,7 @@ DECISIONS.md is missing here.
 ## Screens and their states
 | Screen or state | Lesson |
 |---|---|
-| Welcome: languages, Simple or Full | [1](01-first-launch.md) |
+| Welcome: languages | [1](01-first-launch.md) |
 | Simple home: normal, first and last verse, inside a passage | [5](05-the-verse-screen.md), [6](06-swiping.md), [7](07-chapters-and-paths.md) |
 | Simple home on a new day, with Continue | [4](04-daily-verse.md) |
 | Full, Daily verse: today, another day, read, wheel, week | [4](04-daily-verse.md), [17](17-progress.md) |
@@ -33,7 +33,7 @@ DECISIONS.md is missing here.
 | Words lighting up | [11](11-listen.md) |
 | Phone player: shade, lock screen, headphones | [12](12-player-and-downloads.md) |
 | Share: making, sent, failed | [15](15-share.md) |
-| Tips: swipe, text size, language | [20](20-tips-and-updates.md), [6](06-swiping.md) |
+| Tips: swipe, text size, language, Full view | [20](20-tips-and-updates.md), [6](06-swiping.md) |
 | Update bar: ready, downloading, restart | [20](20-tips-and-updates.md) |
 | Dark mode, big text, short phone, tablet, no animations, TalkBack | [9](09-text-size-and-comfort.md), [6](06-swiping.md) |
 | Back, from every screen | [2](02-map-of-the-app.md) |
@@ -87,6 +87,7 @@ DECISIONS.md is missing here.
 | `widgets/festival_card.dart` | [4](04-daily-verse.md) |
 | `widgets/first_use_hints.dart` | [20](20-tips-and-updates.md) |
 | `widgets/follow_spoken.dart` | [11](11-listen.md) |
+| `widgets/living_listen.dart`, `widgets/living_picture.dart` | [11](11-listen.md) |
 | `widgets/full_nav_bar.dart` | [2](02-map-of-the-app.md), [5](05-the-verse-screen.md) |
 | `widgets/info_section.dart` | [19](19-settings.md) |
 | `widgets/l10n_ext.dart` | [8](08-languages-and-translations.md) |
@@ -113,7 +114,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 
 | Texts | Lesson |
 |---|---|
-| `welcomeTitle`, `welcomeSimpleTitle`, `welcomeSimpleBody`, `welcomeFullTitle`, `welcomeFullBody`, `welcomeChangeLater`, `welcomeNotSure` | [1](01-first-launch.md) |
+| `welcomeTitle`, `welcomeSimpleTitle`, `welcomeFullTitle`, `welcomeChangeLater` | [1](01-first-launch.md) |
 | `appName`, `navToday`, `navRead`, `navFeelings`, `settings`, `chaptersButton` | [2](02-map-of-the-app.md) |
 | `switchToSimple`, `switchToFull`, `settingsMode` | [3](03-simple-and-full.md) |
 | `todayLabel`, `verseLabel`, `readToday`, `tomorrowVerse`, `continueAt` | [4](04-daily-verse.md) |
@@ -124,7 +125,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `languageLabel`, `phoneLanguage`, `translationMode`, `modeSanskrit`, `modeFaithful`, `modePlain`, `modeClassic`, `translationCredit` | [8](08-languages-and-translations.md) |
 | `textSizeLevel`, `themeLabel`, `themePhone`, `themeDark`, `themeLight` | [9](09-text-size-and-comfort.md) |
 | `pictureLabel` | [10](10-pictures.md) |
-| `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `sanskritOff`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn` | [11](11-listen.md) |
+| `listen`, `listenLoadingPercent`, `listenPause`, `listenResume`, `lowVolume`, `audioOffline`, `audioFailed`, `audioPartial`, `mobileDataNote`, `sanskritAudio`, `sanskritSpoken`, `sanskritChant`, `sanskritOff`, `bedOn`, `bedOnHint`, `bedVolume`, `listenContinuously`, `listenContinuouslyHint`, `minutesLeft`, `sleepTimerTitle`, `stopAtChapterEnd`, `stopInMinutes`, `stopInHour`, `stopSheetNote`, `listenChapter`, `listenChapterAbout`, `hintListenOn`, `livingListen`, `livingListenHint`, `livingTip` | [11](11-listen.md) |
 | `playerAppLine`, `playerMinutesLeft`, `downloadAll`, `downloadAllHint`, `downloadAllSize`, `downloadAllSizeMeaning`, `downloadOnMobile`, `downloadWaiting`, `downloadWaitingWifi`, `downloadAnyNetwork`, `downloadNeedsInternet`, `downloadingAudio`, `downloadedOf`, `downloadPause`, `downloadResume`, `downloadStop`, `downloadPaused`, `downloadComplete`, `downloadSomeMissing`, `audioSpaceUsed`, `deleteAudio`, `audioDeleted`, `downloadOnLabel`, `networkWifiOnly`, `networkMobile`, `networkHint` | [12](12-player-and-downloads.md) |
 | `searchHint`, `searchOneVerse`, `searchNone`, `clearSearch` | [13](13-search.md) |
 | `favourites`, `addFavourite`, `removeFavourite`, `favouritesEmpty` | [14](14-favourites.md) |
@@ -133,7 +134,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `chaptersDone`, `chaptersWord`, `nowChapter`, `chapterWheelLabel`, `versesReadOf`, `thisWeek`, `rhythmDays`, `rhythmNeed`, `weekDayKept`, `weekDayOpen` | [17](17-progress.md) |
 | `reminderLabel`, `reminderSwitch`, `reminderHint`, `reminderTime`, `reminderRule`, `reminderAction`, `reminderBlocked` | [18](18-reminder.md) |
 | `advancedTitle`, `advancedHint`, `todayEachDay`, `todayEachDayHint`, `alwaysFullSanskrit`, `alwaysFullSanskritHint`, `showRoman`, `showRomanHint`, `showTipsAgain`, `showTipsAgainHint`, `promiseLine`, `appVersion`, `aboutTexts`, `aboutSanskritTitle`, `aboutSanskritBody`, `aboutOursTitle`, `aboutOursBody`, `aboutClassicTitle`, `aboutClassicBody`, `aboutPicturesTitle`, `aboutPicturesBody`, `aboutAudioTitle`, `aboutAudioBody`, `addressCopied` | [19](19-settings.md) |
-| `hintLanguage`, `hintTextSize`, `updateAvailable`, `updateNow`, `updateLater`, `updateDownloading`, `updateReady`, `updateRestart` | [20](20-tips-and-updates.md) |
+| `hintLanguage`, `hintTextSize`, `hintFullViewTitle`, `hintFullViewBody`, `updateAvailable`, `updateNow`, `updateLater`, `updateDownloading`, `updateReady`, `updateRestart` | [20](20-tips-and-updates.md) |
 | `privacyTitle`, `privacyIntroTitle`, `privacyIntroBody`, `privacyCollectTitle`, `privacyCollectBody`, `privacyPhoneTitle`, `privacyPhoneBody`, `privacyListenTitle`, `privacyListenBody`, `privacyUpdatesTitle`, `privacyUpdatesBody`, `privacyLinksTitle`, `privacyLinksBody`, `privacyReminderTitle`, `privacyReminderBody`, `privacyChildrenTitle`, `privacyChildrenBody`, `privacyChangesTitle`, `privacyChangesBody`, `privacyContactTitle`, `privacyContactBody` | [21](21-privacy.md) |
 | `navListen`, `navCards`, `modeWord`, `modeEveryday`, `listenSoon`, `cardsCount`, `cardsRecallSoon`, `audioSoon`, `noTranslationYet`, `fallbackEnglish`, `fallbackMode`, `wordsNotReady`, `chapterNotBundled`, `textBigger`, `revealAll`, `revealAllHint`, `sampleNotice`, `sourcesTitle`, `sanskritHeading`, `romanHeading`, `wordMeanings`, `meaningHeading`, `groupNote`, `helplineBody`, `hardDay`, `tipsWillShow`, `listenLoading` | [Owner 4](owner-4-not-built-and-unchecked.md) |
 
@@ -150,6 +151,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `full_sanskrit`, `show_roman` | [5](05-the-verse-screen.md), [19](19-settings.md), [Owner 3](owner-3-where-things-live.md) |
 | `mobile_data`, `mobile_note_seen` | [12](12-player-and-downloads.md), [Owner 3](owner-3-where-things-live.md) |
 | `sanskrit_voice`, `bed_on`, `bed_volume` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
+| `living_listen`, `living_tips` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
 | `listen_continuously`, `listen_on_reset`, `listened_count` | [11](11-listen.md), [Owner 3](owner-3-where-things-live.md) |
 | `reminder_on`, `reminder_minutes` | [18](18-reminder.md), [Owner 3](owner-3-where-things-live.md) |
 | `last_verse` | [6](06-swiping.md), [Owner 3](owner-3-where-things-live.md) |
@@ -157,7 +159,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `read_verses` | [5](05-the-verse-screen.md), [17](17-progress.md), [Owner 3](owner-3-where-things-live.md) |
 | `active_days`, `first_launch` | [17](17-progress.md), [Owner 3](owner-3-where-things-live.md) |
 | `festival_closed` | [4](04-daily-verse.md), [Owner 3](owner-3-where-things-live.md) |
-| `opens`, `hints_seen` | [20](20-tips-and-updates.md), [Owner 3](owner-3-where-things-live.md) |
+| `opens`, `hints_seen`, `full_view_tip` | [20](20-tips-and-updates.md), [Owner 3](owner-3-where-things-live.md) |
 | `swipe_hint_seen` | [6](06-swiping.md), [Owner 3](owner-3-where-things-live.md) |
 | `wheel_seen_full`, `wheel_seen_wisdom` | [17](17-progress.md), [Owner 3](owner-3-where-things-live.md) |
 | `reveal_all` | [Owner 4](owner-4-not-built-and-unchecked.md) |
@@ -284,3 +286,5 @@ has no entry there yet.
 | D116. Settings controls stand alone for a screen reader | [9](09-text-size-and-comfort.md) |
 | D117. No Everyday translation and no word meanings | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D118. A small card greets readers on festivals | [4](04-daily-verse.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
+| D120. The first open asks only for the language | [1](01-first-launch.md), [3](03-simple-and-full.md), [20](20-tips-and-updates.md) |
+| D123. Living Listen: the picture fills the screen | [11](11-listen.md), [19](19-settings.md) |

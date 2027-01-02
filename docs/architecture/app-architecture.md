@@ -11,7 +11,7 @@ main.dart
   ├─ VerseLibrary.load()  data/gita.json from the app bundle
   └─ ShashwatApp (app.dart)
         AppScope (state, library, update service) ─ shared to every screen
-        ├─ Welcome (first launch: Simple or Full, language)
+        ├─ Welcome (first launch: language)
         ├─ Simple home ─────────────┐
         └─ Full home                │  verse screen, Settings, About the texts
              ├─ Verse of the day    │  (pushed on top of Full home; Simple

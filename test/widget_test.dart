@@ -46,12 +46,13 @@ void main() {
     return state;
   }
 
-  testWidgets('first launch asks Simple or Full, then opens Simple', (
+  testWidgets('first launch asks the language, then opens Simple (D120)', (
     tester,
   ) async {
     final state = await pump(tester);
-    expect(find.text('How would you like to read?'), findsOneWidget);
-    await tester.tap(find.text('Simple'));
+    expect(find.text('Choose your language'), findsOneWidget);
+    expect(find.text('Simple'), findsNothing);
+    await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(state.mode, AppMode.simple);
     expect(find.text('Listen'), findsOneWidget);

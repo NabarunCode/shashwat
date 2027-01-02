@@ -33,7 +33,7 @@ class FollowSpoken extends StatefulWidget {
 
   /// Where the line being read stays, and how long a move of a line takes:
   /// the whole-screen picture's few lines need both earlier and quicker
-  /// (D120).
+  /// (D123).
   final double rest;
   final Duration time;
 

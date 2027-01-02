@@ -8,7 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 /// How near each part of a picture is, for the whole-screen picture while
-/// Listen plays (D120). Made once per picture by tools/living/ and bundled as
+/// Listen plays (D123). Made once per picture by tools/living/ and bundled as
 /// assets/living/living.json; every picture was looked at by eye.
 class LivingDepth {
   LivingDepth._(Map<String, dynamic> j)
@@ -137,7 +137,7 @@ class LivingArt {
 }
 
 /// Draws the picture as if seen by someone swaying a little and slowly
-/// coming nearer: what is near moves more than what is far (D120).
+/// coming nearer: what is near moves more than what is far (D123).
 ///
 /// No shader: one picture on a small mesh, the subject as a second picture on
 /// top, and a soft edge. That is less work per frame than a verse swipe.

@@ -23,7 +23,7 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 
 ## Product rules
 - All ages. Simple mode (big text, one language, Listen, Previous, Next) and Full
-  mode (features revealed gradually), chosen at first launch.
+  mode (features revealed gradually); new readers start in Simple (D120).
 - Read-only: users read and listen; no recording or typing.
 - Today = one verse (~1 min audio) + "Continue the reading" for the passage.
 - Translation mode per verse: Sanskrit / Faithful / Plain / 1922 (no Everyday
@@ -341,14 +341,23 @@ side bar, Chapters and Feelings in two panes. Upright over 600 dp: full-width
 picture. Phones unchanged. Pictures centred on their subject by
 `lib/data/picture_crops.dart` (a new or changed picture needs a look there);
 test/tablet_test.dart.
-Features for 2027 (D119, 2 Jan, for code 52, not built yet): Living Listen (the
-picture fills the screen while Listen plays), a first open that asks only for the
+Features for 2027 (D119, 2 Jan, for code 52, partly built): Living Listen (D123), a first open that asks only for the
 language, and the Gita in 18 days; Learn by heart is skipped.
 Festival card (D118, 2 Jan 2027, his pick A, for code 52): on 11 days a year a
 small card with a picture, greeting and verse sits above the verse of the day in
 both views until closed. Dates and verses in `lib/data/festivals.dart` (2027 to
 2029; add years there, checked against published calendars); 23 and 26 January
 only in India. Symbols only. test/festival_test.dart.
+First open (D120, 2 Jan 2027, his pick, for code 52): only the language is
+asked, then today's verse in Simple view; one "Want to go deeper?" tip on the
+"Full view" link from day 3, never for readers from before or who already opened
+Full (`full_view_tip`). test/first_open_test.dart.
+Living Listen (D123, 2 Jan 2027, his OK on the film, for code 52): 3 s after
+Listen starts the picture fills the screen with slow depth and the words light
+up below; a touch brings the buttons back, the picture returns 5 s after the
+last touch; Settings > "Whole-screen picture", on by default. Depth per picture
+in `assets/living/`, made by `tools/living/`: run it for every new or changed
+picture and look at the result. test/living_listen_test.dart.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

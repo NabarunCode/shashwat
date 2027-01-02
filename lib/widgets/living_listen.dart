@@ -20,7 +20,7 @@ import 'spoken_text.dart';
 import 'swipe_effect.dart';
 import 'verse_frame.dart';
 
-/// Living Listen (D120, his OK on the film of 2 Jan 2027): while Listen plays
+/// Living Listen (D123, his OK on the film of 2 Jan 2027): while Listen plays
 /// and nobody touches the screen, the verse's picture fills it and moves
 /// gently in depth, with the words being read under it.
 ///

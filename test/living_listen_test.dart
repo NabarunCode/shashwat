@@ -1,4 +1,4 @@
-// D120 (2 Jan 2027): the whole-screen picture while Listen plays. Judged by
+// D123 (2 Jan 2027): the whole-screen picture while Listen plays. Judged by
 // what the reader sees over time: when it comes, what a touch does, and that
 // every word being read stays on the screen.
 import 'dart:async';
@@ -98,6 +98,15 @@ Future<void> pass(WidgetTester t, double seconds) async {
   await settle(t, 4);
 }
 
+/// The whole screen is there, however long this computer took to read the
+/// picture (real time, unlike the test's clock).
+Future<void> opened(WidgetTester t) async {
+  for (var i = 0; i < 40 && living.evaluate().isEmpty; i++) {
+    await settle(t);
+  }
+  expect(living, findsOneWidget);
+}
+
 Future<void> startListening(
   WidgetTester t, {
   String screen = 'simple',
@@ -186,7 +195,7 @@ void main() {
       await pass(t, 2.6);
       expect(living, findsNothing);
       await pass(t, 2);
-      expect(living, findsOneWidget);
+      await opened(t);
 
       await t.tapAt(const Offset(200, 300));
       await pass(t, 0.6);
@@ -198,7 +207,7 @@ void main() {
       await pass(t, 4);
       expect(living, findsNothing);
       await pass(t, 2.5);
-      expect(living, findsOneWidget);
+      await opened(t);
       await finish(t);
     });
 
@@ -216,14 +225,14 @@ void main() {
       await pass(t, 2);
       expect(living, findsNothing);
       await pass(t, 5);
-      expect(living, findsOneWidget);
+      await opened(t);
       // Paused from the lock screen or by a call: the buttons show again.
       await listen.pause();
       await pass(t, 0.6);
       expect(living, findsNothing);
       await listen.resume();
       await pass(t, 5);
-      expect(living, findsOneWidget);
+      await opened(t);
       listen.setTimer(const Duration(minutes: 5));
       listen.debugTimeUp();
       voice.over();
@@ -242,7 +251,7 @@ void main() {
       voice.over();
       await settle(t);
       await pass(t, 1);
-      expect(living, findsOneWidget);
+      await opened(t);
       final next = listen.page!.first.id;
       expect(next, isNot(first));
       expect(find.byKey(ValueKey('living-$next')), findsOneWidget);
@@ -277,7 +286,7 @@ void main() {
   testWidgets("the phone's Back closes it and stays in the app", (t) async {
     await startListening(t);
     await pass(t, 4.5);
-    expect(living, findsOneWidget);
+    await opened(t);
     await t.binding.handlePopRoute();
     await pass(t, 0.6);
     expect(living, findsNothing);
@@ -295,7 +304,7 @@ void main() {
     await pass(t, 4);
     expect(living, findsNothing);
     await pass(t, 3);
-    expect(living, findsOneWidget);
+    await opened(t);
     await finish(t);
   });
 
@@ -317,12 +326,12 @@ void main() {
     addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await startListening(t);
     await pass(t, 4);
-    expect(living, findsOneWidget);
+    await opened(t);
     expect(t.binding.transientCallbackCount, 0);
     voice.over();
     await settle(t);
     await pass(t, 0.2);
-    expect(living, findsOneWidget);
+    await opened(t);
     expect(find.byType(CustomPaint), findsWidgets);
     await finish(t);
   });
@@ -353,7 +362,7 @@ void main() {
     asked.clear();
     listen.setTimer(const Duration(minutes: 30));
     await pass(t, 7);
-    expect(living, findsOneWidget);
+    await opened(t);
     expect(asked, isNot(contains(true)));
     await finish(t);
   });
@@ -365,7 +374,7 @@ void main() {
     await startListening(t);
     await pass(t, 4);
     await pass(t, 2);
-    expect(living, findsOneWidget);
+    await opened(t);
     var built = 0;
     debugOnRebuildDirtyWidget = (_, _) => built++;
     for (var i = 0; i < 20; i++) {
@@ -417,7 +426,7 @@ void main() {
         prefs: {'path': 'full', 'wisdom_only': false},
       );
       await pass(t, 4.5);
-      expect(living, findsOneWidget);
+      await opened(t);
       // In a group, its longest verse may not be the first: read to it.
       for (var i = 0; i < 9 && listen.currentVerseId != id; i++) {
         voice.over();

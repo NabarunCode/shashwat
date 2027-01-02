@@ -106,10 +106,10 @@ void defineScenarios({
   // Welcome ----------------------------------------------------------------
 
   for (final theme in ['light', 'dark']) {
-    testWidgets('welcome, $theme, then choose Simple', (tester) async {
+    testWidgets('welcome, $theme, then choose English', (tester) async {
       final l10n = await start(tester, {'first_launch': day0, 'theme': theme});
       await shoot(tester, 'welcome-$theme');
-      await tester.tap(find.text(l10n.welcomeSimpleTitle));
+      await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
       expect(find.byTooltip(l10n.nextVerse), findsOneWidget);
     });

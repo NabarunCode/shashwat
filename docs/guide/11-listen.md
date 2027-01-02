@@ -44,6 +44,31 @@ any time. The page then stays where you put it, and moves with the voice again
 once the highlighted word is back on the screen, when the next meaning begins, or
 when you pause and tap Resume.
 
+## The picture on the whole screen
+Three seconds after the voice starts, if you are not touching the screen, the
+buttons fade away and the verse's picture fills the screen (D123). It moves very
+slowly, as if you were looking into it, and the words light up below it. While
+the Sanskrit is being read, the half of the verse you are hearing is the bright
+one.
+
+- **When the next verse begins**, its picture slides in by itself and a small
+  label, such as "Verse 2.48", tells you where you are.
+- **To get the buttons back**, touch the screen once. The voice goes on. If you
+  then leave the screen alone for 5 seconds, the picture returns.
+- **To stop**, touch the screen and then tap Pause. The normal page stays. When
+  you tap Resume, the picture comes back after 3 seconds.
+- **At the end** of the chapter or of the sleep timer, the normal page comes back
+  by itself.
+
+While the picture is showing, your phone's screen does not switch itself off for
+up to 10 minutes. If you have chosen a sleep timer yourself, it switches off as
+usual. If your phone is set to remove animations, the picture stands still. If
+you use a screen reader, the buttons always stay.
+
+If you prefer the normal page, turn off **Whole-screen picture** in Settings,
+under "Listen continuously".
+
+## What is read aloud
 The recordings always use the translation called **Plain**, which is our own
 translation in everyday words. In Full view you can choose to read a different
 translation, such as Faithful or 1922. If you do, you will still hear the Plain

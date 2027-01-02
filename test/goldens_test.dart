@@ -167,11 +167,10 @@ void main() {
       await _snap(t, 'feelings-$tag');
     });
     testWidgets('settings $tag', (t) async {
-      await startApp(
-        t,
-        phone,
-        readerPrefs(mode: 'full', lang: lang, dark: dark),
-      );
+      await startApp(t, phone, {
+        ...readerPrefs(mode: 'full', lang: lang, dark: dark),
+        'living_listen': true, // as a new install has it (D123)
+      });
       await t.tap(find.byType(SettingsButton));
       await _snap(t, 'settings-$tag');
     });
@@ -186,7 +185,10 @@ void main() {
   ]) {
     final tag = '$lang-${dark ? 'dark' : 'light'}-${phone.name}';
     testWidgets('tablet screens $tag', (t) async {
-      final full = readerPrefs(mode: 'full', lang: lang, dark: dark);
+      final full = {
+        ...readerPrefs(mode: 'full', lang: lang, dark: dark),
+        'living_listen': true, // as a new install has it (D123)
+      };
       // The pictures decode in real time.
       Future<void> snap(String name) async {
         await t.pumpAndSettle();
@@ -224,6 +226,15 @@ void main() {
   testWidgets('welcome light normal', (t) async {
     await startApp(t, Phone.normal, {'theme': 'light'});
     await _snap(t, 'welcome-en-light-normal');
+  });
+
+  testWidgets('welcome bn dark normal', (t) async {
+    await startApp(t, Phone.normal, {'theme': 'dark', 'language': 'bn'});
+    await _snap(t, 'welcome-bn-dark-normal');
+  });
+  testWidgets('welcome light wide10', (t) async {
+    await startApp(t, Phone.wide10, {'theme': 'light'});
+    await _snap(t, 'welcome-en-light-wide10');
   });
 
   // One-time swipe hint (D30), at rest after its peek.
@@ -291,4 +302,19 @@ void main() {
     });
     await hintSnap(t, 'hint-language-simple-hi-light-tiny');
   });
+  // The Full view tip on day 3 (D120).
+  for (final (lang, dark, phone) in [
+    ('en', false, Phone.normal),
+    ('bn', true, Phone.tiny),
+  ]) {
+    final name =
+        'hint-full-view-simple-$lang-${dark ? 'dark' : 'light'}-${phone.name}';
+    testWidgets(name, (t) async {
+      await startApp(t, phone, {
+        ...readerPrefs(mode: 'simple', lang: lang, dark: dark),
+        'full_view_tip': true,
+      });
+      await hintSnap(t, name);
+    });
+  }
 }
