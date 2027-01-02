@@ -1,0 +1,52 @@
+# TRIAL ONLY: how long Living Listen's frames take, beside the app's own verse
+# swipes, on the same test phone. Runs only on this branch.
+name: Living Listen speed trial
+on:
+  push:
+    branches: [claude/project-thread-drxjk5]
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: small-old-phone, profile: Nexus 5, api: 29 }
+          - { name: pixel-7, profile: pixel_7, api: 34 }
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /opt/hostedtoolcache/CodeQL
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.50.2, cache: true }
+      - run: flutter pub get
+      - name: Build the trial under its own app id
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --install 'cmake;3.22.1' > /dev/null || true
+          sed -i 's/applicationId = "in.shashwat.gita"/applicationId = "in.shashwat.gita.trial"/' android/app/build.gradle.kts
+          sed -i 's/android:label="[^"]*"/android:label="Shashwat speed trial"/' android/app/src/main/AndroidManifest.xml
+          flutter build apk --profile --split-per-abi --target-platform android-arm64,android-arm,android-x64 -t trial/living_trial.dart
+          ls -la build/app/outputs/flutter-apk
+          (cd android && ./gradlew --stop) || true
+      - uses: actions/upload-artifact@v5
+        if: matrix.api == 34
+        with:
+          name: living-trial-apk
+          path: build/app/outputs/flutter-apk/*arm*-profile.apk
+          retention-days: 14
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: ${{ matrix.profile }}
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          disk-size: 4096M
+          script: pip install -q pillow && bash trial/run.sh ${{ matrix.name }}

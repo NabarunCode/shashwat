@@ -55,6 +55,7 @@ flutter:
     - assets/festivals/
     # The diya on the share picture (D60), same as the launcher icon.
     - assets/share/
+    - assets/trial/
     # The real verse dataset, used straight from data/ so there is one copy.
     - data/gita.json
 
