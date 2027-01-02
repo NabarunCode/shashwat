@@ -52,6 +52,7 @@ object VerseCard {
             if (tall) 22f else 18f,
         )
         views.setTextViewText(R.id.widget_title, fit.title)
+        views.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_PX, fit.titleSize)
         views.setTextViewTextSize(R.id.widget_meaning, TypedValue.COMPLEX_UNIT_PX, fit.size)
         views.setInt(R.id.widget_meaning, "setMaxLines", fit.lines)
 
@@ -80,10 +81,11 @@ object VerseCard {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    private class Fit(val title: String, val size: Float, val lines: Int)
+    private class Fit(val title: String, val titleSize: Float, val size: Float, val lines: Int)
 
     /// The title, or only its verse number where "Daily verse" has no room
-    /// beside it; and the largest text size (px) at which the whole meaning fits, measured
+    /// beside it, a little smaller if linked verses' numbers need it; and the
+    /// largest text size (px) at which the whole meaning fits, measured
     /// with the widget's own layout and the phone's own fonts and text size;
     /// and the lines there is room for. At the smallest size a meaning that
     /// is still too long ends in "…".
@@ -104,17 +106,19 @@ object VerseCard {
         words.measure(w, any)
         val room = title.measuredWidth - title.paddingLeft - title.paddingRight
         if (title.paint.measureText(verse.title) > room) title.text = verse.title.substringAfter("· ")
+        while (title.paint.measureText("${title.text}") > room && title.textSize > 11 * metrics.density)
+            title.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.textSize - metrics.density / 2)
         while (true) {
             meaning.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
             words.measure(w, any)
-            if (words.measuredHeight <= height) return Fit("${title.text}", size, meaning.lineCount)
+            if (words.measuredHeight <= height) return Fit("${title.text}", title.textSize, size, meaning.lineCount)
             if (size <= smallest) break
             size = max(smallest, size - metrics.density / 2)
         }
         val lines = meaning.lineCount
         val line = meaning.measuredHeight.toFloat() / lines
         val over = words.measuredHeight - height
-        return Fit("${title.text}", size, max(1, lines - Math.ceil((over / line).toDouble()).toInt()))
+        return Fit("${title.text}", title.textSize, size, max(1, lines - Math.ceil((over / line).toDouble()).toInt()))
     }
 
     /// The verse's picture, cropped like the app's: around its subject. On

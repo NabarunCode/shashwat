@@ -42,7 +42,17 @@ sees() {
     shot "fail-${1// /-}"; say "FAIL $1: no \"$2\" on screen"; return 1
   fi
 }
-home() { adb shell input keyevent KEYCODE_HOME; sleep 2; }
+# The home screen page that holds the widget: the phone may have put it on
+# the second page.
+home() {
+  adb shell input keyevent KEYCODE_HOME; sleep 2
+  local s w h
+  s=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); w=${s%x*}; h=${s#*x}
+  for _ in 1 2; do
+    [ -n "$(dump | python3 tools/emulator_find.py widget_title --id)" ] && return
+    adb shell input swipe $((w * 9 / 10)) $((h * 2 / 5)) $((w / 10)) $((h * 2 / 5)) 200; sleep 2
+  done
+}
 # The title the widget should show on the phone's date, in language $1.
 title() {
   python3 - "$1" "$(adb shell date +%Y-%m-%d | tr -d '\r')" <<'PY'
@@ -113,7 +123,7 @@ fi
 [ -n "${row:-}" ] || say "FAIL no row in Settings"
 sees "Settings shows it was added" "Added" 20 || { shot 3-added; adb logcat -d | grep -iE "widget|FATAL|pin" | tail -30; exit 1; }
 shot 3-added
-home; home
+home
 shot 4-home
 sees "the widget shows today's verse" "$(title en)"
 
