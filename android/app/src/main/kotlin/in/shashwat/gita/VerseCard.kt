@@ -103,6 +103,9 @@ object VerseCard {
         val w = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY)
         val any = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         title.text = verse.title
+        // With the phone's largest text the title would outgrow the words.
+        if (layout == R.layout.daily_verse_side)
+            title.setTextSize(TypedValue.COMPLEX_UNIT_PX, min(title.textSize, 14 * metrics.density))
         words.measure(w, any)
         val room = title.measuredWidth - title.paddingLeft - title.paddingRight
         if (title.paint.measureText(verse.title) > room) title.text = verse.title.substringAfter("· ")

@@ -2333,6 +2333,7 @@ beside the words.
   to the top and the words get bigger. The words take the largest size that
   fits; the smallest is 13 dp. Linked verses (2.62, 5.8, 12.13, 12.18, 16.1)
   are shown together and may end in "…" at the smaller sizes.
+- Where "Daily verse · 2.47" has no room, only the verse number stays.
 - It uses the phone's own fonts: Android does not let a widget use ours.
 - Settings has a row under the daily reminder, "Show it on your home screen",
   with an Add button that opens the phone's own box. Once the widget is there

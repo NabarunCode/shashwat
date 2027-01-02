@@ -128,13 +128,13 @@ shot 4-home
 sees "the widget shows today's verse" "$(title en)"
 
 # 3. A tap with the app running, then with the app gone.
-n=$(title en); n=${n##*· }; n=${n%% *}
-tap "$(title en)" && sees "a tap opens the verse, app running" "Verse $n" 40
+# The app's own heading, which the widget does not say.
+tap "$(title en)" && sees "a tap opens the verse, app running" "Today's verse" 40
 shot 5-tapped
 home; sleep 3
 adb shell am kill $PKG; sleep 2
 adb shell pidof $PKG > /dev/null && say "note: the app was still running"
-tap "$(title en)" && sees "a tap opens the verse, app not running" "Verse $n" 60
+tap "$(title en)" && sees "a tap opens the verse, app not running" "Today's verse" 60
 
 # 4. Midnight, with the app gone. Nothing but the phone's clock moves it.
 home
