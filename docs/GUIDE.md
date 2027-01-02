@@ -72,7 +72,7 @@ launch is a separate, shorter and more visual page, D95.)
 | 4 | [The daily verse](guide/04-daily-verse.md) | How the verse of the day is chosen and when it changes |
 | 5 | [The verse screen, part by part](guide/05-the-verse-screen.md) | What every button and line of text on a verse page is for |
 | 6 | [Swiping, arrows and Next](guide/06-swiping.md) | How to move between verses, and which verse comes next |
-| 7 | [Chapters, passages, two paths](guide/07-chapters-and-paths.md) | How to find your way through the 18 chapters, and how the two reading paths differ |
+| 7 | [Chapters, passages, two paths](guide/07-chapters-and-paths.md) | How to find your way through the 18 chapters, read the Gita in 18 days, and how the two reading paths differ |
 | 8 | [Languages and translations](guide/08-languages-and-translations.md) | How to change the language, and how the four versions of a verse differ |
 | 9 | [Text size and comfort](guide/09-text-size-and-comfort.md) | How to make the text larger, use dark mode, and set the app up for easier reading |
 | 10 | [The pictures](guide/10-pictures.md) | Where the picture behind each verse comes from |

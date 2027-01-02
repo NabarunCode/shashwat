@@ -38,6 +38,9 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   confirmed fault; it passed again on 4b9db6b. Watch the next player runs.
 
 ## In progress
+- For code 52: the Gita in 18 days (D121). Built and tested here; waiting for
+  Nabarun's OK on the real screens, the 90 verses and the 18 introductions. Open:
+  a real phone, and the scholar's review of the introductions.
 - For code 52: the first open asks only for the language, then shows today's
   verse in Simple view, with one tip about Full view on day 3 (D120). Checked
   by tests, not yet on a real phone.
@@ -235,8 +238,8 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 - None beyond the Next list.
 
 ## Next
-- For code 52 (D119): Living Listen and the Gita in 18 days (the first open is
-  built, D120).
+- For code 52 (D119): Living Listen (the first open is built, D120; the Gita in
+  18 days too, D121).
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
 - Faithful Hindi and Bengali. (Everyday and word meanings: decided against, D117.)
 

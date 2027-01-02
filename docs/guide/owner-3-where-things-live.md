@@ -40,9 +40,9 @@ You need this only if you want to look something up in the code, or show someone
 | Part | Files in `lib/` |
 |---|---|
 | Start-up, colours | `main.dart`, `app.dart`, `theme.dart` |
-| Screens | `screens/`: welcome, simple_home, full_home, read (Chapters, chapter page, Favourites), verse, feelings, settings, advanced, about_texts, privacy |
+| Screens | `screens/`: welcome, simple_home, full_home, read (Chapters, chapter page, Favourites), verse, eighteen_days (the card, day pages, all days, the end), feelings, settings, advanced, about_texts, privacy |
 | What is remembered | `state/app_state.dart`, `state/scope.dart` |
-| Texts and picks | `data/`: verse_library, verse_text, models, daily_verses, festivals, region, chapter_notes, card_images, mural_images |
+| Texts and picks | `data/`: verse_library, verse_text, models, daily_verses, eighteen_days (the 90 verses and 18 introductions), festivals, region, chapter_notes, card_images, mural_images |
 | Listen | `audio/`: listen_controller, audio_store, media_session (the phone's player), player_art, word_times, device_checks, audio_config |
 | Search, share, reminder, updates | `search/`, `share/`, `reminder/`, `update/` |
 | Parts of screens | `widgets/` |
@@ -74,6 +74,7 @@ These are the values the app remembers, with the names they have in the code
 | Listen | `mobile_data`, `mobile_note_seen`, `sanskrit_voice`, `bed_on`, `bed_volume`, `listen_continuously`, `listen_on_reset` (the one-time switch-on of D99 has run), `listened_count` |
 | Reminder | `reminder_on`, `reminder_minutes` |
 | Reading | `last_verse`, `favourites`, `read_verses`, `active_days`, `first_launch`, `simple_day` |
+| The Gita in 18 days | `days18_on` (its button shows on the home screen), `days18_read` (verses of it read since the start), `days18_wheel` (days the wheel has already shown) |
 | Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `full_view_tip` (the Full view tip is still to come), `wheel_seen_full`, `wheel_seen_wisdom`, `festival_closed` (the day whose festival card was closed) |
 | Test builds only | `reveal_all` |
 

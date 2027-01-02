@@ -343,7 +343,7 @@ picture. Phones unchanged. Pictures centred on their subject by
 test/tablet_test.dart.
 Features for 2027 (D119, 2 Jan, for code 52, not built yet): Living Listen (the
 picture fills the screen while Listen plays), a first open that asks only for the
-language, and the Gita in 18 days; Learn by heart is skipped.
+language (D120), and the Gita in 18 days (D121); Learn by heart is skipped.
 Festival card (D118, 2 Jan 2027, his pick A, for code 52): on 11 days a year a
 small card with a picture, greeting and verse sits above the verse of the day in
 both views until closed. Dates and verses in `lib/data/festivals.dart` (2027 to
@@ -353,6 +353,11 @@ First open (D120, 2 Jan 2027, his pick, for code 52): only the language is
 asked, then today's verse in Simple view; one "Want to go deeper?" tip on the
 "Full view" link from day 3, never for readers from before or who already opened
 Full (`full_view_tip`). test/first_open_test.dart.
+The Gita in 18 days (D121, 2 Jan 2027, for code 52): one chapter's five key
+verses a day, started from a card on top of Chapters in both views; then one
+"Day 4 of 18" button beside "Today's verse". Counts verses read, never dates; no
+missed day, no guilt. Verses and introductions in `lib/data/eighteen_days.dart`.
+test/eighteen_days_test.dart.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

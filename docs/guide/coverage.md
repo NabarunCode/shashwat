@@ -56,6 +56,7 @@ DECISIONS.md is missing here.
 | `data/card_images.dart` | [10](10-pictures.md) |
 | `data/chapter_notes.dart` | [7](07-chapters-and-paths.md) |
 | `data/daily_verses.dart` | [4](04-daily-verse.md) |
+| `data/eighteen_days.dart` | [7](07-chapters-and-paths.md), [Owner 3](owner-3-where-things-live.md) |
 | `data/festivals.dart` | [4](04-daily-verse.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D119. New features for 2027: three picked, Learn by heart skipped | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | `data/models.dart` | [5](05-the-verse-screen.md), [Owner 3](owner-3-where-things-live.md) |
@@ -67,6 +68,7 @@ DECISIONS.md is missing here.
 | `reminder/reminder.dart` | [18](18-reminder.md) |
 | `screens/about_texts_screen.dart` | [19](19-settings.md) |
 | `screens/advanced_screen.dart` | [19](19-settings.md) |
+| `screens/eighteen_days_screen.dart` | [7](07-chapters-and-paths.md) |
 | `screens/feelings_screen.dart` | [16](16-feelings-and-help.md) |
 | `screens/full_home.dart` | [4](04-daily-verse.md), [2](02-map-of-the-app.md) |
 | `screens/privacy_screen.dart` | [21](21-privacy.md) |
@@ -120,7 +122,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `greetNetaji`, `greetRepublicDay`, `greetSaraswatiPuja`, `greetShivaratri`, `greetHoli`, `greetRamNavami`, `greetJanmashtami`, `greetDurgaPuja`, `greetVijayaDashami`, `greetDiwali`, `greetGitaJayanti` | [4](04-daily-verse.md) |
 | `verseTitle`, `verseRange`, `verseRangeEnd`, `previousVerse`, `nextVerse`, `speakerArjuna`, `speakerKrishna`, `speakerSanjaya`, `speakerDhritarashtra`, `showFullVerse`, `showLessVerse` | [5](05-the-verse-screen.md) |
 | `swipeHint` | [6](06-swiping.md) |
-| `chapterTitle`, `chapterVerses`, `chapterVersesOf`, `readFullPassage`, `passageTitle`, `pathLabel`, `pathFull`, `pathWisdom`, `pathFullHint`, `pathWisdomHint`, `continueWhere` | [7](07-chapters-and-paths.md) |
+| `chapterTitle`, `chapterVerses`, `chapterVersesOf`, `readFullPassage`, `passageTitle`, `pathLabel`, `pathFull`, `pathWisdom`, `pathFullHint`, `pathWisdomHint`, `continueWhere`, `daysTitle`, `daysCardText`, `daysStart`, `daysDayOf`, `daysDay`, `daysListen`, `daysAll`, `daysOneDone`, `daysDone`, `daysReady`, `daysDayDone`, `daysGoTo`, `daysAllDone`, `daysStop`, `daysStopped`, `daysAgain`, `daysFinishTitle`, `daysFinishText`, `daysShare`, `daysShareText`, `daysEveryVerse` | [7](07-chapters-and-paths.md) |
 | `languageLabel`, `phoneLanguage`, `translationMode`, `modeSanskrit`, `modeFaithful`, `modePlain`, `modeClassic`, `translationCredit` | [8](08-languages-and-translations.md) |
 | `textSizeLevel`, `themeLabel`, `themePhone`, `themeDark`, `themeLight` | [9](09-text-size-and-comfort.md) |
 | `pictureLabel` | [10](10-pictures.md) |
@@ -156,6 +158,7 @@ By their name in `lib/l10n/app_en.arb`. The last row is texts no reader sees.
 | `favourites` | [14](14-favourites.md), [Owner 3](owner-3-where-things-live.md) |
 | `read_verses` | [5](05-the-verse-screen.md), [17](17-progress.md), [Owner 3](owner-3-where-things-live.md) |
 | `active_days`, `first_launch` | [17](17-progress.md), [Owner 3](owner-3-where-things-live.md) |
+| `days18_on`, `days18_read`, `days18_wheel` | [7](07-chapters-and-paths.md), [Owner 3](owner-3-where-things-live.md) |
 | `festival_closed` | [4](04-daily-verse.md), [Owner 3](owner-3-where-things-live.md) |
 | `opens`, `hints_seen`, `full_view_tip` | [20](20-tips-and-updates.md), [Owner 3](owner-3-where-things-live.md) |
 | `swipe_hint_seen` | [6](06-swiping.md), [Owner 3](owner-3-where-things-live.md) |
@@ -285,3 +288,4 @@ has no entry there yet.
 | D117. No Everyday translation and no word meanings | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D118. A small card greets readers on festivals | [4](04-daily-verse.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D120. The first open asks only for the language | [1](01-first-launch.md), [3](03-simple-and-full.md), [20](20-tips-and-updates.md) |
+| D121. The Gita in 18 days | [7](07-chapters-and-paths.md), [4](04-daily-verse.md), [17](17-progress.md) |

@@ -62,6 +62,12 @@ daily verse.
 If you would like Simple view always to open where you stopped reading, go to
 Settings, open Advanced, and turn off **Open on today's verse each day**.
 
+## If you are reading the Gita in 18 days
+A small button such as **Day 4 of 18** stands beside "Today's verse", in both views. It
+opens the verses of that day. The verse of the day itself stays the same. In Simple view,
+"Continue at" then moves to a line of its own. [Lesson 7](07-chapters-and-paths.md)
+explains the 18 days.
+
 ## On festivals
 <img src="img/festival.jpg" width="260" alt="The card for Saraswati Puja above the verse of the day, numbered 1 to 3">
 

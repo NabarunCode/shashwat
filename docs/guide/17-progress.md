@@ -27,6 +27,9 @@ you have read the 12 verses that this path includes. If you later change to Ever
 verse, the chapter is no longer finished until you have read the others too.
 [Lesson 7](07-chapters-and-paths.md) explains the two paths.
 
+The page of [the Gita in 18 days](07-chapters-and-paths.md) has a wheel of its own. There a
+spoke is a day: it turns orange when you have read that day's five verses.
+
 ## This week
 This card appears once you have read on three different days. It has one dot for each
 day of the week, and a dot fills when you read or listen to at least one verse that

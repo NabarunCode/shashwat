@@ -28,6 +28,7 @@ import 'package:shashwat/audio/audio_store.dart';
 import 'package:shashwat/audio/device_checks.dart';
 import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/word_times.dart';
+import 'package:shashwat/data/eighteen_days.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/region.dart';
 import 'package:shashwat/reminder/reminder.dart';
@@ -419,10 +420,11 @@ void main() {
       'read-parts',
       marks: {
         1: k('verse-search'),
-        2: find.byType(ContinueCard),
-        3: find.byType(ReadingPathSwitch),
-        4: cardOf(find.text('Favourites')),
-        5: k('chapter-1'),
+        2: k('days-card'),
+        3: find.byType(ContinueCard),
+        4: find.byType(ReadingPathSwitch),
+        5: cardOf(find.text('Favourites')),
+        6: k('chapter-1'),
       },
     );
     await t.tap(find.text('Favourites'));
@@ -455,6 +457,34 @@ void main() {
     await t.tap(find.text('Favourites'));
     await t.pumpAndSettle();
     await snap(t, 'favourites-empty');
+  });
+
+  testWidgets('the Gita in 18 days', (t) async {
+    final days = {
+      'days18_on': true,
+      'days18_read': [for (var d = 1; d <= 3; d++) ...dayVerseIds(d), '4.7'],
+      'last_verse': '4.7',
+      'simple_day': '2026-12-22', // A new day: today's verse.
+    };
+    await start(
+      t,
+      reader('simple', days),
+      listen: listenWith(FakeFetcher(ch2)),
+    );
+    await snap(t, 'days-home', marks: {1: k('day-button')});
+    await tapKey(t, 'day-button');
+    await snap(
+      t,
+      'days-day',
+      marks: {
+        1: k('day-intro'),
+        2: k('day-verse-4.11'),
+        3: k('day-listen'),
+        4: k('days-all'),
+      },
+    );
+    await tapKey(t, 'days-all');
+    await snap(t, 'days-all');
   });
 
   testWidgets('language sheet', (t) async {
