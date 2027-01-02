@@ -8,20 +8,22 @@ your answers change.
 ## Opening the app for the first time
 1. Install Shashwat from Google Play and open it. You do not have to sign up or
    give your name, email or phone number.
-2. Choose the language you want to read in: English, हिन्दी (Hindi) or বাংলা
-   (Bengali). If your phone already uses one of these languages, it is selected
-   for you. Otherwise English is selected.
-3. Choose how you would like to read. The app offers two views:
-   - **Simple** shows one verse at a time in large text, with only the buttons
-     you need: Listen, Previous and Next.
-   - **Full** shows the same verse and also lets you choose between
-     translations, follow your progress and find verses for how you feel.
-4. As soon as you choose, the app opens on today's verse and you can start
-   reading.
+2. Tap the language you want to read in: English, हिन्दी (Hindi) or বাংলা
+   (Bengali). If your phone already uses one of these languages, that one has an
+   orange edge. Otherwise English has it.
+3. The app opens on today's verse and you can start reading. That one tap is all
+   it asks.
 
-If you are not sure which view to choose, start with Simple. You can change
-both the view and the language later, and you will not lose anything you have
-saved.
+You start in **Simple view**, which shows one verse at a time with only the
+buttons you need: Listen, Previous and Next. There is also a **Full view**, which
+lets you follow your progress, find verses for how you feel and, in English,
+choose between translations. To see it, tap **Full view** at the bottom right of
+the screen. On the third day, a small tip points to it once
+([Lesson 20](20-tips-and-updates.md)).
+
+You can change both the view and the language whenever you like, and you will not
+lose anything you have saved. If you installed the app before this was added, you
+keep the view you chose then.
 
 ## How the app is set up at the start
 These are the choices the app makes for you when you install it. You can change
@@ -29,6 +31,7 @@ every one of them.
 
 | What | How it is set at first | Where it is explained |
 |---|---|---|
+| View | Simple view | [Lesson 3](03-simple-and-full.md) |
 | Reading path, which decides which verses you see | The Wisdom path: 655 of the 700 verses, without the lists of warriors and the battle scenes | [Lesson 7](07-chapters-and-paths.md) |
 | Translation | Plain, our own translation in everyday words | [Lesson 8](08-languages-and-translations.md) |
 | Text size | 1×, the smallest of four sizes | [Lesson 9](09-text-size-and-comfort.md) |
@@ -49,5 +52,5 @@ every one of them.
   no account and no backup, so a new installation starts from the beginning.
 
 ## Try this
-Choose Simple and read the first verse. Then tap **Full view** at the bottom of
+Choose your language and read the first verse. Then tap **Full view** at the bottom of
 the screen. You will see the same verse, with more options around it.

@@ -30,8 +30,8 @@ phone font 1.0; locked sizes are minimums (D27).
 | # | Screen | Where in code | Reached from | Status |
 |---|---|---|---|---|
 | S1 | Welcome (first launch) | `screens/welcome_screen.dart` | App start when no mode is saved | Built |
-| S2 | Simple home | `screens/simple_home.dart` | Welcome "Simple", Settings, "Simple view" buttons | Built |
-| S3 | Full home, Verse of the day tab (D48) | `screens/full_home.dart` (`TodayTab`) | Welcome "Full", Settings, "Full view" | Built |
+| S2 | Simple home | `screens/simple_home.dart` | Welcome (any language, D120), Settings, "Simple view" buttons | Built |
+| S3 | Full home, Verse of the day tab (D48) | `screens/full_home.dart` (`TodayTab`) | Settings, "Full view" | Built |
 | S4 | Full home, Read tab | `screens/read_screen.dart` (`ReadTab`) | Bottom bar "Read", chapter wheel card | Built |
 | S5 | Full home, Feelings tab | `screens/feelings_screen.dart` | Bottom bar "Feelings" | Built |
 | S6 | Chapters (Simple) | `ReadTab` inside its own page | Simple "Chapters" button | Built |
@@ -61,8 +61,7 @@ flowchart LR
   start([App start]) -->|no mode saved| W[S1 Welcome]
   start -->|mode = Simple| SH[S2 Simple home]
   start -->|mode = Full| T[S3 Verse of the day]
-  W -->|tap Simple| SH
-  W -->|tap Full| T
+  W -->|tap a language| SH
 
   subgraph Full home bottom bar
     T <-->|tab| R[S4 Read]
@@ -208,19 +207,19 @@ Verse screen (S9, Full view only) app bar: Back · List or chapter name · Langu
 
 ## 5. Screens
 
-### S1 Welcome (first launch)
-Top to bottom, 20 dp side padding, scrolls:
-1. "Shashwat" 32 px saffron (title font), promise line 15 px muted.
-2. Language picker: label with small অ A अ mark, chips English / हिन्दी /
-   বাংলা (17 px). Tapping a chip changes every word on screen at once.
-3. "How would you like to read?" 24 px bold.
-4. **Simple** card: saffron 2 dp edge, 44 dp icon, title 26 px, body 19 px
-   "Big text, one language. Just Listen, Previous and Next."
-5. **Full** card: teal edge, 36 dp icon, title 22 px, body 16 px.
-6. "Not sure? Start with Simple." (teal), "You can change this any time in
-   Settings." (muted).
+### S1 Welcome (first launch, D120)
+Only the language is asked. 20 dp side padding, a little above the middle of
+the screen, scrolls when the text is too big to fit:
+1. "Shashwat" 48 px saffron (title font, shrinks to fit), promise line 16 px
+   muted.
+2. "Choose your language" 24 px bold, in the phone's language (else English).
+3. Three cards, 12 dp apart: English, हिन्दी, বাংলা. Name 24 px bold, "Read and
+   listen in English" 16 px muted, each in its own language; teal chevron.
+   Radius 20, 1 dp outline; the phone's language has a 2 dp saffron edge.
+4. "You can change this any time." 16 px muted, centred.
 
-Tap a card: mode saved, home for that mode opens. No back to Welcome.
+Tap a card: language and Simple view are saved and today's verse opens. No
+back to Welcome. Tablet sideways: name on the left, cards on the right.
 
 ### S2 Simple home
 Three fixed bands; only the middle one moves.
@@ -443,6 +442,13 @@ a screen, never while audio plays, never while the swipe hint is up.
   reader never set it (D98); only where that Listen button plays on (not on
   today's verse in Simple view). Copy: "Listen plays on, verse after verse,
   to the end of the chapter. You can turn this off in Settings."
+- **Full view** (D120): on the "Full view" link in Simple view, once, from the
+  third day, before any other tip; only for readers who started in Simple view
+  by D120 and never opened Full. Its own look: the link's icon 28 dp, "Want to
+  go deeper?" 18 px bold, one sentence 16 px regular, up to 440 dp wide. It
+  sits above the pinned Previous / Listen / Next row, its pointer over the
+  link, with a rounded ring (scale 1.06) around the link. At big text it waits
+  for the link to scroll into view and ends when the page moves.
 - Look: a teal ring pulses around the button (still ring with "Remove
   animations"), and a bubble with a small pointer sits under the header:
   surface fill, teal 1.5 dp edge, 16 px (19 px in Simple) semi-bold, at
@@ -452,7 +458,7 @@ a screen, never while audio plays, never while the swipe hint is up.
   Bengali in the app strings).
 - Goes on: using the button, a tap on the bubble, or after 12 s. It never
   opens the language sheet or changes the size by itself. Counts as seen
-  once shown. Settings > Advanced, "Show tips" switch (D48, D80) is on while any is still to come; switching it on brings all three back. The version ("Version 1.1.x (code NN)") ends main Settings.
+  once shown. Settings > Advanced, "Show tips" switch (D48, D80) is on while any is still to come; switching it on brings them all back (Full view's only in Simple view). The version ("Version 1.1.x (code NN)") ends main Settings.
 
 ### Pinch to resize (D41)
 Two fingers on the verse area of S2, S3 Today and S9: spreading by a

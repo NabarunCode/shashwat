@@ -258,7 +258,7 @@ to English. Nabarun chose (decision card, 8 Dec) to have Claude write them.
   modes show the Plain text with the existing "shown in Plain" note.
 
 ### D23. UX review panel changes (8 Dec 2026)
-> **Now, partly replaced:** header buttons are round, 56 px, no captions (D25); the bar reads Verse of the day ("Daily verse" on the bar) · Read · Feelings (D48, D55); Listen works (D42); the "Read the verse" button and the "Hard day?" card are gone (D48, D55); the walk from 2.11 became a hand-picked daily list (D48); the parked daily reminder and share card are built (D59, D60).
+> **Now, partly replaced:** header buttons are round, 56 px, no captions (D25); the bar reads Verse of the day ("Daily verse" on the bar) · Read · Feelings (D48, D55); Listen works (D42); the "Read the verse" button and the "Hard day?" card are gone (D48, D55); the walk from 2.11 became a hand-picked daily list (D48); the parked daily reminder and share card are built (D59, D60); the first open asks only for the language (D120).
 
 Twelve independent reviewers (seven personas and five departments) reviewed
 v1.0.1; the report is in the project files (ux-review-2026-12). Nabarun
@@ -2282,3 +2282,24 @@ whole screen (B, Claude's suggestion).
   there, and the reading card always covers the pinned buttons, so Listen stays
   readable on a short phone.
 - Check: test/festival_test.dart.
+
+### D120. The first open asks only for the language (2 Jan 2027)
+Nabarun's pick on 2 Jan from full-screen mockups, for code 52. It replaces the
+"Simple or Full" question (D23, D80) for new readers.
+- **First open:** the name, the promise and three language cards, each in its
+  own words, the phone's language marked in saffron. One tap opens today's
+  verse in Simple view. Why: a new reader cannot know which view suits them
+  before seeing either.
+- **Full view is never hidden:** its link stays at the bottom right in Simple
+  view, "Simple view" stays under Listen in Full (D71), and Settings > View
+  keeps both.
+- **One tip** points at the "Full view" link, once, from the third day after
+  the first open: "Want to go deeper?" It follows the rules of the other tips
+  (D41), sits above Listen without covering it, and never shows to someone who
+  has already opened Full view. At big text it waits until the link, at the
+  end of the page, is on screen. Hindi and Bengali leave out "other
+  translations", as they have only Plain (D51).
+- **Readers from before** notice nothing: their view stays and the tip is only
+  for those who started this way (saved value `full_view_tip`), or who turn on
+  "Show tips" in Simple view.
+- Check: test/first_open_test.dart.
