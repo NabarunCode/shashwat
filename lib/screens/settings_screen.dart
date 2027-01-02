@@ -42,7 +42,7 @@ class SettingsScreen extends StatelessWidget {
       // Sanskrit display.
       // Daily reminder (D59).
       const ReminderSettings(),
-      // The same verse on the home screen (D120).
+      // The same verse on the home screen (D122).
       const HomeWidgetSettings(),
       const SizedBox(height: 24),
       Text(

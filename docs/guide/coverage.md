@@ -287,4 +287,4 @@ has no entry there yet.
 | D116. Settings controls stand alone for a screen reader | [9](09-text-size-and-comfort.md) |
 | D117. No Everyday translation and no word meanings | [Owner 4](owner-4-not-built-and-unchecked.md) |
 | D118. A small card greets readers on festivals | [4](04-daily-verse.md), [Owner 4](owner-4-not-built-and-unchecked.md) |
-| D120. Home screen widget with today's verse | [18](18-reminder.md) |
+| D122. Home screen widget with today's verse | [18](18-reminder.md) |

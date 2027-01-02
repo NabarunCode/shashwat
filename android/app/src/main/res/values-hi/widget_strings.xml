@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget in the phone's widget list (D120), in the phone's language. -->
+<!-- The widget in the phone's widget list (D122), in the phone's language. -->
 <resources>
     <string name="widget_name">आज का श्लोक</string>
     <string name="widget_description">गीता से आज का श्लोक, चित्र के साथ। आगे पढ़ने के लिए टैप करें।</string>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget in the phone's widget list (D120), in the phone's language. -->
+<!-- The widget in the phone's widget list (D122), in the phone's language. -->
 <resources>
     <string name="widget_name">আজকের শ্লোক</string>
     <string name="widget_description">গীতার আজকের শ্লোক, ছবি সমেত। আরও পড়তে ট্যাপ করুন।</string>

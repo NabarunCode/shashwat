@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/// The home screen widget (D120) drawn as a home screen draws it, for every
+/// The home screen widget (D122) drawn as a home screen draws it, for every
 /// daily verse in three languages and at several sizes: no verse may be cut
 /// off without "…", and a single verse at the usual sizes must be whole.
 /// Saves a few pictures. Run by tools/widget_test.sh on the test phones.

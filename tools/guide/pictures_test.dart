@@ -217,7 +217,7 @@ Future<void> openSettings(WidgetTester t) async {
 }
 
 void main() {
-  // As on most phones: Settings offers the home screen widget (D120).
+  // As on most phones: Settings offers the home screen widget (D122).
   HomeWidget.status.value = (canAdd: true, count: 0);
   late Directory tmp;
   setUpAll(loadAppFonts);

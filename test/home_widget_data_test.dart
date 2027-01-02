@@ -1,4 +1,4 @@
-// The home screen widget's file (D120), assets/data/widget_daily.json: the
+// The home screen widget's file (D122), assets/data/widget_daily.json: the
 // daily list with its words and pictures, made from the app's own data so the
 // widget, which runs without the app, always shows the app's verse of the day.
 //

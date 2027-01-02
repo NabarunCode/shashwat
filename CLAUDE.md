@@ -349,7 +349,7 @@ small card with a picture, greeting and verse sits above the verse of the day in
 both views until closed. Dates and verses in `lib/data/festivals.dart` (2027 to
 2029; add years there, checked against published calendars); 23 and 26 January
 only in India. Symbols only. test/festival_test.dart.
-Home screen widget (D120, 2 Jan 2027, for code 52): today's verse, picture
+Home screen widget (D122, 2 Jan 2027, for code 52): today's verse, picture
 beside the words, picture on top when stretched tall; drawn by Android without
 the app (`DailyVerseWidget.kt`, `VerseCard.kt`) from
 `assets/data/widget_daily.json`: after a change to the daily list, a

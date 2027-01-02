@@ -2301,7 +2301,7 @@ All three aim for code 52, public before 23 Jan. None is in the app yet.
   not be built. The older plan for a picture-card collection and recall game was
   not discussed and stays as it was.
 
-### D120. Home screen widget with today's verse (2 Jan 2027)
+### D122. Home screen widget with today's verse (2 Jan 2027)
 Nabarun: "lets build this". He chose B from full-screen drawings: the picture
 beside the words.
 - Shows the verse of the day, the same one as the app (D75): its picture, its

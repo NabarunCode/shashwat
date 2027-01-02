@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget as the phone's widget list shows it (D120). Drawn by
+<!-- The widget as the phone's widget list shows it (D122). Drawn by
      VerseCard.kt, except here. Android 12 and later round the corners (clipToOutline). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
