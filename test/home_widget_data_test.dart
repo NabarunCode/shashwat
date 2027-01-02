@@ -60,8 +60,9 @@ void main() {
     final text =
         '{"start": "${start.toIso8601String().substring(0, 10)}", "items": [\n'
         '${items.map(jsonEncode).join(',\n')}\n]}\n';
-    if (Platform.environment['WIDGET_DATA'] == '1')
+    if (Platform.environment['WIDGET_DATA'] == '1') {
       file.writeAsStringSync(text);
+    }
     expect(
       file.existsSync() ? file.readAsStringSync() : '',
       text,
