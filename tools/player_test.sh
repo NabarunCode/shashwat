@@ -492,6 +492,9 @@ if [ "$PART" = living ]; then
   # The bar on the button moves, so Android may not list the screen: the
   # big Listen button sits in the middle of the bottom row.
   [ -n "$xy" ] || say "note living: Pause not listed, the headset key instead"
+  # Looking for the button takes longer than 5 s: the picture is back, and a
+  # tap would only bring the buttons (run 53276848877). Touch, then Pause.
+  sleep 4; touch_screen
   if [ -n "$xy" ]; then adb shell input tap $xy; else adb shell input keyevent KEYCODE_MEDIA_PAUSE; fi
   sleep 8; shot living-paused
   if sounding; then say "FAIL living: still sounding after Pause"; else say "ok living: paused"; fi
