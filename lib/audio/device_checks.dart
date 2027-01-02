@@ -26,6 +26,15 @@ class DeviceChecks {
     }
   }
 
+  /// Keeps the screen on, or lets it go dark as the phone is set to (D123).
+  Future<void> keepScreenOn(bool on) async {
+    try {
+      await _channel.invokeMethod<void>('keepScreenOn', on);
+    } catch (e) {
+      debugPrint('screen not kept on: $e');
+    }
+  }
+
   /// True on Wi-Fi or another unmetered network.
   Future<bool> unmetered() async {
     try {

@@ -116,6 +116,19 @@ class _AudioSettingsState extends State<AudioSettings> {
             listen?.playsOnChanged();
           },
         ),
+        // The picture on the whole screen while Listen plays (D123).
+        const SizedBox(height: 8),
+        SwitchListTile(
+          key: const ValueKey('living-listen-switch'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.livingListen),
+          subtitle: Text(
+            l10n.livingListenHint,
+            style: TextStyle(color: Palette.muted),
+          ),
+          value: state.livingListen,
+          onChanged: (v) => state.livingListen = v,
+        ),
         if (_hasBed) ...[
           const SizedBox(height: 8),
           SwitchListTile(

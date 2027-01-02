@@ -843,6 +843,16 @@ class AppLocalizationsBn extends AppLocalizations {
       'একটার পর একটা শ্লোক: অধ্যায়ের শেষ পর্যন্ত, বা আজকের শ্লোক থেকে ৫ মিনিট। বন্ধ থাকলে প্রতিবার একটা শ্লোক।';
 
   @override
+  String get livingListen => 'পর্দা জুড়ে ছবি';
+
+  @override
+  String get livingListenHint =>
+      'শোনার সময় শ্লোকের ছবি গোটা পর্দা জুড়ে আসে, আস্তে আস্তে নড়ে। পর্দা ছুঁলেই বোতাম ফিরে আসে।';
+
+  @override
+  String get livingTip => 'ছুঁলেই বোতাম ফিরে আসবে';
+
+  @override
   String minutesLeft(String minutes) {
     return '$minutes মিনিট';
   }

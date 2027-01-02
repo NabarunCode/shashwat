@@ -71,7 +71,7 @@ These are the values the app remembers, with the names they have in the code
 | Group | Names |
 |---|---|
 | Choices | `mode`, `language`, `theme`, `text_step`, `translation_mode`, `reading_path`, `today_each_day`, `full_sanskrit`, `show_roman` |
-| Listen | `mobile_data`, `mobile_note_seen`, `sanskrit_voice`, `bed_on`, `bed_volume`, `listen_continuously`, `listen_on_reset` (the one-time switch-on of D99 has run), `listened_count` |
+| Listen | `mobile_data`, `mobile_note_seen`, `sanskrit_voice`, `bed_on`, `bed_volume`, `listen_continuously`, `listen_on_reset` (the one-time switch-on of D99 has run), `listened_count`, `living_listen` (the whole-screen picture, D123), `living_tips` (how often its tip showed) |
 | Reminder | `reminder_on`, `reminder_minutes` |
 | Reading | `last_verse`, `favourites`, `read_verses`, `active_days`, `first_launch`, `simple_day` |
 | Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `full_view_tip` (the Full view tip is still to come), `wheel_seen_full`, `wheel_seen_wisdom`, `festival_closed` (the day whose festival card was closed) |

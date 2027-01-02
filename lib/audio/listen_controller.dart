@@ -304,6 +304,9 @@ class JustAudioBackend
 
 enum ListenStatus { idle, loading, playing }
 
+/// A verse's Sanskrit, or its meaning.
+typedef ReadingPart = ({String verseId, bool sanskrit});
+
 /// What the Listen button should tell the person after a tap.
 enum ListenNote {
   /// Nothing to say.
@@ -436,16 +439,53 @@ class ListenController extends ChangeNotifier {
   /// Meaning file playing now: its verse, language and word timings.
   ({String verseId, String lang, List<int> times})? _meaning;
 
+  /// What Listen is reading now: a verse's Sanskrit or its meaning. Kept
+  /// through the short pause after it. For the whole-screen picture (D123).
+  final ValueNotifier<ReadingPart?> reading = ValueNotifier(null);
+
+  /// How much of the Sanskrit playing now has been recited, 0 to 1; null
+  /// when it is not known.
+  final ValueNotifier<double?> recited = ValueNotifier(null);
+  Duration? _reciting;
+
+  /// The page Listen reads, and the one it turns to next (null at the end).
+  List<Verse>? get page =>
+      _status == ListenStatus.idle ? null : _session?.group;
+  List<Verse>? get nextPage {
+    final s = _session;
+    return s == null || !_playsOn ? null : s.turn?.call(s.group, 1, look: true);
+  }
+
+  /// Whether this session reads the Sanskrit before each meaning.
+  bool get recitesSanskrit =>
+      _session?.settings.sanskritVoice != SanskritVoice.off;
+
   void _onPosition(Duration p) {
+    final r = _reciting;
+    if (r != null) {
+      recited.value = (p.inMilliseconds / r.inMilliseconds).clamp(0.0, 1.0);
+    }
     final m = _meaning;
     final i = m == null ? null : WordTimes.wordAt(m.times, p);
     spokenWord.value = i == null ? null : SpokenWord(m!.verseId, m.lang, i);
   }
 
   /// [item] started playing: follow its words if it is a meaning file.
-  void _onItem(QueueItem item, File? meaningFile, String lang) {
-    _meaning = null;
-    spokenWord.value = null;
+  void _onItem(
+    QueueItem item,
+    File? meaningFile,
+    String lang, [
+    Duration? length,
+  ]) {
+    _endWords();
+    if (item is FileItem) {
+      final sanskrit = item.file.path != meaningFile?.path;
+      reading.value = (verseId: item.verseId, sanskrit: sanskrit);
+      if (sanskrit && length != null && length > Duration.zero) {
+        _reciting = length;
+        recited.value = 0;
+      }
+    }
     if (item is! FileItem || meaningFile == null) return;
     if (item.file.path != meaningFile.path) return;
     int bytes;
@@ -460,6 +500,8 @@ class ListenController extends ChangeNotifier {
 
   void _endWords() {
     _meaning = null;
+    _reciting = null;
+    recited.value = null;
     spokenWord.value = null;
   }
 
@@ -1159,7 +1201,12 @@ class ListenController extends ChangeNotifier {
         }
         await backend.play(items, (i) {
           if (run == _run && i < items.length) {
-            _onItem(items[i], meaningFile, lang.name);
+            _onItem(
+              items[i],
+              meaningFile,
+              lang.name,
+              lengths.length == items.length ? lengths[i] : null,
+            );
             _seekable = true;
             _moved.fire();
           }
@@ -1914,6 +1961,8 @@ class ListenController extends ChangeNotifier {
     _clock?.cancel();
     _positionSub?.cancel();
     spokenWord.dispose();
+    reading.dispose();
+    recited.dispose();
     _moved.dispose();
     backend.dispose();
     super.dispose();

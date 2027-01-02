@@ -27,7 +27,15 @@ class FollowSpoken extends StatefulWidget {
     super.key,
     required this.controller,
     required this.child,
+    this.rest = restAt,
+    this.time = lineMove,
   });
+
+  /// Where the line being read stays, and how long a move of a line takes:
+  /// the whole-screen picture's few lines need both earlier and quicker
+  /// (D123).
+  final double rest;
+  final Duration time;
 
   final ScrollController controller;
   final Widget child;
@@ -196,17 +204,17 @@ class FollowSpokenState extends State<FollowSpoken> {
     if (top < at || top + line > at + view - need) {
       // Out of sight, or about to be: bring it to its place.
       final above = math.min(view * 0.3, math.max(0.0, (view - line) / 2));
-      _move(p, top - above, FollowSpoken.farMove);
+      _move(p, top - above, widget.time);
       return;
     }
     // In sight: along with the voice, never more than a line and a half at a
     // time, and no further than the end of the meaning needs. Less than half
     // a line is only words of one line differing in height.
     final to = math.min(
-      math.min(top - view * FollowSpoken.restAt, end + room / 2),
+      math.min(top - view * widget.rest, end + room / 2),
       at + line * 1.5,
     );
-    if (to - at > line / 2) _move(p, to, FollowSpoken.lineMove);
+    if (to - at > line / 2) _move(p, to, widget.time);
   }
 
   void _move(ScrollPosition p, double to, Duration time) {

@@ -160,6 +160,7 @@ Settings (S10), top to bottom (order by how often readers need it, D62)
 ├── Light or dark: Phone · Dark · Light
 ├── Sanskrit reading: Spoken · Chanted · Off, meaning only   (D39, D42, D104; Spoken default)
 ├── Listen continuously [switch]   (D93; on by default, D98)
+├── Whole-screen picture [switch]   (D123; on by default; hint "While you listen, ... Touch to bring the buttons back")
 ├── Soft background sound [switch] + volume slider   (shows once a bed exists, D43)
 ├── Download all audio (D42, D80): "{language} + Sanskrit, about 65 MB" (Sanskrit off: "{language}, about ...", D104) / "Wi-Fi or mobile data." + space used; a tap on mobile data starts it and allows mobile data (D113);
 │     running: percentage, progress line, "12 of about 65 MB", Pause · Stop (Paused: Resume · Stop); line lost: "Waiting for the internet: 23%", or "Waiting for Wi-Fi: 23%" when mobile data is not allowed, then it carries on by itself (D115)
@@ -446,6 +447,23 @@ verse and springs back, and a pill at the bottom of the verse area says
 "Swipe to see the next verse" (hand icon, 48 dp). Gone for good after the
 first swipe, Previous, Next or a tap on it. Not on the last verse. With
 "Remove animations" on, the line shows without the motion.
+
+### O4 Living Listen (D123)
+Over S2, S3 Today and S9 while Listen sounds and nobody touches the screen.
+- **Comes** 3 s after the sound starts, 5 s after the last touch; fades in over
+  1.2 s and away in 0.45 s. Status bar stays.
+- **Phone upright:** picture from the top edge down to 68% of the height (at
+  most 1.3x the width; 54% at the two biggest text sizes), fading into the
+  ground colour; words centred below, 4 px larger than on the page (26 px at 1x), following the reader's text
+  size. A long verse moves up with the voice, soft edges above and below.
+- **Sideways and big tablets:** picture left, up to 58% of the width, words
+  right.
+- **Words:** the meaning with the spoken word tinted as in D82; in the Sanskrit
+  the half-verse being recited is bright, the other half soft.
+- **Next verse:** laid on top from the right in 0.5 s (D81), label "Verse 2.48"
+  for 3 s. First 3 times: one line "Touch to bring the buttons back".
+- **Ground:** the theme's own, dark or light. "Remove animations": still
+  picture, no slide.
 
 ### O5 First-use hints (D41)
 One hint at a time, one per open of the app, never in the first 10 s on

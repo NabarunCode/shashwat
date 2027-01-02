@@ -127,6 +127,9 @@ void main() {
     // D80: the switch lives in Settings > Advanced.
     final advanced = find.byKey(const ValueKey('advanced'));
     await t.scrollUntilVisible(advanced, 200);
+    // Settings grew again (D123): bring the row fully on screen.
+    await t.ensureVisible(advanced);
+    await t.pumpAndSettle();
     await t.tap(advanced);
     await t.pumpAndSettle();
     final row = find.byKey(const ValueKey('show-tips'));

@@ -4,7 +4,7 @@
 # job (.github/workflows/emulator-test.yml).
 # Usage: tools/player_test.sh <name> <part>   (needs build/player.apk)
 # Parts, run on two emulators at once: "buttons" and "everyday"; by hand,
-# "continuous" (D93): Listen playing on through the end of chapter 12.
+# "living" (D123): the picture on the whole screen; "continuous" (D93): Listen playing on through the end of chapter 12.
 # Starts Listen, leaves the app, then presses Pause, Play, Next and Previous
 # where a reader would, with notifications off (a fresh install) and on. After each
 # press it asks Android whether the sound really stopped or carried on.
@@ -76,6 +76,7 @@ players() {
   adb shell dumpsys audio | grep "AudioPlaybackConfiguration"
   adb shell dumpsys audio | grep -iE "focus" | tail -25
 }
+# STAY=1 stays in the app.
 # Starts Listen in the app on a long page (4.25 to 4.30, or on $2), then goes
 # Home.
 listen_and_leave() {
@@ -118,6 +119,7 @@ XML
   if [ -z "$xy" ]; then shot "$1-no-listen"; say "FAIL $1: no Listen button in the app"; return 1; fi
   adb shell input tap $xy
   if ! wait_sound on 60; then shot "$1-no-sound"; say "FAIL $1: Listen did not start"; return 1; fi
+  [ -n "${STAY:-}" ] && return
   adb shell input keyevent KEYCODE_HOME
   sleep 2
 }
@@ -459,6 +461,63 @@ fi
   expect_sound "quick stop $i" off
   gone "quick stop $i"
 done
+# Living Listen (D123), on a 9:16 screen with animations on: the picture comes,
+# the next verse turns on the whole screen, the screen stays on while it shows
+# and goes dark as usual once paused; a touch brings the buttons back.
+if [ "$PART" = living ]; then
+  adb shell wm size 1080x1920
+  for s in window_animation_scale transition_animation_scale animator_duration_scale; do
+    adb shell settings put global $s 1
+  done
+  awake() { adb shell dumpsys power | grep -q "mWakefulness=Awake"; }
+  on='    <boolean name="flutter.listen_continuously" value="true" />'
+  touch_screen() { adb shell input tap 540 500; sleep 1; }
+  # Does the app ask for the screen to stay on? (A charging emulator never
+  # goes dark by itself unless told to.)
+  adb shell settings put global stay_on_while_plugged_in 0
+  holds() { adb shell dumpsys window windows | grep -A30 "Window{.*$PKG" | grep -q KEEP_SCREEN_ON; }
+  STAY=1 EXTRA_PREFS="$on
+    <string name=\"flutter.theme\">dark</string>" listen_and_leave "living" 2.47 || exit 1
+  adb shell settings put system screen_off_timeout 15000
+  for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do sleep 2; shot "living-dark-$i"; done
+  if awake; then say "ok living: the screen stayed on past its 15 s"
+  else say "FAIL living: the screen went dark while the picture showed"; fi
+  if holds; then say "ok living: the app holds the screen on"; else say "FAIL living: the app does not hold the screen on"; fi
+  touch_screen; sleep 1; shot living-touched
+  if sounding; then say "ok living: a touch leaves the voice on"
+  else say "FAIL living: a touch stopped the voice"; fi
+  sleep 8; shot living-back
+  touch_screen
+  xy=$(adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml | python3 tools/emulator_find.py Pause)
+  # The bar on the button moves, so Android may not list the screen: the
+  # big Listen button sits in the middle of the bottom row.
+  [ -n "$xy" ] || say "note living: Pause not listed, the headset key instead"
+  # Looking for the button takes longer than 5 s: the picture is back, and a
+  # tap would only bring the buttons (run 53276848877). Touch, then Pause.
+  sleep 4; touch_screen
+  if [ -n "$xy" ]; then adb shell input tap $xy; else adb shell input keyevent KEYCODE_MEDIA_PAUSE; fi
+  sleep 8; shot living-paused
+  if sounding; then say "FAIL living: still sounding after Pause"; else say "ok living: paused"; fi
+  if holds; then say "FAIL living: paused, but the app still holds the screen on"; else say "ok living: paused, the app lets the screen go"; fi
+  sleep 20
+  adb shell dumpsys power | grep -iE "wakefulness=|stayon|screenofftimeout|Wake Locks|_LOCK" | head -12
+  if awake; then say "FAIL living: paused, but the screen still stays on"
+  else say "ok living: paused, the screen goes dark as the phone is set"; fi
+  adb shell settings put system screen_off_timeout 1800000
+  STAY=1 EXTRA_PREFS="$on
+    <string name=\"flutter.theme\">light</string>" listen_and_leave "living light" 2.47
+  for i in 1 2 3 4 5 6; do sleep 4; shot "living-light-$i"; done
+  STAY=1 EXTRA_PREFS="$on
+    <boolean name=\"flutter.living_listen\" value=\"false\" />" listen_and_leave "living off" 2.47
+  sleep 8; shot living-off
+  STAY=1 EXTRA_PREFS="$on
+    <string name=\"flutter.theme\">dark</string>" listen_and_leave "living settings" 2.47
+  adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
+  xy=$(find_xy Settings); [ -n "$xy" ] && adb shell input tap $xy
+  sleep 2; shot living-settings
+  adb shell input swipe 540 1400 540 900 600; sleep 1; shot living-settings-2
+  adb logcat -d | grep -iE "FATAL|ANR in $PKG" && say "FAIL living: a crash in the phone's log"
+fi
 # Continuous listening (D93), in the background: from 12.15 to the end of
 # chapter 12 (12.15, 12.16, 12.17, 12.18 with 12.19, 12.20), with Pause,
 # Play and Next from the shade during the session, then the stop at the

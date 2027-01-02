@@ -1519,6 +1519,24 @@ abstract class AppLocalizations {
   /// **'Plays on, verse after verse: to the end of the chapter, or for 5 minutes from the daily verse. Off: one verse each time.'**
   String get listenContinuouslyHint;
 
+  /// No description provided for @livingListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole-screen picture'**
+  String get livingListen;
+
+  /// No description provided for @livingListenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While you listen, the verse\'s picture fills the screen and moves gently. Touch the screen to bring the buttons back.'**
+  String get livingListenHint;
+
+  /// No description provided for @livingTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch to bring the buttons back'**
+  String get livingTip;
+
   /// No description provided for @minutesLeft.
   ///
   /// In en, this message translates to:

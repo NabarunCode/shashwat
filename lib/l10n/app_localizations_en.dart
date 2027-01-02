@@ -846,6 +846,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Plays on, verse after verse: to the end of the chapter, or for 5 minutes from the daily verse. Off: one verse each time.';
 
   @override
+  String get livingListen => 'Whole-screen picture';
+
+  @override
+  String get livingListenHint =>
+      'While you listen, the verse\'s picture fills the screen and moves gently. Touch the screen to bring the buttons back.';
+
+  @override
+  String get livingTip => 'Touch to bring the buttons back';
+
+  @override
   String minutesLeft(String minutes) {
     return '$minutes min';
   }

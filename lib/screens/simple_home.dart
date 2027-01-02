@@ -16,6 +16,7 @@ import '../widgets/bleed.dart';
 import '../widgets/first_use_hints.dart';
 import '../audio/listen_controller.dart';
 import '../widgets/l10n_ext.dart';
+import '../widgets/living_listen.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/picture_card.dart';
 import '../widgets/pinch_text_size.dart';
@@ -283,132 +284,134 @@ class _SimpleHomeState extends State<SimpleHome> {
     // Hints (D41) wait 10 s; the swipe hint (D30) always comes first.
     return FirstUseHints(
       place: HintPlace.simpleHome,
-      child: BleedBackdrop(
-        child: SpreadFrame(
-          picture: SidePicture(
-            controller: controller,
-            chain: _chain,
-            verseId: group.first.id,
-            label: context.verseLabel(group),
-            onPrev: hasPrev ? goPrev : null,
-            onNext: hasNext ? goNext : null,
-          ),
-          child: Builder(
-            builder: (context) => Scaffold(
-              backgroundColor: Colors.transparent,
-              body: SafeArea(
-                child: Column(
-                  children: [
-                    // One header for both views (D56).
-                    HomeHeader(date: date),
-                    Expanded(
-                      child: NotificationListener<ScrollEndNotification>(
-                        onNotification: (n) {
-                          // Only the pager itself (depth 0): once it rests, tell
-                          // the other screens what changed while it moved.
-                          if (n.depth == 0) {
-                            final after = _afterSettle;
-                            _afterSettle = null;
-                            after?.call();
-                            state.flush();
-                          }
-                          return false;
-                        },
-                        child: SwipeHint(
-                          key: ValueKey('simple-hint-$key'),
-                          controller: controller,
-                          hasNext: hasNext,
-                          // Two fingers change the text size (D41); one swipes.
-                          child: VerseSteps(
-                            onPrev: hasPrev ? goPrev : null,
-                            onNext: hasNext ? goNext : null,
-                            child: PinchTextSize(
-                              child: _chain.listen(
-                                child: PageView.builder(
-                                  // A new pager (list changed, or Today) needs a new
-                                  // scroll position: an old one would keep its place.
-                                  key: ObjectKey(controller),
-                                  controller: controller,
-                                  // PageView's own snapping would override ours and
-                                  // round from the in-flight position, so a quick
-                                  // second flick was lost (code 28). Ours snaps.
-                                  pageSnapping: false,
-                                  physics: VersePagePhysics(chain: _chain),
-                                  itemCount: _pages.length,
-                                  onPageChanged: (i) => landed(i),
-                                  itemBuilder: (context, i) =>
-                                      _pageWidgets.putIfAbsent(
-                                        i,
-                                        () => SwipePageEffect(
-                                          key: ValueKey(
-                                            'simple-page-${_pages[i].first.id}',
-                                          ),
-                                          controller: controller,
-                                          index: i,
-                                          child: _SimpleVersePage(
-                                            group: _pages[i],
-                                            today: today,
+      child: LivingListen(
+        child: BleedBackdrop(
+          child: SpreadFrame(
+            picture: SidePicture(
+              controller: controller,
+              chain: _chain,
+              verseId: group.first.id,
+              label: context.verseLabel(group),
+              onPrev: hasPrev ? goPrev : null,
+              onNext: hasNext ? goNext : null,
+            ),
+            child: Builder(
+              builder: (context) => Scaffold(
+                backgroundColor: Colors.transparent,
+                body: SafeArea(
+                  child: Column(
+                    children: [
+                      // One header for both views (D56).
+                      HomeHeader(date: date),
+                      Expanded(
+                        child: NotificationListener<ScrollEndNotification>(
+                          onNotification: (n) {
+                            // Only the pager itself (depth 0): once it rests, tell
+                            // the other screens what changed while it moved.
+                            if (n.depth == 0) {
+                              final after = _afterSettle;
+                              _afterSettle = null;
+                              after?.call();
+                              state.flush();
+                            }
+                            return false;
+                          },
+                          child: SwipeHint(
+                            key: ValueKey('simple-hint-$key'),
+                            controller: controller,
+                            hasNext: hasNext,
+                            // Two fingers change the text size (D41); one swipes.
+                            child: VerseSteps(
+                              onPrev: hasPrev ? goPrev : null,
+                              onNext: hasNext ? goNext : null,
+                              child: PinchTextSize(
+                                child: _chain.listen(
+                                  child: PageView.builder(
+                                    // A new pager (list changed, or Today) needs a new
+                                    // scroll position: an old one would keep its place.
+                                    key: ObjectKey(controller),
+                                    controller: controller,
+                                    // PageView's own snapping would override ours and
+                                    // round from the in-flight position, so a quick
+                                    // second flick was lost (code 28). Ours snaps.
+                                    pageSnapping: false,
+                                    physics: VersePagePhysics(chain: _chain),
+                                    itemCount: _pages.length,
+                                    onPageChanged: (i) => landed(i),
+                                    itemBuilder: (context, i) =>
+                                        _pageWidgets.putIfAbsent(
+                                          i,
+                                          () => SwipePageEffect(
+                                            key: ValueKey(
+                                              'simple-page-${_pages[i].first.id}',
+                                            ),
+                                            controller: controller,
+                                            index: i,
+                                            child: _SimpleVersePage(
+                                              group: _pages[i],
+                                              today: today,
+                                            ),
                                           ),
                                         ),
-                                      ),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    Divider(
-                      key: _controls,
-                      height: 1,
-                      thickness: 1,
-                      color: Palette.line,
-                    ),
-                    // The same spacing as every verse screen (D56).
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        VerseFrame.sideOf(context),
-                        VerseFrame.controlsTop,
-                        VerseFrame.sideOf(context),
-                        // The links' own 48 dp give the room below (D73).
-                        0,
+                      Divider(
+                        key: _controls,
+                        height: 1,
+                        thickness: 1,
+                        color: Palette.line,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          // Previous, Listen, Next in one row (D73). Sanskrit
-                          // then the meaning; heard to the end counts as read.
-                          VerseControls(
-                            onPrev: hasPrev ? goPrev : null,
-                            onNext: hasNext ? goNext : null,
-                            listen: ListenButton(
-                              big: true,
-                              group: group,
-                              turn: _turn,
-                              // Today's verse plays on for 5 minutes, then
-                              // what Next shows (D101, replacing one verse,
-                              // D93); a list opened here stops at its own end.
-                              playOn: group.any((v) => v.id == today.id)
-                                  ? const PlayOn(
-                                      chapterStops: false,
-                                      timer: ListenController.dailyTimer,
-                                    )
-                                  : PlayOn(
-                                      listEnd: scoped
-                                          ? (next) =>
-                                                !scope.contains(next.first.id)
-                                          : null,
-                                    ),
+                      // The same spacing as every verse screen (D56).
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          VerseFrame.sideOf(context),
+                          VerseFrame.controlsTop,
+                          VerseFrame.sideOf(context),
+                          // The links' own 48 dp give the room below (D73).
+                          0,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Previous, Listen, Next in one row (D73). Sanskrit
+                            // then the meaning; heard to the end counts as read.
+                            VerseControls(
+                              onPrev: hasPrev ? goPrev : null,
+                              onNext: hasNext ? goNext : null,
+                              listen: ListenButton(
+                                big: true,
+                                group: group,
+                                turn: _turn,
+                                // Today's verse plays on for 5 minutes, then
+                                // what Next shows (D101, replacing one verse,
+                                // D93); a list opened here stops at its own end.
+                                playOn: group.any((v) => v.id == today.id)
+                                    ? const PlayOn(
+                                        chapterStops: false,
+                                        timer: ListenController.dailyTimer,
+                                      )
+                                    : PlayOn(
+                                        listEnd: scoped
+                                            ? (next) =>
+                                                  !scope.contains(next.first.id)
+                                            : null,
+                                      ),
+                              ),
                             ),
-                          ),
-                          // Chapters and Full view, one tap each, under
-                          // Listen (D23, D73).
-                          // They slide away while reading down (D73).
-                          _SimpleLinks(controls: _controls),
-                        ],
+                            // Chapters and Full view, one tap each, under
+                            // Listen (D23, D73).
+                            // They slide away while reading down (D73).
+                            _SimpleLinks(controls: _controls),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

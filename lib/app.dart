@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'audio/listen_controller.dart';
@@ -71,7 +72,13 @@ class ShashwatApp extends StatelessWidget {
                   service: updates,
                   child: KeyedSubtree(
                     key: ValueKey(dark),
-                    child: ReadableWidth(child: child!),
+                    // The phone's clock and icons stay readable on every
+                    // screen: white on dark, dark on light. Without this
+                    // they kept the last screen's colour (found with D123).
+                    child: AnnotatedRegion<SystemUiOverlayStyle>(
+                      value: barStyle(dark: dark),
+                      child: ReadableWidth(child: child!),
+                    ),
                   ),
                 ),
               );

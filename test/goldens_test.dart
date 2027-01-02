@@ -167,11 +167,10 @@ void main() {
       await _snap(t, 'feelings-$tag');
     });
     testWidgets('settings $tag', (t) async {
-      await startApp(
-        t,
-        phone,
-        readerPrefs(mode: 'full', lang: lang, dark: dark),
-      );
+      await startApp(t, phone, {
+        ...readerPrefs(mode: 'full', lang: lang, dark: dark),
+        'living_listen': true, // as a new install has it (D123)
+      });
       await t.tap(find.byType(SettingsButton));
       await _snap(t, 'settings-$tag');
     });
@@ -186,7 +185,10 @@ void main() {
   ]) {
     final tag = '$lang-${dark ? 'dark' : 'light'}-${phone.name}';
     testWidgets('tablet screens $tag', (t) async {
-      final full = readerPrefs(mode: 'full', lang: lang, dark: dark);
+      final full = {
+        ...readerPrefs(mode: 'full', lang: lang, dark: dark),
+        'living_listen': true, // as a new install has it (D123)
+      };
       // The pictures decode in real time.
       Future<void> snap(String name) async {
         await t.pumpAndSettle();

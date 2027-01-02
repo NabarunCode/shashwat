@@ -144,6 +144,9 @@ Future<AppState> startApp(
     'simple_day':
         '${today.year}-${today.month.toString().padLeft(2, '0')}-'
         '${today.day.toString().padLeft(2, '0')}',
+    // The whole-screen picture (D123) covers the screen after 3 seconds of
+    // Listen; its own tests turn it on.
+    'living_listen': false,
     ...prefs,
   });
   final state = AppState(

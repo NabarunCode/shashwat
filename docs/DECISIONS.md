@@ -2347,3 +2347,39 @@ beside the words.
 - Checks: test/home_widget_test.dart, test/home_widget_data_test.dart, and on
   test phones the emulator suite "widget" (tools/widget_test.sh). Any change to
   the widget runs that suite.
+
+### D123. Living Listen: the picture fills the screen (2 Jan 2027)
+Nabarun picked it from D119, saw its whole journey on a film and said "This is
+perfect... Please go ahead and add it". For code 52, in both views.
+- **Opens** 3 seconds after Listen starts sounding: the verse's picture fills
+  the top two thirds with slow depth, the words light up below it.
+- **Next verse:** slides in over the old one on the whole screen; a small label
+  such as "Verse 2.48" shows for 3 seconds. The page underneath turns too.
+- **A touch** (or Back) brings the normal screen and its buttons back while the
+  voice goes on; 5 seconds after the last touch the picture returns. **To
+  stop:** touch, then Pause. The normal screen stays. After Resume the picture
+  returns in 3 seconds. At the end of the chapter or timer the normal screen
+  comes back by itself.
+- **Settings switch** "Whole-screen picture", right under "Listen
+  continuously", on by default (his request the same day). Off: Listen works as
+  before. Saved value `living_listen`.
+- **The screen stays on** while the picture shows, for up to 10 minutes without
+  a touch, and not when the reader chose a sleep timer longer than the daily 5
+  minutes: whoever chose one is going to sleep.
+- **Stays away** with a screen reader, while a tip or a sheet is open, and when
+  the phone is in another app. "Remove animations": the picture stands still
+  and changes without sliding.
+- **Speed first (D86):** a few bundled numbers per picture bend it, no shader.
+  On two test phones a frame took about 40 to 50% less drawing work than a
+  verse swipe (run 53250578229; these phones draw on the processor, so it is a
+  comparison, not proof for a real cheap phone). If a phone still cannot keep
+  up, the picture stands still by itself.
+- **Depth files** `assets/living/` (0.8 MB) are made once by `tools/living/`;
+  23 clear subjects are cut out, the rest bend softly. All 198 were looked at.
+  A new or changed picture must go through the tool.
+- During the Sanskrit, which has no word times, the half-verse being recited is
+  lit, judged by how far the recording is. It can be a moment early or late.
+- Found on the test phone with it: in light mode the phone's own clock was white
+  on a light page, in the public app too. Every screen now says which colour its
+  icons need (`barStyle` in `lib/theme.dart`).
+- Check: test/living_listen_test.dart; on a test phone, the suite "living".

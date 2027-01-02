@@ -38,6 +38,10 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
   confirmed fault; it passed again on 4b9db6b. Watch the next player runs.
 
 ## In progress
+- For code 52: Living Listen (D123), the picture on the whole screen while
+  Listen plays, with a Settings switch. Built and tested here, in both views;
+  waiting for Nabarun's OK on the real screens. Not yet on a real phone: how
+  smooth it is on a cheap one, and what an hour of it does to the battery.
 - For code 52: the first open asks only for the language, then shows today's
   verse in Simple view, with one tip about Full view on day 3 (D120). Checked
   by tests, not yet on a real phone.
