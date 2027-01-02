@@ -1566,6 +1566,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min left · Shashwat'**
   String playerMinutesLeft(String minutes);
+
+  /// No description provided for @daysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Gita in 18 days'**
+  String get daysTitle;
+
+  /// No description provided for @daysCardText.
+  ///
+  /// In en, this message translates to:
+  /// **'One chapter a day, its key verses only. A few minutes.'**
+  String get daysCardText;
+
+  /// No description provided for @daysStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start day 1'**
+  String get daysStart;
+
+  /// No description provided for @daysDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of 18'**
+  String daysDayOf(String day);
+
+  /// No description provided for @daysDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String daysDay(String day);
+
+  /// No description provided for @daysListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to day {day}'**
+  String daysListen(String day);
+
+  /// No description provided for @daysAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all 18 days'**
+  String get daysAll;
+
+  /// No description provided for @daysOneDone.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day done'**
+  String get daysOneDone;
+
+  /// No description provided for @daysDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days done'**
+  String daysDone(String count);
+
+  /// No description provided for @daysReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} is ready whenever you are.'**
+  String daysReady(String day);
+
+  /// No description provided for @daysDayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} done'**
+  String daysDayDone(String day);
+
+  /// No description provided for @daysGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to day {day}'**
+  String daysGoTo(String day);
+
+  /// No description provided for @daysAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All 18 days done'**
+  String get daysAllDone;
+
+  /// No description provided for @daysStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop for now'**
+  String get daysStop;
+
+  /// No description provided for @daysStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days are kept. Come back any time from Chapters.'**
+  String get daysStopped;
+
+  /// No description provided for @daysAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from day 1'**
+  String get daysAgain;
+
+  /// No description provided for @daysFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have walked through the whole Gita'**
+  String get daysFinishTitle;
+
+  /// No description provided for @daysFinishText.
+  ///
+  /// In en, this message translates to:
+  /// **'18 chapters, in your own time.'**
+  String get daysFinishText;
+
+  /// No description provided for @daysShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get daysShare;
+
+  /// No description provided for @daysShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'I have walked through the whole Gita, one chapter at a time.'**
+  String get daysShareText;
+
+  /// No description provided for @daysEveryVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Read every verse next'**
+  String get daysEveryVerse;
 }
 
 class _AppLocalizationsDelegate

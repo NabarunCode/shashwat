@@ -60,6 +60,13 @@ void main() {
         if (mode == 'verse') {
           await t.tap(find.text('Read').last);
           await t.pumpAndSettle();
+          // On this small phone the cards above push it below the fold (D121).
+          await t.scrollUntilVisible(
+            find.byKey(const ValueKey('chapter-1')),
+            120,
+            scrollable: find.byType(Scrollable).hitTestable().first,
+          );
+          await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('chapter-1')));
           await t.pumpAndSettle();
           await t.tap(find.textContaining('1.1').first);

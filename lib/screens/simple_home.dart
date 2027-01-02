@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/eighteen_days.dart';
 import '../data/models.dart';
 import '../data/verse_library.dart';
 import '../data/verse_text.dart';
@@ -28,6 +29,7 @@ import '../widgets/spoken_text.dart';
 import '../widgets/swipe_effect.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/verse_frame.dart';
+import 'eighteen_days_screen.dart';
 import 'full_home.dart';
 import 'read_screen.dart';
 import 'verse_screen.dart';
@@ -161,6 +163,8 @@ class _SimpleHomeState extends State<SimpleHome> {
         : (last == null ? null : library.byId(last)) ?? today;
     final scope = state.simpleScope;
     final scoped = scope != null && scope.contains(verse.id);
+    // A day of the 18 days ends with its last verse (D121).
+    final day = scoped ? state.simpleDaysDay : null;
     // Inside a passage or list opened from Simple view, the pager walks
     // that list (every verse of a passage, D29); past its end it carries
     // on with the next path verse, and the reading path applies again.
@@ -168,7 +172,7 @@ class _SimpleHomeState extends State<SimpleHome> {
         ? [for (final id in scope) ?library.byId(id)]
         : const <Verse>[];
     final key = scoped
-        ? 'scope|${scope.join(',')}'
+        ? 'scope|$day|${scope.join(',')}'
         : 'path|${state.wisdomOnly}';
     var pages = _pagesFor(
       key,
@@ -176,7 +180,7 @@ class _SimpleHomeState extends State<SimpleHome> {
       () => scoped
           ? scopeVerses
           : library.pathVerses(wisdomOnly: state.wisdomOnly),
-      scoped && scopeVerses.isNotEmpty
+      scoped && scopeVerses.isNotEmpty && day == null
           ? library
                 .nextGroup(scopeVerses.last, wisdomOnly: state.wisdomOnly)
                 ?.first
@@ -388,7 +392,12 @@ class _SimpleHomeState extends State<SimpleHome> {
                               // Today's verse plays on for 5 minutes, then
                               // what Next shows (D101, replacing one verse,
                               // D93); a list opened here stops at its own end.
-                              playOn: group.any((v) => v.id == today.id)
+                              playOn: day != null
+                                  ? const PlayOn(
+                                      chapterStops: false,
+                                      ownList: true,
+                                    )
+                                  : group.any((v) => v.id == today.id)
                                   ? const PlayOn(
                                       chapterStops: false,
                                       timer: ListenController.dailyTimer,
@@ -434,6 +443,16 @@ class _SimpleVersePage extends StatelessWidget {
     final verse = group.first;
     final size = VerseFrame.sanskritOf(context);
     final isToday = group.any((v) => v.id == today.id);
+    // "Day 4 of 18" (D121): on the day's own verses, the way back to its
+    // page; on today's verse, the day to read next.
+    final ids = state.simpleDaysDay == null ? null : state.simpleScope;
+    final inDay = ids != null && ids.contains(verse.id)
+        ? state.simpleDaysDay
+        : null;
+    final day = inDay ?? (isToday && state.daysOn ? state.daysCurrent : null);
+    final back = isToday && inDay == null ? state.continueFrom : null;
+    // A verse of the 18 days: the day's button already leads back there.
+    final backTo = day != null && eighteenDaysIds.contains(back) ? null : back;
     final id = context.verseLabel(group);
     final scripts = group.map((v) => v.sanskritFor(lang)).whereType<String>();
     final sanskrit = scripts.isEmpty ? null : scripts.join('\n');
@@ -471,9 +490,14 @@ class _SimpleVersePage extends StatelessWidget {
               card: isToday || !state.todayEachDay
                   ? FestivalCard(day: state.simpleNow)
                   : null,
+              above: day != null && backTo != null
+                  ? _ContinueLink(id: backTo)
+                  : null,
               heading: VerseHeading(
-                trailing: isToday && state.continueFrom != null
-                    ? _ContinueLink(id: state.continueFrom!)
+                trailing: day != null
+                    ? DayButton(day: day)
+                    : backTo != null
+                    ? _ContinueLink(id: backTo)
                     : null,
                 // Today's verse, else the chapter it is in, as on the Full
                 // verse screen (D73).
@@ -541,6 +565,8 @@ class _SimpleVersePage extends StatelessWidget {
               ),
             ),
             TranslationCredit(text: meaning, fontSize: VerseFrame.noteSize),
+            if (inDay != null && group.any((v) => v.id == ids!.last))
+              DayDoneLink(day: inDay),
             if (sanskrit != null) ...[
               const SizedBox(height: 16),
               SanskritBlock(

@@ -2321,3 +2321,26 @@ Nabarun's pick on 2 Jan from full-screen mockups, for code 52. It replaces the
   for those who started this way (saved value `full_view_tip`), or who turn on
   "Show tips" in Simple view.
 - Check: test/first_open_test.dart.
+
+### D121. The Gita in 18 days (2 Jan 2027)
+Nabarun's pick on 2 Jan from full-screen mockups (D119), for code 52. The
+verses, the introductions and the real screens wait for his OK.
+- **What:** 18 days, one chapter a day, five key verses each (90 in all), with a
+  few sentences that say what the chapter is about. Verses and introductions:
+  `lib/data/eighteen_days.dart`. No verse of D88's never-picked list is among them.
+- **Start:** a card on top of Chapters, in both views, any day of the year. Nothing
+  on the home screen before that, nothing in Settings. Phones under 720 dp get the
+  card without its picture, so the chapters stay in sight.
+- **After the start:** one button, "Day 4 of 18", beside "Today's verse" in both
+  views; the card in Chapters becomes one row.
+- **No guilt:** the app counts verses read, never dates. A day is done when its
+  five verses are read since the start; until then the same day waits. "Stop for
+  now" takes the button away and keeps the days. Any day opens in any order.
+- **Next and Listen** stay within the day and end at its last verse, which then
+  offers the next day. Listen plays the day through even with "Listen
+  continuously" off, and does not read the introduction aloud.
+- **Two views:** the same pages in both; Full keeps its bar (D52).
+- **After day 18:** the full wheel, a picture to share and "Read every verse next".
+- **Found on the way and fixed:** in Simple view, picking the verse that "Continue
+  at" offered from Chapters left today's verse on screen.
+- Check: test/eighteen_days_test.dart.

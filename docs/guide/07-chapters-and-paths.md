@@ -1,9 +1,9 @@
 # Lesson 7. Chapters, passages and the two reading paths
 
-**You will learn:** how to find any verse, what a passage is, and how the two
-reading paths differ.
+**You will learn:** how to find any verse, how to read the Gita in 18 days, what a
+passage is, and how the two reading paths differ.
 
-<img src="img/chapters-simple.jpg" width="230" alt="The list of chapters in Simple view"> <img src="img/read-parts.jpg" width="230" alt="The Read section in Full view, numbered 1 to 5"> <img src="img/chapter-listen.jpg" width="230" alt="The page of chapter 2, with Listen to this chapter at the top">
+<img src="img/chapters-simple.jpg" width="230" alt="The list of chapters in Simple view"> <img src="img/read-parts.jpg" width="230" alt="The Read section in Full view, numbered 1 to 6"> <img src="img/chapter-listen.jpg" width="230" alt="The page of chapter 2, with Listen to this chapter at the top">
 
 *Left: the list of chapters in Simple view. Middle: the same list in Full view.
 Right: the page of one chapter.*
@@ -14,13 +14,45 @@ The Bhagavad Gita has 18 chapters. To see them, tap **Chapters** in Simple view 
 
 1. **A search box**, in which you can type a verse number or a word
    ([lesson 13](13-search.md)).
-2. **Continue where you left off**, a card that takes you back to the verse you
+2. **The Gita in 18 days**, a short way through the whole book, explained below.
+3. **Continue where you left off**, a card that takes you back to the verse you
    were last reading. It appears only in Full view, because Simple view already
    opens at your last verse.
-3. **The two reading paths**, which are explained below.
-4. **Favourites**, with the number of verses you have saved.
-5. **The 18 chapters.** Each row shows the chapter's number and name, and how many
+4. **The two reading paths**, which are explained below.
+5. **Favourites**, with the number of verses you have saved.
+6. **The 18 chapters.** Each row shows the chapter's number and name, and how many
    of its verses are on your reading path.
+
+## The Gita in 18 days
+<img src="img/days-day.jpg" width="230" alt="The page of day 4, numbered 1 to 4"> <img src="img/days-home.jpg" width="230" alt="Simple view with the button Day 4 of 18 beside Today's verse"> <img src="img/days-all.jpg" width="230" alt="The wheel with three days done, and the list of all 18 days">
+
+*Left: the page of a day. Middle: the button on the home screen. Right: all 18 days.*
+
+The Gita has 18 chapters, so this way through it has 18 days. Each day has five key
+verses from one chapter. You can begin on any day of the year: tap **Start day 1** on
+the card at the top of the list of chapters.
+
+The page of a day has a few sentences about the chapter (1), which only tell you what
+it is about, and its five verses (2). Tap a verse to read it. Next then takes you
+through the verses of that day and stops at the last one. **Listen to day 4** (3) reads
+them aloud one after the other, from the first verse you have not read yet. The
+sentences at the top are not read aloud. When you have read all five, the last verse
+says "Day 4 done · Go to day 5".
+
+After you start, a small button such as **Day 4 of 18** appears beside "Today's verse",
+in both views. It takes you to the page of that day.
+
+- **There is no hurry.** The app counts the verses you have read, never the dates. If
+  you leave it for a week, the same day is still waiting, and nothing is lost. You can
+  also read two days at once.
+- **See all 18 days** (4) shows the wheel and the whole list. You can open any day, in
+  any order.
+- **Stop for now**, at the end of that list, takes the button off the home screen. The
+  days you have done are kept. To go on, tap the row at the top of the list of chapters.
+- Only verses you read after you start are counted for the 18 days. They also
+  count on your chapter wheel, like all your reading.
+- After the last day you can share a picture, or go on to read every verse. **Start
+  again from day 1**, at the end of the list, begins once more.
 
 ## The page of a chapter
 Tap a chapter to open its page. At the top, one sentence tells you what happens in

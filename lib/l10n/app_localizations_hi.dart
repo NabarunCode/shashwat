@@ -879,4 +879,83 @@ class AppLocalizationsHi extends AppLocalizations {
   String playerMinutesLeft(String minutes) {
     return '$minutes मिनट बाकी · शाश्वत';
   }
+
+  @override
+  String get daysTitle => '18 दिनों में गीता';
+
+  @override
+  String get daysCardText => 'हर दिन एक अध्याय, केवल मुख्य श्लोक। बस कुछ मिनट।';
+
+  @override
+  String get daysStart => 'पहला दिन शुरू करें';
+
+  @override
+  String daysDayOf(String day) {
+    return 'दिन $day / 18';
+  }
+
+  @override
+  String daysDay(String day) {
+    return 'दिन $day';
+  }
+
+  @override
+  String daysListen(String day) {
+    return 'दिन $day सुनें';
+  }
+
+  @override
+  String get daysAll => 'सभी 18 दिन देखें';
+
+  @override
+  String get daysOneDone => '1 दिन पूरा';
+
+  @override
+  String daysDone(String count) {
+    return '$count दिन पूरे';
+  }
+
+  @override
+  String daysReady(String day) {
+    return 'दिन $day तैयार है, जब भी आप चाहें।';
+  }
+
+  @override
+  String daysDayDone(String day) {
+    return 'दिन $day पूरा';
+  }
+
+  @override
+  String daysGoTo(String day) {
+    return 'दिन $day पर चलें';
+  }
+
+  @override
+  String get daysAllDone => 'सभी 18 दिन पूरे';
+
+  @override
+  String get daysStop => 'अभी के लिए रोकें';
+
+  @override
+  String get daysStopped =>
+      'आपके दिन सुरक्षित हैं। जब चाहें, अध्याय से फिर शुरू करें।';
+
+  @override
+  String get daysAgain => 'पहले दिन से फिर शुरू करें';
+
+  @override
+  String get daysFinishTitle => 'आपने पूरी गीता की यात्रा कर ली';
+
+  @override
+  String get daysFinishText => '18 अध्याय, आपकी अपनी गति से।';
+
+  @override
+  String get daysShare => 'शेयर करें';
+
+  @override
+  String get daysShareText =>
+      'मैंने पूरी गीता की यात्रा की, एक-एक अध्याय करके।';
+
+  @override
+  String get daysEveryVerse => 'अब हर श्लोक पढ़ें';
 }

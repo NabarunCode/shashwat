@@ -29,6 +29,7 @@ import '../widgets/swipe_effect.dart';
 import '../widgets/scroll_fade.dart';
 import '../widgets/spoken_text.dart';
 import '../widgets/verse_frame.dart';
+import 'eighteen_days_screen.dart';
 import 'settings_screen.dart';
 import 'simple_home.dart';
 
@@ -41,25 +42,32 @@ import 'simple_home.dart';
 ///   (a passage or chapter), or the whole reading path when it is null.
 ///   Linked verses (D10) are one page, with their own numbers inside the
 ///   text (D29).
+///
+/// [day]: [within] is a day of the Gita in 18 days (D121).
 void openVerse(
   BuildContext context,
   Verse verse, {
   List<Verse>? within,
   String? title,
+  int? day,
 }) {
   final state = AppScope.state(context);
   if (state.mode == AppMode.simple) {
     ListenScope.read(context)?.stop();
     // A passage or list keeps its own order in Simple view too (D29, D46);
     // a chapter (no list) follows the reading path.
-    state.simpleScope = within?.map((v) => v.id).toList();
+    state.setSimpleScope(within?.map((v) => v.id).toList(), day: day);
+    // Picked by hand: also when it is the verse "Continue at" offers, which
+    // otherwise left today's verse on the screen (D76).
+    state.continueFrom = null;
     state.lastVerseId = verse.id;
     Navigator.of(context).popUntil((r) => r.isFirst);
     return;
   }
   Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => VerseScreen(initial: verse, within: within, title: title),
+      builder: (_) =>
+          VerseScreen(initial: verse, within: within, title: title, day: day),
     ),
   );
 }
@@ -88,11 +96,15 @@ class VerseScreen extends StatefulWidget {
     required this.initial,
     this.within,
     this.title,
+    this.day,
   });
 
   final Verse initial;
   final List<Verse>? within;
   final String? title;
+
+  /// The day of the Gita in 18 days this list is (D121).
+  final int? day;
 
   @override
   State<VerseScreen> createState() => _VerseScreenState();
@@ -127,7 +139,10 @@ class _VerseScreenState extends State<VerseScreen> {
   void _toSimple() {
     final state = AppScope.state(context);
     ListenScope.read(context)?.stop();
-    state.simpleScope = widget.within?.map((v) => v.id).toList();
+    state.setSimpleScope(
+      widget.within?.map((v) => v.id).toList(),
+      day: widget.day,
+    );
     state.lastVerseId = _pages[_page].first.id;
     // Like Settings: the new view's home, with nothing left above it.
     Navigator.of(context).popUntil((r) => r.isFirst);
@@ -197,6 +212,8 @@ class _VerseScreenState extends State<VerseScreen> {
         state.markRead(v.id);
       }
     });
+    // The last verse of a day of the 18 days: "Day 4 done" shows now.
+    if (widget.day != null && group == _pages.last) state.flush();
   }
 
   ListenController? _listen;
@@ -302,7 +319,10 @@ class _VerseScreenState extends State<VerseScreen> {
                       turn: _turn,
                       // A list (Feelings, favourites, a passage) plays to
                       // its end; a chapter stops where it ends (D93).
-                      playOn: PlayOn(chapterStops: widget.within == null),
+                      playOn: PlayOn(
+                        chapterStops: widget.within == null,
+                        ownList: widget.day != null,
+                      ),
                     ),
                   ),
                   // The view link under Listen (D71, D73); at big text or
@@ -449,6 +469,9 @@ class _VerseScreenState extends State<VerseScreen> {
                                       context.digits(_pages[i].first.chapter),
                                     ),
                                 inList: widget.within != null,
+                                dayDone: i == _pages.length - 1
+                                    ? widget.day
+                                    : null,
                                 toSimple: full ? _toSimple : null,
                               ),
                             ),
@@ -492,6 +515,7 @@ class _VersePage extends StatelessWidget {
     required this.group,
     required this.place,
     this.inList = false,
+    this.dayDone,
     this.toSimple,
   });
   final List<Verse> group;
@@ -502,6 +526,9 @@ class _VersePage extends StatelessWidget {
   /// Set in Full view: the view link at the end of the page at big text
   /// (D68, D71) switches to Simple on this verse.
   final VoidCallback? toSimple;
+
+  /// On the last page of a day of the 18 days: that day (D121).
+  final int? dayDone;
 
   /// Opened inside a passage or list: no link to a passage then (D55).
   final bool inList;
@@ -596,6 +623,7 @@ class _VersePage extends StatelessWidget {
                 plains: plainsOf(group, lang),
                 lang: lang,
               ),
+            if (dayDone != null) DayDoneLink(day: dayDone!),
             const SizedBox(height: 14),
             TranslationModeSwitch(
               value: mode,

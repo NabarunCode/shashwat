@@ -20,6 +20,7 @@ Keep every note on ONE line starting "- ": the build drops wrapped lines.
 ## Unreleased
 - On festivals such as Saraswati Puja, Holi and Diwali, a small card greets you with a matching verse of the Gita.
 - New readers choose only their language, and today's verse opens at once.
+- The Gita in 18 days: the key verses of one chapter a day, at your own pace. Start from the card in Chapters.
 
 ## 1.1.85 (code 51), 2 Jan 2027
 - Verse numbers in the chapter lists stay on one line when your phone's text is larger.

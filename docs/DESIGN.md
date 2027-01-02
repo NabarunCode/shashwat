@@ -40,6 +40,7 @@ phone font 1.0; locked sizes are minimums (D27).
 | S9 | Verse screen (pager), Full view only (D44) | `screens/verse_screen.dart` | Continue card, any verse row, passage link, a feeling (in Simple view these open S2 instead) | Built |
 | S10 | Settings | `screens/settings_screen.dart` | Gear button on S2 or S3 | Built |
 | S11 | About the texts | `screens/about_texts_screen.dart` | Settings, under the promise line | Built |
+| S13 | The Gita in 18 days: a day, all days, the end (D121) | `screens/eighteen_days_screen.dart` | Card on S4/S6, "Day 4 of 18" on S2/S3 | Built |
 | S12 | Privacy policy (D89) | `screens/privacy_screen.dart` | Settings, last row | Built |
 | O1 | Language sheet | `widgets/language_picker.dart` (`showLanguageSheet`) | Language button (অ A अ) on S2, S3 | Built |
 | O2 | Update banner | `update/update_banner.dart` | Shown above every screen when Play has a new version | Built (Play builds only) |
@@ -238,6 +239,9 @@ Three fixed bands; only the middle one moves.
      Remove animations) for the day. Tablets upright: under the picture.
    - Label row (36 dp): "Today's verse" or "Verse" (+ "· Wisdom path"),
      17 px saffron. No "Today" button (D55): Previous goes back.
+     Once the 18 days are started (D121), a pill at the right, "Day 4 of 18",
+     16 px teal, 40 dp high in a 48 dp target, a tick when that day is done → S13.
+     On a day's own verses it names that day. "Continue at" then has its own row.
    - Verse number, body size + 6 (26 px at 1x), bold; share icon (D60) then star 30 dp at right.
    - Picture card, radius 20.
    - Meaning (Plain, chosen language) body size + 2 = 22 px at 1x, up to
@@ -290,7 +294,8 @@ above the bar, same order, sizes and colours as S2's controls (D55, D73):
      only (D118).
    - Simple's heading (D55): "Today's verse" (or "Verse" after a step), the
      number and a 48 dp star; then the picture, no tag on it. One
-     self-contained item a day from `lib/data/daily_verses.dart`; a
+     self-contained item a day from `lib/data/daily_verses.dart` (the 18 days' pill
+     of S2 on today's item, D121); a
      horizontal swipe below the header turns to the next or previous
      item, following the finger (D48). Each item is a page (card, then the
      chapter wheel row) laid over the last like every verse screen (D81).
@@ -330,6 +335,10 @@ Bottom bar: Verse of the day · Read · Feelings (3 items, locked D23). It slide
    or "No verse found...") and results: verse number (teal), the meaning
    around the match with the word tinted saffron (3 lines), chapter name
    (13 px muted). Tap → the verse in the current view (S2 or S9).
+   Next, **The Gita in 18 days** (D121, both views): a card with a 112 dp picture (none
+   under 720 dp), title 20 px bold, a line 16 px, "Start day 1" 17 px saffron, saffron
+   1.5 dp outline. After the start one row: 34 dp wheel, title, "Day 4 of 18 ·
+   Knowledge and Action" → S13.
 2. (Full only, D68) **Continue where you left off · 2.47** card: bookmark
    icon, two lines of the meaning, chevron → S9 at that verse. Simple
    reopens at the last verse, so its Chapters page has none.
@@ -394,6 +403,22 @@ three. Last: a boxed note "Need to talk to someone now?" (D80). In India
 buttons "Call 14416" / "Call 1800-891-4416" that open the dialler.
 Elsewhere: "Free, confidential helplines in over 100 countries." and one
 button "Find a helpline near you" (findahelpline.com). Nothing is sent.
+
+### S13 The Gita in 18 days (D121)
+The same in both views; Full keeps its bar (side bar on a sideways tablet).
+- **A day:** picture under the app bar, 0.62 of the width, at most 29% of the height
+  (none at big text on a short phone), fading into the page. "Day 4 of 18" 17 px saffron, chapter name 27 px
+  bold, introduction 18 px (grows with A+), five rows of at least 52 dp: number
+  (saffron once read), the meaning on one line, a tick. Pinned: "Listen to day 4" 56 dp
+  filled saffron; once the day is done "Go to day 5" takes its place with Listen as
+  a small button beside it. Under it "See all 18 days" 48 dp.
+- **Its verses** open on S9 or S2, where Previous and Next stay within the day. The
+  last one shows "Day 4 done · Go to day 5", 48 dp outlined, once all five are read.
+- **All days:** wheel 190 dp (D61's spoke once), "3 days done" 25 px, "Day 4 is ready
+  whenever you are." 17 px, 18 rows of at least 56 dp, the next day outlined. Last, muted: "Stop for now",
+  or "Start again from day 1" when all are done.
+- **The end:** the last day's picture very soft behind, wheel 220 dp all saffron, title 27 px,
+  "Share" 56 dp filled, "Read every verse next" teal 48 dp.
 
 ### S10 Settings, S11 About the texts
 Settings follows the tree in section 3, Language first because it changes
