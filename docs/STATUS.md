@@ -229,7 +229,7 @@ Store page: https://play.google.com/store/apps/details?id=in.shashwat.gita
 
 ## Next
 - Scholar review of the English, Hindi and Bengali, chapter by chapter.
-- Everyday English and word meanings; Faithful Hindi and Bengali.
+- Faithful Hindi and Bengali. (Everyday and word meanings: decided against, D117.)
 
 ## Housekeeping
 - The screenshots below are from 8 Dec and show the old screens (Today

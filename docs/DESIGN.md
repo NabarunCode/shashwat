@@ -580,7 +580,7 @@ copy in `docs/design/audio-plan.html`)
 - Listening to a verse to the end counts as reading it.
 
 **Other planned UI** (from the plan, not yet decided in detail):
-picture-card collection and recall game, Word and Everyday modes.
+picture-card collection and recall game. No Word or Everyday mode (D117).
 Built since the plan: daily reminder (D59) and share as a picture (D60).
 
 ---

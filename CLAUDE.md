@@ -26,7 +26,8 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
   mode (features revealed gradually), chosen at first launch.
 - Read-only: users read and listen; no recording or typing.
 - Today = one verse (~1 min audio) + "Continue the reading" for the passage.
-- Translation mode per verse: Sanskrit / Word / Faithful / Plain / Everyday.
+- Translation mode per verse: Sanskrit / Faithful / Plain / 1922 (no Everyday
+  and no word meanings, D117).
 - Picture card per verse: Gita's own images first, each card distinct, Krishna
   shown symbolically, made with Qwen-Image or
   FLUX.1 [schnell] (Apache 2.0; never FLUX.1 [dev]), checked by hand (D26).

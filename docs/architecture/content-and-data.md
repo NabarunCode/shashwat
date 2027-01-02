@@ -39,9 +39,9 @@ script, so it is recorded and repeatable.
 | Sanskrit, three scripts (Devanagari, Bengali, roman) | all 701 | all 701 | all 701 |
 | Faithful (our own) | 701 | not yet | not yet |
 | Plain (our own) | 701 | 701 | 701 |
-| Everyday | not yet | not yet | not yet |
+| Everyday | dropped (D117) | dropped | dropped |
 | 1922 translation (Besant) | 701 | none | none |
-| Word meanings | not yet | not yet | not yet |
+| Word meanings | dropped (D117) | dropped | dropped |
 
 Also per verse: speaker, kind (teaching, question, narration), Wisdom path
 flag (655 verses, D9), reading group (43 groups, D10), passage for "Continue
