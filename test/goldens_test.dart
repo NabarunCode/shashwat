@@ -18,6 +18,7 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shashwat/data/eighteen_days.dart';
 import 'package:shashwat/widgets/language_picker.dart';
 
 import 'support/ui_harness.dart';
@@ -155,6 +156,9 @@ void main() {
         readerPrefs(mode: 'full', lang: lang, dark: dark),
       );
       await t.tap(find.byType(NavigationDestination).at(1));
+      await t.pumpAndSettle();
+      // Let the card's picture decode (D121).
+      await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
       await _snap(t, 'read-$tag');
     });
     testWidgets('feelings $tag', (t) async {
@@ -236,6 +240,34 @@ void main() {
     await t.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
     await _snap(t, 'hint-simple-en-dark-small');
   });
+  // The Gita in 18 days (D121): a day, all days, and the home button.
+  for (final (mode, lang, dark) in [
+    ('simple', 'en', true),
+    ('full', 'bn', false),
+  ]) {
+    testWidgets('18 days $mode $lang', (t) async {
+      await startApp(t, Phone.normal, {
+        ...readerPrefs(mode: 'full', lang: lang, dark: dark),
+        'mode': mode,
+        'last_verse': '2.17',
+        'days18_on': true,
+        'days18_read': [for (var d = 1; d <= 3; d++) ...dayVerseIds(d), '4.7'],
+      });
+      Future<void> snap(String name) async {
+        await t.pumpAndSettle();
+        await t.runAsync(
+          () => Future.delayed(const Duration(milliseconds: 500)),
+        );
+        await _snap(t, 'days-$name-$mode-$lang');
+      }
+
+      await snap('home');
+      await t.tap(find.byKey(const ValueKey('day-button')));
+      await snap('day');
+      await t.tap(find.byKey(const ValueKey('days-all')));
+      await snap('all');
+    });
+  }
   testWidgets('swipe hint verse bn light normal', (t) async {
     await startApp(t, Phone.normal, {
       ...readerPrefs(mode: 'full', lang: 'bn', dark: false),

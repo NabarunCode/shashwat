@@ -111,14 +111,22 @@ class _SpreadFrameState extends State<SpreadFrame> {
 /// The top of a verse page: phones show the heading, then the picture;
 /// upright tablets the picture first, across the full width; sideways the
 /// picture has its own half, so only the heading. A festival's [card] (D118)
-/// goes above the heading and brings its own gap.
+/// goes above the heading and brings its own gap; [above] is a link that has
+/// no room in the heading, at its right end.
 List<Widget> verseTop(
   BuildContext context, {
   required Widget heading,
   required Widget picture,
   Widget? card,
+  Widget? above,
 }) {
   const gap = SizedBox(height: VerseFrame.gap);
+  if (above != null) {
+    heading = Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [above, heading],
+    );
+  }
   return switch (ScreenShape.of(context)) {
     ScreenShape.phone => [?card, heading, gap, picture, gap],
     ScreenShape.upright => [picture, gap, ?card, heading, gap],

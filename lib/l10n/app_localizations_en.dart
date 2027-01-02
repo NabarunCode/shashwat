@@ -883,4 +883,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerMinutesLeft(String minutes) {
     return '$minutes min left · Shashwat';
   }
+
+  @override
+  String get daysTitle => 'The Gita in 18 days';
+
+  @override
+  String get daysCardText =>
+      'One chapter a day, its key verses only. A few minutes.';
+
+  @override
+  String get daysStart => 'Start day 1';
+
+  @override
+  String daysDayOf(String day) {
+    return 'Day $day of 18';
+  }
+
+  @override
+  String daysDay(String day) {
+    return 'Day $day';
+  }
+
+  @override
+  String daysListen(String day) {
+    return 'Listen to day $day';
+  }
+
+  @override
+  String get daysAll => 'See all 18 days';
+
+  @override
+  String get daysOneDone => '1 day done';
+
+  @override
+  String daysDone(String count) {
+    return '$count days done';
+  }
+
+  @override
+  String daysReady(String day) {
+    return 'Day $day is ready whenever you are.';
+  }
+
+  @override
+  String daysDayDone(String day) {
+    return 'Day $day done';
+  }
+
+  @override
+  String daysGoTo(String day) {
+    return 'Go to day $day';
+  }
+
+  @override
+  String get daysAllDone => 'All 18 days done';
+
+  @override
+  String get daysStop => 'Stop for now';
+
+  @override
+  String get daysStopped =>
+      'Your days are kept. Come back any time from Chapters.';
+
+  @override
+  String get daysAgain => 'Start again from day 1';
+
+  @override
+  String get daysFinishTitle => 'You have walked through the whole Gita';
+
+  @override
+  String get daysFinishText => '18 chapters, in your own time.';
+
+  @override
+  String get daysShare => 'Share';
+
+  @override
+  String get daysShareText =>
+      'I have walked through the whole Gita, one chapter at a time.';
+
+  @override
+  String get daysEveryVerse => 'Read every verse next';
 }

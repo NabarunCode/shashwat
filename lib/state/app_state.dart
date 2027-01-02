@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../audio/audio_store.dart';
 import '../audio/listen_controller.dart';
+import '../data/eighteen_days.dart';
 import '../data/models.dart';
 
 enum AppMode { simple, full }
@@ -294,8 +295,12 @@ class AppState extends ChangeNotifier implements ListenSettings {
   /// moves to a verse outside it.
   List<String>? _simpleScope;
   List<String>? get simpleScope => _simpleScope;
-  set simpleScope(List<String>? ids) {
+  set simpleScope(List<String>? ids) => setSimpleScope(ids);
+
+  /// [day]: the list is a day of the 18 days (D121).
+  void setSimpleScope(List<String>? ids, {int? day}) {
     _simpleScope = ids;
+    _simpleDaysDay = day;
     notifyListeners();
   }
 
@@ -327,8 +332,74 @@ class AppState extends ChangeNotifier implements ListenSettings {
     final read = readVerses..add(verseId);
     _prefs.setStringList(_kActiveDays, days.toList()..sort());
     _prefs.setStringList(_kReadVerses, read.toList());
+    if (daysStarted && eighteenDaysIds.contains(verseId)) {
+      _prefs.setStringList(_kDaysRead, [
+        ...{...daysRead, verseId},
+      ]);
+    }
     notifyListeners();
   }
+
+  // The Gita in 18 days (D121) ------------------------------------------
+
+  static const _kDaysOn = 'days18_on';
+  static const _kDaysRead = 'days18_read';
+  static const _kDaysWheel = 'days18_wheel';
+
+  /// The reader has started, perhaps stopped for now, or finished.
+  bool get daysStarted => _prefs.containsKey(_kDaysOn);
+
+  /// Started and not put aside: the home screen shows "Day 4 of 18".
+  bool get daysOn => _prefs.getBool(_kDaysOn) ?? false;
+  set daysOn(bool v) {
+    if (daysStarted && v == daysOn) return;
+    _prefs.setBool(_kDaysOn, v);
+    notifyListeners();
+  }
+
+  /// The pages read since the start. Verses read before it do not count, so
+  /// a regular reader still has all 18 days to walk. No dates are kept: a
+  /// missed day changes nothing.
+  Set<String> get daysRead =>
+      (_prefs.getStringList(_kDaysRead) ?? const []).toSet();
+
+  Set<int> get daysDone {
+    final read = daysRead;
+    return {
+      for (var d = 1; d <= 18; d++)
+        if (read.containsAll(dayVerseIds(d))) d,
+    };
+  }
+
+  /// The first day still to read; null once all 18 are done.
+  int? get daysCurrent {
+    final done = daysDone;
+    for (var d = 1; d <= 18; d++) {
+      if (!done.contains(d)) return d;
+    }
+    return null;
+  }
+
+  /// Days whose spoke the reader has seen drawn (D61).
+  Set<int> get daysWheelSeen => {
+    for (final d in _prefs.getStringList(_kDaysWheel) ?? const <String>[])
+      int.parse(d),
+  };
+  set daysWheelSeen(Set<int> v) =>
+      _prefs.setStringList(_kDaysWheel, [for (final d in v) '$d']);
+
+  /// "Start again from day 1", after the last day.
+  void restartDays() {
+    _prefs.remove(_kDaysRead);
+    _prefs.remove(_kDaysWheel);
+    _prefs.setBool(_kDaysOn, true);
+    notifyListeners();
+  }
+
+  /// The day whose verses Simple view is walking (with [simpleScope]).
+  /// Memory only.
+  int? get simpleDaysDay => _simpleScope == null ? null : _simpleDaysDay;
+  int? _simpleDaysDay;
 
   /// First day of the rhythm week. In the first 7 days after install the
   /// week starts on the install day, so nobody starts a week already behind

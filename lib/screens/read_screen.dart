@@ -15,6 +15,7 @@ import '../widgets/full_nav_bar.dart';
 import '../widgets/l10n_ext.dart';
 import '../widgets/screen_shape.dart';
 import '../widgets/verse_frame.dart';
+import 'eighteen_days_screen.dart';
 import 'full_home.dart';
 import 'verse_screen.dart';
 
@@ -185,6 +186,11 @@ class _ReadTabState extends State<ReadTab> {
                     1 => l10n.searchOneVerse,
                     final n => l10n.chapterVerses(context.digits(n)),
                   }, style: TextStyle(color: Palette.muted, fontSize: 15)),
+                ],
+                // The Gita in 18 days starts and carries on here (D121).
+                if (!searching) ...[
+                  const SizedBox(height: 10),
+                  const DaysCard(),
                 ],
                 // Full view: pick up where you left off, with the verse
                 // number (D68). Simple reopens there anyway.

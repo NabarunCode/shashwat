@@ -30,6 +30,7 @@ import '../widgets/side_picture.dart';
 import '../widgets/swipe_effect.dart';
 import '../widgets/verse_frame.dart';
 import '../widgets/weekly_rhythm.dart';
+import 'eighteen_days_screen.dart';
 import 'feelings_screen.dart';
 import 'read_screen.dart';
 import 'simple_home.dart';
@@ -746,6 +747,10 @@ class _TodayVerseCardState extends State<TodayVerseCard> {
           context,
           card: stepped ? null : FestivalCard(day: now),
           heading: VerseHeading(
+            // The Gita in 18 days, once started (D121).
+            trailing: !stepped && state.daysOn && state.daysCurrent != null
+                ? DayButton(day: state.daysCurrent!)
+                : null,
             label: stepped ? l10n.verseLabel : l10n.todayLabel,
             number: id,
             size: VerseFrame.sanskritOf(context),

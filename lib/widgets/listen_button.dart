@@ -143,6 +143,9 @@ class ListenButton extends StatelessWidget {
     final on = playOn;
     final PlayOn? plays = on == null
         ? null
+        : wholeChapter && on.ownList
+        // "Listen to day 4" (D121) plays the day, whatever the switch says.
+        ? const PlayOn(chapterStops: false, ownList: true)
         : wholeChapter
         ? PlayOn(
             chapterStops: on.chapterStops,
@@ -154,6 +157,7 @@ class ListenButton extends StatelessWidget {
             chapterStops: on.chapterStops,
             listEnd: on.listEnd,
             timer: on.timer,
+            ownList: on.ownList,
             // Switched off in Settings meanwhile: ends after this verse.
             stillOn: () => state.listenContinuously,
           )

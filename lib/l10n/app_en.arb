@@ -586,5 +586,75 @@
         "type": "String"
       }
     }
-  }
+  },
+  "daysTitle": "The Gita in 18 days",
+  "daysCardText": "One chapter a day, its key verses only. A few minutes.",
+  "daysStart": "Start day 1",
+  "daysDayOf": "Day {day} of 18",
+  "@daysDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "daysDay": "Day {day}",
+  "@daysDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "daysListen": "Listen to day {day}",
+  "@daysListen": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "daysAll": "See all 18 days",
+  "daysOneDone": "1 day done",
+  "daysDone": "{count} days done",
+  "@daysDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "daysReady": "Day {day} is ready whenever you are.",
+  "@daysReady": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "daysDayDone": "Day {day} done",
+  "@daysDayDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "daysGoTo": "Go to day {day}",
+  "@daysGoTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "daysAllDone": "All 18 days done",
+  "daysStop": "Stop for now",
+  "daysStopped": "Your days are kept. Come back any time from Chapters.",
+  "daysAgain": "Start again from day 1",
+  "daysFinishTitle": "You have walked through the whole Gita",
+  "daysFinishText": "18 chapters, in your own time.",
+  "daysShare": "Share",
+  "daysShareText": "I have walked through the whole Gita, one chapter at a time.",
+  "daysEveryVerse": "Read every verse next"
 }

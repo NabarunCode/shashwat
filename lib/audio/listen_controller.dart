@@ -354,7 +354,12 @@ class PlayOn {
     this.wholeChapter = false,
     this.stillOn,
     this.timer,
+    this.ownList = false,
   });
+
+  /// A list whose next verses are not the chapter's next ones, as a day of
+  /// the 18 days (D121): fetches the pages Next shows, not the chapter.
+  final bool ownList;
 
   /// False once the reader has switched "Listen continuously" off: Listen
   /// then ends after the verse playing (D102). Null: always on.
@@ -1119,7 +1124,11 @@ class ListenController extends ChangeNotifier {
           // The rest of each chapter on this page, in the background; it
           // waits while this page's own files download.
           final s = _session;
-          if (s != null && s.playOn?.timer != null && s.turn != null) {
+          final on = s?.playOn;
+          if (s != null &&
+              on != null &&
+              (on.timer != null || on.ownList) &&
+              s.turn != null) {
             // The daily verse on a timer (D101): its next verses are those
             // Next shows, often in other chapters, so only the next few.
             unawaited(_prefetchPages(s, group, lang, voice));
