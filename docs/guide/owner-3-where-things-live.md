@@ -74,7 +74,7 @@ These are the values the app remembers, with the names they have in the code
 | Listen | `mobile_data`, `mobile_note_seen`, `sanskrit_voice`, `bed_on`, `bed_volume`, `listen_continuously`, `listen_on_reset` (the one-time switch-on of D99 has run), `listened_count` |
 | Reminder | `reminder_on`, `reminder_minutes` |
 | Reading | `last_verse`, `favourites`, `read_verses`, `active_days`, `first_launch`, `simple_day` |
-| Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `wheel_seen_full`, `wheel_seen_wisdom`, `festival_closed` (the day whose festival card was closed) |
+| Seen once | `opens`, `swipe_hint_seen`, `hints_seen`, `full_view_tip` (the Full view tip is still to come), `wheel_seen_full`, `wheel_seen_wisdom`, `festival_closed` (the day whose festival card was closed) |
 | Test builds only | `reveal_all` |
 
 The recordings are kept in the app's own folder, together with the list of all recordings

@@ -23,7 +23,7 @@ through branches and PRs (`claude/...`, `chatgpt/...`), never straight to main.
 
 ## Product rules
 - All ages. Simple mode (big text, one language, Listen, Previous, Next) and Full
-  mode (features revealed gradually), chosen at first launch.
+  mode (features revealed gradually); new readers start in Simple (D120).
 - Read-only: users read and listen; no recording or typing.
 - Today = one verse (~1 min audio) + "Continue the reading" for the passage.
 - Translation mode per verse: Sanskrit / Faithful / Plain / 1922 (no Everyday
@@ -349,6 +349,10 @@ small card with a picture, greeting and verse sits above the verse of the day in
 both views until closed. Dates and verses in `lib/data/festivals.dart` (2027 to
 2029; add years there, checked against published calendars); 23 and 26 January
 only in India. Symbols only. test/festival_test.dart.
+First open (D120, 2 Jan 2027, his pick, for code 52): only the language is
+asked, then today's verse in Simple view; one "Want to go deeper?" tip on the
+"Full view" link from day 3, never for readers from before or who already opened
+Full (`full_view_tip`). test/first_open_test.dart.
 Pending: on-device build route.
 
 ## Quality standard (D50, never skip)

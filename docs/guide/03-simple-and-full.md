@@ -30,6 +30,8 @@ comfort by choosing either.
 | Settings | All settings are available. | All settings are available. |
 
 ## How to switch
+The app starts in Simple view when it is new.
+
 - To go from Simple view to Full view, tap **Full view** below the Listen button.
 - To go from Full view to Simple view, tap **Simple view** below the Listen
   button on any verse.
