@@ -19,6 +19,7 @@ every verse ([lesson 9](09-text-size-and-comfort.md)).
 | **Language** | Sets the language of the menus, the meaning of the verses, the voice, the reminder and the picture you share. You can choose English, Hindi or Bengali, or let the app follow your phone. ([Lesson 8](08-languages-and-translations.md)) | The language you chose on the first screen |
 | **Remind me once a day** | Sends you the verse of the day as a notification. ([Lesson 18](18-reminder.md)) | Off |
 | **Time** | Sets when the reminder comes. You see it only when the reminder is on. | 7:30 AM |
+| **Show it on your home screen** | Puts the verse of the day, with its picture, on the home screen of your phone. Once it is there, the row says "Added". Some phones do not offer this row. ([Lesson 18](18-reminder.md)) | Not added |
 | **Light or dark** | Chooses light or dark colours, or follows your phone. ([Lesson 9](09-text-size-and-comfort.md)) | Follows your phone |
 | **Sanskrit reading** | Chooses whether the Sanskrit is spoken, chanted or left out when you tap Listen. With **Off, meaning only** you hear just the meaning. ([Lesson 11](11-listen.md)) | Spoken |
 | **Listen continuously** | Lets Listen play on, verse after verse, to the end of the chapter (from the verse of the day: for 5 minutes), with a sleep timer on the Listen button. When it is off, Listen reads one page each time. ([Lesson 11](11-listen.md)) | On (D98) |

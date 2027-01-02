@@ -34,12 +34,15 @@ bool showsNumber(String n) => find.text(n).evaluate().isNotEmpty;
 Future<void> switchInSettings(WidgetTester t, String label) async {
   await t.tap(find.byIcon(Icons.settings_outlined).first);
   await t.pumpAndSettle();
+  // Settings grew (D122, D123): the row may not be built yet.
+  final list = find.byType(Scrollable).last;
+  for (var i = 0; i < 20 && find.text(label).evaluate().isEmpty; i++) {
+    await t.drag(list, const Offset(0, -200));
+    await t.pumpAndSettle();
+  }
   final choice = find.text(label).last;
-  await t.scrollUntilVisible(
-    choice,
-    200,
-    scrollable: find.byType(Scrollable).last,
-  );
+  await t.ensureVisible(choice);
+  await t.pumpAndSettle();
   await t.tap(choice);
   await t.pumpAndSettle();
 }

@@ -2322,6 +2322,32 @@ Nabarun's pick on 2 Jan from full-screen mockups, for code 52. It replaces the
   "Show tips" in Simple view.
 - Check: test/first_open_test.dart.
 
+### D122. Home screen widget with today's verse (2 Jan 2027)
+Nabarun: "lets build this". He chose B from full-screen drawings: the picture
+beside the words.
+- Shows the verse of the day, the same one as the app (D75): its picture, its
+  number and the Plain meaning, in the app's language, light or dark as chosen
+  in the app. Works offline. A tap opens that verse, like a tap on the daily
+  reminder (D77).
+- 4 x 2 when added, and it can be resized. From 250 dp high the picture moves
+  to the top and the words get bigger. The words take the largest size that
+  fits; the smallest is 13 dp. Linked verses (2.62, 5.8, 12.13, 12.18, 16.1)
+  are shown together and may end in "…" at the smaller sizes.
+- Where "Daily verse · 2.47" has no room, only the verse number stays.
+- It uses the phone's own fonts: Android does not let a widget use ours.
+- Settings has a row under the daily reminder, "Show it on your home screen",
+  with an Add button that opens the phone's own box. Once the widget is there
+  it says "Added". Phones that cannot add a widget this way show no row.
+- It never slows the app (D86): the widget is drawn by Android's own code
+  without starting the app, off the main thread, from one small file
+  (`assets/data/widget_daily.json`) made from the app's data. A test fails if
+  that file and the app differ.
+- The verse changes just after midnight by an inexact alarm that never wakes a
+  sleeping phone, and again after a restart, an update or a new time zone.
+- Checks: test/home_widget_test.dart, test/home_widget_data_test.dart, and on
+  test phones the emulator suite "widget" (tools/widget_test.sh). Any change to
+  the widget runs that suite.
+
 ### D123. Living Listen: the picture fills the screen (2 Jan 2027)
 Nabarun picked it from D119, saw its whole journey on a film and said "This is
 perfect... Please go ahead and add it". For code 52, in both views.

@@ -83,6 +83,7 @@ void main() {
         'reading path': find.text(l10n.pathLabel),
         'light or dark': find.text(l10n.themeLabel),
         'daily reminder': find.byKey(const ValueKey('reminder-switch')),
+        'home screen widget': find.byKey(const ValueKey('home-widget')),
         'Sanskrit reading': find.text(l10n.sanskritAudio),
         'background sound': find.text(l10n.bedOn),
         'background volume': find.byType(Slider),
@@ -112,6 +113,7 @@ void main() {
       expect(byTop.map((e) => e.key).toList(), [
         'language',
         'daily reminder',
+        'home screen widget',
         'light or dark',
         'Sanskrit reading',
         'background sound',

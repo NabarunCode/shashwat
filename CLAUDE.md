@@ -352,6 +352,13 @@ First open (D120, 2 Jan 2027, his pick, for code 52): only the language is
 asked, then today's verse in Simple view; one "Want to go deeper?" tip on the
 "Full view" link from day 3, never for readers from before or who already opened
 Full (`full_view_tip`). test/first_open_test.dart.
+Home screen widget (D122, 2 Jan 2027, for code 52): today's verse, picture
+beside the words, picture on top when stretched tall; drawn by Android without
+the app (`DailyVerseWidget.kt`, `VerseCard.kt`) from
+`assets/data/widget_daily.json`: after a change to the daily list, a
+translation or a picture run `WIDGET_DATA=1 flutter test
+test/home_widget_data_test.dart`. Settings row "Show it on your home screen".
+Any widget change runs the emulator suite "widget" (tools/widget_test.sh).
 Living Listen (D123, 2 Jan 2027, his OK on the film, for code 52): 3 s after
 Listen starts the picture fills the screen with slow depth and the words light
 up below; a touch brings the buttons back, the picture returns 5 s after the

@@ -30,6 +30,7 @@ import 'package:shashwat/audio/listen_controller.dart';
 import 'package:shashwat/audio/word_times.dart';
 import 'package:shashwat/data/models.dart';
 import 'package:shashwat/data/region.dart';
+import 'package:shashwat/home_widget/home_widget.dart';
 import 'package:shashwat/reminder/reminder.dart';
 import 'package:shashwat/screens/full_home.dart';
 import 'package:shashwat/screens/read_screen.dart';
@@ -216,6 +217,8 @@ Future<void> openSettings(WidgetTester t) async {
 }
 
 void main() {
+  // As on most phones: Settings offers the home screen widget (D122).
+  HomeWidget.status.value = (canAdd: true, count: 0);
   late Directory tmp;
   setUpAll(loadAppFonts);
   setUp(() => tmp = Directory.systemTemp.createTempSync('guide'));

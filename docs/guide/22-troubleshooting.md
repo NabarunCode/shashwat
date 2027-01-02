@@ -31,6 +31,7 @@ see in the left column.
 |---|---|---|
 | No reminder came | The reminder is off, notifications are blocked, you have not opened the app for more than 7 days, or your phone's battery saver is holding the app back | Open the app and check the reminder in Settings. Allow notifications for Shashwat, and exclude it from battery saving. |
 | The reminder came late | Android groups notifications together to save battery | Nothing. A few minutes are normal. |
+| The verse on the home screen is still yesterday's | The phone held back the change to save battery | Open the app once. The widget then shows today's verse. |
 
 ## Reading
 
