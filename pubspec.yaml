@@ -52,6 +52,7 @@ flutter:
     - assets/data/
     - assets/cards/
     - assets/murals/
+    - assets/festivals/
     # The diya on the share picture (D60), same as the launcher icon.
     - assets/share/
     # The real verse dataset, used straight from data/ so there is one copy.

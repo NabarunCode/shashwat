@@ -195,6 +195,39 @@ class AppLocalizationsHi extends AppLocalizations {
   String get todayLabel => 'आज का श्लोक';
 
   @override
+  String get greetNetaji => 'नेताजी जयंती';
+
+  @override
+  String get greetRepublicDay => 'गणतंत्र दिवस की शुभकामनाएँ';
+
+  @override
+  String get greetSaraswatiPuja => 'सरस्वती पूजा की शुभकामनाएँ';
+
+  @override
+  String get greetShivaratri => 'महाशिवरात्रि की शुभकामनाएँ';
+
+  @override
+  String get greetHoli => 'होली की शुभकामनाएँ';
+
+  @override
+  String get greetRamNavami => 'राम नवमी की शुभकामनाएँ';
+
+  @override
+  String get greetJanmashtami => 'जन्माष्टमी की शुभकामनाएँ';
+
+  @override
+  String get greetDurgaPuja => 'दुर्गा पूजा की शुभकामनाएँ';
+
+  @override
+  String get greetVijayaDashami => 'विजयादशमी की शुभकामनाएँ';
+
+  @override
+  String get greetDiwali => 'दीपावली की शुभकामनाएँ';
+
+  @override
+  String get greetGitaJayanti => 'गीता जयंती की शुभकामनाएँ';
+
+  @override
   String get verseLabel => 'श्लोक';
 
   @override

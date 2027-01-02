@@ -397,6 +397,72 @@ abstract class AppLocalizations {
   /// **'Today\'s verse'**
   String get todayLabel;
 
+  /// No description provided for @greetNetaji.
+  ///
+  /// In en, this message translates to:
+  /// **'Netaji Jayanti'**
+  String get greetNetaji;
+
+  /// No description provided for @greetRepublicDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Republic Day'**
+  String get greetRepublicDay;
+
+  /// No description provided for @greetSaraswatiPuja.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Saraswati Puja'**
+  String get greetSaraswatiPuja;
+
+  /// No description provided for @greetShivaratri.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Maha Shivaratri'**
+  String get greetShivaratri;
+
+  /// No description provided for @greetHoli.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Holi'**
+  String get greetHoli;
+
+  /// No description provided for @greetRamNavami.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Ram Navami'**
+  String get greetRamNavami;
+
+  /// No description provided for @greetJanmashtami.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Janmashtami'**
+  String get greetJanmashtami;
+
+  /// No description provided for @greetDurgaPuja.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Durga Puja'**
+  String get greetDurgaPuja;
+
+  /// No description provided for @greetVijayaDashami.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Vijaya Dashami'**
+  String get greetVijayaDashami;
+
+  /// No description provided for @greetDiwali.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Diwali'**
+  String get greetDiwali;
+
+  /// No description provided for @greetGitaJayanti.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Gita Jayanti'**
+  String get greetGitaJayanti;
+
   /// No description provided for @verseLabel.
   ///
   /// In en, this message translates to:

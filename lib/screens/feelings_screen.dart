@@ -1,9 +1,8 @@
-import 'dart:ui' as ui;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/models.dart';
+import '../data/region.dart';
 import '../data/verse_text.dart';
 import '../state/scope.dart';
 import '../theme.dart';
@@ -315,19 +314,6 @@ const teleManas = ['14416', '1800-891-4416'];
 
 /// A free directory of helplines in over 100 countries (ThroughLine).
 final findAHelpline = Uri.parse('https://findahelpline.com');
-
-/// The phone is set to India (region IN) or keeps India's clock
-/// (UTC+5:30). Tele-MANAS numbers only work in India (review H4).
-bool defaultInIndia() {
-  final locales = ui.PlatformDispatcher.instance.locales;
-  if (locales.any((l) => l.countryCode == 'IN')) return true;
-  final offset = DateTime.now().timeZoneOffset;
-  return offset == const Duration(hours: 5, minutes: 30);
-}
-
-/// Swapped in tests to check both helpline layouts.
-@visibleForTesting
-bool Function() inIndia = defaultInIndia;
 
 class _HelplineButton extends StatelessWidget {
   const _HelplineButton({

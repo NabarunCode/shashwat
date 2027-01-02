@@ -62,6 +62,21 @@ daily verse.
 If you would like Simple view always to open where you stopped reading, go to
 Settings, open Advanced, and turn off **Open on today's verse each day**.
 
+## On festivals
+<img src="img/festival.jpg" width="260" alt="The card for Saraswati Puja above the verse of the day, numbered 1 to 3">
+
+On some days a small card greets you above the verse of the day, in both views. It
+has a picture, a greeting (1) and a line of the Gita that suits the day. Tap the card
+to read that verse (2). Tap the cross (3) to close the card for the rest of the day.
+The verse of the day stays where it is, under the card.
+
+The card comes on Saraswati Puja, Maha Shivaratri, Holi, Ram Navami, Janmashtami,
+Durga Puja (on Ashtami), Vijaya Dashami, Diwali and Gita Jayanti. On phones in India
+it also comes on 23 January, Netaji's birthday, and on 26 January, Republic Day. Most
+festivals follow the moon, so their dates change every year. The app knows the dates
+up to the end of 2029, and does not need the internet for them. The dates were
+checked for Kolkata, so where you live a festival may fall a day earlier or later.
+
 ## Try this
 In Full view, tap Next twice on the daily verse and then Previous twice. The label
 above the verse changes to "Verse", and then back to "Today's verse".

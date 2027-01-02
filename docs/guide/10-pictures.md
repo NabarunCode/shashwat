@@ -19,6 +19,8 @@ Every verse in the app has a picture. Its purpose is to help you remember the ve
 - **Krishna's face is never shown.** He appears only through symbols, such as his
   flute or a peacock feather.
 
+On festivals, a small card shows a picture for the day ([lesson 4](04-daily-verse.md)).
+
 The pictures were made with open image-making software, and each of them was checked
 by a person before it went into the app.
 

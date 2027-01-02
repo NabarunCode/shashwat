@@ -196,6 +196,39 @@ class AppLocalizationsBn extends AppLocalizations {
   String get todayLabel => 'আজকের শ্লোক';
 
   @override
+  String get greetNetaji => 'নেতাজি জয়ন্তী';
+
+  @override
+  String get greetRepublicDay => 'শুভ প্রজাতন্ত্র দিবস';
+
+  @override
+  String get greetSaraswatiPuja => 'শুভ সরস্বতী পূজা';
+
+  @override
+  String get greetShivaratri => 'শুভ মহাশিবরাত্রি';
+
+  @override
+  String get greetHoli => 'শুভ দোলযাত্রা';
+
+  @override
+  String get greetRamNavami => 'শুভ রামনবমী';
+
+  @override
+  String get greetJanmashtami => 'শুভ জন্মাষ্টমী';
+
+  @override
+  String get greetDurgaPuja => 'শুভ মহাষ্টমী';
+
+  @override
+  String get greetVijayaDashami => 'শুভ বিজয়া';
+
+  @override
+  String get greetDiwali => 'শুভ দীপাবলি';
+
+  @override
+  String get greetGitaJayanti => 'শুভ গীতা জয়ন্তী';
+
+  @override
   String get verseLabel => 'শ্লোক';
 
   @override
